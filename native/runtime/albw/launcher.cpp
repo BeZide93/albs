@@ -49,6 +49,7 @@
 #include <mutex>
 #include <set>
 #include <string>
+#include <string_view>
 #include <thread>
 #include <vector>
 #include <SDL.h>
@@ -2973,6 +2974,17 @@ std::vector<std::string> LogLines(const std::string& text) {
     return lines;
 }
 
+// A session's log is named by when it started, "alinkbetweenscreens_2026-11-22_13-08-20.log" (log.c LOG_NAME), and one of its
+// first lines names the version: what comes after these is read by their own lengths
+constexpr std::string_view LogPrefix = "alinkbetweenscreens_", VersionLine = "native: A Link Between Screens ";
+// A log's name, its date ("2026-11-22") and its time ("13-08-20"); false for a name without them
+bool LogStarted(const std::string& name, std::string& date, std::string& time) {
+    if (name.rfind(LogPrefix, 0) != 0 || name.size() < LogPrefix.size() + 19) return false;
+    date = name.substr(LogPrefix.size(), 10);
+    time = name.substr(LogPrefix.size() + 11, 8);
+    return true;
+}
+
 // What a log says of its session: the version, how long it ran (its "exit:" line), the area last loaded
 struct LogSummary {
     std::string version, played, area;
@@ -2981,9 +2993,9 @@ struct LogSummary {
 LogSummary Summarize(const std::vector<std::string>& lines) {
     LogSummary s;
     for (const auto& line : lines) {
-        if (s.version.empty() && line.rfind("native: A Link Between Screens ", 0) == 0) {
-            const std::size_t end = line.find(',', 19);
-            s.version = line.substr(19, end == std::string::npos ? std::string::npos : end - 19);
+        if (s.version.empty() && line.rfind(VersionLine, 0) == 0) {
+            const std::size_t at = VersionLine.size(), end = line.find(',', at);
+            s.version = line.substr(at, end == std::string::npos ? std::string::npos : end - at);
         } else if (line.rfind("exit: ", 0) == 0) {
             s.ended = true;
             if (const std::size_t after = line.rfind(" after "); after != std::string::npos) s.played = Trim(line.substr(after + 7));
@@ -3002,7 +3014,7 @@ std::vector<Snapshot::SessionLog> ScanLogs() {
     std::error_code e;
     for (const auto& entry : fs::directory_iterator(LogsFolder(), e)) {
         const std::string name = Utf8(entry.path().filename());
-        if (name.rfind("alinkbetweenscreens_", 0) == 0 && name.size() > 4 && name.compare(name.size() - 4, 4, ".log") == 0 &&
+        if (name.rfind(LogPrefix, 0) == 0 && name.size() > 4 && name.compare(name.size() - 4, 4, ".log") == 0 &&
             entry.is_regular_file(e))
             names.push_back(name);
     }
@@ -3020,10 +3032,8 @@ std::vector<Snapshot::SessionLog> ScanLogs() {
         Snapshot::SessionLog l;
         l.name = name;
         l.current = name == current;
-        std::string time;
-        if (name.size() >= 29) {   // alinkbetweenscreens_2026-11-22_13-08-20.log
-            const std::string date = name.substr(10, 10);
-            time = name.substr(21, 8);
+        std::string date, time;
+        if (LogStarted(name, date, time)) {
             std::replace(time.begin(), time.end(), '-', ':');
             l.when = (date == today ? std::string("Today") : date == yesterday ? std::string("Yesterday") : date) + ", " + time;
         } else {
@@ -3034,7 +3044,7 @@ std::vector<Snapshot::SessionLog> ScanLogs() {
             if (!time.empty()) l.when = "This session, started " + time;
             l.detail = "playing now";
             std::tm start{};
-            if (name.size() >= 30 && std::sscanf(name.c_str() + 11, "%4d-%2d-%2d_%2d-%2d-%2d", &start.tm_year, &start.tm_mon,
+            if (!time.empty() && std::sscanf(name.c_str() + LogPrefix.size(), "%4d-%2d-%2d_%2d-%2d-%2d", &start.tm_year, &start.tm_mon,
                                                  &start.tm_mday, &start.tm_hour, &start.tm_min, &start.tm_sec) == 6) {
                 start.tm_year -= 1900;
                 start.tm_mon -= 1;
@@ -3099,7 +3109,8 @@ std::string IssueBody(const ReportFields& f, const std::vector<std::string>& lin
     const LogSummary summary = Summarize(lines);
     const bool live = f.log == CurrentLogName();   // sent from the game's menu, about the session still running
     const auto or_none = [](const std::string& s) { return s.empty() ? std::string("_No response_") : s; };
-    std::string started = f.log.size() >= 29 ? f.log.substr(10, 10) + " " + f.log.substr(21, 8) : f.log;   // (alinkbetweenscreens_<date>_<time>)
+    std::string date, time;
+    std::string started = LogStarted(f.log, date, time) ? date + " " + time : f.log;
     if (started.size() == 19) { started[13] = ':'; started[16] = ':'; }
     std::string body = "### A Link Between Screens version\n\n" + (summary.version.empty() ? std::string(ALBW_NATIVE_VERSION) : summary.version) +
                        "\n\n### What happened?\n\n" + f.what +
