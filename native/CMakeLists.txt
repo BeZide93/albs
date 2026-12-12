@@ -11,9 +11,9 @@ set(ALBW_NATIVE_VERSION "0.0.3")   # the launcher shows it; the native code's mo
 # the releases of gminustwo/aLinkBetweenScreens (404): no update was ever offered there, and the report links led nowhere.
 set(ALBW_UPDATE_REPO "gminustwo/albs")
 # Discord Rich Presence (runtime/albw/discord.cpp): the project's application on Discord's developer portal (empty: none),
-# and its server's invite (the Join the Discord buttons of the launcher's GAME tab and the game's menu). The invite is a
-# plain variable, not a cache entry, so a build folder configured before it was set (with "") still gets it.
-set(ALBW_DISCORD_APP_ID "" CACHE STRING "Discord application ID for Rich Presence (empty: no Rich Presence)")
+# and its server's invite (the Join the Discord buttons of the launcher's GAME tab and the game's menu). Both are plain
+# variables, not cache entries, so a build folder configured before they were set (with "") still gets them.
+set(ALBW_DISCORD_APP_ID "1581418773766873243")
 set(ALBW_DISCORD_INVITE "https://discord.gg/BYpJfTREwv")
 # Bug reports from the launcher (launcher.cpp, the bug reports section): the client ID of the project's GitHub App the
 # player signs in to (GitHub's device sign-in; it opens issues on ALBW_UPDATE_REPO and makes the log's gist). Empty: the

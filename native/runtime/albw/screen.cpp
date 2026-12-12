@@ -55,6 +55,10 @@ double Seconds() {
 std::mutex scene_lock;
 std::string scene_name;
 std::atomic<int> scene_kind{ALBW_SCENE_BOOT};
+// What the player is at, for Discord Rich Presence (albw_presence, below): the title and the file select have an area of
+// the game's behind them (the Sanctuary's), where nobody plays yet
+enum Phase { PhaseTitle, PhaseFiles, PhaseGame };
+std::atomic<int> phase{PhaseTitle};
 
 // ---- the view ----
 float view_aspect = 0.f;   // the view's aspect, easing to the wanted one; 0: not yet
@@ -176,6 +180,8 @@ extern "C" void albw_scene_note(const char* path) {
         std::fprintf(stderr, "[state] area: %s (%s)\n", name.c_str(), AreaKind(name));
         scene_name = name;
     }
+    int files = PhaseFiles;
+    phase.compare_exchange_strong(files, PhaseGame);   // (a file chosen: its area loads)
     scene_kind.store(name.rfind("Demo", 0) == 0 ? ALBW_SCENE_DEMO : ALBW_SCENE_COURSE, std::memory_order_relaxed);
     scene_narrow.store(name == "Demo1", std::memory_order_relaxed);
 }
@@ -184,6 +190,58 @@ extern "C" int albw_scene_name(char* out, int size) {
     std::lock_guard<std::mutex> guard(scene_lock);
     if (size > 0) std::snprintf(out, static_cast<size_t>(size), "%s", scene_name.c_str());
     return static_cast<int>(scene_name.size());
+}
+
+// ---- Discord Rich Presence's two lines (discord.cpp, every 2 s on the main thread) ----
+// Where Link is comes from the game's scene manager, not from the stage read last (albw_scene_note): a save state changes
+// the area without reading its stage.
+namespace {
+constexpr uint32_t kSceneMgr = 0x00709DF8u;             // *: +0x18 s8 the course, +0x1C s32 its area, from 0 (neighbours.cpp)
+constexpr const char* kCourses[] = {                    // in the game's order (its course names, at 0x120398)
+    "Exploring Hyrule", "Exploring Lorule",             // FieldLight, FieldDark
+    "In a house in Hyrule", "In a house in Lorule",     // IndoorLight, IndoorDark
+    "In a cave in Hyrule", "In a cave in Lorule",       // CaveLight, CaveDark
+    nullptr, "In a StreetPass battle", "Watching a cutscene",                              // Dummy7, CrossBattle, Demo
+    "In the Eastern Palace", "In the House of Gales", "In the Tower of Hera",              // DungeonEast, Wind, Hera
+    "In Hyrule Castle", "In the Dark Palace", "In the Swamp Palace", "In Skull Woods",     // DungeonCastle, Dark, Water, Dokuro
+    "In the Thieves' Hideout", "In the Ice Ruins", "In the Desert Palace", "In Turtle Rock",   // DungeonHagure, Ice, Sand, Kame
+    "In Lorule Castle", "In the Throne Room",           // DungeonGanon, DungeonBoss
+    "Playing a minigame in Hyrule", "Playing a minigame in Lorule",                        // AttractionLight, AttractionDark
+    "In the Treacherous Tower", "In the Treacherous Tower", "In the Treacherous Tower",    // EnemyAttackS, M, L
+};
+constexpr const char* kTowers[] = {"Beginner", "Intermediate", "Advanced"};
+// The overworld areas that hold a place the game names on its map (LocationNameUpper in World/Byaml/Field*_stage.byaml)
+struct Landmark { int course, number; const char* near_to; };
+constexpr Landmark kLandmarks[] = {
+    {0, 3, "Near Death Mountain"}, {0, 11, "Near the Sanctuary"}, {0, 14, "Near the Witch's House"},
+    {0, 16, "Near Kakariko Village"}, {0, 18, "Near Hyrule Castle"}, {0, 20, "Near the Eastern Palace"},
+    {0, 27, "Near Link's house"}, {0, 31, "Near the Desert Palace"}, {0, 35, "Near the House of Gales"},
+    {1, 1, "Near Skull Woods"}, {1, 3, "Near the Treacherous Tower"}, {1, 4, "Near Death Mountain"},
+    {1, 5, "Near the Ice Ruins"}, {1, 12, "Near the Graveyard"}, {1, 16, "Near Thieves' Town"},
+    {1, 18, "Near Lorule Castle"}, {1, 20, "Near the Dark Palace"}, {1, 21, "Near the Blacksmith"},
+    {1, 27, "Near the Vacant House"}, {1, 31, "Near Misery Mire"}, {1, 33, "Near the Swamp Palace"},
+    {1, 35, "Near Turtle Rock"},
+};
+}  // namespace
+extern "C" void albw_presence(char* details, int details_size, char* state, int state_size) {
+    const char* first = "Playing";   // (no area known: never seen)
+    const char* second = "";
+    const int at = phase.load(std::memory_order_relaxed);
+    if (at == PhaseTitle) first = "On the title screen";
+    else if (at == PhaseFiles) first = "Choosing a file";
+    else {
+        const uint32_t sm_at = albw_addr(kSceneMgr);
+        const uint32_t sm = sm_at && k_region_state(sm_at) ? rd32(sm_at) : 0;
+        if (sm >= 0x00100000u && k_region_state(sm) && k_region_state(sm + 0x1F)) {
+            const int course = static_cast<int8_t>(g_mem[sm + 0x18]), number = static_cast<int32_t>(rd32(sm + 0x1C)) + 1;
+            constexpr int kCount = static_cast<int>(sizeof kCourses / sizeof *kCourses), kTower = kCount - 3;
+            if (course >= 0 && course < kCount && kCourses[course]) first = kCourses[course];
+            if (course >= kTower && course < kCount) second = kTowers[course - kTower];
+            for (const auto& l : kLandmarks) if (l.course == course && l.number == number) second = l.near_to;
+        }
+    }
+    std::snprintf(details, static_cast<size_t>(details_size), "%s", first);
+    std::snprintf(state, static_cast<size_t>(state_size), "%s", second);
 }
 
 // ---- the single screen (video.c) ----
@@ -258,6 +316,13 @@ extern "C" void albw_compose(const uint8_t* bottom, double now_s, unsigned butto
                                                 "the story in paintings (its text in the view)"};
             shown = pending;
             std::fprintf(stderr, "[state] %s\n", names[shown]);
+        }
+        if (pending == shown) {   // (what the player is at, held as long: albw_presence)
+            static unsigned loads = 0;
+            if (loads != albw_state_loads()) { loads = albw_state_loads(); phase = PhaseGame; }   // (a state: in the game)
+            if (kind == FrameTitle || kind == FrameStory) phase = PhaseTitle;
+            else if (kind == FramePlay) phase = PhaseGame;
+            else if (kind == FrameMenu) { int title = PhaseTitle; phase.compare_exchange_strong(title, PhaseFiles); }
         }
     }
     ApplyCheats();
