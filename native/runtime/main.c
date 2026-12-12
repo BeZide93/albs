@@ -1152,7 +1152,7 @@ int main(int argc, char **argv) {
         if (next > t) k_sleep_ns((int64_t)((next - t) * 1e9));   /* to the microsecond: the game's frame limiter wakes just before it */
         else if (t - next > 0.25) next = t;          /* fell behind: don't try to catch up */
         if (t - last_stat >= 2.0) {
-            albw_discord_tick();   /* the Metroids left, for Discord Rich Presence */
+            albw_discord_tick();   /* where the player is, for Discord Rich Presence */
             stage_set(STAGE_MAIN, "writing the stats and the log");
             uint32_t lists, draws; pica_stats(&lists, &draws);
             extern unsigned g_vid_acquire_fail, g_vid_present_fail, g_vid_presented; extern int g_vid_last_err;

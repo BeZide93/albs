@@ -1,14 +1,16 @@
-// Discord Rich Presence: what the player is doing, on their Discord profile ("Playing aLinkBetweenScreens: Area 4, 23 Metroids
-// left"), through the Discord app's local connection (its IPC: \\.\pipe\discord-ipc-N on Windows, the discord-ipc-N
+// Discord Rich Presence: what the player is doing, on their Discord profile ("Exploring Hyrule, near Kakariko Village"),
+// through the Discord app's local connection (its IPC: \\.\pipe\discord-ipc-N on Windows, the discord-ipc-N
 // socket in the runtime or temporary folder elsewhere, Flatpak's and Snap's included). No library: the protocol is a
 // frame of an opcode, a length and JSON (0 handshake, 1 a command, 2 close, 3 ping, 4 pong). Nothing goes anywhere but
 // the Discord app on this computer, and only while the player's "Discord Rich Presence" setting is on.
 //   - the launcher: "In the launcher"; it lets go while the game runs (albw_discord_hold), whose own connection shows it;
-//   - the game: the area, from the map package being loaded (layered_fs.cpp's "where:" lines: packs/maps/<scenario>/),
-//     named as the game names it on its pause map (its text table's GUI_AREA_* line), and the Metroids left (the
-//     items the touch screen's bar shows), with the time since the game started.
+//   - the game: the title, the file select, or where Link is (screen.cpp albw_presence: the area the game holds itself),
+//     with the time since the game started.
+// The name and the picture shown are the application's own, as set on Discord's developer portal.
 // A connection lost or not there (Discord closed, not installed) is looked for again every 20 s. The log says when it
 // connects, what it shows and why it stopped; never the Discord account's name. The Android app has none of it.
+// Tests: ALBW_NO_DISCORD=1 leaves Discord alone; ALBW_DISCORD_PIPE=<name> connects to that pipe (a path elsewhere) and to
+// no other: a stand-in for the Discord app.
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -35,9 +37,6 @@
 #include "albw.h"
 #include "albw/overlay.h"
 
-#ifndef ALBW_NATIVE_VERSION
-#define ALBW_NATIVE_VERSION "dev"
-#endif
 #ifndef ALBW_UPDATE_REPO
 #define ALBW_UPDATE_REPO "gminustwo/albs"
 #endif
@@ -50,74 +49,7 @@
 
 namespace {
 
-// The map folders' areas, as the game's world map groups them (its code's "s040_area4|s050_area5" and
-// "s060_area6|s065_area6b|s067_area6c"; Area04-05 ... Area10 in gui/scripts/ingamemenucomposition.lc) and as its pause
-// map names them, in the same order: Surface, Area 1 ... Area 8 (the text table's GUI_AREA_SURFACE, GUI_AREA_AREA_1 ...).
-// The folders' own numbers are the game's working ones (s090_area9 is the player's Area 7).
-struct Scenario {
-    const char* folder;
-    int area;   // 0 the Surface, 1..8
-};
-constexpr Scenario Scenarios[] = {
-    {"s000_surface", 0}, {"s110_surfaceb", 0}, {"s010_area1", 1},  {"s020_area2", 2},  {"s025_area2b", 2},
-    {"s028_area2c", 2},  {"s030_area3", 3},    {"s033_area3b", 3}, {"s036_area3c", 3}, {"s040_area4", 4},
-    {"s050_area5", 4},   {"s060_area6", 5},    {"s065_area6b", 5}, {"s067_area6c", 5}, {"s070_area7", 6},
-    {"s090_area9", 7},   {"s100_area10", 8},
-};
-constexpr const char* AreaNames[] = {"Surface", "Area 1", "Area 2", "Area 3", "Area 4", "Area 5", "Area 6", "Area 7", "Area 8"};
-
-int AreaOf(const std::string& folder) {
-    for (const auto& s : Scenarios)
-        if (folder == s.folder) return s.area;
-    return -1;
-}
-
-// "packs/maps/<scenario>/<scenario>.pkg" -> "<scenario>" (a sub-area's package, or anything else: "")
-std::string ScenarioOf(const char* path) {
-    static constexpr char Maps[] = "packs/maps/";
-    if (!path || std::strncmp(path, Maps, sizeof Maps - 1)) return {};
-    const char* folder = path + sizeof Maps - 1;
-    const char* slash = std::strchr(folder, '/');
-    if (!slash) return {};
-    const std::string name(folder, slash);
-    return std::string(slash + 1) == name + ".pkg" ? name : std::string{};
-}
-
 #if !defined(__ANDROID__)
-
-// The game's own names for the areas: its English text table (system/localization/us_english.txt, "BTXT": a key, then
-// its UTF-16 text, each ended by a zero), read once in the game; the launcher and a table without them keep AreaNames.
-std::string GameAreaName(int area) {
-    static std::once_flag once;
-    static std::string names[9];
-    static bool in_game = false;
-    std::call_once(once, [] {
-        size_t size = 0;
-        uint8_t* text = albw_romfs_file("system/localization/us_english.txt", &size);
-        if (!text) return;
-        in_game = true;
-        std::size_t i = 8;
-        while (i < size) {
-            const std::size_t key_end = std::find(text + i, text + size, 0) - text;
-            const std::string key(reinterpret_cast<const char*>(text + i), key_end - i);
-            std::size_t k = key_end + 1;
-            std::string value;   // UTF-16 to UTF-8 (the names are ASCII in English; the rest kept as it comes)
-            for (; k + 1 < size && (text[k] || text[k + 1]); k += 2) {
-                const unsigned c = text[k] | unsigned{text[k + 1]} << 8;
-                if (c < 0x80) value += static_cast<char>(c);
-                else if (c < 0x800) { value += static_cast<char>(0xC0 | c >> 6); value += static_cast<char>(0x80 | (c & 0x3F)); }
-                else { value += static_cast<char>(0xE0 | c >> 12); value += static_cast<char>(0x80 | (c >> 6 & 0x3F)); value += static_cast<char>(0x80 | (c & 0x3F)); }
-            }
-            i = k + 2;
-            if (key == "GUI_AREA_SURFACE") names[0] = value;
-            else if (key.size() == 15 && key.compare(0, 14, "GUI_AREA_AREA_") == 0 && key[14] >= '1' && key[14] <= '8')
-                names[key[14] - '0'] = value;
-        }
-        std::free(text);
-    });
-    if (area < 0 || area > 8) return {};
-    return in_game && !names[area].empty() ? names[area] : AreaNames[area];
-}
 
 std::string Json(const std::string& s) {
     std::string out = "\"";
@@ -154,7 +86,12 @@ struct Connection {
     }
 
     bool Connect() {
+        const char* test = std::getenv("ALBW_DISCORD_PIPE");   // (a stand-in for the Discord app: that one only)
 #ifdef _WIN32
+        if (test) {
+            pipe = CreateFileA((std::string("\\\\.\\pipe\\") + test).c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+            return Open();
+        }
         for (int i = 0; i < 10; ++i) {
             wchar_t name[64];
             std::swprintf(name, 64, L"\\\\.\\pipe\\discord-ipc-%d", i);
@@ -177,6 +114,7 @@ struct Connection {
                     std::string path = base;
                     if (path.back() != '/') path += '/';
                     path += std::string(sub) + "discord-ipc-" + std::to_string(i);
+                    if (test) path = test;
                     sockaddr_un address{};
                     address.sun_family = AF_UNIX;
                     if (path.size() >= sizeof address.sun_path) continue;
@@ -290,8 +228,7 @@ std::string Field(const std::string& json, const char* key) {
 struct Wanted {
     bool launcher = false;
     bool held = false;
-    std::string scenario;      // the map folder last loaded ("" none yet)
-    int metroids_left = -1;    // -1: not known
+    std::string details, state;   // the game's two lines (albw_presence); the second may be empty
 };
 
 std::mutex lock;
@@ -307,26 +244,12 @@ bool Enabled() {
 
 // The activity's JSON and its words for the log, from what is wanted
 std::string Activity(const Wanted& w, std::string& said) {
-    std::string details, state;
-    if (w.launcher) {
-        details = "In the launcher";
-    } else {
-        const int area = AreaOf(w.scenario);
-        if (area >= 0) {
-            details = GameAreaName(area);
-            if (w.metroids_left > 0) state = std::to_string(w.metroids_left) + (w.metroids_left == 1 ? " Metroid left" : " Metroids left");
-            else if (w.metroids_left == 0) state = "No Metroids left";
-        } else if (w.scenario == "s020_credits") {
-            details = "Watching the credits";
-        } else {
-            details = "In the main menu";   // (s000_mainmenu, s010_cockpit: the title menus' scene; before any of them)
-        }
-    }
+    const std::string details = w.launcher ? "In the launcher" : w.details.empty() ? "On the title screen" : w.details;
+    const std::string state = w.launcher ? std::string{} : w.state;
     said = details + (state.empty() ? "" : ", " + state);
     std::string a = "{\"details\":" + Json(details);
     if (!state.empty()) a += ",\"state\":" + Json(state);
     if (!w.launcher && start_time) a += ",\"timestamps\":{\"start\":" + std::to_string(start_time) + "}";
-    a += ",\"assets\":{\"large_image\":\"icon\",\"large_text\":" + Json("A Link Between Screens " ALBW_NATIVE_VERSION) + "}";
     a += ",\"buttons\":[{\"label\":\"Get A Link Between Screens\",\"url\":" + Json("https://github.com/" ALBW_UPDATE_REPO) + "}";
     if (*ALBW_DISCORD_INVITE) a += ",{\"label\":\"Join the Discord\",\"url\":" + Json(ALBW_DISCORD_INVITE) + "}";
     a += "]}";
@@ -461,15 +384,9 @@ void Change(const std::function<void(Wanted&)>& edit) {
 
 } // namespace
 
-extern "C" const char* albw_scenario_area(const char* scenario) {
-    const int area = AreaOf(scenario ? scenario : "");
-    return area < 0 ? nullptr : AreaNames[area];
-}
-
 #if defined(__ANDROID__)
 extern "C" void albw_discord_start(int) {}
 extern "C" void albw_discord_hold(int) {}
-extern "C" void albw_discord_scenario(const char*) {}
 extern "C" void albw_discord_tick(void) {}
 extern "C" void albw_discord_stop(void) {}
 #else
@@ -488,29 +405,18 @@ extern "C" void albw_discord_hold(int held) {
     Change([held](Wanted& w) { w.held = held != 0; });
 }
 
-extern "C" void albw_discord_scenario(const char* path) {
-    const std::string scenario = ScenarioOf(path);
-    if (scenario.empty()) return;
-    Change([&scenario](Wanted& w) {
-        if (w.scenario != scenario) w.metroids_left = -1;   // (read again in the new area)
-        w.scenario = scenario;
-    });
-}
-
 extern "C" void albw_discord_tick(void) {
     {
         std::scoped_lock hold{lock};
-        if (!started || wanted.launcher || AreaOf(wanted.scenario) < 0) return;
+        if (!started || wanted.launcher) return;
     }
-    // the Metroids left, as the touch screen's bar counts them (compositor.cpp): the total less those defeated
-    const float killed = albw_game_item(0x7086BC, "ITEM_METROID_COUNT");
-    const float total = albw_game_item(0x7086C0, "ITEM_METROID_TOTAL_COUNT");
-    const int left = killed >= 0.f && total > 0.f ? std::max(0, static_cast<int>(total - killed)) : -1;
+    char details[128], state[128];
+    albw_presence(details, sizeof details, state, sizeof state);
     std::scoped_lock hold{lock};
-    if (left != wanted.metroids_left) {
-        wanted.metroids_left = left;
-        wake.notify_one();
-    }
+    if (wanted.details == details && wanted.state == state) return;
+    wanted.details = details;
+    wanted.state = state;
+    wake.notify_one();
 }
 
 extern "C" void albw_discord_stop(void) {

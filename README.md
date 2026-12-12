@@ -69,6 +69,9 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
   controller rebinding, save states (Back + RB to save, Back + LB to load), fast-forward (held),
   cheats (invincible, infinite energy, max rupees), a log of every play session, in-game updates,
   save sync with your own save server.
+- **Discord Rich Presence**: your Discord profile shows that you're playing and where you are
+  (Hyrule near Kakariko Village, a dungeon, the file select). On by default on PC and Mac, with the
+  Discord app open on the same computer; a switch on the GAME tab turns it off.
 
 ## Play
 
@@ -132,8 +135,8 @@ and, if you turn it on, with a heartbeat while the hearts run low.
 
 The settings menu (F1, Back + Start) has these tabs:
 
-- **GAME**: volume, 3DS mode (from the next start), quick save and load, restart, quit. In the
-  launcher: the game file, the native code, the language, saves import, updates.
+- **GAME**: volume, Discord Rich Presence, 3DS mode (from the next start), quick save and load,
+  restart, quit. In the launcher: the game file, the native code, the language, saves import, updates.
 - **DISPLAY**: video presets, fullscreen, widescreen, ultrawide, fill 16:10, 4:3 mode, camera zoom, HDR,
   stereoscopic 3D, FXAA, smooth texture packs, brightness, contrast and saturation, internal
   resolution, anisotropic filtering, upscaling, frame rate (60, 90, 120, 144), V-Sync, the FPS

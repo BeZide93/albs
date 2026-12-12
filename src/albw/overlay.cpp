@@ -2060,6 +2060,13 @@ void Overlay::DrawMenu(float scale, bool appearing) {
             }
             row("Volume");
             emulator_changed |= ImGui::SliderInt("##volume", &e.volume, 0, 100, "%d%%");
+#if defined(ALBW_NATIVE) && !defined(__ANDROID__)
+            // alinkbetweenscreens: Discord Rich Presence (runtime/albw/discord.cpp), on and off at once
+            row("Discord Rich Presence");
+            player_changed |= OnOff("##discord", &p.discord_presence);
+            Note("Your Discord profile shows that you're playing and where you are: Hyrule, a dungeon, the file select. "
+                 "It needs the Discord app open on this computer.");
+#endif
             if (!l.active) {   // (the launcher's is under Play, and its Save sync under Saves)
                 original_row();
                 DrawSaveSync(l, label_width);

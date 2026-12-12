@@ -62,6 +62,7 @@ if ($Exe) { $env:PATH = (($env:PATH -split ';') | Where-Object { $_ -notlike '*m
 else { $env:PATH = 'C:\msys64\ucrt64\bin;' + $env:PATH }
 $env:SDL_MOUSE_FOCUS_CLICKTHROUGH = '1'          # posted clicks reach the window without focus
 $env:SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN = '1'   # never takes the foreground
+if (-not $env:ALBW_DISCORD_PIPE) { $env:ALBW_NO_DISCORD = '1' }   # a test never shows on the Discord profile (ALBW_DISCORD_PIPE: a stand-in's pipe)
 # -GameArgs '' starts the launcher (its user folder: test\, by ALBW_NATIVE_HOME); its Play starts the game as a child,
 # whose window the steps and shots then use
 if ($Exe) { Remove-Item Env:ALBW_NATIVE_HOME -ErrorAction SilentlyContinue } else { $env:ALBW_NATIVE_HOME = $run }
