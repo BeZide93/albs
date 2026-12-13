@@ -27,10 +27,9 @@
 // Contents/Resources/recomp/; the build tools are downloaded as on Linux, Python always (the system's python3 may be
 // only the stub that asks to install Apple's developer tools).
 // The Android app (native/android): the user folder is the app's on the shared storage (Android/data/<app>/files/user),
-// which a PC reaches over USB. Nothing is built there: the PC's launcher builds the Android native code (Build for
-// Android: build_module.py --target android-arm64, into user/albw/recomp-android/), which the player copies into the
-// same folder of the app's, with the game file (found in the user folder). Play starts the app again as the game
-// (android.c); there are no file dialogs, folders to open, updates or direct start there. On an Adreno GPU it has a GPU
+// which a PC reaches over USB. The app builds from a selected game file using its packaged ARM64 tools.
+// A game and recomp-android module copied from a desktop build still work. Play restarts the app as the game
+// (android.c); there are no updates or direct start there. On an Adreno GPU it has a GPU
 // driver for the game (the GPU driver section below).
 #include <algorithm>
 #include <atomic>
@@ -402,6 +401,9 @@ struct Child {
 #else
     pid_t pid = -1;
     int out = -1;
+#ifdef __ANDROID__
+    bool group = false;
+#endif
 #endif
 };
 
@@ -459,6 +461,9 @@ bool Spawn(const std::vector<std::string>& argv, const fs::path& cwd, bool captu
     const pid_t pid = fork();
     if (pid < 0) { if (capture) { close(fds[0]); close(fds[1]); } return false; }
     if (pid == 0) {
+#ifdef __ANDROID__
+        if (tool && setpgid(0, 0) < 0) _exit(127);
+#endif
         int out = -1;
         if (capture) out = fds[1];
         else if (!log.empty()) out = open(log.c_str(), O_WRONLY | O_CREAT | O_APPEND, 0644);
@@ -475,6 +480,10 @@ bool Spawn(const std::vector<std::string>& argv, const fs::path& cwd, bool captu
         _exit(127);
     }
     if (capture) close(fds[1]);
+#ifdef __ANDROID__
+    if (tool) setpgid(pid, pid);
+    child.group = tool;
+#endif
     child.pid = pid;
     child.out = capture ? fds[0] : -1;
     return true;
@@ -538,6 +547,10 @@ void Kill(Child& c) {
 #ifdef _WIN32
     if (c.process) TerminateProcess(c.process, 1);
 #else
+#ifdef __ANDROID__
+    if (c.pid > 0 && c.group) kill(-c.pid, SIGTERM);
+    else
+#endif
     if (c.pid > 0) kill(c.pid, SIGTERM);
 #endif
 }
@@ -648,6 +661,9 @@ struct State {
     std::string saves_detail, saves_note;
     std::thread saves_worker;     // the search
 #ifdef __ANDROID__
+    bool importing_game = false;
+    bool import_finished = false;
+    std::string import_path, import_error;
     // the game's GPU driver (the GPU driver section below)
     bool gpu_driver_option = false;       // an Adreno GPU: the choice is offered
     std::vector<std::pair<std::string, std::string>> gpu_drivers;   // installed: folder name, name shown
@@ -728,7 +744,7 @@ void Status(const std::string& note, float progress = -1.f) {
 }
 
 // The game file's problems (none: "")
-std::string CheckGame(const std::string& path) {
+std::string InspectGame(const std::string& path, int& detected_release) {
     if (path.empty()) return {};
     std::error_code e;
     const fs::path p = FromUtf8(path);
@@ -749,8 +765,15 @@ std::string CheckGame(const std::string& path) {
         return "This is another 3DS game, or another release of it: A Link Between Screens takes The Legend of Zelda: A Link Between Worlds "
                "(USA or Europe).";
     if (!plain) return "This game file is encrypted: decrypt it first (the readme says how).";
-    g_release = release;   // (the native code must be built from this release: CheckCode)
+    detected_release = release;
     return {};
+}
+
+std::string CheckGame(const std::string& path) {
+    int detected = g_release;
+    std::string error = InspectGame(path, detected);
+    if (error.empty()) g_release = static_cast<decltype(g_release)>(detected);
+    return error;
 }
 
 // A compressed game file (.zcci, .zcxi: Azahar's Z3DS) for the recompiler, which reads the image itself and has no
@@ -1068,7 +1091,7 @@ void AskPlace() {
     const bool sd = OnSd();
     {
         std::scoped_lock lock{S.lock};
-        if (S.playing || S.place == Snapshot::Place::Moving || (!sd && S.place_sd.empty())) return;
+        if (S.building || S.importing_game || S.playing || S.place == Snapshot::Place::Moving || (!sd && S.place_sd.empty())) return;
     }
     const UserMove::Size size = UserMove::Measure(S.root);
     std::scoped_lock lock{S.lock};
@@ -1093,7 +1116,7 @@ void MovePlace() {
     fs::path to;
     {
         std::scoped_lock lock{S.lock};
-        if (S.playing || S.place != Snapshot::Place::Confirm) return;
+        if (S.building || S.importing_game || S.playing || S.place != Snapshot::Place::Confirm) return;
         to = OnSd() ? FromUtf8(albw_android_phone_root()) : FromUtf8(S.place_sd);
         S.place = Snapshot::Place::Moving;
         S.place_progress = 0.f;
@@ -1232,6 +1255,18 @@ std::string Fail(const std::string& why) {
 // downloads the kit if needed, then runs build_module.py; "" when it succeeded, else what failed. `android`: the
 // Android app's native code (--target android-arm64, into user/albw/recomp-android/), the PC's own left as it is.
 std::string Build(const std::string& game, bool android) {
+#ifdef __ANDROID__
+    Status("Preparing the on-device build tools");
+    char kit_path[4096] = {};
+    if (!albw_android_prepare_recompiler(kit_path, sizeof kit_path))
+        return Fail("Could not unpack the compiler tools. Check free space and launcher.log.");
+    const fs::path kit = FromUtf8(kit_path);
+    const fs::path native = FromUtf8(albw_android_native_libs());
+    const fs::path scripts = kit / "tools/albw/recomp/build_module.py";
+    if (!native.is_absolute()) return Fail("The installed Android compiler directory is unavailable.");
+    std::error_code e;
+    fs::create_directories(KitFolder(), e);  // RunTool's working directory
+#else
     const fs::path scripts = Scripts();
     if (scripts.empty()) return Fail("The recompiler is missing from this installation (the recomp folder).");
     std::error_code e;
@@ -1307,6 +1342,7 @@ std::string Build(const std::string& game, bool android) {
         WriteText(KitFolder() / "kit.json", "{\n \"kit\": " + std::to_string(KitVersion) + ",\n \"python\": \"" + JsonEscape(python) + "\"\n}\n");
         fs::remove_all(downloads, e);
     }
+#endif
     if (Canceled()) return "Canceled.";
     Status("Starting the recompiler");
     std::string dump = game;   // a compressed game file: the start of its image, decompressed (WriteImageStart)
@@ -1328,8 +1364,21 @@ std::string Build(const std::string& game, bool android) {
     } remove_after{image_start};
     unsigned jobs = std::max(1u, std::thread::hardware_concurrency());
     if (const char* j = std::getenv("ALBW_BUILD_JOBS"); j && std::atoi(j) > 0) jobs = static_cast<unsigned>(std::atoi(j));
+#ifdef __ANDROID__
+    // Only the child gets these paths. Executables come from the APK's nativeLibraryDir.
+    // Android env treats an absolute command containing an installation token like "abc==" as an assignment.
+    // Resolve the executable by its basename in the installed APK instead.
+    std::vector<std::string> args{"/system/bin/env", "PATH=" + Utf8(native) + ":/system/bin",
+                                  "LD_LIBRARY_PATH=" + Utf8(native), "PYTHONHOME=" + Utf8(kit / "python"),
+                                  "LIBCAPSTONE_PATH=" + Utf8(native), "ALBW_NATIVE_TOOLS=" + Utf8(native),
+                                  "ZIG_LIB_DIR=" + Utf8(kit / "zig/lib"), "TMPDIR=" + Utf8(kit),
+                                  "libalbs_python.so", "-s", "-P", "-B", Utf8(scripts), "--dump", dump, "--user", Utf8(S.user),
+                                  "--kit", Utf8(kit), "--jobs", "1", "--port-version", ALBW_NATIVE_VERSION};
+    android = true;
+#else
     std::vector<std::string> args{python, "-I", "-B", Utf8(scripts), "--dump", dump, "--user", Utf8(S.user), "--kit",
                                   Utf8(KitFolder()), "--jobs", std::to_string(jobs), "--port-version", ALBW_NATIVE_VERSION};
+#endif
     if (android) {
         args.push_back("--target");
         args.push_back("android-arm64");
@@ -1364,12 +1413,12 @@ std::string Build(const std::string& game, bool android) {
 }
 
 void StartBuild(bool android) {
-#ifdef __ANDROID__
-    return;   // built on a PC (Build for Android there)
-#endif
     std::string game;
     {
         std::scoped_lock lock{S.lock};
+#ifdef __ANDROID__
+        if (S.importing_game || S.place == Snapshot::Place::Moving) return;
+#endif
         if (S.building || S.game.empty() || !S.game_note.empty() || S.update == Snapshot::Update::Working) return;
         S.building = true;
         S.cancel = false;
@@ -1421,7 +1470,7 @@ bool CanBrowse() {
 #if defined(_WIN32) || defined(__APPLE__)
     return true;
 #elif defined(__ANDROID__)
-    return false;   // the game file is found in the user folder (FindGame)
+    return true;   // Android Storage Access Framework
 #else
     return std::system("command -v zenity >/dev/null 2>&1 || command -v kdialog >/dev/null 2>&1") == 0;
 #endif
@@ -3492,7 +3541,7 @@ void Publish() {
         s.updates_by_recomplauncher = UnderRecompLauncher();
         s.direct = S.direct;
 #ifdef __ANDROID__
-        s.can_build = false;   // built on a PC (its Build for Android)
+        s.can_build = true;
         s.gpu_driver_option = S.gpu_driver_option;
         s.gpu_drivers = S.gpu_drivers;
         s.gpu_driver = S.gpu_driver;
@@ -3505,7 +3554,7 @@ void Publish() {
         s.place_note = S.place_note;
         s.place_bad = S.place_bad;
         s.place_progress = S.place_progress;
-        if (S.place == Snapshot::Place::Moving) s.can_play = false;
+        if (S.importing_game || S.place == Snapshot::Place::Moving) s.can_play = false;
 #else
         s.android_build = true;
         s.android_note = S.android_note;
@@ -3658,7 +3707,7 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
             ready = !S.game.empty() && S.game_note.empty() && S.code == Code::Ready && !S.building && !S.playing &&
                     S.update != Snapshot::Update::Working;
 #ifdef __ANDROID__
-            ready = ready && S.place != Snapshot::Place::Moving;
+            ready = ready && !S.importing_game && S.place != Snapshot::Place::Moving;
 #endif
         }
         if (ready) {
@@ -3676,6 +3725,14 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
     case Kind::LauncherBuildAndroid: StartBuild(true); break;
     case Kind::LauncherCancel: CancelBuild(); break;
     case Kind::LauncherBrowse: {
+#ifdef __ANDROID__
+        {
+            std::scoped_lock lock{S.lock};
+            if (S.building || S.importing_game || S.place == Snapshot::Place::Moving) break;
+            S.importing_game = true;
+        }
+        albw_android_pick_game(Utf8(S.user / "game").c_str());
+#else
         std::string current;
         {
             std::scoped_lock lock{S.lock};
@@ -3683,9 +3740,18 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
         }
         const std::string chosen = Browse(current);
         if (!chosen.empty()) SetGame(chosen);
+#endif
         break;
     }
-    case Kind::LauncherGame: SetGame(text ? text : ""); break;
+    case Kind::LauncherGame:
+#ifdef __ANDROID__
+        {
+            std::scoped_lock lock{S.lock};
+            if (S.building || S.importing_game || S.place == Snapshot::Place::Moving) break;
+        }
+#endif
+        SetGame(text ? text : "");
+        break;
     case Kind::LauncherFolder: OpenFolder(S.user); break;
     case Kind::LauncherImportSaves: ChooseSaves(); break;
     case Kind::LauncherImportConfirm: ConfirmSaves(); break;
@@ -3779,6 +3845,27 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
 }
 
 #ifdef __ANDROID__
+extern "C" JNIEXPORT jstring JNICALL Java_io_github_gminustwo_albw_AndroidRecompiler_validateGame(
+        JNIEnv* env, jclass, jstring path) {
+    const char* chars = env->GetStringUTFChars(path, nullptr);
+    if (!chars) return nullptr;
+    int release = 0;
+    const auto error = InspectGame(chars, release);
+    env->ReleaseStringUTFChars(path, chars);
+    return env->NewStringUTF(error.c_str());
+}
+
+extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_gameImported(
+        JNIEnv* env, jclass, jstring path, jstring error) {
+    std::scoped_lock lock{S.lock};
+    for (auto pair : {std::pair{path, &S.import_path}, std::pair{error, &S.import_error}}) {
+        const char* chars = env->GetStringUTFChars(pair.first, nullptr);
+        pair.second->assign(chars ? chars : "");
+        if (chars) env->ReleaseStringUTFChars(pair.first, chars);
+    }
+    S.import_finished = true;
+}
+
 // AlbwActivity, on a thread of its own after the file picker: the GPU driver package unpacked into files/gpu_drivers/<id>
 // (id empty: not installed, `note` says why, or nothing when the picker was closed). The launcher's thread applies it.
 extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_gpuDriverInstalled(JNIEnv* env, jclass,
@@ -3866,7 +3953,7 @@ void ReadGame() {
     S.game = game;
     S.game_note = CheckGame(S.game);
 #ifdef __ANDROID__
-    if (S.game.empty()) S.game_note = "Copy your game file (a decrypted .3ds, .cci, .cxi or .zcci) into the user folder below.";
+    if (S.game.empty()) S.game_note = "Choose your decrypted .3ds, .cci, .cxi or .zcci with Browse...";
 #endif
 }
 
@@ -3969,6 +4056,27 @@ int Launcher() {
         if (const auto now = std::chrono::steady_clock::now(); now - code_checked >= std::chrono::seconds(2)) {
             code_checked = now;
             CheckCode();
+        }
+        std::string imported;
+        {
+            std::scoped_lock lock{S.lock};
+            if (S.import_finished) {
+                imported.swap(S.import_path);
+                S.importing_game = S.import_finished = false;
+                S.dirty = true;
+                if (!S.import_error.empty()) {
+                    Log("ROM import: " + S.import_error + "\n");
+                }
+            }
+        }
+        if (!imported.empty()) {
+            SetGame(imported);
+            bool needs_build;
+            {
+                std::scoped_lock lock{S.lock};
+                needs_build = S.code != Code::Ready;
+            }
+            if (needs_build) StartBuild(false);
         }
         ApplyInstalled();   // a GPU driver AlbwActivity unpacked
 #endif

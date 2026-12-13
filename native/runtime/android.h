@@ -32,6 +32,8 @@ const char *albw_android_native_libs(void);
 /* The system's file picker for a GPU driver package (.zip); AlbwActivity unpacks the one chosen and tells the launcher
    (albw_gpu_driver_installed, launcher.cpp) */
 void albw_android_pick_gpu_driver(void);
+void albw_android_pick_game(const char *folder);
+int albw_android_prepare_recompiler(char *out, size_t size);
 /* A page in the system's browser (the launcher's Discord button, the bug reports' sign-in page and issue) */
 void albw_android_open_url(const char *url);
 /* An HTTPS request for the launcher's bug reports (AlbwActivity.httpRequest, on the calling thread): `headers` one a

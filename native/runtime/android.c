@@ -218,6 +218,43 @@ void albw_android_pick_gpu_driver(void) {
     (*env)->DeleteLocalRef(env, activity);
 }
 
+void albw_android_pick_game(const char *folder) {
+    JNIEnv *env = SDL_AndroidGetJNIEnv();
+    jobject activity = SDL_AndroidGetActivity();
+    if (!env || !activity) return;
+    jclass cls = (*env)->GetObjectClass(env, activity);
+    jmethodID pick = (*env)->GetMethodID(env, cls, "pickGame", "(Ljava/lang/String;)V");
+    jstring path = (*env)->NewStringUTF(env, folder);
+    if (pick && path) (*env)->CallVoidMethod(env, activity, pick, path);
+    jni_failed(env);
+    if (path) (*env)->DeleteLocalRef(env, path);
+    (*env)->DeleteLocalRef(env, cls);
+    (*env)->DeleteLocalRef(env, activity);
+}
+
+int albw_android_prepare_recompiler(char *out, size_t size) {
+    JNIEnv *env = SDL_AndroidGetJNIEnv();
+    jobject activity = SDL_AndroidGetActivity();
+    if (!env || !activity) return 0;
+    jclass cls = (*env)->GetObjectClass(env, activity);
+    jmethodID prepare = (*env)->GetMethodID(env, cls, "prepareRecompiler", "()Ljava/lang/String;");
+    jstring path = prepare ? (*env)->CallObjectMethod(env, activity, prepare) : NULL;
+    if (jni_failed(env)) path = NULL;
+    int ok = 0;
+    if (path) {
+        const char *s = (*env)->GetStringUTFChars(env, path, NULL);
+        if (s) {
+            ok = strlen(s) < size && *s;
+            if (ok) snprintf(out, size, "%s", s);
+            (*env)->ReleaseStringUTFChars(env, path, s);
+        }
+        (*env)->DeleteLocalRef(env, path);
+    }
+    (*env)->DeleteLocalRef(env, cls);
+    (*env)->DeleteLocalRef(env, activity);
+    return ok;
+}
+
 void albw_android_open_url(const char *url) {
     JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
     jobject activity = (jobject)SDL_AndroidGetActivity();

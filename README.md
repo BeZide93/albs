@@ -95,6 +95,17 @@ English, French or Spanish: the launcher's **Language** (GAME tab). Both read th
 a file from one continues in the other; save states load only into the release that made them.
 The Japanese release is not supported yet: the launcher says so when it sees it.
 
+### Android setup
+
+Install the ARM64 APK and open **Game → Browse**. Choose your own decrypted USA or European game
+image. The launcher copies the image into its game folder and builds the matching native code
+on the device. Keep the app open during this first build. When **Native code** shows **Ready**,
+press **Play**. The build can be cancelled and retried. A previously imported desktop-built module
+for the same release can also be used.
+
+For debug APKs, open **Actions → Android debug APK**, select a successful push and download
+the **albs-android-arm64-debug** artifact. Unzip it to get the APK.
+
 ## Controls
 
 | Action | Controller | Keyboard |
@@ -248,7 +259,9 @@ LINUXDEPLOY=<linuxdeploy AppImage> bash tools/package/appimage.sh build   # -> d
 
 ### Android
 
-The Android SDK with NDK 27.3.13750724, and JDK 17 or newer:
+The Android SDK with NDK 27.3.13750724 and CMake 3.31.6, JDK 17 or newer, and Python 3.12+
+(`-Palbw.python=<executable>` to override `python3`). Gradle prepares the on-device compiler
+from pinned Python, Zig and Capstone archives. The first APK build needs internet access:
 
 ```sh
 cd native/android

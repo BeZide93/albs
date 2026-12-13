@@ -2,8 +2,7 @@
 //   native/android> gradlew assembleRelease -Palbw.sdl2=<SDL2 source> -Palbw.zstd=<zstd source> -Palbw.png=<libpng source>
 // The program (native/CMakeLists.txt) is libmain.so, run by SDL's activity (AlbwActivity), with libSDL2.so and
 // libshaderc_shared.so (the vertex shader compiler, from the NDK's own shaderc: buildShaderc below). Nothing of
-// the game is in it: the native code is built on a PC from the player's dump (Build for Android in alinkbetweenscreens's
-// launcher there) and copied into the app's user folder with the game file.
+// the game is in it: the Android launcher can compile a player's own dump with the APK's offline ARM64 tools.
 plugins {
     id("com.android.application")
 }
@@ -11,7 +10,7 @@ plugins {
 // alinkbetweenscreens's version, as the PC builds have it (native/CMakeLists.txt)
 val albwVersion: String = Regex("""set\(ALBW_NATIVE_VERSION "([^"]+)"\)""")
     .find(rootProject.file("../CMakeLists.txt").readText())?.groupValues?.get(1) ?: error("no ALBW_NATIVE_VERSION")
-val albwVersionCode: Int = albwVersion.split(".").map { it.toIntOrNull() ?: 0 }.let {
+val albwVersionCode: Int = albwVersion.split(".").map { it.takeWhile(Char::isDigit).toInt() }.let {
     it.getOrElse(0) { 0 } * 10000 + it.getOrElse(1) { 0 } * 100 + it.getOrElse(2) { 0 }
 }
 
@@ -126,6 +125,30 @@ val buildShaderc = tasks.register<Exec>("buildShaderc") {
 }
 android.sourceSets.named("main") { jniLibs.srcDir(File(shadercOut, "libs")) }
 tasks.named("preBuild") { dependsOn(buildShaderc) }
+
+// The compiler executables are installed read-only by Android. Its headers, Python standard
+// library and the existing recompiler sources are unpacked privately on the first build.
+val kitOutput = layout.buildDirectory.dir("recompiler")
+val repo = rootProject.file("../..")
+val kitSources = repo.resolve("tools/albw/recomp/bundle_files.txt")
+val prepareRecompiler = tasks.register<Exec>("prepareRecompiler") {
+    val script = rootProject.file("prepare_recompiler.py")
+    val ndk = androidComponents.sdkComponents.ndkDirectory
+    inputs.files(script, kitSources)
+    inputs.files(kitSources.readLines().filter { it.isNotBlank() && !it.startsWith("#") }.map { repo.resolve(it) })
+    inputs.property("ndkVersion", android.ndkVersion)
+    outputs.dirs(kitOutput.map { it.dir("jniLibs") }, kitOutput.map { it.dir("assets") })
+    doFirst {
+        commandLine(project.findProperty("albw.python") ?: "python3", script.absolutePath,
+            "--ndk", ndk.get().asFile.absolutePath, "--output", kitOutput.get().asFile.absolutePath,
+            "--cache", File(gradle.gradleUserHomeDir, "caches/albs-recompiler").absolutePath)
+    }
+}
+android.sourceSets.named("main") {
+    assets.srcDir(kitOutput.map { it.dir("assets") })
+    jniLibs.srcDir(kitOutput.map { it.dir("jniLibs") })
+}
+tasks.named("preBuild") { dependsOn(prepareRecompiler) }
 
 // alinkbetweenscreens-<version>-android-arm64.apk, as the release names it
 android.applicationVariants.configureEach {

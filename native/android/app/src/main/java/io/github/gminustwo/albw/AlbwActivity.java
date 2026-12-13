@@ -18,6 +18,8 @@ import org.libsdl.app.SDLActivity;
 public class AlbwActivity extends SDLActivity {
     static final String EXTRA_ARGS = "io.github.gminustwo.albw.ARGS";
     static final int PICK_GPU_DRIVER = 1;
+    private static final int PICK_GAME = 2;
+    private File gameFolder;
     private BottomDisplay bottom;   // the 3DS's bottom screen on a second display (BottomDisplay)
 
     @Override
@@ -80,8 +82,52 @@ public class AlbwActivity extends SDLActivity {
         });
     }
 
+    public String prepareRecompiler() throws java.io.IOException {
+        return AndroidRecompiler.unpack(this).getAbsolutePath();
+    }
+
+    static native void gameImported(String path, String error);
+
+    public void pickGame(String folder) {
+        gameFolder = new File(folder);
+        runOnUiThread(() -> {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+            try {
+                startActivityForResult(intent, PICK_GAME);
+            } catch (ActivityNotFoundException e) {
+                gameImported("", "No document picker is available.");
+            }
+        });
+    }
+
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
+        if (request == PICK_GAME) {
+            Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
+            if (uri == null || gameFolder == null) {
+                gameImported("", "");
+                return;
+            }
+            File folder = gameFolder;
+            android.app.ProgressDialog progress = android.app.ProgressDialog.show(this,
+                    "Import game", "Copying the selected dump…", true, false);
+            new Thread(() -> {
+                try {
+                    gameImported(AndroidRecompiler.importGame(this, uri, folder).getAbsolutePath(), "");
+                } catch (java.io.IOException | RuntimeException e) {
+                    String error = "Import failed: " + e.getMessage();
+                    gameImported("", error);
+                    runOnUiThread(() -> {
+                        if (!isDestroyed()) new android.app.AlertDialog.Builder(this).setMessage(error)
+                                .setPositiveButton(android.R.string.ok, null).show();
+                    });
+                } finally {
+                    runOnUiThread(() -> { if (!isDestroyed()) progress.dismiss(); });
+                }
+            }, "albs-import").start();
+            return;
+        }
         if (request != PICK_GPU_DRIVER) {
             super.onActivityResult(request, result, data);
             return;
