@@ -192,13 +192,13 @@ REPO = HERE.parents[2]
 TICKS_COMMAND = ['g++']
 
 
-def instruction_ticks(an, work_dir):
+def instruction_ticks(an, work_dir, executable=None):
     """Cycle cost of every instruction from the emulator's ARM11 timing model (ticks.cpp), so
     the recompiled code advances emulated time exactly like the JIT."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    exe = work_dir / 'ticks.exe'
+    exe = executable or (work_dir / 'ticks.exe')
     sources = [HERE / 'ticks.cpp', REPO / 'src/core/arm/dynarmic/arm_tick_counts.cpp']
-    if not exe.exists() or any(src.stat().st_mtime > exe.stat().st_mtime for src in sources):
+    if executable is None and (not exe.exists() or any(src.stat().st_mtime > exe.stat().st_mtime for src in sources)):
         subprocess.run(TICKS_COMMAND + ['-std=c++20', '-O1', '-I', str(REPO / 'src'), '-o', str(exe)] +
                        [str(src) for src in sources], check=True,
                        creationflags=0x08000000 if sys.platform == 'win32' else 0)

@@ -281,6 +281,8 @@ class Compiler:
 
 
 def kit_zig(kit):
+    if sys.platform == 'android':
+        return pathlib.Path(os.environ['ALBW_NATIVE_TOOLS']) / 'libalbs_zig.so'
     if not kit:
         return None
     path = pathlib.Path(kit) / 'zig' / ('zig.exe' if WINDOWS else 'zig')
@@ -334,7 +336,8 @@ def generate_code(work, code, exheader, layout, extras, compiler):
     an.run()
     log('Building the timing table...')
     generate.TICKS_COMMAND = compiler.ticks_command()
-    an.ticks = generate.instruction_ticks(an, work / 'ticks')
+    ticks = pathlib.Path(os.environ['ALBW_NATIVE_TOOLS']) / 'libalbs_ticks.so' if sys.platform == 'android' else None
+    an.ticks = generate.instruction_ticks(an, work / 'ticks', ticks)
     an.patchable = generate.patchable_instructions(an)
     log('Translating...')
     regions = generate.all_regions(an)
