@@ -1263,7 +1263,7 @@ std::string Build(const std::string& game, bool android) {
     const fs::path kit = FromUtf8(kit_path);
     const fs::path native = FromUtf8(albw_android_native_libs());
     const fs::path scripts = kit / "tools/albw/recomp/build_module.py";
-    const std::string python = Utf8(native / "libalbs_python.so");
+    if (!native.is_absolute()) return Fail("The installed Android compiler directory is unavailable.");
     std::error_code e;
     fs::create_directories(KitFolder(), e);  // RunTool's working directory
 #else
@@ -1366,10 +1366,13 @@ std::string Build(const std::string& game, bool android) {
     if (const char* j = std::getenv("ALBW_BUILD_JOBS"); j && std::atoi(j) > 0) jobs = static_cast<unsigned>(std::atoi(j));
 #ifdef __ANDROID__
     // Only the child gets these paths. Executables come from the APK's nativeLibraryDir.
-    std::vector<std::string> args{"/system/bin/env", "LD_LIBRARY_PATH=" + Utf8(native), "PYTHONHOME=" + Utf8(kit / "python"),
+    // Android env treats an absolute command containing an installation token like "abc==" as an assignment.
+    // Resolve the executable by its basename in the installed APK instead.
+    std::vector<std::string> args{"/system/bin/env", "PATH=" + Utf8(native) + ":/system/bin",
+                                  "LD_LIBRARY_PATH=" + Utf8(native), "PYTHONHOME=" + Utf8(kit / "python"),
                                   "LIBCAPSTONE_PATH=" + Utf8(native), "ALBW_NATIVE_TOOLS=" + Utf8(native),
                                   "ZIG_LIB_DIR=" + Utf8(kit / "zig/lib"), "TMPDIR=" + Utf8(kit),
-                                  python, "-s", "-P", "-B", Utf8(scripts), "--dump", dump, "--user", Utf8(S.user),
+                                  "libalbs_python.so", "-s", "-P", "-B", Utf8(scripts), "--dump", dump, "--user", Utf8(S.user),
                                   "--kit", Utf8(kit), "--jobs", "1", "--port-version", ALBW_NATIVE_VERSION};
     android = true;
 #else
