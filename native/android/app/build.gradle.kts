@@ -10,7 +10,7 @@ plugins {
 // alinkbetweenscreens's version, as the PC builds have it (native/CMakeLists.txt)
 val albwVersion: String = Regex("""set\(ALBW_NATIVE_VERSION "([^"]+)"\)""")
     .find(rootProject.file("../CMakeLists.txt").readText())?.groupValues?.get(1) ?: error("no ALBW_NATIVE_VERSION")
-val albwVersionCode: Int = albwVersion.split(".").map { it.toIntOrNull() ?: 0 }.let {
+val albwVersionCode: Int = albwVersion.split(".").map { it.takeWhile(Char::isDigit).toInt() }.let {
     it.getOrElse(0) { 0 } * 10000 + it.getOrElse(1) { 0 } * 100 + it.getOrElse(2) { 0 }
 }
 
