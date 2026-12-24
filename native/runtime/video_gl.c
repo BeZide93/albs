@@ -314,6 +314,26 @@ void vgl_swap_interval(int interval) {
     if (ctx && SDL_GL_SetSwapInterval(interval) && interval) fprintf(stderr, "video: OpenGL swap interval %d: %s\n", interval, SDL_GetError());
 }
 
+/* PWR_GL_SHOT_MENU=1 (tests on a PC): the menu and counters drawn into a texture PWR_GL_SHOT reads, over the game's picture
+   (a window nobody sees reads back black) */
+static GLuint shot_menu_fb(int w, int h, GLuint picture) {
+    static int on = -1; static GLuint fb, tex, from; static int tw, th;
+    if (on < 0) on = getenv("PWR_GL_SHOT_MENU") != NULL;
+    if (!on) return 0;
+    if (!fb) { glGenFramebuffers(1, &fb); glGenFramebuffers(1, &from); glGenTextures(1, &tex); }
+    if (tw != w || th != h) {
+        glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); tw = w; th = h;
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, fb); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+    glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT);
+    if (picture) {
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, from); glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, picture, 0);
+        glBlitFramebuffer(0, 0, w, h, 0, h, w, 0, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, fb); glViewport(0, 0, w, h);
+    return fb;
+}
 void vgl_frame(const VglFrame *f) {
     const float W = (float)f->w, H = (float)f->h;
     if (f->w < 1 || f->h < 1) return;
@@ -379,16 +399,17 @@ void vgl_frame(const VglFrame *f) {
     glBlitFramebuffer(0, 0, f->w, f->h, 0, f->h, f->w, 0, GL_COLOR_BUFFER_BIT, GL_NEAREST);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glViewport(0, 0, f->w, f->h);
+    const GLuint test_fb = shot_menu_fb(f->w, f->h, target.id);   /* (0 but in a test) */
     albw_overlay_gl_draw((uint32_t)f->w, (uint32_t)f->h);
     {   /* PWR_GL_SHOT=<s>,<s>,...: the window's picture at those seconds from the first frame, as user/gl-shot-<s>.ppm (tests) */
         static const char *at; static int state = -1; static Uint64 t0;
         if (state < 0) { at = getenv("PWR_GL_SHOT"); state = at && *at; t0 = SDL_GetPerformanceCounter(); }
         if (state && at && (double)(SDL_GetPerformanceCounter() - t0) / (double)SDL_GetPerformanceFrequency() >= atof(at)) {
             uint8_t *px = malloc((size_t)f->w * (size_t)f->h * 4);
-            char name[64]; snprintf(name, sizeof name, "user/gl-shot-%d.ppm", atoi(at));
+            char name[64]; snprintf(name, sizeof name, "user/gl-shot-%.*s.ppm", (int)strcspn(at, ","), at);   /* (20,20.01,20.02: frames in a row) */
             if (px) {
-                glPixelStorei(GL_PACK_ALIGNMENT, 4); glReadBuffer(GL_BACK);
-                if (target.id && !albw_overlay_launcher_mode() && getenv("PWR_GL_SHOT_TARGET")) {   /* before the menu and counters: a window nobody sees reads back black (tests on a PC) */
+                glPixelStorei(GL_PACK_ALIGNMENT, 4); glReadBuffer(test_fb ? GL_COLOR_ATTACHMENT0 : GL_BACK);
+                if (!test_fb && target.id && !albw_overlay_launcher_mode() && getenv("PWR_GL_SHOT_TARGET")) {   /* before the menu and counters: a window nobody sees reads back black (tests on a PC) */
                     glBindFramebuffer(GL_FRAMEBUFFER, fbo_read);
                     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, target.id, 0);
                     glReadBuffer(GL_COLOR_ATTACHMENT0);

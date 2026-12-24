@@ -309,6 +309,13 @@ void albw_nx_clocks_restore(void) {
     if (g_gpu_was) clock_set(PcvModuleId_GPU, PcvModule_GPU, g_gpu_was);
 }
 
+const void *albw_nx_font(size_t *size) {
+    static PlFontData font; static int state;   /* (pl stays open: closing it takes the font's memory away) */
+    if (!state) state = R_SUCCEEDED(plInitialize(PlServiceType_User)) && R_SUCCEEDED(plGetSharedFontByType(&font, PlSharedFontType_Standard)) && font.size ? 1 : -1;
+    if (size) *size = state > 0 ? font.size : 0;
+    return state > 0 ? font.address : NULL;
+}
+
 void albw_nx_game_end(void) {
     fflush(NULL);
     albw_nx_clocks_restore();

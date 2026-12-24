@@ -11,6 +11,7 @@
 
 #include <array>
 #include <atomic>
+#include <cstdlib>
 #include <deque>
 #include <functional>
 #include <mutex>
@@ -504,6 +505,16 @@ struct OverlayAction {
     std::string text{};
 };
 
+/// The Switch's menu is wider: its screen is seen from closer. PWR_SWITCH_MENU=1 shows it in a PC's build (tests).
+inline bool SwitchMenu() {
+#ifdef __SWITCH__
+    return true;
+#else
+    static const bool test = std::getenv("PWR_SWITCH_MENU") != nullptr;
+    return test;
+#endif
+}
+
 class Overlay final : public OverlayHook::Interface {
 public:
     Overlay();
@@ -611,6 +622,9 @@ private:
     void DrawNamePrompt(float scale, bool appearing);
     void DrawHint(float scale, float width, float height);
     void DrawFps(const PlayerSettings& p, float scale, float width, float height);
+    /// The fonts made at `size` pixels; made again at another size once the text has stayed at it for a moment
+    void LoadFonts(float size);
+    void FitFonts(float size);
     /// One frame of the menu up to ImGui::Render, after the backend's `new_frame`; the backend then draws it.
     void BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_frame)());
     void PlayerChanged(bool layout);
@@ -640,7 +654,10 @@ private:
     ImGuiContext* context{};
     bool backend_ready = false;
     bool opengl = false; ///< The backend is OpenGL's (InitOpenGL), not Vulkan's
-    float font_size = 32.f;
+    float font_size = 32.f;          ///< What the fonts are made at now (LoadFonts)
+    float font_wanted = 0.f;         ///< FitFonts: the size last asked for, for so many frames
+    int font_steady = 0;
+    bool fonts_fitted = false;
     double previous_time = 0.0;
     int tab = 0;
     int requested_tab = -1;
