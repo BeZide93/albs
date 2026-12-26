@@ -268,8 +268,10 @@ The settings menu (F1, Back + Start) has these tabs:
 
 ## Saves
 
-Saves are in `user/native-save/savedata/` (the game's own files: `SaveCommon.bin` and
-`Save_0.bin` to `Save_2.bin`). **Import saves...** in the launcher brings them from a 3DS
+Saves are in `user/native-save/albs/savedata/` (the game's own files: `SaveCommon.bin` and
+`Save_0.bin` to `Save_2.bin`). Up to 0.1.3 they were in `user/native-save/savedata`, which the other 3DS ports use too when
+they are in the same folder; they are copied to the new place on the first start, and the old copy stays.
+**Import saves...** in the launcher brings them from a 3DS
 backup (Checkpoint, JKSM), a 3DS emulator's folder (Azahar, Citra, Lime3DS) or
 [albw-native](https://github.com/spacestate1/albw-native)'s; the saves it replaces go to
 `user/albw/save-backups/` first. When albw-native has saves on the PC (in

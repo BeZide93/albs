@@ -1682,7 +1682,7 @@ void OpenFolder(const fs::path& dir) {
 // Save_1.bin, Save_2.bin (its three files), kept as they are everywhere: Azahar, Citra and Lime3DS in
 // sdmc/Nintendo 3DS/<0...>/<0...>/title/00040000/000ec300/data/00000001/ (beside a 00000001.metadata, the archive's
 // format, which is not needed here), Checkpoint and JKSM in their backups' folders, and the game here in
-// <user>/native-save/savedata/ (fs.c, $PWR_SAVE_DIR). albw-native (another PC port, github.com/spacestate1/albw-native)
+// <user>/native-save/albs/savedata/ (fs.c, $PWR_SAVE_DIR). albw-native (another PC port, github.com/spacestate1/albw-native)
 // keeps them in ~/.local/share/albw-port/save/savedata/, on Windows too (AlbwNativeSaves: Import from albw-native, no
 // folder to choose, #46). Import saves... looks under the folder the player chooses for one
 // holding those files, 12 folders deep at most (a worker thread), and offers the first: this game's title folder
@@ -1703,7 +1703,7 @@ struct FoundSave {
 fs::path SaveFolder() {   // where the game keeps its saves, from the same working folder (main.c, fs.c)
     const char* dir = std::getenv("PWR_SAVE_DIR");
     std::error_code e;
-    return fs::absolute((dir && *dir ? FromUtf8(dir) : fs::path("user") / "native-save") / "savedata", e);
+    return fs::absolute((dir && *dir ? FromUtf8(dir) : fs::path(albw_save_default())) / "savedata", e);
 }
 
 // A path to compare: whole, with the system's separators (and in lower case on Windows), no separator at the end
@@ -1759,7 +1759,7 @@ FoundSave SaveAt(const fs::path& folder) {
 // cannot take long): this game's title first, then saves in use before backups, then the newest. Never the saves here.
 std::vector<FoundSave> FindSaves(const fs::path& start) {
     constexpr int MaxFolders = 20000, MaxDepth = 12;
-    const fs::path own = SaveFolder().parent_path();   // native-save: the saves here, and an import's leftovers there
+    const fs::path own = SaveFolder().parent_path();   // native-save/albs: the saves here, and an import's leftovers there
     std::vector<FoundSave> found;
     const auto add = [&](FoundSave save) {
         if (Inside(save.folder, own)) return;
@@ -1856,7 +1856,7 @@ std::vector<FoundSave> SavesFor(const fs::path& start, fs::path& around) {
 std::string ActiveSeed();
 void CopyToCoop() {
     const std::string seed = ActiveSeed();
-    const fs::path own = S.root / (seed.empty() ? fs::path("user") / "native-save" : FromUtf8("user/albw/randomizer/saves/" + seed)),
+    const fs::path own = S.root / (seed.empty() ? fs::path(albw_save_default()) : FromUtf8("user/albw/randomizer/saves/" + seed)),
                    coop = seed.empty() ? S.root / "user" / "albw" / "coop" : own / "coop", target = coop / "savedata";
     std::string note;
     std::error_code e;
@@ -3843,7 +3843,7 @@ bool StartGame() {
     };
     const bool sync_was_off = std::getenv("RECOMP_SAVES_OFF") != nullptr;
     if (!seed.empty()) {
-        const std::string own = "user/albw/randomizer/saves/" + seed;   // (as the normal game's user/native-save: from S.root)
+        const std::string own = "user/albw/randomizer/saves/" + seed;   // (as the normal game's user/native-save/albs: from S.root)
         std::error_code e;
         fs::create_directories(S.root / FromUtf8(own + "/states"), e);
         set("PWR_SAVE_DIR", own);
@@ -4315,6 +4315,7 @@ void Setup(bool own_log = true) {
     setenv("PYTHONUNBUFFERED", "1", 1); setenv("PYTHONUTF8", "1", 1); setenv("PYTHONDONTWRITEBYTECODE", "1", 1);
     unsetenv("PYTHONHOME"); unsetenv("PYTHONPATH");
 #endif
+    albw_save_own();   // (the saves of before, into this game's own folder)
 }
 
 #if defined(__ANDROID__) || defined(__SWITCH__)
@@ -4591,6 +4592,67 @@ bool SkipLauncher() {
 #endif
 
 } // namespace
+
+// This game's saves have a folder of their own, native-save/albs. They were in native-save itself, as the other 3DS
+// ports' are: with two of them in one folder (the AppImages with a user/ beside them) both had the same savedata, and a game
+// that finds a save format there that is not its own formats it, which removes every file in it (3DNewLand's #62).
+// The saves of before are copied over once, and stay where they were; until that has worked they are used there.
+extern "C" const char* albw_save_default(void) {
+    std::error_code e;
+    if (!fs::exists("user/native-save/albs", e) && SaveAt("user/native-save/savedata").files > 0) return "user/native-save";
+    return "user/native-save/albs";
+}
+extern "C" void albw_save_own(void) {   // the launcher's start and the game's (from the folder user/ is in)
+    if (const char* dir = std::getenv("PWR_SAVE_DIR"); dir && *dir) return;   // (saves somewhere else: not these)
+    const fs::path shared = fs::path("user") / "native-save", own = shared / "albs", made = shared / "albs.new";
+    std::error_code e;
+    if (fs::exists(own, e) || SaveAt(shared / "savedata").files == 0) return;
+    fs::remove_all(made, e);
+    e.clear();
+    fs::create_directories(made / "savedata", e);
+    for (fs::directory_iterator it(shared / "savedata", e), end; !e && it != end; it.increment(e)) {
+        const std::string name = Lower(Utf8(it->path().filename()));
+        if (!(name == "savecommon.bin" || name == "save_0.bin" || name == "save_1.bin" || name == "save_2.bin")) continue;   // (SaveCommon.bin and Save_0-2.bin; the rest are other games')
+        fs::copy(it->path(), made / "savedata" / it->path().filename(), fs::copy_options::recursive, e);
+        if (e) break;
+    }
+    std::error_code x;
+    for (fs::recursive_directory_iterator it(made / "savedata", x), end; !e && !x && it != end; it.increment(x)) {   // as old as they were
+        std::error_code t;
+        if (!it->is_regular_file(t)) continue;
+        if (const auto when = fs::last_write_time(shared / "savedata" / fs::relative(it->path(), made / "savedata", t), t); !t) fs::last_write_time(it->path(), when, t);
+    }
+    if (!e) {   // the game's own format (fs.c save_format_kept): the one there can be another game's
+        const std::uint32_t format[4] = {512 * 0x200u, 1, 4, 1};
+        std::ofstream out(made / "savedata" / ".format", std::ios::binary);
+        out.write(reinterpret_cast<const char*>(format), sizeof format);
+        out.close();
+        if (!out) e = std::make_error_code(std::errc::io_error);
+    }
+    x.clear();
+    if (!e && fs::is_directory(shared / "extdata", x)) fs::copy(shared / "extdata", made / "extdata", fs::copy_options::recursive, e);
+    if (!e) fs::rename(made, own, e);
+    if (e) {
+        std::fprintf(stderr, "saves: they could not be copied to a folder of this game's own (%s): used where they are, in user/native-save\n", e.message().c_str());
+        fs::remove_all(made, x);
+        return;
+    }
+    std::fprintf(stderr, "saves: copied from user/native-save/savedata to this game's own folder, user/native-save/albs (the old copy stays)\n");
+}
+// The game formats its save, which empties it (fs.c): the files there go to user/albw/save-backups first
+extern "C" void albw_save_backup(const char* savedata) {
+    const fs::path from = FromUtf8(savedata), backups = fs::path("user") / "albw" / "save-backups";
+    if (SaveAt(from).files == 0) return;
+    const std::string stamp = LocalTime(std::time(nullptr), "%Y-%m-%d_%H-%M-%S") + "_formatted";
+    std::error_code e;
+    fs::path to = backups / stamp;
+    for (int n = 2; fs::exists(to, e); ++n) to = backups / (stamp + "_" + std::to_string(n));
+    e.clear();
+    fs::create_directories(to, e);
+    if (!e) fs::copy(from, to / "savedata", fs::copy_options::recursive, e);
+    std::fprintf(stderr, "saves: the game formats its save: the one there %s user/albw/save-backups/%s%s%s\n", e ? "could not be copied to" : "copied to",
+                 Utf8(to.filename()).c_str(), e ? ": " : "", e ? e.message().c_str() : "");
+}
 
 // main.c, when the program is started on its own: the launcher until it is closed (may_skip 0: --launcher, always),
 // or with Skip the launcher on, the game at once as the direct start plays it. 0 when closed normally.

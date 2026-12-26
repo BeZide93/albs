@@ -7,7 +7,7 @@
 //   - the game's process (main.c) waits for that look before the game first reads its save (a direct start, without
 //     the launcher's window, RecompLauncher's Play included, makes its own), sends each save the game writes (fs.c: the
 //     SaveData archive's writes and its format) and the last one at a clean quit. Its menu's Game tab shows the same row.
-// The save is every file under $PWR_SAVE_DIR/savedata (by default user/native-save/savedata: GameData.bin and .format,
+// The save is every file under $PWR_SAVE_DIR/savedata (by default user/native-save/albs/savedata: GameData.bin and .format,
 // the format the game gave it, which it asks for at the start), nothing else of the user folder (extdata is the Mii
 // data). What it did goes in the log as [sync] lines, the home folder hidden.
 #include <cstdio>
@@ -63,7 +63,7 @@ extern "C" int albw_save_sync_start(const char* user_dir, int input_none) {
     std::error_code e;
     const std::string user = Utf8(fs::absolute(FromUtf8(user_dir ? user_dir : "user"), e).lexically_normal());
     const char* dir = std::getenv("PWR_SAVE_DIR");   // (main.c, fs.c, launcher.cpp's SaveFolder: the same folder)
-    const fs::path root = dir && *dir ? FromUtf8(dir) : fs::path("user") / "native-save";
+    const fs::path root = dir && *dir ? FromUtf8(dir) : fs::path(albw_save_default());
     const std::string saves = Utf8(fs::absolute(root / "savedata", e).lexically_normal());
     RecompSavesSetup setup{};
     setup.game = "alinkbetweenscreens";

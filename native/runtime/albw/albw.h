@@ -224,6 +224,11 @@ int albw_samus_beam(int *morph);   /* cheats.cpp: her beam (0 usual, 1 Ice, 2 Gr
 struct CPU;
 int albw_game_hook(struct CPU *c);
 
+/* ---- the saves' folder (launcher.cpp) ---- */
+const char *albw_save_default(void);   /* where the saves are when PWR_SAVE_DIR names no other: this game's own folder in user/native-save */
+void albw_save_own(void);              /* the saves of before copied there, once */
+void albw_save_backup(const char *savedata);   /* the save there copied to user/albw/save-backups, before the game formats it */
+
 /* ---- texture packs (textures.cpp; Azahar's custom textures, as the emulator-based build loads them) ---- */
 int  albw_fps60_option(void);                    /* AlonBorodAHub's 60 FPS patch made a game mod (launcher.cpp): offered */
 int  albw_fps60_installed(void);                 /* its mod folder is there */
