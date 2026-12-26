@@ -58,7 +58,7 @@ Your files
 Everything goes in the user folder ("Open the user folder" on the GAME tab): user\ beside
 albs.exe, user/ beside the AppImage on Linux, ~/Library/Application Support/alinkbetweenscreens
 on a Mac (or a user folder you make beside alinkbetweenscreens.app). It holds your saves
-(native-save/savedata/: SaveCommon.bin and Save_0.bin to Save_2.bin), settings, logs, save states, the native code and its
+(native-save/albs/savedata/: SaveCommon.bin and Save_0.bin to Save_2.bin), settings, logs, save states, the native code and its
 build tools. To bring saves from a 3DS or an emulator, use "Import saves..." and choose the
 folder they are in (a Checkpoint or JKSM backup, or the emulator's folder); your current
 saves are kept in albw/save-backups.

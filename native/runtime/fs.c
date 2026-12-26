@@ -269,6 +269,7 @@ void fs_user_handle(KThread *t, uint32_t *cmd, KObject *s) {
                        the save data emptied, its format kept for GetFormatInfo */
         if (cmd[1] != 4) { fprintf(stderr, "svc: fs: FormatSaveData of archive %#x not supported\n", cmd[1]); cmd[0] = HDR(0x84C, 1, 0); cmd[1] = RES_UNSUPPORTED; return; }
         char p[1100]; snprintf(p, sizeof p, "%s/savedata", save_root()); mkdirs(p);
+        { extern void albw_save_backup(const char *savedata); albw_save_backup(p); }
         recomp_saves_write_begin();   /* (a change of the save, for save sync, as the writes) */
         DIR *d = opendir(p); struct dirent *e;
         while (d && (e = readdir(d))) {   /* the files the old save had (the game writes no folders in it) */
