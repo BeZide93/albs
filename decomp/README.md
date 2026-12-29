@@ -2,7 +2,7 @@
 
 C and C++ that does what the code of *The Legend of Zelda: A Link Between Worlds* (Nintendo 3DS, USA, `CTR-P-BZLE`) does,
 for [A Link Between Screens](../README.md), the PC port. Every function of the game is written, with classes, names and
-comments, and checked against the game's own code. The port runs 24,003 of the 26,068 functions from here
+comments, and checked against the game's own code. The port runs 23,953 of the 26,068 functions from here
 (`../tools/albw/decomp.py`); the rest is recompiled from the player's copy.
 
 It includes no assets from the game: working on it takes your own copy, which building the port doesn't. The port's license
@@ -37,12 +37,12 @@ everything they do: what they write, what they return, which functions they call
 
 | | Functions | Bytes of code |
 |---|---:|---:|
-| The same in all runs | 22,522 | 4,127,782 (70.7%) |
-| The same, with made-up answers from the functions they call | 2,097 | 1,092,656 (18.7%) |
-| The same up to rounding | 17 | 17,980 (0.3%) |
+| The same in all runs | 22,477 | 4,054,558 (69.4%) |
+| The same, with made-up answers from the functions they call | 2,085 | 1,119,588 (19.2%) |
+| The same up to rounding | 20 | 23,012 (0.4%) |
 | The same, and made by a macro, a template or the compiler | 1,276 | 293,844 (5.0%) |
-| Not fully reached | 139 | 294,574 (5.0%) |
-| No clear result | 11 | 12,420 (0.2%) |
+| Not fully reached | 130 | 284,326 (4.9%) |
+| No clear result | 74 | 63,928 (1.1%) |
 | Pieces of the compiler's library, in assembly | 6 | 1,834 (0.0%) |
 | All | 26,068 | 5,841,090 |
 
@@ -52,11 +52,11 @@ everything they do: what they write, what they return, which functions they call
 - **Made by a macro, a template or the compiler** have no text of their own: mostly the type checks of the classes
   (`SEAD_RTTI_OVERRIDE`), copies of a template's functions, destructors, and short jumps from one parent of a class to
   another. Each was compared by itself.
-- **No clear result** are eleven functions that keep a difference, or that never come to an end in the made-up memory:
-  `PlayerCamera::calc`, `FlowPlayer::start`, `SceneEnv::load`, `TaskFileSelect::enterScene`, `TaskStaffroll::enterEnd`,
-  `FieldMap::enterAreaAnim`, `nw::eft::createRandomVectors`, and four of the compiler's library (`_printf_fp_dec_real`,
-  `func_00300720`, `func_00100048`, `__aeabi_vec_dtor`). Each was read against the game's code and no mistake was found,
-  which is less than a passed check.
+- **No clear result** are functions that keep a difference, or that never come to an end in the made-up memory. About
+  half were read against the game's code, and those differ only in memory that the game never has: objects that overlap, a
+  division by zero, times beyond the largest number, or a constructor that returns another address than its object's. The
+  others, mostly constructors, show the same pattern but weren't read. `config/progress.tsv` marks them all `WRONG` or
+  `untested`, and the port doesn't use them.
 
 Two things in the game's code aren't functions of the source: pieces of assembly in the compiler's library, some of which
 functions jump into the middle of, and the linker's short jumps between ARM and Thumb code. And some of the source isn't in

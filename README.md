@@ -13,7 +13,7 @@ comes up over the view on a button.
 
 The game's code is in [`decomp/`](decomp) as C++, written from the original function by function, and
 runs on a native runtime that stands in for the console's hardware. That is the **USA release**:
-24,003 of its 26,068 functions run from the decompiled source, and the launcher recompiles the rest
+23,953 of its 26,068 functions run from the decompiled source, and the launcher recompiles the rest
 from your copy. The **European and Japanese releases** still run recompiled code: all of it is
 translated from your copy's machine code.
 

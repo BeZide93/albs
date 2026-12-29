@@ -182,7 +182,7 @@
 00104198	76	equivalent
 001041E4	100	equivalent
 00104248	240	mocked
-00104338	48	equivalent
+00104338	48	WRONG
 00104368	176	equivalent
 00104418	152	equivalent
 001044B0	104	equivalent
@@ -237,7 +237,7 @@
 00105C60	4	mocked
 00105C64	24	equivalent
 00105C7C	320	equivalent
-00105DBC	628	equivalent
+00105DBC	628	mocked
 00106030	144	equivalent
 001060C0	72	equivalent
 00106108	232	equivalent
@@ -346,7 +346,7 @@
 00109904	72	equivalent
 0010994C	64	equivalent
 0010998C	8	equivalent
-00109994	208	equivalent
+00109994	208	WRONG
 00109A64	776	equivalent
 00109D6C	12	equivalent
 00109D78	108	equivalent
@@ -466,7 +466,7 @@
 0010C930	284	equivalent
 0010CA4C	96	equivalent
 0010CAAC	52	equivalent
-0010CAE0	264	equivalent
+0010CAE0	264	WRONG
 0010CBE8	148	equivalent
 0010CC7C	144	equivalent
 0010CD0C	172	equivalent
@@ -506,7 +506,7 @@
 0010DEB0	28	equivalent
 0010DECC	36	equivalent
 0010DEF0	104	equivalent
-0010DF58	352	equivalent
+0010DF58	352	WRONG
 0010E0B8	40	equivalent
 0010E0E0	124	equivalent
 0010E15C	108	equivalent
@@ -540,12 +540,12 @@
 0010F1DC	28	equivalent
 0010F1F8	48	equivalent
 0010F228	24	equivalent
-0010F240	992	partial
+0010F240	992	WRONG
 0010F620	232	equivalent
 0010F708	228	equivalent
 0010F7EC	160	equivalent
 0010F88C	44	equivalent
-0010F8B8	48	equivalent
+0010F8B8	48	mocked
 0010F8E8	60	equivalent
 0010F924	52	equivalent
 0010F958	24	equivalent
@@ -570,7 +570,7 @@
 001103B0	192	equivalent
 00110470	32	equivalent
 00110490	4	equivalent
-00110494	80	equivalent
+00110494	80	WRONG
 001104E4	556	equivalent
 00110710	48	equivalent
 00110740	56	equivalent
@@ -2152,10 +2152,10 @@
 0012CE34	52	equivalent
 0012CE68	40	equivalent
 0012CE90	764	equivalent
-0012D18C	1024	mocked
+0012D18C	1024	partial
 0012D58C	848	rounding
 0012D8DC	204	equivalent
-0012D9A8	452	equivalent
+0012D9A8	452	partial
 0012DB6C	392	equivalent
 0012DCF4	468	equivalent
 0012DEC8	212	equivalent
@@ -2263,7 +2263,7 @@
 00135A64	8	equivalent
 00135A6C	308	mocked
 00135BA0	132	equivalent
-00135C24	1864	equivalent
+00135C24	1864	mocked
 0013636C	80	mocked
 001363BC	20	equivalent
 001363D0	48	mocked
@@ -2384,7 +2384,7 @@
 0013E088	44	equivalent
 0013E0B4	4	equivalent
 0013E0B8	4	equivalent
-0013E0BC	476	mocked
+0013E0BC	476	equivalent
 0013E298	1828	mocked
 0013E9BC	68	mocked
 0013EA00	88	equivalent
@@ -2505,7 +2505,7 @@
 001492CC	192	equivalent
 0014938C	24	equivalent
 001493A4	444	equivalent
-00149560	1504	mocked
+00149560	1504	partial
 00149B40	40	mocked
 00149B68	108	equivalent
 00149BD4	52	equivalent
@@ -2574,7 +2574,7 @@
 0014C804	1696	equivalent
 0014CEA4	64	equivalent
 0014CEE4	140	equivalent
-0014CF70	48	equivalent
+0014CF70	48	mocked
 0014CFA0	80	equivalent
 0014CFF0	60	equivalent
 0014D02C	200	equivalent
@@ -2702,7 +2702,7 @@
 00151AEC	92	equivalent
 00151B48	40	equivalent
 00151B70	40	equivalent
-00151B98	1192	equivalent
+00151B98	1192	mocked
 00152040	56	mocked
 00152078	56	equivalent
 001520B0	20	equivalent
@@ -2876,7 +2876,7 @@
 0015BBF0	336	equivalent
 0015BD40	980	equivalent
 0015C114	352	equivalent
-0015C274	64	mocked
+0015C274	64	equivalent
 0015C2B4	4	equivalent
 0015C2B8	32	equivalent
 0015C2D8	4	equivalent
@@ -2887,7 +2887,7 @@
 0015C4B0	80	equivalent
 0015C500	52	equivalent
 0015C534	76	equivalent
-0015C580	64	mocked
+0015C580	64	equivalent
 0015C5C0	172	equivalent
 0015C66C	20	equivalent
 0015C680	40	equivalent
@@ -2901,7 +2901,7 @@
 0015CECC	520	equivalent
 0015D0D4	12	equivalent
 0015D0E0	36	equivalent
-0015D104	36	mocked
+0015D104	36	equivalent
 0015D128	4	equivalent
 0015D12C	188	equivalent
 0015D1E8	80	equivalent
@@ -2931,7 +2931,7 @@
 0015EEBC	24	equivalent
 0015EED4	4	equivalent
 0015EED8	4	equivalent
-0015EEDC	172	mocked
+0015EEDC	172	equivalent
 0015EF88	1188	equivalent
 0015F42C	1052	equivalent
 0015F848	64	equivalent
@@ -2944,17 +2944,17 @@
 0015FB24	100	equivalent
 0015FB88	88	equivalent
 0015FBE0	44	equivalent
-0015FC0C	128	mocked
-0015FC8C	748	mocked
+0015FC0C	128	equivalent
+0015FC8C	748	equivalent
 0015FF78	528	equivalent
 00160188	4	equivalent
 0016018C	4	equivalent
 00160190	12	equivalent
 0016019C	40	equivalent
 001601C4	40	equivalent
-001601EC	348	mocked
+001601EC	348	equivalent
 00160348	80	equivalent
-00160398	68	mocked
+00160398	68	equivalent
 001603DC	80	equivalent
 0016042C	4	equivalent
 00160430	84	equivalent
@@ -3115,7 +3115,7 @@
 0016B658	76	equivalent
 0016B6A4	80	equivalent
 0016B6F4	396	mocked
-0016B880	92	partial
+0016B880	92	equivalent
 0016B8DC	180	equivalent
 0016B990	360	equivalent
 0016BAF8	316	equivalent
@@ -3139,7 +3139,7 @@
 0016D9C0	256	equivalent
 0016DAC0	16	equivalent
 0016DAD0	2180	mocked
-0016E354	268	equivalent
+0016E354	268	mocked
 0016E460	320	equivalent
 0016E5A0	516	equivalent
 0016E7A4	4	equivalent
@@ -3170,7 +3170,7 @@
 0016F8C4	144	equivalent
 0016F954	348	mocked
 0016FAB0	644	equivalent
-0016FD34	1484	equivalent
+0016FD34	1484	partial
 00170300	40	mocked
 00170328	80	equivalent
 00170378	480	equivalent
@@ -3299,7 +3299,7 @@
 001767D4	204	equivalent
 001768A0	4	equivalent
 001768A4	1764	mocked
-00176FB0	288	equivalent
+00176FB0	288	mocked
 001770D0	12	equivalent
 001770DC	12	equivalent
 001770E8	72	equivalent
@@ -3310,7 +3310,7 @@
 001774B4	964	equivalent
 00177878	172	equivalent
 00177924	184	equivalent
-001779DC	3504	equivalent
+001779DC	3504	mocked
 0017878C	40	mocked
 001787B4	296	equivalent
 001788DC	16	equivalent
@@ -3322,7 +3322,7 @@
 00178D58	88	equivalent
 00178DB0	400	equivalent
 00178F40	452	equivalent
-00179104	140	partial
+00179104	140	equivalent
 00179190	844	equivalent
 001794DC	392	equivalent
 00179664	552	equivalent
@@ -3354,7 +3354,7 @@
 0017B688	368	equivalent
 0017B7F8	216	equivalent
 0017B8D0	60	equivalent
-0017B90C	1180	equivalent
+0017B90C	1180	mocked
 0017BDA8	64	equivalent
 0017BDE8	396	equivalent
 0017BF74	60	equivalent
@@ -3373,11 +3373,11 @@
 0017D38C	76	equivalent
 0017D3D8	148	equivalent
 0017D46C	28	equivalent
-0017D488	220	equivalent
+0017D488	220	mocked
 0017D564	32	equivalent
 0017D584	32	equivalent
 0017D5A4	120	equivalent
-0017D61C	1828	equivalent
+0017D61C	1828	mocked
 0017DD40	76	mocked
 0017DD8C	12	mocked
 0017DD98	12	mocked
@@ -3408,7 +3408,7 @@
 00180910	92	equivalent
 0018096C	476	equivalent
 00180B48	1104	mocked
-00180F98	344	mocked
+00180F98	344	equivalent
 001810F0	4	equivalent
 001810F4	80	equivalent
 00181144	24	equivalent
@@ -3428,10 +3428,10 @@
 00181B4C	528	equivalent
 00181D5C	384	equivalent
 00181EDC	20	equivalent
-00181EF0	3164	mocked
+00181EF0	3164	rounding
 00182B4C	472	partial
 00182D24	108	equivalent
-00182D90	140	mocked
+00182D90	140	equivalent
 00182E1C	52	equivalent
 00182E50	1264	mocked
 001833BC	892	equivalent
@@ -3578,7 +3578,7 @@
 0018F348	740	partial
 0018F62C	1188	equivalent
 0018FAD0	216	equivalent
-0018FBA8	3508	equivalent
+0018FBA8	3508	mocked
 0019095C	44	mocked
 00190988	12	equivalent
 00190994	776	equivalent
@@ -3655,8 +3655,8 @@
 0019594C	28	equivalent
 00195968	476	equivalent
 00195B44	240	equivalent
-00195C34	384	mocked
-00195DB4	448	mocked
+00195C34	384	equivalent
+00195DB4	448	equivalent
 00195F74	48	equivalent
 00195FA4	128	equivalent
 00196024	576	equivalent
@@ -3747,7 +3747,7 @@
 0019AA9C	96	equivalent
 0019AAFC	104	equivalent
 0019AB64	100	equivalent
-0019ABC8	92	partial
+0019ABC8	92	equivalent
 0019AC24	164	equivalent
 0019ACC8	136	equivalent
 0019AD50	152	equivalent
@@ -3776,7 +3776,7 @@
 0019BD80	44	equivalent
 0019BDAC	84	equivalent
 0019BE00	48	equivalent
-0019BE30	1228	equivalent
+0019BE30	1228	mocked
 0019C2FC	52	mocked
 0019C330	44	equivalent
 0019C35C	136	equivalent
@@ -4245,7 +4245,7 @@
 001BC434	28	equivalent
 001BC450	732	equivalent
 001BC72C	320	equivalent
-001BC86C	92	equivalent
+001BC86C	92	WRONG
 001BC8C8	864	equivalent
 001BCC28	40	mocked
 001BCC50	12	equivalent
@@ -4282,7 +4282,7 @@
 001BED0C	4	equivalent
 001BED10	120	equivalent
 001BED88	4	equivalent
-001BED8C	2212	partial
+001BED8C	2212	mocked
 001BF630	4	mocked
 001BF634	168	equivalent
 001BF6DC	48	equivalent
@@ -4326,7 +4326,7 @@
 001C188C	368	equivalent
 001C19FC	4	equivalent
 001C1A00	4	equivalent
-001C1A04	980	equivalent
+001C1A04	980	mocked
 001C1DD8	4	mocked
 001C1DDC	120	equivalent
 001C1E54	32	mocked
@@ -4359,7 +4359,7 @@
 001C33C0	2156	equivalent
 001C3C2C	120	equivalent
 001C3CA4	140	equivalent
-001C3D30	1548	equivalent
+001C3D30	1548	mocked
 001C433C	76	mocked
 001C4388	136	equivalent
 001C4410	24	equivalent
@@ -4396,7 +4396,7 @@
 001C6354	232	equivalent
 001C643C	136	mocked
 001C64C4	60	equivalent
-001C6500	220	mocked
+001C6500	220	equivalent
 001C65DC	136	equivalent
 001C6664	44	equivalent
 001C6690	1556	mocked
@@ -4415,7 +4415,7 @@
 001C73CC	264	equivalent
 001C74D4	52	equivalent
 001C7508	48	equivalent
-001C7538	1500	equivalent
+001C7538	1500	mocked
 001C7B14	52	mocked
 001C7B48	108	equivalent
 001C7BB4	152	equivalent
@@ -4443,7 +4443,7 @@
 001C9098	1284	equivalent
 001C959C	112	equivalent
 001C960C	52	equivalent
-001C9640	2460	equivalent
+001C9640	2460	mocked
 001C9FDC	40	mocked
 001CA004	4	equivalent
 001CA008	76	mocked
@@ -4588,14 +4588,14 @@
 001D1B20	164	equivalent
 001D1BC4	552	equivalent
 001D1DEC	652	equivalent
-001D2078	1436	equivalent
+001D2078	1436	mocked
 001D2614	260	equivalent
 001D2718	104	equivalent
 001D2780	68	equivalent
 001D27C4	108	equivalent
 001D2830	108	equivalent
 001D289C	472	equivalent
-001D2A74	336	equivalent
+001D2A74	336	mocked
 001D2BC4	4348	mocked
 001D3CC0	4	mocked
 001D3CC4	164	mocked
@@ -4621,12 +4621,12 @@
 001D55C4	408	equivalent
 001D575C	272	mocked
 001D586C	380	mocked
-001D59E8	284	mocked
+001D59E8	284	equivalent
 001D5B04	1924	mocked
 001D628C	464	equivalent
 001D645C	4	equivalent
 001D6460	4	equivalent
-001D6464	68	equivalent
+001D6464	68	mocked
 001D64A8	44	equivalent
 001D64D4	116	mocked
 001D6548	36	equivalent
@@ -4748,7 +4748,7 @@
 001DCF28	48	equivalent
 001DCF58	360	equivalent
 001DD0C0	8	mocked
-001DD0C8	272	equivalent
+001DD0C8	272	mocked
 001DD1D8	348	equivalent
 001DD334	24	equivalent
 001DD34C	8	equivalent
@@ -4760,7 +4760,7 @@
 001DD530	1304	equivalent
 001DDA48	168	equivalent
 001DDAF0	72	equivalent
-001DDB38	56	mocked
+001DDB38	56	equivalent
 001DDB70	340	equivalent
 001DDCC4	8	equivalent
 001DDCCC	8	equivalent
@@ -4777,7 +4777,7 @@
 001DE2E8	72	equivalent
 001DE330	64	equivalent
 001DE370	8	mocked
-001DE378	168	mocked
+001DE378	168	WRONG
 001DE420	1336	mocked
 001DE958	252	equivalent
 001DEA54	2536	mocked
@@ -4820,7 +4820,7 @@
 001E01C4	240	equivalent
 001E02B4	72	equivalent
 001E02FC	96	equivalent
-001E035C	8	equivalent
+001E035C	8	mocked
 001E0364	616	mocked
 001E05CC	28	equivalent
 001E05E8	64	equivalent
@@ -4862,7 +4862,7 @@
 001E28B8	120	equivalent
 001E2930	4	equivalent
 001E2934	140	equivalent
-001E29C0	1216	equivalent
+001E29C0	1216	mocked
 001E2E80	164	mocked
 001E2F24	80	equivalent
 001E2F74	296	equivalent
@@ -4926,7 +4926,7 @@
 001E536C	8	equivalent
 001E5374	280	equivalent
 001E548C	140	equivalent
-001E5518	96	equivalent
+001E5518	96	mocked
 001E56CC	284	equivalent
 001E5810	116	equivalent
 001E5884	460	equivalent
@@ -5100,7 +5100,7 @@
 0020120C	40	equivalent
 00201388	612	equivalent
 002015EC	588	equivalent
-00201838	1300	equivalent
+00201838	1300	WRONG
 00201D4C	140	equivalent
 00201DD8	572	equivalent
 00202014	3060	mocked
@@ -5180,7 +5180,7 @@
 00206DB8	104	equivalent
 00206E20	36	equivalent
 00206E44	376	equivalent
-00206FBC	2268	equivalent
+00206FBC	2268	mocked
 00207898	56	mocked
 002078D0	112	equivalent
 00207940	4	equivalent
@@ -5209,7 +5209,7 @@
 00208E4C	64	equivalent
 00208E8C	40	equivalent
 00208EB4	704	equivalent
-00209174	292	mocked
+00209174	292	equivalent
 00209298	72	equivalent
 002092E0	1520	equivalent
 002098D0	216	equivalent
@@ -5318,7 +5318,7 @@
 0020D3BC	308	equivalent
 0020D4F0	4	equivalent
 0020D4F4	148	equivalent
-0020D588	144	mocked
+0020D588	144	equivalent
 0020D618	4	equivalent
 0020D61C	44	equivalent
 0020D648	80	equivalent
@@ -5479,7 +5479,7 @@
 00217948	24	mocked
 00217960	24	mocked
 00217978	148	equivalent
-00217A0C	628	partial
+00217A0C	628	equivalent
 00217C80	4	mocked
 00217C84	16	equivalent
 00217C94	64	equivalent
@@ -5675,11 +5675,11 @@
 00222B44	184	mocked
 00222C00	212	mocked
 00222CD4	8	equivalent
-00222CDC	508	mocked
+00222CDC	508	equivalent
 00222ED8	108	equivalent
 00222F44	552	equivalent
 0022316C	144	equivalent
-002231FC	316	mocked
+002231FC	316	equivalent
 00223338	4	equivalent
 0022333C	88	equivalent
 00223394	104	equivalent
@@ -5819,7 +5819,7 @@
 0022C018	36	equivalent
 0022C03C	292	equivalent
 0022C160	24	equivalent
-0022C178	1488	equivalent
+0022C178	1488	mocked
 0022C748	520	equivalent
 0022C950	212	equivalent
 0022CA24	60	equivalent
@@ -5940,7 +5940,7 @@
 00232750	108	equivalent
 002327BC	92	equivalent
 00232818	116	equivalent
-0023288C	816	mocked
+0023288C	816	equivalent
 00232BBC	72	equivalent
 00232C04	164	equivalent
 00232CA8	140	equivalent
@@ -5955,12 +5955,12 @@
 002333F4	92	equivalent
 00233450	144	equivalent
 002334E0	216	equivalent
-002335B8	40	mocked
+002335B8	40	equivalent
 002335E0	584	equivalent
 00233828	84	equivalent
 0023387C	1744	partial
 00233F4C	1972	mocked
-00234700	200	equivalent
+00234700	200	WRONG
 002347C8	68	equivalent
 0023480C	568	equivalent
 00234A44	16	equivalent
@@ -5979,7 +5979,7 @@
 00234DB4	1496	mocked
 0023538C	44	mocked
 002353B8	116	equivalent
-0023542C	584	mocked
+0023542C	584	equivalent
 00235674	4	equivalent
 00235678	92	equivalent
 002356D4	228	equivalent
@@ -5988,7 +5988,7 @@
 00235B30	544	equivalent
 00235D50	56	equivalent
 00235D88	64	equivalent
-00235DC8	268	equivalent
+00235DC8	268	WRONG
 00235ED4	5044	partial
 00237288	844	equivalent
 002375D4	304	equivalent
@@ -6042,7 +6042,7 @@
 0023CB94	192	equivalent
 0023CC54	256	equivalent
 0023CD54	580	equivalent
-0023CF98	764	mocked
+0023CF98	764	partial
 0023D294	40	mocked
 0023D2BC	228	equivalent
 0023D3A0	152	equivalent
@@ -6073,7 +6073,7 @@
 0023E7BC	112	equivalent
 0023E82C	4	equivalent
 0023E830	4	equivalent
-0023E834	2404	equivalent
+0023E834	2404	mocked
 0023F198	76	mocked
 0023F1E4	520	mocked
 0023F3EC	40	mocked
@@ -6134,7 +6134,7 @@
 00242844	696	equivalent
 00242AFC	68	equivalent
 00242B40	68	equivalent
-00242B84	272	equivalent
+00242B84	272	mocked
 00242C94	576	equivalent
 00242ED4	3724	mocked
 00243D64	68	equivalent
@@ -6143,7 +6143,7 @@
 00243E8C	44	equivalent
 00243EB8	12	mocked
 00243EC4	24	equivalent
-00243EDC	140	mocked
+00243EDC	140	equivalent
 00243F68	988	mocked
 00244344	124	mocked
 002443C0	56	equivalent
@@ -6223,7 +6223,7 @@
 0024961C	4	equivalent
 00249620	132	equivalent
 002496A4	152	equivalent
-0024973C	484	mocked
+0024973C	484	equivalent
 00249920	252	equivalent
 00249A1C	204	equivalent
 00249AE8	4	equivalent
@@ -6243,7 +6243,7 @@
 0024AC98	144	equivalent
 0024AD28	204	equivalent
 0024ADF4	200	equivalent
-0024AEBC	388	mocked
+0024AEBC	388	equivalent
 0024B040	212	equivalent
 0024B114	68	equivalent
 0024B158	24	equivalent
@@ -6255,10 +6255,10 @@
 0024BBD4	4	equivalent
 0024BBD8	244	mocked
 0024BCCC	4	mocked
-0024BCD0	36	mocked
+0024BCD0	36	equivalent
 0024BCF4	12	equivalent
 0024BD00	1704	equivalent
-0024C3A8	56	mocked
+0024C3A8	56	equivalent
 0024C3E0	356	equivalent
 0024C544	4	equivalent
 0024C548	4	equivalent
@@ -6303,7 +6303,7 @@
 0024F49C	116	equivalent
 0024F510	8	equivalent
 0024F518	44	equivalent
-0024F544	1480	equivalent
+0024F544	1480	mocked
 0024FB0C	44	mocked
 0024FB38	352	equivalent
 0024FC98	220	equivalent
@@ -6596,7 +6596,7 @@
 0025C060	420	equivalent
 0025C204	124	equivalent
 0025C280	172	equivalent
-0025C32C	312	mocked
+0025C32C	312	equivalent
 0025C464	88	equivalent
 0025C4BC	320	equivalent
 0025C5FC	816	equivalent
@@ -6636,7 +6636,7 @@
 0025D9A0	72	equivalent
 0025D9E8	24	equivalent
 0025DA04	164	equivalent
-0025DAA8	144	mocked
+0025DAA8	144	equivalent
 0025DB38	64	equivalent
 0025DB78	384	equivalent
 0025DCF8	688	equivalent
@@ -6654,10 +6654,10 @@
 0025E3B0	648	mocked
 0025E638	4	equivalent
 0025E63C	132	equivalent
-0025E6C0	1568	equivalent
+0025E6C0	1568	WRONG
 0025ECE0	108	mocked
 0025ED4C	132	equivalent
-0025EDD0	124	equivalent
+0025EDD0	124	WRONG
 0025EE4C	4	equivalent
 0025EE50	1284	mocked
 0025F354	32	equivalent
@@ -6671,14 +6671,14 @@
 0025F9FC	424	equivalent
 0025FBA4	268	mocked
 0025FCB0	4	equivalent
-0025FCB4	1376	equivalent
+0025FCB4	1376	WRONG
 00260214	60	equivalent
 00260250	496	equivalent
 00260440	28	equivalent
 0026045C	96	equivalent
 002604BC	68	mocked
 00260500	32	equivalent
-00260520	480	equivalent
+00260520	480	mocked
 00260700	172	equivalent
 002607AC	116	equivalent
 00260820	40	equivalent
@@ -6688,7 +6688,7 @@
 00260D10	236	equivalent
 00260DFC	52	equivalent
 00260E30	372	equivalent
-00260FA4	252	equivalent
+00260FA4	252	WRONG
 002610A0	108	equivalent
 0026110C	76	equivalent
 00261158	8	equivalent
@@ -6791,7 +6791,7 @@
 00266110	248	mocked
 00266208	1592	mocked
 00266840	24	mocked
-00266858	1040	partial
+00266858	1040	equivalent
 00266C68	192	equivalent
 00266D28	72	equivalent
 00266D70	244	equivalent
@@ -6801,7 +6801,7 @@
 00267250	436	equivalent
 00267404	148	mocked
 00267498	28	equivalent
-002674B4	276	mocked
+002674B4	276	equivalent
 002675C8	64	equivalent
 00267608	60	equivalent
 00267644	180	equivalent
@@ -6825,24 +6825,24 @@
 00267BAC	40	equivalent
 00267BD4	960	equivalent
 00267F94	232	equivalent
-0026807C	144	mocked
+0026807C	144	equivalent
 0026810C	4	equivalent
 00268110	92	equivalent
-0026816C	112	mocked
+0026816C	112	equivalent
 002681DC	16	equivalent
 002681EC	976	equivalent
 002685BC	4	equivalent
 002685C0	4	equivalent
 002685C4	88	equivalent
-0026861C	276	mocked
+0026861C	276	equivalent
 00268730	16	equivalent
 00268740	240	equivalent
 00268830	136	equivalent
-002688B8	164	mocked
+002688B8	164	equivalent
 0026895C	4	equivalent
 00268960	16	equivalent
 00268970	100	equivalent
-002689D4	272	mocked
+002689D4	272	equivalent
 00268AE4	908	equivalent
 00268E70	292	equivalent
 00268F94	116	equivalent
@@ -7052,12 +7052,12 @@
 0027AE1C	124	equivalent
 0027AE98	480	equivalent
 0027B078	48	equivalent
-0027B0A8	72	mocked
+0027B0A8	72	equivalent
 0027B0F0	1180	equivalent
 0027B58C	244	equivalent
 0027B680	308	equivalent
 0027B7B4	668	equivalent
-0027BA50	172	partial
+0027BA50	172	equivalent
 0027BAFC	1052	equivalent
 0027BF18	28	equivalent
 0027BF34	72	equivalent
@@ -7145,7 +7145,7 @@
 00281794	4	mocked
 00281798	552	equivalent
 002819C0	652	equivalent
-00281C4C	204	mocked
+00281C4C	204	equivalent
 00281D18	276	equivalent
 00281E2C	152	equivalent
 00281EC4	248	equivalent
@@ -7189,13 +7189,13 @@
 00284D64	24	equivalent
 00284D7C	380	equivalent
 00284EF8	32	equivalent
-00284F18	1868	mocked
+00284F18	1868	WRONG
 00285664	124	mocked
 002856E0	156	mocked
 0028577C	156	mocked
 00285818	156	mocked
 002858B4	156	mocked
-00285950	212	mocked
+00285950	212	equivalent
 00285A24	128	equivalent
 00285AA4	144	equivalent
 00285B34	112	equivalent
@@ -7539,7 +7539,7 @@
 00292738	8	equivalent
 00292740	48	equivalent
 00292770	48	equivalent
-002927A0	3048	partial
+002927A0	3048	equivalent
 00293388	36	equivalent
 002933AC	968	equivalent
 00293774	56	equivalent
@@ -7555,7 +7555,7 @@
 00293D10	60	equivalent
 00293D4C	84	equivalent
 00293DA0	32	equivalent
-00293DC0	368	equivalent
+00293DC0	368	mocked
 00293F30	4	equivalent
 00293F34	16	mocked
 00293F44	28	mocked
@@ -7564,7 +7564,7 @@
 002944C4	8	equivalent
 002944CC	64	equivalent
 0029450C	312	mocked
-00294644	1248	equivalent
+00294644	1248	mocked
 00294B24	312	mocked
 00294C5C	8	equivalent
 00294C64	180	equivalent
@@ -7587,7 +7587,7 @@
 00295B6C	8	equivalent
 00295B74	448	equivalent
 00295D34	268	equivalent
-00295E40	344	mocked
+00295E40	344	equivalent
 00295F98	8	equivalent
 00295FA0	156	equivalent
 0029603C	8	equivalent
@@ -7599,7 +7599,7 @@
 00296190	576	mocked
 002963D0	100	equivalent
 00296434	112	equivalent
-002964A4	20	equivalent
+002964A4	20	mocked
 002964B8	484	mocked
 0029669C	232	equivalent
 00296784	8	equivalent
@@ -7615,7 +7615,7 @@
 00296B8C	68	equivalent
 00296BD0	32	mocked
 00296BF0	88	equivalent
-00296C48	184	equivalent
+00296C48	184	mocked
 00296D00	40	mocked
 00296D28	72	equivalent
 00296D70	968	mocked
@@ -7654,8 +7654,8 @@
 002977C8	196	equivalent
 0029788C	96	equivalent
 002978EC	16	equivalent
-002978FC	56	equivalent
-00297934	20	equivalent
+002978FC	56	WRONG
+00297934	20	WRONG
 00297948	8	equivalent
 00297950	36	equivalent
 00297974	144	equivalent
@@ -7681,7 +7681,7 @@
 00299454	4	equivalent
 00299458	120	equivalent
 002994D0	164	equivalent
-00299574	968	equivalent
+00299574	968	mocked
 0029993C	4	mocked
 00299940	168	equivalent
 002999E8	4	equivalent
@@ -7713,7 +7713,7 @@
 0029AB08	56	equivalent
 0029AB40	8	equivalent
 0029AB48	120	equivalent
-0029ABC0	1432	equivalent
+0029ABC0	1432	mocked
 0029B158	4	mocked
 0029B15C	60	equivalent
 0029B198	4	equivalent
@@ -7794,7 +7794,7 @@
 0029E5E0	440	equivalent
 0029E798	24	mocked
 0029E7B0	576	equivalent
-0029E9F0	1060	equivalent
+0029E9F0	1060	mocked
 0029EE14	80	mocked
 0029EE64	56	equivalent
 0029EE9C	4	mocked
@@ -7812,7 +7812,7 @@
 0029F288	120	equivalent
 0029F300	4	equivalent
 0029F304	408	equivalent
-0029F49C	1004	equivalent
+0029F49C	1004	mocked
 0029F888	4	mocked
 0029F88C	112	equivalent
 0029F8FC	72	equivalent
@@ -7966,7 +7966,7 @@
 002AB828	260	equivalent
 002AB92C	28	equivalent
 002AB948	48	equivalent
-002AB978	972	partial
+002AB978	972	equivalent
 002ABD44	108	equivalent
 002ABDB0	56	equivalent
 002ABDE8	224	equivalent
@@ -8141,7 +8141,7 @@
 002B666C	68	mocked
 002B66B0	488	equivalent
 002B6898	628	equivalent
-002B6B0C	736	equivalent
+002B6B0C	736	WRONG
 002B6DEC	480	equivalent
 002B6FCC	144	equivalent
 002B705C	1196	equivalent
@@ -8617,7 +8617,7 @@
 002D28D0	420	equivalent
 002D2A74	120	equivalent
 002D2AEC	404	equivalent
-002D2C80	960	equivalent
+002D2C80	960	mocked
 002D3040	208	equivalent
 002D3110	132	equivalent
 002D3194	660	mocked
@@ -8700,7 +8700,7 @@
 002D8408	124	equivalent
 002D8484	7968	equivalent
 002DA3A4	276	equivalent
-002DA4B8	120	equivalent
+002DA4B8	120	mocked
 002DA530	792	equivalent
 002DA848	1372	equivalent
 002DADA4	96	equivalent
@@ -8816,7 +8816,7 @@
 002E0B5C	12	equivalent
 002E0B68	120	equivalent
 002E0BE0	4	equivalent
-002E0BE4	456	equivalent
+002E0BE4	456	WRONG
 002E0DAC	960	mocked
 002E1170	4	equivalent
 002E1174	4	mocked
@@ -8840,7 +8840,7 @@
 002E1CA4	976	equivalent
 002E2074	44	equivalent
 002E20A0	156	equivalent
-002E213C	76	equivalent
+002E213C	76	mocked
 002E2188	28	equivalent
 002E21A4	28	equivalent
 002E21C0	28	equivalent
@@ -8852,7 +8852,7 @@
 002E29F8	92	equivalent
 002E2A54	1160	equivalent
 002E2EDC	68	equivalent
-002E2F20	88	mocked
+002E2F20	88	equivalent
 002E2F78	868	mocked
 002E32DC	440	equivalent
 002E3494	372	equivalent
@@ -8957,7 +8957,7 @@
 002EA64C	288	equivalent
 002EA76C	120	equivalent
 002EA7E4	276	equivalent
-002EA8F8	1428	mocked
+002EA8F8	1428	equivalent
 002EAE8C	204	equivalent
 002EAF58	244	equivalent
 002EB04C	320	equivalent
@@ -8965,7 +8965,7 @@
 002EB28C	124	equivalent
 002EB308	40	equivalent
 002EB330	392	equivalent
-002EB4B8	240	mocked
+002EB4B8	240	equivalent
 002EB5A8	232	equivalent
 002EB690	612	equivalent
 002EB8F4	316	equivalent
@@ -8981,7 +8981,7 @@
 002EDDB0	24	equivalent
 002EDDC8	192	equivalent
 002EDE88	236	equivalent
-002EDF74	496	mocked
+002EDF74	496	equivalent
 002EE164	1272	equivalent
 002EE65C	364	equivalent
 002EE7C8	976	mocked
@@ -9032,7 +9032,7 @@
 002F2D44	448	equivalent
 002F2F04	304	equivalent
 002F3034	236	equivalent
-002F3120	440	mocked
+002F3120	440	equivalent
 002F32D8	92	equivalent
 002F3334	308	equivalent
 002F3468	588	equivalent
@@ -9220,7 +9220,7 @@
 00300598	4	equivalent
 0030059C	388	partial
 00300720	48	WRONG
-00300750	48	equivalent
+00300750	48	WRONG
 00300780	80	equivalent
 003007D2	410	equivalent
 0030096C	632	WRONG
@@ -9317,7 +9317,7 @@
 00306BBC	292	equivalent
 00306CE0	4088	mocked
 00307CDC	396	equivalent
-00307E68	196	mocked
+00307E68	196	equivalent
 00307F2C	204	equivalent
 00307FF8	80	equivalent
 00308048	196	equivalent
@@ -9371,7 +9371,7 @@
 0030C4D0	576	equivalent
 0030C710	124	equivalent
 0030C78C	232	equivalent
-0030C874	24	mocked
+0030C874	24	equivalent
 0030C88C	124	equivalent
 0030C908	352	equivalent
 0030CA68	380	equivalent
@@ -9423,7 +9423,7 @@
 0030FD44	464	equivalent
 0030FF14	572	equivalent
 00310150	4	equivalent
-00310154	164	equivalent
+00310154	164	mocked
 003101F8	28	equivalent
 00310214	4	equivalent
 00310218	320	equivalent
@@ -9442,7 +9442,7 @@
 00310CA8	180	mocked
 00310D5C	28	equivalent
 00310D78	36	equivalent
-00310D9C	452	mocked
+00310D9C	452	equivalent
 00310F60	4	equivalent
 00310F64	2940	mocked
 00311AE0	164	mocked
@@ -9496,7 +9496,7 @@
 00315B14	316	equivalent
 00315C50	152	equivalent
 00315CE8	380	mocked
-00315E64	1800	equivalent
+00315E64	1800	mocked
 0031656C	52	mocked
 003165A0	76	equivalent
 003165EC	4	equivalent
@@ -9532,7 +9532,7 @@
 0031816C	264	equivalent
 00318274	212	equivalent
 00318348	120	equivalent
-003183C0	1832	equivalent
+003183C0	1832	mocked
 00318AE8	176	mocked
 00318B98	28	equivalent
 00318BB4	8	equivalent
@@ -9626,7 +9626,7 @@
 0031D4C8	12	equivalent
 0031D4D4	40	equivalent
 0031D4FC	124	mocked
-0031D578	484	equivalent
+0031D578	484	mocked
 0031D75C	108	equivalent
 0031D7C8	32	equivalent
 0031D7E8	184	equivalent
@@ -9666,7 +9666,7 @@
 00320EC4	92	equivalent
 00320F20	112	equivalent
 00320F90	968	equivalent
-00321358	16	equivalent
+00321358	16	mocked
 00321368	108	equivalent
 003213D4	40	equivalent
 003213FC	16	equivalent
@@ -9756,7 +9756,7 @@
 00324A1C	20	equivalent
 00324A30	108	equivalent
 00324A9C	40	mocked
-00324AC4	1344	equivalent
+00324AC4	1344	WRONG
 00325004	144	equivalent
 00325094	176	equivalent
 00325144	12	equivalent
@@ -9831,7 +9831,7 @@
 00329994	16	equivalent
 003299A4	580	mocked
 00329BE8	136	equivalent
-00329C70	772	equivalent
+00329C70	772	mocked
 00329F74	64	equivalent
 00329FB4	244	equivalent
 0032A0A8	360	equivalent
@@ -10129,7 +10129,7 @@
 0033DC60	120	equivalent
 0033DCD8	280	equivalent
 0033DDF0	368	equivalent
-0033DF60	1508	equivalent
+0033DF60	1508	mocked
 0033E544	4	mocked
 0033E548	4	equivalent
 0033E54C	16	equivalent
@@ -10239,7 +10239,7 @@
 0034B980	188	mocked
 0034BA3C	352	equivalent
 0034BB9C	1296	equivalent
-0034C0AC	56	equivalent
+0034C0AC	56	mocked
 0034C0E4	284	equivalent
 0034C200	636	mocked
 0034C47C	68	equivalent
@@ -10266,7 +10266,7 @@
 0034DEC8	16	equivalent
 0034DED8	60	equivalent
 0034DF14	292	equivalent
-0034E038	780	mocked
+0034E038	780	equivalent
 0034E344	160	equivalent
 0034E3E4	124	equivalent
 0034E460	80	equivalent
@@ -10402,16 +10402,16 @@
 0035AD4C	40	mocked
 0035AD74	4	mocked
 0035AD78	4	mocked
-0035AD7C	64	mocked
+0035AD7C	64	equivalent
 0035ADBC	80	mocked
 0035AE0C	308	equivalent
 0035AF40	52	equivalent
 0035AF74	144	equivalent
 0035B004	24	equivalent
 0035B01C	104	equivalent
-0035B084	36	mocked
-0035B0A8	64	mocked
-0035B0E8	36	mocked
+0035B084	36	equivalent
+0035B0A8	64	equivalent
+0035B0E8	36	equivalent
 0035B10C	144	equivalent
 0035B19C	116	mocked
 0035B210	208	equivalent
@@ -10597,7 +10597,7 @@
 003665D4	192	equivalent
 00366694	572	equivalent
 003668D0	1784	equivalent
-00366FC8	384	equivalent
+00366FC8	384	WRONG
 00367148	64	equivalent
 00367188	132	equivalent
 0036720C	280	equivalent
@@ -10695,12 +10695,12 @@
 0036C09C	20	equivalent
 0036C0B0	308	equivalent
 0036C1E4	212	equivalent
-0036C2B8	36	mocked
+0036C2B8	36	equivalent
 0036C2DC	300	equivalent
-0036C408	36	mocked
+0036C408	36	equivalent
 0036C42C	48	equivalent
 0036C45C	1064	equivalent
-0036C884	736	equivalent
+0036C884	736	mocked
 0036CB64	140	equivalent
 0036CBF0	60	equivalent
 0036CC2C	52	equivalent
@@ -10857,7 +10857,7 @@
 003746A4	368	equivalent
 00374814	352	equivalent
 00374974	336	equivalent
-00374AC4	916	equivalent
+00374AC4	916	mocked
 00374EF4	172	equivalent
 00374FA0	744	equivalent
 00375288	60	equivalent
@@ -10964,7 +10964,7 @@
 0037B814	4	equivalent
 0037B818	72	mocked
 0037B860	96	equivalent
-0037B8C0	244	equivalent
+0037B8C0	244	mocked
 0037B9B4	140	equivalent
 0037BA40	108	equivalent
 0037BAAC	40	equivalent
@@ -11029,7 +11029,7 @@
 0037F988	180	equivalent
 0037FA3C	164	equivalent
 0037FAE0	376	equivalent
-0037FC58	1392	mocked
+0037FC58	1392	equivalent
 003801C8	404	equivalent
 0038035C	152	equivalent
 003803F4	336	equivalent
@@ -11134,7 +11134,7 @@
 0038722C	428	equivalent
 003873D8	656	equivalent
 00387668	4	equivalent
-0038766C	288	equivalent
+0038766C	288	WRONG
 003877A4	24	mocked
 003877BC	224	equivalent
 0038789C	160	equivalent
@@ -11228,7 +11228,7 @@
 0038C2E8	272	equivalent
 0038C3F8	6808	equivalent
 0038DE90	148	equivalent
-0038DF24	456	equivalent
+0038DF24	456	WRONG
 0038E0EC	80	equivalent
 0038E13C	1932	equivalent
 0038E8C8	56	equivalent
@@ -11286,7 +11286,7 @@
 003914C0	20	equivalent
 003914D4	132	equivalent
 00391558	192	equivalent
-00391618	1684	equivalent
+00391618	1684	mocked
 00391CAC	64	mocked
 00391CEC	676	equivalent
 00391F90	4	equivalent
@@ -11325,7 +11325,7 @@
 00393BE0	24	equivalent
 00393BF8	388	equivalent
 00393D7C	1208	equivalent
-00394234	264	mocked
+00394234	264	equivalent
 0039433C	824	mocked
 00394674	288	mocked
 00394794	60	equivalent
@@ -11390,7 +11390,7 @@
 00398640	20	equivalent
 00398654	20	equivalent
 00398668	4	equivalent
-0039866C	988	equivalent
+0039866C	988	WRONG
 00398A48	336	mocked
 00398B98	168	equivalent
 00398C40	188	equivalent
@@ -11420,7 +11420,7 @@
 003995F4	20	equivalent
 00399608	20	equivalent
 0039961C	4	equivalent
-00399620	1036	equivalent
+00399620	1036	WRONG
 00399A2C	24	equivalent
 00399A44	288	mocked
 00399B64	24	equivalent
@@ -11797,7 +11797,7 @@
 003B0594	20	equivalent
 003B05A8	32	equivalent
 003B05C8	4	equivalent
-003B05CC	1048	equivalent
+003B05CC	1048	WRONG
 003B09E4	12	equivalent
 003B09F0	4	equivalent
 003B09F4	4	equivalent
@@ -11850,7 +11850,7 @@
 003B1738	4	equivalent
 003B173C	4	equivalent
 003B1740	232	equivalent
-003B1828	124	equivalent
+003B1828	124	WRONG
 003B18A4	136	equivalent
 003B192C	108	equivalent
 003B1998	356	equivalent
@@ -11879,7 +11879,7 @@
 003B27FC	8	equivalent
 003B2804	4	equivalent
 003B2808	268	equivalent
-003B2914	1636	equivalent
+003B2914	1636	WRONG
 003B2F78	4	equivalent
 003B2F7C	356	equivalent
 003B30E0	208	equivalent
@@ -11899,7 +11899,7 @@
 003B39F0	8	equivalent
 003B39F8	8	equivalent
 003B3A00	240	equivalent
-003B3AF0	1556	equivalent
+003B3AF0	1556	WRONG
 003B4104	4	equivalent
 003B4108	356	equivalent
 003B426C	132	equivalent
@@ -11909,7 +11909,7 @@
 003B4344	392	equivalent
 003B44CC	8	equivalent
 003B44D4	1096	equivalent
-003B491C	1408	equivalent
+003B491C	1408	WRONG
 003B4E9C	260	equivalent
 003B4FA0	4	mocked
 003B4FA4	4	mocked
@@ -11968,7 +11968,7 @@
 003B76F4	80	equivalent
 003B7744	188	equivalent
 003B7800	8	equivalent
-003B7808	1328	equivalent
+003B7808	1328	WRONG
 003B7D38	116	equivalent
 003B7DAC	32	equivalent
 003B7DCC	40	equivalent
@@ -11990,7 +11990,7 @@
 003B8EC0	624	equivalent
 003B9130	264	equivalent
 003B9238	4	equivalent
-003B923C	120	mocked
+003B923C	120	equivalent
 003B92B4	324	equivalent
 003B93F8	1140	equivalent
 003B986C	332	equivalent
@@ -12020,7 +12020,7 @@
 003BA67C	8	equivalent
 003BA684	16	equivalent
 003BA694	236	equivalent
-003BA780	1752	equivalent
+003BA780	1752	WRONG
 003BAE58	500	mocked
 003BB04C	32	equivalent
 003BB06C	216	equivalent
@@ -12088,7 +12088,7 @@
 003BD538	116	equivalent
 003BD5AC	196	equivalent
 003BD670	8	equivalent
-003BD678	1328	equivalent
+003BD678	1328	WRONG
 003BDBA8	156	equivalent
 003BDC44	4	equivalent
 003BDC48	56	equivalent
@@ -12106,7 +12106,7 @@
 003BE080	56	equivalent
 003BE0B8	212	equivalent
 003BE18C	8	equivalent
-003BE194	1328	equivalent
+003BE194	1328	WRONG
 003BE6C4	4	equivalent
 003BE6C8	56	equivalent
 003BE700	192	equivalent
@@ -12116,7 +12116,7 @@
 003BE858	100	equivalent
 003BE8BC	52	equivalent
 003BE8F0	8	equivalent
-003BE8F8	1328	equivalent
+003BE8F8	1328	WRONG
 003BEE28	4	equivalent
 003BEE2C	300	equivalent
 003BEF58	356	equivalent
@@ -12164,7 +12164,7 @@
 003C0AC4	116	equivalent
 003C0B38	212	equivalent
 003C0C0C	8	equivalent
-003C0C14	1328	equivalent
+003C0C14	1328	WRONG
 003C1144	156	equivalent
 003C11E0	4	equivalent
 003C11E4	56	equivalent
@@ -12182,7 +12182,7 @@
 003C15C4	56	equivalent
 003C15FC	212	equivalent
 003C16D0	8	equivalent
-003C16D8	1328	equivalent
+003C16D8	1328	WRONG
 003C1C08	108	equivalent
 003C1C74	168	equivalent
 003C1D1C	388	equivalent
@@ -12247,7 +12247,7 @@
 003C436C	32	equivalent
 003C438C	8	equivalent
 003C4394	20	equivalent
-003C43A8	1448	equivalent
+003C43A8	1448	WRONG
 003C4950	156	equivalent
 003C49EC	180	equivalent
 003C4AA0	12	mocked
@@ -12270,7 +12270,7 @@
 003C501C	80	equivalent
 003C506C	92	equivalent
 003C50C8	8	equivalent
-003C50D0	1332	equivalent
+003C50D0	1332	WRONG
 003C5604	9148	equivalent
 003C79C0	96	equivalent
 003C7A20	80	equivalent
@@ -12286,7 +12286,7 @@
 003C7CFC	44	equivalent
 003C7D28	172	equivalent
 003C7DD4	24	equivalent
-003C7DEC	100	equivalent
+003C7DEC	100	mocked
 003C7E50	112	equivalent
 003C7EC0	24	equivalent
 003C7ED8	16	equivalent
@@ -12461,7 +12461,7 @@
 003CF1AC	80	equivalent
 003CF1FC	216	equivalent
 003CF2D4	20	equivalent
-003CF2E8	1500	equivalent
+003CF2E8	1500	partial
 003CF8C4	8	equivalent
 003CF8CC	756	equivalent
 003CFBC0	492	equivalent
@@ -12469,7 +12469,7 @@
 003CFDB4	508	equivalent
 003CFFB0	144	equivalent
 003D0040	604	equivalent
-003D029C	1140	partial
+003D029C	1140	equivalent
 003D0710	108	equivalent
 003D077C	248	equivalent
 003D0874	276	equivalent
@@ -12713,7 +12713,7 @@
 003D8A50	1332	partial
 003D8F84	688	mocked
 003D9234	216	equivalent
-003D930C	484	mocked
+003D930C	484	WRONG
 003D94F0	604	mocked
 003D974C	36	equivalent
 003D9770	280	equivalent
@@ -12939,7 +12939,7 @@
 003E0C9C	232	equivalent
 003E0D84	60	equivalent
 003E0DC0	12	equivalent
-003E0DCC	668	equivalent
+003E0DCC	668	WRONG
 003E1068	28	equivalent
 003E1084	332	equivalent
 003E11D0	8	equivalent
@@ -13060,7 +13060,7 @@
 003E45D0	212	equivalent
 003E46A4	36	equivalent
 003E46C8	56	equivalent
-003E4700	312	equivalent
+003E4700	312	mocked
 003E4838	100	equivalent
 003E489C	328	equivalent
 003E49E4	112	equivalent
@@ -13092,11 +13092,11 @@
 003E5B78	260	equivalent
 003E5C7C	228	equivalent
 003E5D60	460	equivalent
-003E5F2C	424	equivalent
+003E5F2C	424	WRONG
 003E60D4	44	equivalent
 003E6100	372	equivalent
-003E6274	372	equivalent
-003E63E8	372	equivalent
+003E6274	372	WRONG
+003E63E8	372	WRONG
 003E655C	96	equivalent
 003E65BC	68	equivalent
 003E6600	128	equivalent
@@ -13157,7 +13157,7 @@
 003ED284	1296	equivalent
 003ED794	1016	equivalent
 003EDB8C	688	equivalent
-003EDE3C	1292	equivalent
+003EDE3C	1292	WRONG
 003EE348	4	equivalent
 003EE34C	16	equivalent
 003EE35C	16	equivalent
@@ -13188,7 +13188,7 @@
 003EF2FC	32	equivalent
 003EF31C	1544	equivalent
 003EF924	1884	equivalent
-003F0080	1624	equivalent
+003F0080	1624	WRONG
 003F06D8	892	equivalent
 003F0A54	1892	equivalent
 003F11B8	52	equivalent
@@ -13262,8 +13262,8 @@
 003F80EC	356	equivalent
 003F8250	544	equivalent
 003F8470	144	equivalent
-003F8500	24	equivalent
-003F8518	84	partial
+003F8500	24	WRONG
+003F8518	84	equivalent
 003F856C	148	equivalent
 003F8600	96	equivalent
 003F8660	20	equivalent
@@ -13345,7 +13345,7 @@
 003FE298	16	equivalent
 003FE2A8	256	equivalent
 003FE3A8	700	partial
-003FE664	612	partial
+003FE664	612	equivalent
 003FE8C8	1488	partial
 003FEE98	116	equivalent
 003FEF0C	312	equivalent
@@ -13486,7 +13486,7 @@
 00407A24	60	equivalent
 00407A60	44	equivalent
 00407A8C	44	equivalent
-00407AB8	60	mocked
+00407AB8	60	equivalent
 00407AF4	68	equivalent
 00407B38	12	equivalent
 00407B44	192	equivalent
@@ -13573,7 +13573,7 @@
 00409F64	16	equivalent
 00409F74	24	equivalent
 00409F8C	500	equivalent
-0040A180	428	partial
+0040A180	428	equivalent
 0040A32C	48	equivalent
 0040A35C	556	equivalent
 0040A588	612	equivalent
@@ -13664,7 +13664,7 @@
 0040E82C	52	equivalent
 0040E860	140	equivalent
 0040E8EC	124	equivalent
-0040E968	204	mocked
+0040E968	204	equivalent
 0040EA34	112	equivalent
 0040EAA4	64	equivalent
 0040EAE4	196	mocked
@@ -13857,7 +13857,7 @@
 004150C4	356	mocked
 0041522C	564	equivalent
 00415460	84	equivalent
-004154B4	316	equivalent
+004154B4	316	mocked
 004155F0	48	equivalent
 00415620	4	equivalent
 00415624	32	equivalent
@@ -13868,10 +13868,10 @@
 004156E8	104	equivalent
 00415750	160	equivalent
 004157F0	4	equivalent
-004157F4	68	equivalent
+004157F4	68	mocked
 00415838	1020	equivalent
 00415C34	640	partial
-00415EB4	152	equivalent
+00415EB4	152	mocked
 00415F4C	248	mocked
 00416044	232	equivalent
 0041612C	44	equivalent
@@ -13880,7 +13880,7 @@
 00416204	1992	equivalent
 004169CC	1128	equivalent
 00416E34	120	equivalent
-00416EAC	68	equivalent
+00416EAC	68	mocked
 00416EF0	8	equivalent
 00416EF8	16	equivalent
 00416F08	148	equivalent
@@ -13971,7 +13971,7 @@
 00419BB0	160	equivalent
 00419C50	44	equivalent
 00419C7C	184	equivalent
-00419D34	1376	partial
+00419D34	1376	equivalent
 0041A294	64	equivalent
 0041A2D4	8	equivalent
 0041A2DC	672	equivalent
@@ -14341,7 +14341,7 @@
 004293C4	8	equivalent
 004293CC	168	equivalent
 00429474	4	equivalent
-00429478	1536	equivalent
+00429478	1536	WRONG
 00429A78	8	equivalent
 00429A80	36	equivalent
 00429AA4	192	equivalent
@@ -14376,7 +14376,7 @@
 0042B5DC	600	equivalent
 0042B834	404	equivalent
 0042B9C8	356	equivalent
-0042BB2C	560	equivalent
+0042BB2C	560	WRONG
 0042BD5C	1408	equivalent
 0042C2DC	1244	equivalent
 0042C7B8	1068	equivalent
@@ -14396,12 +14396,12 @@
 0042E4CC	808	equivalent
 0042E7F4	212	equivalent
 0042E8C8	200	equivalent
-0042E990	1568	equivalent
+0042E990	1568	partial
 0042EFB0	4872	partial
 004302B8	132	equivalent
 0043033C	1248	equivalent
 0043081C	4024	partial
-004317D4	1876	partial
+004317D4	1876	equivalent
 00431F28	28	equivalent
 00431F44	824	equivalent
 0043227C	248	equivalent
@@ -14533,7 +14533,7 @@
 00439E74	900	equivalent
 0043A1F8	84	equivalent
 0043A24C	632	mocked
-0043A4C4	1092	equivalent
+0043A4C4	1092	partial
 0043A908	2940	mocked
 0043B484	52	equivalent
 0043B4B8	56	equivalent
@@ -14550,7 +14550,7 @@
 0043BD0C	160	equivalent
 0043BDAC	72	equivalent
 0043BDF4	480	mocked
-0043BFD4	284	equivalent
+0043BFD4	284	mocked
 0043C0F0	68	equivalent
 0043C134	296	equivalent
 0043C25C	72	equivalent
@@ -14951,7 +14951,7 @@
 00453C40	56	equivalent
 00453C78	72	equivalent
 00453CC0	32	equivalent
-00453CE0	360	mocked
+00453CE0	360	equivalent
 00453E48	412	equivalent
 00453FE4	80	equivalent
 00454034	44	equivalent
@@ -15197,7 +15197,7 @@
 00463FD0	24	equivalent
 00463FE8	548	mocked
 0046420C	396	equivalent
-00464398	244	equivalent
+00464398	244	mocked
 0046448C	72	equivalent
 004644D4	732	equivalent
 004647B0	24	equivalent
@@ -15206,7 +15206,7 @@
 00464DFC	64	equivalent
 00464E3C	300	equivalent
 00464F68	8	equivalent
-00464F70	324	mocked
+00464F70	324	WRONG
 004650B4	216	mocked
 0046518C	400	equivalent
 0046531C	180	mocked
@@ -15667,7 +15667,7 @@
 00480DE4	1820	mocked
 00481500	92	equivalent
 0048155C	152	mocked
-004815F4	192	partial
+004815F4	192	equivalent
 004816B4	348	equivalent
 00481810	72	equivalent
 00481858	416	mocked
@@ -16014,7 +16014,7 @@
 0048ED44	76	equivalent
 0048ED90	204	equivalent
 0048EE5C	84	equivalent
-0048EEB0	16	equivalent
+0048EEB0	16	mocked
 0048EEC0	184	equivalent
 0048EF78	284	equivalent
 0048F094	28	mocked
@@ -16081,7 +16081,7 @@
 00490C38	112	equivalent
 00490CA8	40	equivalent
 00490CD0	480	equivalent
-00490EB0	132	mocked
+00490EB0	132	equivalent
 00490F34	80	equivalent
 00490F84	216	equivalent
 0049105C	268	equivalent
@@ -16227,7 +16227,7 @@
 00496678	44	equivalent
 004966A4	48	equivalent
 004966D4	96	mocked
-00496734	144	equivalent
+00496734	144	mocked
 004967C4	240	mocked
 004968B4	164	equivalent
 00496958	208	equivalent
@@ -16357,7 +16357,7 @@
 0049C1D4	52	equivalent
 0049C208	300	equivalent
 0049C334	392	equivalent
-0049C4BC	256	equivalent
+0049C4BC	256	mocked
 0049C5BC	360	equivalent
 0049C724	264	equivalent
 0049C82C	20	equivalent
@@ -16449,7 +16449,7 @@
 0049FDFC	4	equivalent
 0049FE00	116	equivalent
 0049FE74	292	equivalent
-0049FF98	144	equivalent
+0049FF98	144	mocked
 004A0028	8	equivalent
 004A0030	8	equivalent
 004A0038	336	equivalent
@@ -16485,7 +16485,7 @@
 004A107C	452	equivalent
 004A1240	48	equivalent
 004A1270	112	equivalent
-004A12E0	236	equivalent
+004A12E0	236	mocked
 004A13CC	4	equivalent
 004A13D0	4	equivalent
 004A13D4	104	equivalent
@@ -16585,10 +16585,10 @@
 004A559C	120	equivalent
 004A5614	28	equivalent
 004A5630	364	equivalent
-004A579C	156	mocked
+004A579C	156	equivalent
 004A5838	120	equivalent
 004A58B0	76	equivalent
-004A58FC	204	mocked
+004A58FC	204	equivalent
 004A59C8	48	equivalent
 004A59F8	604	mocked
 004A5C54	56	equivalent
@@ -16669,7 +16669,7 @@
 004AB348	392	mocked
 004AB4D0	120	equivalent
 004AB548	52	equivalent
-004AB57C	116	equivalent
+004AB57C	116	mocked
 004AB5F0	8	equivalent
 004AB5F8	176	mocked
 004AB6A8	96	equivalent
@@ -16698,10 +16698,10 @@
 004AD81C	252	equivalent
 004AD918	208	equivalent
 004AD9E8	348	equivalent
-004ADB44	612	equivalent
-004ADDA8	308	equivalent
+004ADB44	612	mocked
+004ADDA8	308	mocked
 004ADEDC	264	equivalent
-004ADFE4	252	equivalent
+004ADFE4	252	mocked
 004AE0E0	100	equivalent
 004AE144	924	partial
 004AE4E0	776	partial
@@ -16710,7 +16710,7 @@
 004AF000	376	equivalent
 004AF178	20	equivalent
 004AF18C	276	mocked
-004AF2A0	240	mocked
+004AF2A0	240	equivalent
 004AF390	32	equivalent
 004AF3B0	20	equivalent
 004AF3C4	336	equivalent
@@ -16772,7 +16772,7 @@
 004B4210	652	equivalent
 004B449C	20	equivalent
 004B44B0	416	equivalent
-004B4650	428	equivalent
+004B4650	428	rounding
 004B47FC	280	equivalent
 004B4914	160	equivalent
 004B49B4	160	equivalent
@@ -16803,7 +16803,7 @@
 004B76D4	240	equivalent
 004B77C4	76	equivalent
 004B7810	428	equivalent
-004B79BC	5080	partial
+004B79BC	5080	WRONG
 004B8D94	1060	equivalent
 004B91B8	184	mocked
 004B9270	24	mocked
@@ -16837,7 +16837,7 @@
 004BA260	380	equivalent
 004BA3DC	532	equivalent
 004BA5F0	64	equivalent
-004BA630	140	equivalent
+004BA630	140	WRONG
 004BA6BC	2148	equivalent
 004BAF20	368	equivalent
 004BB090	40	mocked
@@ -16897,7 +16897,7 @@
 004BDC4C	148	equivalent
 004BDCE0	8	equivalent
 004BDCE8	4	equivalent
-004BDCEC	196	equivalent
+004BDCEC	196	WRONG
 004BDDB0	312	equivalent
 004BDEE8	84	equivalent
 004BDF3C	188	equivalent
@@ -16908,7 +16908,7 @@
 004BE2E0	8	equivalent
 004BE2E8	1392	equivalent
 004BE858	348	equivalent
-004BE9B4	140	mocked
+004BE9B4	140	equivalent
 004BEA40	108	equivalent
 004BEAAC	92	equivalent
 004BEB08	2084	equivalent
@@ -16940,7 +16940,7 @@
 004C06E8	20	equivalent
 004C06FC	220	equivalent
 004C07D8	48	equivalent
-004C0808	20	mocked
+004C0808	20	equivalent
 004C081C	692	mocked
 004C0AD0	84	equivalent
 004C0B24	172	equivalent
@@ -16952,7 +16952,7 @@
 004C0FF8	144	equivalent
 004C1088	60	equivalent
 004C10C4	208	equivalent
-004C1194	360	mocked
+004C1194	360	equivalent
 004C12FC	4	equivalent
 004C1300	136	equivalent
 004C1388	144	equivalent
@@ -17022,7 +17022,7 @@
 004C5100	2032	mocked
 004C58F0	512	mocked
 004C5AF0	60	mocked
-004C5B2C	340	equivalent
+004C5B2C	340	WRONG
 004C5C80	168	mocked
 004C5D28	84	equivalent
 004C5D7C	4	mocked
@@ -17103,7 +17103,7 @@
 004CA48C	280	equivalent
 004CA5A4	332	mocked
 004CA6F0	660	equivalent
-004CA984	332	mocked
+004CA984	332	equivalent
 004CAAD0	180	mocked
 004CAB84	4	equivalent
 004CAB88	56	mocked
@@ -17115,7 +17115,7 @@
 004CB248	280	mocked
 004CB360	392	equivalent
 004CB4E8	24	equivalent
-004CB500	152	mocked
+004CB500	152	equivalent
 004CB598	332	mocked
 004CB6E4	132	equivalent
 004CB768	72	equivalent
@@ -17244,7 +17244,7 @@
 004D463C	80	mocked
 004D468C	216	equivalent
 004D4764	860	mocked
-004D4AC0	540	equivalent
+004D4AC0	540	partial
 004D4CDC	1968	equivalent
 004D548C	304	equivalent
 004D55BC	64	equivalent
@@ -17252,7 +17252,7 @@
 004D5810	568	mocked
 004D5A48	1184	equivalent
 004D5EE8	40	equivalent
-004D5F10	196	equivalent
+004D5F10	196	WRONG
 004D5FD4	2712	equivalent
 004D6A6C	40	mocked
 004D6A94	20	equivalent
@@ -17307,7 +17307,7 @@
 004D9D50	12	equivalent
 004D9D5C	4	equivalent
 004D9D60	12	mocked
-004D9D6C	140	mocked
+004D9D6C	140	equivalent
 004D9DF8	1164	mocked
 004DA284	124	mocked
 004DA300	156	equivalent
@@ -17322,7 +17322,7 @@
 004DB194	124	mocked
 004DB210	404	equivalent
 004DB3A4	72	equivalent
-004DB3EC	140	mocked
+004DB3EC	140	equivalent
 004DB478	104	equivalent
 004DB4E0	628	equivalent
 004DB754	4	equivalent
@@ -17392,8 +17392,8 @@
 004E0948	384	equivalent
 004E0AC8	44	equivalent
 004E0AF4	432	equivalent
-004E0CA4	36	mocked
-004E0CC8	36	mocked
+004E0CA4	36	equivalent
+004E0CC8	36	equivalent
 004E0CEC	344	equivalent
 004E0E44	176	equivalent
 004E0EF4	192	equivalent
@@ -17565,7 +17565,7 @@
 004EAE34	36	equivalent
 004EAE58	176	equivalent
 004EAF08	132	equivalent
-004EAF8C	492	mocked
+004EAF8C	492	equivalent
 004EB178	28	equivalent
 004EB194	192	equivalent
 004EB254	252	mocked
@@ -17689,7 +17689,7 @@
 004EF2E4	292	equivalent
 004EF408	16	equivalent
 004EF418	528	equivalent
-004EF628	36	mocked
+004EF628	36	equivalent
 004EF64C	416	equivalent
 004EF7EC	656	equivalent
 004EFA7C	52	equivalent
@@ -17765,7 +17765,7 @@
 004F3AC8	296	equivalent
 004F3BF0	112	equivalent
 004F3C60	348	equivalent
-004F3DBC	2820	mocked
+004F3DBC	2820	WRONG
 004F48C0	24	mocked
 004F48D8	24	mocked
 004F48F0	172	equivalent
@@ -18093,7 +18093,7 @@
 00504CC0	136	equivalent
 00504D48	392	equivalent
 00504ED0	452	equivalent
-00505094	456	equivalent
+00505094	456	mocked
 0050525C	452	equivalent
 00505420	92	equivalent
 0050547C	392	equivalent
@@ -18118,7 +18118,7 @@
 00507AB8	40	mocked
 00507AE0	504	equivalent
 00507CD8	200	equivalent
-00507DA0	700	equivalent
+00507DA0	700	mocked
 0050805C	72	equivalent
 005080A4	160	equivalent
 00508144	872	mocked
@@ -18742,8 +18742,8 @@
 0052FBDC	96	equivalent
 0052FC3C	104	equivalent
 0052FCA4	112	equivalent
-0052FD14	104	equivalent
-0052FD7C	80	equivalent
+0052FD14	104	mocked
+0052FD7C	80	mocked
 0052FDCC	28	equivalent
 0052FDE8	40	equivalent
 0052FE10	8	equivalent
@@ -18792,7 +18792,7 @@
 00533304	252	equivalent
 00533400	240	equivalent
 00533644	64	equivalent
-00533CD4	96	equivalent
+00533CD4	96	WRONG
 00533D34	64	equivalent
 005345D4	180	equivalent
 005367D4	16	equivalent
@@ -19503,7 +19503,7 @@
 005608CC	52	equivalent
 00560900	20	equivalent
 00560A68	80	equivalent
-00560AB8	456	equivalent
+00560AB8	456	WRONG
 00560C80	52	equivalent
 00560CB4	20	equivalent
 00560CC8	140	equivalent
@@ -19530,7 +19530,7 @@
 00561334	32	equivalent
 00561354	40	equivalent
 0056137C	88	equivalent
-005613D4	556	equivalent
+005613D4	556	mocked
 00561600	160	equivalent
 005616A0	360	equivalent
 00561808	348	equivalent
@@ -19550,7 +19550,7 @@
 00562930	72	equivalent
 00562978	272	equivalent
 00562A88	156	equivalent
-00562B24	568	mocked
+00562B24	568	equivalent
 00562D5C	160	equivalent
 00562DFC	360	equivalent
 00562F64	356	equivalent
@@ -19632,7 +19632,7 @@
 00568068	56	equivalent
 005680A0	288	equivalent
 005681C0	100	equivalent
-00568224	428	equivalent
+00568224	428	mocked
 005683D0	968	equivalent
 00568798	296	equivalent
 005688C0	244	equivalent
@@ -20230,7 +20230,7 @@
 00588224	44	equivalent
 00588250	8	equivalent
 00588258	16	equivalent
-00588268	236	mocked
+00588268	236	equivalent
 00588354	68	equivalent
 00588398	24	equivalent
 005883B0	56	equivalent
@@ -20308,7 +20308,7 @@
 0058B708	28	equivalent
 0058BABC	52	equivalent
 0058BAF0	92	equivalent
-0058BDA4	96	equivalent
+0058BDA4	96	WRONG
 0058C060	252	equivalent
 0058C364	12	equivalent
 0058D200	64	equivalent
@@ -23552,7 +23552,7 @@
 0063AD50	80	mocked
 0063ADA0	64	equivalent
 0063ADE0	20	equivalent
-0063ADF4	180	mocked
+0063ADF4	180	equivalent
 0063AEA8	30692	partial
 0064268C	30604	partial
 00649E18	5768	equivalent
@@ -23585,7 +23585,7 @@
 006530C8	4	equivalent
 006530CC	64	equivalent
 0065310C	220	mocked
-006531E8	148	mocked
+006531E8	148	equivalent
 0065327C	144	equivalent
 0065330C	124	equivalent
 00653388	80	equivalent
@@ -24229,7 +24229,7 @@
 0067FB90	1080	rounding
 0067FFC8	232	equivalent
 006800B0	92	equivalent
-0068010C	1440	equivalent
+0068010C	1440	rounding
 006806AC	68	equivalent
 006806F0	16	equivalent
 00680700	4	equivalent
@@ -24559,7 +24559,7 @@
 00688E10	204	equivalent
 00688EDC	52	equivalent
 00688F10	72	equivalent
-00688F58	204	equivalent
+00688F58	204	WRONG
 00689024	72	equivalent
 0068906C	92	equivalent
 006890C8	376	equivalent
@@ -24739,7 +24739,7 @@
 0068FD18	228	equivalent
 0068FDFC	1000	equivalent
 006901E4	56	equivalent
-0069021C	960	equivalent
+0069021C	960	WRONG
 006905DC	416	equivalent
 0069077C	864	equivalent
 00690ADC	428	equivalent

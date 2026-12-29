@@ -54,7 +54,8 @@ class Game:
             for line in open(ROOT + '/config/symbols.tsv', encoding='utf-8'):
                 p = line.rstrip('\n').split('\t')
                 if len(p) == 2 and not line.startswith('#'):
-                    self.by_name.setdefault(p[0], int(p[1], 16) & ~1)
+                    a = int(p[1], 16)
+                    self.by_name.setdefault(p[0], a & ~1 if a < TEXT_END else a)     # (odd: Thumb code, but data may be anywhere)
         self.helpers = {}                                       # what the game's compiler brought along: config/helpers.txt
         for line in open(ROOT + '/config/helpers.txt', encoding='utf-8') if os.path.exists(ROOT + '/config/helpers.txt') else ():
             p = line.split('#')[0].split()
