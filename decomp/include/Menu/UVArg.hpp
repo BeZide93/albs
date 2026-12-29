@@ -57,9 +57,11 @@ struct S_003B62F0_1C_0_10
     u8 unk44; // 44
 };
 
-// 0x8 bytes, as far as is known
+// The part of a texture that is drawn, in shares of its size.
+// 0x10 bytes
 class sead::UVArg
 {
 public:
     sead::Vector2f mMin; // 0
+    sead::Vector2f mSize; // 8
 };

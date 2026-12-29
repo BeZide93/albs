@@ -352,7 +352,10 @@ bool Bgm::play(nw::snd::SoundActor* soundActor, s32 soundId)
             startInfo.mStreamFilePath = NULL;
             startInfo.mWaveFile = NULL;
             field<s32>(&startInfo, 0x38) = 0;
+            field<u8>(&startInfo, 0x3C) = 0;
+            field<s8>(&startInfo, 0x3D) = -1;
             startInfo.mEnableFlags = 1;
+            startInfo.mStartOffsetType = 2;
             startInfo.mStopCallback = NULL;
             startInfo.mStartOffset = mStartOffset;
             startResult = ((nw::snd::SoundStartable*)soundActor)->startSound(&mHandle, soundId, &startInfo);
@@ -431,7 +434,10 @@ bool Bgm::prepare(nw::snd::SoundActor* soundActor, s32 soundId, s32 startOffset)
             startInfo.mStreamFilePath = NULL;
             startInfo.mSequenceSoundInfo.mBankIds[3] = -1;
             startInfo.mSequenceSoundInfo.mBankIds[1] = -1;
+            field<u8>(&startInfo, 0x3C) = 0;
+            field<s8>(&startInfo, 0x3D) = -1;
             startInfo.mEnableFlags = 1;
+            startInfo.mStartOffsetType = 2;
             startInfo.mStopCallback = NULL;
             startInfo.mWaveFile = NULL;
             field<s32>(&startInfo, 0x38) = 0;

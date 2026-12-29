@@ -99,6 +99,8 @@ write a function (in `../tools/albw/`, run on the compiled sources, are the tool
   variable of 0x40, and the game stopped after Begin on the file select.
 - Something the game puts into a structure on its stack that only the callee reads (`decomp_frames.py`), and variables that are
   passed on though nothing ever filled them (`decomp_unfilled.py`). An `if` with an empty body is often the trace of one.
+  Read what `decomp_frames.py --maybe` adds, too: there the callee hands the address on, and the tool can't tell who reads it.
+  `WorldCapture::draw` set where its part of the picture starts and not how large it is, and Items and Gear were drawn twice.
 - Arguments missing at a call through a table or a pointer, or a 0 in place of the fifth and later ones; and functions that hand on
   arguments they don't look at, declared without them (`decomp_passes.py`).
 - A result that the declaration lacks, of a function that is only called through a pointer: factories, delegates

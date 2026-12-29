@@ -55,6 +55,7 @@ void DemoStopSeCommand::execute(DemoMgr* demoMgr)
             ((xlink::LocatorSLink*)locator)->mSoundId = -1;
             ((xlink::LocatorSLink*)locator)->unk0 = 0;
             ((xlink::LocatorSLink*)locator)->mAsset = NULL;
+            ((xlink::LocatorSLink*)locator)->mKind = 0;
             eventPlayer_->mSounds->searchAsset(((xlink::LocatorSLink*)locator), name);
             eventPlayer_->mSounds->stop(((xlink::LocatorSLink*)locator));
         }

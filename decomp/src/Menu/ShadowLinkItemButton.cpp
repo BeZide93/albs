@@ -453,10 +453,14 @@ void WorldCapture::draw(bool isLeftEye, f32 alpha)
         f32 y2 = viewport->mMax.y;
         uv.mMin.x = 0.0f;
         uv.mMin.y = 0.0f;
+        uv.mSize.x = 1.0f;
+        uv.mSize.y = 1.0f;
         if (mKind == 2) {
             uv.mMin.y = 1.0f;
         } else {
             uv.mMin.y = 1.0f - viewportWidth / (f32)(u32)textureUnit.mHeight;
+            uv.mSize.x = (y2 - y) / (f32)(u32)textureUnit.mWidth;
+            uv.mSize.y = viewportWidth / (f32)(u32)textureUnit.mHeight;
         }
         f32 centerX = sead::Vector3f::zero.x;
         f32 y3 = sead::Vector3f::zero.y;
