@@ -491,7 +491,9 @@ extern "C" void albw_ui_edges(float* ex, float* ey) {
 }
 
 // pica.c: the touch screen's frame, told by its textures' keys
+namespace { void EquipNote(); }
 extern "C" void albw_overlay_textures(const uint32_t* keys, int count, int covered) {
+    struct After { ~After() { EquipNote(); } } after;   // (once the lock below is let go)
     std::lock_guard<std::mutex> g(keys_lock);
     frame_covered = covered != 0;
     frame_key_count = std::min(count, 64);
@@ -636,6 +638,28 @@ Equip EquipScreen() {
     if (HasKey(kItemPlate) && HasKey(kXYFrame)) return Equip::Items;
     if (HasKey(kItemBoard[0]) && HasKey(kItemBoard[1]) && HasKey(kItemsOpened)) return Equip::Items;   // (no items yet: its board alone)
     return Equip::None;
+}
+// The Items screen on its way in or out: for a third of a second the touch screen holds the map and the board both, and the
+// menu is shown once the map is gone (FrameMenu). The top screen's description is there for most of that time: placed as
+// in play, large in the view's middle, it flashed up as RT opened the Items and again as they closed (2026-12-29, the
+// user's clip). It is shown with the board only (pica_sw.c pica_top_ui_scale). Told by the board or its plates (none with
+// the only item in a button's slot) with the map's pieces, and what only the player's own opening has (the X and Y slots,
+// kItemsOpened), or the frame before: an item going in by itself (ItemGoingIn) comes over the map too, its message on the
+// top screen. The Gear screen's, on its way out: gone at once in the game, but the pictures made between the last frame
+// with it and the first without (above 60 fps) had it large once more.
+std::atomic<bool> equip_moving{false};
+bool EquipMoving(bool before) {   // (before: the Items or Gear screen, or on its way, the frame before)
+    if (FrameKind() != FramePlay) return false;
+    std::lock_guard<std::mutex> g(keys_lock);
+    if (before && (HasKey(kGearWood) || (HasKey(kGearBoard[0]) && HasKey(kGearBoard[1])))) return true;
+    return (HasKey(kItemPlate) || (HasKey(kItemBoard[0]) && HasKey(kItemBoard[1]))) &&
+           (before || HasKey(kXYFrame) || HasKey(kItemsOpened));
+}
+void EquipNote() {   // (each frame of the touch screen: albw_overlay_textures)
+    static bool before = false;
+    const bool moving = EquipMoving(before);
+    before = moving || EquipScreen() != Equip::None;
+    equip_moving.store(moving, std::memory_order_relaxed);
 }
 // The game showing the Items board itself as an item goes in (the lamp's, the bottom screen's own animation while its
 // message shows on top): nothing to touch there. Pulled up over the view as the Items screen, it covered the right of
@@ -1123,6 +1147,8 @@ extern "C" int albw_hud_layout(void) {
     if (!HudLayoutNow()) return 0;
     return EquipScreen() != Equip::None ? 2 : 1;   // (2: the Items or Gear screen, its description panel placed too)
 }
+// ...and whether the Items or Gear screen is on its way in or out there (its description left out: shown with the board only)
+extern "C" int albw_equip_moving(void) { return equip_moving.load(std::memory_order_relaxed) ? 1 : 0; }
 // ...and while the touch screen holds nothing yet, as the game fades in: a piece of the HUD it knows is placed all the same
 extern "C" int albw_hud_fading_in(void) { return FrameKind() == FrameNone && !P::original.load(std::memory_order_relaxed) ? 1 : 0; }
 extern "C" int albw_hud_hidden(void) {

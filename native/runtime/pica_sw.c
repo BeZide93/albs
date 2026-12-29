@@ -1574,7 +1574,16 @@ static struct { int drawn; float slide; } hud_gauge[2];
 #define HUD_SIGN_TOP .883f
 #define HUD_SIGN_LEFT .965f
 static struct { int drawn; float x0, x1, y0, y1; } hud_sign[2];
-void pica_top_dim_reset(int picture) { top_dim_seen[picture ? 1 : 0] = 0; hud_nth_n[picture ? 1 : 0] = 0; hud_gauge[picture ? 1 : 0].drawn = hud_sign[picture ? 1 : 0].drawn = 0; }
+/* How far the game has slid the hearts this picture, by the first of their pieces that is remembered: behind the Items and
+   Gear screens a piece not remembered yet (a heart lost just before) goes with them. */
+static struct { int drawn; float slide; } hud_row[2];
+/* The Items and Gear screens' description: its box so far in each picture, its frame drawn first */
+static struct { int drawn; float x0, x1, y0, y1; } equip_box[2];
+void pica_top_dim_reset(int picture) {
+    const int p = picture ? 1 : 0;
+    top_dim_seen[p] = 0; hud_nth_n[p] = 0;
+    hud_gauge[p].drawn = hud_sign[p].drawn = hud_row[p].drawn = equip_box[p].drawn = 0;
+}
 /* the entry of the piece drawn now (its texture's key, its middle), -1 none; counts it in its picture: once a draw */
 static int hud_kept_nth;
 static int hud_kept_find(uint32_t key, float y, int picture) {
@@ -2141,17 +2150,26 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
        fades in (its first frames back from a minigame: the HUD at the 3DS's places for two) */
     int kept = -1, kept_known = 0, dialogs = 0, sign = 0; float slide = 0.f;   /* (slide: how far the game has slid it down from its rest; up, less than 0) */
     extern int g_fi_replaying; extern int albw_hud_fading_in(void);
-    if (!not_hud && layout != 2 && (y0 + y1) * .5f > 1.f / 3 && (layout || albw_hud_fading_in())) {
+    /* The hearts' last ones, drawn on their own (the beating heart, empty ones, a second row's end), reach into the middle
+       third of the screen: the eighth to the tenth of a row. Remembered as the others are: in play their row's group has
+       them at the left; as the Items and Gear screens came up the rows slid without them, a little down the view, and
+       behind those screens they stood in its middle (2026-12-29, the user's clip: two hearts by the Close bar). */
+    const int font = pica_tex_key() == 0x7a9729ccu || pica_tex_key() == 0xda019ec5u || pica_tex_key() == 0x95a18b9au;
+    const int row_end = (y0 + y1) * .5f <= 1.f / 3 && y0 > .02f && y1 - y0 < .6f && x1 - x0 < .3f && (x0 + x1) * .5f <= .25f && !font;
+    /* (behind the Items and Gear screens too, where the game has its HUD a quarter of the screen up: placed by where they
+       are there, the hearts and the gauge jumped past the view's top for the frame those screens came up) */
+    if (!not_hud && ((y0 + y1) * .5f > 1.f / 3 || row_end) && (layout || albw_hud_fading_in())) {
         static int off = -1; if (off < 0) off = getenv("PWR_ALBW_HUD_BY_GROUP") != NULL;   /* (=1: by its group alone, as before; a test) */
         const uint32_t k = pica_tex_key();
         if ((x0 + x1) * .5f > .25f && !off) {   /* (the upper left: none of the game's HUD) */
             const int p = g_fi_replaying ? 1 : 0;
             dialogs = 1;
-            if (k == HUD_SIGN) { hud_sign[p].drawn = 1; hud_sign[p].x0 = x0; hud_sign[p].x1 = x1; hud_sign[p].y0 = y0; hud_sign[p].y1 = y1; }
+            if (layout == 2) ;   /* (the description's) */
+            else if (k == HUD_SIGN) { hud_sign[p].drawn = 1; hud_sign[p].x0 = x0; hud_sign[p].x1 = x1; hud_sign[p].y0 = y0; hud_sign[p].y1 = y1; }
             const float m = .01f;
-            sign = hud_sign[p].drawn && x0 >= hud_sign[p].x0 - m && x1 <= hud_sign[p].x1 + m && y0 >= hud_sign[p].y0 - m && y1 <= hud_sign[p].y1 + m;
+            sign = layout != 2 && hud_sign[p].drawn && x0 >= hud_sign[p].x0 - m && x1 <= hud_sign[p].x1 + m && y0 >= hud_sign[p].y0 - m && y1 <= hud_sign[p].y1 + m;
             if (sign && !layout) layout = 1;
-        } else if ((k == 0x7a9729ccu || k == 0xda019ec5u || k == 0x95a18b9au) && !off) dialogs = !hud_kept_like(k, x0, x1, y0, y1);   /* (the game's font, the Japanese game's and its furigana: a dialog's speaker) */
+        } else if (font && !off) dialogs = !hud_kept_like(k, x0, x1, y0, y1);   /* (the game's font, the Japanese game's and its furigana: a dialog's speaker) */
         else if (glow && !off) {   /* (drawn after the gauge's frame) */
             const int p = g_fi_replaying ? 1 : 0;
             if (hud_gauge[p].drawn) { kept_known = 1; slide = hud_gauge[p].slide; if (!layout) layout = 1; }
@@ -2164,12 +2182,41 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
                 if (!hud_gauge[p].drawn && x1 - x0 >= HUD_GAUGE_FRAME) { hud_gauge[p].drawn = 1; hud_gauge[p].slide = slide; }
                 else if (hud_gauge[p].drawn && kept_known) slide = hud_gauge[p].slide;
             }
-            else if (!hud_key(k) && (kept < 0 || hud_kept[kept].still < 3)) dialogs = !hud_kept_like(k, x0, x1, y0, y1);
+            else if (!hud_key(k) && !row_end && (kept < 0 || hud_kept[kept].still < 3)) dialogs = !hud_kept_like(k, x0, x1, y0, y1);
+            if (!hud_key(k) && (y0 + y1) * .5f < .8f) {   /* (the hearts) */
+                const int p = g_fi_replaying ? 1 : 0;
+                if (kept_known && !hud_row[p].drawn) { hud_row[p].drawn = 1; hud_row[p].slide = slide; }
+                else if (!kept_known && layout == 2 && hud_row[p].drawn && hud_kept_like(k, x0 + hud_row[p].slide, x1 + hud_row[p].slide, y0, y1)) { kept_known = 1; slide = hud_row[p].slide; }
+            }
             if (!g_fi_replaying && layout == 1 && k != HUD_SPARKLE && (kept_known || cy > 1.f / 3))
                 hud_kept_note(kept, k, (y0 + y1) * .5f, (x0 + x1) * .5f, (x1 - x0) * .5f, (y1 - y0) * .5f);
         }
     }
-    const int left_block = not_hud ? 0 : layout == 2 ? (y0 + y1) * .5f > 1.f / 3 && !ui_in_wide_stack(x0, x1, y0, y1) : layout && (kept_known || (cy > 1.f / 3 && !dialogs));
+    /* The Items and Gear screens' description, from its first frame: what lies within its frame, which is drawn first. (By
+       its groups, known from the second frame on, its icon was taken for one of the hearts for a frame, and they were
+       placed below its top in the next.) Left out while the screen comes or goes (albw/screen.cpp
+       albw_equip_moving): shown with the board only. */
+    int described = 0;
+    {
+        extern int albw_equip_moving(void); extern int pica_overlay_between(void);   /* (a picture between: whether it has the board) */
+        const int p = g_fi_replaying ? 1 : 0, moving = layout == 1 ? albw_equip_moving() : layout == 2 && g_fi_replaying && !pica_overlay_between();
+        if ((layout == 2 || moving) && !kept_known && !top_dim_seen[p]) {
+            const float m = .05f;
+            const int wide = y1 - y0 >= 1.5f && x0 > -.6f;
+            described = wide || (equip_box[p].drawn && x0 >= equip_box[p].x0 - m && x1 <= equip_box[p].x1 + m && y0 >= equip_box[p].y0 - m && y1 <= equip_box[p].y1 + m);
+            if (wide && !equip_box[p].drawn) { equip_box[p].drawn = 1; equip_box[p].x0 = x0; equip_box[p].x1 = x1; equip_box[p].y0 = y0; equip_box[p].y1 = y1; }
+            else if (wide) {
+                equip_box[p].x0 = fminf(equip_box[p].x0, x0); equip_box[p].x1 = fmaxf(equip_box[p].x1, x1);
+                equip_box[p].y0 = fminf(equip_box[p].y0, y0); equip_box[p].y1 = fmaxf(equip_box[p].y1, y1);
+            }
+            if (described && moving) {
+                if (told) fprintf(stderr, "uidbg: the Items description, left out: x %.3f..%.3f y %.3f..%.3f key %08x frame %u\n", x0, x1, y0, y1, pica_tex_key(), g_pica_ui_frame);
+                return 3;
+            }
+            if (described) cy = 0.f;
+        }
+    }
+    const int left_block = not_hud || described ? 0 : layout == 2 ? kept_known || ((y0 + y1) * .5f > 1.f / 3 && !ui_in_wide_stack(x0, x1, y0, y1)) : layout && (kept_known || (cy > 1.f / 3 && !dialogs));
     if (kept_known) { x0 += slide; x1 += slide; }   /* (placed as at rest; its slide after) */
     *msy = sy; *msx = sx;
     *moy = left_block || cy > 1.f / 3 ? ey - sy : cy < -1.f / 3 ? sy - ey : 0.f;
