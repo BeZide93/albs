@@ -32,7 +32,8 @@ import decomp  # noqa: E402
 REPO = os.path.dirname(os.path.dirname(HERE))
 NAME = r'%(?:"[^"]+"|[-\w.$]+)'
 FUNCTION = r'@(?:"[^"]+"|[-\w.$]+)'
-LONG = 0x1000
+LONG = 0x10000
+WORDS = 0x1000      # single words are followed this far
 
 
 def parts(text):
@@ -334,6 +335,9 @@ def load(pool, work):
                 accesses |= {('RW'[j == 0], r, o if size is not None else None, size or 0) for j, r, o in args if j < 2}
                 if callee != '_Z6memsetPvij':
                     copied |= {(r, o) for j, r, o in args if j == 1}
+            elif re.match(r'(_Z\d+)?__aeabi_vec_(ctor|dtor)', callee) and len(number) > 3:   # (array, function, an element's size, their number)
+                size = number[2] * number[3] if None not in number[2:4] else None
+                accesses |= {('WR'['dtor' in callee[:28]], r, o if size is not None else None, size or 0) for j, r, o in args if j == 0}
             elif callee.startswith('_Z24nngxGetCmdlistParameter'):
                 accesses |= {('W', r, o, 4) for _, r, o in args if o is not None}
             else:
@@ -353,7 +357,7 @@ def behind(every):
                 if o is None or what == 'kept':
                     e[3] = True
                 elif abs(o) < LONG:
-                    touched.setdefault((n, r[1]), (set(), set()))[what == 'W'].update(range(o & ~3, o + min(size, LONG), 4))
+                    touched.setdefault((n, r[1]), (set(), set()))[what == 'W'].update(range(o & ~3, o + min(size, WORDS), 4))
                     e[0] = min(e[0], o)
                     e[1 + (what == 'W')] = max(e[1 + (what == 'W')], o + size)
     for turn in range(40):
@@ -369,7 +373,7 @@ def behind(every):
                     if o is not None and known and (callee, j) in touched:
                         mine = touched.setdefault((n, r[1]), (set(), set()))
                         for to, more in zip(mine, touched[callee, j]):
-                            more = {o + w for w in more if abs(o + w) < LONG} - to
+                            more = {o + w for w in more if abs(o + w) < WORDS} - to
                             if more:
                                 to |= more
                                 changed = True
