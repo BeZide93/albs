@@ -320,6 +320,7 @@ f32 WallTracer::traceLeftFirst(bool isRetry, bool hasModel, f32 leftWidth, f32 r
     sead::Vector3f vector11;
     sead::Vector3f vector10;
     sead::Vector3f vector9;
+    s32 backSegmentWork[1872]; // 48 of 0x9C bytes
     s32 wallStepResult3[12];
     s32 wallStepResult2[12];
     s32 wallStepResult[12];
@@ -1298,9 +1299,9 @@ LB0:;
 LBB:;
     pushedLength = rest;
     backSegments.mMax = 0x30;
-    backSegments.mSegments = (FrescoSegment*)&((WallStepResult*)wallStepResult3)->mDirection.y;
+    backSegments.mSegments = (FrescoSegment*)backSegmentWork;
     backSegments.mNum = 0;
-    __aeabi_vec_ctor_nocookie_nodtor(&((WallStepResult*)wallStepResult3)->mDirection.y, (void*)&func_001FE4E0, 0x9C, 0x30);
+    __aeabi_vec_ctor_nocookie_nodtor(backSegmentWork, (void*)&func_001FE4E0, 0x9C, 0x30);
     num = backSegments.mNum;
     if (num >= backSegments.mMax) goto LCA_1;
     goto LCC;
@@ -5421,6 +5422,7 @@ f32 WallTracer::traceRightFirst(bool isRetry, bool hasModel, f32 rightWidth, f32
     sead::Vector3f vector8;
     sead::Vector3f vector7;
     sead::Vector3f vector6;
+    s32 backSegmentWork[1872]; // 48 of 0x9C bytes
     WallStep wallStep2;
     s32 wallStepResult2[12];
     s32 wallStepResult[12];
@@ -6371,9 +6373,9 @@ LB0:;
 LBA:;
     pushedLength = rest;
     backSegments.mMax = 0x30;
-    backSegments.mSegments = (FrescoSegment*)&wallStep2.mDirection.y;
+    backSegments.mSegments = (FrescoSegment*)backSegmentWork;
     backSegments.mNum = 0;
-    __aeabi_vec_ctor_nocookie_nodtor(&wallStep2.mDirection.y, (void*)&func_001FE4E0, 0x9C, 0x30);
+    __aeabi_vec_ctor_nocookie_nodtor(backSegmentWork, (void*)&func_001FE4E0, 0x9C, 0x30);
     num2 = backSegments.mNum;
     if (num2 >= backSegments.mMax) goto LC9_1;
     goto LCB;

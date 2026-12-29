@@ -552,7 +552,7 @@ void MainGameScene::onHidden()
 MainGameScene::MainGameScene()
     : LayoutWindow(0)
 {
-    s32 heartNames[16];
+    s32 heartNames[220]; // twenty names of 0x2C bytes
     s32 partName[4];
     s32 layoutName[2];
     sead::BufferedSafeString* bufferedSafeString;

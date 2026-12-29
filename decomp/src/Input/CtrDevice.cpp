@@ -63,7 +63,7 @@ bool nn::hid::PadReader::readLatest(nn::hid::PadStatus* out)
 
 bool nn::hid::GyroscopeReader::readLatest(nn::hid::GyroscopeStatus* out)
 {
-    s32 newStatuses[15];
+    s32 newStatuses[480]; // 32 of 0x3C bytes
     s32 newNum[4];
     f32 x;
     if (mBufferedNum == 0) {

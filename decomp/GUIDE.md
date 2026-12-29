@@ -95,7 +95,8 @@ through pointers itself, and compares only what our side passes there. These mis
 write a function (in `../tools/albw/`, run on the compiled sources, are the tools that find most of them):
 
 - One object on the stack taken for several variables, or an array that is too small for what the callee writes
-  (`decomp_extents.py`).
+  (`decomp_extents.py`), also a compiler's helper: `__aeabi_vec_ctor_nocookie_nodtor` built twenty names of 0x2C bytes in a
+  variable of 0x40, and the game stopped after Begin on the file select.
 - Something the game puts into a structure on its stack that only the callee reads (`decomp_frames.py`), and variables that are
   passed on though nothing ever filled them (`decomp_unfilled.py`). An `if` with an empty body is often the trace of one.
 - Arguments missing at a call through a table or a pointer, or a 0 in place of the fifth and later ones; and functions that hand on
