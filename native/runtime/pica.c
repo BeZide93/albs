@@ -1152,6 +1152,10 @@ static void overlay_eye_right(int on) {
     if (on) { memcpy(keep, top_fb, sizeof keep); memcpy(top_fb, top_fb_r, sizeof keep); } else memcpy(top_fb, keep, sizeof keep);
     ov_right_eye = on;
 }
+/* A picture between two of the game's frames gets the touch screen's menu as its frame had it, if the touch screen still has
+   it: its frame's touch screen has come since. As a menu closed, a picture had what came after it, the map with the menu
+   on its way out, whole in the view's middle (2026-12-29, 120 fps). */
+int pica_overlay_between(void) { return fi_frame_menu() && albw_overlay_wanted(); }
 /* the draws now are the right eye's, shown, and the left one had the touch screen's menu or HUD this frame */
 static int right_eye_wants(int shown) {
     extern int video_stereo(void);
@@ -1167,7 +1171,7 @@ static void overlay_under_dim(int indexed) {
     /* (the game's frame: its left eye's, as after it, pica_overlay_transfer; a picture between: as the game's frame had it) */
     extern int albw_touch_dimmed(void);   /* (the game dims its touch screen too: else the menu stays bright, after the frame) */
     const int right = !g_fi_replaying && right_eye_wants(overlay_shown_left);
-    if (!dim || !(g_fi_replaying ? fi_frame_menu() : right || (left_eye_next && albw_overlay_wanted())) || !albw_touch_dimmed()) return;
+    if (!dim || !(g_fi_replaying ? pica_overlay_between() : right || (left_eye_next && albw_overlay_wanted())) || !albw_touch_dimmed()) return;
     static int told; if (!told) { told = 1; fprintf(stderr, "pica: the touch screen's menu drawn under the top screen's dim\n"); }
     ov_under = 1; ov_under_done[g_fi_replaying ? 1 : 0] = 1;
     if (right) overlay_eye_right(1);
@@ -1187,7 +1191,7 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
                                                g_fi_replaying ? fi_frame_menu() : albw_overlay_wanted()); }
     if (g_fi_replaying) {   /* frame interpolation's picture: the menu drawn into it too, nothing else changed */
         const uint32_t cb = fi_remap_va(pa_to_va((top_fb[3] & 0x0fffffffu) << 3));
-        if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && fi_frame_menu()) {   /* (as the game's frame had it) */
+        if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && pica_overlay_between()) {
             if (!ov_under_done[1]) overlay_replay();   /* (drawn already, under the top screen's dim) */
             if (pica_vk_enabled()) pica_vk_flush();
         } else if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && fi_frame_hud()) {   /* the course's HUD too */
