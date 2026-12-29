@@ -406,6 +406,8 @@ class Analyzer:
         moved = self.translate(value & ~1)
         return None if moved is None else moved | (value & 1)
 
+    called = ()     # (address, Thumb) of this program's functions that the decompiled code calls (decomp_code.py)
+
     def extra_entries(self):
         """Entry points found at run time: extra_entries.txt beside this script, and any
         extra_files (this program's own). One address per line (first word); an odd address is Thumb."""
@@ -451,6 +453,10 @@ class Analyzer:
                     self.pointer_candidates[key] = 'accepted'
             if len(self.insns) == before or rounds > 8:
                 break
+        for key in self.called:
+            if key not in self.entries:
+                self.explore(key[0], key[1], 'decomp', speculative=False)
+                self.entries.setdefault(key, 'decomp')
         return rounds
 
     # -- report -------------------------------------------------------------------------------

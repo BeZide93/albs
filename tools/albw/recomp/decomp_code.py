@@ -96,18 +96,26 @@ class Code(analyze.Analyzer):
             at = hi
         return out
 
+    def calls_out(self):
+        """The game's own functions that this code calls, as (address, Thumb). The game may reach one only by running on
+        into it from the function before, so the analysis has to be told that it is one (Analyzer.called)."""
+        base, end = self.head['base'], self.head['end']
+        return sorted({(t, bool(thumb)) for rec in self.insns.values() for t, thumb in rec['calls'] + rec['targets']
+                       if not base <= t < end})
+
     def literal(self, address):
         """A constant that code loads from beside itself: nothing changes it, so the code has its value (emit_arm.py)."""
         return self.word(address)
 
 
-def put_in(an, regions, code_sha256):
-    """The regions with the decompiled functions in place of the recompiled ones, and their Code; (regions, None) when
-    there is no decomp.bin for this game code."""
+def load(code_sha256):
+    """The Code of the decomp.bin; None when there is none for this game code."""
     found = header()
-    if not found or found[0]['code_sha256'] != code_sha256:
-        return regions, None
-    code = Code(*found)
+    return Code(*found) if found and found[0]['code_sha256'] == code_sha256 else None
+
+
+def put_in(an, regions, code):
+    """The regions with the decompiled functions (a Code) in place of the recompiled ones."""
     of = {(r.entry, r.thumb): r for r in regions}
     keep = [a for a, _ in getattr(an, 'patchable', ())]
     new = {}
@@ -134,7 +142,7 @@ def put_in(an, regions, code_sha256):
                 if t in code.starts and t not in new:
                     work.append(region(t))
     code.used = sum(len(r.aliases) for r in new.values())
-    return list(of.values()) + [new[k] for k in sorted(new)], code
+    return list(of.values()) + [new[k] for k in sorted(new)]
 
 
 def text_spans(an, region):

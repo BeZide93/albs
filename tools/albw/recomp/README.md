@@ -89,6 +89,9 @@ decomp/src, decomp/include, decomp/config
 - `decomp.py` leaves out what didn't pass `decomp/tools/check.py`, what refers to something without an address, the callers in
   `decomp/config/callers.tsv` that use registers in a way C++ can't say, and `../decomp_keep.txt`: functions the port looks into.
   Those are recompiled from `code.bin`, as are the European and Japanese releases (`decomp.bin` names the one it fits).
+- The game reaches some of its functions only by running on into them from the one before, so the analysis doesn't know them as
+  functions. `build_module.py` tells it which ones the decompiled code calls (`Analyzer.called`): without that they would run in
+  the interpreter.
 - A hook (`rt_add_call_hook`) works on a function's entry in either kind. A hook inside a function, one that reads more than the
   arguments, or that knows its caller by the return address needs that function in `../decomp_keep.txt`.
 - Save states hold return addresses. A state is refused when the code of a decompiled function on one of its stacks has changed

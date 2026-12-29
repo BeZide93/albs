@@ -335,19 +335,21 @@ def generate_code(work, code, exheader, layout, extras, compiler, args_no_decomp
     an.extra_files = [str(p) for p in extras]
     an.translate = translator(layout['program_id'])
     log('Analyzing the code...')
+    text = code[:layout['text']['size']]
+    decomp = None if args_no_decomp else decomp_code.load(hashlib.sha256(text).hexdigest())
+    if decomp:
+        an.called = decomp.calls_out()
     an.run()
     log('Building the timing table...')
     generate.TICKS_COMMAND = compiler.ticks_command()
     an.ticks = generate.instruction_ticks(an, work / 'ticks')
     an.patchable = generate.patchable_instructions(an)
     regions = generate.all_regions(an)
-    text = code[:layout['text']['size']]
-    if not args_no_decomp:
-        regions, decomp = decomp_code.put_in(an, regions, hashlib.sha256(text).hexdigest())
-        if decomp:
-            decomp.ticks = generate.instruction_ticks(decomp, work / 'ticks')
-            log('%d of the functions from the decompiled source, %d recompiled' % (
-                decomp.used, sum(1 for r in regions if not r.an)))
+    if decomp:
+        regions = decomp_code.put_in(an, regions, decomp)
+        decomp.ticks = generate.instruction_ticks(decomp, work / 'ticks')
+        log('%d of the functions from the decompiled source, %d recompiled' % (
+            decomp.used, sum(1 for r in regions if not r.an)))
     log('Translating...')
     return generate.generate(an, regions, work / 'generated', 6000, hashlib.sha256(text).digest(), 0x4000)
 
