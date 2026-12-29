@@ -1,0 +1,22 @@
+s32 _printf_longlong_dec(PrintfState* state, s32 conversion, va_list args)
+{
+    const char* sign = "";
+    s32 signLength = 0;
+    u64 value = va_arg(args, u64);
+    if (conversion != ('u' | 0x80)) {                                        // the highest bit says that the number has 64 bits
+        if ((s64)value < 0) {
+            value = -value;
+            sign = "-";
+            signLength = 1;
+        } else if (state->mFlags & cPrintfFlag_Plus) {
+            sign = "+";
+            signLength = 1;
+        } else if (state->mFlags & cPrintfFlag_Space) {
+            sign = " ";
+            signLength = 1;
+        }
+    }
+    s32 count = 0;
+    for (; value != 0; value /= 10) state->mBuffer[count++] = '0' + value % 10;
+    return _printf_int_common(state, count, sign, signLength);
+}

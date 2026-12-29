@@ -1,0 +1,495 @@
+class 006E9B58 ShadowLinkStateSword
+class 006E748C ShadowLinkBottle
+class S_003A2ABC ShadowLinkWeapons
+class S_00394FD0 ShadowLinkAI
+class 006F495C EnemyShadowLinkDelegate
+class 006F4BCC ShadowLinkAIDelegate
+class 006EAC34 ShadowLinkJointCallback
+same S_00383484 ShadowLinkWeapons
+same S_003A3304 ShadowLinkWeapons
+same S_0055DC60 ShadowLinkWeapons
+same S_0055DCC4 ShadowLinkWeapons
+same S_0055DDB4 ShadowLinkWeapons
+same S_003A2ABC_8C4 EnemyShadowLink
+same S_00396FE8 ShadowLinkAI
+same S_0039518C ShadowLinkAI
+same S_00394FD0_0 EnemyShadowLink
+same S_0039518C_0 EnemyShadowLink
+same S_002B5638 EnemyShadowLink
+same S_002B6DEC EnemyShadowLink
+same S_002B929C EnemyShadowLink
+same S_002BA63C EnemyShadowLink
+same S_002BA7E4 EnemyShadowLink
+same S_002B8C84 EnemyShadowLink
+same S_002B8568 Actor
+same S_004EC0B8 EnemyShadowLink
+same S_C_006DB5F8_8BC ShadowLinkEntry
+same S_0039518C_ ContactInfo
+same S_0039518C__2C ColliderAttr
+same S_00396978 ContactInfo
+same S_002BA63C_ ContactInfo
+same S_002B83E4 ObjBombS
+same S_003B2794 ObjBombS
+same S_003B1230 ShadowLinkState
+same S_003B1230_48 EnemyShadowLink
+same S_002B920C EnemyDamage
+same S_003AF388 C_006E9148
+same S_0055A360 ShadowLinkSword
+enum Actor/Enemy/ShadowLinkWeaponKind u8 { cShadowLinkWeapon_None = 0, cShadowLinkWeapon_Sword = 1, cShadowLinkWeapon_Shield = 2, cShadowLinkWeapon_Bow = 3, cShadowLinkWeapon_Boomerang = 4, cShadowLinkWeapon_Bomb = 5, cShadowLinkWeapon_FireRod = 6, cShadowLinkWeapon_IceRod = 7, cShadowLinkWeapon_SandRod = 8, cShadowLinkWeapon_TornadeRod = 9, cShadowLinkWeapon_Hammer = 10, cShadowLinkWeapon_HookShot = 11, cShadowLinkWeapon_Boots = 12, cShadowLinkWeapon_InsectNet = 13, cShadowLinkWeapon_Kandelaar = 14, cShadowLinkWeapon_HintGlasses = 15, cShadowLinkWeapon_EmptyBottle = 16, cShadowLinkWeapon_PotionRed = 17, cShadowLinkWeapon_PotionYellow = 18, cShadowLinkWeapon_PotionPurple = 19, cShadowLinkWeapon_PotionBlue = 20, cShadowLinkWeapon_Fairy = 21, cShadowLinkWeapon_Bee = 22, cShadowLinkWeapon_GoldenBee = 23, cShadowLinkWeapon_StopFruit = 24, cShadowLinkWeapon_EscapeFruit = 25, cShadowLinkWeapon_Heart = 26, cShadowLinkWeapon_AppleRed = 27, cShadowLinkWeapon_AppleGreen = 28, cShadowLinkWeapon_Message = 29, cShadowLinkWeapon_Milk = 30, cShadowLinkWeapon_MilkMatured = 31 }
+enum Actor/Enemy/ShadowLinkMove u8 { cShadowLinkMove_Toward = 0, cShadowLinkMove_CircleInward = 1, cShadowLinkMove_Away = 2, cShadowLinkMove_CircleOutward = 3 }
+enum Actor/Enemy/ShadowLinkBottleContent u8 { cShadowLinkBottleContent_Empty = 0, cShadowLinkBottleContent_PotionRed = 1, cShadowLinkBottleContent_PotionBlue = 2, cShadowLinkBottleContent_PotionYellow = 3, cShadowLinkBottleContent_PotionPurple = 4, cShadowLinkBottleContent_Bee = 5, cShadowLinkBottleContent_GoldenBee = 6, cShadowLinkBottleContent_Fairy = 7, cShadowLinkBottleContent_Heart = 8, cShadowLinkBottleContent_AppleRed = 9, cShadowLinkBottleContent_AppleGreen = 10, cShadowLinkBottleContent_Message = 11, cShadowLinkBottleContent_Milk = 12, cShadowLinkBottleContent_MilkMatured = 13 }
+enum Actor/Enemy/ShadowLinkStance u8 { cShadowLinkStance_Still = 0, cShadowLinkStance_Normal = 1, cShadowLinkStance_Brace = 2, cShadowLinkStance_Aim = 3 }
+struct ActorIdRingBuffer 10
+size ShadowLinkModel 74
+size EnemyShadowLinkDelegate 10
+size ShadowLinkAIDelegate 10
+size ShadowLinkJointCallback 10
+size ShadowLinkWeapons 8C8
+size ShadowLinkAI 60
+size ShadowLinkBottle 50
+size ShadowLinkStateMgr 820
+size EnemyShadowLink 14EC
+file C_006DB5F8 Actor/Enemy/EnemyShadowLink
+file C_006E9B58 Actor/Enemy/ShadowLinkStateSword
+file C_006E748C Actor/Enemy/ShadowLinkBottle
+note EnemyShadowLink The opponent of a StreetPass battle: Link's double, which moves, thinks and uses its equipment much as the player does.
+note EnemyShadowLink::startClash Called when its sword and the player's meet; until the 20 frames are over it cannot be hit by swords.
+note EnemyShadowLink::playStrafeAnim Plays the step forward or sideways for walking while it faces the player; returns 1.2 or, for steps back, -1.2 as the speed.
+note EnemyShadowLink::sweepAhead What the sphere touches on its way goes to onSweepContact.
+note EnemyShadowLink::checkNextAppleRed Takes one apple from the queue per call and keeps the nearest one; returns it once all have been looked at.
+note EnemyShadowLink::checkNextAppleGreen The same as checkNextAppleRed for the green apples.
+note EnemyShadowLink::startBrace Holds a weapon ready toward where the player will be in five frames, in one of eight directions, or of four.
+note EnemyShadowLink::startAim Like startBrace, for weapons with which it circles the player while aiming.
+note EnemyShadowLink::changeWeapon When the sword is asked for and the player is near, it may take the lantern or the net instead.
+note EnemyShadowLink::updateTarget The player, a bomb to pick up, or a fairy, an apple or a heart that is nearer to it than to the player.
+note EnemyShadowLink::isBombBurning True while the bomb still has a second or more until it explodes.
+note EnemyShadowLink::updateSafePosition Looks around the last safe position for ground if the ground there is gone, or on the ice stage if it is near the middle.
+note EnemyShadowLink::judgeMedals Which medals the player gets for the way the last hit was made.
+note EnemyShadowLink::accelerate On ice it gains speed slowly; returns the rate used.
+note EnemyShadowLink::isPlayerOpen True if the player cannot fight back right now, or if it is invincible itself.
+note EnemyShadowLink::isLifeLow A third of the life or less, by a table.
+note EnemyShadowLink.mHitFlags One bit for each HitKind of the last hit; 0x100000 bee, 0x200000 golden bee, 0x400000 dash, 0x800000 spin attack.
+note EnemyShadowLink.mHitCounts How often it was hit, by HitKind.
+note EnemyShadowLink.mGoalPosition Where it walks: the target itself, a point beside it when circling, or one away from it.
+note EnemyShadowLink.mRespawnTimer While it runs after a fall, it walks toward the middle of the stage.
+note EnemyShadowLink.mAppleRedIds Apples that fell from trees; ObjApple adds them.
+note EnemyShadowLink.mIsInvincible The yellow potion's effect, until the energy gauge is empty.
+note EnemyShadowLink.mAttackerParentId The parent of what hit it last, to tell its own bombs and fire from the player's.
+note ShadowLinkAI Chooses the next weapon every 20 frames from the distance and what the player is doing, and takes the shield when something flies at it.
+note ShadowLinkAI.mChanceRate 1, or 1.5 for the practice opponent.
+note ShadowLinkAI.mPlayerWeapon What the player hit it with, by mHitCounts; looked up every 500 frames.
+note ShadowLinkAI.mWantedMove 1 to go straight at the player, 2 to circle.
+note ShadowLinkAI::considerGuard Against a player about to dash or shoot at it.
+note ShadowLinkAI::isAimingPlayerInFront The player aims with an item and stands in front of it.
+note ShadowLinkWeapons All weapons and items of the shadow Link and the two it has chosen; the shield is held together with the sword.
+note ShadowLinkWeapons::emptyBottle The item becomes an empty bottle.
+note ShadowLinkWeapons::useFairy Revives it with five hearts.
+note ShadowLinkWeapons::isAreaItem Tornado rod and hammer, from the nice versions on.
+note ShadowLinkModel The model of the shadow Link with one animator for the upper and one for the lower body, and the silhouette shown behind walls.
+note ShadowLinkModel.mTiltScale For one frame only.
+note ShadowLinkModel::startBlink Blinks while it cannot be hit; hasFlash adds a short red glow.
+note ShadowLinkJointCallback Turns the head to the player and keeps the hand and shoulder upright in some animations.
+note ShadowLinkBottle The bottle in the shadow Link's hand: what it drinks, eats or lets out.
+note ShadowLinkBottle::updateAppleScale The apple gets smaller with the first bite and disappears with the second.
+note ShadowLinkStateSword Fights with sword and shield: cuts, spin attacks and sword beams; all reactions, defeat and the result are handled here as well.
+note ShadowLinkStateSword.mChargeTimer Until the braced sword is charged; at 0 the next attack is a spin attack.
+note ShadowLinkStateSword.mIsHelpless It takes no decisions while dizzy, caught, defeated or posing.
+note ShadowLinkStateSword.mNextCutFrames How many frames before the end of a cut the next one starts.
+note ShadowLinkStateSword::approachInsteadOfAway One time in five it goes at the player instead of stepping back.
+note ShadowLinkStateSword::playMoveOrPreRollCut May start charging a spin attack; true if it did not.
+note ShadowLinkState::startReaction Chooses the animation for a reaction and how long the shadow Link blinks after it.
+note ShadowLinkSword::getPower The damage by the level of the sword.
+note ActorIdRingBuffer Ids of actors to look at later, oldest first.
+field EnemyShadowLink 8BC ShadowLinkEntry* mEntry
+field EnemyShadowLink 935 ShadowLinkMove mMove
+field EnemyShadowLink 938 s32 mHitFlags
+field EnemyShadowLink 940 sead::Vector3f mSafePosition
+field EnemyShadowLink 97C sead::Vector3f mTargetPosition
+field EnemyShadowLink A00 f32 mPlayerDistance
+field EnemyShadowLink A08 sead::Vector3f mGoalPosition
+field EnemyShadowLink A2C sead::Vector3f mMoveInput
+field EnemyShadowLink A38 EnemyShadowLinkDelegate mShadowContactDelegate
+field EnemyShadowLink A48 EnemyShadowLinkDelegate mSweepContactDelegate
+field EnemyShadowLink A6C PlayerMagic mMagic
+field EnemyShadowLink AA8 PlayerWallInfo mWallInfo
+field EnemyShadowLink AF0 u16 mClashTimer
+field EnemyShadowLink B10 s32 mBombId
+field EnemyShadowLink B34 bool mIsOnGround
+field EnemyShadowLink B48 ShadowLinkAI mAI
+field EnemyShadowLink BA8 u8 mHitCounts[32]
+field EnemyShadowLink BC8 ShadowLinkWeapons mWeapons
+field EnemyShadowLink 1494 Shadow* mGroundShadow
+field EnemyShadowLink 14B8 EnemyShadowLinkDelegate mOwnHitDelegate
+field EnemyShadowLink 14C8 EnemyShadowLinkDelegate mAttackDelegate
+field EnemyShadowLink 14D8 EnemyShadowLinkDelegate mOwnHitFilterDelegate
+field EnemyShadowLink 14E8 ActorHeap mStateHeap
+field EnemyShadowLinkDelegate 4 EnemyShadowLink* mOwner
+field EnemyShadowLinkDelegate 8 s32 mFunction[2]
+field ShadowLinkAIDelegate 4 ShadowLinkAI* mOwner
+field ShadowLinkAIDelegate 8 s32 mFunction[2]
+field ShadowLinkJointCallback 4 ShadowLinkModel* mOwner
+field ShadowLinkJointCallback 8 s32 mHeadJoint
+field ShadowLinkJointCallback C s32 mLookAngle
+field ShadowLinkWeapons 0 ShadowLinkWeaponKind mCurrentWeapon
+field ShadowLinkWeapons 4 ShadowLinkWeapon* mMainWeapon
+field ShadowLinkWeapons 8 ShadowLinkWeapon* mSubWeapon
+field ShadowLinkWeapons C ShadowLinkSword mSword
+field ShadowLinkWeapons 1F0 C_006E7554 mShield
+field ShadowLinkWeapons 2CC C_006E606C mBow
+field ShadowLinkWeapons 30C C_006E9148 mBoomerang
+field ShadowLinkWeapons 358 ShadowLinkFireRod mFireRod
+field ShadowLinkWeapons 394 C_006E74DC mIceRod
+field ShadowLinkWeapons 3D4 ShadowLinkTornadeRod mTornadeRod
+field ShadowLinkWeapons 414 C_006E8384 mSandRod
+field ShadowLinkWeapons 454 ShadowLinkHammer mHammer
+field ShadowLinkWeapons 554 C_006E8B48 mHookShot
+field ShadowLinkWeapons 598 ShadowLinkBottle mBottle
+field ShadowLinkWeapons 5E8 C_006E7504 mInsectNet
+field ShadowLinkWeapons 6F8 C_006E9170 mKandelaar
+field ShadowLinkWeapons 834 C_006E9FCC mHintGlasses
+field ShadowLinkWeapons 870 C_006E6094 mFruit
+field ShadowLinkWeapons 8B0 C_006E752C mBomb
+field ShadowLinkWeapons 8C0 ShadowLinkItem mItemX
+field ShadowLinkWeapons 8C1 ShadowLinkItem mItemY
+field ShadowLinkWeapons 8C2 s8 mItemLevelX
+field ShadowLinkWeapons 8C3 s8 mItemLevelY
+field ShadowLinkWeapons 8C4 EnemyShadowLink* mOwner
+field ShadowLinkAI 0 EnemyShadowLink* mOwner
+field ShadowLinkAI 4 f32 mChanceRate
+field ShadowLinkAI 8 u16 mPlayerWeaponTimer
+field ShadowLinkAI C u16 mThinkTimer
+field ShadowLinkAI E u16 mGuardTimer
+field ShadowLinkAI 10 ShadowLinkWeaponKind mPlayerWeapon
+field ShadowLinkAI 13 ShadowLinkWeaponKind mNextWeapon
+field ShadowLinkAI 18 CollisionShape* mPlayerShape
+field ShadowLinkAI 1C ShadowLinkAIDelegate mPlayerContactDelegate
+field ShadowLinkAI 2C CollisionShape* mMiddleShape
+field ShadowLinkAI 30 ShadowLinkAIDelegate mMiddleContactDelegate
+field ShadowLinkModel 0 ActorHeap mUpperAnimatorHeap
+field ShadowLinkModel 4 ActorHeap mLowerAnimatorHeap
+field ShadowLinkModel 8 ActorHeap mSilhouetteHeap
+field ShadowLinkModel C ActorHeap mModelHeap
+field ShadowLinkModel 24 Animator* mClothesAnimator
+field ShadowLinkModel 28 s32 mRootJoint
+field ShadowLinkModel 2C s32 mCenterJoint
+field ShadowLinkModel 30 s32 mHeadJoint
+field ShadowLinkModel 34 s32 mLeftHandJoint
+field ShadowLinkModel 38 s32 mRightHandJoint
+field ShadowLinkModel 3C s32 mLeftShoulderJoint
+field ShadowLinkModel 48 f32 mPrevFrame
+field ShadowLinkModel 4C u16 mBlinkTimer
+field ShadowLinkModel 4E u16 mFlashTimer
+field ShadowLinkModel 50 s32 mFlashAngle
+field ShadowLinkModel 54 s32 mInvincibleFlashAngle
+field ShadowLinkModel 58 bool mCanLookAt
+field ShadowLinkModel 59 bool mIsSilhouetteVisible
+field ShadowLinkModel 5A bool mIsVisible
+field ShadowLinkModel 5C ShadowLinkJointCallback mJointCallback
+field ShadowLinkModel 6C xlink::HandleELink mRunEffect
+field ShadowLinkStateMgr 8 ShadowLinkStateSword mSwordState
+field ShadowLinkStateMgr A8 C_006EA3CC mShieldState
+field ShadowLinkStateMgr 144 C_006E9A10 mBowState
+field ShadowLinkStateMgr 1D4 C_006EAE14 mBoomerangState
+field ShadowLinkStateMgr 264 C_006EA7B8 mFireRodState
+field ShadowLinkStateMgr 2F4 C_006EA13C mIceRodState
+field ShadowLinkStateMgr 384 C_006EAF5C mTornadeRodState
+field ShadowLinkStateMgr 418 C_006EA900 mSandRodState
+field ShadowLinkStateMgr 4A8 C_006E9FF4 mHammerState
+field ShadowLinkStateMgr 53C C_006E92E0 mBombState
+field ShadowLinkStateMgr 5D0 C_006EAC40 mHookShotState
+field ShadowLinkStateMgr 660 ShadowLinkStateDash mDashState
+field ShadowLinkStateMgr 6F4 C_006EA284 mInsectNetState
+field ShadowLinkStateMgr 788 C_006E957C mItemState
+field ShadowLinkStateMgr 81C ShadowLinkWeaponKind mWeapon
+field ShadowLinkBottle 34 ActorModel* mBottleModel
+field ShadowLinkBottle 38 ActorModel* mAppleRedModel
+field ShadowLinkBottle 3C ActorModel* mAppleGreenModel
+field ShadowLinkBottle 40 Animator* mContentAnimator
+field ShadowLinkBottle 44 ShadowLinkBottleContent mContent
+field ShadowLinkBottle 48 Spring mAppleScale
+field ActorIdRingBuffer 0 s32* mIds
+field ActorIdRingBuffer 4 s32 mCapacity
+field ActorIdRingBuffer 8 s32 mFirst
+field ActorIdRingBuffer C s32 mNum
+field EnemyShadowLink 936 ShadowLinkStance mStance
+field EnemyShadowLink 94C sead::Vector3f mSmoothPosition
+field EnemyShadowLink 958 sead::Vector3f mFaceDirection
+field EnemyShadowLink 964 sead::Vector3f mMoveDirection
+field EnemyShadowLink 970 sead::Vector3f mCarryMove
+field EnemyShadowLink 988 sead::Vector3f mWalkVelocity
+field EnemyShadowLink 994 sead::Vector3f mPlayerForward
+field EnemyShadowLink 9A0 sead::Vector3f mFromPlayer
+field EnemyShadowLink 9AC sead::Vector3f mToPlayer
+field EnemyShadowLink 9B8 sead::Vector3f mPushedWallNormal
+field EnemyShadowLink 9C4 sead::Vector3f mSandPillarNormal
+field EnemyShadowLink 9D0 sead::Vector3f mCrackedIcePosition
+field EnemyShadowLink 9E8 sead::Vector3f mPlayerFront
+field EnemyShadowLink 9F4 sead::Vector3f mSandRodPosition
+field EnemyShadowLink A04 f32 mDangerDistance
+field EnemyShadowLink A14 f32 mCircleStep
+field EnemyShadowLink A18 s32 mCircleAngle
+field EnemyShadowLink A24 s32 mSandRodAngle
+field EnemyShadowLink A58 f32 mFriction
+field EnemyShadowLink A5C f32 mFrictionRate
+field EnemyShadowLink A60 f32 mIceFrictionRate
+field EnemyShadowLink A64 f32 mNearestAppleRedDistance
+field EnemyShadowLink A68 f32 mNearestAppleGreenDistance
+field EnemyShadowLink AF2 u16 mMoveTimer
+field EnemyShadowLink AF4 u16 mNoHitTimer
+field EnemyShadowLink AF6 u16 mStanceTimer
+field EnemyShadowLink AFE u16 mRespawnTimer
+field EnemyShadowLink B00 u16 mFrame
+field EnemyShadowLink B04 u16 mSandPillarTimer
+field EnemyShadowLink B06 u16 mAvoidFrames
+field EnemyShadowLink B08 u8 mCheckedAppleRedNum
+field EnemyShadowLink B09 u8 mCheckedAppleGreenNum
+field EnemyShadowLink B0C s32 mBoomerangId
+field EnemyShadowLink B18 s32 mFairyId
+field EnemyShadowLink B1C s32 mAppleGreenId
+field EnemyShadowLink B20 s32 mAppleRedId
+field EnemyShadowLink B24 s32 mNearestAppleGreenId
+field EnemyShadowLink B28 s32 mNearestAppleRedId
+field EnemyShadowLink B2C s32 mHeartId
+field EnemyShadowLink B30 s32 mAttackerParentId
+field EnemyShadowLink B35 bool mIsOnCrackedIce
+field EnemyShadowLink B36 bool mWasOnCrackedIce
+field EnemyShadowLink B38 bool mTouchesCode6
+field EnemyShadowLink B39 bool mIsPushingWall
+field EnemyShadowLink B3A bool mTouchesSandPillar
+field EnemyShadowLink B3C bool mIsOnSandPillar
+field EnemyShadowLink B3D bool mAvoidsSandPillar
+field EnemyShadowLink B3E bool mIsHit
+field EnemyShadowLink B3F bool mStopsMove
+field EnemyShadowLink B40 bool mIsInDanger
+field EnemyShadowLink B41 bool mAvoidsPlayer
+field EnemyShadowLink B42 bool mIsInvincible
+field EnemyShadowLink B43 bool mHasGravity
+field EnemyShadowLink B44 bool mIsResultWanted
+field EnemyShadowLink B45 bool mIsHookShotDone
+field EnemyShadowLink B46 bool mIsBeeNear
+field EnemyShadowLink B47 bool mWantsOtherWeapon
+field EnemyShadowLink 1498 ActorIdRingBuffer mAppleRedIds
+field EnemyShadowLink 14A8 ActorIdRingBuffer mAppleGreenIds
+field ShadowLinkAI 12 bool mIsMoveWanted
+field ShadowLinkAI 14 u8 mWantedMove
+field ShadowLinkAI 40 ShadowLinkAIDelegate mFilterDelegate
+field ShadowLinkAI 50 ShadowLinkAIDelegate mUnusedFilterDelegate
+field ShadowLinkModel 40 f32 mTiltScale
+field ShadowLinkModel 44 f32 mBaseTiltScale
+field ShadowLinkState 50 f32 mAttackDistance
+field ShadowLinkState 54 s32 mCutCount
+field ShadowLinkState 58 s32 mCutNum
+field ShadowLinkState 5C u16 mStep
+field ShadowLinkState 5E s16 mHoldTimer
+field ShadowLinkStateSword 90 u16 mChargeTimer
+field ShadowLinkStateSword 92 u16 mAttackDelay
+field ShadowLinkStateSword 98 f32 mNextCutFrames
+field ShadowLinkStateSword 9C bool mIsHelpless
+field ShadowLinkModel 18 ActorModel* mSilhouetteModel
+field EnemyShadowLink A1C s32 mMoveAngle
+slot ShadowLinkJointCallback 00 s32 onJoint(H3dSkeletonState* skeletonState, s32 joint)
+slot ShadowLinkState E8 void postUpdate()
+slot ShadowLinkState 10C void changeAfterHold()
+slot ShadowLinkState 110 void onDanger()
+slot ShadowLinkState 114 bool reactToSwordBeam()
+slot ShadowLinkState 11C void onBeeNear()
+slot ShadowLinkState 120 void startEventResult()
+slot ShadowLinkState 124 void onHit()
+slot ShadowLinkState 128 bool canRespawn()
+slot ShadowLinkState 12C void resetHoldTimer()
+slot ShadowLinkState 130 void chooseAttackDistance()
+slot ShadowLinkState 134 bool isInAttackRange()
+slot ShadowLinkStateSword 140 bool playMoveOrPreRollCut()
+func 002B5F70 bool EnemyShadowLink::findNearBomb()
+func 002B613C void EnemyShadowLink::startClash()
+func 002B6294 f32 EnemyShadowLink::playStrafeAnim()
+func 002B64F0 bool EnemyShadowLink::sweepAhead(s32 angle, f32 distance, f32 radius)
+func 002B7634 void EnemyShadowLink::chooseCircle()
+func 002B7880 Actor* EnemyShadowLink::checkNextAppleRed()
+func 002B841C Actor* EnemyShadowLink::checkNextAppleGreen()
+func 002B79CC void EnemyShadowLink::startAim(u16 frames)
+func 002B7508 void EnemyShadowLink::startBrace(u16 frames, s32 isFourWay)
+func 002B7A88 void EnemyShadowLink::aimAtPlayer()
+func 002B7AD0 void EnemyShadowLink::updateMove()
+func 002B7CAC bool EnemyShadowLink::changeWeapon(ShadowLinkWeaponKind weapon, s32 isForced)
+func 002B7E1C void EnemyShadowLink::startInvincible()
+func 002B7E40 void EnemyShadowLink::updateTarget()
+func 002B83E4 bool EnemyShadowLink::isBombBurning(ObjBombS* bomb)
+func 002B840C void EnemyShadowLink::chasePosition(sead::Vector3f* position, f32 rate, f32 speed)
+func 002B8568 Actor* EnemyShadowLink::findNearestActor(s32 actorId)
+func 002B8738 void EnemyShadowLink::updateHitFlags()
+func 002B89F0 void EnemyShadowLink::updateSafePosition()
+func 002B8B34 bool EnemyShadowLink::avoidSandPillar(s32* angle)
+func 002B8C84 void EnemyShadowLink::judgeMedals()
+func 002B91C0 f32 EnemyShadowLink::accelerate(sead::Vector3f* move)
+func 002B929C bool EnemyShadowLink::onMoveContact(ContactInfo* contact)
+func 002B9760 void EnemyShadowLink::updateStatus()
+func 002B9ED0 void EnemyShadowLink::takeDamage(s32 damage)
+func 002BA63C bool EnemyShadowLink::onAttackContact(ContactInfo* contact)
+func 002BA7E4 bool EnemyShadowLink::filterOwnHit(ContactInfo* contact)
+func 002BA9A0 f32 EnemyShadowLink::circlePlayer(f32 rate)
+func 002BAABC bool EnemyShadowLink::onOwnHit(ContactInfo* contact)
+func 002BABF4 EnemyShadowLink::EnemyShadowLink(ActorParam* param)
+func 002B705C void EnemyShadowLink::walk()
+func 002B66B0 void EnemyShadowLink::updateGoal()
+func 002B5638 void EnemyShadowLink::avoidObstacles(s32* angle)
+func 004FB3A0 void EnemyShadowLink::resetReaction()
+func 00542D84 bool EnemyShadowLink::isPlayerBehindAim()
+func 00542E58 bool EnemyShadowLink::isPlayerOpen()
+func 00543104 bool EnemyShadowLink::isLifeLow()
+func 00543170 bool EnemyShadowLink::isInvincible()
+func 00542E14 bool canPlayerShootSwordBeam()
+func 00542F3C bool hasPlayerSword()
+func 00542D5C bool isShadowLinkIceStage()
+func 002D3B08 void PlayerMagic::useBomb()
+func 002D3BB4 void PlayerMagic::useFireRod()
+func 002D3BD4 void PlayerMagic::useKandelaar()
+func 002D3BF4 void PlayerMagic::useIceRod()
+func 002D3C34 void PlayerMagic::useHookShot()
+func 0054636C bool PlayerMagic::canUseKandelaar()
+func 00383C30 void ShadowLinkModel::playFootstep()
+func 00383DF8 void ShadowLinkModel::resetAnim(s32 anim)
+func 00383F14 void ShadowLinkModel::updateAnim()
+func 00384090 void ShadowLinkModel::setSilhouetteVisible(bool isVisible)
+func 003840C4 void ShadowLinkModel::update()
+func 003841F4 void ShadowLinkModel::updateLookAt()
+func 0038428C void ShadowLinkModel::startBlink(u16 frames, s32 hasFlash)
+func 003844D4 ShadowLinkModel::ShadowLinkModel(EnemyShadowLink* owner)
+func 003839B4 void ShadowLinkModel::updateColors()
+func 0055A32C bool ShadowLinkModel::isLowerFramePassed(f32 frame)
+func 003953EC void ShadowLinkAI::think()
+func 00396C1C void ShadowLinkAI::update()
+func 00396FE8 ShadowLinkAI::ShadowLinkAI(EnemyShadowLink* owner)
+func 00394FD0 bool ShadowLinkAI::considerGuard()
+func 0039518C void ShadowLinkAI::reactToProjectile(sead::Vector3f* position, ContactInfo* contact)
+func 003969BC bool ShadowLinkAI::filterProjectile(ContactInfo* contact)
+func 0039652C bool ShadowLinkAI::onPlayerContact(ContactInfo* contact)
+func 00396994 bool ShadowLinkAI::onMiddleContact(ContactInfo* contact)
+func 00396978 bool ShadowLinkAI::filterKind3(ContactInfo* contact)
+func 00395134 bool ShadowLinkAI::canCatchInsects()
+func 00395E88 void ShadowLinkAI::chooseCloseItem()
+func 00395FC0 bool ShadowLinkAI::chooseAreaItem()
+func 0039611C bool ShadowLinkAI::chooseMidItem()
+func 00396260 void ShadowLinkAI::chooseMidWeapon()
+func 003963B8 bool ShadowLinkAI::chooseHealItem()
+func 00396534 bool ShadowLinkAI::chooseSupportItem()
+func 00396678 bool ShadowLinkAI::chooseFarItem()
+func 00396834 bool ShadowLinkAI::chooseToolItem()
+func 00396E9C bool ShadowLinkAI::choosePotionYellow()
+func 00396AC0 void ShadowLinkAI::setNextWeapon(ShadowLinkItem item)
+func 0039699C bool ShadowLinkAI::isPlayerClose()
+func 00396E74 bool ShadowLinkAI::isPlayerAtMidRange()
+func 0055C4AC bool ShadowLinkAI::isPlayerInFront(f32 minDot)
+func 0055C524 bool ShadowLinkAI::isPlayerAimingAtOwner()
+func 0055C658 bool ShadowLinkAI::isAimingPlayerInFront()
+func 003A2ABC void ShadowLinkWeapons::loadModels()
+func 003A2BC8 void ShadowLinkWeapons::updateModels()
+func 003A2C34 bool ShadowLinkWeapons::hasWeapon(ShadowLinkWeaponKind weapon)
+func 003A2F68 void ShadowLinkWeapons::emptyBottle(ShadowLinkItem item)
+func 003A2F8C void ShadowLinkWeapons::setLevelX(s8 level)
+func 003A2FB0 void ShadowLinkWeapons::setLevelY(s8 level)
+func 003A2FD4 void ShadowLinkWeapons::changeWeapon(ShadowLinkWeaponKind weapon)
+func 003A3304 ShadowLinkWeapon* ShadowLinkWeapons::getWeapon(ShadowLinkItem item)
+func 003A343C void ShadowLinkWeapons::update()
+func 003A34A8 void ShadowLinkWeapons::setVisible(bool isVisible)
+func 003A34E4 void ShadowLinkWeapons::useFairy()
+func 003A3568 void ShadowLinkWeapons::use(s16 action)
+func 003A37D4 ShadowLinkWeapons::ShadowLinkWeapons(EnemyShadowLink* owner)
+func 00383484 void ShadowLinkWeapons::hideModels()
+func 0055DC60 bool ShadowLinkWeapons::isCloseItem(ShadowLinkItem item)
+func 0055DC98 bool ShadowLinkWeapons::isMidItem(ShadowLinkItem item)
+func 0055DCC4 bool ShadowLinkWeapons::isAreaItem(ShadowLinkItem item)
+func 0055DD50 bool ShadowLinkWeapons::isHealItem(ShadowLinkItem item)
+func 0055DD88 bool ShadowLinkWeapons::isSupportItem(ShadowLinkItem item)
+func 0055DDB4 bool ShadowLinkWeapons::isFarItem(ShadowLinkItem item)
+func 0055DE50 bool ShadowLinkWeapons::isBomb(ShadowLinkItem item)
+func 0055DE60 bool ShadowLinkWeapons::isToolItem(ShadowLinkItem item)
+func 0055DE80 bool ShadowLinkWeapons::isSandRod(ShadowLinkItem item)
+func 003ABA74 void ShadowLinkStateMgr::postUpdate()
+func 003ABA84 void ShadowLinkStateMgr::init()
+func 003AC308 void ShadowLinkStateMgr::update()
+func 003AC318 bool ShadowLinkStateMgr::pickUpBomb()
+func 003AC354 ShadowLinkStateMgr::ShadowLinkStateMgr(EnemyShadowLink* owner)
+func 003B1230 void ShadowLinkState::startReaction(EnemyReactionKind reaction, EnemyDamage* damage)
+func 003B2794 bool C_006E92E0::canPickUp(ObjBombS* bomb)
+func 003AF388 bool C_006E9148::canThrow()
+func 003B0D50 bool ShadowLinkStateSword::approachInsteadOfAway(u16* state)
+func 003B1110 bool ShadowLinkStateSword::changeToNextWeapon()
+func 003B8E10 void ShadowLinkStateSword::startCut()
+func 003BA780 ShadowLinkStateSword::ShadowLinkStateSword(EnemyShadowLink* owner)
+func 00397400 void ShadowLinkBottle::updateAppleScale(ActorModel* model)
+func 003974A0 void ShadowLinkBottle::useContent(ShadowLinkBottleContent content)
+func 00397B84 void ShadowLinkBottle::updateMatrices()
+func 00397E24 ShadowLinkBottle::ShadowLinkBottle(EnemyShadowLink* owner)
+func 003AB9D8 void ShadowLinkWeapon::setModelLighting(ActorModel* model, s32 isOn)
+func 0055A360 s32 ShadowLinkSword::getPower()
+func 003869FC void ShadowLinkSword::startTerritoryEffect()
+func 004C6C50 void ShadowLinkMgr::useItem(ShadowLinkItem item)
+func 004EB770 void SoundMgr::setShadowLinkGroundMaterial(s32 material)
+func 004EBEB0 void SoundMgr::playShadowLinkFootstep(f32 speed)
+func 004EC0B8 void SoundMgr::playShadowLinkCut()
+func 003ABB24 bool ShadowLinkStateMgr::changeWeapon(ShadowLinkWeaponKind weapon, s32 isForced)
+var 0070B0C4 u8 sShadowLinkFlashColor[4]
+var 0070B0C8 u8 sShadowLinkAmbientColor[4]
+var 0070B0CC u8 sShadowLinkInvincibleColor[4]
+var 0070B0D0 s32 sShadowLinkInvincibleFlashSpeed
+var 0070B0D4 s32 sShadowLinkFlashSpeed
+local 002B5F70 it=0,0.8.r0 found=0,0.10.r7 next=0,0.11.r4 actor=29,0.1.r5 state=42,0.1.r0 dx=47,0.4.s0 dz=47,0.6.s1
+local 002B6294 speed=c,1.0.s0 stepSpeed=e,0.32.s18 anim=33,1.0.r5 forwardDot=e,0.35.s0 sideDot=3c,0.13.s0 isPlaying=6c,1.0.r0
+local 002B64F0 query=bb8 blankQuery=b7c move=b3c start=b30 point=b24 end=b50
+local 002B7634 step=23,0.7.s0
+local 002B7880 id=13,0.1.r1 dx=27,0.4.s0 dz=27,0.5.s1 squaredDistance=27,0.7.s0 index=38,0.4.r0 checkedNum=41,0.2.r0
+local 002B841C id=13,0.1.r1 dx=27,0.4.s0 dz=27,0.5.s1 squaredDistance=27,0.7.s0 index=38,0.4.r0 checkedNum=41,0.2.r0
+local 002B79CC target=b38 lead=b2c toTarget=b20
+local 002B7AD0 newTimer=6d,0.4.r0 playerLife=b,0.3.r5
+local 002B7CAC newWeapon=0,0.3.r4
+local 002B7E40 dx=30,0.4.s1 dz=30,0.5.s0 bombDistance=30,0.7.s16 playerDx=30,0.13.s0 playerDz=30,0.15.s1 playerBombDistance=30,0.19.s0 phase=6b,0.2.r10 fairyActor=6b,0.8.r8 appleGreen=8c,0.3.r6 appleRed=8c,0.4.r7 heart=8c,0.5.r9 newFairy=f1,0.3.r0 newAppleGreen=fa,0.1.r0 newAppleRed=101,0.1.r0 newHeart=109,0.3.r0 request=b88 targetDx=dd,0.4.s0 targetDz=dd,0.6.s1
+local 002B8568 nearestDistance=0,0.7.s16 nearest=0,0.2.r11 it=0,0.11.r4 actor=16,0.1.r5 actorX=2f,0.1.s1 actorZ=2f,0.3.s2 dx=2f,0.5.s3 dz=2f,0.9.s0 playerDx=2f,0.10.s1 playerDz=2f,0.11.s2 distance=2f,0.16.s0
+local 002B8738 newFlags=4c,1.1.r0 hitCounts=18,0.9.r0
+local 002B89F0 isNearMiddle=0,0.2.r4 angle=19,0.8.r4 position=b30 toHere=b24
+local 002B8B34 direction=b50 rodDirection=b44 toRod=b2c isAvoiding=1e,1.0.r0
+local 002B91C0 rate=3,0.7.s0
+local 002B929C other=0,0.11.r6 massTileIce=49,0.4.r0 sandPillar=ca,0.4.r0
+local 002B9760 dx=0,0.24.s1 dz=0,0.25.s0 frontDx=183,0.4.s0 frontDz=183,0.6.s1 isOpen=af,0.1.r0
+local 002B9EA4 lifeMax=5,0.1.r2 newLife=5,0.0.r1
+local 002B9EE4 headPosition=b60 pushAngle=c3,0.6.r10 iceRate=15f,1.0.s0 friction=130,0.1.s0 relativeX=13e,0.5.s1 relativeZ=13e,0.6.s2 isShadowVisible=e6,0.25.r0
+local 002BA63C request=b70 result=6,1.0.r0
+local 002BA9A0 inverse=b68 playerLocal=b38 step=b2c animSpeed=31,0.5.s17
+local 002BAABC isDone=40,0.2.r0
+local 00383F14 newTiltBackRate=35,0.24.s0
+local 003840C4 isVisible=1c,0.4.r1
+local 00394FD0 fromPlayer=b40 playerForward=b2c
+local 0039518C toProjectile=b20 distance=1c,0.14.s0
+local 00395E88 weapon=4a,1.0.r0
+local 00395FC0 isChosen=11,0.7.r0 random=1b,0.3.r5
+local 0039611C isChosen=c,0.7.r0 random=16,0.3.r5
+local 003963B8 scaledLifeMax=0,0.7.r1 isChosen=c,1.0.r0 random=21,0.3.r5
+local 00396534 isChosen=c,0.7.r0 random=16,0.3.r5
+local 00396678 toPlayer=b20 isChosen=69,0.0.r0 random=30,0.3.r5
+local 00396834 isChosen=c,0.7.r0 random=16,0.3.r5
+local 00396AC0 weapon=22,0.0.r1
+local 00396C1C lastHitKind=13,1.0.r3 weapon=2a,0.0.r0 hitCounts=7,0.6.r2 hitCount=e,0.1.r1 newThinkTimer=8f,0.2.r0
+local 00396E9C lostLifeRate=7,0.10.s16 random=28,0.3.r2
+local 003A2FD4 newMainWeapon=96,0.1.r0 newSubWeapon=96,0.0.r1 content=6c,0.5.r1 bottle=6c,0.2.r0
+local 003A34E4 id=b10
+local 00397160 bottleModel=10,0.10.r0 appleRedModel=10,0.23.r0 appleGreenModel=10,0.36.r0 animator=65,0.5.r0
+local 00397400 targetScale=b,1.0.s0 scale=0,0.2.s2
+local 003974A0 request=b80
+local 00397D04 content=28,0.2.r1
+local 003869FC effectName=18,0.1.r6 newEffect=b18
+local 003ABB24 isChanged=6c,0.3.r0 itemState=1cd,0.2.r6
+local 003AC318 isStarted=6,1.0.r0
+local 003B1110 chance=0,0.11.s0
+local 003B2794 result=e,1.0.r0
+local 003B7F94 newState=b20 isChanged=0,0.7.r0 nextState=42,0.6.r1 random=39,0.3.r0
+local 003B8508 random=57,0.3.r0
+local 003B8744 hasFallen=14,0.1.r5
+local 003B9130 request=b70
+local 003B93F8 newChargeTimer=15,0.1.r0
+local 003B9A8C canShoot=0,0.8.r0 isMoving=12,0.3.r0
+local 003B9B50 fromPlayer=b28 angle=70,0.2.r0
+local 003B9DF0 goal=b20 boomerang=1b,0.1000.r0 dx=28,0.22.s0 dz=28,0.23.s1
+local 0055C524 isAiming=0,0.2.r4 result=44,1.0.r0 fromPlayer=b38 playerForward=b2c
+local 0055C658 toPlayer=b20 result=34,1.0.r0 faceDirection=23,0.10.r0
+local 004C6A78 medalNum=1c,0.0.r5 index=1c,0.3.r4 bitNum=21,0.1.r0
+local 004EBEB0 name=bd8 firstId=8,0.22.r6 variant=28,0.4.r0

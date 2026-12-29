@@ -1,0 +1,20 @@
+#pragma once
+
+#include "Actor/Player/PlayerPart.hpp"
+#include "System/RuntimeTypeInfo.hpp"
+#include "Types.hpp"
+
+class PlayerItems;
+class PlayerObject;
+
+// 0x60 bytes, as far as is known
+class PlayerIceRod : public PlayerPart
+{
+public:
+    PlayerIceRod(PlayerItems* items) : PlayerPart(items) {}
+    SEAD_RTTI_OVERRIDE(PlayerIceRod, PlayerPart);
+    virtual void loadModel(); // 0039FA78 v08
+    virtual void calc(PlayerObject* player); // 0039FAD0 v10
+
+    u8 unk1C[0x44];
+};

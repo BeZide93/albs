@@ -1,0 +1,791 @@
+class 006E0B24 InteractActor
+class 006D2174 TalkActor
+class 006EB7B0 NpcBase
+class C_006E3FAC Talker
+class C_006E4B9C ActorTalker
+class C_006E6DA8 PlayerTalker
+class C_006EE3BC TalkEvent
+class C_006DC864 NpcLookCallback
+class C_006ED880 CollisionBody
+class S_0017E91C ActionInfo
+class S_00133870 Animator
+class S_00133870_14 AnimTrack
+class S_0016898C AnimRequest
+class S_00151148 Shadow
+class S_001E5FC4 RailWalker
+class S_001E5FC4_ Rail
+class S_004C081C NpcAnimEntry
+class S_004BCBA4 NpcParam
+class S_004C18E0 NpcModelInfo
+class 006DE704 WaitEvent
+class 006D1E2C DoorBase
+class 006DD918 SwitchDoorBase
+class 006D1EEC CarryObject
+class S_0037C06C ThrowGuide
+class 006D1FC8 MassBase
+class S_002357B8 MassBlock
+class 006E5CDC PickupItem
+class 006DDB4C AreaDropBase
+class 006DF248 WallBreakBase
+class 006E8A2C SwitchStepBase
+class 006D507C WaterModelBase
+class 006C88BC CameraEvent
+class S_00165E78 CameraParam
+class 006EB32C LayoutWindow
+class 006F1758 MessageWindow
+class S_004288B0 MessageText
+class S_001787B4 MessageWriter
+class 006F4138 TalkWindow
+same S_00165D84_ CameraParam
+same S_00120FBC CameraParam
+same S_0030906C ContactInfo
+same S_0037C82C ContactInfo
+size ThrowGuide 4C
+size AnimRequest 5C
+file C_006E0B24 Actor/InteractActor
+file C_006D2174 Actor/TalkActor
+file C_006EB7B0 Actor/Npc/NpcBase
+file C_006DE704 Event/WaitEvent
+file C_006D1E2C Actor/Object/DoorBase
+file C_006DD918 Actor/Object/SwitchDoorBase
+file C_006D1EEC Actor/Object/CarryObject
+file S_0037C06C Actor/Object/ThrowGuide
+file C_006D1FC8 Actor/Object/MassBase
+file C_006E5CDC Actor/Item/PickupItem
+file C_006DDB4C Actor/Object/AreaDropBase
+file C_006DF248 Actor/Object/WallBreakBase
+file C_006E8A2C Actor/Object/SwitchStepBase
+file C_006D507C Actor/Object/WaterModelBase
+file C_006C88BC Event/CameraEvent
+file S_00165E78 Camera/CameraParam
+file C_006EB32C Layout/LayoutWindow
+file C_006F1758 Message/MessageWindow
+file S_004288B0 Message/MessageText
+file S_001787B4 Message/MessageWriter
+file C_006F4138 Message/TalkWindow
+note InteractActor Actor that the player can do something with by pressing A: open, lift, read, talk to.
+note TalkActor Actor that the player can talk to or read; it takes part in its talk event through its talker.
+note NpcBase Base of all characters: model with up to three animations at once, looking at the player, walking along a rail, talking.
+note ActionInfo What the player's action needs to know about the thing it is done with.
+note Talker One who takes part in a talk event.
+note NpcAnimEntry Row of a character's animation table: the main animation and the ones that go with it (-1 for none).
+note NpcParam Settings of a kind of character; angles are in degrees.
+note AnimRequest What an animator plays next, and over how many frames it blends into it.
+note Animator Plays the animations of a model: several tracks, and a blend from the ones before.
+note 0054D778 The number of the action that the A button would do now, 0 for none: 1 open a chest, 2 and 3 open a door, 4 and 5 lift, 0xB talk, 0xC read.
+note 0032495C Called when the player does the action; returns its number, or 0 if it can't be done after all.
+note 003249E0 index is that of the shape in the actor's profile.
+note 001E6908 Does the talk event's numbered action of this actor, called every frame until it returns true.
+note 001E6948 Answers the talk event's numbered question, which decides how the talk goes on.
+note 001E6A3C After a talk the actor can't be talked to for a second.
+note 001E6A68 Turns to the one it talks to; without a target it looks ahead again.
+note 001E6AF8 Deletes the actor unless the flags of its placement let it appear; returns true if it was deleted.
+note ActorTalker Talker for an actor other than the player; its numbers can be shown in the message.
+note Shadow Round or square shadow that lies on the ground under an actor.
+note 001E5FC4 Moves the position toward the next point of the rail and turns the angle after it. Returns 1 on the way, 2 at a point, 3 before a point to stop at, 4 at the end.
+note Rail Path of points that a room's data gives to actors.
+note 004BC7B8 Called every frame for the character's own work, unless its update is stopped.
+note 004BE2E0 The angle that the character turns back to after a talk.
+note 004BD280 Plays an animation of the table together with those of the texture and the second model; -1 frames for the usual blend.
+note 0062821C The seven sages stand in their pose when all are rescued.
+note 004BDA28 When a named animation is at its end, plays the one after it, or the talk animation.
+note 004BE858 Turns head and spine back to the front step by step.
+note 004BEB08 The talk actions of a sage in the Chamber of Sages: 0 appears from the crystal, 1 the Triforce appears once all seven are there, 2 all pose.
+note 004BF32C Puts this character's own wait and talk animations in place of numbers 0 and 1.
+note 004C01E4 Looks at the one it talks to, or else at the player.
+note 004C0CC4 How far the head is tilted so that the camera above sees the face; most when the character faces the camera.
+note 004C1300 A player close by turns the head to this character.
+note 004C1418 Walks along the rail, or turns to the target angle.
+note 004C17C0 From now on shadow and shapes follow the model's root joint, for animations that move it.
+note 004BD474 A sage who was just rescued starts hidden, with the player turned to the place.
+note 004CEAF0 Position, rotation and scale into the matrix that the model is drawn with.
+note 004A879C A small body that doesn't move goes into the list of its place in the room, a big one into the room's.
+note CollisionBody Something solid that actors bump into or stand on.
+note WaitEvent Event that stops the game for a number of frames, or until it is told to end.
+note DoorBase Base of the doors: model with two animators, a body that blocks the way, an event for opening.
+note SwitchDoorBase Base of the doors and walls that a flag of the room opens.
+note 002E01FC The body blocks the way until the door is opened.
+note CarryObject Base of what the player can lift, carry and throw: pots, bombs, stones, bushes, cuccos.
+note 0052F8C4 How fast the carrier walks with it, 1 for no slower than without.
+note 001E48F4 The room is left while the object is being carried; it isn't deleted with the others then.
+note 001E46CC The shadow goes over to the carrier's position while the object is up, and back after it was thrown.
+note ThrowGuide Moves a thrown object sideways onto the line in front of the thrower over some frames, while its speed changes from one value to another.
+note MassBase Base of the actors that stand for all blocks of one kind in a room at once; every block has its row in the room's data.
+note MassBlock Placement of one block of a mass actor.
+note 001E5374 Tells every block that one of its flags went on or off.
+note PickupItem Base of what the player picks up by touching it: rupees, hearts, apples, fairies, monster guts.
+note 0037C574 After these frames the item blinks for 100 more and is gone; 400 for a negative number.
+note 0037C82C The hookshot or the boomerang starts to pull the item, the player or a net takes it.
+note 0037CC2C The item comes up out of a treasure box and stays there for two seconds.
+note 0037CDA8 What every item does each frame: follows what pulls it or moves, checks who touches it, blinks before it is gone.
+note AreaDropBase Base of the areas around trees that let things fall when the player dashes into them.
+note WallBreakBase Base of the cracked walls that a bomb opens.
+note 00308B54 Is there something solid between a bomb and the wall?
+note 00309128 The sword bounces off with a light and a sound that tells the player that a bomb would work here.
+note SwitchStepBase Base of the floor switches that the player or certain objects step on.
+note 003AAB08 0 up, 1 going down, 2 down, 3 coming up.
+note WaterModelBase Base of the big water models of the dungeons, waterfalls and basins that a flag turns on or off.
+note 00242844 The splash goes to where the water hits something below.
+note CameraEvent Event that can move the camera to a place while it runs, and gives it back at the end.
+note CameraParam How the camera looks at a point: from which angle and how far away, and over how many frames it gets there and back.
+note 00165E28 The camera goes back over these frames.
+note LayoutWindow Widget that stands for itself on the screen: holds other widgets and touch areas, takes the input, is in the list of what is drawn.
+note 004B9958 layer is one bit: 2, 4, 8 or 16.
+note 004B98B0 Neither takes input nor is drawn any longer.
+note 0012C790 Starts the animation for disappearing, or takes a request to appear back.
+note 001B6B38 If the widget is disappearing, it is gone at once.
+note MessageWindow Base of the windows that write a message page by page, with a choice at its end if the message has one.
+note MessageText The text of a message window and what writes it.
+note MessageWriter Turns a message into text letter by letter and follows the commands in it.
+note 00573BFC The rest of the page is written at once then.
+note 00487AFC 0 at the bottom, 1 in the middle, 2 at the top.
+note 0044121C Goes on with another message if this one is at its end.
+note TalkWindow Message window for talks: three lines, the name of who speaks, up to four buttons for a choice.
+note 00487C78 Two, three and four buttons have an animation each.
+note 001E4B08 With keepsVelocity the guide for throwing also changes the object's velocity.
+note 0017A190 Shows the next letter when its time has come, with its sound, and counts pauses and pages that go on by themselves.
+note 00178B5C Shows the rest of the page at once; true if the page has letters above the normal size.
+note 00429FCC Goes on to the next page; true if it has letters above the normal size.
+note 0042A064 True if one of the lines has a size command above 100 percent.
+note 00524708 The letters shown so far, without line breaks at the end.
+note 0012ED04 The windows are kept in the order of their priority.
+field ActionInfo 0 s32 mItemId
+field ActionInfo 4 s32 mActorHandle
+field ActionInfo 8 sead::Vector3f mPosition
+field ActionInfo 14 s32 mIndex
+field InteractActor 40C CollisionShape* mInteractShape
+field InteractActor 410 Collider mInteractCollider
+field InteractActor 474 bool mIsInteractRegistered
+field TalkActor 478 TalkEvent mTalkEvent
+field TalkActor 75C ActorTalker mTalker
+field TalkActor 784 u16 mTalkCooldown
+field ActorTalker 1C s32 mNumber0
+field ActorTalker 20 s32 mNumber1
+field ActorTalker 24 s32 mNumber2
+field Shadow 0 Actor* mActor
+field Shadow 4 sead::Vector3f mOffset
+field Animator 4 s32 mResourceNum
+field Animator C s32 mTrackNum
+field Animator 14 AnimTrack* mTracks
+field Animator 18 s32 mPrevTrackNum
+field Animator 20 AnimTrack* mPrevTracks
+field Animator 88 f32 mPrevWeight
+field Animator 8C f32 mWeightStep
+field Animator A4 EventPlayer* mEventPlayer
+field AnimTrack 0 s32 mAnim
+field AnimTrack 8 f32 mFrame
+field AnimTrack C f32 mPrevFrame
+field AnimTrack 10 f32 mSpeed
+field AnimTrack 14 f32 mEndFrame
+field AnimTrack 18 s32 mLoopNum
+field AnimTrack 1C bool mIsLoop
+field AnimTrack 20 f32 mWeight
+field AnimTrack 26 bool mIsFrameSet
+field AnimRequest 0 s32 mTrackNum
+field AnimRequest 54 s32 mBlendFrames
+field RailWalker 0 Rail* mRail
+field RailWalker 4 sead::Vector3f mPrevPointPosition
+field RailWalker 10 s32 mAngle
+field RailWalker 14 s32 mMaxTurn
+field RailWalker 18 s32 mMinTurn
+field RailWalker 1C f32 mSpeed
+field RailWalker 20 u8 mPoint
+field RailWalker 21 u8 mPrevPoint
+field RailWalker 22 u8 mIsGoingBack
+field RailWalker 23 u8 mIsOneWay
+field RailWalker 24 u8 mIsReversed
+field RailWalker 25 u8 mSkipsRandomly
+field RailWalker 27 u8 mSlowsInTurns
+field Rail 4 bool mIsClosed
+field NpcAnimEntry 0 sead::SafeString mName
+field NpcAnimEntry 8 s8 mTextureAnim
+field NpcAnimEntry 9 s8 mSubModelAnim
+field NpcParam 0 f32 mWalkSpeed
+field NpcParam 4 f32 mScale
+field NpcParam 8 f32 mLookTurnMin
+field NpcParam C f32 mLookTurnMax
+field NpcParam 10 f32 mLookDistance
+field NpcParam 14 f32 mInteractRadius
+field NpcParam 18 s32 mBlendFrames
+field NpcParam 1C s16 mLookAngle
+field NpcParam 1E s16 mTalkAngle
+field NpcParam 20 s8 mCameraPitch
+field NpcParam 21 s8 mMinHeadPitch
+field NpcParam 22 s8 mMaxHeadPitch
+field NpcParam 23 s8 mMaxHeadYaw
+field NpcParam 24 s8 mMaxSpineYaw
+field NpcModelInfo 4 s32 mModelIndex
+field NpcModelInfo C u8 mInteractShapeIndex
+field NpcBase 788 CollisionShape* mBodyShape
+field NpcBase 78C Shadow* mShadow
+field NpcBase 790 NpcAnimEntry* mAnimTable
+field NpcBase 794 NpcAnimEntry* mSubModelAnimTable
+field NpcBase 7A0 ActorModel* mModel
+field NpcBase 7A4 ActorModel* mSubModel
+field NpcBase 7A8 ActorModel* mSubModel2
+field NpcBase 7AC Animator* mAnimator
+field NpcBase 7B0 Animator* mTextureAnimator
+field NpcBase 7B4 Animator* mExtraAnimator
+field NpcBase 7B8 Animator* mSubModelAnimator
+field NpcBase 7BC Animator* mSubModelExtraAnimator
+field NpcBase 7C0 Rail* mRail
+field NpcBase 7C4 RailWalker mRailWalker
+field NpcBase 7EC sead::Vector3f mLookTarget
+field NpcBase 7F8 sead::Vector3f mInteractOffset
+field NpcBase 804 sead::Vector3f mBodyOffset
+field NpcBase 810 s32 mTalkTargetHandle
+field NpcBase 814 s32 mSagesPlaceStepHandle
+field NpcBase 818 s32 mTargetAngle
+field NpcBase 81C s32 mHeadPitch
+field NpcBase 820 s32 mHeadYaw
+field NpcBase 824 s32 mSpineYaw
+field NpcBase 828 s32 mAngleX
+field NpcBase 82C s32 mShadowAngle
+field NpcBase 830 f32 mScale
+field NpcBase 834 f32 mSpeed
+field NpcBase 838 f32 mHeadHeight
+field NpcBase 83C f32 mBaseViewDistanceSq
+field NpcBase 840 s32 mHeadJoint
+field NpcBase 844 s32 mSpineJoint
+field NpcBase 848 u16 mWalkWaitTimer
+field NpcBase 84A u16 mWaitDelay
+field NpcBase 84C u16 mLookTimer
+field NpcBase 84E u16 mStillTargetTimer
+field NpcBase 850 u16 mIdleAnimTimer
+field NpcBase 852 u8 mAnim
+field NpcBase 853 u8 mWaitAnim
+field NpcBase 854 u8 mTurnAnim
+field NpcBase 855 u8 mTalkAnim
+field NpcBase 856 u8 mWalkAnim
+field NpcBase 857 u8 mMoveKind
+field NpcBase 858 u8 mMoveState
+field NpcBase 859 u8 mWalkedRail
+field NpcBase 85A u8 mBodyState
+field NpcBase 85B u8 mRailPoint
+field NpcBase 85C s8 mRunAnim
+field NpcBase 85D bool mIsTalking
+field NpcBase 85E bool mIsUpdateStopped
+field NpcBase 85F bool mIsTurning
+field NpcBase 860 bool mIsHidden
+field NpcBase 861 bool mTurnsBackAfterTalk
+field NpcBase 864 ActorHeap mAnimHeap
+field NpcBase 868 ActorHeap mSubModelHeap
+field NpcBase 86C CollisionBody* mBody
+field NpcBase 870 sead::Vector3f mPrevLookTarget
+field NpcBase 888 sead::Vector3f mRootPosition
+field NpcBase 894 sead::Vector3f mRootOffset
+field NpcBase 8A0 sead::Vector3f mLookDirection
+field NpcBase 8AC s32 mNpcFlags
+field NpcBase 8B0 u8 mAnimNum
+field NpcBase 8B1 u8 mAnimTableSize
+field NpcBase 8B4 f32 mWalkSpeed
+field NpcBase 8B8 f32 mRunSpeed
+field NpcBase 8BC f32 mHeadTurnRate
+field NpcBase 8C4 s32 mLookTurnMin
+field NpcBase 8C8 s32 mLookTurnMax
+field NpcBase 8CC s32 mCameraPitch
+field NpcBase 8D0 s32 mMinHeadPitch
+field NpcBase 8D4 s32 mMaxHeadPitch
+field NpcBase 8D8 s32 mMaxHeadYaw
+field NpcBase 8DC s32 mMaxSpineYaw
+field NpcBase 8E0 s32 mEyeMaterial
+field NpcBase 8E4 s32 mMouthMaterial
+field NpcBase 8E8 f32 mLookDistance
+field NpcBase 8EC s32 mBlendFrames
+field NpcBase 8F0 s32 mLookAngle
+field NpcBase 8F4 s32 mTalkAngle
+field NpcBase 8F8 s32 mRootJoint
+field NpcBase 8FC s32 mSubModelJoint
+field NpcBase 900 s32 mSubModel2Joint
+field NpcBase 904 s16 mNextAnim
+field NpcBase 906 s16 mNextTextureAnim
+field NpcBase 908 s16 mNextSubModelAnim
+field NpcBase 90A s16 mFollowingAnim
+field NpcBase 90C s16 mFollowingTextureAnim
+field NpcBase 90E s16 mFollowingSubModelAnim
+field NpcBase 910 u8 mRootFollowState
+field NpcBase 911 u8 mIdleAnim
+field NpcBase 914 bool mWaitsBeforeWalk
+field NpcBase 915 bool mIsCulled
+field NpcBase 916 bool mIsTextureAnimOn
+field NpcBase 917 bool mIsSubModelAnimOn
+field NpcBase 918 u8 mIsWalkReversed
+field NpcBase 919 bool mIsSubModelHidden
+field NpcBase 91A bool mUsesLookDirection
+field NpcBase 940 s32 mTurnSpeedMin
+field NpcBase 944 s32 mTurnSpeedMax
+field NpcBase 948 s32 mCrystalHandle
+field NpcBase 94C s32 mTriForceHandle
+field NpcBase 950 s32 mSageCameraHandle
+field NpcBase 954 f32 mSageAlpha
+field NpcBase 958 u16 mSageTimer
+field NpcBase 95A u16 mTalkActionStep
+field NpcBase 95C u8 mRescuedSageNum
+field CollisionBody 18 CollisionShape* mShape
+field CollisionBody 1C s32 mLayer
+field CollisionBody 20 s32 mOwnerId
+field CollisionBody 2C s16 mRoom
+field CollisionBody 44 bool mIsEnabled
+field WaitEvent AC u16 mFrames
+field WaitEvent AE bool mIsEndRequested
+field DoorBase 478 s32 mAngleX
+field DoorBase 47C ActorModel* mModel
+field DoorBase 480 CollisionShape* mShape
+field DoorBase 484 CollisionBody* mCollisionBody
+field DoorBase 488 WaitEvent* mOpenEvent
+field DoorBase 48C Animator* mAnimator
+field DoorBase 490 Animator* mSubAnimator
+field DoorBase 494 bool mIsOpened
+field SwitchDoorBase 498 f32 mHalfSizeY
+field SwitchDoorBase 49C CollisionShape* mPushShape
+field SwitchDoorBase 4A0 C_006F49BC mPushDelegate
+field SwitchDoorBase 4B0 sead::Vector3f mPushVelocity
+field CarryObject 478 ActorModel* mModel
+field CarryObject 4CC u8 mLiftAction
+field CarryObject 4D0 sead::Vector3f mShadowPosition
+field CarryObject 4DC s32 mCarrierId
+field CarryObject 4E0 f32 mCarrierBlend
+field CarryObject 4E4 u32 mThrowFrames
+field CarryObject 4E8 f32 mThrowStartRate
+field CarryObject 4EC f32 mThrowEndRate
+field CarryObject 4F0 bool mIsVisible
+field CarryObject 4F1 bool mIsCarried
+field CarryObject 4F2 bool mCanLift
+field ThrowGuide 0 sead::Vector3f* mPosition
+field ThrowGuide 4 sead::Vector3f* mVelocity
+field ThrowGuide 8 sead::Vector3f mOrigin
+field ThrowGuide 14 sead::Vector3f mSide
+field ThrowGuide 20 f32 mSideDistance
+field ThrowGuide 24 sead::Vector3f mPositionOnLine
+field ThrowGuide 30 s32 mAngle
+field ThrowGuide 34 Timer mTimer
+field ThrowGuide 40 f32 mStartSpeed
+field ThrowGuide 44 f32 mEndSpeed
+field ThrowGuide 48 u8 mState
+field ThrowGuide 49 u8 mMode
+field MassBlock 4 sead::Vector3f mPosition
+field MassBlock 10 sead::Vector3f mScale
+field MassBlock 1C s32 mAngleX
+field MassBlock 20 s32 mAngleY
+field MassBlock 30 u8 mFlagKinds[2]
+field MassBlock 32 u16 mFlagNums[2]
+field MassBase 478 sead::PtrArray<MassBlock> mBlocks
+field MassBase 604 sead::PtrArray<ActorModel> mModels
+field MassBase 610 sead::PtrArrayImpl mBlockEvents
+field ActorModel 164 u32 mFlags
+field ActorModel 158 f32 mAlpha
+field PickupItem 40C ActorModel* mModel
+field PickupItem 410 Shadow* mShadow
+field PickupItem 414 s32 mPullerId
+field PickupItem 418 CollisionShape* mTouchShape
+field PickupItem 41C CollisionShape* mOtherTouchShape
+field PickupItem 420 s32 mTouchMask
+field PickupItem 424 bool mTouchesGround
+field PickupItem 425 bool mIsTakeBlocked
+field PickupItem 426 bool mCanTake
+field PickupItem 42B u8 mNetState
+field PickupItem 430 Timer mTakeTimer
+field PickupItem 43C f32 mRadius
+field PickupItem 440 f32 mTouchHeight
+field PickupItem 444 f32 mTouchHeightMax
+field PickupItem 448 f32 mModelOffsetY
+field PickupItem 450 s32 mVanishState
+field PickupItem 454 Timer mVanishTimer
+field PickupItem 460 sead::Vector3f mScale
+field PickupItem 480 s32 mItemNum
+field PickupItem 484 ContactDelegate* mTouchDelegate
+field PickupItem 4A8 Timer mRiseTimer
+field PickupItem 4B4 f32 mRiseTargetY
+field PickupItem 4B8 u8 mRiseState
+field PickupItem 4BC sead::Vector3f mNormalSum
+field PickupItem 4C8 sead::Vector3f mGroundVelocity
+field AreaDropBase 430 CollisionShape* mAreaShape
+field AreaDropBase 444 bool mIsEnd
+field WallBreakBase 40C ActorModel* mModel
+field WallBreakBase 410 CollisionBody* mWallBody
+field WallBreakBase 414 CollisionBody* mBrokenBody
+field WallBreakBase 418 CollisionShape* mBombShape
+field WallBreakBase 41C CollisionShape* mSwordShape
+field WallBreakBase 420 CollisionShape* mBrokenShape
+field WallBreakBase 424 sead::Vector3f mCenter
+field WallBreakBase 430 s32 mReactCooldown
+field WallBreakBase 434 u8 mSizeType
+field WallBreakBase 435 bool mIsBroken
+field WallBreakBase 436 bool mHasBrokenMesh
+field WallBreakBase 437 bool mNeedsBigBomb
+field SwitchStepBase 40C f32 mRadius
+field SwitchStepBase 410 f32 mOtherRadius
+field SwitchStepBase 414 f32 mHeight
+field SwitchStepBase 418 u16 mPressFrames
+field SwitchStepBase 41A bool mHasPressedMesh
+field SwitchStepBase 41C ActorModel* mModel
+field SwitchStepBase 420 Timer mTimer
+field SwitchStepBase 42C u8 mState
+field SwitchStepBase 430 s32 mExtraPresserId
+field SwitchStepBase 434 s32 mPresserIds[96]
+field SwitchStepBase 5B4 u16 mPresserNum
+field SwitchStepBase 5B6 bool mHasPresserIds
+field SwitchStepBase 5B7 bool mFlagValue
+field SwitchStepBase 5B8 bool mIsReleasable
+field WaterModelBase 40C ActorModel* mModel
+field WaterModelBase 410 Animator* mFlowAnimator
+field WaterModelBase 414 Animator* mFordAnimator
+field WaterModelBase 418 Animator* mSwitchAnimator
+field WaterModelBase 41C CollisionBody* mClosedBody
+field WaterModelBase 420 CollisionBody* mOpenBody
+field WaterModelBase 430 sead::Vector3f mSplashPosition
+field WaterModelBase 43C StateMachine<C_006D507C> mStateMachine
+field WaterModelBase 460 Timer mWaitTimer
+field WaterModelBase 46C bool mIsFlagInverted
+field CameraParam 4 s32 mAngleX
+field CameraParam 8 s32 mAngleY
+field CameraParam C f32 mDistance
+field CameraParam 28 u16 mStartFrames
+field CameraParam 2A u16 mEndFrames
+field CameraEvent AC CameraRequest mCameraRequest
+field CameraEvent B4 sead::Vector3f mCameraTarget
+field CameraEvent C0 CameraParam mCameraParam
+field CameraEvent EC u16 mBlendFrames
+field CameraEvent F0 f32 mTargetOffsetX
+field CameraEvent F4 f32 mTargetOffsetZ
+field CameraEvent F8 bool mIsEndRequested
+field CameraEvent F9 bool mIsCameraReleasePending
+field CameraEvent FA bool mIsCameraMovePending
+field CameraEvent FB bool mMovesCameraOnStart
+field CameraEvent FC sead::Vector3f mCameraLimit
+field LayoutWindow 48 sead::ListImpl mWidgets
+field LayoutWindow 54 s32 mWidgetsOffset
+field LayoutWindow 58 sead::ListImpl mTouchAreas
+field LayoutWindow 64 s32 mTouchAreasOffset
+field LayoutWindow 68 s32 mDrawLayer
+field LayoutWindow 70 u8 mPadIndex
+field MessageText 0 MessageWriter* mWriter
+field MessageText 4 S_00167E04* mPane
+field MessageWriter 2F s8 mChoiceNum
+field MessageWindow 74 MessageText mText
+field MessageWindow 88 u8 mPositionKind
+field MessageWindow 89 u8 mChoiceNum
+field MessageWindow 8A s8 mChoice
+field MessageWindow B0 sead::FixedSafeString<32> mLayoutName
+field MessageWindow DC C_006D682C* mArrowIcon
+field MessageWindow E0 u16 mPageWaitFrames
+field MessageWindow E2 bool mWritesAtOnce
+field MessageWindow E3 bool mClosesAtEnd
+field TalkWindow 108 LayoutAnim mActionAnim
+field TalkWindow 114 LayoutAnim mButtonAnim2
+field TalkWindow 120 LayoutAnim mButtonAnim3
+field TalkWindow 12C LayoutAnim mButtonAnim4
+field TalkWindow 138 LayoutAnim* mButtonAnim
+field TalkWindow 13C C_006F0D18* mButtons[4]
+field TalkWindow 150 f32 mNamePaneWidth
+field C_006F4B6C 8 s32 mFunction
+field C_006F4B6C C s32 mAdjust
+field C_006F49BC 8 s32 mFunction
+field C_006F49BC C s32 mAdjust
+field C_006F4A28 8 s32 mFunction
+field C_006F4A28 C s32 mAdjust
+field C_006F49C8 8 s32 mFunction
+field C_006F49C8 C s32 mAdjust
+field PickupItem 488 C_006F4B6C mDefaultTouchDelegate
+field PickupItem 498 C_006F4B6C mGroundDelegate
+field WallBreakBase 438 C_006F4A28 mSwordDelegate
+field WallBreakBase 448 C_006F4A28 mBombDelegate
+field ColliderAttr 1 s8 mHitKind
+field C_006F4B6C 4 void* mOwner
+field C_006F49BC 4 void* mOwner
+field C_006F4A28 4 void* mOwner
+field C_006F49C8 4 void* mOwner
+field AreaDropBase 434 C_006F49C8 mDelegate
+field TalkWindow 14C nw::lyt::Pane* mNamePane
+field MessageWriter 6 u16 mReadSize
+field MessageWriter 8 char16* mText
+field MessageWriter C char16* mBuffer
+field MessageWriter 18 s32 mMessageSize
+field MessageWriter 20 u16 mTextSize
+field MessageWriter 22 u16 mLetterNum
+field MessageWriter 24 u16 mLetterInterval
+field MessageWriter 26 u16 mLetterTimer
+field MessageWriter 28 bool mIsDone
+field MessageWriter 2A bool mIsStarted
+field MessageWriter 2B bool mIsPageDone
+field MessageWriter 2E u8 mIsChoice
+field MessageWriter 30 u16 mPageSize
+field MessageWriter 34 u16 mLineNum
+field MessageWriter 36 u16 mAutoPageTimer
+field MessageWriter 38 u16 mAutoPageFrames
+field MessageWriter 3A u16 mPauseTimer
+field MessageWriter 3C u8 mPauseNum
+field MessageWriter 3F u8 mShowsAtOnce
+field MessageWriter 41 bool mPlaysSound
+field MessageWriter 44 sead::PtrArrayImpl mChoices
+field MessageWindow 84 bool mHasBigText
+field AnimRequest 4 s32 mTrackNumMax
+field ActorModel 74 sead::Vector3f mScale
+field ActorModel 80 sead::Matrix34f mMatrix
+field CarryObject 480 ThrowGuide mThrowGuide
+slot InteractActor 4C s32 getAction(ActionInfo* info)
+slot InteractActor 50 s32 startAction(ActionInfo* info)
+slot TalkActor 54 bool updateTalkAction(s32 action)
+slot TalkActor 58 s32 checkTalkBranch(s32 a1, s32 a2, s32 branch)
+slot TalkActor 5C void playAnimByName(const sead::SafeString& name)
+slot TalkActor 60 s32 getTalkPosition(sead::Vector3f* out)
+slot TalkActor 64 void onSpeakStart()
+slot TalkActor 68 void onSpeakEnd()
+slot TalkActor 6C void onTalkLeave()
+slot TalkActor 70 void onTalkJoin()
+slot TalkActor 74 void onTalkEnd()
+slot TalkActor 78 void warpToRail(s32 rail, s32 isAtEnd)
+slot TalkActor 7C bool walkRailUntilEnd()
+slot TalkActor 80 void startRailWalk(u8 rail, u8 isReversed)
+slot TalkActor 8C s32 setTalkTarget(Actor* target, s32 turnsBody)
+slot Talker 04 void checkBranch(s32 a1, s32 a2, s32 branch)
+slot Talker 08 s32 playAnimByName(const sead::SafeString& name)
+slot Talker 0C void onSpeakStart()
+slot Talker 10 void onSpeakEnd()
+slot Talker 14 void onLeave()
+slot Talker 18 void onJoin()
+slot Talker 1C void onTalkEnd()
+slot Talker 20 void getPosition(sead::Vector3f* out)
+slot Talker 28 s32 getNumber0()
+slot Talker 2C s32 getNumber1()
+slot Talker 30 s32 getNumber2()
+slot NpcBase 90 void updateNpc()
+slot NpcBase 94 void initJoints()
+slot NpcBase 98 void onEnterWait()
+slot NpcBase 9C void startSagePose(s32 a1)
+slot NpcBase A0 void endSagePose()
+slot NpcBase A4 void onRailEnd()
+slot NpcBase A8 s32 getHomeAngle()
+slot NpcBase AC void playAnim(u8 anim, s32 blendFrames)
+slot CarryObject 58 bool onLift(s32 carrierId)
+slot CarryObject 5C bool onThrow(s32 throwerId, sead::Vector3f* velocity)
+slot CarryObject 60 f32 getCarrySpeedRate()
+slot CarryObject 64 void onCarriedRoomLeave()
+slot MassBase 54 ActorModel* createBlockModel(MassBlock* block, s32 type, s32 resourceKind, s32 index)
+slot PickupItem 4C bool onPlayerTouch(s32 hitKind)
+slot PickupItem 54 void onPullStart()
+slot PickupItem 58 void onPullEnd()
+slot AreaDropBase 4C void drop()
+slot CameraEvent 34 bool requestWithCamera(sead::Vector3f* target, CameraParam* param, bool canInterrupt)
+slot CameraEvent 38 bool requestWithoutCamera(bool canInterrupt)
+slot CameraEvent 3C void setCamera(sead::Vector3f* target, CameraParam* param, sead::Vector3f* limit)
+slot LayoutWindow 44 void leave()
+slot LayoutWindow 48 void resetTouchAreas()
+slot MessageWindow 4C void setPositionKind(u8 kind)
+slot MessageWindow 54 void setName(s32 message)
+slot MessageWindow 58 void setNameByLabel(const sead::SafeString& label)
+slot MessageWindow 5C void hideName()
+slot MessageWindow 6C void onPageStart()
+slot MessageWindow 70 bool isSkipPressed()
+slot MessageWindow 74 void onPageEnd()
+slot MessageWindow 78 void onChoiceStart()
+slot MessageWindow 7C bool isChoiceReady()
+slot MessageWindow 80 bool isDownPressed()
+slot MessageWindow 84 bool isUpPressed()
+slot MessageWindow 88 void onChoiceChange(s32 previous)
+slot MessageWindow 8C bool isChoiceDeciding()
+slot MessageWindow 90 bool isChoiceDecided()
+slot MessageWindow 94 bool isChoiceShown()
+slot MessageWindow 98 void onReset()
+slot MessageWindow 9C bool isReady()
+slot MessageWindow A0 void shake()
+func 0014F84C s32 InteractActor::moveWithCollision(sead::Vector3f* offset, s32 codeMask, f32 radius)
+func 0014F85C s32 InteractActor::moveWithCollision(sead::Vector3f* position, sead::Vector3f* offset, s32 codeMask, f32 radius)
+func 00324964 void InteractActor::registerInteractCollider()
+func 003249B4 void InteractActor::removeInteractCollider()
+func 003249E0 void InteractActor::createInteractShape(s32 index)
+func 001E6A6C bool TalkActor::startTalk(sead::SafeString* label)
+func 001E6AF8 s32 TalkActor::deleteUnlessFlagged()
+func 00557B10 TalkActor* ActorTalker::getTalkActor()
+func 001E6CEC TalkActor::TalkActor(ActorParam* param, u8 action)
+func 00151148 void Shadow::setVisible(s32 isVisible)
+func 001512B4 void Shadow::setPosition(sead::Vector3f* position)
+func 001512E8 void Shadow::followActor()
+func 0054D89C Shadow* Actor::createShadow(s32 index)
+func 00169A80 void Animator::update()
+func 00168E9C void Animator::apply(ActorModel* model, s32 a2)
+func 0016898C void Animator::play(AnimRequest* request, sead::Vector3f* a2)
+func 0016A02C s32 Animator::createBuffers(s32 jointNum, s32 materialNum, ActorModel* model)
+func 0016A2A4 void Animator::setResource(s32 index, S_0016A2A4* resource)
+func 00522A28 s32 Animator::findAnim(const sead::SafeString& name, s32 start)
+func 00169608 void Animator::loadResource(s32 index, const sead::SafeString& name, C_006D3BC8* archive)
+func 001E6778 void RailWalker::start(Actor* actor, s32 rail, u8 isReversed, f32 speed, bool a4)
+func 001E6898 RailWalker::RailWalker()
+func 001E5FC4 s32 RailWalker::walk(sead::Vector3f* position, s32* angle, u8* point, f32 speed, s32 rail)
+func 004BC7BC void NpcBase::hide()
+func 004BCAE0 void NpcBase::show(s32 withSubModel)
+func 004BC8D8 void NpcBase::updateModel()
+func 004BCAA8 void NpcBase::applyVelocity()
+func 004BCBA4 void NpcParam::set(s32 blendFrames, s8 cameraPitch, s8 minHeadPitch, f32 walkSpeed, f32 scale, f32 lookTurnMin, f32 lookTurnMax, f32 lookDistance, f32 interactRadius, s8 maxHeadPitch, s8 maxHeadYaw, s8 maxSpineYaw, s16 lookAngle, s16 talkAngle)
+func 004BD508 static bool NpcBase::areAllSagesRescued()
+func 004BDF3C static void NpcBase::startAllSagePoses(s32 a0)
+func 004BD89C void NpcBase::initRail(ActorParam* param)
+func 004BDA28 void NpcBase::playNextAnim()
+func 004BDB04 void NpcBase::disableCollision()
+func 004BDB20 void NpcBase::requestTalk()
+func 004BDB2C void NpcBase::setShapeRadius(CollisionShape* shape, f32 radius)
+func 004BDBAC void NpcBase::updateShadow(s32 isForced)
+func 004BDCEC void NpcBase::createAnimators(u8 tableSize, s32 extraNum, NpcAnimEntry* table)
+func 004BE2E8 void NpcBase::createAnimators(s32 resourceNum, s32 animNum, u16 textureAnimNum, u8 tableSize, s32 extraNum)
+func 004BE114 void NpcBase::initAnim(u8 tableSize, s32 a2, const sead::SafeString& a3, NpcAnimEntry* table)
+func 004C173C void NpcBase::initAnimInOwnHeap(u8 tableSize, s32 a2, const sead::SafeString& a3, NpcAnimEntry* table)
+func 004BE138 void NpcBase::startAnim(s32 needsBuffers)
+func 004BDDB0 void NpcBase::initBody()
+func 004BDEE8 void NpcBase::registerMovingBody()
+func 004BE858 void NpcBase::resetLook()
+func 004BEA40 void NpcBase::updateSubModel(s32 keepsAnim)
+func 004BEB08 bool NpcBase::updateSageTalkAction(s32 action)
+func 004BF32C void NpcBase::replaceAnim(s16* anim, s16* textureAnim, s16* subModelAnim)
+func 004BF418 void NpcBase::updateLook()
+func 004BF874 void NpcBase::updateRootPosition(sead::Vector3f* position, s32 isForced)
+func 004BFE7C s32 NpcBase::walkRail(sead::Vector3f* position, s32* angle, u8* point, f32 speed, s32 rail)
+func 004BFF4C void NpcBase::createExtraAnimator(u16 num, sead::SafeString* names, s32 isPlaying, f32 frame)
+func 004C0808 void NpcBase::createSubModelExtraAnimator(u16 num, sead::SafeString* names, s32 isPlaying, f32 frame)
+func 004C1194 void NpcBase::createExtraAnimatorFor(u16 num, sead::SafeString* names, s32 isPlaying, f32 frame, s32 isMainModel)
+func 004C00F4 void NpcBase::updateExtraAnim()
+func 004C01E4 void NpcBase::updateTalkTarget()
+func 004C15EC void NpcBase::getLookTargetFrom(s32* handle)
+func 004C0350 void NpcBase::accelerate()
+func 004C03B8 void NpcBase::setParam(NpcParam* param)
+func 004C0508 void NpcBase::startRequestedTalk()
+func 004C0550 void NpcBase::playTextureAnim(s32 anim)
+func 004C0600 bool NpcBase::changeAnim(s32 anim)
+func 004C0D70 void NpcBase::playSubModelAnim(s32 anim)
+func 004C06FC void NpcBase::attachModel(ActorModel* model, s32 joint)
+func 004C07D8 void NpcBase::resetMove()
+func 004C081C void NpcBase::createSubModel(s32 tableSize, NpcAnimEntry* table, sead::SafeString* jointName, s32 modelIndex, s32 a5)
+func 004C1820 void NpcBase::createSubModelInOwnHeap(s32 tableSize, NpcAnimEntry* table, sead::SafeString* jointName, s32 modelIndex, s32 a5)
+func 004C0CC4 s32 NpcBase::calcCameraPitch()
+func 004C0DE8 void NpcBase::turnHead(sead::Vector3f* direction)
+func 004C0FF8 bool NpcBase::turnToPlayer(f32 rate, f32 minStep, f32 maxStep)
+func 004C1088 bool NpcBase::isPlayerInView(s32 maxAngle, f32 distance, f32 height)
+func 004C10C4 bool NpcBase::isInView(sead::Vector3f* position, s32 maxAngle, s32 angle, f32 distance, f32 height)
+func 004C1300 void NpcBase::makePlayerLook()
+func 004C1388 bool NpcBase::isPlayerInFront()
+func 004C1418 void NpcBase::updateMove(s32 isTalking)
+func 004C17C0 void NpcBase::followRootJoint()
+func 00583B1C bool NpcBase::isAnimEnd()
+func 004C18E0 NpcBase::NpcBase(ActorParam* param, s8 runAnim, NpcModelInfo* model)
+func 004BD474 void NpcBase::initSage()
+func 004BD9E0 void placeActorFacing(Actor* actor, sead::Vector3f* target, S_004BD9E0* matrix)
+func 0013C688 void ObjCrystal::appear(sead::Vector3f* position, s32* angle)
+func 0013C6C0 bool ObjCrystal::isAppearEnd()
+func 00319628 void ObjTriForceBrave::appear(s32 angle)
+func 003196A8 bool ObjTriForceBrave::isAppearEnd()
+func 00564A78 s32 ActorModel::findJoint(const sead::SafeString& name)
+func 00584CC8 s32 ActorModel::findMaterial(const sead::SafeString& name)
+func 00584C14 s32 ActorModel::findMesh(const sead::SafeString& name)
+func 004CEA18 void ActorModel::setMeshVisible(bool isVisible, s32 mesh)
+func 004CF478 void ActorModel::setVisible(bool isVisible)
+func 004CEAF0 void ActorModel::updateMatrix()
+func 00566C10 void ActorModel::resetMaterial(s32 material)
+func 004D7EB0 void makeMatrix(f32* matrix, s32 angleX, s32 angleY, sead::Vector3f* position)
+func 004D8AEC void makeMatrixY(f32* matrix, s32 angleY, sead::Vector3f* position)
+func 004904CC s32 getAngle(f32 x, f32 z)
+func 004D80EC s32 getAngleTo(sead::Vector3f* from, sead::Vector3f* to, s32 defaultAngle)
+func 004D8054 void moveByAngle(sead::Vector3f* position, s32 angle, f32 distance)
+func 00115154 void sinCos(f32* sin, f32* cos, s32 angle)
+func 004D8240 void makeVector(sead::Vector3f* out, s32 angleX, s32 angleY, f32 length)
+func 004356B4 void CollisionShape::update()
+func 004A879C void CollisionMgr::addStaticBody(CollisionBody* body, s32 layer)
+func 004A7F00 void CollisionMgr::addBody(CollisionBody* body, s32 layer)
+func 004A8304 void CollisionMgr::removeBody(CollisionBody* body)
+func 004ED9C8 void CollisionBody::update()
+func 004EDAD0 void CollisionBody::setOwner(s32* actorId)
+func 002FCC74 bool WaitEvent::request(u16 frames)
+func 002FCC34 bool WaitEvent::requestEnd()
+func 002FCDA0 WaitEvent::WaitEvent(s32 actorId, s8 priority)
+func 001E4414 DoorBase::DoorBase(ActorParam* param)
+func 001695F8 void DoorBase::setSubAnimResource(s32 index, const sead::SafeString& name)
+func 00169678 void DoorBase::setAnimResource(s32 index, const sead::SafeString& name)
+func 001E3EB0 void DoorBase::createCollisionBody(f32 back, f32 side, f32 up)
+func 001E3FD8 void DoorBase::updateModelMatrix()
+func 001E4018 void DoorBase::initShape(s32 index)
+func 001E4090 void DoorBase::playAnim(s32 anim)
+func 001E40DC void DoorBase::initSubAnimator(u16 num)
+func 001E40F4 void DoorBase::initAnimator(u16 num)
+func 001E4124 void DoorBase::updateSubAnim()
+func 001E4158 void DoorBase::updateAnim()
+func 001E4318 void DoorBase::startSubAnimator()
+func 001E4378 void DoorBase::startAnimator()
+func 001E43F8 void DoorBase::setAnimSpeed(f32 speed)
+func 002FCC2C void DoorBase::requestEventEnd()
+func 0052F7F4 bool DoorBase::isAnimEnd()
+func 0052F864 f32 DoorBase::getAnimEndFrame()
+func 002E0274 SwitchDoorBase::SwitchDoorBase(ActorParam* param)
+func 001E4044 bool SwitchDoorBase::requestEvent(u16 frames)
+func 001E410C void SwitchDoorBase::updateAnims()
+func 002E01FC void SwitchDoorBase::updateCollisionBody()
+func 0037C06C bool ThrowGuide::update()
+func 0037C358 void ThrowGuide::start(sead::Vector3f* origin, s32 angle, u32 frames, f32 startRate, f32 endRate)
+func 0037C4E0 ThrowGuide::ThrowGuide(sead::Vector3f* position, sead::Vector3f* velocity)
+func 001E518C void MassBase::createModels(ActorParam* param, s32 type, s32 resourceKind, s32 index)
+func 001E5374 void MassBase::onFlagChange(s32 num, s32 kind, bool isOn)
+func 0037C574 void PickupItem::startVanish(s32 frames)
+func 0037C5CC void PickupItem::cancelVanish()
+func 0037C82C bool PickupItem::onTouch(ContactInfo* info)
+func 0037CBE0 void PickupItem::startWaterFloat()
+func 0037CC14 void PickupItem::setItemNum(s32 itemNum)
+func 0037CC2C void PickupItem::updateRise()
+func 0037CDA8 void PickupItem::updateItem()
+func 0037D530 void PickupItem::updateModel(s32 angle, sead::Vector3f* position)
+func 0037D720 bool PickupItem::onGroundContact(ContactInfo* info)
+func 002E0510 void AreaDropBase::dropBomb()
+func 002E0820 void AreaDropBase::dropApple()
+func 002E0994 void AreaDropBase::dropItem(s16 item)
+func 00308B54 bool WallBreakBase::isBlocked(sead::Vector3f* position)
+func 00308C2C void WallBreakBase::initShapes(sead::Vector3f* position, s32 a2)
+func 0030906C bool WallBreakBase::onBombHit(ContactInfo* info)
+func 00309128 bool WallBreakBase::onSwordHit(ContactInfo* info)
+func 003094A0 void WallBreakBase::initState()
+func 00309548 void WallBreakBase::showBroken(bool isBroken)
+func 003095F0 void WallBreakBase::initSwordShape(sead::Vector3f* position, s32 a2)
+func 003096D8 void WallBreakBase::breakWall()
+func 003AAB08 void SwitchStepBase::changeState(u8 state)
+func 003AACF4 void SwitchStepBase::showPressed(bool isPressed)
+func 0055E87C bool SwitchStepBase::isSteppedOn()
+func 00242844 void WaterModelBase::updateSplash()
+func 00165E28 bool CameraEvent::requestEnd(u16 frames)
+func 00165FB8 bool CameraEvent::releaseCamera()
+func 00166010 void CameraEvent::moveCamera()
+func 0012C790 void InOutWidget::requestClose()
+func 001B6B38 bool InOutWidget::skipOut()
+func 004B9528 void LayoutWindow::removeWidget(LayoutWidget* widget)
+func 004B9620 void LayoutWindow::takeInput()
+func 004B964C void LayoutWindow::giveUpInput()
+func 004B9660 void LayoutWindow::addTouchArea(TouchArea* area)
+func 004B96A0 void LayoutWindow::removeTouchArea(TouchArea* area)
+func 004B96F0 void LayoutWindow::sortTouchAreas()
+func 004B989C void LayoutWindow::sortWidgets()
+func 004B9958 void LayoutWindow::addToDrawList(s32 layer)
+func 004B9998 void LayoutWindow::removeFromDrawList()
+func 004B9A10 LayoutWindow::LayoutWindow(u8 padIndex)
+func 0044121C void MessageWindow::setNextMessage(S_001788DC_* message)
+func 00441278 void MessageWindow::setMessage(S_001788DC_* message)
+func 00488234 TalkWindow::TalkWindow(s32 kind)
+func 001663BC CameraEvent::CameraEvent(const sead::SafeString& name, s32 actorId, s8 priority, bool endsOnClear)
+func 00165F84 bool isCameraBlendEnd()
+func 00441330 MessageWindow::MessageWindow(const sead::SafeString& layoutName, const sead::SafeString& textPaneName, const sead::SafeString& arrowIconName)
+func 0037D86C PickupItem::PickupItem(ActorParam* param)
+func 00309850 WallBreakBase::WallBreakBase(ActorParam* param, u8 sizeType, s32 a3, s32 a4, s32 a5, s32 a6)
+func 003AB048 SwitchStepBase::SwitchStepBase(ActorParam* param)
+func 00242ED4 WaterModelBase::WaterModelBase(ActorParam* param)
+func 002E0DAC AreaDropBase::AreaDropBase(ActorParam* param)
+func 001E56CC MassBase::MassBase(ActorParam* param)
+func 001E4B08 CarryObject::CarryObject(ActorParam* param, bool keepsVelocity)
+func 00324A30 InteractActor::InteractActor(ActorParam* param)
+func 00276E6C MassBlock* findMassBlock(S_00276E6C_* room, s32 id)
+func 0017A190 void MessageWriter::update()
+func 00178B5C bool MessageWriter::finishPage()
+func 00429FCC bool MessageWriter::startPage()
+func 001788EC bool MessageWriter::start()
+func 005246D8 bool MessageWriter::isWaitingForNext()
+func 00524708 s32 MessageWriter::getShownLetterNum()
+func 0042A064 bool hasBigText(char16* text, s32 size, s32 lineNum)
+func 00428968 void MessageText::setLetterInterval(u16 interval)
+func 00428AB4 void MessageText::setPlaysSound(bool playsSound)
+func 005702A0 MessageWriter* MessageText::getChoice(s32 index)
+func 0052EB98 bool PlayerMgr::isPlayerFacing(sead::Vector3f* position)
+func 0012ED04 void C_006C6370::addWindow(LayoutWindow* window)
+func 0012ED38 void C_006C6370::removeWindow(LayoutWindow* window)
+local 001E3EB0 position=b54 offset=b34

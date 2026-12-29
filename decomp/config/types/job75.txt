@@ -1,0 +1,721 @@
+class C_006EAC40 ShadowLinkStateHookShot
+class C_006EAE14 ShadowLinkStateBoomerang
+class C_006EAD94 MosaicOutWhiteFader
+class S_003C9278_ nn::fs::Path
+class C_006EFAAC nn::fs::RomFsArchiveBase
+class S_0068F1B8__ nn::fs::RomFsTables
+class S_0068F3E4_ nn::fs::RomFsTable
+class S_003C8184 nn::fs::RomFsSubStorage
+class S_003D2634 nn::fs::RomFsEntryName
+class S_0068F1B8 nn::fs::RomFsEntryKey
+class S_003D25C8 nn::fs::RomFsPathParser
+class S_0068F324 nn::fs::RomFsDirectoryInfo
+class S_0068F3E4 nn::fs::RomFsFileInfo
+class C_006EFA48 nn::fs::RomFsFile
+class C_006EFA8C nn::fs::RomFsDirectory
+class C_006EFB60 nn::fs::ServerArchive
+class C_006EFAFC nn::fs::ServerFile
+class C_006EFB40 nn::fs::ServerDirectory
+class S_003C7EEC nn::cfg::ApplicationIcon
+class S_003C8AF8 nn::fs::DirectoryBase
+class S_00499AF0 nn::fs::Directory
+class S_003C8E3C nn::fs::ArchiveEntry
+class C_006F0670 nw::snd::FileSoundArchive
+class S_0040E588 nw::snd::internal::FileInputStream
+class C_006F0334 nw::snd::RomSoundArchive
+class C_006F5880 sead::FrameBufferCtr
+class S_003D3800_ nn::hid::PadStatus
+class S_003D48F4_ nn::hid::TouchPanelStatus
+class S_003D4D38_ nn::hid::AccelerometerStatus
+class S_003D3DB8_ nn::hid::Direction
+class S_003D4220 nn::hid::GyroscopeStatus
+class S_003E5F2C nn::hid::PadLifoRing
+class S_003E6100 nn::hid::TouchPanelLifoRing
+class S_003E63E8 nn::hid::AccelerometerLifoRing
+class S_003E6274 nn::hid::GyroscopeLowLifoRing
+class S_003D3800_0 nn::hid::Pad
+class S_003D48F4_0 nn::hid::TouchPanel
+class S_003D4D38_0 nn::hid::Accelerometer
+class S_003D48F4 nn::hid::TouchPanelReader
+class S_003D4E78 nn::hid::AccelerometerReader
+class S_003D3BFC__ nn::hid::GyroscopeReader
+class C_007275FC sead::ControlDevice
+class C_006F50AC sead::CtrDevice
+class S_003CD7B4 nn::os::LightSemaphore
+class S_003CDBB0 nn::os::Event
+same S_003C8F6C_ nn::fs::Path
+same S_003C8EC0 nn::fs::Path
+same S_003C8E50 nn::fs::Path
+same S_003C854C_ nn::fs::Path
+same S_003C8238_ nn::fs::Path
+same S_003C8184_8 nn::fs::RomFsArchive
+same S_00564368 nn::fs::RomFsEntryName
+same S_003C7A80 nn::fs::FileStream
+same S_003C7A98 nn::fs::FileStream
+same S_003C9C8C nn::fs::FileStream
+same S_004135B4 nw::snd::internal::SoundArchiveFileReader
+same S_00408974 C_006F0670
+same S_00410C0C C_006F0670
+same S_00410CBC C_006F0670
+same S_00410AFC C_006F0670
+same S_004108D0 C_006F05FC
+same S_0056ADA8 nw::snd::internal::SoundArchiveFileReader
+same S_003D3904_ nn::hid::GyroscopeStatus
+same S_003D4D38 nn::hid::AccelerometerReader
+same S_003D3904 nn::hid::GyroscopeReader
+same S_003D3A30 nn::hid::GyroscopeReader
+same S_003CDB48 nn::os::AutoStackManager
+enum Library/FsPathType s32 { cFsPathType_Empty = 1, cFsPathType_Binary = 2, cFsPathType_Char16 = 4 }
+enum Library/LinearTextureFormat s32 { cLinearTextureFormat_Rgba8 = 0x64, cLinearTextureFormat_Rgb8 = 0x65, cLinearTextureFormat_Rgb5A1 = 0x66, cLinearTextureFormat_Rgb565 = 0x67, cLinearTextureFormat_Rgba4 = 0x68, cLinearTextureFormat_La8 = 0x69, cLinearTextureFormat_L8 = 0x6A, cLinearTextureFormat_A8 = 0x6B, cLinearTextureFormat_La4 = 0x6C, cLinearTextureFormat_L4 = 0x6D, cLinearTextureFormat_A4 = 0x6E, cLinearTextureFormat_Hilo8 = 0x6F }
+struct nn::hid::GyroscopeLowStatus 6
+size nn::fs::Path C
+size nn::fs::RomFsArchiveBase 130
+size nn::fs::RomFsTables 50
+size nn::fs::RomFsTable 28
+size nn::fs::RomFsSubStorage 10
+size nn::fs::RomFsEntryName 8
+size nn::fs::RomFsEntryKey C
+size nn::fs::RomFsPathParser 10
+size nn::fs::RomFsDirectoryInfo C
+size nn::fs::RomFsFileInfo 14
+size nn::fs::RomFsFile 1C
+size nn::fs::RomFsDirectory 18
+size nn::fs::ServerArchive 10
+size nn::fs::ServerFile 8
+size nn::fs::ServerDirectory 8
+size nn::fs::ArchiveEntry 10
+size nn::fs::FileInputStream 18
+size nn::hid::PadStatus 10
+size nn::hid::TouchPanelStatus 8
+size nn::hid::AccelerometerStatus 6
+size nn::hid::Direction 24
+size nn::hid::GyroscopeStatus 3C
+size nn::hid::PadLifoRing A8
+size nn::hid::TouchPanelLifoRing 60
+size nn::hid::AccelerometerLifoRing 50
+size nn::hid::GyroscopeLowLifoRing E0
+size nn::hid::Pad 8
+size nn::hid::TouchPanel 8
+size nn::hid::Accelerometer 8
+size nn::hid::TouchPanelReader 10
+size nn::hid::AccelerometerReader 58
+size nn::hid::GyroscopeReader 1500
+size nn::os::LightSemaphore 8
+file C_006EAC40 Actor/Enemy/ShadowLinkStateHookShot
+file C_006EAE14 Actor/Enemy/ShadowLinkStateBoomerang
+file F_003C4AAC Net/ShadowLinkSaveDataProfile
+file C_006EAD94 Scene/MosaicOutWhiteFader
+file F_003C5604 Actor/ActorIndex
+file C_006EFAAC Library/RomFsArchiveBase
+file C_006EFA48 Library/RomFsFile
+file C_006EFA8C Library/RomFsDirectory
+file C_006EFB60 Library/ServerArchive
+file C_006EFAFC Library/ServerFile
+file C_006EFB40 Library/ServerDirectory
+file F_003C7DEC Library/SaveDataFormatInfo
+file F_003C7ED8 Library/ApplicationIcon
+file F_003C8874 Library/FileIo
+file C_006F4E30 Resource/FileDevice
+file F_003C8DAC Library/FileLatency
+file F_003C9BCC Library/FileBase
+file C_006F0670 Sound/FileSoundArchive
+file C_006F0334 Sound/RomSoundArchive
+file C_006F5880 Library/FrameBufferCtr
+file F_003CC124 Gfx/LightFixedPoint
+file F_003CC61C Library/ShaderOutputMap
+file C_006F50AC Input/CtrDevice
+file F_003CD760 Library/LightSemaphore
+file F_003CDB1C Library/OsHandleObjects
+file F_003CE8BC Library/CecInitialize
+file F_003D2564 Library/ConfigCmdGetRegion
+note ShadowLinkStateHookShot Shadow Link while it has the hookshot: takes aim, keeps its distance and shoots when the player is in front of it.
+note 003C418C Now and then shoots at a player who stands in front of it.
+note ShadowLinkStateBoomerang Shadow Link while it has the boomerang: throws it soon and goes back to the sword.
+note 003C4AAC Packs the equipment into the bits and copies both names.
+note MosaicOutWhiteFader Fades out to white as a mosaic of the world, and in from plain white.
+note 003C79C0 The place in the table of all actors that belongs to an object's ID in a map file; -1 if there is none.
+note nn::fs::Path A path inside an archive, as the system wants it: its kind, its bytes and how many there are.
+note nn::fs::RomFsArchiveBase What a RomFS image can do as an archive; its files can only be read.
+note nn::fs::RomFsTables The tables at the start of a RomFS image: one of all directories and one of all files, each with its hash buckets.
+note nn::fs::RomFsTable Entries that are found by the hash of their name and their parent directory.
+note nn::fs::RomFsSubStorage One part of the image: in memory if it was cached, otherwise read from the archive.
+note nn::fs::RomFsEntryName One name out of a path; it isn't ended by a zero.
+note nn::fs::RomFsEntryKey What an entry is looked up by: the directory it is in and its name.
+note nn::fs::RomFsPathParser Takes a path apart, one directory after the other.
+note nn::fs::RomFsDirectoryInfo Where the next directory beside this one is, and the first directory and the first file inside it.
+note nn::fs::RomFsFileInfo Where the next file beside this one is, and where this one's bytes are.
+note nn::fs::RomFsFile A file inside a RomFS image: a stretch of the archive's own file.
+note nn::fs::RomFsDirectory An open directory inside a RomFS image.
+note nn::fs::ServerArchive An archive that the system's file server has opened; everything is asked of it.
+note nn::fs::ServerFile A file that the system's file server has opened.
+note nn::fs::ServerDirectory A directory that the system's file server has opened.
+note 003C8178 Not possible in a RomFS image.
+note 003C816C Not possible in a RomFS image.
+note 003D2704 Goes back in the path from a directory's name to its parent's, past "." and "..".
+note 00564314 Whether the path ends in a slash, "." or "..".
+note 0068F5E8 Goes down the path, directory by directory, and gives the key of what stands at its end.
+note 003C8320 The archive opens its own file once for each range of priorities.
+note 003C8530 Not possible in a RomFS image.
+note 003C853C Not possible in a RomFS image.
+note 003C9138 Writes nothing, with the flag that lets the server write everything out.
+note 003C7DEC What the save data was formatted with.
+note nn::cfg::ApplicationIcon The file "icon" of a program: its titles, settings and pictures.
+note nn::fs::Directory A directory of an archive that is looked through.
+note 0057FA9C Whether the archive's root can be opened.
+note 003C8DAC Waits as long as the system settings of a development console ask for.
+note nn::fs::ArchiveEntry An archive that is in use, and the name that paths call it by.
+note 003C8874 The path starts with the archive's name and a colon.
+note nw::snd::FileSoundArchive A sound archive that stays in its file; streams read from it, everything else is loaded piece by piece.
+note nw::snd::internal::FileInputStream An open file for reading. Errors stop the game, or are kept as the result if that was asked for.
+note 0056BD00 The files aren't in memory, so there is no address.
+note 0056BBE4 Opens the file of a stream sound of its own; what is read goes through a cache if there is a buffer for it.
+note 00408974 The folder that the files of stream sounds are in; a slash is added if it has none.
+note nw::snd::RomSoundArchive A sound archive on the game card. A read error stops the game.
+note 003C9E8C Puts the rows of a picture into the blocks of 8 by 8 pixels that the graphics chip reads, bottom row first.
+note sead::FrameBufferCtr A frame buffer that draws into a render buffer of the 3DS.
+note 003CC140 As the 13 bits with 11 behind the point that the chip takes for a light's direction.
+note 003CC61C Tells the rasterizer which output registers hold the position, color, texture coordinates and so on, and connects the vertex and geometry programs.
+note nn::hid::PadStatus The buttons and the Circle Pad at one moment.
+note nn::hid::GyroscopeLowStatus What the gyroscope measured around its three axes, as it says it.
+note nn::hid::Direction Which way the console is turned: its three axes.
+note nn::hid::GyroscopeStatus How fast the console turns, how far it has turned, and which way it points.
+note nn::hid::PadLifoRing The last eight states of the buttons, in the memory shared with the input service.
+note nn::hid::TouchPanelLifoRing The last eight states of the touch screen, in the memory shared with the input service.
+note nn::hid::AccelerometerLifoRing The last eight values of the accelerometer, in the memory shared with the input service.
+note nn::hid::GyroscopeLowLifoRing The last 32 values of the gyroscope, in the memory shared with the input service.
+note nn::hid::TouchPanelReader Reads the states of the touch screen.
+note nn::hid::AccelerometerReader Reads the accelerometer and takes the jitter out of its values; an offset and a rotation can be applied to them.
+note nn::hid::GyroscopeReader Turns what the gyroscope measures into speed, angle and direction. The game never makes one.
+note 003D4DFC The accelerometer counts 512 for the pull of the Earth.
+note 003D55B4 A value follows only where it leaves the play around the previous one.
+note 003D3BFC The longer an axis has been steady, the more its values are averaged and taken for drift.
+note 003D3DB8 Pulls the direction towards where the accelerometer says that down is; gives how much was changed.
+note 003D534C Makes the axes one long and stand at right angles to each other, until it is close enough.
+note 003E5F2C Gives the states that came since the last reading, the newest first, and starts over if the service wrote in the meantime.
+note sead::ControlDevice Something that controllers get their input from.
+note sead::CtrDevice The console's own buttons, touch screen and accelerometer, read once a frame. The gyroscope could be read, too, but nothing makes its reader.
+note sead::CtrDevice.mReadFlags What was read this frame: 1 buttons, 2 touch screen, 4 accelerometer, 8 gyroscope.
+note nn::os::LightSemaphore Counts how many may pass. It asks the system only if somebody has to wait.
+note 003CD794 Gives a plain memory block of the heap back.
+note nn::os::Event An event of the system, by its handle.
+field MosaicOutWhiteFader 1EC MosaicCapture* mCapture
+field nn::fs::Path 0 FsPathType mType
+field nn::fs::Path 4 const void* mData
+field nn::fs::Path 8 s32 mSize
+field nn::fs::RomFsSubStorage 0 u8* mMemory
+field nn::fs::RomFsSubStorage 4 s32 mSize
+field nn::fs::RomFsSubStorage 8 nn::fs::RomFsArchive* mArchive
+field nn::fs::RomFsSubStorage C s32 mOffset
+field nn::fs::RomFsTable 0 s32 mBucketOffset[2]
+field nn::fs::RomFsTable 8 u32 mBucketNum
+field nn::fs::RomFsTable C nn::fs::RomFsSubStorage* mBucketStorage
+field nn::fs::RomFsTable 10 s32 mEntryOffset[2]
+field nn::fs::RomFsTable 18 s32 mEntrySize
+field nn::fs::RomFsTable 1C nn::fs::RomFsSubStorage* mEntryStorage
+field nn::fs::RomFsTables 0 nn::fs::RomFsTable mDirectories
+field nn::fs::RomFsTables 28 nn::fs::RomFsTable mFiles
+field nn::fs::RomFsArchiveBase 4 s32 mPriority
+field nn::fs::RomFsArchiveBase 8 nn::fs::ServerFile* mStorage
+field nn::fs::RomFsArchiveBase C nn::fs::ServerFile* mStoragesByPriority[5]
+field nn::fs::RomFsArchiveBase 20 nn::fs::RomFsTables mTables
+field nn::fs::RomFsArchiveBase 70 nn::fs::RomFsSubStorage mDirectoryBuckets
+field nn::fs::RomFsArchiveBase 80 nn::fs::RomFsSubStorage mDirectoryEntries
+field nn::fs::RomFsArchiveBase 90 nn::fs::RomFsSubStorage mFileBuckets
+field nn::fs::RomFsArchiveBase A0 nn::fs::RomFsSubStorage mFileEntries
+field nn::fs::RomFsArchiveBase B0 s32 mBodyOffset
+field nn::fs::RomFsArchiveBase B8 nn::fnd::UnitHeap mFileHeap
+field nn::fs::RomFsArchiveBase F4 nn::fnd::UnitHeap mDirectoryHeap
+field nn::fs::RomFsArchive 20 nn::fs::RomFsTables mTables
+field nn::fs::RomFsArchive 70 nn::fs::RomFsSubStorage mDirectoryBuckets
+field nn::fs::RomFsArchive 80 nn::fs::RomFsSubStorage mDirectoryEntries
+field nn::fs::RomFsArchive 90 nn::fs::RomFsSubStorage mFileBuckets
+field nn::fs::RomFsArchive A0 nn::fs::RomFsSubStorage mFileEntries
+field nn::fs::RomFsEntryName 0 s32 mLength
+field nn::fs::RomFsEntryName 4 const char16* mName
+field nn::fs::RomFsEntryKey 0 s32 mParent
+field nn::fs::RomFsEntryKey 4 nn::fs::RomFsEntryName mName
+field nn::fs::RomFsPathParser 0 const char16* mNameStart
+field nn::fs::RomFsPathParser 4 const char16* mNameEnd
+field nn::fs::RomFsPathParser 8 const char16* mNext
+field nn::fs::RomFsPathParser C bool mIsFinished
+field nn::fs::RomFsDirectoryInfo 0 s32 mNext
+field nn::fs::RomFsDirectoryInfo 4 s32 mFirstDirectory
+field nn::fs::RomFsDirectoryInfo 8 s32 mFirstFile
+field nn::fs::RomFsFileInfo 0 s32 mNext
+field nn::fs::RomFsFileInfo 4 s32 mOffset[2]
+field nn::fs::RomFsFileInfo C s32 mSize[2]
+field nn::fs::RomFsFile 4 nn::fs::RomFsArchive* mArchive
+field nn::fs::RomFsFile 8 s32 mStart[2]
+field nn::fs::RomFsFile 10 s32 mEnd[2]
+field nn::fs::RomFsFile 18 s32 mPriority
+field nn::fs::RomFsDirectory 4 nn::fs::RomFsArchive* mArchive
+field nn::fs::RomFsDirectory 8 s32 mNextDirectory
+field nn::fs::RomFsDirectory C s32 mNextFile
+field nn::fs::RomFsDirectory 14 s32 mPriority
+field nn::fs::ServerArchive 4 s32 mSession
+field nn::fs::ServerArchive 8 s32 mArchive[2]
+field nn::fs::ServerFile 4 s32 mHandle
+field nn::fs::ServerDirectory 4 s32 mHandle
+field nn::cfg::ApplicationIcon 202C u8 mEulaVersionLow
+field nn::cfg::ApplicationIcon 202D u8 mEulaVersionHigh
+field nn::fs::DirectoryBase 0 void* mDirectory
+field nn::fs::Directory 4 nn::fs::DirectoryBase mDirectoryBase
+field sead::FileHandle 34 u8 mOpenFlag
+field nn::fs::ArchiveEntry 0 s32 mName[2]
+field nn::fs::ArchiveEntry 8 void* mArchive
+field nw::snd::internal::FileInputStream 0 nn::fs::FileInputStream mStream
+field nw::snd::internal::FileInputStream 18 s32 mResult
+field nw::snd::internal::FileInputStream 1C bool mIsErrorAllowed
+field C_006F0670 11C nw::snd::internal::FileInputStream mFile
+field C_006F0670 13C nw::snd::internal::SoundArchiveFileReader mReader
+field C_006F0670 180 s32 mResult
+field C_006F0670 184 nn::os::CriticalSection mResultLock
+field C_006F0670 190 bool mIsOpen
+field C_006F0670 191 bool mIsErrorAllowed
+field nw::snd::SoundArchive C char mExternalFileRoot[256]
+field nw::snd::SoundArchive 10C u32 mFileBlockOffset
+field nw::snd::SoundArchive 110 nn::os::CriticalSection mFileLock
+field C_006F05FC 14 C_006F0508* mStream
+field C_006F05FC 18 void* mCacheBuffer
+field C_006F05FC 1C u32 mCacheSize
+field C_006F05FC 20 s32 mCachePosition
+field C_006F05FC 24 s32 mPosition
+field sead::FrameBufferCtr 4 sead::Vector2f mVirtualSize
+field sead::FrameBufferCtr C sead::Vector2f mPhysicalMin
+field sead::FrameBufferCtr 14 sead::Vector2f mPhysicalMax
+field sead::FrameBufferCtr 1C sead::RenderBuffer mRenderBuffer
+field nn::hid::PadStatus 0 u32 mHold
+field nn::hid::PadStatus 4 u32 mTrigger
+field nn::hid::PadStatus 8 u32 mRelease
+field nn::hid::PadStatus C s16 mStickX
+field nn::hid::PadStatus E s16 mStickY
+field nn::hid::TouchPanelStatus 0 u16 mX
+field nn::hid::TouchPanelStatus 2 u16 mY
+field nn::hid::TouchPanelStatus 4 bool mIsTouched
+field nn::hid::AccelerometerStatus 0 s16 mX
+field nn::hid::AccelerometerStatus 2 s16 mY
+field nn::hid::AccelerometerStatus 4 s16 mZ
+field nn::hid::GyroscopeLowStatus 0 s16 mX
+field nn::hid::GyroscopeLowStatus 2 s16 mY
+field nn::hid::GyroscopeLowStatus 4 s16 mZ
+field nn::hid::Direction 0 sead::Vector3f mX
+field nn::hid::Direction C sead::Vector3f mY
+field nn::hid::Direction 18 sead::Vector3f mZ
+field nn::hid::GyroscopeStatus 0 sead::Vector3f mSpeed
+field nn::hid::GyroscopeStatus C sead::Vector3f mAngle
+field nn::hid::GyroscopeStatus 18 nn::hid::Direction mDirection
+field nn::hid::PadLifoRing 0 s32 mTick[2]
+field nn::hid::PadLifoRing 8 s32 mPreviousTick[2]
+field nn::hid::PadLifoRing 10 s32 mIndex
+field nn::hid::PadLifoRing 28 nn::hid::PadStatus mStatuses[8]
+field nn::hid::TouchPanelLifoRing 10 s32 mIndex
+field nn::hid::TouchPanelLifoRing 20 nn::hid::TouchPanelStatus mStatuses[8]
+field nn::hid::AccelerometerLifoRing 0 s32 mTick[2]
+field nn::hid::AccelerometerLifoRing 8 s32 mPreviousTick[2]
+field nn::hid::AccelerometerLifoRing 10 s32 mIndex
+field nn::hid::AccelerometerLifoRing 20 nn::hid::AccelerometerStatus mStatuses[8]
+field nn::hid::GyroscopeLowLifoRing 0 s32 mTick[2]
+field nn::hid::GyroscopeLowLifoRing 8 s32 mPreviousTick[2]
+field nn::hid::GyroscopeLowLifoRing 10 s32 mIndex
+field nn::hid::GyroscopeLowLifoRing 20 nn::hid::GyroscopeLowStatus mStatuses[32]
+field nn::hid::Pad 0 s32 mEvent
+field nn::hid::Pad 4 nn::hid::PadLifoRing* mRing
+field nn::hid::TouchPanel 0 s32 mEvent
+field nn::hid::TouchPanel 4 nn::hid::TouchPanelLifoRing* mRing
+field nn::hid::Accelerometer 0 s32 mEvent
+field nn::hid::Accelerometer 4 nn::hid::AccelerometerLifoRing* mRing
+field S_003D3800 0 nn::hid::Pad* mPad
+field S_003D3800 4 s32 mIndex
+field S_003D3800 8 u32 mLatestHold
+field S_003D3800 30 bool mIsFirstRead
+field S_003D3800 38 s32 mTick[2]
+field nn::hid::TouchPanelReader 0 nn::hid::TouchPanel* mTouchPanel
+field nn::hid::TouchPanelReader 4 s32 mIndex
+field nn::hid::TouchPanelReader 8 s32 mTick[2]
+field nn::hid::AccelerometerReader 0 nn::hid::Accelerometer* mAccelerometer
+field nn::hid::AccelerometerReader 4 s16 mPlay
+field nn::hid::AccelerometerReader 6 s16 mSensitivity
+field nn::hid::AccelerometerReader 8 nn::hid::AccelerometerStatus mLatest
+field nn::hid::AccelerometerReader E nn::hid::AccelerometerStatus mOffset
+field nn::hid::AccelerometerReader 18 sead::Matrix34f mRotation
+field nn::hid::AccelerometerReader 48 bool mIsOffsetEnabled
+field nn::hid::AccelerometerReader 49 bool mIsRotationEnabled
+field nn::hid::AccelerometerReader 4C s32 mIndex
+field nn::hid::AccelerometerReader 50 s32 mTick[2]
+field nn::hid::GyroscopeReader 0 s32 mBufferedNum
+field nn::hid::GyroscopeReader 4 nn::hid::GyroscopeStatus mBuffered[32]
+field nn::hid::GyroscopeReader 784 bool mIsFirstRead
+field nn::hid::GyroscopeReader 7E0 nn::hid::GyroscopeStatus mStatus
+field nn::hid::GyroscopeReader 81C nn::hid::AccelerometerReader* mAccelerometerReader
+field nn::hid::GyroscopeReader 820 sead::Vector3f mPreviousSpeed
+field nn::hid::GyroscopeReader 82C sead::Vector3f mSpeedChange
+field nn::hid::GyroscopeReader 838 sead::Vector3f mSpeedScale
+field nn::hid::GyroscopeReader 844 f32 mDirectionStep
+field nn::hid::GyroscopeReader 848 f32 mAngleStep
+field nn::hid::GyroscopeReader 84C f32 unk84C
+field nn::hid::GyroscopeReader 850 f32 unk850
+field nn::hid::GyroscopeReader 854 bool mIsZeroPlayEnabled
+field nn::hid::GyroscopeReader 855 bool mIsZeroDriftEnabled
+field nn::hid::GyroscopeReader 856 bool mIsDirectionRevised
+field nn::hid::GyroscopeReader 857 bool mIsRotationEnabled
+field nn::hid::GyroscopeReader 858 f32 mZeroPlayRadius
+field nn::hid::GyroscopeReader 85C f32 mZeroDriftRadius
+field nn::hid::GyroscopeReader 860 s32 mZeroDriftCount
+field nn::hid::GyroscopeReader 864 f32 mZeroDriftPower
+field nn::hid::GyroscopeReader 868 f32 mDirectionRevisePower
+field nn::hid::GyroscopeReader 86C f32 mDirectionReviseRange
+field nn::hid::GyroscopeReader 870 f32 mZeroPlayEffect
+field nn::hid::GyroscopeReader 874 f32 mZeroDriftEffect
+field nn::hid::GyroscopeReader 878 f32 mDirectionReviseEffect
+field nn::hid::GyroscopeReader 87C sead::Vector3f mZeroOffset
+field nn::hid::GyroscopeReader 888 f64 mRawScale[3]
+field nn::hid::GyroscopeReader 8A0 f32 mDrift[3]
+field nn::hid::GyroscopeReader 8AC s32 mHistoryIndex
+field nn::hid::GyroscopeReader 8B0 s32 mHistoryX[256]
+field nn::hid::GyroscopeReader CB0 s32 mHistoryY[256]
+field nn::hid::GyroscopeReader 10B0 s32 mHistoryZ[256]
+field nn::hid::GyroscopeReader 14B0 f32 mAxisFactor[3]
+field nn::hid::GyroscopeReader 14C4 s32 mIndex
+field nn::hid::GyroscopeReader 14C8 s32 mTick[2]
+field nn::hid::GyroscopeReader 14D0 sead::Matrix34f mRotation
+field sead::CtrDevice 4 sead::ListNode mListNode
+field sead::CtrDevice C u8 mId
+field sead::CtrDevice 10 sead::ControllerMgr* mMgr
+field sead::CtrDevice BC u8 mGyroscopeReaderBuffer[0x1500]
+field sead::CtrDevice 15BC nn::hid::PadReader* mPadReader
+field sead::CtrDevice 15C0 nn::hid::PadStatus mPadStatus
+field sead::CtrDevice 15D0 nn::hid::TouchPanelReader* mTouchPanelReader
+field sead::CtrDevice 15D4 nn::hid::TouchPanelStatus mTouchPanelStatus
+field sead::CtrDevice 15DC nn::hid::AccelerometerReader* mAccelerometerReader
+field sead::CtrDevice 15E0 nn::hid::AccelerometerStatus mAccelerometerStatus
+field sead::CtrDevice 15E8 sead::Vector3f mAcceleration
+field sead::CtrDevice 15F4 nn::hid::GyroscopeReader* mGyroscopeReader
+field sead::CtrDevice 15F8 nn::hid::GyroscopeStatus mGyroscopeStatus
+field sead::CtrDevice 1634 u32 mReadFlags
+field nn::os::LightSemaphore 0 s32 mCount
+field nn::os::LightSemaphore 4 s16 mWaitingNum
+field nn::os::LightSemaphore 6 s16 mMaxCount
+field sead::BlockingQueue 4 nn::os::LightSemaphore mItemSemaphore
+field sead::BlockingQueue C nn::os::LightSemaphore mRoomSemaphore
+field sead::BlockingQueue 14 nn::os::CriticalSection mLock
+field sead::BlockingQueue 24 s32 mFirst
+field sead::BlockingQueue 28 s32 mNum
+field sead::BlockingQueue 2C s32 mWaitingPopNum
+field sead::BlockingQueue 30 s32 mWaitingPushNum
+field nn::os::AutoStackManager 4 s32 mHandle
+field nn::os::AutoStackManager 8 bool mIsInitialized
+field nn::os::Event 0 s32 mHandle
+field nn::fs::ArchiveEntry C bool unkC
+field nn::fs::ArchiveEntry D bool unkD
+slot ShadowLinkStateHookShot 140 void enterPull()
+slot ShadowLinkStateHookShot 144 void executePull()
+slot ShadowLinkStateHookShot 148 void exitPull()
+slot MosaicOutWhiteFader 6C void drawFade(FaderDrawInfo* info)
+slot nn::fs::RomFsArchiveBase 00 s32 openFile(nn::fs::RomFsFile** outFile, nn::fs::Path* path, s32 openMode)
+slot nn::fs::RomFsArchiveBase 04 s32 openDirectory(nn::fs::RomFsDirectory** outDirectory, nn::fs::Path* path)
+slot nn::fs::RomFsArchiveBase 08 s32 deleteFile(nn::fs::Path* path)
+slot nn::fs::RomFsArchiveBase 18 s32 createFile(nn::fs::Path* path, s32 sizeLow, s32 sizeHigh)
+slot nn::fs::RomFsArchiveBase 3C s32 createStorage(nn::fs::ServerFile** out, s32 file)
+slot nn::fs::RomFsArchiveBase 30 void destroy()
+slot nn::fs::RomFsArchiveBase 44 s32 openLinkFile(s32* outFile)
+slot nn::fs::RomFsArchive 00 s32 openFile(nn::fs::RomFsFile** outFile, nn::fs::Path* path, s32 openMode)
+slot nn::fs::RomFsArchive 04 s32 openDirectory(nn::fs::RomFsDirectory** outDirectory, nn::fs::Path* path)
+slot nn::fs::RomFsArchive 08 s32 deleteFile(nn::fs::Path* path)
+slot nn::fs::RomFsArchive 18 s32 createFile(nn::fs::Path* path, s32 sizeLow, s32 sizeHigh)
+slot nn::fs::RomFsArchive 44 s32 openLinkFile(s32* outFile)
+slot nn::fs::RomFsFile 00 s32 read(s32* outSize, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+slot nn::fs::RomFsFile 04 s32 write(s32* outSize, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, bool isFlushed)
+slot nn::fs::RomFsFile 0C s32 getSize(s32* outSize)
+slot nn::fs::RomFsFile 14 s32 flush()
+slot nn::fs::RomFsFile 18 s32 setPriority(s32 priority)
+slot nn::fs::RomFsFile 24 s32 openLinkFile(s32* outFile)
+slot nn::fs::RomFsFile 30 void destroy()
+slot nn::fs::RomFsFile 34 void close()
+slot nn::fs::RomFsDirectory 04 void destroy()
+slot nn::fs::RomFsDirectory 10 void close()
+slot nn::fs::ServerArchive 00 s32 openFile(nn::fs::ServerFile** outFile, nn::fs::Path* path, s32 openMode)
+slot nn::fs::ServerArchive 04 s32 openDirectory(nn::fs::ServerDirectory** outDirectory, nn::fs::Path* path)
+slot nn::fs::ServerArchive 08 s32 deleteFile(nn::fs::Path* path)
+slot nn::fs::ServerArchive 18 s32 createFile(nn::fs::Path* path, s32 sizeLow, s32 sizeHigh)
+slot nn::fs::ServerArchive 30 void destroy()
+slot nn::fs::ServerFile 00 s32 read(s32* outSize, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+slot nn::fs::ServerFile 04 s32 write(s32* outSize, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, bool isFlushed)
+slot nn::fs::ServerFile 0C s32 getSize(s32* outSize)
+slot nn::fs::ServerFile 18 s32 setPriority(s32 priority)
+slot nn::fs::ServerFile 24 s32 openLinkFile(s32* outFile)
+slot nn::fs::ServerFile 30 void destroy()
+slot nn::fs::ServerFile 34 void close()
+slot nn::fs::ServerDirectory 04 void destroy()
+slot nn::fs::ServerDirectory 10 void close()
+slot nn::fs::ServerFile 14 s32 flush(s32 a1)
+slot C_006F0670 08 const void* getFileAddress(u32 fileId)
+slot C_006F0670 10 C_006F0508* openStream(void* buffer, s32 size, u32 begin, u32 length)
+slot C_006F0670 14 void* openExternalStream(void* buffer, s32 size, const char* path, void* cacheBuffer, u32 cacheSize, s32 priority)
+slot sead::FrameBufferCtr 14 void clear(u32 flags, const sead::Color4f* color, u8 stencil, f32 depth)
+slot sead::FrameBufferCtr 1C void bindImpl_()
+slot C_006F50AC 10 void calc()
+slot nn::fs::RomFsDirectory 00 s32 read(s32* outNum, void* entries, s32 num)
+slot nn::fs::ServerDirectory 00 s32 read(s32* outNum, void* entries, s32 num)
+func 003C43A8 ShadowLinkStateHookShot::ShadowLinkStateHookShot(EnemyShadowLink* owner)
+func 003C50D0 ShadowLinkStateBoomerang::ShadowLinkStateBoomerang(EnemyShadowLink* owner)
+func 003C49EC MosaicOutWhiteFader::MosaicOutWhiteFader(sead::TaskConstructArg* arg)
+func 00688700 void createTaskMosaicOutWhiteFader(sead::TaskConstructArg* arg)
+func 003C79C0 s32 getActorIndexFromMapId(s32 mapId)
+func 003C8184 s32 nn::fs::RomFsSubStorage::read(s32 a1, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+func 003D25C8 s32 nn::fs::RomFsPathParser::initialize(const char16* path)
+func 003D2634 s32 nn::fs::RomFsPathParser::getNextDirectoryName(nn::fs::RomFsEntryName* out)
+func 003D26EC void nn::fs::RomFsPathParser::clear()
+func 003D2704 s32 nn::fs::getParentDirectoryName(nn::fs::RomFsEntryName* out, const nn::fs::RomFsEntryName* name, const char16* path)
+func 005642E4 s32 nn::fs::RomFsPathParser::getAsFileName(nn::fs::RomFsEntryName* out)
+func 00564314 bool nn::fs::RomFsPathParser::isDirectoryPath()
+func 00564368 s32 nn::fs::RomFsPathParser::getAsDirectoryName(nn::fs::RomFsEntryName* out)
+func 0068F1B8 s32 nn::fs::RomFsTable::findDirectoryEntry(s32* outPosition, nn::fs::RomFsDirectoryInfo* outInfo, nn::fs::RomFsEntryKey* key, u32 hash, const char16* name, s32 nameSize)
+func 0068F324 s32 nn::fs::RomFsTable::getDirectoryEntry(s32* outParent, nn::fs::RomFsDirectoryInfo* outInfo, void* nameBuffer, s32* outNameSize, s32 position)
+func 0068F3E4 s32 nn::fs::RomFsTable::findFileEntry(s32* outPosition, nn::fs::RomFsFileInfo* outInfo, nn::fs::RomFsEntryKey* key, u32 hash, const char16* name, s32 nameSize)
+func 0068F55C s32 nn::fs::RomFsTables::getParentDirectory(s32* outPosition, nn::fs::RomFsEntryKey* outKey, nn::fs::RomFsDirectoryInfo* outInfo, s32 parent, s32 nameLength, const char16* name, const char16* path)
+func 0068F5E8 s32 nn::fs::RomFsTables::findPath(nn::fs::RomFsEntryKey* outParentKey, nn::fs::RomFsDirectoryInfo* outParentInfo, nn::fs::RomFsEntryKey* outKey, s32 isDirectory, const char16* path)
+func 0068F9A8 s32 nn::fs::RomFsTables::getDirectory(s32* outPosition, nn::fs::RomFsDirectoryInfo* outInfo, nn::fs::RomFsEntryKey* key)
+func 0056130C s32 nn::fs::ServerArchive::getSession()
+func 00561354 s32 nn::fs::ServerFile::getHandle()
+func 003C96B8 s32 nn::fs::cmdCreateFile(s32* session, s32 transaction, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize, s32 attributes, s32 sizeLow, s32 sizeHigh)
+func 003C9714 s32 nn::fs::cmdDeleteFile(s32* session, s32 transaction, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize)
+func 003C97F4 s32 nn::fs::cmdGetFormatInfo(s32* session, s32* outTotalSize, s32* outDirectoryNumMax, s32* outFileNumMax, bool* outIsDuplicateAll, s32 archiveId, s32 pathType, const void* path, s32 pathSize)
+func 003C9880 s32 nn::fs::cmdOpenDirectory(s32* session, s32* outDirectory, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize)
+func 003C99A8 s32 nn::fs::cmdOpenFile(s32* session, s32* outFile, s32 transaction, s32 a3, s32 archiveLow, s32 archiveHigh, s32 pathType, const void* path, s32 pathSize, s32 openMode, s32 attributes)
+func 003C9A1C s32 nn::fs::cmdSetFilePriority(s32* file, s32 priority)
+func 003C9A4C s32 nn::fs::cmdOpenLinkFile(s32* file, s32* outFile)
+func 003C9A84 s32 nn::fs::cmdReadFile(s32* file, s32* outSize, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+func 003C9ADC s32 nn::fs::cmdCloseFile(s32* file)
+func 003C9B08 s32 nn::fs::cmdWriteFile(s32* file, s32* outSize, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, s32 flags)
+func 003C9B68 s32 nn::fs::cmdGetFileSize(s32* file, s32* outSize)
+func 003C9BA0 s32 nn::fs::cmdCloseDirectory(s32* directory)
+func 003C7DEC s32 nn::fs::getSaveDataFormatInfo(s32* outFileNumMax, s32* outDirectoryNumMax, bool* outIsDuplicateAll)
+func 003C7EEC s32 nn::cfg::readApplicationIcon(nn::cfg::ApplicationIcon* out)
+func 003C8908 s32 nn::fs::readFile(s32* outSize, void* file, s32 positionLow, s32 positionHigh, void* buffer, s32 size)
+func 003C8968 s32 nn::fs::writeFile(s32* outSize, void* file, s32 positionLow, s32 positionHigh, const void* buffer, s32 size, bool isFlushed)
+func 003C8ACC s32 nn::fs::getFileSize(s32* outSize, void* file)
+func 003C8BB8 s32 nn::fs::flushFile(void* file)
+func 003C8B84 s32 nn::fs::setFilePriority(void* file, s32 priority)
+func 003C8AB4 void nn::fs::closeDirectory(void* directory)
+func 003C8AF8 s32 nn::fs::DirectoryBase::tryOpen(const char16* path)
+func 0056137C s32 nn::fs::FileBase::tryGetSize(s32* outSize)
+func 003C9BEC s32 nn::fs::FileBase::trySetPositionFromStart(s32 a1, s32 positionLow, s32 positionHigh)
+func 00499AF0 s32 sead::openDirectory(nn::fs::Directory* directory, const sead::SafeString& archiveName, const sead::SafeString& path)
+func 00499B9C s32 sead::openFile(nn::fs::FileStream* file, const sead::SafeString& archiveName, const sead::SafeString& path, s32 openMode)
+func 003C7A80 s32 nn::fs::FileStream::trySetPosition(s32 a1, s32 positionLow, s32 positionHigh, s32 origin)
+func 003C7A98 s32 nn::fs::FileStream::tryWrite(s32* outSize, const void* buffer, s32 size, bool isFlushed)
+func 003C9C8C s32 nn::fs::FileStream::tryRead(s32* outSize, void* buffer, s32 size)
+func 0049991C bool sead::RomFileDeviceBase::doGetFileSize(u32* outSize, sead::FileHandle* handle)
+func 00499974 bool sead::RomFileDeviceBase::doIsExistFile(bool* outIsExisting, const sead::SafeString& path)
+func 00499D80 bool sead::RomFileDeviceBase::doRead(u32* outReadSize, sead::FileHandle* handle, u8* buffer, u32 size)
+func 0057FA9C bool sead::RomFileDeviceBase::doIsAvailable()
+func 003C8DAC void nn::fs::emulateLatency(bool isRead)
+func 003C8E3C nn::fs::ArchiveEntry::ArchiveEntry()
+func 0040E588 bool nw::snd::internal::FileInputStream::open(const char* path, bool isErrorAllowed)
+func 0040E6E8 bool nw::snd::internal::FileInputStream::read(void* buffer, s32 size, s32* outReadSize)
+func 0040E74C bool nw::snd::internal::FileInputStream::seek(s32 offset, s32 origin)
+func 00408974 void nw::snd::SoundArchive::setExternalFileRoot(const char* path)
+func 00408B7C void nw::snd::SoundArchive::finalize()
+func 004088FC void nw::snd::SoundArchive::initialize(nw::snd::internal::SoundArchiveFileReader* fileReader)
+func 0040F54C bool C_006F0508::setPriority(s32 priority)
+func 004108D0 void C_006F05FC::setCacheBuffer(void* buffer, u32 size)
+func 00410C0C bool nw::snd::FileSoundArchive::loadLabelStrings(void* buffer, u32 size)
+func 00410CBC void nw::snd::onFileStreamError(s32 result, nw::snd::FileSoundArchive* archive)
+func 00410CEC bool nw::snd::FileSoundArchive::open(const char* path)
+func 00410E8C nw::snd::FileSoundArchive::FileSoundArchive(bool isErrorAllowed)
+func 00410AFC bool nw::snd::FileSoundArchive::loadHeader(void* buffer, u32 size)
+func 0056ADA8 s32 nw::snd::internal::SoundArchiveFileReader::getInfoBlockSize()
+func 0056ADE8 s32 nw::snd::internal::SoundArchiveFileReader::getFileBlockOffset()
+func 0056AE28 s32 nw::snd::internal::SoundArchiveFileReader::getInfoBlockOffset()
+func 0056AE68 s32 nw::snd::internal::SoundArchiveFileReader::getStringBlockSize()
+func 0056AEA0 s32 nw::snd::internal::SoundArchiveFileReader::getStringBlockOffset()
+func 0041361C void nw::snd::internal::SoundArchiveFileReader::setInfoBlock(void* block)
+func 00413628 void nw::snd::internal::SoundArchiveFileReader::setStringBlock(void* block)
+func 004135B4 void nw::snd::internal::SoundArchiveFileReader::initialize(void* header)
+func 00413634 void nw::snd::internal::SoundArchiveFileReader::finalize()
+func 00413648 nw::snd::internal::SoundArchiveFileReader::SoundArchiveFileReader()
+func 003C9E8C s32 nn::gd::convertLinearTexture(LinearTextureFormat format, u32 width, u32 height, const void* source, void* destination, s32* outBlockFormat)
+func 003CA35C s32 nn::gd::reportError(s32 result)
+func 003EEF24 bool convertLinearTexture(LinearTextureFormat format, u32 width, u32 height, const void* source, void* destination)
+func 00490304 sead::FrameBufferCtr::FrameBufferCtr(const sead::RenderBuffer* renderBuffer, const sead::Vector2f* virtualSize, void* a3, f32 x, f32 y, f32 width, f32 height)
+func 003CC140 s32 toFixed13(f32 value)
+func 003CC61C u32* nn::gr::Shader::makeOutputMapCommand(u32* command, s32 vertexProgram, s32 geometryProgram)
+func 003D55A8 nn::hid::Pad* nn::hid::getPad()
+func 003D37F4 nn::hid::TouchPanel* nn::hid::getTouchPanel()
+func 003D48E8 nn::hid::Accelerometer* nn::hid::getAccelerometer()
+func 003D5684 nn::hid::PadReader::PadReader(nn::hid::Pad* pad)
+func 003D3800 bool nn::hid::PadReader::readLatest(nn::hid::PadStatus* out)
+func 003D5650 void nn::hid::PadStatus::clear()
+func 003D4CD4 void nn::hid::AnalogStickClamper::initialize()
+func 003D4978 void nn::hid::AnalogStickClamper::limitRanges()
+func 003D4C40 void nn::hid::AnalogStickClamper::clamp(s16* outX, s16* outY, s32 x, s32 y)
+func 003E5C7C s32 nn::hid::clampStickCircle(s16* outX, s16* outY, s32 x, s32 y, s32 min, s32 max)
+func 003E5B78 s32 nn::hid::clampStickCross(s16* outX, s16* outY, s32 x, s32 y, s32 min, s32 max)
+func 003E5D60 void nn::hid::clampStickMinimum(s16* outX, s16* outY, s32 x, s32 y, s32 min, s32 max)
+func 003D48F4 bool nn::hid::TouchPanelReader::readLatest(nn::hid::TouchPanelStatus* out)
+func 003D52C4 nn::hid::AccelerometerReader::AccelerometerReader(nn::hid::Accelerometer* accelerometer)
+func 003D4E78 void nn::hid::AccelerometerReader::resetRotation()
+func 003D4F20 void nn::hid::AccelerometerReader::read(nn::hid::AccelerometerStatus* out, s32* outReadNum, s32 num)
+func 003D4D38 bool nn::hid::AccelerometerReader::readLatest(nn::hid::AccelerometerStatus* out)
+func 003D5148 void nn::hid::AccelerometerReader::transform(nn::hid::AccelerometerStatus* status)
+func 003D4DFC void nn::hid::AccelerometerReader::convertToAcceleration(sead::Vector3f* out, s32 num, const nn::hid::AccelerometerStatus* statuses)
+func 003D55B4 s32 nn::hid::filterAccelerometerAxis(s32 value, s32 previous, s32 play, s32 sensitivity)
+func 003D5608 s32 nn::hid::cmdEnableAccelerometer()
+func 003D48E4 nn::hid::GyroscopeStatus::GyroscopeStatus()
+func 003D3904 bool nn::hid::GyroscopeReader::readLatest(nn::hid::GyroscopeStatus* out)
+func 003D4220 void nn::hid::GyroscopeReader::read(nn::hid::GyroscopeStatus* out, s32* outReadNum, s32 num)
+func 003D3A30 void nn::hid::GyroscopeReader::updateDirection()
+func 003D3BFC void nn::hid::GyroscopeReader::updateAxis(f32* outSpeed, s32* outSteadyNum, f32* drift, f32 scale, s32 value, s32* history)
+func 003D3DB8 f32 nn::hid::GyroscopeReader::reviseDirectionByAcceleration(nn::hid::Direction* direction, const sead::Vector3f* acceleration)
+func 003D534C void nn::hid::normalizeDirection(nn::hid::Direction* direction, f32 threshold)
+func 003E5F2C void nn::hid::PadLifoRing::read(nn::hid::PadStatus* out, s32 num, s32* outReadNum, s32* tick, s32* index)
+func 003E63E8 void nn::hid::AccelerometerLifoRing::read(nn::hid::AccelerometerStatus* out, s32 num, s32* outReadNum, s32* tick, s32* index)
+func 003E6274 void nn::hid::GyroscopeLowLifoRing::read(nn::hid::GyroscopeLowStatus* out, s32 num, s32* outReadNum, s32* tick, s32* index)
+func 0048BEE8 sead::CtrDevice::CtrDevice(sead::ControllerMgr* mgr)
+func 0057D948 static bool sead::CtrDevice::isDerivedFrom(const sead::CtrDevice* object, const sead::RuntimeTypeInfo::Interface* typeInfo)
+func 003CD7B4 void nn::os::LightSemaphore::acquire()
+func 003CD868 s32 nn::os::LightSemaphore::release(s32 num)
+func 003CD764 bool nn::os::CriticalSection::tryLock()
+func 003CD8E8 bool nn::os::CriticalSection::tryEnter()
+func 003CD794 void nn::os::SharedMemoryBlock::freeInHeap()
+func 003CD930 nn::os::SharedMemoryBlock* nn::os::SharedMemoryBlock::destructMapped()
+func 003CDB1C nn::os::SharedMemoryBlock::~SharedMemoryBlock()
+func 003CDB48 nn::os::AutoStackManager::~AutoStackManager()
+func 003CDBA4 nn::os::Event::Event()
+func 003CDBB0 nn::os::Event::~Event()
+func 003CDC00 nn::os::Thread::~Thread()
+func 003CDBD8 s32* nn::os::closeHandle(s32* handle)
+func 003CDC58 s32* nn::os::closeHandle(s32* handle)
+func 003D2564 s32 nn::cfg::cmdGetRegion(u8* outRegion)
+var 0069E248 const u16 sActorMapIds[569]
+var 0079CDD4 nn::fnd::UnitHeap sServerArchiveUnitHeap
+var 0079CE4C nn::fnd::UnitHeap sServerDirectoryUnitHeap
+var 00714998 bool sIsLatencyEmulated
+var 00714999 bool sIsLatencyRandom
+var 0079CE98 nn::fs::ArchiveEntry sArchiveEntries[32]
+var 00725838 void* sGdErrorCallback
+var 00714824 void* sDeallocator
+var 007A0460 nn::os::AutoStackManager sDefaultAutoStackManager
+var 0079D104 nn::os::AddressSpaceManager sMemoryBlockSpace
+var 007A0670 nn::os::AddressSpaceManager sSharedMemorySpace
+var 0071492C bool sIsCecDebugMode
+var 0079D098 nn::hid::HidDevices sHidDevices
+var 007149B0 s32 sLatencyMilliSeconds[2]
+local 003C3BC4 isChanged=0,0.5.r0 eventName=35,0.3.r0
+local 003C3D94 timer=f,0.3.r0
+local 003C3E9C roll=36,0.3.r0
+local 003C49EC capture=0,0.20.r0
+local 003C4AAC name=b28 length=0,0.76.r6
+local 003C4CF4 isChanged=0,0.5.r0
+local 003C4DF0 timer=f,0.3.r0
+local 003C79C0 i=12,0.0.r1 index=a,0.0.r0 entry=6,0.0.r3
+local 003C7A20 rootOffset=9,0.1.r1
+local 003C7DEC emptyPath=b20 session=b18 totalSize=b14
+local 003C7EEC serverArchive=b1068 path=b1024 file=b58 archiveHandle=b50 emptyPath=b44 iconName=b3c openSession=b24 openArchiveResult=0,0.19.r0 openFileResult=2a,0.19.r0 readResult=4f,0.9.r0 result=17,0.2.r5 archiveLow=2a,0.1.r1 archiveHigh=2a,0.1.r2
+local 003C8184 result=17,0.10.r0 readSize=b10 storageIndex=10,0.0.r0 archivePriority=10,0.1.F0
+local 003C8238 newDirectory=21,0.1.r0 result=13,0.6.r0
+local 003C854C result=68,0.8.r0 hash=13,0.12.r0 directoryHash=65,0.2.r0 name=13,0.6.r3 directoryName=49,0.0.r3 newFile=84,0.1.r0 priorityResult=a0,0.3.r0
+local 003C94C0 i=0,0.4.r5
+local 003D25C8 next=12,0.1.r1 result=2,1.0.r0
+local 003D2634 character=b,0.1.r3 end=12,0.0.r1 separator=1b,0.0.r1 result=16,0.0.r0
+local 003D2704 levels=0,0.2.r12 partLength=f,0.2.r3 position=f,0.0.r1 nameEnd=0,0.5.r5 nameStart=0,0.1.r4 result=31,1.0.r0 previous=26,0.0.r3
+local 005642E4 length=0,0.3.r2 result=5,1.3.r0
+local 00564368 length=0,0.3.r2 result=5,1.3.r0
+local 00564314 character=0,0.1.r1
+local 0068F1B8 entryName=b160 entry=b60 bucketPosition=0,0.13.r1 result=0,0.21.r0 position=16,0.0.r4 entryNameSize=1b,0.3.r6 entryPosition=1b,0.10.r7 entryPositionHigh=1b,0.7.r3 comparison=42,0.1.r0
+local 0068F324 entry=b38 positionHigh=0,0.11.r3 result=0,0.17.r0 nameSize=18,0.2.r0
+local 0068F3E4 bucketPosition=0,0.13.r1 result=0,0.21.r0 position=17,0.0.r4 entryNameSize=1c,0.9.r6 entryPosition=1c,0.10.r7 entryPositionHigh=1c,0.6.r8
+local 0068F55C grandParent=b28 info=b24 result=0,0.13.r0
+local 0068F5E8 directory=c,0.1.r4 result=0,0.9.r0 previousParent=42,0.1.r9 previousLength=42,0.1.r10 previousName=42,0.1.r11 nameLength=3c,0.0.r0
+local 0068F9A8 fileInfo=b3c filePosition=b28 nameSize=0,0.7.r11 hash=0,0.8.r12 result=21,0.6.r0 fileHash=32,0.2.r0 fileNameSize=32,0.4.r6
+local 003C8320 storage=b20 linkFile=b1c result=15,0.6.r0 priorityResult=27,0.4.r0 storageIndex=27,0.6.r0
+local 003C8498 clampedSize=0,0.0.r12 endHigh=0,0.7.r9 startHigh=0,0.3.r4 storageIndex=e,0.0.r6 filePriority=e,0.2.F0
+local 003C8874 file=b28 archivePath=b24 archive=0,0.4.r0 filePath=a,0.2.r0 character=d,0.0.r1 result=10,0.13.r0
+local 003C8908 result=b,0.10.r0
+local 003C8968 result=a,1.0.r0
+local 003C89CC archivePath=b28 archive=0,0.3.r0 filePath=0,0.0.r4 character=b,0.0.r0 result=e,0.14.r0
+local 003C8A48 archivePath=b20 archive=0,0.1.r0 filePath=0,0.0.r4 character=9,0.0.r0 result=c,0.12.r0
+local 003C8AF8 directory=b28 archivePath=b24 archive=0,0.3.r0 directoryPath=c,0.1.r0 character=c,0.0.r1 result=f,0.12.r0
+local 003C8BA4 file=0,0.1.r1
+local 00489D04 handle=b64 readSize=b28 fileSize=b24 openedDevice=1a,0.4.r0 requiredSize=2e,1.0.r0 isAllocated=37,0.1.r6 absoluteAlignment=3b,0.3.r0 isRead=4a,0.6.r0
+local 00489F28 device=7,1.0.r0
+local 00489F74 readSize=b2c remainingSize=0,0.4.r5 totalSize=17,1.0.r7 destination=0,0.5.r9 currentReadSize=27,0.0.r0 previousRemainingSize=2b,0.0.F0
+local 0049991C fileSize=b18 sizeHigh=0,0.13.F0
+local 00499974 file=b60 directory=b40 directoryResult=0,0.18.r0 fileResult=22,1.26.r0
+local 00499AF0 fullPath=b220 pathString=0,0.17.r7
+local 00499B9C fullPath=b228 pathString=0,0.18.r8 fullPathString=0,0.32.r1
+local 00499C60 isExisting=b20 openMode=0,0.5.r5 openResult=1e,0.30.r0 result=10,0.6.r0
+local 00499D80 readSize=b18 actualReadSize=b,0.8.r0
+local 00499DF8 isSuccessful=0,0.1.r6 flushResult=9,0.1.r0
+local 0057FA9C directory=b30 result=0,0.20.r0
+local 00408974 length=0,0.4.r3 i=0,0.10.r2 source=0,0.7.r0 destination=0,0.9.r1 maxLength=16,0.1.r8 character=10,0.4.r8
+local 0040F54C fileHandle=0,0.5.r0 setResult=f,0.0.r0 isSuccessful=f,0.4.r5 priorityResult=9,0.0.r0
+local 00410BA4 stream=a,1.0.r0
+local 00410C0C readSize=b20 offset=0,0.6.r7 blockSize=0,0.10.r6
+local 00410CEC folder=b118 headerBuffer=bf9 readSize=ba0 isOpened=0,0.5.r0 isRead=a,0.10.r0 slash=22,0.8.r0 destination=3c,0.1.r1 source=0,0.3.r4 maxLength=40,0.1.r6 character=2e,0.0.r1 nextCharacter=45,0.4.r6
+local 00410E38 wasOpen=0,0.2.F0
+local 00410F20 wasOpen=0,0.5.F0
+local 0056BBE4 stream=d,1.0.r5 result=19,0.0.r0 isPrioritySet=23,0.2.r0 cachedStream=35,1.0.r4
+local 003C8DAC extraMilliSeconds=f,0.5.r4 tick=c,0.0.r0
+local 003C8E50 session=b28 result=6,1.0.r0 archiveLow=8,0.3.r5 archiveHigh=8,0.4.r6
+local 003C8EC0 session=b24 result=4,1.0.r0 archiveLow=6,0.3.r9 archiveHigh=6,0.4.r7
+local 003C8F6C directoryHandle=b1c session=b18 result=20,1.0.r0 directory=17,0.1.r0 handle=1b,0.1.r2
+local 003C9278 fileHandle=b24 session=b20 result=a,0.18.r0 file=1c,0.1.r0 handle=20,0.1.r2
+local 003C93C8 sessionHandle=b18 archiveLow=0,0.6.r5 archiveHigh=0,0.6.r6
+local 003C96B8 result=0,0.22.r0
+local 003C9714 result=0,0.18.r0
+local 003C9764 result=0,0.17.r0
+local 003C97C4 result=0,0.7.r0
+local 003C97F4 result=0,0.22.r0
+local 003C9880 result=0,0.19.r0
+local 003C99A8 result=0,0.23.r0
+local 003C9A1C result=0,0.6.r0
+local 003C9A4C result=0,0.6.r0
+local 003C9A84 result=0,0.15.r0
+local 003C9ADC result=0,0.5.r0
+local 003C9B08 result=0,0.17.r0
+local 003C9B68 result=0,0.6.r0
+local 003C9BA0 result=0,0.5.r0
+local 003D2564 result=0,0.7.r0
+local 003D5608 result=0,0.6.r0
+local 003C9018 handle=b10
+local 003C9038 handle=b10
+local 003C9058 handle=b18
+local 003C90F8 handle=b20
+local 003C9138 handle=b14 writtenSize=b10 flags=0,0.16.r1
+local 003C91C0 handle=b24 flags=0,0.18.r1
+local 00561334 handle=b10
+local 003C9338 directoryHandle=b18
+local 003C9BEC fileSize=b28 result=c,0.3.r0 sizeLow=7,0.2.F1 sizeHigh=7,0.1.r0
+local 003C9C94 readSize=b20 result=1e,0.0.r0 remainingSize=0,0.0.r5 destination=0,0.4.r6 totalSize=0,0.5.r8 currentReadSize=11,0.1.r12
+local 003C9D1C fileSize=b20 result=b,1.0.r0 targetLow=0,0.2.r6 targetHigh=0,0.3.r7
+local 003C9DCC writtenSize=b2c result=11,0.5.r0 remainingSize=0,0.0.r6 totalSize=0,0.5.r8 source=23,1.0.r7 currentWrittenSize=19,0.1.r12
+local 003C9E8C blockFormat=2e,0.0.r1 bitsPerPixel=2e,0.1.r4 bytesPerPixel=52,0.1.r6 isByteSwapped=1d,0.1.r9 swappedSource=77,0.6.k-84 temporaryDestination=67,0.6.k-80 dataSize=52,0.11.k-92 isInPlace=5e,1.1.k-72 result=8c,0.1.k-76 output=6e,1.0.k-96 input=70,0.1.k-88 row=b7,0.1.r9 column=c6,0.4.r0 flippedRow=c6,0.3.r7 blockIndex=cf,0.3.r3 sourceIndex=cf,0.0.r10 bit=cf,0.2.r12 bitMask=cf,0.4.r2 destinationByte=11d,0.2.r3 sourceByte=11d,0.4.r2 sourcePixel=e0,0.2.r2 destinationPixel=e0,0.3.r3
+local 003CB588 clearMask=0,0.1.r4
+local 0057E870 commandBuffer=b10 start=2f,0.3.r1 end=2f,0.8.r0
+local 003CC61C lastProgram=0,0.5.r0 clockMask=c,0.2.r4 outputRegister=bc,0.0.r1 usedComponents=c4,0.2.r0 componentMask=c4,0.3.r7 outputType=c4,0.4.r6 entryRegister=c4,0.5.r5 component=c4,0.6.r2 semantic=ce,0.0.r3 writer=1e7,0.15.r0 end=256,0.11.r0
+local 003D3800 readNum=b20 index=b1c tick=b18 hold=27,0.1.r0
+local 003D3904 newStatuses=b7a8 newNum=b28 addedNum=7,0.13.r2 hasStatus=2b,0.7.r0
+local 003D3BFC sum=0,0.3.r12 radius=10,0.1.r4 min=15,0.0.r8 max=15,0.1.r9 i=15,0.8.r4 last=15,0.9.r10 scaledRadius=0,0.10.s1 steadiness=2b,0.8.s4 smoothedSpeed=2b,0.21.s1 speed=4b,0.3.s0
+local 003D3DB8 length=0,0.6.s1 revision=0,0.7.s0 power=25,0.15.s5 worldX=25,0.22.s17 worldY=25,0.23.s18 worldZ=25,0.24.s16 targetX=4b,0.1.s21 targetY=4b,0.3.s19 targetZ=4b,0.5.s20
+local 003D4220 steadyNumX=b15c steadyNumY=b98 steadyNumZ=b164 lowStatuses=b158 readNum=b80 accelerometerStatus=b7c acceleration=b1098 requestedNum=0,0.6.r5 i=7e,0.2.r7 copiedNum=17d,0.0.r0
+local 003D48F4 readNum=b18 index=b14 tick=b10 isAppletInitialized=0,0.16.r0
+local 003D4D38 readNum=b20 index=b1c tick=b18 isRead=14,1.0.r0 filteredX=16,0.4.r0 filteredY=16,0.11.r0 filteredZ=16,0.18.r0
+local 003D4DFC inputY=2,0.0.r12 inputZ=2,0.1.r0 outputY=2,0.3.r4 outputZ=2,0.4.r5
+local 003D4F20 vector=b30 i=0,0.14.r6 filteredX=15,0.6.r0 filteredY=15,0.13.r0 filteredZ=15,0.20.r0
+local 003D5148 vector=b18
+local 003D52C4 status=b18 readNum=b10
+local 003D55B4 difference=0,0.3.r1 filtered=0,0.1.r0
+local 003E5B78 clampedX=c,1.0.r6 clampedY=13,1.0.r5 lengthSquared=1a,0.2.r0 length=22,1.0.r8 estimate=24,0.2.r4 scale=34,0.0.r4
+local 003E5C7C lengthSquared=0,0.9.r8 length=13,1.0.r4 estimate=15,0.2.r5 clampedLength=29,1.0.r6 scaledLength=29,1.1.r5
+local 003E5D60 lengthSquared=0,0.6.s2 innerX=12,0.3.s3 innerY=12,0.4.s4 innerSquared=3e,0.4.s5
+local 003E5F2C latestIndex=a,0.0.r4 startIndex=a,0.1.k-60 maxNum=9,0.0.k-68 tickLow=a,0.2.r8 tickHigh=a,0.4.r6 previousTickLow=a,0.3.r2 previousTickHigh=a,0.7.k-72 readNum=22,0.2.r9 entryIndex=39,0.1.r2 readTickLow=1d,0.1.r2 readTickHigh=1d,0.1.r3
+local 003E6100 startIndex=a,0.0.r9 latestIndex=a,0.2.r4 maxNum=9,0.0.k-56 tickLow=a,0.3.r5 tickHigh=a,0.5.r14 previousTickLow=a,0.7.r11 previousTickHigh=a,0.8.r10 readNum=22,0.2.r8 entryIndex=37,0.1.r2 readTickLow=1c,0.1.r3 readTickHigh=1c,0.2.r2
+local 003E6274 startIndex=a,0.0.r9 latestIndex=a,0.2.r4 maxNum=9,0.0.k-56 tickLow=a,0.3.r5 tickHigh=a,0.4.r14 previousTickLow=a,0.6.r11 previousTickHigh=a,0.7.r10 readNum=20,0.2.r8 entryIndex=35,0.1.r2 readTickLow=1b,0.1.r2 readTickHigh=1b,0.1.r3
+local 003E63E8 startIndex=a,0.0.r9 latestIndex=a,0.2.r4 maxNum=9,0.0.k-56 tickLow=a,0.3.r5 tickHigh=a,0.4.r14 previousTickLow=a,0.6.r11 previousTickHigh=a,0.7.r10 readNum=20,0.2.r8 entryIndex=35,0.1.r2 readTickLow=1b,0.1.r2 readTickHigh=1b,0.1.r3
+local 003CD764 lock=0,0.0.r1 isFailed=3,0.1.r3
+local 003CD7B4 count=5,0.0.r0
+local 003CD868 count=5,0.0.r4 isFailed=9,0.0.r7
+local 003CD8E8 isLocked=c,0.3.r0
+local 003CE8BC ndmResult=0,0.0.r4
+local 0048BDDC isPadRead=0,0.5.r0 isTouchPanelRead=f,0.3.r0 newReadFlags=3a,1.1.r0

@@ -1,0 +1,690 @@
+class S_001023E8 nn::os::AutoStackManager
+class S_00104560 nn::err::FatalErrorInfo
+class S_00102588 nn::fnd::ExpHeap
+class S_0010467C nn::fnd::ExpHeapHead
+class S_0010467C_18 nn::fnd::ExpHeapBlock
+class S_001025B0 nn::hid::HidDevices
+class 006EFC04 nn::cec::MessageBox
+class S_003CECD4_ nn::cec::BoxInfo
+class S_003CF0F4 nn::cec::MessageHeader
+class S_003D1320 nn::cec::MessageId
+class S_0011638C nn::cec::Message
+class S_003D0FC8 nn::fnd::IAllocator
+class S_003D1048 nn::cec::BoxName
+class S_00564148_ nn::cec::MessageExHeader
+class 006CEEFC GfxMemoryMgr
+class S_0010A574 VramHeap
+class S_0010A714 VramHeapPair
+class S_0010A574_ VramHeapSet
+class S_006006B0_ nngx::Renderbuffer
+class S_00106030 nngx::TextureImage
+class S_001061F0 nngx::Buffer
+class S_00715498_1008 nngx::ShaderBinary
+class S_00103220 sead::FrameworkRunArg
+class S_001031B4 sead::TaskClassId
+class S_00105C38 sead::HeapPolicy
+class S_0048D9D0_ sead::TaskCreateArg
+class 006F7488 sead::Task
+class 006F7378 sead::GameFrameworkCtrStereo
+class S_001066DC ResourceLevel
+same S_003CF0F4_ nn::cec::MessageBox
+same S_003D029C nn::cec::MessageBox
+same S_00564148 nn::cec::Message
+same S_005641C4 nn::cec::Message
+same S_003D1D58 nn::cec::Message
+same S_003D2158 nn::cec::Message
+same S_003D20D8 nn::cec::Message
+same S_003CF1AC nn::cec::Message
+same S_001B79FC GfxMemoryMgr
+same S_C_006CEEFC_18 VramHeap
+same S_0010A644 VramHeap
+same S_001B79FC_24 VramHeap
+same S_0010A574__4 VramHeap
+same S_0010A714_0 VramHeap
+same S_0010A714_4 VramHeap
+same S_003D308C nn::fnd::ExpHeap
+same S_0049CEC8_ sead::TaskCreateArg
+same S_0010D18C_C nn::fnd::ExpHeapBlock
+enum Net/CecPathType s32 { cCecPathType_BoxList = 1, cCecPathType_BoxInfo = 2, cCecPathType_InboxInfo = 3, cCecPathType_OutboxInfo = 4, cCecPathType_OutboxIndex = 5, cCecPathType_InboxMessage = 6, cCecPathType_OutboxMessage = 7, cCecPathType_RootDirectory = 10, cCecPathType_BoxDirectory = 11, cCecPathType_InboxDirectory = 12, cCecPathType_OutboxDirectory = 13, cCecPathType_BoxData = 100, cCecPathType_BoxIcon = 101, cCecPathType_BoxTitle = 110, cCecPathType_BoxProgramId = 150 }
+enum Net/CecCommand s32 { cCecCommand_None = 0, cCecCommand_Start = 1, cCecCommand_ResetStart = 2, cCecCommand_ReadyScan = 3, cCecCommand_ReadyScanWait = 4, cCecCommand_StartScan = 5, cCecCommand_Rescan = 6, cCecCommand_NdmResume = 7, cCecCommand_NdmSuspend = 8, cCecCommand_NdmSuspendImmediate = 9, cCecCommand_StopWait = 10, cCecCommand_Stop = 11, cCecCommand_StopForce = 12, cCecCommand_StopForceWait = 13, cCecCommand_ResetFilter = 14 }
+enum Gfx/VramBank u8 { cVramBank_A = 0, cVramBank_B = 1, cVramBank_None = 2 }
+enum Sound/EnvSoundState s32 { cEnvSoundState_Exit = 0, cEnvSoundState_Normal = 1, cEnvSoundState_Demo = 2, cEnvSoundState_DungeonEast = 3, cEnvSoundState_DungeonWind = 4, cEnvSoundState_DungeonHera = 5, cEnvSoundState_DungeonCastle = 6, cEnvSoundState_CastleHyrule = 7, cEnvSoundState_WalkwayHyrule = 8, cEnvSoundState_WalkwayLowrule = 9, cEnvSoundState_ForestSword = 10, cEnvSoundState_ForestSwordEpilogue = 11, cEnvSoundState_HolyPlace = 12, cEnvSoundState_ZoraSpring = 13, cEnvSoundState_WaterFallPre = 14, cEnvSoundState_WaterFall = 15, cEnvSoundState_Mountain = 16, cEnvSoundState_Volcano = 17, cEnvSoundState_UnderBridge = 18 }
+enum Sound/BgmState s32 { cBgmState_Normal = 0, cBgmState_PlayerDown = 1, cBgmState_PlayerDownResurge = 2 }
+size nn::err::FatalErrorInfo 80
+size nn::cec::BoxInfo 20
+size nn::cec::MessageHeader 70
+size nn::cec::MessageId 8
+size nn::cec::Message 144
+size VramHeap 14
+size sead::HeapPolicy 14
+size sead::TaskCreateArg 80
+size ResourceLevel 328
+file F_001020C4 Library/Applet
+file F_00103B8C Library/ThreadStart
+file F_00103E9C Resource/ResourceMgrCreate
+file F_00104368 Library/Config
+file F_00104560 Library/FatalError
+file F_001047C4 Library/ServiceManager
+file F_00104918 Library/GxLow
+file F_001058EC Library/AppletCommand
+file F_00105C38 System/FrameworkArg
+file F_00105DBC Library/Svc
+file C_006EFC04 Net/MessageBox
+file C_006CEEFC Gfx/GfxMemoryMgr
+file C_006F7488 System/Task
+file C_006F7378 System/GameFrameworkCtrStereo
+file C_006C7BC0 Sound/GameAudio3DMgr
+file F_001066DC Sound/SoundMgrParts
+note 001020C4 Tells the file service which library version is used and remembers the session.
+note 00102290 Read from the kernel's configuration page.
+note nn::os::AutoStackManager Gives threads their stacks and takes them back when the threads end.
+note 001023F8 Always false on consoles sold to players.
+note 001044B0 Kind 0 is cfg:u, 1 cfg:s, 2 cfg:i.
+note 00104560 Hands the error to the service err:f, which shows it; the program goes no further.
+note nn::fnd::ExpHeap A heap whose blocks can be freed one by one.
+note nn::hid::HidDevices The events and shared memory of all input devices, as the input service gives them.
+note 003D5710 Daemon 0 is StreetPass, 1 SpotPass, 2 the network installer, 3 the friend list.
+note 00102820 Waits for the service manager's notifications and passes each to the handlers registered for its message.
+note 00102A18 Leaves the applet only half of the video memory.
+note 00104918 Ends the forced black screen from the program's start.
+note nn::cec::MessageBox A game's StreetPass box on the console: what it wants to send and what it has received.
+note nn::cec::BoxInfo The head of an inbox or outbox file; the headers of its messages follow.
+note nn::cec::MessageId Eight characters that are different for each message.
+note nn::cec::Message One StreetPass message: header, up to 16 extra headers and the body.
+note nn::cec::BoxName The box's title id in hexadecimal.
+note 003D0BA4 An error if the user agreement isn't accepted or the parental controls forbid StreetPass.
+note 00563D24 -1 if there is none.
+note 003D10C4 These use the system's session if there is one, or else the one for games.
+note 003D077C Counts all boxes, or only those with one of these flags.
+note 003CFBC0 Fails if the box was made with another private id.
+note 003D029C The box must not exist yet; both files together may take 1 MB and hold 99 messages each.
+note 003CFDB4 A discarded box's changes are not written.
+note 003CE91C The background service holds the files while it runs; without isAsync this waits until it has stopped.
+note 003D2158 Replaces an extra header of the same type or adds one.
+note 003CEBD8 The unique id with the variation in the lowest byte.
+note GfxMemoryMgr Gives the graphics library its memory: the two banks of video memory, and heaps for the rest.
+note VramHeap A stretch of video memory, taken from front to back.
+note VramHeapSet One pair of heaps, a part of each bank, for each level of the resources.
+note 001063C0 Takes everything that is still free in both banks and makes it the current heaps.
+note 001B7C24 What it's for decides the alignment.
+note 00109904 Area 0x20000 is bank A, 0x30000 bank B.
+note 00106030 A framebuffer that draws into this image loses it.
+note 001041E4 The C library's own data for this thread.
+note 003D0FD8 If this is set, StreetPass works without being initialized and without the user agreement.
+note sead::TaskClassId Says which task to create; type 2 is a function that creates it.
+note sead::HeapPolicy How the task manager makes one of a new task's heaps.
+note sead::Task Nintendo's sead::Task: a task that is calculated and drawn every frame.
+note 0049B928 Types 0 and 1 are calculated, 2 to 4 drawn.
+note sead::GameFrameworkCtrStereo The frame of a game whose top screen shows a picture for each eye.
+note GameAudio3DMgr Places the game's sounds around a listener who looks at the screen from the front.
+note ResourceLevel A heap and the up to 196 resources that were loaded into it.
+note 00103E9C Constructor of the resource manager: seven stacked levels of resources, of which the lowest is Res:Root, and three more.
+note 001036F4 Frees all textures and the two default ones.
+field nn::err::FatalErrorInfo 0 u8 mType
+field nn::err::FatalErrorInfo 1 u8 mRevisionHigh
+field nn::err::FatalErrorInfo 2 u16 mRevisionLow
+field nn::err::FatalErrorInfo 4 s32 mResult
+field nn::err::FatalErrorInfo 8 s32 mAddress
+field nn::err::FatalErrorInfo C s32 mProcessId
+field nn::cec::BoxInfo 0 u16 mMagic
+field nn::cec::BoxInfo 4 s32 mInfoSize
+field nn::cec::BoxInfo 8 s32 mBoxSizeMax
+field nn::cec::BoxInfo C s32 mBoxSize
+field nn::cec::BoxInfo 10 s32 mMessageNumMax
+field nn::cec::BoxInfo 14 s32 mMessageNum
+field nn::cec::BoxInfo 18 s32 mBatchNumMax
+field nn::cec::BoxInfo 1C s32 mMessageSizeMax
+field nn::cec::MessageId 0 s32 mWords[2]
+field nn::cec::MessageHeader 0 u16 mMagic
+field nn::cec::MessageHeader 4 s32 mMessageSize
+field nn::cec::MessageHeader 8 s32 mHeaderSize
+field nn::cec::MessageHeader C s32 mBodySize
+field nn::cec::MessageHeader 10 s32 mTitleId
+field nn::cec::MessageHeader 14 s32 mTitleId2
+field nn::cec::MessageHeader 18 s32 mBatchId
+field nn::cec::MessageHeader 20 nn::cec::MessageId mMessageId
+field nn::cec::MessageHeader 28 s32 mVersion
+field nn::cec::MessageHeader 2C nn::cec::MessageId mMessageId2
+field nn::cec::MessageHeader 34 u8 mTypeFlag
+field nn::cec::MessageHeader 35 u8 mSendMode
+field nn::cec::MessageHeader 36 bool mIsUnopened
+field nn::cec::MessageHeader 37 bool mIsNew
+field nn::cec::MessageHeader 6C u8 mSendCount
+field nn::cec::MessageHeader 6D u8 mPropagationCount
+field nn::cec::Message 0 nn::cec::MessageHeader mHeader
+field nn::cec::Message 130 s8 mExHeaderNum
+field nn::cec::Message 131 bool mIsReceived
+field nn::cec::Message 134 s32 mBodySize
+field nn::cec::Message 138 s32 mBody
+field nn::cec::Message 13C s32 mHmac
+field nn::cec::Message 140 s32 mHmacSize
+field nn::cec::BoxName 0 char mCharacters[16]
+field nn::cec::MessageBox 4 s32 mTitleId
+field nn::cec::MessageBox 8 bool mIsInitialized
+field nn::cec::MessageBox 9 bool mIsEulaCheckSkipped
+field nn::cec::MessageBox A bool mIsInboxInfoCached
+field nn::cec::MessageBox B bool mIsOutboxInfoCached
+field nn::cec::MessageBox 10 u16 mBoxListMagic
+field nn::cec::MessageBox 18 s32 mBoxNum
+field nn::cec::MessageBox 1C nn::cec::BoxName mBoxNames[24]
+field nn::cec::MessageBox 19C u16 mMetaInfoMagic
+field nn::cec::MessageBox 1A0 s32 mMetaInfoTitleId
+field nn::cec::MessageBox 1A4 s32 mPrivateId
+field nn::cec::MessageBox 1AC u8 mHmacKey[32]
+field nn::cec::MessageBox 1FC nn::cec::BoxInfo mInboxInfo
+field nn::cec::MessageBox 21C nn::cec::MessageHeader* mInboxHeaders[99]
+field nn::cec::MessageBox 3A8 s32 mInboxBuffer
+field nn::cec::MessageBox 3AC nn::cec::BoxInfo mOutboxInfo
+field nn::cec::MessageBox 3CC nn::cec::MessageHeader* mOutboxHeaders[99]
+field nn::cec::MessageBox 558 s32 mOutboxBuffer
+field nn::cec::MessageBox 55C u16 mOutboxIndexMagic
+field nn::cec::MessageBox 560 s32 mOutboxIndexNum
+field nn::cec::MessageBox 87C nn::cec::BoxInfo mCachedInboxInfo
+field nn::cec::MessageBox 89C nn::cec::BoxInfo mCachedOutboxInfo
+field nn::cec::MessageBox 1A8 u8 mMetaInfoFlags
+field nn::cec::MessageBox 1D0 s32 mLastAccessTime[3]
+field nn::cec::MessageExHeader 0 s32 mType
+field nn::cec::MessageExHeader 4 s32 mSize
+field nn::cec::MessageExHeader 8 s32 mData
+field nn::cec::Message 70 nn::cec::MessageExHeader mExHeaders[16]
+field VramHeap 0 s32 mStart
+field VramHeap 4 s32 mSize
+field VramHeap 8 s32 mPosition
+field VramHeap C s32 mMark
+field VramHeap 10 VramBank mBank
+field VramHeapPair 0 VramHeap* mHeapA
+field VramHeapPair 4 VramHeap* mHeapB
+field VramHeapSet 70 s32 mIndex
+field GfxMemoryMgr 18 VramHeap* mHeapA
+field GfxMemoryMgr 1C VramHeap* mHeapB
+field GfxMemoryMgr 20 VramHeap* mCurrentHeapA
+field GfxMemoryMgr 24 VramHeap* mCurrentHeapB
+field GfxMemoryMgr 28 sead::Heap* mHeap
+field nngx::Framebuffer 24 nngx::Framebuffer* mNext
+field nngx::Renderbuffer 0 s32 mAddress
+field nngx::Renderbuffer 3C s32 mArea
+field nngx::Renderbuffer 40 s32 mId
+field nngx::Renderbuffer 44 nngx::Renderbuffer* mNext
+field nngx::TextureImage 0 s32 mAddress
+field nngx::TextureImage 4 s32 mMainMemoryAddress
+field nngx::TextureImage 3C s32 mArea
+field nngx::TextureImage 40 s32 mId
+field nngx::Buffer 0 s32 mId
+field nngx::Buffer 8 s32 mData
+field nngx::Buffer C nngx::Buffer* mNext
+field sead::FrameworkRunArg 0 s32 mStackSize
+field sead::FrameworkRunArg 4 s32 mPriority
+field sead::TaskClassId 0 u8 mType
+field sead::TaskClassId 4 s32 mFactory
+field sead::HeapPolicy 0 sead::Heap* mParent
+field sead::HeapPolicy 4 s32 mSize
+field sead::HeapPolicy 8 s32 mFreeSizeLeft
+field sead::HeapPolicy C s32 mAdjustMargin
+field sead::HeapPolicy 10 bool mIsAdjusted
+field sead::HeapPolicy 11 bool mIsReversed
+field sead::HeapPolicy 12 bool mIsOmitted
+field sead::TaskCreateArg 0 sead::TaskClassId mClassId
+field sead::TaskCreateArg 8 sead::HeapPolicy mHeapPolicies[4]
+field sead::TaskCreateArg 58 s32 mPrimaryHeapIndex
+field sead::TaskCreateArg 5C sead::TaskBase* mParent
+field sead::TaskCreateArg 60 s32 mParameter
+field sead::TaskCreateArg 64 sead::FaderTaskBase* mFader
+field sead::TaskCreateArg 6C sead::TaskBase** mOutTask
+field sead::TaskCreateArg 7C s32 mConstructCallback
+field sead::Task 6C sead::MethodTreeNode mCalcNode
+field sead::Task BC sead::MethodTreeNode mDrawNode
+field GameAudio3DMgr 1C SoundListenerParam* mDefaultParam
+field GameAudio3DMgr 28 sead::LookAtCamera mCamera
+field ResourceLevel 0 sead::Heap* mHeap
+field ResourceLevel C sead::PtrArrayImpl mResources
+field sead::GameFrameworkCtrStereo 15C s32 mTopRightDisplayBuffers[3]
+field nngx::FramebufferState 4 nngx::Renderbuffer* mRenderbuffers
+field nngx::GlState 0 s32 mDirtyFlags
+field nngx::VertexBufferState 0 nngx::Buffer* mBuffers[512]
+field nngx::ProgramState 1008 nngx::ShaderBinary* mShaderBinaries
+field nngx::ShaderBinary 14 s32 mShaderNum
+field nngx::ShaderBinary 20 nngx::ShaderBinary* mNext
+field nn::hid::HidDevices 0 s32 mPadEvent
+field nn::hid::HidDevices 4 s32 mPadMemory
+field nn::hid::HidDevices 8 s32 mTouchEvent
+field nn::hid::HidDevices C s32 mTouchMemory
+field nn::hid::HidDevices 10 s32 mAccelerometerEvent
+field nn::hid::HidDevices 14 s32 mAccelerometerMemory
+field nn::hid::HidDevices 1C s32 mGyroscopeEvent
+field nn::hid::HidDevices 20 s32 mGyroscopeMemory
+field nn::hid::HidDevices 24 s32 mDebugPadEvent
+field nn::hid::HidDevices 28 s32 mDebugPadMemory
+field nn::hid::HidDevices 2C nn::os::SharedMemoryBlock mSharedMemory
+field nn::fnd::ExpHeap 18 nn::fnd::ExpHeapHead mHead
+field nn::fnd::ExpHeap 54 s32 mAllocationNum
+field nn::fnd::ExpHeap 58 nn::os::CriticalSection mLock
+field nn::fnd::ExpHeapBlock 0 u16 mSignature
+field nn::fnd::ExpHeapBlock 2 u16 mAttribute
+field nn::fnd::ExpHeapBlock 4 s32 mSize
+field nn::fnd::ExpHeapBlock 8 nn::fnd::ExpHeapBlock* mPrev
+field nn::fnd::ExpHeapBlock C nn::fnd::ExpHeapBlock* mNext
+field nn::fnd::ExpHeapHead 0 s32 mSignature
+field nn::fnd::ExpHeapHead 18 s32 mStart
+field nn::fnd::ExpHeapHead 1C s32 mEnd
+field nn::fnd::ExpHeapHead 20 s32 mFlags
+slot nn::cec::MessageBox 08 s32 openFile(s32 titleId, CecPathType pathType, s32 openFlags, s32* outSize)
+slot nn::cec::MessageBox 14 s32 readMessageFile(s32 titleId, u8 isOutbox, s32 messageId, s32 idSize, s32 outReadSize, s32 buffer, s32 bufferSize)
+slot nn::cec::MessageBox 20 s32 writeMessageFile(s32 titleId, u8 isOutbox, nn::cec::MessageId* messageId, s32 idSize, s32 message, s32 messageSize, s32 hmacKey)
+slot nn::cec::MessageBox 24 s32 deleteFile(s32 titleId, CecPathType pathType, u8 isOutbox, s32 messageId, s32 idSize)
+slot nn::cec::MessageBox 28 s32 setServiceData(s32 titleId, nn::cec::MessageId* data, s32 size, s32 option)
+slot nn::cec::MessageBox 2C s32 getSystemInfo(s32 outInfo, s32 outSize, s32 infoType, s32 param, s32 paramSize)
+slot nn::cec::MessageBox 30 s32 writeFile(s32 buffer, s32 size, s32 titleId, CecPathType pathType, s32 openFlags)
+slot nn::cec::MessageBox 34 s32 readFile(s32 buffer, s32 size, s32* outReadSize, s32 titleId, CecPathType pathType, s32 openFlags)
+slot GfxMemoryMgr 08 void* allocate(s32 area, s32 aim, s32 id, s32 size)
+slot GfxMemoryMgr 0C void free(s32 area, s32 aim, s32 id, s32 address)
+slot sead::Task 3C void attachCalcImpl()
+slot sead::Task 40 void attachDrawImpl()
+slot sead::Task 44 void detachCalcImpl()
+slot sead::Task 48 void detachDrawImpl()
+slot sead::Task 50 sead::MethodTreeNode* getMethodTreeNode(s32 methodType)
+slot sead::Task 58 void calc()
+slot sead::Task 5C void draw()
+slot sead::GameFrameworkCtrStereo 90 void copyLeftToDisplay()
+slot sead::GameFrameworkCtrStereo 94 void copyRightToDisplay()
+func 001020C4 s32 nn::fs::initializeSession(s32 session)
+func 0010412C s32 nn::fs::cmdInitializeWithSdkVersion(s32* session, s32 version)
+func 001020F0 s32 nn::fs::cmdSetPriority(s32* session, s32 priority)
+func 00102130 s32 nn::fs::unmount(const char* archiveName)
+func 003C7B94 bool nn::fs::isInitialized()
+func 00102290 s32 nn::os::getAppMemorySize()
+func 001022A0 s32 nn::os::getUsingMemorySize()
+func 001022F4 s32 nn::os::getDeviceMemorySize()
+func 00102304 s32 nn::os::setDeviceMemorySize(s32 size)
+func 001023F8 bool nn::cfg::isDebugMode()
+func 00102470 s32 nn::cfg::getFsLatencyEmulationParam()
+func 001024E0 void nn::cfg::finalize(s32 a0)
+func 00104368 s32 nn::cfg::initializeUser()
+func 001044B0 s32 nn::cfg::initializeService(u8* kind)
+func 00104418 void nn::cfg::finalizeService(s32 kind, const char* a1, s32 a2)
+func 00102550 void nn::err::throwFatalError(s32 result, u8 type, s32 address)
+func 00104560 s32 nn::err::sendFatalError(nn::err::FatalErrorInfo* info)
+func 00102588 void nn::fnd::ExpHeap::initialize(s32 address, s32 size, s32 flags)
+func 0010467C nn::fnd::ExpHeapHead* nn::fnd::createExpHeap(nn::fnd::ExpHeapHead* head, s32 address, s32 size, s32 flags)
+func 001025B0 s32 nn::hid::HidDevices::initialize(const char* serviceName)
+func 001026D8 const char* nn::hid::HidDevices::finalize(s32 a1, s32 a2)
+func 00104710 s32 nn::hid::cmdGetIpcHandles(s32* sharedMemory, s32* padEvent, s32* touchEvent, s32* accelerometerEvent, s32* gyroscopeEvent, s32* debugPadEvent)
+func 00102794 s32 nn::ndm::initialize()
+func 00104788 s32 nn::ndm::suspendDaemons(s32 mask)
+func 0010478C s32 nn::ndm::cmdSuspendDaemons(s32 mask)
+func 003D56B8 s32 nn::ndm::cmdResumeDaemons(s32 mask)
+func 003D5710 s32 nn::ndm::suspend(s32 daemon)
+func 003D56F0 s32 nn::ndm::resume(s32 daemon)
+func 003D5730 s32 nn::ndm::finalize()
+func 001047C4 void nn::ndm::overrideDefaultDaemons(s32 mask)
+func 001047C8 s32 nn::ndm::cmdOverrideDefaultDaemons(s32 mask)
+func 00102820 void nn::srv::notificationThread()
+func 0010293C s32 nn::srv::connect(s32 portName)
+func 001029DC s32 nn::srv::cmdEnableNotification(s32* semaphore)
+func 0010489C s32 nn::srv::cmdRegisterClient()
+func 001048D8 s32 nn::srv::cmdReceiveNotification(s32* message)
+func 00104800 s32 nn::srv::initialize()
+func 00104868 s32 nn::srv::getServiceHandle(s32* session, const char* name, s32 nameLength, s32 flags)
+func 00102A2C void nn::applet::enableSleep(bool isSleepChecked)
+func 00102A4C s32 nn::applet::getAttribute()
+func 00102A7C void nn::applet::setAttribute(s32 attribute)
+func 00102A8C bool nn::applet::isApplication()
+func 00102AA8 bool nn::applet::isInitialized()
+func 00102AB8 void nn::applet::callCloseCallbacks()
+func 00102AF0 void nn::applet::clearCallbacks()
+func 00102B84 void nn::applet::setState(u8 state)
+func 00104A70 s32 nn::applet::getState()
+func 00102B94 void nn::applet::setAppletId(s32 id)
+func 00108B98 s32 nn::applet::getAppletId()
+func 00102BA4 s32 nn::applet::disconnect()
+func 00103128 s32 nn::applet::connect()
+func 00102BF0 void nn::applet::setLockHandle(s32 handle)
+func 00102C00 void nn::applet::setStartParamSize(s32 size)
+func 00102C24 s32 nn::applet::getStartParamBuffer()
+func 00102C30 void nn::applet::setStartState(s32 state)
+func 00102DF8 void nn::applet::setStartSenderId(s32 id)
+func 00102C40 void nn::applet::startEventThread(s32 priority, s32 parameterEvent, s32 notificationEvent)
+func 00102E08 void nn::applet::setApplicationCpuTimeLimit(s32 limit)
+func 00105928 s32 nn::applet::cmdSetApplicationCpuTimeLimit(s32 a0, s32 limit)
+func 00102E40 s32 nn::applet::cancelLibraryApplet(bool isApplicationEnd, u8* wakeupState)
+func 001058EC s32 nn::applet::cmdCancelLibraryApplet(bool isApplicationEnd)
+func 00102FB4 s32 nn::applet::cmdInitialize(s32 id, s32 attribute, s32* notificationEvent, s32* parameterEvent)
+func 00103004 s32 nn::applet::cmdGetLockHandle(s32* lock, s32 attribute, s32* newAttribute, s32* powerButtonState)
+func 00103060 s32 nn::applet::cmdCloseApplication(s32 parameter, s32 parameterSize, s32 handle)
+func 001030B4 s32 nn::applet::cmdPrepareToCloseApplication(bool isPreloadCanceled)
+func 001030F0 s32 nn::applet::cmdEnable(s32 attribute)
+func 00102A18 void nn::gxlow::setSharedVram()
+func 00104918 void nn::gxlow::showLcd()
+func 00104944 void nn::gxlow::finalize()
+func 00104940 void nn::gxlow::finalizeAll(s32 a0)
+func 00103C68 s32 nn::svc::createEvent(s32* outHandle, s32 resetType)
+func 00103C80 s32 nn::svc::createThread(s32* outHandle, s32 entry, s32 arg, s32 stackBottom, s32 priority, s32 processor)
+func 00103CA4 s32 nn::svc::getResourceLimit(s32* outHandle, s32 process)
+func 00106358 s32 nn::svc::connectToPort(s32* outSession, s32 portName)
+func 00106370 s32 nn::svc::getProcessId(s32* outId, s32 process)
+func 00106394 s32 nn::svc::sleepThread(s32 nanosecondsLow, s32 nanosecondsHigh)
+func 0010639C s32 nn::svc::waitSynchronizationN(s32* outIndex, s32* handles, s32 count, s32 isWaitAll, s32 timeoutLow, s32 timeoutHigh)
+func 00115ED4 s32 nn::svc::closeHandle(s32 handle)
+func 00106388 void nn::os::yieldThread()
+func 00106348 void nn::os::waitCycles(s32 count)
+func 00106314 void nn::os::initializeFpu()
+func 00106300 void nn::os::initializeThreadEnvironment()
+func 00104198 void nn::os::clearThreadLocalStorage()
+func 00106320 s32 nn::os::destructAutoStack(s32 stackBottom)
+func 00104248 s32 nn::os::startThread(s32 thread, s32 typeInfo, s32 function, s32 param, s32 stackBottom, s32 priority, s32 processor, s32 isAutoStack)
+func 0010BB00 void copyTwoWords(s32* out, const s32* in)
+func 0010BAF0 s32* copyTwoWordsTo(const s32* in, s32* out)
+func 003CECD4 s32 nn::cec::MessageBox::readBoxInfo(nn::cec::BoxInfo* outInfo, nn::cec::MessageHeader** outHeaders, s32 a3, s32 isOutbox)
+func 003CF0F4 s32 nn::cec::MessageBox::readMessage(nn::cec::MessageHeader* buffer, s32 bufferSize, s32 isOutbox, s32 messageId)
+func 003CF1AC s32 nn::cec::MessageBox::readMessage(nn::cec::Message* outMessage, nn::cec::MessageHeader* buffer, s32 bufferSize, s32 isOutbox, s32 messageId)
+func 003CF1FC s32 nn::cec::MessageBox::writeBoxInfo(s32 isOutbox, nn::cec::BoxInfo* info)
+func 003CF2E8 s32 nn::cec::MessageBox::writeMessage(nn::cec::Message* message, u8 isOutbox, nn::cec::MessageId* outMessageId, bool isInfoWritten)
+func 003CF8CC s32 nn::cec::MessageBox::deleteMessage(u8 isOutbox, nn::cec::MessageId* messageId, bool isInfoWritten)
+func 003CFBC0 s32 nn::cec::MessageBox::open(s32 titleId, s32 privateId)
+func 003CFDAC void nn::cec::MessageBox::close()
+func 003CFDB4 void nn::cec::MessageBox::close(bool isDiscarded)
+func 003D0040 s32 nn::cec::MessageBox::readOutboxIndex()
+func 003D029C s32 nn::cec::MessageBox::create(s32 titleId, s32 privateId, s32 hmacKey, s32 icon, s32 iconSize, s32 title, s32 titleSize, s32 inboxSizeMax, s32 outboxSizeMax, s32 inboxMessageNumMax, s32 outboxMessageNumMax, s32 messageSizeMax)
+func 003D0710 s32 nn::cec::MessageBox::remove()
+func 003D077C s32 nn::cec::MessageBox::getBoxNum(s32 flags)
+func 003D0874 s32 nn::cec::MessageBox::setData(CecPathType pathType, u8* data, s32 size)
+func 003D0988 s32 nn::cec::MessageBox::readBoxList()
+func 003D0ACC s32 nn::cec::MessageBox::writeMetaInfo()
+func 003D0B10 s32 nn::cec::MessageBox::writeBoxList()
+func 003D0BA4 s32 nn::cec::MessageBox::checkIsAllowed()
+func 003D0E10 s32 nn::cec::MessageBox::finalize()
+func 00563C54 nn::cec::MessageHeader* nn::cec::MessageBox::getMessageHeader(s32 isOutbox, s32 index)
+func 00563D10 s32 nn::cec::MessageBox::getMessageSize(s32 isOutbox, s32 index)
+func 00563D24 s32 nn::cec::MessageBox::findMessage(s32 isOutbox, nn::cec::MessageId* messageId)
+func 00563ED4 s32 nn::cec::MessageBox::readMetaInfo(s32 outInfo, s32 titleId)
+func 00563F64 s32 nn::cec::MessageBox::checkEula()
+func 00564034 bool nn::cec::MessageBox::isOpen()
+func 003CE91C s32 nn::cec::stopDaemon(bool isForced, bool isAsync)
+func 003CEACC bool nn::cec::isInitialized()
+func 003CEAF8 s32 nn::cec::startDaemon(bool isFilterReset)
+func 003CEBD8 s32 nn::cec::makeTitleId(s32 uniqueId, s32 variation)
+func 003CEBE4 s32 nn::cec::suspendDaemon()
+func 003CEC70 s32 nn::cec::finalize()
+func 003D0FC8 void nn::cec::setAllocator(nn::fnd::IAllocator* allocator)
+func 003D2330 void* nn::cec::allocate(s32 size, s32 alignment)
+func 003D225C void nn::cec::free(s32 buffer)
+func 003D1048 s32 nn::cec::BoxName::parseTitleId()
+func 0011638C void nn::cec::Message::copyHeaderTo(nn::cec::MessageHeader* outHeader)
+func 003D1CE4 s32 nn::cec::Message::create(s32 titleId, s32 batchId, u8 typeFlag, u8 sendMode, u8 sendCount, u8 propagationCount)
+func 003D1D58 s32 nn::cec::Message::setExHeader(s32 type, s32 size, s32 data)
+func 003D2158 s32 nn::cec::Message::setExHeaderData(s32 type, s32 size, s32 data)
+func 003D1E48 s32 nn::cec::Message::readFrom(nn::cec::MessageHeader* buffer, s32 size)
+func 003D20D8 void nn::cec::Message::clear()
+func 00564148 s32 nn::cec::Message::getExHeader(s32 type, s32* outSize, s32* outData)
+func 005641C4 s32 nn::cec::Message::writeTo(nn::cec::MessageHeader* buffer)
+func 003D22F4 nn::cec::MessageId::MessageId(nn::cec::MessageId* other)
+func 003D231C nn::cec::MessageId::MessageId()
+func 0056427C bool nn::cec::MessageId::isEmpty()
+func 005642B8 bool nn::cec::MessageId::equals(s32 other)
+func 003D10C4 s32 nn::cec::ipcReadMessage(s32 titleId, u8 isOutbox, s32 messageId, s32 idSize, s32 outReadSize, s32 buffer, s32 bufferSize)
+func 003D112C s32 nn::cec::ipcGetState(s32* outState)
+func 003D1168 s32 nn::cec::ipcOpenAndRead(s32 buffer, s32 bufferSize, s32 outReadSize, s32 titleId, s32 pathType, s32 openFlags)
+func 003D11D0 s32 nn::cec::ipcOpenAndWrite(s32 buffer, s32 size, s32 titleId, s32 pathType, s32 openFlags)
+func 003D121C s32 nn::cec::disconnect()
+func 003D1240 s32 nn::cec::waitForConnection()
+func 003D127C s32 nn::cec::connect()
+func 003D12B8 s32 nn::cec::ipcWriteMessageWithHmac(s32 titleId, u8 isOutbox, s32 messageId, s32 idSize, s32 message, s32 messageSize, s32 hmacKey)
+func 003D1320 s32 nn::cec::ipcGetChangeStateEvent(s32* outEvent)
+func 003D175C s32 nn::cec::ipcOpen(s32 titleId, s32 pathType, s32 openFlags, s32 outSize)
+func 003D1798 s32 nn::cec::ipcStop(CecCommand command)
+func 003D17D4 s32 nn::cec::ipcStart(CecCommand command)
+func 003D1C10 s32 nn::cec::ipcDelete(s32 titleId, s32 pathType, u8 isOutbox, s32 messageId, s32 idSize)
+func 003D1C5C s32 nn::cec::ipcSetData(s32 titleId, s32 data, s32 size, s32 option)
+func 003D1C98 s32 nn::cec::ipcReadData(s32 outData, s32 outSize, s32 infoType, s32 param, s32 paramSize)
+func 003D135C s32 nn::cec::cmdReadMessage(s32 titleId, u8 isOutbox, s32 messageId, s32 idSize, s32 outReadSize, s32 buffer, s32 bufferSize)
+func 003D13DC s32 nn::cec::cmdGetState(s32* outState)
+func 003D1418 s32 nn::cec::cmdOpenAndRead(s32 buffer, s32 bufferSize, s32* outReadSize, s32 titleId, s32 pathType, s32 openFlags)
+func 003D1488 s32 nn::cec::cmdOpenAndWrite(s32 buffer, s32 size, s32 titleId, s32 pathType, s32 openFlags)
+func 003D14E0 s32 nn::cec::cmdWriteMessageWithHmac(s32 titleId, u8 isOutbox, s32 messageId, s32 idSize, s32 message, s32 messageSize, s32 hmacKey)
+func 003D1560 s32 nn::cec::cmdGetChangeStateEvent(s32* outEvent)
+func 003D159C s32 nn::cec::cmdOpen(s32 titleId, s32 pathType, s32 openFlags, s32* outSize)
+func 003D15EC s32 nn::cec::cmdStop(CecCommand command)
+func 003D1624 s32 nn::cec::cmdStart(CecCommand command)
+func 003D165C s32 nn::cec::cmdDelete(s32 titleId, s32 pathType, u8 isOutbox, s32 messageId, s32 idSize)
+func 003D16B8 s32 nn::cec::cmdSetData(s32 titleId, s32 data, s32 size, s32 option)
+func 003D1700 s32 nn::cec::cmdReadData(s32 outData, s32 outSize, s32 infoType, s32 param, s32 paramSize)
+func 003D1810 s32 nn::cec::cmdSystemReadMessage(s32 titleId, u8 isOutbox, s32 messageId, s32 idSize, s32 outReadSize, s32 buffer, s32 bufferSize)
+func 003D1890 s32 nn::cec::cmdSystemGetState(s32* outState)
+func 003D18CC s32 nn::cec::cmdSystemOpenAndRead(s32 buffer, s32 bufferSize, s32* outReadSize, s32 titleId, s32 pathType, s32 openFlags)
+func 003D193C s32 nn::cec::cmdSystemOpenAndWrite(s32 buffer, s32 size, s32 titleId, s32 pathType, s32 openFlags)
+func 003D1994 s32 nn::cec::cmdSystemWriteMessageWithHmac(s32 titleId, u8 isOutbox, s32 messageId, s32 idSize, s32 message, s32 messageSize, s32 hmacKey)
+func 003D1A14 s32 nn::cec::cmdSystemGetChangeStateEvent(s32* outEvent)
+func 003D1A50 s32 nn::cec::cmdSystemOpen(s32 titleId, s32 pathType, s32 openFlags, s32* outSize)
+func 003D1AA0 s32 nn::cec::cmdSystemStop(CecCommand command)
+func 003D1AD8 s32 nn::cec::cmdSystemStart(CecCommand command)
+func 003D1B10 s32 nn::cec::cmdSystemDelete(s32 titleId, s32 pathType, u8 isOutbox, s32 messageId, s32 idSize)
+func 003D1B6C s32 nn::cec::cmdSystemSetData(s32 titleId, s32 data, s32 size, s32 option)
+func 003D1BB4 s32 nn::cec::cmdSystemReadData(s32 outData, s32 outSize, s32 infoType, s32 param, s32 paramSize)
+func 0010A714 VramHeapPair::VramHeapPair()
+func 00109904 s32 getVramSize(s32 area)
+func 0010AEF8 bool nn::gxlow::isVramShared()
+func 00103294 void nngx::finalizeFramebuffers()
+func 001033DC void nngx::finalizePrograms()
+func 001036D8 s32 nngx::finalizeState()
+func 001036F4 void nngx::finalizeTextures(s32 a0, s32 a1, s32 a2, s32 a3)
+func 00103A3C void nngx::finalizeBuffers()
+func 00106030 void nngx::detachImage(nngx::TextureImage* image)
+func 00106108 void nngx::freeImage(s32 usage, nngx::TextureImage* image)
+func 001061F0 void nngx::freeBuffer(nngx::Buffer* buffer)
+func 001060C0 void nngxSetDisplayMode(s32 mode)
+func 00102C10 void nn::applet::markAsEnabled()
+func 00103CBC s32 getStringLength(const char* text)
+func 00103BF0 void nn::os::copyThreadParameter(const s32* in, s32* out)
+func 00103C00 void nn::os::invokeThreadFunction(s32 function, s32* parameter)
+func 00103C0C void nn::os::destroyThreadParameter()
+func 001062E0 void nn::os::copyThreadParameter(const s32* in, s32* out)
+func 001062F0 void nn::os::invokeThreadFunction(s32 function, s32* parameter)
+func 001062FC void nn::os::destroyThreadParameter()
+func 001023E4 void nn::os::invokeThreadFunction(s32 function)
+func 001041E4 s32 nn::os::initializeThreadLibrary()
+func 003D308C void nn::fnd::ExpHeap::finalize()
+func 003D0FE8 void nn::cec::finalizeHeap(s32 a0, u8 a1)
+func 00103220 sead::FrameworkRunArg::FrameworkRunArg()
+func 00105C38 sead::HeapPolicy::HeapPolicy()
+func 001031B4 sead::TaskCreateArg::TaskCreateArg(const sead::TaskClassId* classId)
+func 0049FA78 sead::TaskCreateArg::TaskCreateArg()
+func 0049F7B8 sead::TaskCreateArg::TaskCreateArg(const sead::TaskClassId* classId, sead::FaderTaskBase* fader)
+func 00103C10 void createTaskRoot(sead::TaskConstructArg* arg)
+func 001064D0 void GameAudio3DMgr::attachEngine()
+func 00103230 static void SoundMgr::createInstance(sead::Heap* heap)
+func 001066DC ResourceLevel::ResourceLevel()
+func 00103198 void C_006E0850::setStereoDisplay(bool isStereo)
+func 00105C5C void sead::initializeFramework(sead::SystemInitializeArg* arg)
+func 00105C60 void sead::initializeFrameworkCore(sead::SystemInitializeArg* arg)
+func 00103210 sead::SystemInitializeArg::SystemInitializeArg()
+var 007149A8 s32 sFsSession
+var 0071498C s32 sFsUserSession
+var 00714A30 s32 sDeviceMemoryAddress
+var 00714A34 s32 sDeviceMemorySize
+var 0071611C nn::os::AutoStackManager* sAutoStackManager
+var 007158B4 s32 sCfgUserCount
+var 007158B0 bool sIsCfgUserOpen
+var 00716798 s32 sCfgSession
+var 00716794 s32 sCfgSystemCount
+var 00716790 bool sIsCfgSystemOpen
+var 0072581C s32 sCfgSystemSession
+var 0071678C s32 sCfgInitCount
+var 00725818 s32 sCfgInitSession
+var 0079CCA8 nn::err::FatalErrorInfo sFatalErrorInfo
+var 00714960 s32 sErrSession
+var 0079CD28 nn::os::CriticalSection sErrLock
+var 007149D0 bool sIsHidInitialized
+var 00715968 s32 sHidSession
+var 007A0454 nn::os::CriticalSection sNdmLock
+var 00715980 s32 sNdmUserCount
+var 00722AB8 s32 sNdmSession
+var 007A3330 nn::os::CriticalSection sSrvLock
+var 00716178 s32 sSrvUserCount
+var 0071618C s32 sSrvSession
+var 007A333C nn::os::CriticalSection sSrvHandlerLock
+var 00714888 bool sIsSleepEnabled
+var 00714870 s32 sAppletAttribute
+var 0071483A bool sIsAppletInitialized
+var 0071486C s32 sAppletId
+var 00715878 s32 sAptSession
+var 00715830 s32 sAppletLock
+var 00715860 s32 sAppletStartParamSize
+var 0071585C s32 sAppletStartSenderId
+var 00715919 bool sIsVramShared
+var 00715918 bool sIsGspInitialized
+var 00715928 s32 sGspSession
+var 007A042C nn::os::CriticalSection sGspLock
+var 00715898 nn::fnd::IAllocator* sCecAllocator
+var 00716788 s32 sCecSystemSession
+var 00716784 s32 sCecSession
+var 00714928 bool sIsCecInitialized
+var 00714929 bool sIsCecNdmInitialized
+var 0071492A bool sIsCecDaemonSuspended
+var 00714930 bool sIsCecBoxOpen
+var 00714931 bool sIsCecDaemonStopped
+var 00714932 bool sIsCecEulaChecked
+var 00714933 bool sIsCecInboxAllocated
+var 00714934 bool sIsCecOutboxAllocated
+var 0079CC74 nn::os::CriticalSection sCecDaemonLock
+var 0079CC80 nn::os::CriticalSection sCecBoxLock
+var 0079CC8C nn::os::CriticalSection sCecBufferLock
+var 0070BB50 GfxMemoryMgr* sGfxMemoryMgr
+var 0070BB54 sead::IDisposer* sGfxMemoryMgrDisposer
+var 0079CAC0 s32 sNngxTopScreenWidth
+var 007A02D0 nn::fnd::ExpHeap sCecHeap
+var 00715894 bool sIsCecHeapInitialized
+var 00711F54 sead::IDisposer* sSoundMgrDisposer
+local 003CECD4 fileSize=bb4 readSize=bb0 header=ba8 result=a,1.0.r4 allocateResult2=86,0.6.r0 allocateResult=95,0.3.r0 readResult=a1,0.12.r0 buffer=a1,0.14.r8 inboxSize=3f,0.2.k-192 outboxSize=75,0.2.k-192 infoSize=b6,0.4.r2 headerAddress=c4,0.1.r9 inboxBuffer=4a,0.2.r0 outboxBuffer=80,0.2.r0 outboxReadSize=b0,0.0.r0
+local 003CF0F4 readSize=b18 titleId=0,0.0.r12 outboxResult=24,0.2.r0 result=19,0.2.r0
+local 003CF2E8 isReplaced=0,0.7.r9 result=0,0.10.r1 isIdEmpty=3b,0.8.r0 boxSizeMax=79,0.0.r8 bufferAddress=ec,0.1.r1 oldMessage=9d,0.3.r0 messageSize2=ec,0.0.r2 limits=88,1.1.r8 limits2=74,1.1.r8 boxSize=79,0.0.r10 messageNumMax=79,0.0.r11 buffer=cd,0.2.r0 writeResult=ec,0.15.r11 infoResult=ff,0.3.r6 newMessageNum=127,0.7.r1 messageNumAddress=127,0.8.r0 existingIndex=61,0.0.r0 isIdEmpty2=d3,0.11.r0 isIdEmpty3=147,0.1.r0 index=96,0.3.r0 errorResult=65,0.7.r0 dataResult=159,0.8.r0
+local 003CF8CC outboxResult=45,0.9.r0 messageSize=c,0.3.r10 outboxIndex=39,0.0.r0 boxSize=71,0.1.r3 messageHeader=3e,0.3.r0 messageNum=71,0.1.r8 boxSizeMax=71,0.1.r2 inboxIndex=14,0.0.r0 inboxResult=1e,0.9.r0 result=65,0.6.r6 infoResult=65,0.3.r0 infoResult2=99,0.3.r0 isOutboxInfo=2d,0.2.r1
+local 003CFBC0 isOutbox=ba0 metaInfo=b98 dateTime=b30 metaResult=0,0.14.r0 inboxResult=33,0.11.r0 outboxResult=4e,0.5.r0 result=33,0.12.r7
+local 003D0040 fileSize=b2c readSize=b28 openResult=6,0.10.r0 buffer=2b,0.3.r6 messageId=82,0.1.r7
+local 003D029C result=c,1.0.r0 metaResult=8e,0.30.r0 listResult=c4,0.1.r0 createResult=8e,0.31.r5 titleResult=dd,1.0.r0 iconResult=f7,0.3.r0 dateTime=b40 dateTime2=b50 inboxSize=b44 outboxSize=b48
+local 003D077C readSize=b8c metaInfo=b88 result=13,1.0.r0 boxNum=0,0.3.r0 titleId=e,0.4.r7
+local 003D0988 readSize=b1c openSize=b18 readResult=0,0.15.r0 titleId=34,0.2.r0 openResult=34,0.10.r0 writeResult=41,0.1.r0
+local 003D0BA4 isSet=b18 result=0,0.10.r0
+local 003CE91C event=b28 state=b24 result=b,1.0.r6 suspendResult=16,0.1.r0 eventHandle=39,0.1.r4 tryCount=39,0.0.r8 waitResult=4c,0.3.r0 retryDescription=53,0.0.F0 description=53,0.0.F1 handle=5f,0.0.r0 closeResult=60,1.0.r0
+local 003CEAF8 result=0,0.0.r4 resumeResult=20,0.1.r0 isBusy=12,0.0.r0
+local 003CEBE4 result=0,0.0.r4 suspendResult=a,0.4.r0
+local 003D1048 text=b10 character=0,0.8.r2 address=0,0.12.r1 titleId=0,0.14.r0 character2=11,0.0.r2 digit=15,1.0.r2 nextCharacter=1a,0.0.r2
+local 00563D24 headerId=b30 messageNum=4,1.0.r7 difference=15,0.6.r0 errorId=b28
+local 00563F64 eulaVersion=b18 readResult=17,0.0.r0 requiredVersion=25,0.3.r6 isInitialized=13,0.0.r0 result=0,0.8.r0 buffer=d,0.3.r4
+local 00564044 result=9,0.4.r0 tryCount=0,0.0.r4
+local 00563DE0 result=9,0.6.r0 tryCount=0,0.1.r4 sizeAndAddress=b2c
+local 003D1D58 messageId2=b30 messageId=b28 result=1a,0.4.r0 headerSize=21,0.1.r1 exHeaderSize=27,0.5.r3 currentId=b38
+local 003D1E48 result=17,0.0.r0 restSize=20,0.3.r6 exHeader=24,1.0.r5 exHeaderSize=2a,0.0.r2 paddedSize=2a,0.7.r0 newHeaderSize=41,0.1.r2 exHeaderSize2=47,0.5.r2
+local 003D0710 result=4,0.12.r6
+local 005641C4 position=0,0.7.r5 exHeader=d,0.1.r7
+local 003CEC70 result=a,0.0.r0 isFailed=f,0.1.r1
+local 003D0B10 result=0,0.19.r0 readSize=b14 boxTitleId=0,0.9.r0
+local 00563ED4 readSize=b14 result=3,0.19.r0
+local 003D1CE4 result=5,1.1.r1 countResult=11,1.0.r0 modeResult=0,0.2.r12 minCount=13,0.0.F1
+local 003D20D8 exHeader=8,0.3.r2
+local 003D2158 exHeader=11,0.2.r0
+local 00564148 exHeader=d,0.2.r12
+local 00563C54 self=0,0.1.r1 messageId=b18
+local 0056427C i=0,0.0.r1
+local 003CFDB4 programIdSize=b24
+local 00102130 name=b18 nameLow=c,0.2.r1 nameHigh=c,0.3.r0 mount=30,0.0.r14 mount2=36,0.0.r0 archive=36,0.2.r5 isKept=36,0.3.r2 character=11,0.0.r3 character2=22,0.0.r3
+local 001022A0 memorySize=b18 resourceLimit=b10 limitType=bc result=0,0.12.r0
+local 00102304 address=b18 result=11,0.0.r0
+local 00102820 message=b8 handler=17,1.0.r0 messageId=11,0.4.r1 waitResult=3,0.4.r0 result=b,0.1.r0
+local 0010293C result=3,0.2.r0 level=7,1.1.r2
+local 00102C40 event=b48 typeInfo=b38 stackBottom=b28 parameterResult=d,1.0.r0 notificationResult=23,1.0.r0 eventResult=3b,1.0.r0 oldParameterEvent=18,0.0.r0 oldNotificationEvent=2f,0.1.r0 threadResult=47,0.26.r0
+local 00102E14 result=0,0.6.r4
+local 00102E40 buffer=b30 result=0,0.2.r4 result2=a,0.4.r0 result3=1b,0.4.r0 state=49,0.9.r0
+local 001023F8 config=b10 initResult=5,0.1.r0 configResult=e,0.3.r0 isDebug=15,0.3.r0
+local 00102470 config=b10 initResult=5,0.1.r0 configResult=e,0.3.r0
+local 001025B0 sharedMemory=b28 padEvent=b24 touchEvent=b20 accelerometerEvent=b1c gyroscopeEvent=b18 debugPadEvent=b14 result=e,1.0.r0 srvResult=10,0.0.r0 serviceResult=15,0.6.r0 ipcResult=1e,0.8.r0
+local 00103128 result=b,0.7.r0 serviceName=b,0.0.r0
+local 001031B4 policiesEnd=0,0.7.r0
+local 00102794 result=8,0.7.r0
+local 00103294 attachment=14,0.0.r2
+local 001033DC binary=d,0.0.r3 label=17,0.0.r3 index=24,0.2.r6 shader=6e,0.0.r3 nextShader=66,0.1.r4 program=74,0.2.r5 nextProgram=79,0.1.r9 item=95,0.0.r4 nextItem=98,0.1.r6
+local 001036F4 texture=b,0.3.r6 data=7d,0.0.r3 next=11,0.1.r9 kind=15,0.0.r0 image=19,1.0.r4 face=2b,0.1.r7 face2=b2,0.1.r6 defaultData=c4,0.2.r3
+local 00103CBC length=0,0.0.r3
+local 00109904 size=a,0.0.r0
+local 00103D30 sizeA=0,0.11.r6 sizeB=0,0.14.r7 heapA=0,0.18.r5 heapB=31,0.3.r5 bankA=22,1.0.r1 bankB=44,1.0.r1
+local 001B7C24 address=0,0.3.r0 alignment=0,0.4.r7 alignment2=1c,0.1.r4
+local 00104248 handle=b28 autoStack=0,0.3.r6 threadParam=11,0.5.r2 svcPriority=20,1.0.r0 result=2b,0.5.r0 paramAddress=0,0.12.r7 copyParam=0,0.11.r2
+local 00104368 result=e,1.0.r0 serviceName=5,0.2.r7 srvResult=5,0.3.r0
+local 001044B0 result=14,1.2.r0 userResult=0,0.5.r0
+local 00104560 session=b20 result=c,0.2.r0
+local 0010467C start=0,0.3.r2 end=0,0.4.r3
+local 00106030 attachment=b,0.0.r12
+local 00106108 aim=17,0.1.r1
+local 001061F0 usage=0,0.5.r1 address=16,0.0.r3 area=1a,0.1.r0 aim=1a,0.2.r1 vramAddress=2b,0.0.r3
+local 001063C0 startA=10,0.3.r0 endA=17,0.1.r1 startB=26,0.3.r0 endB=2e,0.1.r1
+local 00104868 result=3,1.0.r0
+local 00104800 result=f,0.2.r5
+local 00105DBC renderer=0,0.2.r0 player=d,1.2.r0 systemArg=e,0.2.r0 resourceLoader=14,0.2.r0 fxMgr=1a,0.2.r0 audio3DMgr=20,0.2.r0 soundSourceMgr=26,0.2.r0 sndObjPool=2c,0.2.r0 soundStartQueue=38,0.2.r0 soundGroupMgr=3e,0.2.r0
+local 001064F8 engine=0,0.7.r0 defaultParam=e,0.2.r0 param2=20,0.2.r0 param3=2f,0.2.r0
+local 00106714 fx=0,0.27.r0 reverb=0,0.31.r0 reverbParam=25,0.2.r0 delay=2b,0.2.r0 delayParam=31,0.2.r0
+local 00103E9C isLockEnabled=b28 romDevice=0,0.77.r0 fileDevice=57,0.2.r0 vramHeapSet=6a,1.0.r0 self=0,0.6.r0
+local 0049B798 flags=10,0.0.r5
+local 0049B968 flags=10,0.0.r5
+local 0049B9D0 flags=10,0.0.r5
+local 0049AE90 methodTreeMgr=0,0.2.r0
+local 00103C10 task=0,0.6.r0
+local 001020F0 result=0,0.6.r0
+local 001029DC result=0,0.7.r0
+local 00102FB4 result=0,0.10.r0
+local 00103004 result=0,0.10.r0
+local 00103060 result=0,0.15.r0
+local 001030B4 result=0,0.9.r0
+local 001030F0 result=0,0.7.r0
+local 00103C68 result=0,0.1.r0
+local 00103C80 result=0,0.3.r0
+local 00103CA4 result=0,0.1.r0
+local 0010412C result=0,0.8.r0
+local 00104710 result=0,0.11.r0
+local 0010478C result=0,0.7.r0
+local 00115ED4 result=0,0.0.r0
+local 003D10C4 result=10,1.0.r0
+local 003D1168 result=10,1.0.r0
+local 003D11D0 result=c,1.0.r0
+local 003D12B8 result=10,1.0.r0
+local 003D135C result=0,0.24.r0 box=b1c
+local 003D13DC result=0,0.7.r0
+local 003D1418 result=0,0.20.r0
+local 003D1488 result=0,0.18.r0
+local 003D14E0 result=0,0.27.r0 box=b1c
+local 003D1560 result=0,0.7.r0
+local 003D159C result=0,0.13.r0
+local 003D15EC result=0,0.7.r0
+local 003D1624 result=0,0.7.r0
+local 003D165C result=0,0.18.r0
+local 003D16B8 result=0,0.14.r0
+local 003D1700 result=0,0.19.r0
+local 003D1810 result=0,0.24.r0 box=b1c
+local 003D1890 result=0,0.7.r0
+local 003D18CC result=0,0.20.r0
+local 003D193C result=0,0.18.r0
+local 003D1994 result=0,0.27.r0 box=b1c
+local 003D1A14 result=0,0.7.r0
+local 003D1A50 result=0,0.13.r0
+local 003D1AA0 result=0,0.7.r0
+local 003D1AD8 result=0,0.7.r0
+local 003D1B10 result=0,0.18.r0
+local 003D1B6C result=0,0.14.r0
+local 003D1BB4 result=0,0.19.r0
+local 003D1C10 result=c,1.0.r0
+local 003D1C98 result=c,1.0.r0
+local 003D56B8 result=0,0.7.r0
+local 00563E58 result=a,0.5.r0
+local 001047C8 result=0,0.7.r0
+local 0010489C result=0,0.8.r0
+local 001048D8 result=0,0.7.r0
+local 001058EC result=0,0.9.r0
+local 00105928 result=0,0.8.r0
+local 00106358 result=0,0.1.r0
+local 00106370 result=0,0.1.r0
+local 00106394 result=0,0.0.r0
+local 0010639C result=0,0.3.r0
+local 003CF1FC result=c,0.8.r0 readResult=2c,0.5.r0
+local 00103230 soundMgr=d,0.11.r0
+local 001078C0 buffer=0,0.57.r0 offset=37,0.1.r1 end=6a,0.5.r7
+local 00107AF8 buffer=0,0.27.r0 offset=1c,0.1.r1 end=50,0.5.r7
+local 005640C4 result=0,0.10.r0
+local 00102AB8 firstCallback=0,0.1.r1 secondCallback=6,0.0.r1
+local 0049AD90 isRunning=b10 runningNow=f,1.0.r0 nextIndex=10,0.4.r0 wrapNum=10,0.6.r1 displayBuffers=10,0.11.r5

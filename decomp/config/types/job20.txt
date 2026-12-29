@@ -1,0 +1,604 @@
+class 006F1080 SRCJudge
+class 006F25B4 SRCMainSystemBase
+class 006F18BC SRCResult
+class 006F3594 SRCStart
+class 006F36CC SRCTimeUp
+class 006F1E64 TimeUp
+class 006F3CF8 SRCResultTimeUp
+class 006F3738 SRCRecordListWindow
+class 006F2CB4 SRCSettingTop
+class 006F2C50 SRCSettingBottom
+class 006F1EE4 SRCSignBoard
+class 006F3668 SRCShadowLinkInfo
+class 006F1690 MainSystemBase
+class 006F16F4 MainGameScene
+class 006F1A4C FieldMap
+class 006F2618 DungeonMap
+class 006F0FB8 CollectMenu
+class 006F252C CollectContents
+class 006F2570 CollectIcon
+class 006F101C CollectTutorial
+class 006F1CE0 SelectFrame
+class 006F2E50 ItemSelectBalloon
+class 006F1FB0 LinkChecker
+class 006F3AA8 DestinationIcon
+class 006F1F48 RaceGoalIcon
+class 006F2D7C PinMenuWindow
+class 006F1A90 Pin
+class 006F399C AreaMapArrow
+class 006F31B0 FloorNumber
+class 006F15C8 DungeonName
+class 006F2D18 DemoAButton
+class 006F3DC0 DemoSkipButton
+class 006F37E0 AnalogTimer
+class 006F2728 GameOver
+class 006F1858 PauseWindow
+class 006F2854 SelectPowerUp
+class 006F27F0 Stadium
+class 006F3C34 GiriGiriResult
+class 006F3A00 DigitalTimer
+class 006F1500 WarpChoices
+class 006F1E00 SelectWarpPoint
+class 006C7D1C WidgetGroup
+class 006DAB00 SharedWindowSlot
+class 006E3268 SharedMessageSlot
+class 006F3FA8 BottomScreen
+class 006F149C MaskKinstaButton
+class 006F24C8 Wipe
+class 006F1920 GuideWindow
+class 006F1AF4 MiniGameText
+class 006F278C StadiumBottom
+class 006F1D58 SellKimo
+class 006DDE80 ShadowLinkBattle
+class 006E1670 ShadowLinkResultEvent
+class 006E119C ShadowLinkResultCamera
+class 006E34A8 ShadowLinkMedals
+class 006F7B18 ShadowLinkBattleDelegate
+class 006F4A88 ShadowLinkResultActionDelegate
+class 006F4E00 ShadowLinkResultBranchDelegate
+class S_001BAD4C CourseInfo
+class S_001BB924 MapIconBuffer
+class S_00687F18 sead::StrTreeMap
+class S_00687F18_ sead::StrTreeMapNode
+class S_00688160_ sead::StrTreeMapDelegate
+class S_002E011C MassRemovedFlags
+class 006DC704 MessageFlowMgr
+class 006D6B1C TaskScene
+same S_00438580 SRCJudge
+same S_0044399C SRCResult
+same S_005742C4 SRCResult
+same S_0047DD30 SRCStart
+same S_00453950 SRCTimeUp
+same S_00484648 SRCResultTimeUp
+same S_0047F234 SRCRecordListWindow
+same S_0046FFCC SRCSettingTop
+same S_0014D134_18 SRCSettingBottom
+same S_00453C78 SRCSignBoard
+same S_004458B4 FieldMap
+same S_00464DC4 DungeonMap
+same S_00463E98 CollectIcon
+same S_00438078 CollectTutorial
+same S_00455054 LinkChecker
+same S_0047412C FloorNumber
+same S_0043B614 DungeonName
+same S_00485748 DemoSkipButton
+same S_0046B55C GameOver
+same S_0043BFD4 MainSystemBase
+same S_0043C4FC MainSystemBase
+same S_00476C08 ItemMenu
+same S_002E21A4 ShadowLinkBattle
+same S_002E2074 ShadowLinkBattle
+same S_00351D40 ShadowLinkMedals
+same S_00554EB0 ShadowLinkMedals
+same S_0032871C ShadowLinkResultEvent
+same S_00550428 ShadowLinkResultEvent
+same S_0032FDA0 ShadowLinkResultEvent
+same S_00328724 ShadowLinkResultCamera
+same S_00328624 ShadowLinkResultCamera
+same S_00328634 ShadowLinkResultCamera
+same S_0054F4E0 ShadowLinkResultCamera
+same S_002B90A4 EnemyShadowLink
+same S_002B86E4 EnemyShadowLink
+same S_001BAAF4 CourseInfo
+same S_001BAC90 CourseInfo
+same S_001BBF24 CourseInfo
+same S_001BAD00 CourseInfo
+same S_001BB754 CourseInfo
+same S_004AB7F0 MapMgr
+same S_004AB6A8_ MapMgr
+same S_004AD590 MapMgr
+same S_006880E4_ sead::StrTreeMapDelegate
+same S_00688160 sead::StrTreeMapNode
+same S_006880E4 sead::StrTreeMapNode
+same S_001BBF24_F0 sead::StrTreeMapNode
+same S_001BAAF4_F0 sead::StrTreeMapNode
+same S_00272128 SceneEnv
+same S_00272128_ SceneEnv
+same S_0028F7C8 PlayerStateMgr
+same S_003619F4 PlayerColliders
+same S_003521A8 EventPlayer
+same S_002CB0C0 MessageFlowMgr
+same S_002CB118 MessageFlowMgr
+same S_003F8674 nw::eft::Resource
+same S_001DBD5C PlayerObject
+enum Minigame/ShadowLinkBattleState u8 { cShadowLinkBattleState_None = 0, cShadowLinkBattleState_Fight = 1, cShadowLinkBattleState_TimeUp = 2, cShadowLinkBattleState_Win = 3, cShadowLinkBattleState_Lose = 4, cShadowLinkBattleState_Draw = 5, cShadowLinkBattleState_End = 6 }
+enum Minigame/ShadowLinkResultStep u8 { cShadowLinkResultStep_None = 0, cShadowLinkResultStep_Camera = 1, cShadowLinkResultStep_TimeUp = 2, cShadowLinkResultStep_Wait = 3, cShadowLinkResultStep_Rupees = 4, cShadowLinkResultStep_Medals = 5, cShadowLinkResultStep_End = 6 }
+enum Minigame/ShadowLinkBattleResult s32 { cShadowLinkBattleResult_Win = 0, cShadowLinkBattleResult_Draw = 1, cShadowLinkBattleResult_Lose = 2 }
+enum Menu/CollectLoadState s32 { cCollectLoadState_None = 0, cCollectLoadState_Loading = 1, cCollectLoadState_Ready = 2 }
+size MenuMgr 344
+size CourseInfo 16C
+size MassRemovedFlags C
+file C_006C7C44 Scene/TaskCourse
+file C_006C7D1C Layout/WidgetGroup
+file C_006F252C Menu/CollectContents
+file C_006DDE80 Minigame/ShadowLinkBattle
+file C_006E1670 Minigame/ShadowLinkResultEvent
+file F_0014D244 Menu/ShadowLinkMenuStage
+file F_0014B188 Scene/TaskRenderScene
+file C_006D6B1C Scene/TaskScene
+note SharedWindowSlot Place for windows that share one heap: only one of them is there at a time.
+note SharedMessageSlot The place for message windows, with what the last message left for the next.
+note ShadowLinkBattle The battle against a shadow Link met over StreetPass: three minutes, the winner by hearts lost if time runs out.
+note ShadowLinkResultEvent What follows the battle: the camera on the loser, the result, the rupees and the new medals.
+note ShadowLinkResultCamera Keeps the shadow Link in view after the battle, or goes back to the player after a second.
+note ShadowLinkMedals Which of the 50 medals the player has earned in this battle.
+note sead::StrTreeMap A red-black tree by name: every node has a copy of its key.
+note CourseInfo What MapMgr knows of one course: its stages, floors, Maiamai, map icons and flags.
+note MassRemovedFlags Which units of the mass actors are gone, for each stage or floor of the course.
+note MessageFlowMgr Has the heap that flowcharts are made in, and the flowchart that is playing.
+note TaskScene What the tasks of all scenes have in common.
+note WidgetGroup A widget with widgets of its own: they are in the window only while the group is shown.
+note CollectContents The collection of the lower screen: 26 things, from the sword to the paintings of the sages, that tell about themselves when touched.
+note CollectIcon One of the things in the collection.
+note 002E21DC Ends the battle when the time is up or somebody has no hearts left, and notes what counts for the medals.
+note 002E213C Whoever lost less wins.
+note 00351D40 A lost battle earns nothing and ends the streak; a draw earns nothing.
+note 0032FDA8 Starts the event unless one of a higher priority runs.
+note 004262AC Whether the player has it: by the levels of the items, or by the event flags of the monster parts and the sages.
+note 004265BC The frame of the icon animation, which depends on the item's level.
+note 004639BC Runs in the thread that loads the layout, so that the game goes on meanwhile.
+note 0046308C Shows what the player has and writes the numbers under rupees, Maiamai, monster parts and ore.
+note 001BAD4C Loads the course's .byaml file: floors, offsets of the stages, clips, Maiamai and the icons of both worlds.
+note 001BB788 Counts the Maiamai that are not found yet, for each area.
+note 0052A0A0 The place of a stage in its course; zero if it has none.
+note 0016A910 Waits for new lights.
+note 00271AB8 Puts the lights of the current environments together.
+note 001BB724 A flag that is written to the save file.
+note 001BB8F4 A flag that lasts until the course is left.
+note 001BB754 A flag that belongs to the current stage.
+note 001E06D0 Kind 0 comes from the region's folder, 1 and 3 from the language's, 2 and 4 from Archive; 3 may be missing, 4 gets a heap of its own.
+note 0014CEA4 Everything is calculated and drawn again.
+note 0025D9A0 Also gives back what the scene's heap has left over.
+note 00687F18 Puts a node into the tree and returns the new root of the part below.
+note 00297610 The value to go back to stays as it was, so that restoreAfterMenu can set it again.
+field SharedWindowSlot 8 sead::Heap* mHeap
+field SharedWindowSlot C LayoutWindow* mWindow
+field SharedWindowSlot 10 s16 mIndex
+field SharedWindowSlot 14 s32 mEntryNum
+field SharedWindowSlot 18 void* mEntries
+field MenuMgr 14 SharedMessageSlot mMessageSlot
+field MenuMgr 48 SharedWindowSlot mBottomSlot
+field MenuMgr 64 SharedWindowSlot mTopSlot
+field MenuMgr 80 MainSystemBase* mMainSystemBase
+field MenuMgr 84 C_006F1564* unk84
+field MenuMgr 88 C_006F3FA8* mBottomScreen
+field MenuMgr 8C DemoSkipButton* mDemoSkipButton
+field MenuMgr 90 AreaMapArrow* mAreaMapArrows[4]
+field MenuMgr A0 PinMenuWindow* mPinMenuWindow
+field MenuMgr A4 Pin* mPins[3]
+field MenuMgr B0 LinkChecker* mLinkChecker
+field MenuMgr B4 DestinationIcon* mDestinationIcons[8]
+field MenuMgr D4 RaceGoalIcon* mRaceGoalIcon
+field MenuMgr D8 SelectFrame* mSelectFrame
+field MenuMgr DC ItemSelectBalloon* mItemSelectBalloon
+field MenuMgr E0 C_006F149C* mMaskKinstaButton
+field MenuMgr E4 MainGameScene* mMainGameScene
+field MenuMgr E8 ItemShortCut* mItemShortCut
+field MenuMgr EC PauseWindow* mPauseWindow
+field MenuMgr F0 GameOver* mGameOver
+field MenuMgr F4 C_006F24C8* mWipe
+field MenuMgr F8 C_006F1920* mGuideWindow
+field MenuMgr FC FloorNumber* mFloorNumber
+field MenuMgr 100 DungeonName* mDungeonName
+field MenuMgr 104 DemoAButton* mDemoAButton
+field MenuMgr 108 SelectPowerUp* mSelectPowerUp
+field MenuMgr 10C AnalogTimer* mAnalogTimer
+field MenuMgr 110 C_006F1AF4* mMiniGameText
+field MenuMgr 114 Stadium* mStadium
+field MenuMgr 118 C_006F278C* mStadiumBottom
+field MenuMgr 11C GiriGiriResult* mGiriGiriResult
+field MenuMgr 120 DigitalTimer* mDigitalTimer
+field MenuMgr 124 C_006F1D58* mSellKimo
+field MenuMgr 12C ShadowLinkMenu* mShadowLinkMenu
+field ShadowLinkMenu 10 bool mNeedsSetting
+field ShadowLinkMenu 11 bool mNeedsSignBoard
+field ShadowLinkMenu 12 bool mNeedsShadowLinkInfo
+field ShadowLinkMenu 14 SRCSettingTop* mSettingTop
+field ShadowLinkMenu 18 SRCSettingBottom* mSettingBottom
+field ShadowLinkMenu 1C SRCJudge* mJudge
+field ShadowLinkMenu 20 SRCMainSystemBase* mMainSystemBase
+field ShadowLinkMenu 24 SRCStart* mStart
+field ShadowLinkMenu 28 SRCSignBoard* mSignBoard
+field ShadowLinkMenu 2C SRCShadowLinkInfo* mShadowLinkInfo
+field ShadowLinkMenu 30 SRCRecordListWindow* mRecordList
+field ShadowLinkMenu 34 SRCResult* mResult
+field ShadowLinkMenu 38 SRCMedalWindow* mMedalWindow
+field ShadowLinkMenu 3C SRCTimeUp* mTimeUp
+field ShadowLinkMenu 40 C_006F1BC0* unk40
+field ShadowLinkMenu 44 SRCResultTimeUp* mResultTimeUp
+field ShadowLinkBattleDelegate 4 ShadowLinkBattle* mObject
+field ShadowLinkBattleDelegate 8 s32 mFunction
+field ShadowLinkBattleDelegate C s32 mAdjust
+field ShadowLinkResultActionDelegate 4 ShadowLinkResultEvent* mObject
+field ShadowLinkResultActionDelegate 8 s32 mFunction
+field ShadowLinkResultActionDelegate C s32 mAdjust
+field ShadowLinkResultBranchDelegate 4 ShadowLinkResultEvent* mObject
+field ShadowLinkResultBranchDelegate 8 s32 mFunction
+field ShadowLinkResultBranchDelegate C s32 mAdjust
+field ShadowLinkBattle 10 s32 mReward
+field ShadowLinkBattle 14 ShadowLinkBattleState mState
+field ShadowLinkBattle 18 s32 mStateFrame
+field ShadowLinkBattle 1C s32 mTimeLeft
+field ShadowLinkBattle 20 bool mNeedsBgm
+field ShadowLinkBattle 21 bool mNeedsResultEvent
+field ShadowLinkBattle 22 bool mIsFinished
+field ShadowLinkBattle 23 bool mIsPlayerDead
+field ShadowLinkBattle 24 bool mIsShadowLinkDead
+field ShadowLinkBattle 25 bool mIsTimeUp
+field ShadowLinkBattle 28 sead::Vector3f mStartPosition
+field ShadowLinkBattle 34 s32 mPlayerDamage
+field ShadowLinkBattle 38 s32 mShadowLinkDamage
+field ShadowLinkBattle 78 s32 mShadowLinkId
+field ShadowLinkBattle 7C ShadowLinkMedals* mMedals
+field ShadowLinkBattle 80 ShadowLinkResultEvent* mResultEvent
+field ShadowLinkMedals 10 u32* mMedals
+field ShadowLinkMedals 14 s32 mWinNum
+field ShadowLinkMedals 18 s32 mWinStreak
+field ShadowLinkMedals 1C u32 mNewMedals[2]
+field ShadowLinkMedals 24 u32 mConditions[2]
+field ShadowLinkResultEvent 2CC ShadowLinkResultActionDelegate mActionDelegate
+field ShadowLinkResultEvent 2DC ShadowLinkResultBranchDelegate mBranchDelegate
+field ShadowLinkResultEvent 2EC ShadowLinkBattle* mBattle
+field ShadowLinkResultEvent 2F0 ShadowLinkResultCamera* mCamera
+field ShadowLinkResultEvent 2F4 ShadowLinkResultStep mStep
+field ShadowLinkResultEvent 2F8 s32 mStepFrame
+field ShadowLinkResultEvent 2FC s32 mReward
+field ShadowLinkResultEvent 300 bool mIsRewardGiven
+field ShadowLinkResultEvent 301 bool mIsTimeUp
+field ShadowLinkResultEvent 304 u32* mNewMedals
+field ShadowLinkResultCamera 10 ShadowLinkResultEvent* mEvent
+field ShadowLinkResultCamera 14 u8 mState
+field ShadowLinkResultCamera 18 s32 mFrame
+field ShadowLinkResultCamera 1C sead::Vector3f mShadowLinkPosition
+field ShadowLinkResultCamera 28 s32 mReturnTimer
+field ShadowLinkResultCamera 2C bool mHasReturned
+field ShadowLinkResultCamera 30 CameraRequest mRequest
+field sead::StrTreeMap 0 sead::StrTreeMapNode* mRoot
+field sead::StrTreeMap 4 sead::StrTreeMapNode* mFreeNodes
+field sead::StrTreeMap 8 void* mWork
+field sead::StrTreeMap C s32 mSize
+field sead::StrTreeMap 10 s32 mCapacity
+field sead::StrTreeMapNode 4 sead::StrTreeMapNode* mLeft
+field sead::StrTreeMapNode 8 sead::StrTreeMapNode* mRight
+field sead::StrTreeMapNode 10 sead::SafeString mKey
+field sead::StrTreeMapDelegate 4 sead::StrTreeMap* mObject
+field sead::StrTreeMapDelegate 8 s32 mFunction
+field sead::StrTreeMapDelegate C s32 mAdjust
+field MapIconBuffer 0 s32 mNum
+field MapIconBuffer 4 void* mIcons
+field StageInfo 14 sead::SafeString unk14
+field StageInfo 1C u32 mFlags
+field CourseInfo 0 s32 mStageNum
+field CourseInfo 4 s16 mBottomFloor
+field CourseInfo 6 s16 mTopFloor
+field CourseInfo A s16 mHiddenFloor
+field CourseInfo C s16 mHiddenFloorFlag
+field CourseInfo 10 StageInfo* mStageInfo
+field CourseInfo 14 s32 mAreaNum
+field CourseInfo 18 s32* mKinStaNums
+field CourseInfo 1C u16 mKinStaAreas[100]
+field CourseInfo E8 s32 mStageInfoNum
+field CourseInfo EC StageInfo* mStageInfos
+field CourseInfo F0 sead::StrTreeMap mStageOffsets
+field CourseInfo 104 MapIconBuffer mIcons
+field CourseInfo 10C MapIconBuffer mOtherWorldIcons
+field CourseInfo 114 s32 mClipNum
+field CourseInfo 118 void* mClips
+field CourseInfo 11C u32 mSavedFlags[8]
+field CourseInfo 13C u32 mCourseFlags[8]
+field CourseInfo 15C u32 mKinStaFlags[4]
+field MapMgr 40 CourseInfo* mCourseInfo
+field MapMgr 44 CourseInfo mCourseInfos[64]
+field MapMgr 5B44 sead::Vector3f mStageOffset
+field MapMgr 5B50 s32 mStage
+field MapMgr 5B54 StageInfo mStageInfo
+field MapMgr 769C s32 mRemovedFlagsNum
+field MapMgr 76A0 void* mRemovedFlags
+field MapMgr 76A4 u32 mMapFlags[2]
+field MapMgr 76AC s32 mMassFlagsNum
+field MapMgr 76B0 s32 mMassFlagsNumMax
+field MassRemovedFlags 4 s32 mStageNum
+field MassRemovedFlags 8 void* mStageFlags
+field MapMgr 76B4 MassRemovedFlags** mMassFlags
+field MessageFlowMgr 10 sead::Heap* mHeap
+field MessageFlowMgr 14 FlowPlayer* mPlayer
+field MessageMgr 64 MessageFlowMgr* mFlowMgr
+field Widget 10 LayoutWindow* mWindow
+field WidgetGroup 38 sead::PtrArray<LayoutWidget> mWidgets
+field WidgetGroup 44 void* mWidgetBuffer[32]
+field WidgetGroup C4 bool mIsAdded
+field CollectContents C8 CollectIcon* mIcons[26]
+field CollectContents 130 s32 mSelected
+field CollectContents 134 BackgroundThread* mLoadThread
+field CollectContents 148 sead::Heap* mHeap
+field CollectContents 14C CollectLoadState mLoadState
+field CollectIcon 20 LayoutAnim mTouchAnim
+field CollectIcon 2C LayoutAnim mDecideAnim
+field CollectIcon 38 LayoutAnim mReleaseAnim
+field CollectIcon 44 LayoutAnim mIconAnim
+field CollectIcon 50 s32 mItem
+field CollectIcon 54 bool mIsTouched
+field CollectIcon 55 bool mIsSelected
+field SoundSource 4B bool mIsSEBlocked
+field SoundSourceMgr 5C Fader mFilterFader
+field SoundSourceMgr 8C f32 mFilter
+field MainSystemBase 148 InOutWidget* mContents
+field MainSystemBase 150 DungeonMap* mDungeonMap
+field MainSystemBase 154 FieldMap* mFieldMap
+field MainSystemBase 158 ItemMenu* mItemMenu
+field MainSystemBase 15C MapSlits* mMapSlits
+field MainSystemBase 160 sead::Vector3f mPlayerPosition
+field MessageMgr 4C sead::StrTreeMap mCourseMessageFiles
+slot SharedWindowSlot 08 LayoutWindow* create(s16 index)
+slot TaskScene 5C void prepareScene()
+slot TaskScene 60 void enterScene()
+slot TaskScene 64 void calcScene()
+slot TaskScene 68 void exitScene()
+func 0051C900 void MenuMgr::exitStage()
+func 00518F7C void MenuMgr::hideSelectFrame()
+func 00519098 void MenuMgr::showSelectFrame()
+func 0051A960 void MenuMgr::setSelectFrame(nw::lyt::Pane* pane)
+func 0051ABE4 void MenuMgr::showCollectTutorial(s32 item, bool isTouched)
+func 0051AD10 void MenuMgr::hideCollectTutorial()
+func 0058D768 bool MenuMgr::isSelectFrameShown()
+func 0014D134 void ShadowLinkMenu::exitCourse()
+func 0014D328 void ShadowLinkMenu::prepareCourse()
+func 0014D244 void ShadowLinkMenu::prepareStage()
+func 0014D1C0 void ShadowLinkMenu::showCountdown(s16 index)
+func 0014D1EC void ShadowLinkMenu::hideCountdown()
+func 0014D218 void ShadowLinkMenu::showResult(s32 rupees, bool isClosing)
+func 0014D550 void ShadowLinkMenu::showMedals(u32* newMedals)
+func 0014D5E8 void ShadowLinkMenu::showWin()
+func 0014D644 void ShadowLinkMenu::showDraw(bool isTimeUp)
+func 0014D668 void ShadowLinkMenu::showLose(bool isTimeUp)
+func 0014D68C void ShadowLinkMenu::showResultTimeUp(bool isShadowLink)
+func 00520DF0 bool ShadowLinkMenu::isResultDone()
+func 00520E08 bool ShadowLinkMenu::isMedalsDone()
+func 00520EAC bool ShadowLinkMenu::isResultTimeUpDone()
+func 00438580 void SRCJudge::show(s16 kind, s32 position)
+func 0044399C void SRCResult::show(s32 rupees, bool isClosing)
+func 005742C4 bool SRCResult::isDone()
+func 0047EFA8 void SRCTimeUp::show(s16 index)
+func 00453950 void TimeUp::show(s16 index)
+func 002E1CA4 void ShadowLinkBattle::changeState(ShadowLinkBattleState state)
+func 002E2074 void ShadowLinkBattle::setMedalCondition(s32 medal)
+func 002E20A0 void ShadowLinkBattle::onEventCalc()
+func 002E213C s32 ShadowLinkBattle::judgeTimeUp()
+func 002E2188 void ShadowLinkBattle::startFight(s32 shadowLinkId)
+func 002E21A4 void ShadowLinkBattle::onShadowLinkDead()
+func 002E21C0 void ShadowLinkBattle::refreshShadowLinkItems()
+func 002E21DC void ShadowLinkBattle::update()
+func 002E26E8 ShadowLinkBattle::ShadowLinkBattle(ShadowLinkMgr* mgr, u32* medals, s32 winNum, s32 winStreak, s32 reward)
+func 005486C4 EnemyShadowLink* ShadowLinkBattle::getShadowLink()
+func 005845D8 EnemyShadowLink* ShadowLinkMgr::getShadowLink()
+func 00351D40 void ShadowLinkMedals::update()
+func 00351F6C ShadowLinkMedals::ShadowLinkMedals(ShadowLinkBattle* battle, u32* medals, s32 winNum, s32 winStreak)
+func 00554EB0 void ShadowLinkMedals::store(u32* medals, s32* winNum, s32* winStreak)
+func 00554EA8 void ShadowLinkBattle::storeState(u32* medals, s32* winNum, s32* winStreak)
+func 0032871C void ShadowLinkResultEvent::startCameraReturn()
+func 00328730 void ShadowLinkResultEvent::updateCamera()
+func 0032FDA0 void ShadowLinkResultEvent::startCamera()
+func 0032FDA8 bool ShadowLinkResultEvent::requestResult(u32* newMedals, bool isTimeUp)
+func 00550428 bool ShadowLinkResultEvent::isFinished()
+func 0032FAFC bool ShadowLinkResultEvent::updateAction(s32 action)
+func 0032FC14 void ShadowLinkResultEvent::changeStep(ShadowLinkResultStep step)
+func 0032FCC0 s32 ShadowLinkResultEvent::evaluateBranch(s32 kind, s32 index)
+func 0032FEE4 ShadowLinkResultEvent::ShadowLinkResultEvent(ShadowLinkBattle* battle, s32 reward)
+func 003288A0 ShadowLinkResultCamera::ShadowLinkResultCamera(ShadowLinkResultEvent* event)
+func 00328724 void ShadowLinkResultCamera::startReturn()
+func 00328738 void ShadowLinkResultCamera::update()
+func 00328624 void ShadowLinkResultCamera::changeState(u8 state)
+func 00328634 void ShadowLinkResultCamera::start()
+func 0054F4E0 bool ShadowLinkResultCamera::isDone()
+func 004C6C2C bool ShadowLinkMgr::requestReturn(s32 a1)
+func 002B90A4 void EnemyShadowLink::playResultAnim(s32 result)
+func 00291F58 void PlayerMgr::startResultState(s32 result)
+func 00291F60 bool PlayerStateMgr::startResultState(s32 result)
+func 005568B0 s32 PlayerMgr::getLife()
+func 0053F090 bool PlayerMgr::hasFairyLeft()
+func 0053F098 bool PlayerStateMgr::hasFairyLeft()
+func 00556B70 s32 PlayerMgr::getHeartPieceNum()
+func 00537B38 s32 PlayerMgr::getSwordLevel()
+func 00297618 void SoundMgr::stopSE(s32 fadeFrames)
+func 002DEF00 void SndObjPool::stopSE(s32 fadeFrames)
+func 00296D00 void SoundMgr::playFanfare(const sead::SafeString& name)
+func 00296D28 Bgm* BgmMgr::playNow(const sead::SafeString& name)
+func 004E985C void SoundMgr::onCourseEnter()
+func 00297780 void SoundSourceMgr::onCourseEnter()
+func 00259304 void EnvSoundMgr::onCourseEnter()
+func 00259214 void EnvSoundMgr::onCourseExit()
+func 00687F18 sead::StrTreeMapNode* sead::StrTreeMap::insert(sead::StrTreeMapNode* root, sead::StrTreeMapNode* node)
+func 006880E4 void sead::StrTreeMapNode::callForEach(sead::StrTreeMapDelegate* callback)
+func 00688160 void sead::StrTreeMapNode::callForEach(sead::StrTreeMapDelegate* callback)
+func 00687504 void sead::StrTreeMap::onClearNode(sead::StrTreeMapNode* node)
+func 00687588 void sead::StrTreeMap::onClearNode(sead::StrTreeMapNode* node)
+func 001BAAF4 void CourseInfo::exitCourse(s32 course)
+func 001BAC90 void CourseInfo::createStageInfos(s32 num)
+func 001BAD00 void CourseInfo::setKinStaFound(s32 kinSta)
+func 001BAD4C void CourseInfo::prepareCourse(s32 course, s32 stageNum)
+func 001BB788 void CourseInfo::loadKinSta(ByamlIter* root)
+func 001BB924 void CourseInfo::loadIcons(MapIconBuffer* icons, ByamlIter* root, bool isDarkWorld)
+func 001BBF24 void CourseInfo::setStage(s32 stage)
+func 001BBF3C void CourseInfo::loadFlags(s32 course)
+func 001BC07C void CourseInfo::saveFlags(s32 course)
+func 0052A0A0 void CourseInfo::getStageOffset(sead::Vector3f* out, const sead::SafeString& name)
+func 0052A05C bool CourseInfo::isSavedFlagOn(s32 num)
+func 0052A07C bool CourseInfo::isStageFlagOn(s32 num)
+func 0052A1B4 bool CourseInfo::isCourseFlagOn(s32 num)
+func 001BB724 void CourseInfo::setSavedFlag(s32 num, bool isOn)
+func 001BB754 void CourseInfo::setStageFlag(s32 num, bool isOn)
+func 001BB8F4 void CourseInfo::setCourseFlag(s32 num, bool isOn)
+func 002E011C MassRemovedFlags* MassRemovedFlags::construct()
+func 004AD590 void MapMgr::addMassFlags(MassRemovedFlags* flags)
+func 004AB6A8 void MapMgr::setRemoved(s32 serial, bool isRemoved)
+func 004AB708 void MapMgr::clearRemoved()
+func 004AB7F0 void MapMgr::loadStageInfos()
+func 0027A4DC void loadWorldMapModel(s32 course)
+func 002761A0 void MapRooms::loadStage(s32* room)
+func 002700A8 void FilterMgr::exitCourse()
+func 00270114 void FilterMgr::prepareCourse()
+func 0016A910 void LightMgr::exitCourse()
+func 0016B438 void LightMgr::prepareCourse()
+func 00271968 void SceneEnvMgr::loadEnvs(SceneEnvScope scope, const sead::SafeString& name)
+func 00271AB8 void SceneEnvMgr::applyLights()
+func 00271D94 void SceneEnvMgr::applyFilter()
+func 00272128 SceneEnv* SceneEnvMgr::findOrAddEnv(const sead::SafeString& name, SceneEnv* like)
+func 0028F7C8 void PlayerStateMgr::prepareCourse()
+func 003619F4 void PlayerColliders::prepareCourse()
+func 001DBD7C void PlayerObject::prepareCourse()
+func 002CB0C0 void MessageFlowMgr::initialize(sead::Heap* heap)
+func 002CB118 void MessageFlowMgr::update()
+func 004AE4E0 void MessageMgr::loadMessageFiles(const sead::SafeString& course)
+func 004AF000 void MessageMgr::loadFlowFiles(const sead::SafeString& course)
+func 003F7C78 void nw::eft::System::clearResource(nw::eft::Heap* heap, s32 resourceId)
+func 003F7CC4 void nw::eft::System::entryResource(nw::eft::Heap* heap, void* data, s32 resourceId, s32 a4)
+func 003F7D78 void nw::eft::System::clearAll()
+func 0043BFD4 void MainSystemBase::exitCourse()
+func 0043C870 void MainSystemBase::prepareCourse()
+func 00446824 void FieldMap::exitCourse()
+func 00464DC4 void DungeonMap::exitCourse()
+func 00476C08 void ItemMenu::exitCourse()
+func 001E0C38 void GameResourceMgr::resetCourseHeap()
+func 001E0EF8 void GameResourceMgr::popSceneHeap()
+func 0014B188 static void TaskRender::prepareScene()
+func 0025D920 void TaskScene::calc()
+func 0025D9E8 TaskScene::TaskScene(sead::TaskConstructArg* arg, const char* name)
+func 0049F734 void sead::TaskBase::adjustHeap(s32 index)
+func 0049F9C8 void sead::TaskBase::adjustHeapImpl(s32 index, s32 margin)
+func 0049D4A0 sead::TaskBase* sead::TaskBase::createSiblingTask(sead::TaskCreateArg* arg)
+func 0014CFF0 void WidgetGroup::addChild(LayoutWidget* widget)
+func 0014D02C void WidgetGroup::removeChild(LayoutWidget* widget)
+func 00463FE8 CollectIcon::CollectIcon(AnimLayout* parent, s32 item)
+func 004262AC static bool CollectIcon::isOwned(s32 item)
+func 004265BC static s32 CollectIcon::getIconFrame(s32 item)
+func 00463E98 void CollectIcon::select(bool isTouched)
+func 004639BC void CollectContents::createLayout()
+func 002976EC void SoundSourceMgr::restoreAfterMenu(s32 frames)
+func 001DBD54 void PlayerMgr::onBattleEnd()
+func 002B86E4 void EnemyShadowLink::refreshItems()
+func 004C6940 bool ShadowLinkMgr::fillBottle(s32 actorId, s32 item)
+func 004C6654 void ShadowLinkMgr::setMedalCondition(s32 medal)
+func 004C69DC void ShadowLinkMgr::addPlayerDamage(s32 damage)
+func 004C6B40 void ShadowLinkMgr::addShadowLinkDamage(s32 damage)
+func 004C6A64 void ShadowLinkMgr::startFight(s32 shadowLinkId)
+func 004C6B2C void ShadowLinkMgr::onShadowLinkDead()
+func 005844EC s32 ShadowLinkMgr::getBattleReward()
+func 005844FC s32 ShadowLinkMgr::getPlayerDamage()
+func 00297724 void SoundSourceMgr::blockSE()
+func 001DBD5C void PlayerObject::onBattleEnd()
+func 001DB520 void PlayerObject::exitCourse()
+func 00484648 void SRCResultTimeUp::setOpponent(bool isShadowLink)
+func 00450180 void SelectFrame::setPane(nw::lyt::Pane* pane)
+func 00437F90 void CollectTutorial::show(s32 item, bool isTouched)
+func 00438078 void CollectTutorial::setItem(s32 item)
+func 00503970 void LayoutArchiveMgr::unload(s32 archive)
+func 00587F74 bool SoundMgr::playSE(const sead::SafeString& name, SoundHandle* handle)
+func 00540304 bool SoundMgr::isBgmPlaying()
+func 004B3B10 bool isDemo10Stage()
+func 001E1750 void GameResourceMgr::resetSceneHeap()
+func 0049D4A8 sead::TaskBase* sead::TaskMgr::createTaskSync(sead::TaskCreateArg* arg)
+func 0069149C sead::StrTreeMapNode* sead::StrTreeMap::find(sead::StrTreeMapNode* node, const sead::SafeString& key)
+func 0056122C bool ByamlIter::tryGetStringByIndex(const char** value, s32 index)
+func 00561184 bool ByamlIter::tryGetFloatByIndex(f32* value, s32 index)
+func 003C7A20 ByamlIter::ByamlIter(const void* data)
+func 00485748 void DemoSkipButton::updateVisibility()
+func 0043B614 void DungeonName::requestShow()
+func 0047412C void FloorNumber::reset()
+func 0043FC58 void MainGameScene::enterStage()
+func 00478068 void ItemMenu::prepareCourse()
+func 0044AF94 void FieldMap::prepareCourse()
+func 0043C520 void MainSystemBase::setButtonWidth(f32 width)
+func 00297474 void SoundMgr::setSourceFader(s32 frames, f32 value)
+func 00465A64 void DungeonMap::prepareCourse(const sead::SafeString& layoutArchive)
+func 0029747C void SoundSourceMgr::setFader(s32 frames, f32 value)
+func 00297610 void SoundSourceMgr::setFaderForMenu(s32 frames, f32 value)
+func 004EC738 void SoundMgr::pauseForMenu()
+func 004EC62C void SoundMgr::resumeAfterMenu()
+var 006A54F8 s32 sCollectIconNeighbors[104]
+local 0014B0D0 classId=b10 createArg=b90
+local 0014D134 flags=17,0.4.r1
+local 0014D328 start=31,1.0.r5 judge=b,0.1.r0 mainSystemBase2=11,0.4.r0 result=1a,0.7.r0 medalWindow=26,0.2.r0 startMemory=2d,0.2.r0 timeUp=35,0.5.r0 flags=4e,0.5.r1
+local 001BAAF4 freeDelegate=b28 object=23,0.4.r0 offset=3b,1.0.r1 count=3b,1.1.r3
+local 001BAC90 stageInfos=c,0.8.r0
+local 001BB788 area=b38 index=b30 kinStas=b28 kinSta=b20 numsMemory=0,0.6.r0 nums=b,0.3.r0 kinStaIndex=40,0.0.r1 areaIndex=47,0.0.r1
+local 001BB924 icon=b88 position=b58 iconList=b50 screenPosition=b48 args=b78 iconsMemory=10,1.4.r0 newIcons=1d,0.0.F0 mapIcon=29,0.2.r4 kindFlags=98,0.0.r0 message=111,1.0.r7 messageMemory=10e,0.1.r0
+local 002700A8 wasVisible=e,1.0.r2
+local 00271968 env=b38 envs=b30 root=b28 value=b20
+local 00271AB8 isReplaced=13,0.1.r8 activeEnvs=0,0.4.r5 scopeEnvs=ab,0.1.r1 scope2=84,0.0.r4
+local 00271D94 filterName=bc8 color=b28 isReplaced=e,1.1.r9 activeEnvs=76,1.1.r2 filter=c5,0.5000.r0 scopeEnvs=72,0.1.r1 isNoFilter=2d,0.9.r7 red=82,0.6.s3 redByte=82,0.8.r0 green=92,0.2.s0 greenByte=92,0.4.r0 blue=9e,0.2.s0 blueByte=9e,0.4.r0 alpha=aa,0.2.s0 alphaByte=aa,0.4.r0 filterColor=64,1.0.r3 scope3=65,0.0.r0
+local 00272128 scope=a,0.6.k-60 areaIndex=30,0.1.r12 likeIndex=33,0.1.r3 areaIds2=36,0.0.r7 env=15,1.0.r3 newEnv=57,1.0.r4 foundIndex=47,0.0.F1
+local 002722F8 stageName=b80 name=0,0.43.r1 length=0,0.44.r0 last=39,0.0.r5 character=3c,0.1.r4 digits=3c,0.5.r1 digit=3c,0.6.r0 fullName=0,0.31.r1
+local 001BAD4C root=bc0 loadArg=bb8 stageSet=b60 clips=b58 environmentName=b40 isDarkWorld=25,0.0.r0 isField=2c,1.0.r7 isDungeon=30,1.0.r9 nodes=36,0.3.r1 nodeOffset=42,1.0.r0 nodeCount=42,1.1.r3 escapeStage=b8,0.7.r0 clipsMemory=22c,0.1.r0 clip=238,0.1.r4 stage=143,0.3.r9 byaml=4e,0.53.r0 otherWorldByaml=a6,0.6.r0 newNode=1a5,1.0.r2 newRoot=1dc,0.5.r0 offset=20e,1.0.r0 keyLength=1a7,0.28.r6
+local 001E06D0 text=b190 loadArg=b188 path=b14c heapEntry=83,0.23.r0 pathTop=2b,0.10.r0 length=bb,0.0.r6 bufferSize=bb,0.2.r0 heapEntry2=d8,0.15.r0 heapEntry3=ed,0.2.r0 isDone=62,0.28.r0 archive=9f,0.3.r0 nameTop=c0,0.6.r0
+local 002761A0 loadArg=b64 path=b170 nodes=0,0.83.r0 nodeOffset=56,0.1.r1 nodeCount=56,0.2.r12 index=de,0.7.r0 priority=de,0.4.r1 lastHeight=de,0.5.s0 entrance=79,0.0.r1 roomIndex=be,0.12.r0 roomIndex2=116,0.1.r4 sortedNum=de,0.3.r2 byaml=0,0.56.r4 savedEntrance=ab,0.3.r1
+local 0027A4DC loadArg=b60
+local 002E2F20 heapEntry=0,0.5.r0 heapEntry2=b,0.7.r0
+local 002E3494 loadArg=ba4 path=b60 particles=15,0.26.r2 heapEntry=15,0.32.r0 crossBattle=0,0.1.F1 flags=0,0.2.r0
+local 003F7CC4 oldHeap=c,0.0.r6 newResource=18,0.5.r0
+local 003F7D78 index=12,0.0.r0 emitter=12,0.2.r2 index2=2f,0.0.r0 particle=2f,0.2.r2 index3=4c,0.1.r0 stripe=4c,0.3.r3 index4=69,0.0.r0 emitterSet=69,0.2.r2 particleNum=2c,0.0.r0 stripeNum=49,0.0.r0
+local 0043BFD4 x2=14,0.4.r2
+local 00476C08 window=6,0.1.r0 window2=11,0.1.r0 window3=1c,0.1.r0
+local 004AB5F8 massFlagsEnd=b,0.13.r6
+local 004AB6A8 word=d,0.4.r1 bit=d,0.5.r2
+local 004AB708 stage=0,0.4.r2 zero=7,1.0.r1 stageFlags=9,0.2.r3 massStage=1c,0.3.r0 massFlagsEnd=1c,0.4.r2 massStageFlags=2e,1.0.r1
+local 004AB7F0 loadArg=ba4 name=b60 soundKind=b64 course=b44 stage=b40 string=b3c list=b38 root=b30 scene=b28 byaml=0,0.18.r0 sceneNum=4a,0.2.r6 string10=6f,1.1.k-84 string14=77,1.1.k-76 stageIndex=79,0.15.r0 courseIndex=2d,0.3.r4 sceneIndex=79,0.17.r4
+local 004ABA98 loadArg=b90 entrance=b3c archive=2a,1.0.r0 archiveName=38,0.5000.r0 mapHeap=0,0.12.r0 oldHeap=12,1.0.r0 sharedResource=62,0.0.r0 rooms2=88,0.20.r0 entranceIndex=a1,0.6.r1 entranceOffset=aa,0.1.r3 entrances=aa,0.4.r1 entranceData=aa,0.6.r1 actor=13d,0.8.r4 mapField=149,0.0.r0
+local 004AD590 entry=0,0.4.r0 end=0,0.5.r4
+local 004ADDA8 freeDelegate=b28 object=20,0.4.r0 offset=30,0.4.r3 count=39,1.0.r1
+local 004ADFE4 heap2=0,0.14.r0 oldHeap=14,1.0.r6 helper=19,0.7.r0 flowMgr=2a,0.5.r0
+local 004AE4E0 fileName=bb4 name=b58 key=b40 files=b38 root=b30 nodes=1e,0.3.r0 memory=44,0.10.r0 file=50,1.0.r7 nameTop=66,0.1.r1 nodeOffset=29,1.0.r1 nodeCount=29,1.1.r3 length=72,0.27.r7 keyBufferSize=97,0.0.r0 node=b0,0.2.r0 newNode=70,1.0.r2 newRoot=a7,0.5.r0
+local 004AF000 fileName=be4 loadArg=b98 name=b44 files=b40 load=b38 root=b30
+local 004C4708 massFlags=0,0.3.r0
+local 004EA08C bgmName=b58
+local 004ED394 fissure=0,0.0.r1 none=0,0.1.r3 fissureIds=2,0.1.r2 area=d,0.0.r1 offsetAreaIds=a,0.1.r2
+local 004EE5AC entry=d,0.1.r2
+local 004EECD4 archiveName=b144 environmentName=b38 isExpHeap=6b,1.0.r1 courseName=6e,0.18.r0 course4=6e,0.35.r0 entrance=6e,0.35.r2
+local 0051A350 gameHeap=8,0.13.r6 oldHeap=17,1.0.r7 selectFrame=29,0.26.r0 itemSelectBalloon=48,0.4.r0 itemShortCut=51,0.4.r0 guideWindow=5a,0.4.r0 linkChecker=90,0.5.r0 destinationIconMemory=9e,0.1.r0 destinationIcon=a1,1.0.r1 raceGoalIcon=b1,0.1.r0 pinMenuWindow=b7,0.4.r0 pinMemory=c4,0.1.r0 pin=c7,1.0.r1 arrowMemory=d8,0.1.r0 arrow=db,1.0.r1 floorNumber=113,0.5.r0 demoAButton=138,0.5.r0 demoSkipButton=142,0.4.r0 floorNumber2=70,0.5.r0 dungeonName=7a,0.6.r0 analogTimer=168,0.1.r0
+local 0052A0A0 offset=2,0.2.r10 nameTop=9,0.11.r9 keyTop=9,0.15.r1
+local 00687F18 top=0,0.0.r4 order=6,0.4.F0
+local 0049F9C8 marginBlock=11,1.0.r5
+local 0014CFA0 widgets=b,0.3.r4 end=6,0.2.r5
+local 001B6D8C widgets=a,0.3.r4 end=5,0.2.r5
+local 004265BC flagFrame=47,1.0.r0 frame=59,1.0.r0
+local 00462E04 oldIcon=8a,0.0.r6 isFocused=27,0.3.r0 pad=2e,0.7.r6 isFrameShown=3e,0.2.r0 triggered=44,0.1.r2 buttons=44,0.4.r0 oldIcon2=57,0.0.r4 touchedIcon=11,0.1.r0 selectedIcon=1a,0.1.r0 nextIcon=7f,0.1.r0 selectedIcon2=87,0.1.r1
+local 0046308C text=b50 icon=e,0.0.r5 isOwned=e,0.3.r9 icon2=3d,0.0.r0 oreNum=1b5,0.0.r4 noOre=1d5,0.2.r0 zero=0,0.8.r10
+local 00463920 icon=a,0.0.r4
+local 004639BC oldHeap=a,1.0.r6 iconMemory=36,0.1.r0 icon=39,1.0.r1
+local 00463B98 icon=b,0.0.r0 icon2=14,0.0.r6 zero=0,0.6.r7
+local 00297648 sources=0,0.0.r1 end=0,0.2.r0 source=6,0.0.r2
+local 0029767C source=b,1.1.r5
+local 00297724 sources=0,0.0.r1 end=0,0.2.r0 source=6,0.0.r2
+local 002DEF00 next=2d,0.1.r6 listEnd=6,0.6.r7
+local 002E1CA4 menu=b38
+local 002E2074 conditions=0,0.2.r0
+local 002E21DC stateFrame3=f,0.6.r0 distanceX=40,0.6.r2 distanceY=51,0.2.s0 distanceZ=5a,0.3.r0 isEventRunning=71,1.0.r5 isShadowLinkDead2=c8,0.1.F0
+local 002E26E8 medalsMemory=32,0.6.r0 resultEvent=40,0.2.r0
+local 0032FDA8 isRequested=0,0.8.r0
+local 00351D40 medal=75,0.0.r4 medal2=78,0.0.r0 medal3=1a,0.0.r0 isMet=4a,0.1.r0 isBroken=67,0.2.r0
+local 00438580 index=2e,0.0.r4 paneName=b38 paneName2=b30 judgePane=26,0.0.r6 positionPane=39,0.6.r4 parent=4b,0.0.r0
+local 002E213C playerDamage=0,0.2.F0 shadowLinkDamage=0,0.2.F1
+local 00328634 axes=b1c
+local 0032FAFC newMedalNum=2d,0.1.r5 word=2d,0.2.r4 nextStep=1c,1.0.r1 bitNum=30,0.1.r0
+local 0032FCC0 result=14,0.3.r0
+local 0014D244 recordList=c,1.2.r0 settingTop=11,0.1.r0 settingBottom=17,0.4.r0 signBoard=27,0.1.r0 shadowLinkInfo=31,0.1.r0
+field ShadowLinkBattle 3C EventReceiver mEventReceiver

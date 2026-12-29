@@ -1,0 +1,340 @@
+class 006D721C EnemyGoozeBase
+class 006D7304 EnemyHinoxBase
+class 006D73EC EnemyIceBubble
+class 006D75BC EnemyPeaceBase
+class C_006F489C EnemyIceBubbleDelegate
+class C_006F76E0 EnemyIceBubbleModelDelegate
+class C_006F48B4 EnemyPeaceDelegate
+class C_006EF6AC FilterMgrDisposer
+class C_006EF6BC SceneEnvMgrDisposer
+class C_006D778C ObjBombLFinder
+class S_003E6680 nw::ut::BinaryBlockHeader
+class S_003FD944 SarcFileInfo
+class S_0026E1B0 nw::lyt::MatrixContext
+class S_0067F578 PaneVisibilityCollector
+class S_0067F578_50 BoolArray
+same S_0026D050 EnemyRupeeLike
+same S_003E6680_ nw::ut::BinaryFileHeader
+enum Gfx/EffectLightKind s8 { cEffectLightKind_None = -1, cEffectLightKind_HitSwordA = 0, cEffectLightKind_HitSwordB = 1, cEffectLightKind_ReboundSwordA = 2, cEffectLightKind_ReboundSwordB = 3, cEffectLightKind_ReboundShield = 4, cEffectLightKind_HitStamp = 5, cEffectLightKind_GetEvent = 6, cEffectLightKind_RodFire = 7, cEffectLightKind_RodFireSnow = 8, cEffectLightKind_Kandelaar = 9, cEffectLightKind_TreasureBox = 11, cEffectLightKind_TreasureFocus = 12, cEffectLightKind_RodFireBall = 13, cEffectLightKind_RodFireBallSnow = 14, cEffectLightKind_Flash = 15 }
+struct EffectLightInfo C
+size EnemyRupeeLike 930
+size ObjBombLFinder C
+size SarcFileInfo 8
+file F_00261694 Actor/Enemy/EnemySubModelPosition
+file C_006D7134 Actor/Enemy/EnemyForestPoe
+file F_00261C9C Actor/Enemy/EnemyGoozeBaseStates
+file C_006D721C Actor/Enemy/EnemyGoozeBase
+file F_00262CBC Actor/Enemy/EnemyHinoxBaseStates
+file C_006D7304 Actor/Enemy/EnemyHinoxBase
+file F_00264FB8 Actor/Enemy/EnemyIceBubbleStates
+file C_006D73EC Actor/Enemy/EnemyIceBubble
+file F_00266858 Actor/Boss/EnemyJewelRockStates1
+file F_00267498 Actor/Boss/EnemyJewelRockStates2
+file F_002685BC Actor/Boss/EnemyJewelRockStates3
+file F_00269E40 Actor/Boss/EnemyJewelRockStates4
+file F_0026C080 Actor/Enemy/EnemyPeaceBaseDie
+file C_006D75BC Actor/Enemy/EnemyPeaceBase
+file F_0026CE60 Actor/Enemy/EnemyRupeeLikeErase
+file C_006D76A4 Actor/Enemy/EnemyRupeeLike
+file C_006D77FC Layout/PartsPane
+file C_006D7858 Layout/LayoutResourceAccessor
+file C_006D7880 Gfx/RenderCamera
+file F_0026F4EC Gfx/EffectLightStates
+file F_0026F81C Gfx/EffectLightStates2
+file F_0026FCC0 Gfx/EffectLightLoop
+file F_00270300 Gfx/FilterMgrExtra
+file C_006EF6AC Gfx/FilterMgrDisposer
+file F_00270954 Gfx/FilterMgrHide
+file F_00270A2C Actor/AnimTrack
+file F_002725D8 Scene/SceneEnvMgrSwitch
+file C_006EF6BC Scene/SceneEnvMgrDisposer
+file C_006D778C Actor/Object/ObjBombLFinder
+note EffectLight A short light for a hit, a fire or a treasure, one at a time: more important kinds take over. States: 0 Sleep, 1 FadeIn, 2 Loop, 3 FadeOut, 4 Manual.
+note ObjBombLFinder Finds and counts the big bombs that have a parent, so that only one is made.
+note sEffectLightInfos By EffectLightKind.
+note RenderCamera A camera and its projection, each either calculated or given as a matrix (flags 1 and 2), and the fog that is seen through it.
+note nw::lyt::MatrixContext What the panes need to calculate their matrices and alpha.
+note PaneVisibilityCollector Goes through all panes below a parts pane and writes down which of them can be seen. The stack holds whether each parent can.
+note EnemyGoozeBase Walks in the four directions and waits in turn. States: 0 Walk, 1 Wait, 2 Reaction, 3 Die.
+note EnemyHinoxBase A one-eyed giant that runs at the player and throws bombs, more of them when it is angry. States: 0 Fall, 1 RunSt, 2 Walk, 3 RunEd, 4 Wait, 5 RotateWait, 6 Throw, 7 Reaction, 8 Die, 9 RunEdPreRotate, 10 RotateForThrow, 11 AngryThrow.
+note EnemyIceBubble A skull in icy flames that bounces off the walls. Without its flames it can be hurt. States: 0 Move, 1 Tornado, 2 Fall, 3 Escape, 4 Revival, 5 Reaction, 6 Die.
+note EnemyPeaceBase Walks in the four directions without turning: quickly sideways, slowly up and down. At walls and edges it goes back. States: 0 Move, 1 Reaction, 2 Die.
+note EnemyRupeeLike A Like Like that lies there as a rupee until the player comes close. States: 0 to 9 as EnemyLikeLike, 10 RupeeWait, 11 ChangeLike, 12 Erase.
+note nw::ut::BinaryBlockHeader The start of each block of a layout, animation or texture file. What follows the size belongs to the image block of a texture, the only one that is looked for this way.
+field EnemyGoozeBase 8E0 s8 mDirection
+field EnemyGoozeBase 8E4 Timer mTimer
+field EnemyGoozeBase 8F0 BlockedDirections mBlockedDirections
+field EnemyGoozeBase A00 bool mHasHitActor
+field EnemyGoozeBase A04 RandomSelector* mDirectionSelector
+field EnemyGoozeBase A08 f32 mModelHeight
+field EnemyHinoxBase 8E0 s8 mDirection
+field EnemyHinoxBase 8E4 Timer mTimer
+field EnemyHinoxBase 8F0 BlockedDirections mBlockedDirections
+field EnemyHinoxBase A00 bool mHasHitActor
+field EnemyHinoxBase A04 RandomSelector* mDirectionSelector
+field EnemyHinoxBase A08 s32 mAirFrames
+field EnemyHinoxBase A0C s32 mStartAngle
+field EnemyHinoxBase A10 s32 mTargetAngle
+field EnemyHinoxBase A14 EaseOutAngle* mEaseOutAngle
+field EnemyHinoxBase A18 sead::Vector3f mWalkVelocity
+field EnemyHinoxBase A24 s32 mWalkAnim
+field EnemyHinoxBase A28 f32 mTurnSpeed
+field EnemyHinoxBase A2C sead::Vector3f mWalkStartPosition
+field EnemyHinoxBase A38 s32 mBombNum
+field EnemyHinoxBase A3C s32 mBombsLeft
+field EnemyHinoxBase A44 EnemyJointModel* mBombModel
+field EnemyHinoxBase A48 bool mIsRunning
+field EnemyHinoxBase A4C sead::Vector3f mRunVelocity
+field EnemyHinoxBase A58 bool mHasPlayerComeNear
+field EnemyIceBubbleDelegate 4 EnemyIceBubble* mOwner
+field EnemyIceBubbleDelegate 8 s32 mFunction[2]
+field EnemyIceBubbleModelDelegate 4 EnemyIceBubble* mOwner
+field EnemyIceBubbleModelDelegate 8 s32 mFunction[2]
+field EnemyPeaceDelegate 4 EnemyPeaceBase* mOwner
+field EnemyPeaceDelegate 8 s32 mFunction[2]
+field EnemyIceBubble 8BC EnemyIceBubbleDelegate mCollideDelegate
+field EnemyIceBubble 8CC EnemyIceBubbleModelDelegate mModelDelegate
+field EnemyIceBubble 8DC EnemyIceBubbleDelegate mOwnHitFilter
+field EnemyIceBubble 8EC EnemyIceBubbleDelegate mActorHitDelegate
+field EnemyIceBubble 8FC f32 mBounceFrame
+field EnemyIceBubble 900 f32 mBounceSpeed
+field EnemyIceBubble 904 s32 mModelAngle
+field EnemyIceBubble 908 s32 mReflectAngle
+field EnemyIceBubble 90C u8 mCounter
+field EnemyIceBubble 90D u8 mWaitTimer
+field EnemyIceBubble 90E u8 mFireTimer
+field EnemyIceBubble 910 HitAttr* mBurningHitAttr
+field EnemyIceBubble 914 HitAttr* mBareHitAttr
+field EnemyIceBubble 93C bool mIsReflected
+field EnemyPeaceBase 8E0 EnemyPeaceDelegate mCollideDelegate
+field EnemyPeaceBase 8F0 Timer mTurnTimer
+field EnemyPeaceBase 8FC u16 mTurnWaitTimer
+field EnemyPeaceBase 900 s32 mTargetAngle
+field EnemyPeaceBase 904 s32 mMoveAngle
+field EnemyPeaceBase 908 f32 mSpeed
+field EnemyPeaceBase 90C bool mIsInView
+field EnemyRupeeLike 918 HitAttr* mRupeeHitAttr
+field EnemyRupeeLike 91C ActorModel* mRupeeModel
+field EnemyRupeeLike 920 Animator* mRupeeColorAnim
+field EnemyRupeeLike 924 Animator* mRupeeAnim
+field EnemyRupeeLike 928 s32 mRupeeJoint
+field EnemyRupeeLike 92C u8 mRupeeKind
+field EffectLight 8 EffectLightKind mKind
+field ObjBombLFinder 4 ObjBombL* mBomb
+field ObjBombLFinder 8 s32 mCount
+field EnemyHinoxBase A40 s32 mBombJoint
+field EffectLightInfo 0 s8 mPriority
+field EffectLightInfo 1 bool mIsLoop
+field EffectLightInfo 4 sead::SafeString mName
+field RenderCamera 2CC bool mIsFogEnabled
+field RenderCamera 2CD bool mIsFogZFlipped
+field RenderCamera 2CE u8 mFogColor[3]
+field RenderCamera 2D4 u32 mFogTableCommands[132]
+field RenderCamera 524 bool mIsFogDirty
+field nw::ut::BinaryBlockHeader 0 u32 mKind
+field nw::ut::BinaryBlockHeader 4 u32 mSize
+field SarcFileInfo 0 s32 mOffset
+field SarcFileInfo 4 s32 mSize
+field nw::lyt::MatrixContext 4 sead::Matrix34f* mViewMatrix
+field nw::lyt::MatrixContext 8 sead::Vector2f mLocationAdjustScale
+field nw::lyt::MatrixContext 10 f32 mGlobalAlpha
+field nw::lyt::MatrixContext 14 bool mIsLocationAdjusted
+field nw::lyt::MatrixContext 15 bool mUpdatesHiddenPanes
+field nw::lyt::MatrixContext 16 bool mUpdatesTransparentPanes
+field nw::lyt::MatrixContext 17 bool mIsAlphaInherited
+field BoolArray 0 s32 mNum
+field BoolArray 4 s32 mNumMax
+field BoolArray 8 bool* mItems
+field PaneVisibilityCollector 0 bool* mStack
+field PaneVisibilityCollector 4 s32 mStackSize
+field PaneVisibilityCollector 8 s32 mStackFirst
+field PaneVisibilityCollector C s32 mStackNum
+field PaneVisibilityCollector 10 bool mStackBuffer[64]
+field PaneVisibilityCollector 50 BoolArray* mVisibles
+field nw::ut::BinaryBlockHeader 8 u16 mWidth
+field nw::ut::BinaryBlockHeader A u16 mHeight
+field nw::ut::BinaryBlockHeader E u8 mFormat
+field nw::ut::BinaryBlockHeader F u8 mTextureFlags
+field FilterMgr 5C bool mIsGlassFilterOff
+field FilterMgr 5D bool mShowsGlassFilterAgain
+field ColliderAttr 2 s8 mDamageKind
+slot ObjBombLFinder 0 bool isBombWithParent(Actor* actor)
+slot RenderCamera 24 sead::Projection* getCenterProjection()
+slot C_006EFF40 40 void calculateMatrix(nw::lyt::MatrixContext* context, bool isParentDirty)
+func 002625C4 EnemyGoozeBase::EnemyGoozeBase(ActorParam* param)
+func 0026463C EnemyHinoxBase::EnemyHinoxBase(ActorParam* param)
+func 00266208 EnemyIceBubble::EnemyIceBubble(ActorParam* param)
+func 0026C850 EnemyPeaceBase::EnemyPeaceBase(ActorParam* param)
+func 0026D488 EnemyRupeeLike::EnemyRupeeLike(ActorParam* param)
+func 0060279C void createEnemyGeeze(ActorParam* param)
+func 0060286C void createEnemyGooze(ActorParam* param)
+func 006028A8 void createEnemyHinox(ActorParam* param)
+func 0060298C void createEnemyPeace(ActorParam* param)
+func 006058C4 void createEnemyIceBubble(ActorParam* param)
+func 00605918 void createEnemyRupeeLike(ActorParam* param)
+func 00261D50 void EnemyGoozeBase::enterWalk()
+func 00262238 void EnemyGoozeBase::executeWalk()
+func 00261CD0 void EnemyGoozeBase::enterWait()
+func 0026220C void EnemyGoozeBase::executeWait()
+func 00261E84 void EnemyGoozeBase::enterReaction()
+func 00261E28 void EnemyGoozeBase::executeReaction()
+func 00261C9C void EnemyGoozeBase::enterDie()
+func 002621FC void EnemyGoozeBase::executeDie()
+func 00436700 void getDirectionVector4(s32 direction, sead::Vector3f* out)
+func 00262EBC void EnemyHinoxBase::enterFall()
+func 002640E4 void EnemyHinoxBase::executeFall()
+func 002631E4 void EnemyHinoxBase::enterRunSt()
+func 00262CF4 void EnemyHinoxBase::executeRunSt()
+func 00262FF8 void EnemyHinoxBase::enterWalk()
+func 002642B0 void EnemyHinoxBase::executeWalk()
+func 00263180 void EnemyHinoxBase::enterRunEd()
+func 00262CBC void EnemyHinoxBase::executeRunEd()
+func 00262F44 void EnemyHinoxBase::enterWait()
+func 0026410C void EnemyHinoxBase::executeWait()
+func 002637C8 void EnemyHinoxBase::enterRotateWait()
+func 00263548 void EnemyHinoxBase::executeRotateWait()
+func 00263220 void EnemyHinoxBase::enterThrow()
+func 00262D1C void EnemyHinoxBase::executeThrow()
+func 002635FC void EnemyHinoxBase::enterReaction()
+func 00263124 void EnemyHinoxBase::executeReaction()
+func 00262E88 void EnemyHinoxBase::enterDie()
+func 002640D4 void EnemyHinoxBase::executeDie()
+func 00263BBC void EnemyHinoxBase::enterRunEdPreRotate()
+func 002639E0 void EnemyHinoxBase::executeRunEdPreRotate()
+func 00263A08 void EnemyHinoxBase::enterRotateForThrow()
+func 00263920 void EnemyHinoxBase::executeRotateForThrow()
+func 0026376C void EnemyHinoxBase::enterAngryThrow()
+func 0026324C void EnemyHinoxBase::executeAngryThrow()
+func 00263620 s32 EnemyHinoxBase::chooseDirection(bool* isTowardPlayer)
+func 0053A254 bool EnemyHinoxBase::isPlayerInFront()
+func 00265F74 bool EnemyIceBubble::onCollide(ContactInfo* contact)
+func 00265B38 void EnemyIceBubble::updateOwnModel()
+func 00265B48 bool EnemyIceBubble::filterOwnHit(ContactInfo* contact)
+func 00265E94 bool EnemyIceBubble::onActorHit(ContactInfo* contact)
+func 002654A4 void EnemyIceBubble::updateFallBounce()
+func 00265800 bool EnemyIceBubble::updateEscapeBounce()
+func 00265734 f32 getFallingHeight(f32 top, f32 bottom, f32 frame, f32 startFrame, f32 endFrame)
+func 0026579C f32 getRisingHeight(f32 top, f32 bottom, f32 frame, f32 startFrame, f32 endFrame)
+func 0026C3A0 bool EnemyPeaceBase::onCollide(ContactInfo* contact)
+func 0026CFE0 void EnemyRupeeLike::enterRupeeWait()
+func 0026CF28 void EnemyRupeeLike::executeRupeeWait()
+func 0026D1BC void EnemyRupeeLike::enterChangeLike()
+func 0026CF5C void EnemyRupeeLike::executeChangeLike()
+func 0026D170 void EnemyRupeeLike::exitChangeLike(s32 next)
+func 0026CEE4 void EnemyRupeeLike::enterErase()
+func 0026CE60 void EnemyRupeeLike::executeErase()
+func 0026D1E0 void EnemyRupeeLike::showLikeLike()
+func 0026D050 void EnemyRupeeLike::createRupeeAnim(const sead::SafeString& name, s32 modelIndex)
+func 0026F4EC void EffectLight::start(EffectLightKind kind, sead::Vector3f* position)
+func 0026FC20 void EffectLight::start(EffectLightKind kind, s32* ownerId, sead::Vector3f* position)
+func 0026F748 void EffectLight::setPosition(EffectLightKind kind, s32* ownerId, sead::Vector3f* position)
+func 0026F81C void EffectLight::enterFadeIn()
+func 0026F550 void EffectLight::executeFadeIn()
+func 0026F788 void EffectLight::enterLoop()
+func 0026FCC0 void EffectLight::executeLoop()
+func 0026F8D0 void EffectLight::enterFadeOut()
+func 0026F67C void EffectLight::executeFadeOut()
+func 0026F8A4 void EffectLight::enterManual()
+func 0026F654 void EffectLight::executeManual()
+func 002FF068 void Light::fadeOut(Light* target, bool copiesAttenuation, f32 rate)
+func 0026CF80 void EnemyRupeeLike::exitRupeeWait(s32 next, s32 a2, s32 a3)
+func 0027033C void FilterMgr::startExtraFilter(const sead::SafeString& name, sead::Color4u8* color, s32 frames)
+func 0026EC7C void RenderCamera::setDefault()
+func 003E6600 bool nw::ut::isValidBinaryFile(const nw::ut::BinaryFileHeader* header, u32 signature, u32 version, s32 minBlockNum)
+func 003E6680 nw::ut::BinaryBlockHeader* nw::ut::getNextBinaryBlock(nw::ut::BinaryFileHeader* header, nw::ut::BinaryBlockHeader* block)
+func 003FD944 void* SarcReader::getFile(s32 index, SarcFileInfo* outInfo)
+func 003E6AA8 void nw::ut::snprintf(char* buffer, u32 size, u32 maxLength, const char* format, ...)
+func 0040411C void nw::lyt::freeMemory(void* p)
+func 00404138 void* nw::lyt::allocateMemory(s32 size, s32 alignment)
+func 0067F578 void PaneVisibilityCollector::collect(PartsPane* root)
+func 004EB4C8 void SoundMgr::prepareBossBgm(s32 fadeFrames)
+func 00290320 void PlayerMgr::damageWithIce(s32 damage)
+func 00290328 bool PlayerStateMgr::damageWithIce(s32 damage)
+func 0026E7D4 PartsPane::PartsPane(nw::lyt::ResPicture* resource, s32 a2, nw::lyt::BuildArgSet* args)
+var 0073C8A4 EnemyParam sEnemyGoozeParam
+var 0073ED30 EnemyParam sEnemyIceBubbleParam
+var 007443D0 EnemyParam sEnemyPeaceParam
+var 00746148 EnemyParam sEnemyRupeeLikeParam
+var 0070BA40 f32 sFireLightAttenuationStart
+var 0070BA44 f32 sFireLightAttenuationEnd
+var 0070AA10 sead::SafeString sEnemyHinoxBombJointName
+var 0070AF50 sead::SafeString sEnemyRupeeLikeTwinkleAnimName
+var 0070AF58 sead::SafeString sEnemyRupeeLikeSilverAnimName
+var 0073C898 sead::Vector3f sEnemyGoozeReactionSphereOffset
+var 0074C2E8 sead::Vector3f sEnemySubModelOwnerPosition
+var 0074F7AC sead::Vector3f sDefaultEffectLightParams
+var 0070BA58 EffectLightInfo sEffectLightInfos[16]
+var 00698CD4 u8 sRupeeKindsToSpawn[5]
+var 00698DE4 s32 sEnemyRupeeLikeColorFrames[4]
+local 0026171C matrixPosition=0,0.2.r12 yaw=8,0.0.F0 ownerModel=16,0.1.r1 shownModel=3d,0.0.r0 ownerModel2=43,0.1.r1
+local 00261CD0 frames=0,0.10.r0
+local 00261D50 directionVector=b38 product=b20 walkVelocity=b2c
+local 00262004 isPlayerScaled=0,0.3.r0 raisedHeight=12,0.2.s0 loweredHeight=d,0.1.s0 velocityY=67,0.3.s1
+local 00262238 move=b40 newVelocity=b34 product=b28 moveAngle=75,1.0.r0 moveZ=6c,0.3.s2 moveX=6c,0.4.s1 newAngle=b4,0.1.r4 freeDirection=4a,0.5.r0 velocityX=4a,0.7.s0 velocityZ=4a,0.11.s0 turnedDirection=12,0.4.r0 velocityX2=12,0.6.s0 velocityZ2=12,0.10.s0
+local 002625C4 randomFrame=38,0.19.r0 startFrame=38,0.27.s0 selector=163,0.34.r0
+local 00262CBC nextState=a,1.0.r1
+local 00262D1C bombMatrix=b60 position=b24 angleOffset=10,0.5.r1 random=a,0.1.r0 thrownNum=17,0.3.r1 throwAngle=20,0.1.r5 height=20,0.14.s0
+local 00262F44 frames=0,0.22.r0
+local 00262FF8 damage=13,0.4.r1 attackCollider=13,0.5.r0
+local 0026324C timer=0,0.7.F0 height=51,0.13.s0 throwAngle=78,0.1.r5 playerAngle=51,0.29.r6 leftDifference=78,0.7.r10 toPlayerX=87,0.0.s0 toPlayerZ=87,0.3.s0 playerDistance=87,0.7.s16 throwDistance=93,0.2.s0 offsetX=d,0.5.s0 offsetZ=d,0.7.s1
+local 00263548 difference=b18 absDifference=0,0.25.r0
+local 00263620 toPlayer=b40 difference=b34 angleDifference=b28 direction=0,0.9.r7 offsetX=0,0.16.s1 offsetZ=0,0.18.s0 playerAngle=21,0.10.r0 playerDirection=36,1.14.r6
+local 002637C8 velocityX=b,0.38.s0 velocityZ=b,0.39.s1 turn=b,0.49.r0 turnDegrees=b,0.53.s0
+local 00263920 difference=b20
+local 00263A08 toPlayer=b30 difference=b24 playerAngle=0,0.14.r0 velocityX=1c,0.41.s0 velocityZ=1c,0.42.s1 turn=1c,0.52.r0 turnDegrees=1c,0.56.s0
+local 00263D84 knockBackIndex=0,0.6.r5 isFromBehind=e,0.2.r0
+local 00263E4C rotation=b38 isUpdated=0,0.1.r0 hasReaction=17,0.3.r0 isInValley=3b,0.1.r0 isGrounded=40,0.1.r0 velocityY=58,0.6.s1 bombScale=7e,0.4.s0
+local 0026410C walkAnim=2f,0.13.r0 newDirection=1d,0.3.r0
+local 002642B0 move=b38 difference=b2c velocityZ=19,0.6.s0 isBlocked=0,0.5.r9 moveAngle=8b,0.7.r5 freeDirection=64,0.5.r0 walkedX=2e,0.6.s1 walkedZ=2e,0.7.s0 turnedDirection=78,0.4.r0
+local 0026463C bombModelIndex=1dc,0.4.r5 randomFrame=61,0.19.r0 startFrame=61,0.23.s0 easeOutAngle=22,0.44.r0 selector=c6,0.233.r0 bombModel=217,0.1.r0 bombActorModel=227,1.0.r0
+local 0053A254 toPlayer=b20 difference=b14 playerAngle=0,0.11.r0 toPlayerX=0,0.12.s0 toPlayerZ=0,0.13.s1 isInFront=1c,1.0.r0
+local 00264FB8 effect=b28 isBounceOver=11,0.8.r6 effectUser=49,0.0.r1 sinCos=59,0.7.r1 newCounter=75,0.2.r1
+local 00265214 frame=12,0.5.s5 height=12,0.6.s0
+local 00265308 newFrame=23,0.7.s2 height=23,0.9.s0
+local 002654A4 frame=0,0.5.s2 top=11,0.3.s6 height=0,0.6.s0
+local 0026567C offsetY=12,0.3.G0 newOffsetY=12,0.0.s0 offsetLeft=12,0.2.s3
+local 00265734 angle=0,0.8.r0 cosine=0,0.14.r0
+local 0026579C angle=0,0.8.r0 sine=0,0.13.r0
+local 00265800 isOver=0,0.12.r4 height=0,0.4.s0
+local 00265978 rate=a,0.1.s0
+local 00265C38 difference=33,0.6.r1 newReflectAngle=3d,0.4.r1
+local 00265E94 difference=20,0.7.r0 newReflectAngle=2b,0.4.r0
+local 00265F74 wallAngle=17,1.0.r0 normalY=11,0.2.G0 normalZ=11,0.0.s2 normalX=11,0.1.s1 difference=54,0.2.r0 newReflectAngle=5a,0.4.r0
+local 00266110 sinCos=13,0.4.r1
+local 00266208 direction=ab,0.146.r0
+local 0026C3A0 difference=b18 wallAngle=19,1.0.r0 normalY=0,0.6.G0 normalZ=13,0.0.s2 normalX=13,0.1.s1 newAngle=5f,0.2.r0
+local 0026C554 roundedAngle=0,0.10.r0 isVisible=1c,0.4.r0 sinCos=24,0.7.r1 third=4f,0.5.r1 backAngle=5d,0.2.r0 newAngle=78,0.5.r0 frames=78,0.23.r0
+local 0026C850 frames=0,0.64.r0
+local 0026CE6C rupeeChance=0,0.2.r5
+local 0026D050 request=b78 animator=0,0.4.r0
+local 0026D1E0 fromPlayer=b20 fromPlayerZ=0,0.37.s2 fromPlayerX=0,0.38.s1 angle=64,0.2.r0
+local 0026D3AC result=3,1.0.r0
+local 0026D3D8 position=b50 jointMatrix=b40
+local 0026D488 request=bbc wantedKind=25,0.9.r0 colorAnim=3f,0.5.r0 colorFrame=4d,0.50.s0
+local 0026E1B0 flags=22,0.0.r0 globalAlpha=2b,0.0.r1 alpha=33,0.2.F0 updatesTransparentPanes=3f,0.1.F0 isDirty=45,0.1.r2 isOwnDirty=42,0.0.r3 parent=42,0.2.r1 scaleX=6d,0.0.s16 scaleY=91,0.20.s6 isLocationAdjusted=67,0.3.F0 origins=73,0.0.r0 translateX=73,0.4.s18 translateY=91,0.24.s8 translateZ=91,0.26.s9 parentOriginX=73,0.5.r2 rotateX=91,0.21.s10 rotateZ=c8,0.0.s0 parentMatrix=52,1.0.r6 collector=d,0.11.r0 link=11d,0.0.r0 child=121,0.1.r2 childAlpha=12b,0.0.r3 flatCosine=cc,0.4.s1 flatSine=cc,0.5.s2 cosineX=91,0.14.s7 cosineZ=91,0.15.s5 sineZ=91,0.16.s2 cosineY=91,0.17.s3 sineX=91,0.19.s0 sineY=91,0.19.s1
+local 0067F578 isShown=0,0.2.F0 pane=66,0.0.r2 nextPane=73,1.0.r3 isPaneVisible=39,1.0.r4 siblingsEnd=6c,0.2.r3 sibling=71,0.0.r12 parentSiblingsEnd=7c,0.2.r12 parentSibling=81,0.0.r3 isRootVisible=b,1.0.r12
+local 0026EA80 key=b28 node=0,0.5.r5 wantedName=a,0.11.r9 nodeName=a,0.15.r12 wantedText=1b,1.0.r2 wantedCharacter=1e,0.0.r1 nodeCharacter=25,0.0.r3 value=0,0.1.r8 foundValue=30,0.0.F0
+local 003E6600 isValid=1b,1.0.r0 fileVersion=8,0.0.r1
+local 003E6680 nextBlock=f,1.1.r2
+local 003FD738 imageSize=0,0.4.r10 header=0,0.8.r5 isValid=0,0.11.r0 imageBlock=f,0.1.r6 block=f,0.2.r1 nextBlock=16,0.1.r0 blockIndex=f,0.4.r4 minSize=22,0.7.r1 textureWidth=22,0.8.r4 textureHeight=2f,0.0.r5 address=34,0.5.r0
+local 003FD888 block=0,0.11.r0 kind=17,0.0.r2
+local 003FDB08 hash=0,0.4.r6 multiplier=0,0.5.r1 position=0,0.7.r0 character=a,0.0.r3 first=10,0.2.r2 last=10,0.3.r0 index=14,0.2.r5 nodeHash=14,0.4.F0 wantedHash=14,0.4.F1 nameIndex=2d,0.3.r1 difference=40,0.2.r0 node=27,1.1.r0
+local 003FDE18 source=0,0.1.r5 nextCharacter=13,0.4.r12 destination=a,0.7.r0 length=a,0.8.r1
+local 003FDEA8 linkName=5,0.0.r2 character=7,0.0.r3
+local 003FE0B8 size=b10 data=0,0.9.r1 dataSize=a,1.0.r2 isLoaded=c,1.0.r0
+local 003FE108 size=b10 data=0,0.9.r5 font=d,0.2.r0 result=18,1.0.r0
+local 003FF0D8 info=b130 path=b120 typeName=b20 index=19,0.2.r0
+local 003FF20C font=0,0.4.r5 loadedFont=7,0.4.r0
+local 0026EC7C position=b18 length=0,0.25.s0
+local 0026F4EC oldKind=0,0.0.r3
+local 0026F550 frame=11,0.6.s0 indexSlot=11,0.7.r3 lightIndex=1a,0.0.r0 rate=21,0.0.s0 shownKind=30,0.0.r0
+local 0026F67C frameNum=0,0.3.s1 frame=e,0.4.s0 indexSlot=e,0.5.r3 lightIndex=15,0.0.r0 rate=1c,0.0.s16
+local 0026F81C indexSlot=0,0.5.r0 lightIndex=9,0.1.r0
+local 0027033C request=b90 previousHeap=6e,1.0.r6 filter=77,1.0.r4 resourceName=16,1.0.r0 frameNum=8d,1.0.r6 glassFilter=97,0.0.r0 oldFilter=59,0.0.r6 newFilter=73,0.1.r0
+local 002706E0 color=11,0.0.r3
+local 002707A4 filter=16,0.0.r3 fadingFilter=21,0.1.r3
+local 00270878 hideFrames=3,1.0.r1 frameNum=a,1.0.r0 color=b,0.0.r2
+local 00270954 color=14,0.0.r3
+local 00270E38 ambientColor=b40 activeEnvs=0,0.13.r6 isActiveEnvReplaced=1b,0.2.k-72 isReplaced=10,1.1.r0 slot=83,0.0.r5 characterSlot=98,0.1.r4 darkEnv=55,0.0.r4 envSlot=a2,1.0.r1 env=dd,0.1.r1 backgroundEnv=119,0.1.r1 lightSlot=112,0.2.r8 scopeEnv=13b,0.0.r1 envScope=13b,0.2.r0 isCharacterSet=cf,0.4.r0 isBackgroundSet=109,0.5.r0
+local 002725D8 index=0,0.3.k-48 envNum=a,0.2.F0 switchedEnv=d,1.0.r0 env=19,0.2.r0 source=26,1.0.r7 envIndex=19,0.11.k-56 nextIndex=186,0.5.r0
+local 00272C20 currentIndex=0,0.1.r3 areaEnvIndex=0,0.3.r4 activeEnvs=0,0.4.r1 env=c,1.0.r2 isReplaced=12,0.1.r12 envSlot=39,1.0.r4 scopeEnv=5a,0.1.r0 params=48,0.4.r2

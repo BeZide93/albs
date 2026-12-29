@@ -1,0 +1,636 @@
+class C_006DBA50 ToggleButton
+class C_006F2DE0 MapScopeButton
+class C_006D3B80 LayoutResource
+class C_006EFF18 nw::lyt::ArcResourceAccessor
+class C_006D7858 LayoutResourceAccessor
+class C_006F6E94 LayoutResourceFactory
+class S_003FD944_ SarcReader
+class S_003FD738 nw::lyt::TextureInfo
+class S_003FD944__10 SarcFileNode
+class S_003FDC34 SarcFileName
+class C_006EF67C CullingMgrDisposer
+class C_006D3C48 TagItemTalkEvent
+class S_003FDE18 nw::lyt::FontRefLinkList
+class S_003FE1A4_ nw::lyt::TextureLinkList
+class C_006D3F30 MassGrassBase
+class S_00235DC8 MassGrassUnit
+class C_006F4D40 MassGrassContactDelegate
+class C_006F7D04 MassGrassTouchDelegate
+class S_001E4D1C SwordCutCheck
+class C_006D40E8 MassShrubBase
+class S_00239470 MassShrubUnit
+class C_006F4D4C MassShrubContactDelegate
+class C_006F4800 MiniGameRSObjDelegate
+class C_006D6870 PlayerStateRS
+class S_00324610 SpringAngle
+class C_006F2018 PinSticked
+same S_0044E590 Pin
+same S_0044D16C Pin
+same S_0044DA44 Pin
+same S_00574B9C Pin
+same S_C_006F1A90_11C nw::lyt::Pane
+same S_C_006F1A90_120 nw::lyt::Pane
+same S_C_006F1A4C_21C nw::lyt::Pane
+same S_C_006F1A4C_220 nw::lyt::Pane
+same S_C_006F3214_90 nw::lyt::Pane
+same S_00574B9C_118 nw::lyt::Pane
+same S_00574B9C_11C nw::lyt::Pane
+same S_0044E590_12C FieldMap
+same S_00574B9C_12C FieldMap
+same S_00446980 sead::Vector2f
+same S_0044D9D4 sead::Vector2f
+same S_0044A2D8_ sead::Vector2f
+same S_0044A2D8 sead::Vector2f
+same S_0044A2D8__ sead::Vector2f
+same S_00471760_ sead::Vector2f
+same S_00471760 PinMenuWindow
+same S_004727B8 MapScopeButton
+same S_0023256C PaneBatch
+same S_0023256C_C_0 PartsPane
+same S_0023256C_18 sead::Vector3f
+same S_003FDDC0 nw::lyt::TextureInfo
+same S_0026E810 LayoutResourceAccessor
+same S_00232C04 CullingMgr
+same S_003FDF0C nw::lyt::FontRefLinkList
+same S_003FE238 nw::lyt::TextureLinkList
+same S_00234C30 MapSagesPlace
+same S_00234CE0 MapSagesPlace
+same S_00234D98 MapSagesPlace
+same S_00234CE0_54C Animator
+same S_00234CE0_54C_14 AnimTrack
+same S_00234DB4_ ActorParam
+same S_004D2F20 MapFixed
+same S_004D2F20_530 ActorModel
+same S_00234BEC StageEntrance
+same S_C_006D3F30_634 MassGrassUnit
+same S_002353B8__634 MassGrassUnit
+same S_00235AC0 MassGrassUnit
+same S_00235B30 MassGrassUnit
+same S_00235D50 MassGrassUnit
+same S_00235D88 MassGrassUnit
+same S_002353B8_ MassGrassBase
+same S_002353B8__480_0 MassBlock
+same S_002353B8 sead::Vector3f
+same S_001E510C sead::Vector3f
+same S_002F8F5C sead::Vector3f
+same S_C_006D3F30_634_10 ConstantColorHook
+same S_00235B30_88 CollisionBody
+same S_00235B30_88_18 CollisionShape
+same S_00513148 ObjKinSta
+same S_002389D0 MassShrubUnit
+same S_00238988 MassShrubUnit
+same S_00239330 MassShrubUnit
+same S_0023830C MassShrubBase
+same S_0023830C_480_0 MassBlock
+same S_002389D0_C ActorModel
+same S_002389D0_8 ActorModel
+same S_00238988_7C CollisionBody
+same S_00238988_7C_18 CollisionShape
+same S_0023BCAC MiniGameRSObj
+same S_0023C260 ContactInfo
+same S_0023C2D4 ActorParam
+same S_0023BCAC_ sead::Vector3f
+same S_0023BCAC__ sead::Vector2f
+same S_00455564 PinSticked
+same S_00455620 PinSticked
+same S_00455564_BC FieldMap
+same S_00455564_A8 nw::lyt::Pane
+same S_00455564_AC nw::lyt::Pane
+same S_006826CC PinSticked
+same S_006826CC_ PinSticked
+same S_00533D34 ActorModel
+enum Menu/PinColor u8 { cPinColor_None = 0, cPinColor_Red = 1, cPinColor_Blue = 2, cPinColor_Yellow = 3 }
+enum Actor/Object/MassGrassState u8 { cMassGrassState_Idle = 0, cMassGrassState_CutWait = 1, cMassGrassState_Burn = 2, cMassGrassState_Frozen = 3, cMassGrassState_Lifted = 4, cMassGrassState_Gone = 5 }
+enum Actor/Object/MassGrassBreakKind s32 { cMassGrassBreakKind_Break = 0, cMassGrassBreakKind_Cut = 1, cMassGrassBreakKind_Burn = 2, cMassGrassBreakKind_BreakIce = 3, cMassGrassBreakKind_Lift = 4 }
+enum Actor/Object/MassShrubState u8 { cMassShrubState_Idle = 0, cMassShrubState_CutWait = 1, cMassShrubState_Cut = 2, cMassShrubState_Fly = 3, cMassShrubState_Frozen = 4, cMassShrubState_BreakIce = 5, cMassShrubState_Burn = 6, cMassShrubState_BurnFade = 7, cMassShrubState_Gone = 8 }
+size SarcFileName 100
+size nw::lyt::FontRefLinkList C
+size nw::lyt::TextureLinkList C
+size MassGrassContactDelegate 10
+size MassGrassTouchDelegate 10
+size MassGrassUnit 104
+size MassShrubContactDelegate 10
+size MassShrubUnit D8
+size MiniGameRSObjDelegate 10
+file C_006F1A90 Menu/Pin
+file C_006F2DE0 Menu/MapScopeButton
+file ItemDrag Menu/ItemDrag
+file F_0023256C Layout/PaneBatch
+file C_006D3B80 Layout/LayoutResource
+file C_006EFF18 Library/LayoutResourceAccessor
+file C_006D7858 Layout/LayoutResourceAccessor
+file C_006F6E94 Layout/LayoutResourceFactory
+file F_00232C04 Gfx/CullingMgrUnregister
+file C_006EF67C Gfx/CullingMgrDisposer
+file C_006D3C48 Actor/Object/TagItemTalkEvent
+file F_00234AA4 Gfx/LightSlot
+file MapFloatFloor Actor/Object/MapFloatFloor
+file MapPartsFixed Actor/Object/MapPartsFixed
+file MapSagesPlace Actor/Object/MapSagesPlace
+file F_00234BEC Field/StageEntrance
+file C_006D3F30 Actor/Object/MassGrassBase
+file F_002353B8 Actor/Object/MassGrassUnitInit
+file C_006F4D40 Actor/Object/MassGrassContactDelegate
+file C_006F7D04 Actor/Object/MassGrassTouchDelegate
+file MassLawn Actor/Object/MassLawn
+file MassGrassHole Actor/Object/MassGrassHole
+file C_006D40E8 Actor/Object/MassShrubBase
+file F_0023830C Actor/Object/MassShrubCreate
+file C_006F4D4C Actor/Object/MassShrubContactDelegate
+file C_006F4800 Minigame/MiniGameRSObjDelegate
+file MiniGameRSObj Minigame/MiniGameRSObj
+file C_006D6870 Actor/Player/PlayerStateRS
+file C_006F2018 Menu/PinSticked
+note Pin A pin that the player holds with the stylus and sticks on the map of the lower screen.
+note Pin.mPosition On the map, whatever the map's scale is on the screen.
+note Pin.mSlideFrames Frames left of the slide from mSlideStart to mTargetPosition.
+note PinMenuWindow.mChoices Bit 0: delete the pin. Bits 1 to 3: red, blue, yellow.
+note FieldMap::separatePin Moves a new pin so that it is at least 15 away from every other pin.
+note FieldMap::showPinBase The stand from which the player takes a new pin. It only comes when no pin is held.
+note ToggleButton A button of the lower screen that stays on until it is touched again.
+note MapScopeButton The button with the magnifying glass on the map of the lower screen.
+note 0023256C False when the pane is hidden in that member.
+note LayoutResource The archive of a layout: its files, textures and fonts.
+note LayoutResourceAccessor Finds a layout's files in its archive, and keeps the textures in a tree by their names.
+note SarcReader Finds files in a SARC archive that lies in memory.
+note SarcFileNode.mNameOffset In words. The upper byte is the file's place among those with the same hash.
+note TagItemTalkEvent The talk of a TagItemEvent. When it starts, the tag waits for the item again.
+note nw::lyt::FontRefLinkList The fonts that a resource accessor knows, by name. It deletes those that it loaded itself.
+note nw::lyt::TextureLinkList The textures that a resource accessor has loaded, by name.
+note 004CE768 Then the model counts as in view all the time, with all its parts.
+note 004D2F20 The model, the collision and, if the model has one, the animation.
+note MapSagesPlace The place of the sages. Its aurora goes away when the Triforce of Courage appears.
+note MassGrassBase Tufts of grass or lawn that sway when they are touched and can be cut, burned, frozen or lifted.
+note MassGrassUnit One tuft of a MassGrassBase.
+note MassGrassHole Grass that hides a hole in the ground.
+note SwordCutCheck Decides whether the player's sword cuts a plant: at once with a swing, or after the braced sword has been pushed into it for ten frames.
+note MassGrassBase.mCheckPhase Of every five units only one looks for touching actors in a frame.
+note 00235B30 Somebody who stands on the grass cuts it.
+note MassShrubBase Shrubs whose top flies off when the sword cuts them. They burn and freeze as well.
+note MassShrubUnit One shrub of a MassShrubBase.
+note MassShrubUnit.mTouchBody Larger than the shrub, and off while the player dashes.
+note MiniGameRSObj The ball of Octoball Derby.
+note MiniGameRSObj.mTargetId The crow that a well aimed ball flies to.
+note 0023BCAC The direction depends on how early or late the swing is, the height on the stick.
+note PlayerStateRS The player bats in Octoball Derby.
+note SpringAngle An angle that swings to its target and past it.
+note PinSticked A pin that is stuck on the map.
+note Pin.mStateAnim LeaveBase, Stick, Take and BacktoBase.
+note Pin::enterBackMove The pin goes back to its stand on a curve, in 18 frames.
+note MassShrubUnit.mFlyDelay Frames before the cut top starts to move.
+note MapScopeButton::setTouchable Without its pane the touch area gets no touches.
+note 002AF830 The first constant color of the material of frozen things; getIceColor gives the second.
+note PlayerStateRS.mChestAngle Follows the stick, up to sPlayerRSChestAngleMax.
+note MassShrubBase::createUnits Each shrub gets a base model, a top model and two collision bodies: its own and a larger one for touching.
+field Pin 74 LayoutAnim mStateAnim
+field Pin 80 LayoutAnim mColorAnim
+field Pin 8C LayoutAnim mTouchAnim
+field Pin 98 LayoutAnim mIndicatorAnim
+field Pin A4 LayoutAnim mSwitchAnim
+field Pin B0 StateMachine<Pin> mStateMachine
+field Pin D4 bool mIsOverMap
+field Pin D5 bool mHasBeenOverMap
+field Pin D8 sead::Vector2f mGrabOffset
+field Pin E0 sead::Vector2f mPosition
+field Pin E8 sead::Vector2f mTargetPosition
+field Pin F0 f32 mBackSpeedX
+field Pin F4 f32 mBackStartY
+field Pin F8 f32 mBackEndSlope
+field Pin FC sead::Vector2f mSlideStart
+field Pin 104 f32 mSlideFrames
+field Pin 108 PinColor mColor
+field Pin 10C sead::Vector2f mTouchPosition
+field Pin 114 nw::lyt::Pane* mTouchPane
+field Pin 118 nw::lyt::Pane* mTouchPointPane
+field Pin 11C nw::lyt::Pane* mRootPane
+field Pin 120 nw::lyt::Pane* mAreaMapPane
+field Pin 124 nw::lyt::Pane* mUsableAreaPane
+field Pin 128 nw::lyt::Pane* mBasePane
+field Pin 12C FieldMap* mFieldMap
+field PinMenuWindow E8 PinColor mColor
+field PinMenuWindow EA u8 mChoices
+field FieldMap 1AC sead::PtrArrayImpl mStuckPins
+field ToggleButton 5C bool mIsEnabled
+field ToggleButton 5D bool mIsOn
+field ToggleButton 5E bool mIsDecided
+field ToggleButton 5F bool mIsToggled
+field MapScopeButton 60 LayoutAnim mTouchAnim
+field MapScopeButton 6C LayoutAnim mTouchExtendAnim
+field MapScopeButton 78 LayoutAnim mTouchShrinkAnim
+field MapScopeButton 84 LayoutAnim mExtendAnim
+field MapScopeButton 90 LayoutAnim mShrinkAnim
+field MapScopeButton 9C nw::lyt::Pane* mTouchPane
+field ItemDrag 44 ItemIcon mIcon
+field ItemDrag 94 LayoutAnim mStateAnim
+field ItemDrag A0 LayoutAnim mTouchAnim
+field SarcReader 0 const void* mData
+field SarcReader 4 void* mFileTable
+field SarcReader 8 const char* mNames
+field SarcReader C s32 mNodeNum
+field SarcReader 10 SarcFileNode* mNodes
+field SarcReader 14 s32 mFileData
+field SarcFileNode 0 u32 mHash
+field SarcFileNode 4 s32 mNameOffset
+field SarcFileNode 8 s32 mStart
+field SarcFileNode C s32 mEnd
+field SarcFileName 0 char mName[256]
+field nw::lyt::ArcResourceAccessor 4 SarcReader mReader
+field nw::lyt::ArcResourceAccessor 20 const void* mData
+field nw::lyt::ArcResourceAccessor 24 nw::lyt::FontRefLinkList mFonts
+field nw::lyt::ArcResourceAccessor 30 nw::lyt::TextureLinkList mTextures
+field nw::lyt::ArcResourceAccessor 3C char mRootDirectory[64]
+field LayoutResource B4 LayoutResourceAccessor mAccessor
+field LayoutResourceAccessor 4 SarcReader mReader
+field LayoutResourceAccessor 24 nw::lyt::FontRefLinkList mFonts
+field LayoutResourceAccessor 30 nw::lyt::TextureLinkList mTextures
+field LayoutResourceAccessor 3C char mRootDirectory[64]
+field LayoutResourceAccessor 7C sead::StrTreeMap mTextureMap
+field nw::lyt::TextureInfo 0 u32 mTexture
+field nw::lyt::TextureInfo 4 u16 mWidth
+field nw::lyt::TextureInfo 6 u16 mHeight
+field nw::lyt::TextureInfo 8 u8 mFormat
+field nw::lyt::TextureInfo C u16 mBufferWidth
+field nw::lyt::TextureInfo E u16 mBufferHeight
+field nw::lyt::TextureInfo 10 u32 mAddress
+field TagItemTalkEvent 2E4 s32 mTagId
+field SarcReader 18 bool mIsNativeEndian
+field nw::lyt::FontRefLinkList 0 s32 mNum
+field nw::lyt::FontRefLinkList 4 nw::ut::internal::LinkListNode mNode
+field nw::lyt::TextureLinkList 0 s32 mNum
+field nw::lyt::TextureLinkList 4 nw::ut::internal::LinkListNode mNode
+field MapSagesPlace 54C Animator* mChangeAnimator
+field MapSagesPlace 574 s32 mAuroraMesh
+field MapFixed 53C sead::SafeString mFolder
+field MapRooms E3C StageEntrance mEntrances[64]
+field StageEntrance 1E s16 mRoom
+field MassGrassContactDelegate 4 MassGrassUnit* mOwner
+field MassGrassContactDelegate 8 s32 mFunction[2]
+field MassGrassTouchDelegate 4 MassGrassUnit* mOwner
+field MassGrassTouchDelegate 8 s32 mFunction[2]
+field SwordCutCheck 0 u16 mPushFrames
+field SwordCutCheck 2 bool mIsHit
+field MassGrassUnit 0 MassGrassState mState
+field MassGrassUnit 8 ActorModel* mModel
+field MassGrassUnit C ActorModel* mHoleModel
+field MassGrassUnit 10 ConstantColorHook* mColorHook
+field MassGrassUnit 14 TextureHook* mTextureHook
+field MassGrassUnit 18 TextureHook* mFrozenTextureHook
+field MassGrassUnit 1C CollisionShape* mShape
+field MassGrassUnit 20 Collider mCollider
+field MassGrassUnit 84 HitInfo* mHitInfo
+field MassGrassUnit 88 CollisionBody* mBody
+field MassGrassUnit 8C MassGrassContactDelegate mHitDelegate
+field MassGrassUnit 9C MassGrassContactDelegate mActorDelegate
+field MassGrassUnit AC MassGrassContactDelegate mArrowDelegate
+field MassGrassUnit BC MassGrassTouchDelegate mTouchDelegate
+field MassGrassUnit CC SwordCutCheck mSwordCheck
+field MassGrassUnit D0 s32 mTiltDirection
+field MassGrassUnit D4 s32 mTwistAngle
+field MassGrassUnit D8 s32 mTiltAngle
+field MassGrassUnit DC s32 mTargetTwist
+field MassGrassUnit E0 s32 mTargetTilt
+field MassGrassUnit E4 s32 mTiltSpeed
+field MassGrassUnit E8 u16 mWaitFrames
+field MassGrassUnit EA u8 mVariation
+field MassGrassUnit EC s32 mFreezeFrames
+field MassGrassUnit F0 s32 mFreezeFramesMax
+field MassGrassUnit F4 f32 mFreezeStep
+field MassGrassUnit F8 u32 mOriginalColor
+field MassGrassUnit FC u32 mOriginalColor2
+field MassGrassUnit 100 bool mIsSwaying
+field MassGrassUnit 101 bool mHidesNoEnemy
+field MassGrassUnit 102 bool mIsActorTouching
+field MassGrassUnit 103 bool mIsBombed
+field MassGrassBase 620 f32 mShapeOffsetY
+field MassGrassBase 624 s32 mCheckPhase
+field MassGrassBase 628 s32 mCheckPhaseMax
+field MassGrassBase 638 sead::Random mRandom
+field MassGrassBase 648 bool mCanTwist
+field MassGrassBase 649 bool mIsLawn
+field MassGrassBase 64A u8 mSpawnedEnemyNum
+field MassGrassBase 64B u8 mBurnColorKind
+field MassLawn 64C ActorHeap mUnitHeap
+field MassGrass 64C ActorHeap mUnitHeap
+field MassGrassHole 64C sead::PtrArray<ActorModel> mHoleModels
+field MassGrassHole 658 Animator* mHoleAnimators[10]
+field MassGrassHole 680 ActorHeap mHoleHeap
+field MassShrubContactDelegate 4 MassShrubUnit* mOwner
+field MassShrubContactDelegate 8 s32 mFunction[2]
+field MassShrubUnit 0 MassShrubState mState
+field MassShrubUnit 8 ActorModel* mBaseModel
+field MassShrubUnit C ActorModel* mTopModel
+field MassShrubUnit 10 sead::Vector3f mStartPosition
+field MassShrubUnit 1C sead::Vector3f mPosition
+field MassShrubUnit 28 sead::Vector3f mVelocity
+field MassShrubUnit 34 sead::Vector3f mDirection
+field MassShrubUnit 40 f32 mBounceSpeed
+field MassShrubUnit 44 f32 mSpeed
+field MassShrubUnit 48 f32 mFadeSpeed
+field MassShrubUnit 4C f32 mAlpha
+field MassShrubUnit 50 s32 mTargetAngle
+field MassShrubUnit 54 s32 mAngleX
+field MassShrubUnit 58 s32 mAngleY
+field MassShrubUnit 5C s32 mAngleZ
+field MassShrubUnit 60 s32 mRollSpeed
+field MassShrubUnit 64 s32 mTiltSpeed
+field MassShrubUnit 68 s32 mTargetTilt
+field MassShrubUnit 6C s32 mTargetTwist
+field MassShrubUnit 70 s32 mTiltDirection
+field MassShrubUnit 74 s32 mTiltAngle
+field MassShrubUnit 78 s32 mTwistAngle
+field MassShrubUnit 7C CollisionBody* mBody
+field MassShrubUnit 80 CollisionBody* mTouchBody
+field MassShrubUnit 84 s32 mFlyDelay
+field MassShrubUnit 88 s32 mWaitFrames
+field MassShrubUnit 8C s32 mFreezeFrames
+field MassShrubUnit 90 s32 mFreezeFramesMax
+field MassShrubUnit 94 f32 mFreezeStep
+field MassShrubUnit 98 SwordCutCheck mSwordCheck
+field MassShrubUnit 9C ConstantColorHook* mTopColorHook
+field MassShrubUnit A0 ConstantColorHook* mBaseColorHook
+field MassShrubUnit A4 u32 mOriginalColor
+field MassShrubUnit A8 u32 mOriginalColor2
+field MassShrubUnit AC MassShrubContactDelegate mHitDelegate
+field MassShrubUnit BC MassShrubContactDelegate mTouchDelegate
+field MassShrubUnit CC HitInfo* mHitInfo
+field MassShrubUnit D0 HitInfo* mTouchInfo
+field MassShrubUnit D4 bool mRollsReversed
+field MassShrubUnit D5 bool mIsShaking
+field MassShrubBase 61C sead::PtrArray<ActorModel> mTopModels
+field MassShrubBase 628 f32 mShapeOffsetY
+field MiniGameRSObjDelegate 4 MiniGameRSObj* mOwner
+field MiniGameRSObjDelegate 8 s32 mFunction[2]
+field MiniGameRSObj 410 CollisionShape* mShape
+field MiniGameRSObj 414 MiniGameRSObjDelegate mBallDelegate
+field MiniGameRSObj 424 xlink::HandleELink mEffect
+field MiniGameRSObj 42C ActorModel* mModel
+field MiniGameRSObj 430 Shadow* mShadow
+field MiniGameRSObj 435 bool mHasHitPot
+field MiniGameRSObj 436 bool mHasBounced
+field MiniGameRSObj 437 bool mIsFast
+field MiniGameRSObj 438 s32 mTargetId
+field MiniGameRSObj 43C s32 mHomingFrames
+field MiniGameRSObj 440 s32 mFrames
+field MiniGameRSObj 444 s32 mAngleX
+field MiniGameRSObj 448 s32 mAngleY
+field MiniGameRSObj 44C s32 mSpinSpeedX
+field MiniGameRSObj 450 s32 mSpinSpeedY
+field MiniGameRSObj 454 MiniGameRSObjDelegate mMapDelegate
+field MiniGameRSObj 464 sead::Vector3f mContactNormal
+field MiniGameRSObj 470 s32 mBounceNum
+field SpringAngle 0 s32 mAngle
+field SpringAngle 4 s32 mVelocity
+field PlayerStateRS 70 s32 mAngleOffset
+field PlayerStateRS 78 SpringAngle mChestAngle
+field FieldMap EC LayoutAnim mPinStockAnim
+field FieldMap F8 LayoutAnim mScopeInAnim
+field FieldMap 104 LayoutAnim mScopeOutAnim
+field FieldMap 110 LayoutAnim mKinStaInAnim
+field FieldMap 11C LayoutAnim mKinStaOutAnim
+field FieldMap 128 LayoutAnim mLeaveBaseAnim
+field FieldMap 134 LayoutAnim mBackToBaseAnim
+field FieldMap 140 LayoutAnim mPinValidAnim
+field FieldMap 14C LayoutAnim mBaseValidAnim
+field FieldMap 20C MapScopeButton* mScopeButton
+field FieldMap 210 C_006F35F8* mKinStaButton
+field FieldMap 214 C_006F26A0* mMapSwitch
+field FieldMap 21C nw::lyt::Pane* mAreaMapPane
+field FieldMap 220 nw::lyt::Pane* mFieldMapPane
+field FieldMap 224 nw::lyt::Pane* mPinUsableAreaPane
+field FieldMap 22C nw::lyt::Pane* mPinBasePane
+field FieldMap 230 TouchArea* mPinBaseTouchArea
+field PinSticked 38 LayoutAnim mStateAnim
+field PinSticked 44 LayoutAnim mDisableAnimL
+field PinSticked 50 LayoutAnim mDisableAnimS
+field PinSticked 5C LayoutAnim mColorAnim
+field PinSticked 68 StateMachine<PinSticked> mStateMachine
+field PinSticked 8C bool mIsDisabled
+field PinSticked 90 sead::Vector2f mPosition
+field PinSticked 98 PinColor mColor
+field PinSticked B4 nw::lyt::Pane* mAreaMapPane
+field PinSticked B8 nw::lyt::Pane* mUsableAreaPane
+field PinSticked BC FieldMap* mFieldMap
+field PinSticked 9C nw::lyt::Pane* mTouchPaneS
+field PinSticked A0 nw::lyt::Pane* mTouchPaneL
+field PinSticked A4 nw::lyt::Pane* mRootPane
+field PinSticked A8 nw::lyt::Pane* mPaneS
+field PinSticked AC nw::lyt::Pane* mPaneL
+field PinSticked B0 nw::lyt::Pane* mPicturePaneL
+slot ToggleButton 40 void showOff()
+slot ToggleButton 44 void playPushOff()
+slot ToggleButton 48 void playReleaseOff()
+slot ToggleButton 4C void playTurnOn()
+slot ToggleButton 50 void showOn()
+slot ToggleButton 54 void playPushOn()
+slot ToggleButton 58 void playReleaseOn()
+slot ToggleButton 5C void playTurnOff()
+slot ToggleButton 60 void showInvalid()
+slot ToggleButton 64 bool isAnimPlaying()
+slot nw::lyt::ArcResourceAccessor 0C void* getResource(u32 type, const char* name, s32* outSize)
+slot nw::lyt::ArcResourceAccessor 10 C_006F0AF8* getFont(const char* name)
+slot nw::lyt::ArcResourceAccessor 14 nw::lyt::TextureInfo* getTexture(const char* name)
+slot nw::lyt::ArcResourceAccessor 18 bool loadTexture(nw::lyt::TextureInfo* texture, const char* name)
+slot nw::lyt::ArcResourceAccessor 1C C_006F0AF8* loadFont(const char* name)
+slot LayoutResourceAccessor 10 C_006F0AF8* getFont(const char* name)
+slot LayoutResourceAccessor 14 nw::lyt::TextureInfo* getTexture(const char* name)
+slot LayoutResourceAccessor 18 bool loadTexture(nw::lyt::TextureInfo* texture, const char* name)
+slot LayoutResourceAccessor 1C C_006F0AF8* loadFont(const char* name)
+slot MassGrassContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MassGrassTouchDelegate 00 void invoke(s32* actorId, bool isTouching)
+slot MassGrassBase 6C void onUnitBreak(s32 index)
+slot MassShrubContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MiniGameRSObjDelegate 00 bool invoke(ContactInfo* contact)
+slot ActorBase 2C s32 getLightSlotIndex(ActorModel* model)
+func 0044E28C void Pin::updatePosition()
+func 0044E4F8 void Pin::setPanePosition(sead::Vector2f* position)
+func 0044D9D4 void Pin::getMapPosition(sead::Vector2f* outPosition)
+func 0044E590 void Pin::take()
+func 0044D16C void Pin::setColor(PinColor color)
+func 0044DA44 void Pin::setFieldMap(Widget* fieldMap)
+func 0044CF70 void Pin::pickUp(f32 x, f32 y)
+func 0044D0EC void MenuMgr::takePin()
+func 0051A988 void MenuMgr::pickUpPin(PinColor color, f32 x, f32 y)
+func 0058DD10 bool MenuMgr::isPinHeld()
+func 005191CC void MenuMgr::openPinMenu(sead::Vector2f* position, PinColor color)
+func 00471760 void PinMenuWindow::setPin(sead::Vector2f* position, PinColor color)
+func 0058D6C0 PinColor MenuMgr::getPinMenuColor()
+func 0058DAF8 bool MenuMgr::isPinColorChosen()
+func 0058DC24 bool MenuMgr::isPinDeleteChosen()
+func 00446B50 void FieldMap::pickUpPin(PinColor color, f32 x, f32 y)
+func 00446980 void FieldMap::placePin(sead::Vector2f* position, PinColor color)
+func 00446A68 void FieldMap::stickPin(sead::Vector2f* position, PinColor color)
+func 0044A374 void FieldMap::separatePin(sead::Vector2f* position)
+func 0044A2D8 f32 FieldMap::findNearestPin(sead::Vector2f* position, sead::Vector2f* outOffset, sead::Vector2f* outPinPosition)
+func 004490C4 void FieldMap::setPinsEnabled(bool isEnabled)
+func 00448700 void FieldMap::showPinBase()
+func 00448FD0 void FieldMap::hidePinBase()
+func 0068C7E0 f32 hermite(f32 t, f32 startTime, f32 startValue, f32 startSlope, f32 endTime, f32 endValue, f32 endSlope)
+func 002BF950 void ToggleButton::turnOff(bool isEnabled)
+func 002BF8D4 void ToggleButton::turnOn(bool isEnabled)
+func 004727B8 void MapScopeButton::setTouchable(bool isTouchable)
+func 00422CC4 ItemDrag::ItemDrag(AnimLayout* parent, const sead::SafeString& partName)
+func 0023256C bool PaneBatch::shiftToMember(sead::Matrix34f* matrix, s32 member, s32 paneIndex)
+func 003FDD44 SarcReader::SarcReader()
+func 003FD9B4 bool SarcReader::attach(const void* data)
+func 003FDC34 s32 SarcReader::readFileNames(s32* index, SarcFileName* names, s32 num)
+func 003FDB08 s32 SarcReader::findFile(const char* path)
+func 003FD944 void* SarcReader::getFile(s32 index, S_003FD944* outInfo)
+func 003FF1AC bool LayoutResourceAccessor::attach(const void* data, const char* rootDirectory)
+func 003FDE0C void LayoutResourceAccessor::registerFont(const char* name, C_006F0AF8* font)
+func 0026E810 void LayoutResourceAccessor::registerTexture(const char* name)
+func 003FDDC0 void nw::lyt::TextureInfo::freeTexture()
+func 00232C04 void CullingMgr::unregisterParts(s32 index)
+func 003FDE18 nw::ut::internal::LinkListNode* nw::lyt::FontRefLinkList::add(const char* name, C_006F0AF8* font, bool isOwned)
+func 003FDEA8 C_006F0AF8* nw::lyt::FontRefLinkList::find(const char* name)
+func 003FDF0C nw::lyt::FontRefLinkList::~FontRefLinkList()
+func 003FE1A4 nw::lyt::TextureInfo* nw::lyt::TextureLinkList::add(const char* name)
+func 005689FC nw::lyt::TextureInfo* nw::lyt::TextureLinkList::find(const char* name)
+func 003FE238 nw::lyt::TextureLinkList::~TextureLinkList()
+func 003FD738 bool nw::lyt::TextureInfo::load(void* data, u32 size)
+func 004CE768 void ActorModel::setCullingOff(bool isOff)
+func 00234CDC void MapSagesPlace::enterWait()
+func 00234DB0 void MapSagesPlace::executeWait()
+func 00234CE0 void MapSagesPlace::enterAppear()
+func 00234C30 void MapSagesPlace::executeAppear()
+func 00234CD8 void MapSagesPlace::enterHold()
+func 00234DAC void MapSagesPlace::executeHold()
+func 00234D98 void MapSagesPlace::appear()
+func 00234DB4 MapSagesPlace::MapSagesPlace(ActorParam* param)
+func 004D392C MapFixed::MapFixed(ActorParam* param, const sead::SafeString& folder)
+func 004D2F20 void MapFixed::createModel()
+func 00604BE0 void createMapSagesPlace(ActorParam* param)
+func 00604B80 void createMapPartsFixed(ActorParam* param)
+func 0060A774 MapFixed* createMapFixed(ActorParam* param)
+func 00606A10 MapFixed* createMapSurfaceFixed(ActorParam* param)
+func 001E4D1C bool SwordCutCheck::isCut(HitKind kind, s32 swordKind, sead::Vector3f* position, bool canPush)
+func 001E510C void SwordCutCheck::update(sead::Vector3f* position)
+func 002356D4 void MassGrassBase::dropContents(s32 index)
+func 002357B8 void MassGrassBase::spawnEnemyOrItem(MassBlock* block, bool hidesNoEnemy)
+func 00237288 s32 MassGrassBase::breakUnit(s32 index, MassGrassBreakKind kind)
+func 002375D4 MassGrassBase::MassGrassBase(ActorParam* param)
+func 002353B8 void MassGrassBase::initUnitShape(s32 index, sead::Vector3f* position, CollisionShape* shape)
+func 0023542C void MassGrassBase::initUnitModel(s32 index)
+func 002F8F5C void spawnGrassEnemy(sead::Vector3f* position, s32 kind)
+func 00235AC0 bool MassGrassUnit::onArrowContact(ContactInfo* contact)
+func 00235B30 void MassGrassUnit::onTouch(s32* actorId, bool isTouching)
+func 00235D50 bool MassGrassUnit::onActorContact(ContactInfo* contact)
+func 00235D88 bool MassGrassUnit::onHit(ContactInfo* contact)
+func 00235DC8 MassGrassUnit::MassGrassUnit()
+func 00237A7C void MassGrassHole::createHoleModels()
+func 00237DA8 void MassGrassHole::createUnits()
+func 004D44F4 void MassLawn::createUnits()
+func 00506068 void MassGrass::createUnits()
+func 00604C0C MassGrassHole* createMassGrassHole(ActorParam* param)
+func 0060A9C4 MassLawn* createMassLawn(ActorParam* param)
+func 0060B1AC MassGrass* createMassGrass(ActorParam* param)
+func 00513148 void ObjKinSta::startBound()
+func 0053ED30 sead::Matrix34f* PlayerMgr::getLeftHandMatrix()
+func 00341220 void PlayerMgr::slowDown()
+func 00291910 void PlayerMgr::startSwordCompete()
+func 00556E00 bool PlayerMgr::isSwordReachUnlimited()
+func 00556A04 bool PlayerMgr::isPreparingWallOut()
+func 0023830C void MassShrubBase::createUnits()
+func 00238858 void MassShrubBase::createTopModels()
+func 00238988 bool MassShrubUnit::onHit(ContactInfo* contact)
+func 00239330 bool MassShrubUnit::onTouch(ContactInfo* contact)
+func 002389D0 void MassShrubUnit::updateFly()
+func 00238DD4 void MassShrubUnit::checkHit(HitKind* kind, sead::Vector3f* position)
+func 0023934C bool MassShrubUnit::updateShake()
+func 00239470 MassShrubUnit::MassShrubUnit()
+func 0023B764 bool MiniGameRSObj::flyToTarget()
+func 0023B910 bool MiniGameRSObj::checkMapHit(sead::Vector3f* correction, f32 radius)
+func 0023BA44 void MiniGameRSObj::bounceOffMap(sead::Vector3f* correction)
+func 0023BC00 void MiniGameRSObj::updateModel()
+func 0023C1E8 void MiniGameRSObj::onMapContact(ContactInfo* contact)
+func 0023C260 bool MiniGameRSObj::onBallContact(ContactInfo* contact)
+func 0023C2D4 MiniGameRSObj::MiniGameRSObj(ActorParam* param)
+func 0023BCAC bool MiniGameRSObj::hit(sead::Vector3f* playerPosition, sead::Vector2f* stick)
+func 00604CF4 void createMiniGameRSObj(ActorParam* param)
+func 00324610 void SpringAngle::update(s32* target, f32 rate, f32 damping)
+func 002567B0 PlayerStateRS::PlayerStateRS(PlayerStateArg* arg)
+func 006541A4 void PlayerStateMgr::createStateRS()
+func 0028C740 void PlayerModel::setChestFlag10(bool isOn)
+func 00605ABC MassShrubLight* createMassShrubLight(ActorParam* param)
+func 00455564 void PinSticked::place(f32 x, f32 y)
+func 004557A0 void PinSticked::setColor(PinColor color)
+func 00456284 void PinSticked::stick(f32 x, f32 y)
+func 00455620 void PinSticked::setDisabled(bool isDisabled)
+func 006826CC s32 comparePins(PinSticked* pin, PinSticked* otherPin)
+func 00456468 PinSticked::PinSticked(FieldMap* fieldMap)
+func 00522D28 s32 LightMgr::getMainSlotIndex(s32 room)
+func 00522C70 s32 LightMgr::getSlot3Index(s32 room)
+func 002AF830 u8* getIceColor0()
+func 002AF82C u8* getIceColor0(s32 a0)
+func 002AF840 u8* getIceColor()
+func 00581B24 MapRoom* MapMgr::getMapRoom(s32 room)
+template 0066BF2C StateMachine<ItemDrag>::change(s32 state)
+template 0065EF0C StateMachine<MapSagesPlace>::change(s32 state)
+var 0070D540 s32 sMassShrubRollSpeed
+var 0070D544 s32 sMassShrubTurnSpeed
+var 0069E764 s32 sGrassEnemyKinds[3]
+var 0069E770 s32 sGrassEnemyRates[3]
+var 0074B6DC s32 sGrassEnemyActorIds[6]
+var 0070D8B0 s32 sMiniGameRSObjSpinSpeedX
+var 0070D8B4 s32 sMiniGameRSObjSpinSpeedY
+var 0070D8B8 s32 sMiniGameRSObjAnglePerFrame
+var 0070D8BC s32 sMiniGameRSObjBaseAngle
+var 0070D8C0 s32 sMiniGameRSObjFastAnglePerFrame
+var 007965AC sead::Vector3f sPlayerRSStartOffset
+var 007965B8 sead::Vector3f sPlayerRSLookPosition
+var 00711CF4 s32 sPlayerRSChestAngleMax
+local 00232320 node=a,0.5.r0 widget=10,0.1.r4
+local 00446980 pin=0,0.2.r5 pinsEnd=0,0.5.r0 touchArea=2b,0.1.r3 priority=2b,0.4.r1
+local 00446A68 pin=0,0.2.r5 pinsEnd=0,0.5.r0 touchArea=2b,0.1.r3 priority=2b,0.4.r1
+local 0044A374 candidate=b90 direction=b80 nearestPosition=b60 distance=0,0.6.s16 nearestDistance=0,0.12.s0 angle=23,1.0.r0 roundedAngle=62,0.5.r2 tryAngle=b6,0.1.r7 length=62,0.13.s3 scale=73,0.1.s1 minDistance=95,0.0.s0 pinDistance=a5,0.7.s1 length2=b6,0.9.s1 scale2=c3,0.1.s2 minDistanceBits=b3,0.0.r5 nextAngle=b6,0.0.r2
+local 0044D0EC slot=3,0.1.r0 slot2=b,1.0.r0 slot3=14,0.1.r0 slot4=17,0.3.r0
+local 0044D214 mode=11,0.2.r2
+local 0044D3DC position=b18 frame=0,0.3.s0 positionX=a,0.3.s16 positionY=14,0.4.s0
+local 0044D490 position=b20 grabOffsetY=c,0.16.s0
+local 0044D9D4 rootPosition=0,0.1.r2
+local 0044E28C panePosition=b28 flags=70,1.1.r0 nextY=12,0.19.s0 scaleY=2f,0.7.s3 rootPosition=44,0.3.r1 positionX=44,0.4.r0 positionY=44,0.4.r2
+local 0044E4F8 roundedX=0,0.3.r2 roundedY=c,0.3.r1
+local 0044E60C position=b30 offsetX=10,1.0.s16 offsetY=10,1.1.s0 frame=17,0.8.s18 isOverMap=2d,0.12.r5 rootPosition=2d,0.13.r1 positionX=2d,0.14.r0 positionY=2d,0.14.r2
+local 004727B8 flags=1a,0.1.r0
+local 0023256C member2=3,1.1.r12 visible=a,1.0.r3 isVisible=d,1.0.r0 translateX=f,0.2.s0
+local 002325F8 leaderPosition=b18 offset=17,1.0.r0 member=20,1.1.r1
+local 0023288C fileName=b168 reader=b48 nameLength=39,0.10.r4 prefixLength=4e,0.5.r9 isFound=8d,0.0.r0 textureName=ad,1.0.r0
+local 0026E810 textureInfoHolder=b,0.0.r8 textureInfo=b,0.2.r0
+local 003FDC34 readNum=0,0.5.r4 nodeIndex=27,0.3.r0 source=18,0.0.r0 destination=18,0.3.r1
+local 003FDDC0 deallocator=b10 deallocate=4,0.4.r12
+local 003FF1AC source=0,0.1.r5 destination=d,0.3.r0 character=d,0.4.r12 isAttached=0,0.4.r0
+local 00232C04 entryLock=15,0.1.r7
+local 00234A54 tagItem=7,0.3.r0
+local 00234B28 isVisible=6,0.1.r0
+local 00234CE0 track=13,0.1.r1 endFrame=1e,0.0.s3
+local 00234DB4 request=b88 animatorName=11f,1.0.r0
+local 004D2F20 modelPath=ba0 collisionPath=bf4 rotation=b11c modelData=2f,1.1.r0 animatorName=1da,1.0.r0 isOn=237,0.2.r0 isEnabled=240,1.0.r0 isSameRotation=137,1.0.r0 isSameScale=17c,1.0.r1 rotationFlags=15b,0.3.r0 scaleFlags=19f,0.7.r1
+local 004D392C body=d,0.16.r0
+local 002353B8 shapeY=0,0.7.s1 hitInfo=0,0.18.r0
+local 0023542C model=a,1.0.r1 newHook=1c,0.4.r7
+local 002356D4 block=5,0.1.r3 finder=b20 found=18,0.21.r0 kinSta=2e,1.0.r0
+local 002357B8 itemPosition=b40 roll=23,0.4.r6 rateSum=23,0.6.r5 fallbackKind=87,1.0.r7 kind=6d,0.0.r0 chosenKind=3c,0.0.r0 spawnKind=8c,1.0.r1 dropKind=8e,0.1.r4
+local 00235B30 statueHeight=6e,0.4.s0 enemyHeight=45,0.5.s0 playerHeight=17,0.6.s0 enemy=3c,0.4.r0 statue=66,0.1000.r0
+local 00235ED4 block=24,0.1.r9 state=28,0.0.r1 burnFrames=4c,0.1.r1 nextBurnFrames=4c,0.4.r2 easing=57,0.5.r0 rate=57,0.9.s0 burnColor=57,0.15.r1 hitMask=b1,1.0.r7 hitMask2=12e,1.0.r0 hitMask3=131,0.0.k-204 breakKind=e1,0.4.r1 breakKind2=1f3,0.1.r0 wasCut=15c,0.3.r0 tiltDirection=181,0.19.k-204 tiltDirectionToPlayer=19c,1.0.r0 color0=37f,0.17.r3 color1=37f,0.40.r1 unit=225,0.0.r1 tiltAngle=225,0.2.r0 tiltDirection2=255,0.15.k-204 tiltDirectionToPlayer2=26c,1.0.r0 touchSpeed=2b4,0.1.s20 squaredSpeed=2c1,0.8.s1 volume=2e0,0.2.s0 isPlaying=2cf,0.12.r0 tiltDirection3=3f8,0.19.k-204 tiltDirectionToActor=412,1.0.r0 touchLayer=305,0.23.r1 isMoving=482,0.5.k-204 nextTiltSpeed=46e,0.12.r0 toPlayer=bc4 modelMatrix=b48 twistMatrix=b98
+local 00237288 isBurnt=5,1.0.r8 unit=b,1.0.r4 block=11,1.1.r6 blockEvent=4c,1.1.r0 blockEvent2=38,1.1.r0
+local 002375D4 colorKind=0,0.28.r6
+local 002F8F5C param=b2d8
+local 00235678 unit=0,0.4.r0
+local 0023772C param=b2d8 index=0,0.3.r5
+local 00237940 playedEvent=a,0.2.r4 holeModel=3d,0.1.r1 animatorSlot=36,1.0.r0
+local 00237A7C request=ba8 blocksEnd=1c,0.3.r0 block=3d,0.1.r0 block2=3d,0.11.r1 blockArg=6c,1.0.r10 frame=99,0.2.s0
+local 00237DA8 blocksEnd=19,0.3.r9 unit=37,0.14.r0
+local 002381B4 unitOffset=0,0.3.r6 block=36,0.0.r0
+local 0023830C unit=37,1.0.r4 blocksEnd=1b,0.3.r0 block=3d,0.12.r0 block2=83,0.1.r0 block3=b3,0.5.r2 blockX=3d,0.14.s20 blockY=3d,0.15.s17 shapeZ=3d,0.16.s16 touchX=83,0.3.s2 touchZ=83,0.5.s1 touchY=83,0.7.s0 body=3d,0.18.r0 touchBody=7f,1.0.r9 touchShape=54,0.33.r0 hitInfo=b3,0.18.r0 touchInfo=c7,0.2.r0
+local 00238858 blocksEnd=6,0.9.r8 block=26,0.1.r0 block2=26,0.11.r1
+local 002389D0 matrix=b50 directionAngle=1d,0.1.r0 velocityY=1d,0.6.s0 isFacingFront=1d,0.8.r2 groundY=2e,0.2.s0 turnedAngle=46,0.2.r0 angle=64,0.1.r0 nextAngle=64,0.2.r1 deceleration=6e,0.16.s1 isFadedOut=89,0.88.r0 rollSpeed=52,0.1.r1 nextRollSpeed=52,0.2.r0
+local 00238DD4 toPlayer=b90 twistMatrix=b60 isPlayerDashing=21,0.1.r0 topColor0=e5,0.26.r2 topColor1=e5,0.47.r1 baseColor0=e5,0.78.r2 baseColor1=e5,0.99.r1
+local 0023934C isMoving=22,0.3.r5 nextSpeed=5,0.9.r0 roundedSpeed=1c,1.0.r0 nextTilt=1d,0.2.r0 dampedSpeed=5,0.13.s0
+local 002395CC blockIndex=0,0.4.r5 block=1e,1.1.r0 cameraPosition=13,0.8.r2 distanceX=21,0.2.s1 distanceZ=21,0.3.s0 work=b50 hitKind=7a,0.0.r1 nextState=a9,0.16.r1 unit=a9,0.18.r0 roll=bd,0.39.r0 cutUnit=bd,0.1.r11 nextState2=e8,0.5.r0 hitKind2=107,0.13.r1 freezeFrames=123,0.1.r1 brokenUnit=138,0.18.r1 isFadedOut=190,0.18.r0 goneUnit=1bb,0.3.r2
+local 0023B764 positionX=41,0.1.s5 positionZ=41,0.2.s6 positionY=23,0.4.G0 nextX=41,0.9.s1 nextZ=4d,0.12.s2
+local 0023B910 query=b74 start=b28 queryDefaults=ba0
+local 0023BA44 effect=b20 slowedY=52,0.5.s3 slowedZ=52,0.6.s0 slidX=47,0.5.s1 bouncedY=47,0.7.s2
+local 0023C010 correction=b20
+local 0023C2D4 isFast=0,0.75.r0 collider=67,1.2.r0
+local 0023BCAC work=b88 frameDifference=a,1.0.r0 hitWindow=a,1.1.r3 stickRate=29,0.0.s1 tension=29,0.7.s4 curve=29,0.12.s0 crowlySlot=60,0.8.r0
+local 00256034 targetAngle=b54 targetAngle2=b50 isSwingOver=7d,0.8.r0 stickX=21,0.21.s1 rawStickX=21,0.24.G2 stickX2=a0,0.15.s1 rawStickX2=a0,0.18.G2 chestAngle=21,0.11.r1 chestAngle2=a0,0.3.r1 chestAngle3=182,0.3.r1 chestAngle4=1ab,0.3.r2 stickX3=182,0.14.s1 scaledStickX=1bc,0.0.s0 mgrSlot=71,0.4.r4 ballSlot=c0,0.5.r4 mgr=6f,0.0.r0 ball=e7,0.0.r0 distanceX=e9,0.7.s0 distanceY=e9,0.8.s1 distanceZ=e9,0.9.s2
+local 00324610 velocity=0,0.9.r1

@@ -1,0 +1,3 @@
+CollisionCell::CollisionCell()
+{
+}

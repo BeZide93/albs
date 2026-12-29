@@ -1,0 +1,451 @@
+class 006C851C EnemyMedium
+class S_0032EF74 LineXZ
+class S_0024C740 WallRing
+class S_0054FC84 WallSegment
+class 006E38DC EnemyMediumJointCallback
+class C_006F8118 HitChecker
+same S_0032EDFC LineXZ
+same S_005500FC LineXZ
+same S_0032F024_ WallRing
+same S_0054FC98_ WallRing
+same S_0054FB50 WallRing
+same S_0015B4F4 EnemyMedium
+same S_0015D410 EnemyMedium
+same S_0015D4A4 EnemyMedium
+same S_0015E550 EnemyMedium
+same S_001603DC EnemyMedium
+same S_00161168 EnemyMedium
+same S_0015BAA4 EnemyMedium
+same S_0015BAB0 EnemyMedium
+same S_0015C114 EnemyMedium
+same S_0015C2DC EnemyMedium
+same S_0015C474 EnemyMedium
+same S_0015C5C0 EnemyMedium
+same S_0015C680 EnemyMedium
+same S_0015C6A8 EnemyMedium
+same S_0015CE4C EnemyMedium
+same S_0015CE94 EnemyMedium
+same S_0015D0D4 EnemyMedium
+same S_0015D12C EnemyMedium
+same S_0015D1E8 EnemyMedium
+same S_0015D270 EnemyMedium
+same S_0015E2C4 EnemyMedium
+same S_0015E388 EnemyMedium
+same S_0015E3CC EnemyMedium
+same S_0015E430 EnemyMedium
+same S_0015EEBC EnemyMedium
+same S_0015EEDC EnemyMedium
+same S_0015FBE0 EnemyMedium
+same S_0015FC0C EnemyMedium
+same S_00160190 EnemyMedium
+same S_00160348 EnemyMedium
+same S_004F8938 EnemyMedium
+same S_004FAD44 EnemyMedium
+same S_004FC554 EnemyMedium
+same S_0036BE4C EnemyMedium
+same S_0015C5C0_E50 xlink::EventELink
+same S_0015D12C_E10 xlink::EventELink
+same S_0015C5C0_E50_20 nw::eft::EmitterSet
+same S_0015D12C_E10_20 nw::eft::EmitterSet
+same S_0016169C ActorParam
+same S_00389570 ObjPictureSahasPupil
+same S_00389790 ObjPictureSahasPupil
+same S_003897C8 ObjPictureSahasPupil
+same S_004F766C HitChecker
+same S_004F790C HitChecker
+same S_0052FD14 ActorTable
+same S_0052FCA4_ ActorTable
+enum Actor/Boss/EnemyMediumState s32 { cEnemyMediumState_StartEventEndWait = 0, cEnemyMediumState_EndEventEndWait = 1, cEnemyMediumState_StartWait = 2, cEnemyMediumState_Wait = 3, cEnemyMediumState_ChantToWall = 4, cEnemyMediumState_ToWall = 5, cEnemyMediumState_WallIn = 6, cEnemyMediumState_WallWait = 7, cEnemyMediumState_WallWaitForWallMove = 8, cEnemyMediumState_WallWaitForWallOut = 9, cEnemyMediumState_WallMove = 10, cEnemyMediumState_WallOut = 11, cEnemyMediumState_ChantFireMagic = 12, cEnemyMediumState_FireMagic = 13, cEnemyMediumState_ChantThunderMagic = 14, cEnemyMediumState_ThunderMagic = 15, cEnemyMediumState_ChantSoldierMagic = 16, cEnemyMediumState_SoldierMagic = 17, cEnemyMediumState_Flinch = 18, cEnemyMediumState_FlinchRevival = 19, cEnemyMediumState_Reaction = 20, cEnemyMediumState_Die = 21, cEnemyMediumState_Hide = 22, cEnemyMediumState_Dummy = 23, cEnemyMediumState_Guard = 24, cEnemyMediumState_PrepareAngry = 25, cEnemyMediumState_ToWallForAngry = 26, cEnemyMediumState_AngryWait = 27, cEnemyMediumState_Angry = 28, cEnemyMediumState_AngryEnd = 29, cEnemyMediumState_EventHide = 30 }
+enum Actor/Boss/EnemyMediumAnim s32 { cEnemyMediumAnim_NpcWait = 0, cEnemyMediumAnim_Wait = 1, cEnemyMediumAnim_Magic = 2, cEnemyMediumAnim_ToWallStart = 3, cEnemyMediumAnim_ToWallEnd = 4, cEnemyMediumAnim_EscapeEnd = 5, cEnemyMediumAnim_WallWait = 6, cEnemyMediumAnim_EmergeStart = 7, cEnemyMediumAnim_EmergeEnd = 8, cEnemyMediumAnim_Flinch = 9, cEnemyMediumAnim_Damage = 10, cEnemyMediumAnim_Hit = 11, cEnemyMediumAnim_Revival = 12, cEnemyMediumAnim_Guard = 13, cEnemyMediumAnim_AngryStart = 14, cEnemyMediumAnim_Angry = 15, cEnemyMediumAnim_AngryEnd = 16 }
+enum Actor/Boss/MediumStunPhase u8 { cMediumStunPhase_None = 0, cMediumStunPhase_Started = 1, cMediumStunPhase_Running = 2, cMediumStunPhase_LimitReached = 3 }
+enum Actor/Npc/NpcMediumKind s32 { cNpcMediumKind_WithZelda = 0, cNpcMediumKind_AfterBattle = 1, cNpcMediumKind_WithSahasPupil = 2 }
+size LineXZ 28
+size WallSegment 34
+size WallRing 424
+size HitChecker 5C
+file C_006C851C Actor/Boss/EnemyMedium
+file NpcMedium Actor/Npc/NpcMedium
+file F_0015B880 Actor/Boss/EnemyMediumStates1
+file F_0015C2B4 Actor/Boss/EnemyMediumStates2
+file F_0015C5C0 Actor/Boss/EnemyMediumStates3
+file F_0015E278 Actor/Boss/EnemyMediumStates4
+file F_0015EEBC Actor/Boss/EnemyMediumStates5
+file F_0015FA90 Actor/Boss/EnemyMediumStates6
+file F_00160348 Actor/Boss/EnemyMediumStates7
+file F_00162E64 Actor/Enemy/EnemyOmugaiStates2
+note LineXZ A line from one point to another, seen from above; the height plays no part in it.
+note WallRing The walls around an arena, one after the other; they come from a rail of the map.
+note WallSegment One of the walls around an arena; its normal points into the room.
+note 005500C0 The cross product with a line from the same start to a point: positive if the point is on the right.
+note 005500FC Whether the point lies in the fan that opens to both sides of the line.
+note 0054FF8C Where the two lines meet if they went on forever; false if they are parallel.
+note 0032F024 Points of the rail at another height leave a gap between two walls.
+note 0054FBB0 The wall before this one; the first is followed by the last.
+note 0054F774 The point where a ray along the ground hits the walls.
+note 0054FC98 The nearest wall, or the one next to it if the player stands closer to the way there.
+note EnemyMedium Yuga, called Medium by the game: alone, or in the castle with two clones; mArgs[1] is 0 alone, 1 for the main one and 2 and 3 for the clones.
+note NpcMedium Yuga in events; mArgs[1] picks the scene: 0 carries off Zelda's picture, 1 takes the place of the beaten boss, 2 is the scene with the pupil and the girl of Sahasrahla.
+note HitChecker A second shape of an enemy, made from the shape table of its profile, that looks for its own hits.
+note EnemyMedium.mCanLeaveEntryWall Alone in the wall it leaves the place where it went in only once, then it waits there for the player.
+note EnemyMedium.mAttacksNext In the battle with the clones: whether it attacks next or goes to the wall.
+note EnemyMedium.mStunStartLife The life when the stun began; one stun costs 16 at most.
+note 0015FF78 Goes along the wall to the neighbor that is farther from the player.
+note 0015FC8C Sends the main one and both clones to three walls that are two apart, each the shorter way.
+note 0015C534 Whether the main one has been angry already; its attacks are stronger then.
+field LineXZ 0 sead::Vector3f mStart
+field LineXZ C sead::Vector3f mEnd
+field LineXZ 18 sead::Vector3f mNormal
+field LineXZ 24 f32 mDistance
+field WallSegment 0 sead::Vector3f mStart
+field WallSegment C sead::Vector3f mEnd
+field WallSegment 18 sead::Vector3f mCenter
+field WallSegment 24 sead::Vector3f mNormal
+field WallSegment 30 bool mIsGap
+field WallRing 0 sead::Vector3f mCenter
+field WallRing C s32 mWallNum
+field WallRing 10 WallSegment mWalls[20]
+field WallRing 420 bool mIsSet
+field EnemyMediumJointCallback 4 EnemyMedium* mMedium
+field EnemyMediumJointCallback 8 s32 mJoint
+field EnemyMediumJointCallback C s32 mAngle
+field EnemyMedium 8E0 Timer mStateTimer
+field EnemyMedium 8EC Timer mAttackWaitTimer
+field EnemyMedium 8F8 Timer mRiseTimer
+field EnemyMedium 904 s32 mTargetWall
+field EnemyMedium 908 bool mIsNeighborWall
+field EnemyMedium 90C s32 mIntoWallAngle
+field EnemyMedium 910 f32 mWallSpeed
+field EnemyMedium 914 s32 mMoveTargetWall
+field EnemyMedium 918 bool mAttacksNext
+field EnemyMedium 91A bool mIsFireForward
+field EnemyMedium 91C HitAttr* mStunHitAttr
+field EnemyMedium 920 HitAttr* mTrioHitAttr
+field EnemyMedium 924 HitAttr* mNormalHitAttr
+field EnemyMedium 928 HitAttr* mBarrierHitAttr
+field EnemyMedium 938 Timer mFireTimer
+field EnemyMedium 944 Timer mThunderTimer
+field EnemyMedium 950 Timer mSummonTimer
+field EnemyMedium 95C s32 mWallStuckFrames
+field EnemyMedium 964 Animator* mSideAnimator
+field EnemyMedium 968 Animator* mSideLineAnimator
+field EnemyMedium 96C Animator* mFrontAnimator
+field EnemyMedium 970 Animator* mFrontLineAnimator
+field EnemyMedium 974 ActorModel* mSideModel
+field EnemyMedium 978 ActorModel* mFrontModel
+field EnemyMedium 97C ModelTexture* mFlatTexture
+field EnemyMedium 980 ActorModel* mWallModel
+field EnemyMedium 984 WallTracer* mWallTracer
+field EnemyMedium 988 sead::Vector3f mWallPosition
+field EnemyMedium 994 sead::Vector3f mWallTarget
+field EnemyMedium 9A0 sead::Vector3f mPrevWallTarget
+field EnemyMedium 9AC bool mIsOnWall
+field EnemyMedium 9AD bool mIsFlatVisible
+field EnemyMedium 9AE bool mIsInWall
+field EnemyMedium 9B0 f32 mWallSpeedRate
+field EnemyMedium 9B4 WallRing mWallRing
+field EnemyMedium DD8 s32 mParentPlacementActorId
+field EnemyMedium DDC ActorHeap mFlatHeap
+field EnemyMedium DE0 ActorHeap mTracerHeap
+field EnemyMedium DE4 ActorHeap mStateHeap
+field EnemyMedium DE8 ActorHeap mAnimHeap
+field EnemyMedium DEC bool mStartsWithEvent
+field EnemyMedium DEE s16 mStunStartLife
+field EnemyMedium DF1 bool mIsPassChecked
+field EnemyMedium DF4 s32 mClonePlacementIds[2]
+field EnemyMedium DFC s32 mMainPlacementId
+field EnemyMedium E00 s32 mHeadJoint
+field EnemyMedium E04 s32 mEntryWall
+field EnemyMedium E08 s32 mExitWall
+field EnemyMedium E0C s32 mWallMoveNum
+field EnemyMedium E10 xlink::HandleELink mAfterImageEffect
+field EnemyMedium E18 HitChecker* mBarrier
+field EnemyMedium E1C bool mSummonsFirst
+field EnemyMedium E20 Timer mGuardTimer
+field EnemyMedium E2C bool mIsAngry
+field EnemyMedium E30 CameraEvent* mCameraEvent
+field EnemyMedium E34 sead::Vector3f mVanishPosition
+field EnemyMedium E40 Timer mVanishTimer
+field EnemyMedium E4D bool mRequestsEndDemo
+field EnemyMedium E4E bool mIsStunned
+field EnemyMedium E50 xlink::HandleELink mStunEffect
+field EnemyMedium E58 s32 mFloatPhase
+field EnemyMedium E5C Animator* mAngryAnimator
+field EnemyMedium F68 sead::Vector3f mAngryCameraAt
+field EnemyMedium F74 sead::Vector3f mAngryCameraStartAt
+field EnemyMedium F80 C_006F7C20 mAngryCameraDelegate
+field EnemyMedium F90 s32 mAngryCameraStartAngle
+field EnemyMedium F94 s32 mAngryCameraAngleOffset
+field EnemyMedium F98 s32 mVanishedClone
+field EnemyMedium F9D MediumStunPhase mStunPhase
+field EnemyMedium FA0 f32 mStartAnimFrame
+field EnemyMedium FA4 f32 mTargetTiltBackRate
+field EnemyMedium FA8 EnemyMediumJointCallback mHeadCallback
+field EnemyMedium FB8 s32 mTargetHeadAngle
+field EnemyMedium FBC sead::Vector3f mWallEntryPosition
+field NpcMedium 98C CameraRequest mCameraRequest
+field NpcMedium 994 CameraParam mCameraParam
+field NpcMedium 9C4 xlink::HandleELink mFireEffect
+field NpcMedium 9CC C_006E4A50 mFade
+field NpcMedium A06 u16 mLeftHandJoint
+field NpcMedium A08 s32 mPictureId
+field NpcMedium A0C s32 mSahasGirlId
+field NpcMedium A10 s32 mStep
+field NpcMedium A14 s32 mSubModelRootJoint
+field NpcMedium A18 bool mIsPictureEventStarted
+field ObjPictureZelda 434 Animator* mAnimator
+field ObjPictureZelda 478 s32 mTargetId
+field ObjPictureSahasPupil 464 Animator* mAnimator
+field ObjPictureSahasPupil 46C s32 mTargetId
+field ObjPictureSahasPupil 481 bool mIsFloatEnd
+field HitChecker 10 sead::Vector3f mOffset
+field HitChecker 1C sead::Vector3f mSize
+field HitChecker 28 Actor* mActor
+field HitChecker 2C CollisionShape* mShape
+field HitChecker 34 HitInfo* mHitInfo
+field HitChecker 48 ContactDelegate* mDelegate
+field HitChecker 4C HitAttr* mHitAttr
+field C_006D7124 30 s32 mJoint
+field C_006D36CC 10 EnemyBase* mOwner
+field C_006D36CC 18 ActorModel* mModel
+field C_006D36CC 1C Animator* mAnimator
+field C_006D36CC 20 Animator* mMaterialAnimator
+field C_006D36CC 24 bool mFollowsOwnerScale
+field EnemyMedium DF0 bool mCanLeaveEntryWall
+field NpcSahasGirl 98C f32 mTargetY
+field ObjPictureZelda 4A0 bool mIsHeld
+func 0032EF74 LineXZ* LineXZ::set(sead::Vector3f* start, sead::Vector3f* end)
+func 0032EDFC void LineXZ::rotate(s32 angle)
+func 0032EF0C static F3 LineXZ::calcNormal(sead::Vector3f* start, sead::Vector3f* end)
+func 005500C0 f32 LineXZ::getSide(LineXZ* toPoint)
+func 00550078 bool LineXZ::isOnRight(sead::Vector3f* point)
+func 005500FC bool LineXZ::isWithinAngle(sead::Vector3f* point, s32 angle)
+func 0054FF8C bool LineXZ::getIntersection(sead::Vector3f* point, LineXZ* other)
+func 0032ECE0 static bool LineXZ::isCrossing(sead::Vector3f* start1, sead::Vector3f* end1, sead::Vector3f* start2, sead::Vector3f* end2)
+func 0032F024 void WallRing::set(s32 railIndex, f32 height)
+func 0054FA98 sead::Vector3f* WallRing::getStart(s32 wall)
+func 0054F9B8 sead::Vector3f* WallRing::getEnd(s32 wall)
+func 0054F9E4 sead::Vector3f* WallRing::getWallCenter(s32 wall)
+func 0054FA10 sead::Vector3f* WallRing::getNormal(s32 wall)
+func 0054FAC0 s32 WallRing::getAngle(s32 wall)
+func 0054FBB0 s32 WallRing::getPrev(s32 wall)
+func 0054FC84 s32 WallRing::getNext(s32 wall)
+func 0054FBC4 s32 WallRing::findNearest(sead::Vector3f* position, f32* outLead)
+func 0054FB50 s32 WallRing::countBackward(s32 from, s32 to)
+func 0054FB80 s32 WallRing::countForward(s32 from, s32 to)
+func 00550244 bool WallRing::isGap(s32 wall)
+func 0054F774 F3 WallRing::castRay(sead::Vector3f* position, s32 angle, s32* outWall)
+func 0054F764 F3 WallRing::castRayFromCenter(s32 angle, s32* outWall)
+func 0054FC98 s32 WallRing::findAwayFromPlayer(sead::Vector3f* position, bool* outIsNeighbor, f32 distance)
+func 0015BB14 void EnemyMedium::enterStartEventEndWait()
+func 0015F8C8 void EnemyMedium::executeStartEventEndWait()
+func 00160190 void EnemyMedium::exitStartEventEndWait(s32 next)
+func 0015FC0C void EnemyMedium::enterEndEventEndWait()
+func 0015E4FC void EnemyMedium::executeEndEventEndWait()
+func 0015FBE0 void EnemyMedium::exitEndEventEndWait(s32 next)
+func 0015E430 void EnemyMedium::enterStartWait()
+func 0015C500 void EnemyMedium::executeStartWait()
+func 0015E2C4 void EnemyMedium::exitStartWait(s32 next)
+func 0015BB18 void EnemyMedium::enterWait()
+func 0016122C void EnemyMedium::executeWait()
+func 0015BAA4 void EnemyMedium::exitWait(s32 next)
+func 0015D0D4 void EnemyMedium::enterChantToWall()
+func 004F8938 void EnemyMedium::executeChantToWall()
+func 0015E54C void EnemyMedium::exitChantToWall(s32 next)
+func 0015C774 void EnemyMedium::enterToWall()
+func 0015AF20 void EnemyMedium::executeToWall()
+func 0015C66C void EnemyMedium::exitToWall(s32 next)
+func 0015C900 void EnemyMedium::enterWallIn()
+func 0015B4F4 void EnemyMedium::executeWallIn()
+func 0015C680 void EnemyMedium::exitWallIn(s32 next)
+func 0015D414 void EnemyMedium::enterWallWait()
+func 0015C114 void EnemyMedium::executeWallWait()
+func 0015D1E8 void EnemyMedium::exitWallWait(s32 next)
+func 0016042C void EnemyMedium::enterWallWaitForWallMove()
+func 0015FC8C void EnemyMedium::executeWallWaitForWallMove()
+func 001603DC void EnemyMedium::exitWallWaitForWallMove(s32 next)
+func 0015D410 void EnemyMedium::enterWallWaitForWallOut()
+func 0015FB24 void EnemyMedium::executeWallWaitForWallOut()
+func 00160348 void EnemyMedium::exitWallWaitForWallOut(s32 next)
+func 0015D270 void EnemyMedium::enterWallMove()
+func 0015BD40 void EnemyMedium::executeWallMove()
+func 0015D12C void EnemyMedium::exitWallMove(s32 next)
+func 0015CECC void EnemyMedium::enterWallOut()
+func 0015B8C8 void EnemyMedium::executeWallOut()
+func 0015CE94 void EnemyMedium::exitWallOut(s32 next)
+func 0015FAFC void EnemyMedium::enterChantFireMagic()
+func 0015E4BC void EnemyMedium::executeChantFireMagic()
+func 0015FAF8 void EnemyMedium::exitChantFireMagic(s32 next)
+func 0015CB98 void EnemyMedium::enterFireMagic()
+func 0015C314 void EnemyMedium::executeFireMagic()
+func 0015E2C0 void EnemyMedium::exitFireMagic(s32 next)
+func 001601C4 void EnemyMedium::enterChantThunderMagic()
+func 0015F888 void EnemyMedium::executeChantThunderMagic()
+func 0016018C void EnemyMedium::exitChantThunderMagic(s32 next)
+func 0015F42C void EnemyMedium::enterThunderMagic()
+func 0015D5B0 void EnemyMedium::executeThunderMagic()
+func 0015EED8 void EnemyMedium::exitThunderMagic(s32 next)
+func 0016019C void EnemyMedium::enterChantSoldierMagic()
+func 0015F848 void EnemyMedium::executeChantSoldierMagic()
+func 00160188 void EnemyMedium::exitChantSoldierMagic(s32 next)
+func 0015EF88 void EnemyMedium::enterSoldierMagic()
+func 0015D4DC void EnemyMedium::executeSoldierMagic()
+func 0015EED4 void EnemyMedium::exitSoldierMagic(s32 next)
+func 0015C6A8 void EnemyMedium::enterFlinch()
+func 0015AE04 void EnemyMedium::executeFlinch()
+func 0015C5C0 void EnemyMedium::exitFlinch(s32 next)
+func 004FAD44 void EnemyMedium::enterFlinchRevival()
+func 0015E2F0 void EnemyMedium::executeFlinchRevival()
+func 004FC554 void EnemyMedium::exitFlinchRevival(s32 next)
+func 0015D26C void EnemyMedium::enterReaction()
+func 0015BBF0 void EnemyMedium::executeReaction()
+func 0015D128 void EnemyMedium::exitReaction(s32 next)
+func 0015B884 void EnemyMedium::enterDie()
+func 00161168 void EnemyMedium::executeDie()
+func 0015B880 void EnemyMedium::exitDie(s32 next)
+func 0015BAB0 void EnemyMedium::enterHide()
+func 00161228 void EnemyMedium::executeHide()
+func 0015BA5C void EnemyMedium::exitHide(s32 next)
+func 0015C474 void EnemyMedium::enterDummy()
+func 0015ACFC void EnemyMedium::executeDummy()
+func 0015C2D8 void EnemyMedium::exitDummy(s32 next)
+func 0015C4B0 void EnemyMedium::enterGuard()
+func 0015AD00 void EnemyMedium::executeGuard()
+func 0015C2DC void EnemyMedium::exitGuard(s32 next)
+func 0015EEDC void EnemyMedium::enterPrepareAngry()
+func 0015D4A4 void EnemyMedium::executePrepareAngry()
+func 0015EEBC void EnemyMedium::exitPrepareAngry(s32 next)
+func 0015E388 void EnemyMedium::enterAngryWait()
+func 0036BE4C void EnemyMedium::executeAngryWait()
+func 0015EE94 void EnemyMedium::exitAngryWait(s32 next)
+func 0015C420 void EnemyMedium::enterAngry()
+func 0015ABE8 void EnemyMedium::executeAngry()
+func 0015C2B8 void EnemyMedium::exitAngry(s32 next)
+func 0015D238 void EnemyMedium::enterAngryEnd()
+func 0015BA14 void EnemyMedium::executeAngryEnd()
+func 0015D104 void EnemyMedium::exitAngryEnd(s32 next)
+func 0015E3CC void EnemyMedium::enterEventHide()
+func 0015C2B4 void EnemyMedium::executeEventHide()
+func 0015E278 void EnemyMedium::exitEventHide(s32 next)
+func 0015AD54 void EnemyMedium::playAnimAt(EnemyMediumAnim anim, s32 blendFrames, f32 frame)
+func 0015B580 EnemyMedium* EnemyMedium::getClone(s32 index)
+func 00161178 EnemyMedium* EnemyMedium::getMain()
+func 0015C534 bool EnemyMedium::isMainAngry()
+func 0015B650 bool EnemyMedium::isMagicActive()
+func 0015D0E0 void EnemyMedium::disableContact()
+func 0015EE98 void EnemyMedium::enableContact()
+func 0015D6F4 void EnemyMedium::updateInWall()
+func 0015E550 void EnemyMedium::createFlat()
+func 0015F8F4 void EnemyMedium::findOthers()
+func 00160430 void EnemyMedium::changeCloneStates(EnemyMediumState state)
+func 00160484 bool EnemyMedium::tryEscape()
+func 0015FB88 bool EnemyMedium::areClonesInState(EnemyMediumState state)
+func 0015FF78 bool EnemyMedium::startWallMove(bool isForced)
+func 0015FA90 void EnemyMedium::summonSoldier(sead::Vector3f* position, s32 angle)
+func 00521F10 bool EnemyMedium::isInFrontOfWall(sead::Vector3f* position)
+func 0015CE4C void EnemyMedium::updateAngryCamera(CameraParam* param, sead::Vector3f* at)
+func 0050F5CC NpcMedium::NpcMedium(ActorParam* param)
+func 0050E5B8 void NpcMedium::findSahasGirl()
+func 0050F444 void NpcMedium::findZeldaPicture()
+func 0050F4A8 void NpcMedium::findSahasPupilPicture()
+func 0050E674 bool NpcMedium::updateZeldaAction(s32 action)
+func 0050E868 bool NpcMedium::updateAfterBattleAction(s32 action)
+func 0050EEEC bool NpcMedium::updateSahasPupilAction(s32 action)
+func 0050ECC8 void NpcMedium::updateAfterBattle()
+func 006393F8 bool NpcMedium::updateWaitAnim(bool isLooking)
+func 00687E28 ObjPictureZelda* castToObjPictureZelda(ActorBase* actor)
+func 002CDFC4 void ObjPictureZelda::playActionAnim(s32 action)
+func 002CF064 void ObjPictureZelda::startMove(s32* targetId)
+func 002CF084 void ObjPictureZelda::startCarry()
+func 002CF114 void ObjPictureZelda::startAppear(s32* targetId)
+func 00389558 void ObjPictureSahasPupil::startFloat()
+func 00389570 bool ObjPictureSahasPupil::isMoveEnd()
+func 00389584 void ObjPictureSahasPupil::startMove(s32* targetId)
+func 003895A4 void ObjPictureSahasPupil::startPutAway()
+func 003897C8 bool ObjPictureSahasPupil::isPutAwayEnd()
+func 00389790 bool ObjPictureSahasPupil::isFloatEnd()
+func 004EC07C void SoundMgr::prepareLocationBgm()
+func 004FA95C HitChecker* EnemyBase::createHitChecker(Actor* owner, s32 shapeIndex, HitAttr* hitAttr)
+func 004F790C void HitChecker::setPosition(sead::Vector3f* position, sead::Vector3f* scale)
+func 004F7A00 bool HitChecker::check()
+func 0049216C void makeMatrixXYZ(sead::Matrix34f* out, s32* angles, sead::Vector3f* position)
+func 0036BE78 bool C_006E4B68::update()
+func 0026171C void C_006D7124::update(sead::Vector3f* position, s32* angleY, s32* angleX)
+func 0024D3F0 void requestMediumFire(sead::Vector3f* center, s32* parentId, s32* angle, bool isForward, bool isStrong, s16 leavesNoFire)
+func 0024D32C void requestMediumWallFire(s32* parentId, s32 fromWall, s32 toWall, bool isForward, bool isStrong)
+func 00318274 void requestMediumThunder(sead::Vector3f* position, s32* angle, s32* parentId, s16 kind, bool isErased)
+func 003178B4 void requestMediumSummons(sead::Vector3f* position, s32* angle, s32* parentId, s16 kind, bool isPaint, s32* angleX, bool a6)
+func 0015CBD8 void EnemyMedium::spawnFire()
+func 0052FD14 s32 ActorTable::countIf(void* filter)
+func 0052FCA4 ActorBase** ActorTable::findNextIf(void* filter, ActorBase** start)
+func 0058F5A4 bool isMediumClone(s32* filter, ActorBase* actor)
+func 0058F528 bool isMediumSoldier(s32* filter, ActorBase* actor)
+func 005330BC s32 ModelResource::findModelIndex(const sead::SafeString& name)
+func 004ED46C void CameraMgr::shake(s32 kind)
+func 00293F34 void SoundMgr::stopSpecialBgm()
+func 001FE4C0 void WallTracer::clearActor()
+func 001FE6C8 WallTracer::WallTracer()
+func 0030022C ModelTexture::ModelTexture()
+func 002FF8A4 void ModelTexture::create(s32 width, s32 height, s32 maxModels, bool hasAlpha, sead::Heap* heap, s32 depthAddress)
+func 002FF5BC void ModelTexture::requestDraw()
+func 0058AC9C bool EnemyBase::isAnimBlending()
+func 00582250 sead::PtrArrayImpl* MapMgr::getRails()
+func 004EB908 bool SoundMgr::playLocationBgm(s32 fadeFrames, bool kind)
+func 004E9CD4 void SoundMgr::restartLocationBgm()
+func 0036C058 void C_006E4B68::start(s32 startFrames, s32 endFrames, bool stopsEffects)
+func 0036B758 void C_006E4B68::end()
+func 0028FE00 bool PlayerMgr::requestWallOut(bool isForced)
+func 0060B3B8 void createNpcMedium(ActorParam* param)
+func 00603128 void createEnemyMedium(ActorParam* param)
+func 0028FE08 bool PlayerStateMgr::requestWallOut(bool isForced)
+func 0016169C EnemyMedium::EnemyMedium(ActorParam* param)
+var 0074209C sead::Vector3f sAngryCameraOffset
+var 0070AD18 s32 sFlatTextureWidth
+var 0070AD1C s32 sFlatTextureHeight
+var 007421C8 EnemyParam sEnemyMediumParam
+var 00697DE0 s32 sMediumWallStops[6]
+var 0073B704 sead::Vector3f sWallRingDefaultNormal
+local 0015AD54 requestedBlendFrames=0,0.0.r4
+local 0015B580 placementId=6,0.2.r1 clone=1f,0.1000.r0
+local 0015B650 filter=b10
+local 0015B77C offset=b2c direction=b38 focus=b20
+local 0015B8C8 rate=c,1.0.s0 wallHeight=15,0.2.s2 fallRate=15,0.9.s0
+local 0015BD40 targetCenter=0,0.8.r4 halfDepth=bc8 markFront=ba4 markBack=b98 movedX=46,0.4.s0 movedZ=46,0.5.s1 diffX=5d,0.4.s0 diffZ=5d,0.5.s1 hasCrossed=53,0.2.r0 other=8f,0.0.r5 isTurning=aa,0.2.r0 wallNormal=b70 effectMatrix=b60 effectPosition=b7c vector=b8c wallHeight=da,1.0.s0
+local 0015C114 playerPosition=e,0.1.r5 wall=e,0.8.r0 diffX=e,0.17.s1 diffZ=e,0.19.s0
+local 0015C534 isAngry=d,1.1.r0
+local 0015CBD8 stop=10,0.0.r0 reverseStop=72,1.0.r0 isBackward=10,0.1.r3 isStrong=64,0.1.r0 isReverseStrong=80,0.2.r0 toWall=17,0.6.r8 reverseToWall=0,0.1.r7 isPlayerOnRight=1f,0.28.r5 inwardAngle=1f,0.36.r6 work=b58
+local 0015CECC wallHeight=0,0.22.s19 wall=24,0.5.r0 angle=24,0.19.r7 wallNormal=24,0.10.r5 work=b88
+local 0015D270 effectHeight=4f,0.2.s0
+local 0015D5B0 cloneIndex=a,0.0.r0
+local 0015EF88 sideOffset=b4c secondPosition=b64 firstPosition=b58 wall=63,0.3.r0 firstAngle=23,0.27.r7 secondAngle=bb,0.14.r6 from=b3c hitWall=b40 centerDistance=23,0.34.s0 firstDiffX=c9,0.5.s0 firstDiffZ=c9,0.6.s1 secondDiffX=c9,0.15.s0 secondDiffZ=c9,0.16.s1
+local 0015F42C wall=13,0.11.r6 isStrong=13,0.13.r0 prev=70,0.3.r9 frames=f,1.0.r2 rate=f,1.1.s0
+local 0015F8F4 filter=b30 found=13,0.7.r0 foundMain=3e,0.8.r0
+local 0015FB88 cloneState=a,0.1.r0
+local 0015FC8C filter=b40 stops=b38 firstStop=22,0.3.r0 firstWall=22,0.8.r2 stop=22,0.9.r0 choice=4f,0.4.r6 mainTarget=69,0.3.r4 mainWall=69,0.7.r0 backwardNum=69,0.13.r5 cloneChoice=8d,0.1.r1 cloneTarget=8d,0.8.r8 cloneWall=8d,0.14.r0 cloneBackwardNum=8d,0.20.r9
+local 0015FF78 playerPosition=0,0.3.r5 wall=0,0.10.r0 diffX=0,0.19.s0 diffZ=0,0.21.s2 nextDiffX=20,0.10.s0 nextDiffZ=20,0.12.s1 nextDistance=20,0.16.s16 prevDiffX=20,0.25.s1 prevDiffZ=20,0.27.s2 prevDistance=20,0.30.s1 difference=40,0.2.s0
+local 00160484 diffX=0,0.6.s1 diffZ=0,0.8.s0 isEscaping=f,1.0.r0
+local 00160534 battleKind=a,0.3.r0 cloneIndex=a,0.5.r5 lostLife=70,0.5.s0
+local 0016122C isPlayerInFront=0,0.2.r6 wallNormal=b34 front=b28 lineEnd=b40 line=b68 attack=b4,0.1.r5 chance=c7,0.3.r0 frontChance=bd,0.3.r0 nextState=ef,0.0.r5 wallState=10c,1.0.r1 choice=f4,0.3.r0 waitFrames=82,0.5.r0
+local 0032F024 isGapNext=0,0.3.r9 rail=16,0.1.r8 centerPoint=1a,0.2.r0 pointNum=23,0.8.r11 points=23,0.9.r1 points2=45,0.0.r2 point=4a,1.0.r7 prevPoint=0,0.1.r0 start=bfc end=b110 normal=65,0.2.k-236 center=65,0.9.r10 angle=92,1.0.r0
+local 00521F10 wall=0,0.6.r0 work=b88 isInFront=97,1.0.r0
+local 0054F774 work=b138 result=80,0.1.r0
+local 0054FBC4 nearestDistance=23,0.0.s1 nearest=1f,0.1.r4 diffX=11,0.5.s0 diffZ=11,0.6.s2 distance=11,0.10.s0
+local 0054FC98 nearestDistance=0,0.3.s2 nearest=0,0.4.r5 diffX=15,0.3.s1 diffZ=15,0.4.s0 centerDistance=15,0.7.s0 playerX=69,0.2.s5 playerY=69,0.3.s2 playerZ=69,0.4.s4 playerPosition=67,1.0.r7 targetDistanceSq=69,0.10.s3 positionDistanceSq=77,0.5.s0 difference=77,0.6.s1 prev=ab,0.0.r0 next=a5,0.0.r0 work=b90
+local 005500FC halfAngle=0,0.3.r1 rightEdge=b98 leftEdge=b70 toPoint=b48 isInside=4b,1.0.r0
+local 00550078 toPoint=b30 isOnRight=e,1.0.r0
+local 0032EDFC diff=b30 direction=b4c rotated=b3c newDiff=b24
+local 0032EF0C diff=b1c normal=b28
+local 0032EF74 diff=b1c normal=b28
+local 0058F5A4 battleKind=19,0.1.r0 cloneIndex=1e,1.0.r0 isMatching=23,1.0.r0
+local 0015AF20 target=bd0 wallOffset=bb4 isForAngry=7,1.0.r5 isTimeOver=78,1.0.r9 isAtZ=130,1.0.r10 isAtX=109,1.0.r6 stepX=db,0.6.s0 nextX=f1,0.0.s0 stepZ=117,0.3.s0 nextZ=128,0.0.s0 riseRate=8d,1.0.s1 riseHeight=93,0.2.s18 effectFrame=a2,1.0.r0 effectPosition=b94 effectDirection=b88 effectMatrix=b78 effectAngles=ba0 effect=b48 isTurned=13d,0.6.r0 playerX=4c,0.1.s4 targetX=4c,0.2.s0 playerDiffZ=4c,0.7.s1
+local 0015D6F4 wallHeight=0,0.9.s19 isInWall=0,0.11.F0 floatPhase=1a,0.3.r1 speed=41,1.0.s16 traceSpeed=46,0.0.s17 speedAbs=50,0.6.s0 isFacingFront=70,1.0.r11 traceArg=be4 traceMatrix=b164 j=1e1,0.4.r1 oldX=26c,0.2.r9 oldZ=26c,0.3.r11 wallY=276,0.4.s17 movedX=29b,0.5.s0 movedZ=29b,0.6.s1 isPlayerInWall=2ac,0.0.r0 playerDiffX=2b1,0.5.s0 playerDiffZ=2b1,0.6.s1 wall=207,0.5.r0 pushDistance=207,0.24.s16 direction=b138 textureOffset=1a,0.15.r1
+local 001608B0 battleKind=1d,0.1.r0 cloneIndex=22,1.0.r0 isGuarding=11a,1.0.r0 wasHittable=11d,0.3.r6 isUpdated=123,0.1.r0 isVanishEnd=1bf,1.1.r0 guardAngle=b9,0.27.r5 work=b330
+local 0050E2EC stateTime=11,0.3.r0 rootMatrix=69,0.6.r1 effect=b18
+local 0050E674 idHolder=b10 picture=3e,0.6.r0 targetPicture=1e,0.7.r0 animPicture=6b,0.6.r0
+local 0050E868 fadeArgs=b20 found=92,0.6.r0 eventPicture=92,0.8.r0 animPicture=103,0.6.r0 result=a5,0.0.r0
+local 0050ECC8 idHolder=b18 nextStep=7f,0.4.r0 boss=14,0.0.r0 beatenBoss=37,0.1.r5 room=3f,0.31.r0 roomActor=68,1.0.r1 picture=73,0.6.r0
+local 0050EEEC idHolder=b28 movingPicture=100,0.1000.r0 hiddenPicture=37,0.1002.r0 floatingPicture=79,0.1004.r0 wallPicture=cd,0.1006.r0 girl=13f,0.1001.r0 girl2=58,0.1003.r0 girl3=9c,0.1005.r0
+local 0050E5B8 found=0,0.7.r0 foundActor=e,1.0.r4 girl=1e,0.1000.r0
+local 0050F444 found=0,0.7.r0 foundActor=e,1.0.r0 picture=11,0.0.r0
+local 0050F4A8 found=0,0.7.r0 foundActor=e,1.0.r4 picture=1e,0.1000.r0
+local 0015E550 prevHeap=d,1.0.r10 textureOffset=17,0.13.r0 sideData=2f,0.19.r0 frontData=a4,0.33.r0
+same S_004FA95C HitChecker

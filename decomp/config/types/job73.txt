@@ -1,0 +1,470 @@
+class 006E7504 ShadowLinkInsectNet
+class 006F4BD8 ShadowLinkInsectNetDelegate
+class 006EA284 ShadowLinkStateInsect
+class 006E752C ShadowLinkBomb
+class 006E7554 ShadowLinkShield
+class 006F4BE4 ShadowLinkShieldDelegate
+class 006E8384 ShadowLinkSandRod
+class 006E8B48 ShadowLinkHookShot
+class 006E7B94 NpcTreasureHunter
+class 006F4BF0 ObjMediumGanonFireObjDelegate
+class 006F77B0 TagMiniGameTowerStartDelegate
+class 006E8010 EnemyRopaJointCallback
+class 006E801C FilterFade
+class 006E80B0 LoadingFaderWhite
+class 006E8994 BattleStartFader
+class 006E8A20 NearActorFinder
+class 006E8B38 EnemyJewelRockMask
+class 006E84A4 MojDoorSwitchOpenBase
+class 006E8BA4 MassBlockColorWidth
+class 006E820C CameraLimitPolygon
+same S_003995A4 ShadowLinkInsectNet
+same S_003995A4_ ContactInfo
+same S_00399B7C ShadowLinkShield
+same S_00399B7C_ ContactInfo
+same S_00399FD8 ShadowLinkShield
+same S_00399FD8_ ContactInfo
+same S_0039B7C0 ActorParam
+same S_0039CD00 ObjMediumGanonFireObj
+same S_0039CD00_ ContactInfo
+same S_0039CD00__34 HitAttr
+same S_003A0464 FaderDrawInfo
+same S_003AA330 FaderDrawInfo
+same S_003A9FB0 BattleStartFader
+same S_003A9FF8 BattleStartFader
+same S_003AA098 BattleStartFader
+same S_003AA2D4 BattleStartFader
+same S_003AA540 BattleStartFader
+same S_003AA594 BattleStartFader
+same S_003ACBA4 MassBlockColorWidthUnit
+same S_003A117C HitAttr
+same S_003A40D0 ModelCullingEntry
+same S_003A1FB0 MapRoom
+same S_003A0A94 SRCRecordList
+same S_004A3CC8 SRCRecordPanel
+same S_004A4790 SRCRecordPanel
+same S_004A4378 SRCRecordPanel
+same S_004A432C SRCRecordPanel
+enum Actor/Object/MassBlockColorWidthState u8 { cMassBlockColorWidthState_Out = 0, cMassBlockColorWidthState_SlideIn = 1, cMassBlockColorWidthState_In = 2, cMassBlockColorWidthState_SlideOut = 3 }
+struct MassBlockColorWidthUnit 20
+struct CameraLimitWall 24
+size ShadowLinkInsectNet 110
+size MassBlockColorWidth 644
+size SRCRecordPanel 88
+file C_006E7504 Actor/Enemy/ShadowLinkInsectNet
+file F_003994A0 Actor/Enemy/ShadowLinkInsectNetSound
+file C_006EA284 Actor/Enemy/ShadowLinkStateInsect
+file C_006E752C Actor/Enemy/ShadowLinkBomb
+file C_006E7554 Actor/Enemy/ShadowLinkShield
+file C_006E8384 Actor/Enemy/ShadowLinkSandRod
+file C_006E8B48 Actor/Enemy/ShadowLinkHookShot
+file C_006E757C Gfx/DarkLightFollower
+file MojDoorWallHideCastle Actor/Object/MojDoorWallHideCastle
+file MojDoorWallHideDokuro Actor/Object/MojDoorWallHideDokuro
+file MojWallBreakFieldDark Actor/Object/MojWallBreakFieldDark
+file MojWallBreakHouseDark Actor/Object/MojWallBreakHouseDark
+file MojWallBreakFieldLight Actor/Object/MojWallBreakFieldLight
+file MojSwitchTileEastSquare Actor/Object/MojSwitchTileEastSquare
+file NpcShopManItemLakeUra Actor/Npc/NpcShopManItemLakeUra
+file NpcShopManStallkeeper Actor/Npc/NpcShopManStallkeeper
+file NpcTreasureHunterDark Actor/Npc/NpcTreasureHunterDark
+file NpcTreasureHunterGrave Actor/Npc/NpcTreasureHunterGrave
+file NpcTreasureHunterLight Actor/Npc/NpcTreasureHunterLight
+file C_006E7B94 Actor/Npc/NpcTreasureHunter
+file MojHyruleSoliderPaint Actor/Object/MojHyruleSoliderPaint
+file F_0039C620 Actor/Boss/ObjMediumGanonFireObjStates
+file ObjMediumGanonFireObj Actor/Boss/ObjMediumGanonFireObj
+file F_0039D224 Actor/Boss/ObjMediumGanonTridentContact
+file F_0039D468 Actor/Boss/ObjMediumGanonTridentStates
+file F_0039DE10 Actor/Boss/ObjMediumGanonTridentWallContact
+file C_006E7F48 Actor/Player/PlayerBottle
+file C_006E7F70 Actor/Player/PlayerBranch
+file C_006E7F98 Actor/Player/PlayerHammer
+file C_006E7FC0 Actor/Player/PlayerIceRod
+file C_006E7FE8 Actor/Player/PlayerShield
+file C_006E88C4 Actor/Player/PlayerFireRod
+file C_006E88EC Actor/Player/PlayerPackage
+file C_006E8914 Actor/Player/PlayerSandRod
+file C_006E893C Actor/Player/PlayerTornadeRod
+file C_006E812C Actor/Enemy/EnemyTektightJointCallback
+file C_006E83C0 Actor/Boss/EnemyMediumGanonJointCallback
+file C_006E8B98 Actor/Boss/EnemyHagureBossJointCallback
+file C_006E83AC Gfx/MaterialHook
+file C_006E8138 Menu/SRCRecordList
+file C_006F3738 Menu/SRCRecordListWindow
+file TagCrossLavaGenerator Actor/Object/TagCrossLavaGenerator
+file TagMiniGameTowerStart Actor/Object/TagMiniGameTowerStart
+file MassBlockColorWidthRed Actor/Object/MassBlockColorWidthRed
+file MassBlockColorWidthBlue Actor/Object/MassBlockColorWidthBlue
+file F_003ACDD8 Actor/Boss/ObjMediumGanonBallChildStates
+file C_006E8010 Actor/Enemy/EnemyRopaJointCallback
+file C_006E801C Scene/FilterFade
+file C_006E80B0 Scene/LoadingFaderWhite
+file C_006E8994 Scene/BattleStartFader
+file C_006E8A20 Actor/NearActorFinder
+file C_006E8B38 Actor/Boss/EnemyJewelRockMask
+file C_006E84A4 Actor/Object/MojDoorSwitchOpenBase
+file F_003A4650 Actor/Object/MojDoorSwitchOpenBaseStates
+file C_006E8BA4 Actor/Object/MassBlockColorWidth
+file F_003A117C Collision/HitAttr
+file F_003A40D0 Gfx/ModelCullingEntry
+file C_006E820C Camera/CameraLimitPolygon
+file C_006E8178 Hud/GameCoinCounter
+note ShadowLinkInsectNet The net that Shadow Link swings.
+note ShadowLinkStateInsect Shadow Link while it has the net.
+note ShadowLinkBomb Nothing to hold: the bombs are actors of their own.
+note ShadowLinkShield Shadow Link's shield, which looks for attacks from the front itself.
+note ShadowLinkShield.mModelIndex In PlayerModelResources: 13 is the ordinary shield, 14 the Hylian Shield.
+note ShadowLinkShield.mHasGuarded An attack hit the shield in this frame.
+note ShadowLinkShield.mIsPushedBack The attack that was guarded pushes Shadow Link back.
+note ShadowLinkSandRod The Sand Rod in Shadow Link's hand; the pillars are made by an ObjSandRod.
+note ShadowLinkSandRod.mHasCreated The ObjSandRod is there: it is made as soon as Shadow Link has turned to its target.
+note ShadowLinkHookShot The Hookshot in Shadow Link's hand; what flies is an ObjHookShot.
+note NpcTreasureHunter Base of the treasure hunters in Hyrule, Lorule and the graveyard, which differ only in their animations.
+note TagCrossLavaGenerator Keeps two pieces of rising lava at random places, at least three places apart.
+note TagMiniGameTowerStart Starts the fight of the Treacherous Tower: the first number of its placement says which of the three courses.
+note EnemyRopaJointCallback Tilts the whole body about its foot, away from a direction.
+note EnemyRopaJointCallback.mTiltCurve 0: the tilt goes straight to mTargetTilt, 1: along a Hermite curve.
+note FilterFade A ColorFade that lets the filters move on while the screens are covered.
+note LoadingFaderWhite The fader with a loading window over a color that is almost white.
+note BattleStartFader The way into a Shadow Link battle: the old picture breaks up, then the names and the rules of the battle are shown while the stage loads.
+note BattleStartFader::onCaptureFadeChange As in FaderTaskBase::onFadeChange, but 2 (the fade-out starts) only once the picture of the old scene has been set up.
+note NearActorFinder Filter for ActorTable::findNextIf: an actor of one kind that is close enough to a position.
+note EnemyJewelRockMask One of the two masks of EnemyJewelRock: an EnemyJointModel on the nose joint.
+note MojDoorSwitchOpenBase A door that a switch opens for good: once it is open, it is removed.
+note MassBlockColorWidth Colored blocks that slide sideways into a wall and out again when their flag changes.
+note MassBlockColorWidth.mIsInverted Out while the flag is off instead of on.
+note MassBlockColorWidth.mMoveFrames How far in the blocks are, from 0 to 15.
+note CameraLimitPolygon Keeps the camera inside the closed rails of a room, or outside of them.
+note CameraLimitPolygon.mKeepsCameraOut The points of the rails run the other way round: the camera stays outside of the polygon.
+note CameraLimitWall One side of the polygon: from a rail point to the next one.
+note CameraLimitWall.mPoint When the camera is kept out, the first float of the point says how far behind the wall that still counts.
+note SRCRecordPanel One of the 50 records of the Shadow Link battles: closed with its number on it, or open with its text.
+note 00539404 The screens are at least half covered.
+note LoadingFaderWhite::isCovering The screens are at least half covered.
+field ShadowLinkInsectNetDelegate 4 ShadowLinkInsectNet* mOwner
+field ShadowLinkInsectNetDelegate 8 s32 mFunction[2]
+field ShadowLinkInsectNet 34 ActorModel* mModel
+field ShadowLinkInsectNet 38 bool mHasHitPlayer
+field ShadowLinkInsectNet 3C CollisionShapeSphere mShape
+field ShadowLinkInsectNet 98 Collider mCollider
+field ShadowLinkInsectNet FC ShadowLinkInsectNetDelegate mContactDelegate
+field ShadowLinkInsectNet 10C s32 mHitJoint
+field ShadowLinkShieldDelegate 4 ShadowLinkShield* mOwner
+field ShadowLinkShieldDelegate 8 s32 mFunction[2]
+field ShadowLinkShield 34 ActorModel* mModel
+field ShadowLinkShield 38 Spring mScale
+field ShadowLinkShield 40 s32 mAttackerId
+field ShadowLinkShield 44 HitAttr* mHitAttr
+field ShadowLinkShield 48 u8 mModelIndex
+field ShadowLinkShield 49 bool mHasGuarded
+field ShadowLinkShield 4A bool mIsPushedBack
+field ShadowLinkShield 4C s32 mGuardTimer
+field ShadowLinkShield 50 CollisionShapeCylinder mShape
+field ShadowLinkShield BC ShadowLinkShieldDelegate mContactDelegate
+field ShadowLinkShield CC ShadowLinkShieldDelegate mFilterDelegate
+field ShadowLinkSandRod 34 ActorModel* mModel
+field ShadowLinkSandRod 38 s32 mSandRodId
+field ShadowLinkSandRod 3D bool mHasCreated
+field ShadowLinkHookShot 34 ActorModel* mModel
+field ShadowLinkHookShot 38 bool mIsShootingWanted
+field ShadowLinkHookShot 3C s32 mHookShotId
+field ShadowLinkHookShot 40 s32 mHookMesh
+field MojHyruleSoliderPaint 430 ActorModel* mModel
+field MojHyruleSoliderPaint 434 CollisionBody mCollisionBody
+field MojHyruleSoliderPaint 47C CollisionShape* mShape
+field MojHyruleSoliderPaint 480 Animator* mAnimator
+field MojHyruleSoliderPaint 484 s32 mLastFrame
+field ObjMediumGanonFireObjDelegate 4 ObjMediumGanonFireObj* mOwner
+field ObjMediumGanonFireObjDelegate 8 s32 mFunction[2]
+field ObjMediumGanonFireObj 430 s32 mStep
+field ObjMediumGanonFireObj 434 Collider* mCollider
+field ObjMediumGanonFireObj 438 CollisionShape* mShape
+field ObjMediumGanonFireObj 43C Shadow* mShadow
+field ObjMediumGanonFireObj 450 Timer mTimer
+field ObjMediumGanonFireObj 480 sead::Vector3f mScale
+field ObjMediumGanonFireObj 48C sead::Matrix34f mMatrix
+field ObjMediumGanonFireObj 4BC f32 mSpeed
+field PlayerShield 1C ActorModel* mLevelModels[4]
+field TagCrossLavaGenerator 320 s32 mLavaIds[2]
+field TagMiniGameTowerStartDelegate 4 TagMiniGameTowerStart* mOwner
+field TagMiniGameTowerStartDelegate 8 s32 mFunction[2]
+field TagMiniGameTowerStart 320 u8 mStep
+field TagMiniGameTowerStart 324 s32 mTimer
+field TagMiniGameTowerStart 328 CameraEvent* mEvent
+field TagMiniGameTowerStart 32C TagMiniGameTowerStartDelegate mStartDelegate
+field TagMiniGameTowerStart 33C TagMiniGameTowerStartDelegate mEndDelegate
+field TagMiniGameTowerStart 34C bool mIsEventWanted
+field TagMiniGameTowerStart 34D bool mIsEventRunning
+field EnemyRopaJointCallback 4 C_006EDEA0* mOwner
+field EnemyRopaJointCallback 8 ActorModel* mModel
+field EnemyRopaJointCallback C s32 mTilt
+field EnemyRopaJointCallback 10 s32 mStartTilt
+field EnemyRopaJointCallback 14 s32 mTargetTilt
+field EnemyRopaJointCallback 18 Timer mTimer
+field EnemyRopaJointCallback 24 s32 mTiltDirection
+field EnemyRopaJointCallback 28 s32 mTiltCurve
+field EnemyRopaJointCallback 2C s32 mJoint
+field C_006EDEA0 8F0 EnemyRopaJointCallback mJointCallback
+field FilterFade 10 u16 mInFrames
+field FilterFade 12 u16 mHoldFrames
+field FilterFade 14 u16 mOutFrames
+field FilterFade 16 bool mIsPaused
+field FilterFade 17 u8 mScreens
+field FilterFade 18 f32 mInRate
+field FilterFade 1C f32 mOutRate
+field FilterFade 20 sead::Color4f mColor
+field FilterFade 30 sead::ListNode mListNode
+field LoadingFaderWhite 1EC LayoutWindow* mWindow
+field LoadingFaderWhite 1F0 sead::GraphicsContext mGraphicsContext
+field BattleStartFader 1EC WorldCapture* mCapture
+field BattleStartFader 1F0 s8 mTiming
+field BattleStartFader 1F1 u8 mCaptureKind
+field BattleStartFader 1F2 bool mAllocatesTextures
+field BattleStartFader 1F4 ActorModel* mModel
+field BattleStartFader 1F8 Animator* mAnimator
+field BattleStartFader 234 sead::GraphicsContext mGraphicsContext
+field BattleStartFader 31C Animator* mMaterialAnimator
+field NearActorFinder 4 s32 mActorId
+field NearActorFinder 8 sead::Vector3f mPosition
+field NearActorFinder 14 f32 mRadius
+field MojDoorSwitchOpenBase 4E4 Timer mTimer
+field MojDoorSwitchOpenBase 4F0 bool mIsEventWanted
+field MassBlockColorWidthUnit 0 ActorModel* mModel
+field MassBlockColorWidthUnit 4 CollisionShape* mShape
+field MassBlockColorWidthUnit 8 CollisionBody* mCollisionBody
+field MassBlockColorWidthUnit C sead::Vector3f mPosition
+field MassBlockColorWidthUnit 18 f32 mSin
+field MassBlockColorWidthUnit 1C f32 mCos
+field MassBlockColorWidth 61C f32 mHalfHeight
+field MassBlockColorWidth 620 f32 mOffset
+field MassBlockColorWidth 624 f32 mMoveSpeed
+field MassBlockColorWidth 628 f32 mAlphaRate
+field MassBlockColorWidth 62C s32 mMoveFrames
+field MassBlockColorWidth 630 s32 mMaterial
+field MassBlockColorWidth 634 MassBlockColorWidthState mState
+field MassBlockColorWidth 640 bool mIsInverted
+field CameraLimitWall 0 RailPoint* mPoint
+field CameraLimitWall 4 sead::Vector3f mNormal
+field CameraLimitWall 10 f32 mDistance
+field CameraLimitWall 14 sead::Vector3f mDirection
+field CameraLimitWall 20 f32 mLength
+field CameraLimitPolygon 4 s32 mType
+field CameraLimitPolygon 8 s32 mAreaId
+field CameraLimitPolygon C MapRoom* mRoom
+field CameraLimitPolygon 10 s32 mWallNum
+field CameraLimitPolygon 14 s32 mWallNumMax
+field CameraLimitPolygon 18 CameraLimitWall* mWalls
+field CameraLimitPolygon 1C sead::Vector3f mPrevCameraPosition
+field CameraLimitPolygon 28 bool mIsFirst
+field CameraLimitPolygon 29 bool mKeepsCameraOut
+field MapRoom 3FF bool mKeepsCameraOut
+field SRCRecordList 48 MessageWriter* mMessageWriter
+field SRCRecordList 4C nw::lyt::Pane* mCountText
+field SRCRecordList 50 MessageInfo* mCountMessage
+field SRCRecordList 54 SRCRecordPanel mPanels[6]
+field SRCRecordList 384 SRCRecordPanel* mTurnedPanel
+field SRCRecordPanel 1C AnimLayout* mLayout
+field SRCRecordPanel 44 LayoutAnim mOpenAnim
+field SRCRecordPanel 50 LayoutAnim mLoopAnim
+field SRCRecordPanel 5C LayoutAnim mOnesAnim
+field SRCRecordPanel 68 LayoutAnim mTensAnim
+field SRCRecordPanel 74 LayoutAnim mDigitNumAnim
+field SRCRecordPanel 80 nw::lyt::Pane* mText
+field SRCRecordPanel 84 bool mIsOpened
+field SRCRecordListWindow 98 LayoutWindow mIndexWindow
+field SRCRecordListWindow 10C SRCRecordList* mList
+field SRCRecordListWindow 11C s32 mScrollFunction[2]
+field SRCRecordPanel 20 StateMachine<SRCRecordPanel> mStateMachine
+slot NpcTreasureHunter B0 void initAnims()
+slot EnemyRopaJointCallback 0 s32 updateJoint(s32 skeleton, s32 joint)
+slot FilterFade 8 bool update()
+slot FilterFade C void onCovered()
+slot FilterFade 10 void onEnd()
+slot LoadingFaderWhite 68 void startFade()
+slot LoadingFaderWhite 6C void drawFade(FaderDrawInfo* info)
+slot BattleStartFader 68 void startFade()
+slot BattleStartFader 6C void drawFade(FaderDrawInfo* info)
+slot BattleStartFader 74 void loadResources(sead::Heap* heap)
+slot BattleStartFader 80 void onCaptureFadeChange(s32* change, s32 a2, s32 a3)
+slot BattleStartFader 78 void convertCapture()
+slot BattleStartFader 7C void updateCapture()
+slot NearActorFinder 0 bool isNear(ActorBase* actor)
+slot LoadingFaderWhite 64 bool isCovering()
+slot BattleStartFader 64 bool isCovering()
+slot LoadingFader 64 bool isCovering()
+slot LoadingFaderWhite 70 void startFrame()
+slot BattleStartFader 70 void startFrame()
+func 00399620 ShadowLinkInsectNet::ShadowLinkInsectNet(EnemyShadowLink* owner)
+func 003993F8 void ShadowLinkInsectNet::updateMatrix()
+func 003994A0 void ShadowLinkInsectNet::stopSwingSE()
+func 003995A4 bool ShadowLinkInsectNet::onContact(ContactInfo* contact)
+func 003BE8F8 ShadowLinkStateInsect::ShadowLinkStateInsect(EnemyShadowLink* owner)
+func 00399A2C ShadowLinkBomb::ShadowLinkBomb(EnemyShadowLink* owner)
+func 0039A45C ShadowLinkShield::ShadowLinkShield(EnemyShadowLink* owner)
+func 00399ED4 void ShadowLinkShield::updateMatrix()
+func 00399D48 void ShadowLinkShield::startGuard()
+func 00399B7C bool ShadowLinkShield::onContact(ContactInfo* contact)
+func 00399FD8 bool ShadowLinkShield::filterContact(ContactInfo* contact)
+func 003A3CF4 ShadowLinkSandRod::ShadowLinkSandRod(EnemyShadowLink* owner)
+func 003AB500 ShadowLinkHookShot::ShadowLinkHookShot(EnemyShadowLink* owner)
+func 003AB344 void ShadowLinkHookShot::updateMatrix()
+func 00553288 ModelData* PlayerModelResources::findItemModel(s32 item, s32 level, const char* name)
+func 0053AD7C sead::Color4u8* SceneEnvMgr::getDarkColor(s32 level)
+func 00556A44 bool PlayerMgr::hasItemOnButton(ItemId item)
+func 0039B020 MojDoorWallHideCastle::MojDoorWallHideCastle(ActorParam* param)
+func 0039C0F8 NpcTreasureHunter::NpcTreasureHunter(ActorParam* param)
+func 0039B7C0 MojHyruleSoliderPaint::MojHyruleSoliderPaint(ActorParam* param)
+func 0039B6F8 void MojHyruleSoliderPaint::updateShape()
+func 0039CAF0 void ObjMediumGanonFireObj::updateMatrix()
+func 0039CD00 bool ObjMediumGanonFireObj::onContact(ContactInfo* contact)
+func 0039CD78 ObjMediumGanonFireObj::ObjMediumGanonFireObj(ActorParam* param)
+func 003A0248 void TagMiniGameTowerStart::onEventStart()
+func 003A023C void TagMiniGameTowerStart::onEventEnd()
+func 003A035C TagMiniGameTowerStart::TagMiniGameTowerStart(ActorParam* param)
+func 003A0528 LoadingFaderWhite::LoadingFaderWhite(sead::TaskConstructArg* arg)
+func 003AA098 void BattleStartFader::executeMatAnim()
+func 003AA594 void BattleStartFader::executeWait()
+func 003AA104 void BattleStartFader::enterTopIn()
+func 003A9FB0 void BattleStartFader::executeTopIn()
+func 003AA130 void BattleStartFader::enterInfoIn()
+func 003A9FF8 void BattleStartFader::executeInfoIn()
+func 003AA080 void BattleStartFader::enterOut()
+func 003AA540 void BattleStartFader::executeOut()
+func 003AA2D4 void BattleStartFader::enterWipeOpen()
+func 003AA100 void BattleStartFader::executeWipeOpen()
+func 003AA5D0 BattleStartFader::BattleStartFader(sead::TaskConstructArg* arg)
+func 0047DD30 void SRCStart::startInfo()
+func 003A4864 MojDoorSwitchOpenBase::MojDoorSwitchOpenBase(ActorParam* param)
+func 003ACBA4 MassBlockColorWidthUnit::MassBlockColorWidthUnit()
+func 003AC504 void MassBlockColorWidth::updateUnits()
+func 003AC86C void MassBlockColorWidth::createUnits()
+func 003ACAB4 void MassBlockColorWidth::setAlpha(f32 alpha)
+func 003A445C MassBlockColorWidthRed::MassBlockColorWidthRed(ActorParam* param)
+func 003ACBE0 MassBlockColorWidthBlue::MassBlockColorWidthBlue(ActorParam* param)
+func 003A117C HitAttr::HitAttr()
+func 003A40D0 ModelCullingEntry::ModelCullingEntry()
+func 003A1FB0 CameraLimitPolygon::CameraLimitPolygon(MapRoom* room, sead::PtrArrayImpl* rails)
+func 003A0A00 void SRCRecordList::scrollUp()
+func 003A0A94 void SRCRecordList::scrollDown()
+func 003A0D68 void SRCRecordList::reset()
+func 004A3CC8 void SRCRecordPanel::initialize(AnimLayout* parent, const sead::SafeString& name)
+func 004A42B8 void SRCRecordPanel::setOpened(bool isOpened)
+func 004A4574 void SRCRecordPanel::setLoopFrame(s32 frame)
+func 004A45C8 void SRCRecordPanel::setMedal(s32 medal, MessageWriter* writer)
+func 00545258 void SRCRecordPanel::setVisible(bool isVisible)
+func 00587CE8 bool SoundMgr::playSEAtPane(const sead::SafeString& name, nw::lyt::Pane* pane, SoundHandle* handle)
+func 0047F438 SRCRecordListWindow::SRCRecordListWindow()
+func 003A0D7C SRCRecordList::SRCRecordList(AnimLayout* countLayout, AnimLayout* listLayout, LayoutWindow* window)
+func 003AC424 s32 EnemyHagureBossJointCallback::updateJoint(s32 skeleton, s32 joint)
+func 003A066C s32 EnemyTektightJointCallback::updateJoint(s32 skeleton, s32 joint)
+func 0039AF40 s32 EnemyJewelRockJointCallback::updateJoint(s32 skeleton, s32 joint)
+func 005697E0 bool nw::snd::SoundArchive::readSound3DInfo(u32 soundId, nw::snd::Sound3DInfo* info)
+func 004EB658 s32 SoundMgr::playShadowLinkSEAt(const sead::SafeString& name, sead::Vector3f* position)
+func 004EB524 s32 SoundMgr::playLocationBgmNow(bool kind)
+func 004A47C8 void SRCRecordPanel::executeWait()
+func 004A4378 void SRCRecordPanel::enterOpen()
+func 004A4790 void SRCRecordPanel::executeOpen()
+func 004A432C void SRCRecordPanel::executeFinish()
+template 0066F684 StateMachine<SRCRecordPanel>::change(s32 state)
+var 0070F7A8 s32 sFireObjTurnSpeed
+var 00714548 sead::SafeString sSRCRecordMessageFile
+var 00714550 sead::SafeString sSRCRecordMessageLabelFormat
+var 00714558 sead::SafeString sSRCRecordTextPaneName
+var 00713758 sead::SafeString sSRCRecordListWindowName
+var 00713760 sead::SafeString sSRCRecordListIndexWindowName
+var 00714530 s32 sSRCRecordTextBufferLength
+var 00714560 const char* sSRCRecordPanelGroupNames[5]
+var 00713408 sead::SafeString sGameCoinCounterWindowPaneName
+var 00713410 sead::SafeString sGameCoinCounterSoundName
+local 0039917C arg=b68 prevHeap=a,0.2.r6 heapToRestore=40,0.8.r1
+local 003993F8 hitMatrix=0,0.26.r0 hitY=0,0.29.r2 hitZ=0,0.31.r3
+local 0039952C time=f,0.3.r0
+local 00399620 ownerId=b3c attribute=b50
+local 003BE6C8 isChanged=0,0.5.r0
+local 003BE7C0 time=f,0.3.r0
+local 003BE858 moveInput=0,0.5.r0
+local 00399A44 arg=b58 prevHeap=b,1.0.r5 heapToRestore=19,0.23.r1 createdModel=19,0.11.r0
+local 00399B7C effect=b18 effectUser=0,0.13.r1
+local 00399C44 query=b30
+local 00399D48 canGuard=0,0.9.r0 stateName=36,0.3.r0
+local 00399ED4 position=b20 height=0,0.40.k-28 centerMatrix=0,0.24.r0
+local 00399FD8 direction=b30 angle=76,1.0.r0 isGuarded=b9,1.0.r0 boomerang=3b,0.1001.r0 directionZ=6f,0.1.s2 directionX=6f,0.2.s1 foundParent=67,0.0.r7 parent=5e,0.1002.r0
+local 0039A45C attribute=b50
+local 0039A96C color=b38 duration2=18,1.0.r1 level2=b,1.0.r2 rate=13,0.2.s16 lightIndex=3f,0.1.r1 index=44,0.0.r0 red=51,0.22.s1 green=51,0.23.s2 blue=51,0.24.s3 slotIndex=78,0.1.r1
+local 0039ABB8 lightName=3a,0.0.r1 isSame=3a,0.15.r0 lightIndex=5c,0.1.r0 lightIndex2=67,0.1.r0
+local 0039B020 path=b78 rotation=b9c ownerId=bb8 body=0,0.10.r0 isSameRotation=a4,1.0.r0 isSameScale=eb,1.0.r1 scaleX=f0,0.4.s0 flags=a9,0.1.r0 flags2=c6,0.3.r0 flags3=11e,0.7.r1
+local 0039B600 time=11,0.3.r0
+local 0039B6F8 position=b40 rotation=b34 size=0,0.12.r0
+local 0039B7C0 request=bb8 ownerId=bac memory=0,0.43.r0 animator=28,1.0.r12 createdShape=15d,0.3.r0 box=170,0.1000.r0 frame=17a,0.30.r0 startFrame=19e,0.3.s0
+local 0039BF60 time=10,0.3.r0
+local 0039C0F8 modelInfo=b38
+local 00630D68 nextTime=68,0.1.r0
+local 006310BC waitTime=e,1.0.r0
+local 0039C620 direction=b28 isDone=26,1.1.r5 rate=2d,1.0.s1 scale=36,0.4.s0 speed=36,0.11.s0
+local 0039C798 direction=b28 velocityDirection=b1028 targetAngle=62,0.10.r0 rate=59,1.0.s19 riseRate=0,0.6.s17 scale=0,0.5.s16 velocityX=22,0.2.r0 velocityZ=22,0.3.r2 velocityY=22,0.4.s0 height=2c,0.3.s1 baseScale=35,0.5.s3
+local 0039CAF0 shadowScale=b18 scaleZ=f,0.13.s2
+local 0039CD00 isAccepted=1b,0.0.r0
+local 0039CD78 ownerId=b34 collider=0,0.80.r0 shapeFlags=0,0.74.r1
+local 0039D224 recoilCenter=b20 centerX=21,0.2.r1 centerY=21,0.2.r2
+local 0039D304 isAccepted=10,1.0.r0
+local 0039D478 rate=a,1.0.s0 alpha=17,0.0.s0
+local 0039D514 ownerId=b10 parent=0,0.12.r0
+local 0039D568 ownerId=b10 parent=0,0.7.r0
+local 0039DE10 hitX=0,0.2.r2 hitY=0,0.2.r3
+local 0039F260 arg=bb0 request=b74 animator=0,0.9.r0 createdModel=13,0.24.r0
+local 0039F940 arg=b48
+local 0039F9D4 arg=b48
+local 0039FA78 arg=b48
+local 0039FB0C arg=b50
+local 0039FB94 levelIndex=6,0.0.r0 level=0,0.4.r5 otherModel=9,0.1.r0 shownModel=17,0.1.r0
+local 0039FC50 matrix=ba0 tiltMatrix=b70 tiltRotation=b40 axis=b30
+local 0039FE14 framesLeft=22,0.2.r1 framesLeft2=9,0.2.r1 isOver=2d,0.0.r5
+local 0039FF78 param=b330 index=0,0.0.r6 lavaIndex=0,0.11.r4 lavaId=f,0.0.r1 lava=12,0.3.r0 spawned=7f,0.9.r0 angle=54,0.2.r10 positionNum=19,0.0.r1 otherIndex=79,0.1.r0 newX=66,0.1.s0 newZ=66,0.2.s1 distanceX=6d,0.5.s2 distanceZ=6d,0.6.s3
+local 003A035C memory=0,0.26.r0 event=0,0.27.r12
+local 003A0464 color=b20 alpha=0,0.8.s0 isCovered=11,0.9.r0
+local 003A0528 window=0,0.26.r0
+local 003A066C matrix=b70 rotation=b40
+local 003A08BC openedNum=0,0.0.r5 word=0,0.3.r4 bitNum=5,0.1.r0
+local 003A0C04 medal=6,0.1.r5 panel=6,0.4.r0 openedPanel=c,0.9.r0 isOpened=c,0.7.r1
+local 003A0C98 medalNum=0,0.0.r5 word=4,0.2.r4 bitNum=7,0.1.r0
+local 003A0D7C panelName=b50 writer=0,0.26.r0 message=22,0.4.r0 panel=6e,0.5.r0 addedPanel=76,0.4.r1 textPane=82,0.12.r4 typeInfo=90,0.3.r0 label=9c,1.0.r0
+local 004A3CC8 newLayout=cb,0.24.r0 layout=e7,0.0.r6 textPane=e7,0.11.r4 typeInfo=f5,0.3.r0 typeInfo2=fe,0.3.r0 groupName=10f,0.0.r1
+local 004A4574 loopFrame=8,0.6.s0
+local 004A45C8 message=b60 label=b50 tens=0,0.6.r0 labelText=24,0.22.r0
+local 00545258 wasVisible=b,1.0.r14
+local 00587CE8 ownHandle=b88 info=b28 nameText=0,0.9.r4 needsPan=13,0.4.r7 usedHandle=13,0.3.r4 player=23,0.3.r0 sound=28,0.2.r1 playedHandle=2d,0.0.r0 isPlaying=2b,1.0.r5 result=11,1.0.r0
+local 0047F04C isDownHeld=0,0.4.r0 isUpHeld=c,0.4.r0 upArea=0,0.2.r5 downArea=c,0.2.r5
+local 0047F14C widget=a,0.2.r0
+local 0047F24C isDone=0,0.3.r0 isTriggered=7,0.3.r0 isWaiting=19,0.1.r0 otherArrow=32,0.0.r0 list=d,0.3.r0
+local 0047F438 searcher=b2c indexLayout=0,0.42.r7 listLayout=0,0.50.r8 animName=36,0.1.r6 list=44,0.1.r0 upArrow=4e,0.2.r0 upArrowMemory=4e,0.4.r3 downArrow=69,0.7.r0 cancelArea=6f,0.27.r0
+local 00558FDC isHeld=b,0.0.r0
+local 003A117C index=0,0.10.r2 numLeft=0,0.11.r12 damage=d,0.1.r3
+local 003A11D0 isPushed=7c,0.8.r9 isCrossed=d0,0.0.r10 i=a1,0.1.r6 wall=29,1.0.r8 depth=2e,0.10.s0 frontDistance=2e,0.16.s16 push=7a,1.0.s0 pushDepth=71,1.1.s17 along=47,0.8.s0 isBesideWall=5e,1.0.r0 pastEnd=64,1.0.s0 frontDistanceAbs=66,0.1.s1 roundedSq=6c,0.2.s2 fromPoint=b5c wallPush=b10a8 pushMin=bc0 pushMax=bb4 crossMin=b90 crossMax=b84 totalPush=b6c crossPush=b78 pushFurther=b9c crossDepth=c6,0.6.s0 crossStep=b105c crossStepBack=b205c crossStepCopy=ba8 pushSum=b20a8 crossSum=b30a8 scaledPush=b40a8
+local 003A16F0 lookLengthSq=1f,0.21.s22 limitSq=1f,0.3.s18 hitLimitSq=1f,0.5.s21 isHit=70,0.2.r9 wallLimitSq=a6,0.14.s17 normal=51,0.1.r3 wallNormal=77,0.0.r4 depth=77,0.3.s19 angleToWall=191,1.0.r1 limit=214,0.4.s2 lookLength=214,0.7.s5 scale=21f,0.0.s4
+local 003A1FB0 pointNum=0,0.11.r6 walls3=2f,0.2.r0 wall=4e,1.0.r3 railIndex=1d,0.1.r1 railIndex2=3e,0.2.r0 rail=43,1.2.r1 points=55,0.0.r12 firstWall=62,0.1.r8 turnNum=e7,1.0.r9 direction=b78 upPart=b64 upPartCopy=b4c length=3b,1.0.s17 invLength=a1,0.0.s0 wallDirection=9b,0.0.r0 wallNormal=b2,0.0.r6 normal=b1078 prevDirection=d8,0.1.r1 lastDirection=ec,0.6.r1 isOutside=fd,1.0.r0 curWall=da,1.2.r0
+local 003A38C8 arg=b58 prevHeap=a,0.2.r5 heapToRestore=d,0.46.r1 createdModel=d,0.17.r0
+local 003A42E8 matrix=b1078 rotation=b1048 armMatrix=b78 armRotation=b48 matrixRow=0,0.2.r7
+local 003A445C model=38,1.1.r0 materialModel=41,1.1.r0 materialState=44,0.6.r0 isOn=51,0.5.r0
+local 003A4650 frames=11,0.6.r0
+local 003A47AC time=f,0.3.r1
+local 003A5990 arg=b48
+local 003A5A24 arg=b48
+local 003A5AB8 arg=b48
+local 003A5B4C arg=bb0 request=b68 animator=0,0.8.r0
+local 003A9E64 animator=0,0.13.r0 materialAnimator=1a,0.15.r0
+local 003AA040 skipFlags=7,0.3.r0
+local 003AA170 request=b90 kind=0,0.2.r0 skipFlags=41,0.3.r0
+local 003AA330 color=b20 alpha=2f,0.6.s0
+local 003AAA34 isFound=2e,1.0.r0 found=15,0.1000.r0 distanceX=1e,0.7.s0 distanceY=1e,0.8.s2 distanceZ=1e,0.3.s3
+local 003AB160 arg=b68 prevHeap=a,0.2.r6 heapToRestore=d,0.39.r1 createdModel=d,0.17.r0
+local 003AB344 position=b14 handMatrix=16,0.8.r0
+local 003AB440 time=f,0.3.r0
+local 005532D8 arg=b88 path=b19c name=0,0.32.r8
+local 003AC424 translation=b1078 matrix=b78 movedMatrix=b48
+local 003AC504 attribute=b38 alpha=d,0.1.s0 frames=a4,0.8.r1 isOn=5a,0.0.r0 isOn2=4e,0.0.r0 isOn3=26,0.0.r0 isOn4=1c,0.0.r0 unit=6b,0.1.r4 shapeOffset=6b,0.7.s6 shapeX=6b,0.12.s1 shapeY=6b,0.13.s2 modelY=8d,0.4.r2 modelX=8d,0.7.s0 modelZ=8d,0.8.s1
+local 003AC86C sin=b5c cos=b58 attribute=b64 ownerId=b40 units=d,0.5.r0 shape=21,0.7.r0 newBody=44,0.2.r0 body=49,1.0.r8 shapeOffset=21,0.11.s3 shapeY=21,0.18.s2 shapeZ=21,0.19.s1 unit=6f,1.1.r0 sameUnit=83,1.1.r0 block=21,0.9.r1 block2=72,0.0.r1 end=14,0.3.r0
+local 003ACAB4 color=b20 model=28,1.1.r0 materialOffset=2b,0.4.r0
+local 003ACBE0 model=38,1.1.r0 materialModel=41,1.1.r0 materialState=44,0.6.r0 isOn=51,0.5.r0
+local 003ACDD8 toPlayer=b30 framesLeft=e,0.0.r0 distanceX=25,0.21.s1 distanceZ=25,0.22.s0 distance=25,0.25.s1 rate=45,0.4.s16 startY=4b,0.12.s0
+local 003AD048 effect=b18 effectUser=0,0.1.r1 color=13,0.2.r0

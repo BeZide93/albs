@@ -1,0 +1,975 @@
+class 006C7CA8 TaskRender
+class 006F7A20 sead::Viewport
+class 006C8904 RenderViewport
+class C_006F7DB0 sead::Framework
+class C_006F7860 sead::Graphics
+class S_C_006C7CA8_1C4 CaptureRequest
+class S_0014A168 FaderMgr
+class S_0014A40C FaderDrawInfo
+class 006DE848 CommandList
+class S_00405F20 nw::lyt::DrawInfo
+class 006C6370 LayoutMgr
+class 006F137C HomeButtonIcon
+class 006F19E8 LoadIcon
+class 006D7798 CaptureWindow
+class 006C63F4 WorldRenderer
+class C_006D78B4 Drawable
+class S_003FB1D0 Frustum
+class S_00421398 Plane
+class S_002E2F20 EffectSystem
+class S_002E3DD8 EffectDrawList
+class S_004A25E4 EffectNameTable
+class S_00270C14 LightSet
+class S_002FEB78 Light
+class S_0026FB60_ RenderEnvironment
+class S_003FA6B0 LightCommands
+class S_003F9B70 RenderEnvironmentArg
+class C_006CEEEC LightTransition
+class S_00503F50 FogMgr
+class S_00504804 Fog
+class S_00564B90 FogData
+class S_00270E38 SceneEnvMgr
+class 006CEF1C SceneEnv
+class S_002700A8 FilterMgr
+class S_0016D47C GlassFilter
+class S_002330A4 CullingMgr
+class S_002334E0 CullingBuffer
+class S_001B7D64 PartCuller
+class S_003A4060 ModelCuller
+class 006D3BC8 ModelResource
+class S_00504CC0 ModelResourceMgr
+class S_0050525C ShaderEntry
+class S_003FA0B0 AnimBinding
+class S_002C2610 DefaultShaderMgr
+class S_002C3304 OffscreenMgr
+class S_00330388 PauseMenuMgr
+class 006E16DC PauseMenu
+class S_007124F0 PadMgr
+class S_001684B8 GridCursor
+class S_0013B020 FontMgr
+class S_003FDFF4 nw::font::RectDrawer
+class S_00503970 LayoutArchiveMgr
+class S_004ADEDC MessageMgr
+class S_00490724 MessageProject
+class S_00234AA4 LightSlot
+class S_00564ABC NameTree
+class C_006F6A10 sead::PrimitiveRenderer
+class S_00491D78___ sead::QuadArg
+class S_003E6A30 nw::font::CommandBuffer
+class S_001B7D64_88 PartCullingEntry
+class S_003A4060_88 ModelCullingEntry
+class S_004A7528_48 LitEmitterSet
+same S_0014B1B0 TaskRender
+same S_0014B1B0_1B0 RenderViewport
+same S_0014B1B0_1B8 RenderViewport
+same S_002FE7B4 CommandList
+same S_0026DEB0 CaptureWindow
+same S_0012E484 LayoutWidget
+same S_0012F914 WorldRenderer
+same S_00130B74 Drawable
+same S_0012E7EC nw::eft::System
+same S_001A7B50 nw::eft::EmitterSet
+same S_0016BCBC_ nw::eft::EmitterSet
+same S_004A6C60 EffectNameTable
+same S_00270B6C LightSet
+same S_00270D04 LightSet
+same S_00270A78 LightSet
+same S_0053AD64 LightSet
+same S_00567734 RenderEnvironment
+same S_003FA4EC_ LightCommands
+same S_003F9B70_ RenderEnvironment
+same S_0026FCE8 EffectLight
+same S_0026F2F4 EffectLight
+same S_0026F4D8 EffectLight
+same S_0026F78C EffectLight
+same S_0026F910 EffectLight
+same S_0026FB60 EffectLight
+same S_00504698 FogMgr
+same S_00504AEC Fog
+same S_002738F4 SceneEnvMgr
+same S_00270E38_24 SceneEnv
+same S_0016D9C0 GlassFilter
+same S_0016CF38 GlassFilter
+same S_002333F4 CullingMgr
+same S_002335E0 CullingMgr
+same S_00233828 CullingMgr
+same S_002335B8 CullingBuffer
+same S_0050547C ModelResourceMgr
+same S_00562F64 nn::gr::Shader
+same S_002C30E8 OffscreenMgr
+same S_002C329C OffscreenMgr
+same S_002C32C8 OffscreenMgr
+same S_00330390 PauseMenu
+same S_0019ADE8 PadMgr
+same S_003FE044 nw::font::RectDrawer
+same S_00503E54 LayoutArchiveMgr
+same S_002CB110 MessageMgr
+same S_001B6F24_14 LightSlot
+same S_0016C9B0 LightMgr
+same S_003F8500 nw::eft::System
+same S_005616A0 nn::gr::BindSymbol
+same S_004950A0 sead::Color4f
+same S_0049EE1C Ray
+same S_0049EE1C_ Plane
+same S_004CF600 ActorModel
+enum Gfx/FogType u8 { cFogType_Linear = 0, cFogType_Exponential = 1, cFogType_ExponentialSquared = 2, cFogType_ExponentialEndless = 3, cFogType_ExponentialSquaredEndless = 4 }
+enum Menu/CursorEdge u8 { cCursorEdge_Wrap = 0, cCursorEdge_Stop = 1, cCursorEdge_NextLine = 2 }
+size S_00405F20 C8
+size S_001B7D64 158C
+size S_003A4060 468C
+size S_002334E0 5C1C
+size S_00234AA4 38
+size S_001B7D64_88 70
+size S_003A4060_88 38
+size S_004A7528_48 18
+file C_006C7CA8 Gfx/TaskRender
+file C_006C8904 Gfx/RenderViewport
+file C_006C6370 Layout/LayoutMgr
+file C_006F137C Layout/HomeButtonIcon
+file C_006F19E8 Layout/LoadIcon
+file C_006C63F4 Gfx/WorldRenderer
+file F_00503F50 Gfx/FogMgr
+file F_00270E38 Scene/SceneEnvMgr
+file C_006CEF1C Scene/SceneEnv
+file F_002700A8 Gfx/FilterMgr
+file F_002E2F20 Effect/EffectDrawList
+file F_002330A4 Gfx/CullingMgr
+file F_00504BC4 Resource/ModelResourceMgrLoad
+file F_002C2574 Gfx/DefaultShaderMgrCreate
+file F_002C3034 Gfx/OffscreenMgrCreate
+file F_0013B020 Layout/FontMgr
+file F_00503970 Layout/LayoutArchiveMgr
+file F_004ADEDC Message/MessageMgr
+file F_00504CC0 Resource/ModelResourceMgr
+file F_002C2610 Gfx/DefaultShaderMgr
+file F_002C30E8 Gfx/OffscreenMgr
+note TaskRender Calculates and draws everything in a frame: the world for each eye, effects, layouts and faders. Bits of the skip flags: 1 world, 2 layouts, 4 effects, 32 faders; the draw flags are for the left eye, the right eye and the bottom screen.
+note RenderViewport A viewport with the GPU's commands for it, made once.
+note FaderMgr Holds one task for every kind of fade between scenes, and the plain color fades.
+note CaptureRequest mTiming: 0 before the layouts are drawn, 1 at the end. mScreen: 0 top for the left eye, 1 top for the right eye, 2 bottom.
+note 00580CE4 Sets the viewport and the scissor rectangle for the current framebuffer.
+note 00520A8C Whether a fade hides both screens completely, so that nothing behind it has to be drawn.
+note 003A10E0 Drawing with one unit for each pixel, without depth.
+note CommandList Commands that are recorded once in a frame and drawn for both eyes. It has two of the GPU's command lists: one is recorded while the other one is drawn.
+note 002FE9CC Makes the list that isn't drawn at the moment the current one; the result is where the next command goes.
+note LayoutMgr Updates and draws all windows. The draw layers of a window: 1 between the things of the world, 2 top screen, 4 bottom screen, 8 top screen above fades, 16 bottom screen above fades.
+note CaptureWindow Shows the last picture of the world behind a menu, while the world itself is hidden.
+note 0012E60C Lets the picture of the world disappear without its animation.
+note 0012E878 Those above the fades are updated by updateOverlayWindows, also while a fade hides everything.
+note WorldRenderer Culls and draws the world's models. There are three lists for the top screen, each with cameras of its own: the world, what is drawn after the first effects, and what is drawn above the layouts.
+note Drawable One mesh of a model, or something else in a list of WorldRenderer.
+note Frustum What both eyes can see: planes that face inward and the box around them.
+note 001304F0 Unless it is all of them, only those with a priority above 0xF0, which the stencil needs.
+note 001312BC Culling is done by another thread while the camera moves little; the planes then get a margin, wider the faster it moves.
+note 00130B74 These are drawn in every frame, without having to be added again.
+note 001321B8 Screen 0 is the top one for the left eye, 1 the top one for the right eye and 2 the bottom one.
+note 003F6FBC Sets the numbers of drawn emitters and particles back.
+note EffectSystem Draws all effects: sorts the emitter sets by their distance and records the commands for each layer.
+note EffectDrawList The emitter sets of one layer and the commands that draw them.
+note 002E32DC Effect/JackAll.ptcl holds the effects of the whole game.
+note 002E361C Particles that leave the screen on one side come back on the other one.
+note 002E39E8 The layers: 0 the world, 1 above the world, 2 the layouts of the top screen, 3 those of the bottom screen. The last one is recorded here, the others in calc.
+note EffectNameTable Numbers for names: groups, materials and so on, as the effect list writes them.
+note 00352034 Multiplies the color of an effect with the light of the place where it is.
+note 004C8F04 Updates the events of all players, then the colors of the effects that take part in the lighting.
+note LightSet Up to 16 lights that shine together, from one file.
+note Light A copy of a light of the model file that can be changed.
+note RenderEnvironment What the graphics library needs of the scene: cameras, sets of lights and fogs, each by number.
+note LightCommands Recorded commands for each set of lights, for both eyes, two buffers that take turns.
+note 0016B990 The last three sets of lights are for what is drawn after the world with cameras of its own.
+note 0016C0FC Outside of the light that a dark room has around the player, effects are darkened; those with a flag less.
+note LightTransition Lets the lights of the scene change slowly into those of another environment.
+note 0026F910 With several targets the light goes to the middle of them and reaches farther the more they are apart.
+note Fog Changes its strength slowly. Where a height is given, the distances follow the camera so that the fog stays on the ground.
+note 003FBEE8 128 values from the near to the far plane, as the GPU wants them; the result is the difference to the one after the last.
+note 003CC288 The GPU wants a value and the difference to the next one in 11 and 13 bits.
+note SceneEnvMgr Lights, fog, colors and filters of each place, from Byaml/SceneEnv.byaml.
+note GlassFilter A pane in front of the camera, for example for mist or a tint.
+note ShadowMgr The volumes of the shadows are drawn into the stencil, their front and their back, and then a plane over the whole screen darkens what is inside.
+note CullingMgr Looks which models, and which parts of large models, can be seen. Two buffers take turns: while one is worked on by another thread, the result of the other one is used.
+note PartCuller For models of which each part is looked at by itself.
+note ModelCuller For models that are seen as a whole or not at all.
+note 00232D34 Whether the other thread is done with its buffer, so that a new frame can be given to it.
+note 002330A4 For the other thread; cullParts does the work at once.
+note 002333F4 For the other thread; cullModel does the work at once.
+note ModelResource A model file (bch) with its textures, animations, lights and fogs.
+note ShaderEntry Where the shader of a model wants its matrices, the light from the sky and the colors of the material.
+note 00504ED0 Does nothing if the address isn't in the video memory.
+note 004CEF4C The result is whether it may be drawn at all; what the culling says is kept in a flag.
+note 004D033C Moves the changes of the materials into the meshes and hands those that can be seen to WorldRenderer.
+note AnimBinding For each part of an animation the number of the bone, material or mesh that it moves.
+note DefaultShaderMgr Shader/gr_default_shader.shbin: three programs for what the game draws without a model, and commands that select them.
+note OffscreenMgr Lets parts of the world be drawn into textures before the screen itself is drawn.
+note 002FFDE8 Looks at the model from the front, so that the picture fits on it.
+note PauseMenuMgr A menu of the developers; it also updates the pads and the windows of each frame.
+note PadMgr The buttons and the touch screen for each kind of user, so that menus, events and the player don't all see the same press.
+note 0019ADE8 While the screen fades, an event runs or the game stands still, the player's pad stays empty.
+note 00166720 Only the last opened window gets the touches and buttons.
+note GridCursor The chosen place in a grid of buttons.
+note 001684B8 Whether it is in another place now.
+note MessageMgr All texts of the game, by file and name, and the flow charts of the conversations.
+note MessageProject CTRJack.msbp: what the control codes in the texts mean, and the colors.
+note 003E183C 256 parts are a full circle.
+note 003CC230 The size of the block to come back to isn't known yet; its address is kept until then.
+note 003CC1E4 The GPU reads commands in blocks of 16 bytes.
+note LightSlot One of the places for a set of lights. Models say by number which place lights them.
+note 0026F4D8 Only if it began in this frame or the one before.
+note 003F8500 The number has 64 bits.
+note NameTree Finds the number of a name: each node says which bit of the name decides the way.
+note 00562280 Which of the color and depth buffers the GPU has to read and write for this state.
+note 00494F50 The projection is a second argument that is only passed on.
+note 004952C0 The camera is a second argument that is only passed on.
+note PartCullingEntry One model of which each part is looked at by itself.
+note ModelCullingEntry One model that is looked at as a whole.
+note 004A6C60 The same as add; the sound library has its own copy.
+note LitEmitterSet A set of emitters whose colors follow the light of the scene.
+note 00120024 The names of the lights and fogs for each kind of place: fields, caves, each dungeon and so on.
+note 0049EE1C Planes behind the start of the ray don't count.
+note 0026FCE8 Its states: sleep, fade in, loop, fade out and manual.
+note 0014B788 Pictures of the screen that others asked for are taken twice: before the layouts and after them.
+note 00522FA4 Makes the two arrays with an entry for each part that PartCuller works with.
+note 0053FF30 A flag of the player's state. Where it isn't set, PadMgr clears all buttons while the player can't be moved, not only the stick.
+note 004A3BF8 Six entries: each goes away after a number of frames.
+note EffectLight Has the states sleep, fade in, loop, fade out and manual. A short light for a hit, a fire or a treasure, one at a time: more important kinds take over.
+field sead::Viewport 4 sead::Vector2f mMin
+field sead::Viewport C sead::Vector2f mMax
+field sead::Viewport 14 u8 mDevicePosture
+field RenderViewport 18 u32* mCommands
+field RenderViewport 1C s32 mCommandNum
+field CaptureRequest 0 u32 mAddress
+field CaptureRequest 4 u32 mConvertedAddress
+field CaptureRequest 8 u16 mWidth
+field CaptureRequest A u16 mHeight
+field CaptureRequest C u8 mTiming
+field CaptureRequest D u8 mScreen
+field CaptureRequest E bool mIsConverted
+field CaptureRequest 10 u8* mIsDone
+field FaderDrawInfo 0 u8 mScreen
+field FaderDrawInfo 4 RenderViewport* mViewport
+field FaderMgr 10 sead::FaderTaskBase* mFaders[15]
+field FaderMgr 4C sead::ListImpl mColorFades
+field FaderMgr 58 s32 mColorFadesOffset
+field TaskRender 1AC bool mIsInstance
+field TaskRender 1B0 RenderViewport* mTopViewport
+field TaskRender 1B4 RenderViewport* mBottomViewport
+field TaskRender 1B8 RenderViewport* mViewport
+field TaskRender 1BC FaderMgr* mFaderMgr
+field TaskRender 1C0 sead::Heap* mCaptureHeap
+field TaskRender 1C4 CaptureRequest* mCaptures
+field TaskRender 1C8 s32 mCaptureNumMax
+field TaskRender 1CC s32 mCaptureHead
+field TaskRender 1D0 s32 mCaptureNum
+field TaskRender 1D4 CaptureRequest mCaptureBuffer[3]
+field TaskRender 210 bool mIsCovered
+field TaskRender 211 bool mIsBottomLayoutHidden
+field TaskRender 214 s32 mCalcSkipFlags
+field CommandList 10 u32* mCurrent
+field CommandList 14 u32* mStart
+field CommandList 18 u32* mBlockStart
+field CommandList 1C u32* mBlockSizeAddress
+field CommandList 20 s32 mFirstBlockSize
+field CommandList 24 u32 mPreviousList
+field CommandList 28 u32 mLists[2]
+field CommandList 30 u32 mEnds[2]
+field CommandList 38 u32 mStarts[2]
+field CommandList 40 s32 mJumpSize
+field CommandList 44 u8 mIndex
+field CommandList 45 bool mIsInitialized
+field CommandList 46 bool mIsRecording
+field CommandList 47 bool mIsRecorded
+field nw::lyt::DrawInfo 4 sead::Matrix44f mProjectionMtx
+field nw::lyt::DrawInfo 44 sead::Matrix34f mViewMtx
+field LayoutMgr 20 C_006F0008 mDrawer
+field LayoutMgr 6B4 nw::lyt::DrawInfo mDrawInfo
+field LayoutMgr E10 sead::PtrArray<LayoutWindow> mWindows
+field LayoutMgr E1C LayoutWindow* mWindowBuffer[64]
+field LayoutMgr F1C sead::PtrArrayImpl mDirtyLayouts
+field LayoutMgr F28 AnimLayout* mDirtyLayoutBuffer[160]
+field LayoutMgr 11A8 sead::PtrArrayImpl mDirtyOverlayLayouts
+field LayoutMgr 11B4 AnimLayout* mDirtyOverlayLayoutBuffer[160]
+field LayoutMgr 1434 CaptureWindow* mCaptureWindow
+field LayoutMgr 1438 u8 mViewIndex
+field LayoutMgr 143C sead::Matrix34f mViewMatrices[2]
+field LayoutMgr 149C sead::Matrix44f mProjections[2]
+field LayoutMgr 151C sead::Matrix44f mBottomProjection
+field LayoutMgr 155C nn::ulcd::StereoCamera mStereoCamera
+field LayoutMgr 15BC sead::Matrix34f mEyeViewMatrices[2]
+field LayoutMgr 161C sead::Matrix44f mEyeProjections[2]
+field LayoutMgr 169C sead::Matrix44f mWorldViewProjections[2]
+field LayoutMgr 171C sead::Matrix44f mViewProjections[2]
+field LayoutMgr 179C sead::Matrix44f mBottomViewProjections[2]
+field LayoutMgr 181C f32 mCameraDistances[2]
+field LayoutMgr 1824 CommandList* mWorldCommandList
+field LayoutMgr 1828 CommandList* mTopCommandList
+field LayoutMgr 182C u32* mWorldStateCommands
+field LayoutMgr 1830 s32 mWorldStateCommandNum
+field LayoutMgr 1834 u32* mTopStateCommands
+field LayoutMgr 1838 s32 mTopStateCommandNum
+field LayoutMgr 183C u32* mBottomStateCommands
+field LayoutMgr 1840 s32 mBottomStateCommandNum
+field LayoutMgr 1844 HomeButtonIcon* mHomeButtonIcon
+field LayoutMgr 1848 LoadIcon* mLoadIcon
+field LayoutMgr 184C u32* mCommandStart
+field Drawable 87 u8 mPriority
+field Plane 0 sead::Vector3f mNormal
+field Plane C f32 mDistance
+field Frustum 0 sead::Vector3f mMin
+field Frustum C sead::Vector3f mMax
+field Frustum 18 Plane mPlanes[6]
+field Frustum 79 u8 mPlaneNum
+field WorldRenderer 40 CommandList* mCommandLists[3]
+field WorldRenderer 4C CommandList* mCurrentCommandList
+field WorldRenderer 1870 sead::PtrArray<Drawable> mDrawables
+field WorldRenderer 187C Drawable* mDrawableBuffer[512]
+field WorldRenderer 207C sead::PtrArray<Drawable> mOffscreenDrawables
+field WorldRenderer 2088 Drawable* mOffscreenDrawableBuffer[512]
+field WorldRenderer 2888 sead::PtrArrayImpl* mCurrentDrawables
+field WorldRenderer 288C sead::ListImpl mRegisteredDrawables
+field WorldRenderer 2898 sead::ListImpl mBottomDrawables
+field WorldRenderer 28A4 sead::ListImpl mAfterEffectDrawables
+field WorldRenderer 28B0 sead::ListImpl mAfterLayoutDrawables
+field WorldRenderer 28BC sead::ListImpl mBottomAfterLayoutDrawables
+field WorldRenderer 28C8 sead::ListImpl* mCurrentList
+field WorldRenderer 28CC s32 mFrame
+field WorldRenderer 28D0 StereoRenderCamera* mCameras[3]
+field WorldRenderer 28DC RenderCamera* mBottomCameras[3]
+field WorldRenderer 28E8 StereoRenderCamera* mCurrentCamera
+field WorldRenderer 28F0 Frustum mFrustum
+field WorldRenderer 296C Frustum mCullingFrustum
+field WorldRenderer 29E8 sead::Vector3f mLastLookPosition
+field WorldRenderer 29F4 f32 mCullingMargin
+field WorldRenderer 29F8 sead::Camera* mViewCamera
+field WorldRenderer 29FC sead::Projection* mProjection
+field WorldRenderer 2A00 sead::FrustumProjection mEyeProjection
+field WorldRenderer 2AAC sead::OrthoProjection mOrthoProjection
+field WorldRenderer 2BAC sead::CriticalSection mDrawableLock
+field WorldRenderer 2BC8 sead::CriticalSection mModelLock
+field WorldRenderer 2BE4 ActorModel* mWorldModel
+field WorldRenderer 2BFC u32* mStateCommands
+field WorldRenderer 2C00 s32 mStateCommandNum
+field WorldRenderer 2C04 u32* mVertexResetCommands
+field WorldRenderer 2C08 s32 mVertexResetCommandNum
+field WorldRenderer 2C10 f32 mNear
+field WorldRenderer 2C14 f32 mFar
+field WorldRenderer 2C1A bool mIsCullingEnabled
+field WorldRenderer 2C1D bool mIsPaused
+field WorldRenderer 2C1E u8 mListSkipFlags
+field WorldRenderer 2C1F u8 mFlags
+field WorldRenderer 2C20 C_006EAA48* mUraTextures[2]
+field WorldRenderer 2C28 sead::Heap* mUraHeap
+field WorldRenderer 2C2C ActorModel* mStencilSphere
+field WorldRenderer 2C30 ActorModel* mStencilPlane
+field nw::eft::EmitterSet 22C sead::Vector3f mColor
+field nw::eft::EmitterSet 282 bool mIsCalcStopped
+field nw::eft::EmitterSet 283 bool mIsHidden
+field EffectDrawList 0 s32 mNum
+field EffectDrawList 4 s32 mMax
+field EffectDrawList 8 void* mEntries
+field EffectDrawList C u32* mCommands
+field EffectDrawList 10 s32 mCommandNum
+field EffectSystem 10 nw::eft::System* mSystem
+field EffectSystem 18 s32 mFrame
+field EffectSystem 20 sead::Heap* mHeap
+field EffectSystem 94 u32* mCommandBuffers[2]
+field EffectSystem 9C s32 mCommandBufferIndex
+field EffectSystem A0 bool mIsPaused
+field EffectSystem A4 EffectDrawList mDrawLists[4]
+field EffectNameTable 0 s32 mMax
+field EffectNameTable 4 s32 mNum
+field EffectNameTable 8 void* mEntries
+field EffectMgr 14 EffectNameTable* mGroupNames
+field EffectMgr 18 EffectNameTable* mMaterialNames
+field EffectMgr 298 bool mIsEnabled
+field Light 1C sead::Vector3f mPosition
+field Light 28 u8 mType
+field Light 29 bool mIsEnabled
+field Light 40 sead::Vector3f mDirection
+field Light 54 f32 mAttenuationStart
+field Light 58 f32 mAttenuationEnd
+field LightSet 0 sead::PtrArray<LightSet> mLights
+field LightSet C Light* mLightBuffer[16]
+field LightSet 4C C_006D3BC8* mResource
+field LightSet 50 u8 mFlags
+field RenderEnvironment 0 void* mLightSets
+field RenderEnvironment 4 s32 mLightSetNum
+field RenderEnvironment C s32 mFogNum
+field RenderEnvironment 44 s32 mCameraNum
+field RenderEnvironment 64 LightCommands* mLightCommands
+field LightCommands 48 s32 mBufferIndex
+field RenderEnvironmentArg 0 u16 mCameraNum
+field RenderEnvironmentArg 2 u16 mLightSetNum
+field RenderEnvironmentArg 4 u16 mFogNum
+field RenderEnvironmentArg A bool mHasLightCommands
+field LightTransition 28 s32 mFrame
+field LightTransition 2C s32 mFrameNum
+field LightTransition 30 f32 mRate
+field LightTransition 34 bool mIsActive
+field EffectLight 0 LightSet* mSources
+field EffectLight 4 LightSet* mLights
+field EffectLight C StateMachineBase mStateMachine
+field EffectLight 50 sead::PtrArrayImpl mTargets
+field EffectLight 5C sead::Vector3f* mTargetBuffer[4]
+field EffectLight 6C f32 mSpread
+field EffectLight 70 bool mIsInitialized
+field EffectLight 71 bool mIsOff
+field EffectLight 73 bool mIsApplied
+field FogData 28 FogType mType
+field FogData 29 u8 mFlags
+field FogData 2C u8 mColor[3]
+field FogData 30 f32 mNear
+field FogData 34 f32 mFar
+field FogData 38 f32 mDensity
+field Fog 0 C_006D3BC8* mResource
+field Fog 4 FogData* mData
+field Fog 8 f32 mNear
+field Fog C f32 mFar
+field Fog 70 u8 mIndex
+field Fog 78 f32 mTargetDensity
+field Fog 7C s32 mFrame
+field Fog 80 s32 mFrameNum
+field Fog 84 f32 mRate
+field Fog 88 bool mIsEnabled
+field Fog 89 bool mIsColorDirty
+field Fog 8A bool mIsTableDirty
+field Fog 8C f32 mNearHeight
+field Fog 90 f32 mFarHeight
+field FogMgr 10 RenderEnvironment* mEnvironment
+field FogMgr 14 sead::Matrix44f mLastInverseProjection
+field FogMgr 54 sead::PtrArrayImpl mFogs
+field FogMgr 60 Fog* mFreeFogs
+field FogMgr 658 Fog* mLastLoaded
+field FogMgr 65C sead::PerspectiveProjection mProjection
+field SceneEnvMgr 7CA8 C_006C7C18* mByaml
+field FilterMgr 10 GlassFilter* mGlassFilter
+field FilterMgr 14 GlassFilter* mExtraFilters[2]
+field FilterMgr 58 sead::Heap* mHeap
+field GlassFilter 0 ActorModel* mModel
+field GlassFilter 10 u8 mTargetColor[4]
+field GlassFilter 18 s32 mFrame
+field GlassFilter 1C s32 mFrameNum
+field GlassFilter 20 f32 mRate
+field GlassFilter 24 sead::Heap* mHeap
+field GlassFilter 28 sead::Vector3f mLastPosition
+field GlassFilter 34 bool mIsEnabled
+field GlassFilter 35 bool mIsVisible
+field GlassFilter 36 bool mIsScrolling
+field ShadowMgr 138 ActorModel* mPlane
+field ShadowMgr 13C ActorModel* mPlane2
+field ShadowMgr 140 Drawable* mFrontDrawable
+field ShadowMgr 144 Drawable* mBackDrawable
+field ShadowMgr 148 Drawable* mFrontDrawable2
+field ShadowMgr 14C Drawable* mBackDrawable2
+field ShadowMgr 150 bool mIsInitialized
+field ShadowMgr 151 bool mIsHidden
+field PartCuller 0 Frustum mFrustum
+field PartCuller 7C bool mIsDone
+field PartCuller 7D bool mIsRequested
+field PartCuller 80 s32 mNum
+field PartCuller 84 s32 mMax
+field ModelCuller 0 Frustum mFrustum
+field ModelCuller 7C bool mIsDone
+field ModelCuller 7D bool mIsRequested
+field ModelCuller 80 s32 mNum
+field ModelCuller 84 s32 mMax
+field CullingBuffer 0 PartCuller mParts
+field CullingBuffer 158C ModelCuller mModels
+field CullingBuffer 5C18 u32 mFrame
+field CullingMgr 10 CullingBuffer mBuffers[2]
+field CullingMgr B848 u8 mBufferIndex
+field CullingMgr B84C Frustum mFrustum
+field CullingMgr B8C8 u32 mFrame
+field CullingMgr B8CC sead::CriticalSection mEntryLock
+field CullingMgr B8E8 sead::CriticalSection mIndexLock
+field CullingMgr B904 bool mIsThreaded
+field ModelResourceMgr 10 s32 mShaderEntryNum
+field ModelResourceMgr 14 void* mShaderEntries
+field ModelResourceMgr B0 ModelResource* mShaderResource
+field ModelResourceMgr B4 ModelResource* mSecondResource
+field ModelResourceMgr FC sead::CriticalSection mCopyLock
+field AnimBinding 0 u16* mIndices
+field AnimBinding 4 s32 mNum
+field DefaultShaderMgr 10 void* mBinary
+field OffscreenMgr 10 sead::ListImpl mRenderers
+field OffscreenMgr 1C void* mDepthBuffer
+field OffscreenMgr 20 u32* mStateCommands
+field OffscreenMgr 24 s32 mStateCommandNum
+field PauseMenuMgr 10 PauseMenu* mMenu
+field PauseMenu 1F0 bool mIsVisible
+field PadMgr 650 s32 mPauseFrames[4]
+field GridCursor 0 u8 mColumnNum
+field GridCursor 1 CursorEdge mEdgeX
+field GridCursor 2 u8 mRowNum
+field GridCursor 3 CursorEdge mEdgeY
+field GridCursor 4 s16 mFirstColumn
+field GridCursor 6 s16 mFirstRow
+field GridCursor 8 s16 mColumn
+field GridCursor A s16 mRow
+field GridCursor C u8 mFlags
+field FontMgr 10 C_006F0AF8* mFonts[2]
+field nw::font::RectDrawer 0 void* mBuffer
+field nw::font::RectDrawer 28 bool mIsInitialized
+field nw::font::RectDrawer 29 bool mIsBufferOwned
+field LayoutArchiveMgr 10 C_006C7C18* mArchives[17]
+field LayoutArchiveMgr F0 nw::font::RectDrawer mRectDrawer
+field MessageMgr 10 C_006C7C18* mMessageByaml
+field MessageMgr 14 C_006C7C18* mFlowChartByaml
+field MessageMgr 18 MessageProject* mProject
+field MessageMgr 1C s32 mFlowFileNum
+field MessageMgr 20 void* mFlowFiles
+field MessageMgr 24 S_00687F18 mFlowEntries
+field MessageMgr 38 S_00687F18 mMessageFiles
+field MessageProject 8 s32 mColorNum
+field MessageProject C void* mColors
+field LightSlot 0 LightSet* mLightSet
+field LightSlot 8 sead::Vector3f mPosition
+field LightSlot 14 bool mHasColor
+field LightSlot 15 bool mIsDirty
+field LightSlot 16 bool mIsForced
+field LightSlot 17 bool mUsesEffectLights
+field LightSlot 18 sead::Color4f mColor
+field LightSlot 28 sead::Color4f mSecondColor
+field LightMgr 10 RenderEnvironment mEnvironment
+field LightMgr 284 LightSlot mSlots[51]
+field LightMgr F88 f32 mMainLightFacing
+field LightMgr F8C sead::Heap* mHeaps[2]
+field LightMgr FA4 bool mIsAllForced
+field LightMgr FA6 bool mIsEffectLightOff
+field LightMgr FA7 bool mIsDisabled
+field LightMgr FAB bool mIsUpdated
+field ShaderEntry 0 u8 mIndex
+field ShaderEntry 8 nn::gr::BindSymbol mWorldMatrix
+field ShaderEntry 10 nn::gr::BindSymbol mNormalMatrix
+field ShaderEntry 18 nn::gr::BindSymbol mUniversal
+field ShaderEntry 20 nn::gr::BindSymbol mGroundColor
+field ShaderEntry 28 nn::gr::BindSymbol mSkyColor
+field ShaderEntry 30 nn::gr::BindSymbol mSkyDirection
+field ShaderEntry 38 nn::gr::BindSymbol mMaterialAmbient
+field ShaderEntry 40 nn::gr::BindSymbol mMaterialDiffuse
+field NameTree 0 s32 mNum
+field NameTree 4 S_00564ABC_4* mNodes
+field sead::PrimitiveRenderer 24 sead::Matrix34f mModelMatrix
+field sead::QuadArg 0 sead::Vector3f mCenter
+field sead::QuadArg C sead::Vector2f mSize
+field sead::QuadArg 14 sead::Color4f mColor0
+field sead::QuadArg 24 sead::Color4f mColor1
+field sead::QuadArg 34 bool mIsHorizontal
+field nw::font::CommandBuffer 0 void* mBuffer
+field nw::font::CommandBuffer 4 s32 mSize
+field nw::font::CommandBuffer 8 s32 mCapacity
+field nw::font::RectDrawer 4 nw::font::CommandBuffer mSetupCommands
+field nw::font::RectDrawer 14 nw::font::CommandBuffer mFinishCommands
+field nw::font::RectDrawer 24 void* mIndices
+field nw::font::RectDrawer 2C bool mIsOwnBuffer
+field PartCullingEntry 10 s32 mPartNum
+field PartCullingEntry 14 s32 mPartNumMax
+field PartCullingEntry 18 bool* mIsPartHidden
+field PartCullingEntry 1C sead::Matrix34f mMatrix
+field PartCullingEntry 4C ActorModel* mModel
+field PartCullingEntry 50 sead::CriticalSection mLock
+field PartCullingEntry 6C bool mIsUsed
+field PartCullingEntry 6D bool mIsReleased
+field ModelCullingEntry 0 sead::Matrix34f mMatrix
+field ModelCullingEntry 30 ActorModel* mModel
+field ModelCullingEntry 34 bool mIsUsed
+field ModelCullingEntry 35 bool mIsHidden
+field ModelCullingEntry 36 bool mIsReleased
+field PartCuller 88 PartCullingEntry* mEntries
+field ModelCuller 88 ModelCullingEntry* mEntries
+field ActorModel 13C s32 mCullingIndex
+field ActorModel 140 sead::Vector3f mBoundCenter
+field ActorModel 14C f32 mBoundRadius
+field ActorModel 168 u8 mVisibleFlags
+field ActorModel 169 u8 mLastVisibleFlags
+field ActorModel 16B bool mUsesBoneMatrix
+field Drawable 7C u32 mSortKey
+field EffectMgr 10 xlink::SystemELink* mEffectLink
+field EffectMgr 1C EffectNameTable* mOptionNames
+field EffectMgr 20 EffectNameTable* mEnvironmentNames
+field EffectMgr 30 xlink::SystemSLink* mSoundLink
+field EffectMgr 34 EffectNameTable* mSoundMaterialNames
+field EffectMgr 38 EffectNameTable* mSoundOptionNames
+field EffectMgr 48 S_004A7528_48* mLitEmitterSets
+field EffectMgr 4C s32 mLitEmitterSetMax
+field EffectMgr 50 s32 mLitEmitterSetHead
+field EffectMgr 54 s32 mLitEmitterSetNum
+field LitEmitterSet 4 nw::eft::EmitterSet* mEmitterSet
+field LightMgr 90 sead::PtrArrayImpl mTransitions
+field LightCommands 0 void* mLights
+field LightCommands 4 s32 mLightSetNum
+field ModelResourceMgr B8 nngx::Cmdlist mCopyCommands
+slot C_006F5814 58 void calc()
+slot C_006F5814 60 void drawBottom()
+slot C_006F793C 64 void drawTopLeft()
+slot C_006F793C 68 void drawTopRight(s32 a1, s32 a2, s32 a3)
+func 0016E5A0 RenderViewport::RenderViewport(S_0016E5A0* frameBuffer, bool isInMainMemory)
+func 00580AE8 void sead::Viewport::getOnFrameBufferPos(sead::Vector2f* dst, S_0016E5A0* frameBuffer)
+func 00580C50 void sead::Viewport::getOnFrameBufferSize(sead::Vector2f* dst, S_0016E5A0* frameBuffer)
+func 00580CE4 void sead::Viewport::apply()
+func 0014A168 void FaderMgr::createFaders(TaskRender* parent, sead::TaskMgr* taskMgr)
+func 0014A250 static FaderMgr* FaderMgr::createInstance(sead::Heap* heap)
+func 0014A40C void FaderMgr::draw(FaderDrawInfo* info)
+func 0014A5B8 static void FaderMgr::updateOverlayWindows()
+func 0014A5D4 void FaderMgr::setupDraw(RenderViewport* viewport)
+func 00520A8C bool FaderMgr::isCovering()
+func 00520B48 bool FaderMgr::isFading()
+func 0014CEE4 TaskRender::TaskRender(sead::TaskConstructArg* arg)
+func 0014CF70 TaskRender::~TaskRender()
+func 0014B1B0 void TaskRender::setInstance()
+func 0014B1D4 void TaskRender::setWorldHidden(bool isHidden, bool hidesEffects)
+func 0014B258 void TaskRender::drawSceneFade()
+func 0014B3D8 void TaskRender::drawColorFades(bool isTop)
+func 0014CEA4 void TaskRender::clearSkipFlags()
+func 00580844 sead::Framework* sead::TaskBase::getFramework()
+func 0010E0E0 void sead::Graphics::lockDrawContext()
+func 0010E15C void sead::Graphics::unlockDrawContext()
+func 003A10E0 void setup2DDraw(RenderViewport* viewport)
+func 002FE7B4 void CommandList::initialize(s32 size, s32 requestNum)
+func 002FE9CC u32** CommandList::begin()
+func 002FE86C void CommandList::end()
+func 002FEA3C void CommandList::end(s32 jumpSize)
+func 002FE918 void CommandList::draw()
+func 002FE9A8 void CommandList::clear()
+func 001150B0 void nw::lyt::DrawInfo::setProjectionMtx(sead::Matrix44f* mtx)
+func 0012D18C void LayoutMgr::initialize()
+func 0012D58C void LayoutMgr::setupCameras()
+func 0012D8DC void LayoutMgr::updateStereoMatrices()
+func 0012D9A8 void LayoutMgr::drawBottomOverlay()
+func 0012DB6C void LayoutMgr::drawTopWindow(LayoutWidget* window)
+func 0012DCF4 void LayoutMgr::drawTopOverlay()
+func 0012DF9C static void LayoutMgr::createInstance(sead::Heap* heap)
+func 0012E00C void LayoutMgr::drawHomeButtonIcon()
+func 0012E048 void LayoutMgr::recordTop()
+func 0012E484 void LayoutMgr::drawBottomWindow(LayoutWidget* window)
+func 0012E60C void LayoutMgr::skipCaptureOut(bool isAtOnce)
+func 0012E6EC void LayoutMgr::drawLoadIcon()
+func 0012E7EC u32* LayoutMgr::writeEffectCamera(u32* commands, S_0012E7EC* effectSystem, bool isTop, bool isLeftEye)
+func 0012E878 void LayoutMgr::updateWindows()
+func 0012EA48 void LayoutMgr::drawBottom()
+func 0012EC04 void LayoutMgr::drawTop(bool isRightEye)
+func 0012ED94 void LayoutMgr::updateOverlayWindows()
+func 0026DEB0 void CaptureWindow::drawPicture(bool isLeftEye)
+func 003FB1D0 void Frustum::set(sead::Matrix44f* leftProjection, sead::Matrix44f* rightProjection, sead::Matrix34f* leftInverseView, f32 near, f32 far, sead::Matrix34f* rightInverseView)
+func 00421398 void Plane::set(sead::Vector3f* a, sead::Vector3f* b, sead::Vector3f* c)
+func 0012F77C static void WorldRenderer::createInstance(sead::Heap* heap)
+func 0012F7EC void WorldRenderer::addBottomDrawable(Drawable* drawable)
+func 0012F880 void WorldRenderer::addDrawable(Drawable* drawable, bool isLocked)
+func 0012F914 bool WorldRenderer::createUraTextures()
+func 0012FC20 void WorldRenderer::selectCamera(s32 screen, s32 list)
+func 00130160 void WorldRenderer::drawDrawables(u32** commands, s32 pass)
+func 00130334 void WorldRenderer::selectList(s32 list)
+func 001304F0 void WorldRenderer::drawCurrentList(u32** commands, s32 pass, bool isAll)
+func 0013066C void WorldRenderer::recordWorld()
+func 001309A4 void WorldRenderer::drawPass(u32** commands, StereoRenderCamera* camera, s32 pass)
+func 00130AA0 void WorldRenderer::recordAfterEffects()
+func 00130B74 void WorldRenderer::registerDrawable(Drawable* drawable, bool isLocked)
+func 00130C1C void WorldRenderer::writeCamera(sead::Matrix34f* view, sead::Matrix44f* projection, u32** commands)
+func 001310F4 void WorldRenderer::unregisterDrawable(Drawable* drawable, bool isLocked)
+func 0013117C void WorldRenderer::recordAfterLayouts()
+func 00131244 u32* WorldRenderer::writeCameraUniforms(u32* commands, sead::Matrix34f* view, sead::Matrix44f* projection)
+func 001312BC void WorldRenderer::calc(bool isCovered)
+func 001321B8 void WorldRenderer::drawWorld(s32 screen)
+func 00132384 void WorldRenderer::createModels()
+func 001326D8 void WorldRenderer::drawAfterEffects(s32 screen)
+func 00132784 void WorldRenderer::drawAfterLayouts(s32 screen)
+func 001329B4 StereoRenderCamera* WorldRenderer::getCamera()
+func 0051E5B8 sead::Camera* WorldRenderer::getViewCamera()
+func 0051E6AC sead::Matrix34f* WorldRenderer::getViewMatrix()
+func 0051E918 sead::Matrix44f* WorldRenderer::getInverseProjectionMatrix()
+func 0051E92C sead::Matrix34f* WorldRenderer::getInverseViewMatrix()
+func 003F6FBC void nw::eft::System::beginFrame()
+func 003F8250 u32* nw::eft::System::calcAndDrawEmitterSet(u32* commands, nw::eft::EmitterSet* emitterSet, bool isStopped)
+func 003F8470 nw::eft::EmitterSet* nw::eft::System::removeEmitterSetFromDrawList(nw::eft::EmitterSet* emitterSet)
+func 003EF0F8 u32* nw::eft::System::writeCamera(u32* commands, sead::Matrix44f* projection, sead::Matrix34f* view, sead::Vector3f* cameraPosition)
+func 002E2F78 void EffectSystem::initialize(sead::Heap* heap)
+func 002E32DC void EffectSystem::loadResource()
+func 002E3608 void EffectSystem::setGroupVisible(bool isVisible, s32 group)
+func 002E361C s32 wrapParticlesOnScreen(S_002E361C* arg)
+func 002E38E0 static void EffectSystem::createInstance(sead::Heap* heap)
+func 002E39E8 void EffectSystem::draw(s32 layer, bool isLeftEye)
+func 002E3990 s32 compareEffectDepth(S_002E3990* a, S_002E3990_* b)
+func 002E3DD8 EffectDrawList::EffectDrawList()
+func 002E3DF4 void EffectSystem::calc()
+func 00689C8C void heapSort(void* array, s32 compare, s32 first, s32 last)
+func 004A25E4 void EffectNameTable::add(const char* name, s32 value)
+func 004A261C EffectNameTable::EffectNameTable(s32 max, sead::Heap* heap)
+func 004A7528 void EffectMgr::beginFrame()
+func 004C870C void EffectMgr::initialize(sead::Heap* heap)
+func 004C8E10 static void EffectMgr::createInstance(sead::Heap* heap)
+func 004C8F04 void EffectMgr::calc()
+func 00352034 void setEmitterLightColor(s32 a0, nw::eft::EmitterSet* emitterSet, S_00352034* color)
+func 00270DFC LightSet::LightSet()
+func 00270C14 void LightSet::load(C_006D3BC8* resource, sead::Heap* heap, s32 a3)
+func 00270B6C Light* LightSet::add(sead::Heap* heap, s32 a2, Light* source)
+func 00270BF8 void LightSet::clear()
+func 00270D04 void LightSet::apply(s32 lightSetIndex, s32 firstLight, RenderEnvironment* environment, sead::Vector3f* position, sead::Matrix34f* leftView, sead::Matrix34f* rightView, bool isEnabled)
+func 00270A78 void LightSet::apply(s32 lightSetIndex, s32 firstLight, RenderEnvironment* environment, sead::Vector3f* position, sead::Matrix34f* view, bool isEnabled)
+func 002FEB78 void Light::apply(s32 lightSetIndex, RenderEnvironment* environment, s32 lightIndex, sead::Vector3f* position, sead::Matrix34f* leftView, sead::Matrix34f* rightView, bool isEnabled)
+func 00567734 void Light::writePosition(RenderEnvironment* environment, s32 lightSetIndex, s32 lightIndex, sead::Matrix34f* view)
+func 003FA6B0 void LightCommands::record()
+func 003F9B70 void RenderEnvironment::initialize(void* buffer, RenderEnvironmentArg* arg)
+func 003FA02C s32 RenderEnvironmentArg::calcBufferSize()
+func 0016AA24 void LightMgr::endFrame()
+func 0016AAAC void LightMgr::calc(sead::Matrix34f* leftView, sead::Matrix34f* rightView)
+func 0016B550 static void LightMgr::createInstance(sead::Heap* heap)
+func 0016B990 void LightMgr::updateFrontLights(sead::Matrix34f* leftView, sead::Matrix34f* rightView)
+func 0016C058 void LightMgr::updateFrontLights(sead::Matrix34f* view)
+func 0016C0FC bool LightMgr::darkenEffect(S_0016BCBC* color, sead::Vector3f* position, nw::eft::EmitterSet* emitterSet)
+func 0016BCBC void LightMgr::lightEffect(S_0016BCBC* color, sead::Vector3f* position, nw::eft::EmitterSet* emitterSet)
+func 001B74C0 void LightTransition::calc()
+func 0026FCE8 EffectLight::EffectLight()
+func 0026F2F4 void EffectLight::initialize(C_006D3BC8* resource, sead::Heap* heap, s32 a3)
+func 0026F78C void EffectLight::enterSleep()
+func 0026F910 void EffectLight::calc()
+func 0026FB60 bool EffectLight::apply(RenderEnvironment* environment, s32 lightSetIndex, s32 lightIndex, sead::Matrix34f* leftView, sead::Matrix34f* rightView)
+func 00503F50 void FogMgr::calc()
+func 0050419C bool FogMgr::load(u8 index, const sead::SafeString& name)
+func 005044B8 void FogMgr::clear()
+func 0050450C static void FogMgr::createInstance(sead::Heap* heap)
+func 00504698 FogMgr::FogMgr()
+func 00504804 void Fog::updateDistances()
+func 00504AEC Fog::Fog()
+func 00564B90 void FogData::apply(RenderEnvironment* environment, s32 index, sead::Matrix44f* inverseProjection)
+func 003FBEE8 f32 makeFogTable(S_003CC288* table, s32 type, sead::Matrix44f* inverseProjection, f32 near, f32 far, f32 density, f32 cameraNear, f32 cameraFar)
+func 003CC288 void packFogTable(S_003CC288_* commands, S_003CC288* table, f32 lastDifference)
+func 00272570 static void SceneEnvMgr::createInstance(sead::Heap* heap)
+func 0027139C void SceneEnvMgr::loadCommon()
+func 002738F4 SceneEnvMgr::SceneEnvMgr()
+func 002701E0 static FilterMgr* FilterMgr::createInstance(sead::Heap* heap)
+func 002709CC void FilterMgr::calc()
+func 0016D9C0 GlassFilter::GlassFilter()
+func 0016CF38 void GlassFilter::load(const sead::SafeString& name, sead::Heap* heap)
+func 0016D47C void GlassFilter::calc()
+func 001B8DCC static ShadowMgr* ShadowMgr::createInstance(sead::Heap* heap)
+func 001B8EDC void ShadowMgr::initialize()
+func 001B9410 void ShadowMgr::calc()
+func 00232CA8 void CullingMgr::initialize(sead::Heap* heap)
+func 00232D34 bool CullingMgr::beginFrame(Frustum* frustum, bool isThreaded)
+func 002330A4 void CullingMgr::submitParts(ActorModel* model, s32 index)
+func 002330F8 static void CullingMgr::createInstance(sead::Heap* heap)
+func 002331F0 void CullingMgr::cullParts(ActorModel* model, s32 index)
+func 002333F4 void CullingMgr::submitModel(ActorModel* model, s32 index)
+func 00233450 void CullingMgr::cullModel(ActorModel* model, s32 index)
+func 002334E0 CullingBuffer::CullingBuffer()
+func 002335B8 CullingBuffer::~CullingBuffer()
+func 002335E0 s32 CullingMgr::registerParts(ActorModel* model, sead::Heap* heap, sead::Heap* secondHeap)
+func 00233828 void CullingMgr::request()
+func 001B7D64 void PartCuller::cull(ActorModel* model, s32 index)
+func 001B8048 void PartCuller::submit(ActorModel* model, s32 index)
+func 003A4060 void ModelCuller::submit(ActorModel* model, s32 index)
+func 004212DC void Frustum::setBox(sead::Vector3f* points, s32 num)
+func 00504C5C static void ModelResourceMgr::createInstance(sead::Heap* heap)
+func 0050547C ModelResourceMgr::ModelResourceMgr()
+func 00504CC0 ModelResource* ModelResourceMgr::find(const sead::SafeString& name, s32 a2)
+func 00504D48 ModelResource* ModelResourceMgr::load(ModelLoadArg* arg)
+func 00504ED0 static void ModelResourceMgr::copyToVram(const void* source, void* address, s32 size)
+func 00505094 void ModelResourceMgr::loadShaders()
+func 0050525C ShaderEntry* ModelResourceMgr::createShaderEntry(s32 index, S_0050525C_* shader, sead::Heap* heap)
+func 0019B04C static ActorProfile* ActorProfile::get(s32 id)
+func 002610A0 void loadModelsOfProfiles(s32 kind)
+func 004CEF4C bool ActorModel::updateVisibility(s32 frame)
+func 004D033C void ActorModel::updateDrawables(sead::Matrix34f* view, sead::Matrix34f* inverseView, bool isUpdatingMatrix)
+func 001710CC void Drawable::update(bool isForced)
+func 003FA428 void updateBillboards(S_002C1294_* skeleton, sead::Matrix34f* view, sead::Matrix34f* inverseView)
+func 003FBA70 void makeBillboardMatrix(s32 kind, sead::Matrix34f* out, sead::Matrix34f* view, sead::Matrix34f* world, void* bone)
+func 003FA0B0 s32 AnimBinding::bindMaterials(S_00133600_* animation, S_003FA0B0_* model)
+func 003FA1C8 s32 AnimBinding::bindBones(S_00133600_* animation, S_003FA1C8* model)
+func 003FA2E0 s32 AnimBinding::bindMeshes(S_00133600_* animation, S_003FA2E0* model)
+func 003FA3F4 void AnimBinding::initialize(u16* indices, s32 num)
+func 002C2574 static void DefaultShaderMgr::createInstance(sead::Heap* heap)
+func 002C2610 DefaultShaderMgr::DefaultShaderMgr()
+func 00562F64 u32* nn::gr::Shader::makeProgramCommand(u32* command, bool isPrologueIncluded)
+func 002C3034 static void OffscreenMgr::createInstance(sead::Heap* heap)
+func 002C3304 OffscreenMgr::OffscreenMgr()
+func 002C30E8 void OffscreenMgr::draw(s32 screen)
+func 002C329C void OffscreenMgr::calc()
+func 002C32C8 void OffscreenMgr::remove(C_006EAA48* renderer)
+func 002FFDE8 void updateOffscreenCamera(S_002FFDE8* renderer)
+func 004AB4D0 static PauseMenuMgr* PauseMenuMgr::createInstance(sead::Heap* heap)
+func 004AB57C void PauseMenuMgr::calc()
+func 004AB5F0 void PauseMenuMgr::drawRight()
+func 00330388 void PauseMenuMgr::draw()
+func 00330390 void PauseMenu::draw()
+func 0019ADE8 void PadMgr::update(s32 index)
+func 001664CC void* createWindowFocusMgr(sead::Heap* heap)
+func 00166488 void requestTouchReset(void* windowFocusMgr, s32 padIndex)
+func 00166720 void updateWindowFocus(void* windowFocusMgr)
+func 001684B8 bool GridCursor::move(S_001684B8_* pad)
+func 0013B020 void FontMgr::load(sead::Heap* heap)
+func 0013B418 static FontMgr* FontMgr::createInstance(sead::Heap* heap)
+func 003FE044 nw::font::RectDrawer::RectDrawer()
+func 003FDFF4 void nw::font::RectDrawer::initialize(void* shader, void* a2)
+func 00404478 void* nw::lyt::allocateDeviceMemory(s32 size, s32 alignment)
+func 00503BE4 static void LayoutArchiveMgr::createInstance(sead::Heap* heap)
+func 00503E54 LayoutArchiveMgr::LayoutArchiveMgr()
+func 00503A8C void LayoutArchiveMgr::initialize()
+func 00503CA4 void LayoutArchiveMgr::load(s32 index, S_00503CA4* a2)
+func 004ADEDC void MessageMgr::loadProject(sead::Heap* heap)
+func 004AE0E0 static void MessageMgr::createInstance(sead::Heap* heap)
+func 004AE144 void MessageMgr::loadBootMessages()
+func 004AE81C void MessageMgr::loadFlowCharts()
+func 004AF18C MessageMgr::MessageMgr()
+func 00490724 bool MessageProject::load(void* data, sead::Heap* heap)
+func 004AF2A0 bool loadMessageFile(void* file, const sead::SafeString& name, s8 a2, sead::Heap* heap)
+func 004AF390 void initMessageFile(void* file)
+func 00114E74 void nn::math::MTX34Mult(sead::Matrix34f* out, const sead::Matrix34f* a, const sead::Matrix34f* b)
+func 00115074 void nn::math::VEC3Transform(sead::Vector3f* out, const sead::Matrix34f* matrix, const sead::Vector3f* vector)
+func 00492604 void multiplyMatrix(sead::Matrix44f* out, const sead::Matrix44f* a, const sead::Matrix34f* b)
+func 004916EC void multiplyMatrix(sead::Matrix33f* out, const sead::Matrix34f* a, const sead::Matrix33f* b)
+func 003E183C void nn::math::SinCosFIdx(f32* sin, f32* cos, f32 angle)
+func 003E18CC sead::Matrix44f* nn::math::MTX44FrustumPivot(sead::Matrix44f* out, s32 posture, f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far)
+func 0049EE1C bool intersectRayPlaneForward(const Ray* ray, const Plane* plane, f32* distance)
+func 003CC124 void beginCommands(u32** writer, u32* commands)
+func 003CC054 void restartCommands(u32** writer, u32* commands)
+func 003CC1E4 u32* padCommands(u32* commands, s32 size)
+func 003CC230 u32* writeCommandCall(u32* commands, u32** returnSizeAddress, const u32* target, s32 size)
+func 003CC030 u32* writeCommandJump(u32* commands, bool isSecondBuffer)
+func 003CBA0C u32* writeStencilOff(u32* commands, bool isFlushing)
+func 001150CC void writeMatrixUniform(u32* commands, const sead::Matrix34f* matrix, u32 header)
+func 00115108 void writeMatrixUniform(u32* commands, const sead::Matrix44f* matrix, u32 header)
+func 0026EB74 u32* writeCameraFog(StereoRenderCamera* camera, u32* commands)
+func 0054D264 u32* writeRenderTarget(S_00323158* graphics, u32* commands, s32 screen)
+func 00561F74 u32* writeCullMode(S_00561F74* state, u32* commands, bool isWritingAccess)
+func 00561FF0 u32* writeLogicOp(S_00561FF0_* state, u32* commands, bool isWritingAccess)
+func 00562430 u32* writeAlphaTest(S_00562430_* state, u32* commands, bool isWritingAccess)
+func 003CBA44 u32* writeDefaultPixelState(u32* commands, bool isFlushing)
+func 003CBF44 u32* writeDefaultState(u32* commands)
+func 005FEF5C void nngxAdd3DCommandNoCacheFlush(const void* address, s32 size)
+func 005FF104 void nngxAddJumpCommand(const void* address, s32 size)
+func 005FF018 void nngxAddB2LTransferCommand(const void* source, s32 sourceWidth, s32 sourceHeight, s32 sourceFormat, void* destination, s32 width, s32 height, s32 format, s32 antiAliasing, bool isFlipped, s32 blockSize)
+func 005FF064 void nngxAddBlockImageCopyCommand(const void* source, s32 sourceWidth, s32 sourceInterval, void* destination, s32 width, s32 interval, s32 size)
+func 00600624 bool nngx::isRunning()
+func 00600634 bool nngx::isRunning(nngx::Cmdlist* cmdlist)
+func 00580FEC bool sead::ThreadMgr::isMainThread()
+func 00584150 bool ActorMgr::isReady(S_00584150* link)
+func 00234AA4 LightSlot::LightSlot()
+func 0016C9B0 LightMgr::LightMgr()
+func 0026F4D8 void EffectLight::turnOffIfNew()
+func 004A6C60 void EffectNameTable::addForSound(const char* name, s32 value)
+func 004A6C98 EffectNameTable* EffectNameTable::initialize(s32 max, sead::Heap* heap)
+func 003F8500 void nw::eft::System::setCallback(s32 a1, u32 index, s32 indexHigh, void* function)
+func 003239BC s32 getCaptureHeapSize()
+func 005616A0 bool findBindSymbol(S_003CA380* shader, nn::gr::BindSymbol* symbol, const char* name)
+func 00564ABC s32 NameTree::find(const char* name, s32 length)
+func 003CB2EC u32* writeShaderPrologue(u32* commands, bool isGeometryUsed, s32 mode)
+func 003CB2E0 u32* writeDefaultShaderPrologue(u32* commands)
+func 003CCFF4 u32* nn::gr::makeDefaultShaderPrologueCommand(u32* command)
+func 00562280 u32* writeBufferAccess(S_00562280* state, u32* commands, bool isFlushing)
+func 003E35DC void flushDataCache(const void* address, s32 size)
+func 0058FAAC void* allocateAligned(s32 size, s32 alignment)
+func 005FF398 void nngx::addVramDmaRequest(nngx::Cmdlist* cmdlist, const void* source, void* destination, s32 size)
+func 005FF7F0 void nngx::clearCmdlist(nngx::Cmdlist* cmdlist)
+func 00601378 void nngxMoveCommandbufferPointer(s32 size)
+func 00495028 sead::Matrix34f* sead::PrimitiveRenderer::setModelMatrix(const sead::Matrix34f* matrix)
+func 00494F50 void sead::PrimitiveRenderer::setProjection(const sead::Projection& projection)
+func 004952C0 void sead::PrimitiveRenderer::setCamera(const sead::Camera& camera)
+func 00495090 void sead::PrimitiveRenderer::begin()
+func 00495080 void sead::PrimitiveRenderer::end()
+func 00495130 void sead::PrimitiveRenderer::drawQuad(const sead::QuadArg* arg)
+func 004950A0 void sead::QuadArg::setColorHorizontal(const sead::Color4f* left, const sead::Color4f* right)
+func 004950C4 void sead::QuadArg::setColorVertical(const sead::Color4f* top, const sead::Color4f* bottom)
+func 00580CDC void sead::PrimitiveRenderer::setViewport(RenderViewport* viewport)
+func 003E6A30 void nw::font::CommandBuffer::initialize(void* buffer, s32 capacity, u8 a3)
+func 003E6A04 void nw::font::CommandBuffer::add(const void* commands, s32 size)
+func 003E6A5C void nw::font::CommandBuffer::align(s32 alignment)
+func 004205A4 void nw::font::RectDrawer::makeCommands(void* buffer, void* shader)
+func 00420574 void nw::font::RectDrawer::initializeWithBuffer(void* buffer, void* shader)
+func 00420C9C void nw::font::RectDrawer::finalize()
+func 003FE070 nw::font::RectDrawer::~RectDrawer()
+func 003FD6D8 void nw::lyt::initialize(S_003FD6D8* allocator, S_003FD6D8* deviceAllocator)
+func 00404350 void nw::lyt::setAllocator(S_00404350* allocator)
+func 004AF3B0 void* destroyMessageFile(void* file)
+func 003E2298 void nn::math::VEC3Cross(sead::Vector3f* out, const sead::Vector3f* a, const sead::Vector3f* b)
+func 00120024 void getEnvironmentName(sead::SafeString* out, s32 environment)
+func 003E23F4 sead::Matrix34f* nn::ulcd::StereoCamera::calculateMatricesBase(sead::Matrix44f* leftProjection, sead::Matrix34f* leftView, sead::Matrix44f* rightProjection, f32 levelDistance, f32 factor, sead::Matrix34f* rightView, sead::Matrix44f* projection, sead::Matrix34f* view, bool isReal)
+func 00522FA4 void createPartArrays(S_002C1294__* model, S_00522FA4_* a1, S_00522FA4* a2, sead::Heap* heap, sead::Heap* secondHeap)
+func 0053FF30 bool PlayerMgr::keepsHeldButtons()
+var 00715160 sead::Graphics* sGraphics
+var 00712F70 TaskRender* sTaskRender
+var 00712450 FaderMgr* sFaderMgr
+var 00712454 sead::IDisposer* sFaderMgrDisposer
+var 0070B800 LayoutMgr* sLayoutMgr
+var 0070B804 sead::IDisposer* sLayoutMgrDisposer
+var 0070B960 WorldRenderer* sWorldRenderer
+var 0070B964 sead::IDisposer* sWorldRendererDisposer
+var 0070A518 EffectSystem* sEffectSystem
+var 0070A51C sead::IDisposer* sEffectSystemDisposer
+var 0070A524 u32 sEffectDebugFlags
+var 0070A504 sead::IDisposer* sEffectMgrDisposer
+var 0070BB1C sead::IDisposer* sLightMgrDisposer
+var 0070B9E8 FogMgr* sFogMgr
+var 0070B9EC sead::IDisposer* sFogMgrDisposer
+var 0070BC60 SceneEnvMgr* sSceneEnvMgr
+var 0070BC64 sead::IDisposer* sSceneEnvMgrDisposer
+var 0070BA28 s32 sModelColorTransitionFrames
+var 0070BB80 FilterMgr* sFilterMgr
+var 0070BB84 sead::IDisposer* sFilterMgrDisposer
+var 0070BCD4 sead::IDisposer* sShadowMgrDisposer
+var 0070B928 CullingMgr* sCullingMgr
+var 0070B92C sead::IDisposer* sCullingMgrDisposer
+var 0070BC28 ModelResourceMgr* sModelResourceMgr
+var 0070BC2C sead::IDisposer* sModelResourceMgrDisposer
+var 0070BA08 DefaultShaderMgr* sDefaultShaderMgr
+var 0070BA0C sead::IDisposer* sDefaultShaderMgrDisposer
+var 0070BBD8 OffscreenMgr* sOffscreenMgr
+var 0070BBDC sead::IDisposer* sOffscreenMgrDisposer
+var 0070BD68 PauseMenuMgr* sPauseMenuMgr
+var 0070BD6C sead::IDisposer* sPauseMenuMgrDisposer
+var 007124F0 PadMgr* sPadMgr
+var 0070B850 void* sWindowFocusMgr
+var 0070B854 sead::IDisposer* sWindowFocusMgrDisposer
+var 0070D780 FontMgr* sFontMgr
+var 0070D784 sead::IDisposer* sFontMgrDisposer
+var 0070B898 LayoutArchiveMgr* sLayoutArchiveMgr
+var 0070B89C sead::IDisposer* sLayoutArchiveMgrDisposer
+var 0070D7D0 MessageMgr* sMessageMgr
+var 0070D7D4 sead::IDisposer* sMessageMgrDisposer
+var 00715190 sead::PrimitiveRenderer* sPrimitiveRenderer
+var 00714C80 S_00404350* sLayoutAllocator
+var 00714C84 S_003FD6D8* sLayoutDeviceAllocator
+var 007A96F0 sead::Matrix34f sIdentityMatrix
+var 0079DFCC sead::Color4f sWhite
+local 0012E048 topWindows=b250 worldWindows=b144 it=0,0.17.r0 end=0,0.18.r2 window=17,0.0.r1 drawLayer=17,0.1.r3 hasWorldWindows=40,1.0.r4 hasTopWindows=b38
+local 0012D9A8 windows=b128 it=0,0.16.r1 end=0,0.17.r2 window=16,0.0.r0
+local 0012DCF4 windows=b128 it=0,0.16.r1 end=0,0.17.r2 window=16,0.0.r0
+local 0012EA48 windows=b128 it=0,0.16.r0 end=0,0.17.r2 window=16,0.0.r1
+local 0012DB6C windows=b128
+local 0012E484 windows=b128
+local 0012E878 isPaused=0,0.3.r6 it=f,0.1.r4 end=f,0.2.r5 window=14,0.0.r7 it2=29,0.0.r4 window2=2c,0.0.r0 layout=46,1.1.r5 parent=4c,0.0.r0 flags=4c,0.1.r2
+local 0012ED94 it=0,0.2.r4 end=0,0.3.r5 window=7,0.0.r6 it2=17,0.0.r4 window2=1a,0.0.r0 layout=2e,1.1.r5 parent=35,0.0.r0 flags=35,0.1.r2
+local 0012D18C homeButtonIcon=b0,0.25.r0 loadIcon=de,0.6.r0 worldCommandList=0,0.4.r0 topCommandList=c,0.7.r0 state=b4b0 end=6e,0.10.r0
+local 0012E60C captureWindow=0,0.3.r0
+local 002E3DF4 isPaused=e,1.1.F0 layer=16,1.0.r0 layer2=29,0.6.r0 viewMatrix=38,0.3.r12 group=38,0.4.r1 emitterSet=3d,0.3.r0 commands=12e,0.1.r4 depth=51,0.5.s0 num=51,0.3.r3
+local 0026F910 center=b28 targetNum=2c,0.0.r6 distance=2f,0.1.s16 eventPlayer=18,0.3.r2
+local 00504ED0 isCopied=a,0.9.r7 isMainThread=1f,0.9.r8 wasRunning=1f,0.11.r6 lock=a,0.2.r0 isRunning=2b,0.8.r0 copy=17,0.2.r0 data=a,0.11.k-48
+local 0014B788 early=1d,1.0.r4 earlyRing=1f,0.1.r0 earlyNum=14,0.3.F0 earlySlot=1f,0.2.r1 earlyGap=68,0.3.r2 earlySize=68,0.8.r1 earlyStride=68,0.2.r1 earlyLeft=88,0.0.r2 earlyList=88,0.1.r1 earlyIndex=88,0.2.r0 late=e0,1.0.r4 lateRing=e2,0.2.r1 lateNum=d6,0.3.F0 lateSlot=e2,0.3.r0 lateBuffer=f0,0.5.r0 lateBufferWidth=f7,0.0.r1 lateStride=12b,0.2.r1 lateGap=12b,0.3.r2 lateSize=12b,0.8.r1 lateLeft=14b,0.0.r2 lateList=fb,0.17.r1 lateIndex=14f,0.0.r0
+local 0014C108 early=40,1.0.r4 earlyRing=42,0.1.r0 earlyNum=37,0.3.F0 earlySlot=42,0.2.r1 earlyGap=8c,0.3.r2 earlySize=8c,0.8.r1 earlyStride=8c,0.2.r1 earlyLeft=ac,0.0.r2 earlyList=ac,0.1.r1 earlyIndex=b0,0.0.r0 late=107,1.0.r4 lateRing=109,0.1.r0 lateNum=fd,0.3.F0 lateSlot=109,0.2.r1 lateBuffer=116,0.6.r0 lateBufferWidth=11e,0.0.r1 lateStride=152,0.2.r1 lateGap=152,0.3.r2 lateSize=152,0.8.r1 lateLeft=172,0.0.r2 lateList=122,0.16.r1 lateIndex=172,0.2.r0
+local 0014C804 early=31,1.0.r4 earlyRing=33,0.1.r0 earlyNum=28,0.3.F0 earlySlot=33,0.2.r1 earlyGap=7c,0.3.r2 earlySize=7c,0.8.r1 earlyStride=7c,0.2.r1 earlyLeft=9c,0.0.r2 earlyList=9c,0.1.r1 earlyIndex=9c,0.2.r0 late=f1,1.0.r4 lateRing=f3,0.2.r0 lateNum=e7,0.3.F0 lateSlot=f3,0.3.r1 lateBuffer=101,0.5.r0 lateBufferWidth=108,0.0.r1 lateStride=13c,0.1.r3 lateGap=13c,0.4.r2 lateSize=13c,0.8.r1 lateLeft=15c,0.0.r2 lateList=10c,0.17.r1 lateIndex=15c,0.2.r0
+local 0014B258 quad=b50 colors=b3c height=b,0.45.s0
+local 0014B3D8 quad=b60 fade=a,0.31.r4 end=a,0.33.r6 height=5d,0.31.s1 height2=34,0.31.s1
+local 001312BC planeNum=b84 leftInverseView=b80 rightInverseView=b110 wasUpdated=bf,0.0.r0 canThread=c4,0.4.k-164 isCalm=ec,0.26.r0 isThreaded=124,0.7.r8 isStarted=195,0.1.r0 lookDistance=ec,0.33.s0 margin=111,0.2.s1 lookX=ec,0.28.s16 moveX=ec,0.29.s17 moveZ=35b,0.10.s18 moveY=ec,0.27.s3 cameraSet=21,0.0.r6 cameraIndex=21,0.2.r4 direction=bd0 shift=bc4 lookOffset=be8 lookPosition=bf4
+local 004CEF4C nextFrame=0,0.4.F0 canBeDrawn=17,0.1.r5 isInView=2a,0.1.r2 culler=31,0.9.r1 isVisible=4f,0.2.r12 isMeshVisible=56,1.0.r1 bit=5c,0.4.r3
+local 001710CC isInView=68,0.0.r2 indices=33,0.0.r12 materialOffset=33,0.5.r5 material=33,0.7.r2 shaderIndex=43,0.2.r3 changeCount=5d,0.1.r3
+local 004D033C hasAppeared=36,1.0.r9 flags3=b6,1.0.r0
+local 002335E0 index=0,0.5.r11 max=27,0.1.F1 newNum=29,1.0.r1 partNum2=4c,0.6.r7 isPartHidden=4c,0.10.r0 previousHeap=7,1.0.k-60 restoredHeap=87,0.0.r1
+local 00232D34 buffer=56,0.15.r4 otherBuffer=2f,0.1.r4 num=6c,0.2.F0 otherNum=3e,0.2.F1
+local 001B7D64 entry=7,1.0.r4 isInView=21,0.6.r2
+local 00233450 entry=f,1.0.r4 entryModel=16,1.0.r0
+local 003A4060 entry=0,0.1.r0 boneMatrix=b,0.1.r1
+local 0016AAAC dirtySlot=1e,0.1.r1 effectLight=39,1.0.r0 firstSlot=54,0.1.r0 slot=58,0.0.k-56 light=5a,0.4.r1 forcedLightSet=a8,0.4.r0 lightSetData=b0,0.4.r0 effectLightNum=b0,0.9.r6 effectLightIndex=bc,1.0.r4 isApplied=c1,0.6.r0 mainIndex=fa,0.7.r0 mainSlot=fa,0.9.r1 mainLightSet=106,0.0.r0 mainLight=109,1.1.r0
+local 0016C9B0 environmentArg=b40 loadArg=b90 name=ba0 tail=55,0.10.r0 effectLight=ea,0.1.r0 transitions=11b,0.6.r3 lightResource=ac,0.55.r7
+local 0050419C index2=0,0.7.r5 isSame=10,0.14.r0 fog=2f,1.1.r0 result=8a,1.0.r0 loadArg=b100 nameTop=45,0.42.r5 resource=45,0.55.r0 loaded=7d,0.8.r5 data=9a,0.6.r1 frameNum=9a,0.10.r1 fogData=9a,0.17.r1
+local 003F9B70 hasLightCommands=0,0.5.F0 next=0,0.2.r9 lightBuffer=a,0.2.r6 cameraSize=2e,0.4.r10 lightSetStart=54,0.2.r6 lightSetSize=54,0.4.r8 fogSize=7d,0.4.r8 defaults=9e,0.0.r0 commands=cb,0.2.r0 camera=3c,0.3.r6 lightSet=62,0.3.r0 fog=89,0.3.r0
+local 003FA02C size=0,0.1.r2 total=10,0.13.r0
+local 0050525C entry=0,0.6.r0 binary=37,0.2.r7
+local 00505094 loadArg=b78 shaderNum=0,0.24.r5 entries=2e,0.2.r0 contents=0,0.20.r6
+local 004C870C effectLink=0,0.4.r0 groupNames=12,0.2.r0 materialNames=52,1.0.r5 soundMaterialNames=5d,1.0.r7 optionNames=79,1.0.r10 soundOptionNames=84,1.0.r7 environmentNames=a4,1.0.r5 callback=ba,0.1.r0 soundLink=c2,0.4.r0
+local 00352034 group=0,0.13.r6 emitterFlags=0,0.16.r0 ignoresLights=1a,1.0.r0 light=b30 position=b20 green=2f,0.5.s0 blue=2f,0.6.s2
+local 004C8F04 lit=15,1.0.r0 litOwner=49,1.0.r12 litColor=55,1.0.r0 slot=17,0.3.r1 ownerSlot=4b,0.3.r0 colorSlot=57,0.3.r2 removed=23,0.1.r0
+local 004AE144 loadArg=bf4 root=b30 bootFiles=b38 name=bac fileName=b9c nodes=36,0.3.r0 memory=5a,0.11.r0 file=67,1.0.r7 nodeOffset=41,1.0.r1 nodesLeft=41,1.1.r3
+local 004AE81C loadArg=b11c root=b38 table=b40 list=b98 load=b30 fileName=b90 hasFiles=0,0.38.F0 files=3d,0.1.r0 memory=59,0.1.r0 string=5c,1.0.r5 buffer=75,0.4.r0 bufferSize=75,0.0.r11 length=80,0.6.r0 nodes=d7,0.3.r0 fileIndex=b120 entryName=124,0.4.r0 hasName=18f,0.5.r0 path=198,0.26.r1 flowName=198,0.34.r0 isSame=1ca,0.13.r0
+same S_00580844 sead::Framework
+same S_0012F7EC Drawable
+func 0019B064 void ActorProfile::loadModels(bool isAtOnce, s32 a2)
+same S_001B6F24 LightTransition
+same S_00494F50 sead::PrimitiveRenderer
+same S_0010E0E0 sead::Graphics

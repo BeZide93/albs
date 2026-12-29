@@ -1,0 +1,12 @@
+# What several jobs need, or found out together.
+size LayoutAnim C
+func 004F93D8 F3 Actor::getShapeHalfSizes(s32 index)
+func 004FA174 F3 getHitDirection(sead::Vector3f* position, HitInfo* hit, s32 reaction, s32 attackerKind, sead::Vector3f* hitPosition, s32 attackKind, s32 swordKind)
+func 004FBF58 F3 EnemyBase::takeHitWithoutReaction()
+template 006624F4 StateMachine<EnemyReaction>::change(s32 state)
+same S_004F7CE4 EnemyBase
+same S_004FC510 EnemyBase
+same S_00547B0C ActorParam
+size ActorParam 2C4
+func 0010DB90 static sead::Heap* sead::Heap::getCurrent()
+note 0010DB90 The heap that new takes from now.

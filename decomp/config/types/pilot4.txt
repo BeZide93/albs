@@ -1,0 +1,23 @@
+class 006CBF00 NpcStateBase
+class 006E2844 NpcStandard
+file C_006CBF00 Actor/Npc/NpcStateBase
+file C_006E2844 Actor/Npc/NpcStandard
+note NpcStateBase A character with a state machine; speaking and events switch its state.
+note NpcStandard The ordinary characters: they wait or walk along a rail, talk, and go back to what they did.
+note NpcStateBase::changeState The phase only matters in the state Event: 0 turns to the player, 1 speaks, 2 has finished speaking.
+note 00628028 Looks at the player, plays the idle animation now and then and starts to walk when its time has come.
+note 00628B28 A point of the rail can make the character wait there or stop for good.
+field NpcStateBase 984 s32 mFirstState
+field NpcStateBase 988 u8 mTalkPhase
+func 00628CE0 NpcStateBase::NpcStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00627E58 void NpcStateBase::changeState(s32 state, u8 talkPhase)
+func 00339CC4 NpcStandard::NpcStandard(ActorParam* param, u8 animNum, sead::SafeString* anims, s8 runAnim)
+func 00628028 bool NpcStandard::updateWait(bool looksAtPlayer)
+local 006285A4 talkPhase=d,0.0.r0 playerPosition=b30 toPlayer=b24 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0062837C waitFrames=e,1.0.r0
+local 0062841C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00628B28 result=11,0.6.r0
+local 00627C98 talkPhase=0,0.1.r0 isTurned=2b,0.6.r0
+local 006284E4 toTarget=b18
+local 0062821C animName=b18
+local 00339CC4 model=b38

@@ -1,0 +1,488 @@
+class 006C7D70 Actor
+class S_00137458 ActorParam
+same S_0010F8B8 ActorProfile
+class S_0014E2A0 HitAttr
+class S_0014D9D8 ContactFlags
+class C_006ED898 Collider
+class C_006F0F64 CollisionShape
+class C_006CE070 SoundSource
+class C_006D68BC SoundHandle
+class S_00110DB8 SndObj
+class C_006F44C4 ContactDelegate
+class C_006EBEF0 ActorModel
+class S_001BACF8 MapMgr
+class S_004C4364 ActorMgr
+class S_004A7620 CollisionMgr
+class S_00149D90 SoundMgr
+class S_004CD4D0 EventMgr
+class S_004A7528 EffectMgr
+class S_00121E74 CameraMgr
+class S_001DBD54 PlayerMgr
+class S_00435BE8 ColliderAttr
+class S_004A9640 HitQuery
+class S_0054DE18 ActorShapeTable
+class S_00273FFC RailMover
+class 006CEF3C MapPartsMoveBase
+class S_00273FFC_0 RailPoint
+class 006E4B8C RotationTracker
+class 006F7C38 TouchDelegate
+class 006D3A94 ActorEvent
+class 006F554C sead::FaderTaskBase
+class 006F5654 NullFaderTask
+class 006D6AA0 FaderNone
+class 006E3194 BootLoadFader
+class S_0014FC2C EffectLight
+class S_001053A8___ LightMgr
+class S_001B8EDC ShadowMgr
+class S_004C8AFC EffectCreateArg
+class S_0014DE98 ModelCreateArg
+class S_004352FC CollisionModel
+class S_0016A508 ByamlIter
+file C_006C7D70 Actor/Actor
+file C_006CEF3C Actor/MapPartsMoveBase
+file C_006E4B8C Actor/RotationTracker
+file C_006D3A94 Event/ActorEvent
+file C_006F554C Library/FaderTaskBase
+file 00560E74 Resource/ByamlIter
+file C_006ED898 Collision/Collider
+file C_006F0F64 Collision/CollisionShape
+file C_006F44C4 Collision/ContactDelegate
+file C_006CE070 Sound/SoundSource
+file C_006D68BC Sound/SoundHandle
+file C_006EBEF0 Actor/ActorModel
+note Actor Everything the game places in a room and that has a position: movement, collision, sounds, model and animations.
+note ActorParam Read from the map's file (byaml): SRT (scale, rotation, position), UNQ (number of the placement), SER (number of its removed flag), TYP, ARG (args, flags 0 and 1, rail), FLG (flags that make it appear and go away), LNK (links), CLP (room), RIL (rails), NME (model).
+note ActorProfile mSpawnKind: 0 made with the map, 1 each time its room is entered, 2 the same but kept in neighboring rooms. mGroundMaterialMode, the model taking on the ground's material: 0 at every collision, 1 once at the start, 2 never.
+note ContactInfo One contact that a collision check found.
+note HitAttr Whom a collider or a check touches and how.
+note Collider A shape that an actor registers with the collision manager for a frame, so that others can hit it.
+note SoundSource A place sounds come from: follows a position and holds the sounds playing there.
+note MapMgr The loaded map with its rooms and the flags that belong to it.
+note ActorMgr All actors; finds them by their unique id or by their number in the map's data.
+note CollisionMgr All colliders, by room and layer, and the checks against them.
+note ColliderAttr The part of a HitAttr that a collider keeps.
+note HitQuery What a collision check looks for: a shape, whose it is, whom it may hit and whom to tell.
+note ActorShapeTable The shapes, shadows and hit attributes (four each) of a kind of actor.
+note 0014DBF4 Every call uses a sound source of its own.
+note 0014E4B0 Forward and side are unit vectors on the ground.
+note 0014EC00 The item is drawn by chance from the drop table.
+note 0014EEB8 Moves from the previous to the current position, stops at what is in the way and corrects the position.
+note 0014F0F8 Some sounds have variants by the actor's name or by the material of the ground or wall ("%s_%s"); returns 0 if the sound may not start now.
+note 001507A8 Default answer to a contact: solid surfaces stop the actor.
+note 001507D8 Plays on the source that stays with the actor, so the sound follows it.
+note 00520F54 How far the actor moved in this frame.
+note 0014E9A0 Sound and effect of a weapon that bounces off, at most every 22 frames.
+note 005211A0 Below the bottom of every map.
+note 0014E500 Like playSE, but on the source that moves along with the actor.
+note RailMover Moves along the points of a rail by a mode of its own: round and round, back and forth, or on triggers of flags.
+note RailPoint One point of a rail.
+note RailMover::executeTurn Waits at an end of the rail before the way back.
+note MapPartsMoveBase A piece of the map that moves along a rail and carries who stands on it.
+note 00274308 The end of a rail that is not run through again.
+note RotationTracker How a piece of the map turned in this frame, so that who stands on it turns along.
+note 0053B0D0 The rotation is in degrees.
+note 001B9D54 The rotation is in degrees.
+note TouchDelegate Tells the owner of a collision body who touches it.
+note 001B9A0C The rail movement begins when the actor's flag is on.
+note ActorEvent An event during which only its own actor and those on its list go on moving.
+note sead::FaderTaskBase Changes from one task to the next behind a fade: out, wait until the next one is ready, in.
+note 0048DD08 Runs after the fade itself and switches between its phases and the tasks.
+note 0048D9D0 There is nothing to fade out: starts dark, waits for the task and fades in.
+note EffectLight A short light for a hit, a fire or a treasure, one at a time: more important kinds take over.
+note 0026F4EC Kinds by the names of their lights: 0 hit_swordA, 1 hit_swordB, 2 rebound_swordA, 3 rebound_swordB, 4 rebound_shield, 5 hit_stamp, 6 getevent_normal, 7 rodfire, 8 rodfire_snow, 9 kandelaar, 10 rodfire, 11 and 12 treasurebox, 13 rodfireball, 14 rodfireball_snow, 15 flash.
+note 0014FB58 Returns true if the target lies on the side that mSide points to.
+note 0019A778 Leaves out the sounds that have flag 0x4000000 in the sound table.
+note 002B1514 The effect appears in front of the position, on the player's side.
+note 0055C01C The table has the chance of each item in thousandths; -1 is nothing.
+note 00547AC4 Made again whenever its room is entered, not only with the map.
+note 00547578 The flag that makes it go away is on, or the one that makes it appear is off.
+note 0027A3A8 Makes the actors of a room again that come back each time.
+note EffectMgr Creates the effects of the game by their names.
+field ContactFlags 0 s32 mFlags
+field Actor 324 EventPlayer mEventPlayer
+field Actor 368 sead::Vector3f mPrevPosition
+field Actor 374 sead::Vector3f mForward
+field Actor 380 sead::Vector3f mSide
+field Actor 38C bool mTouchesValley
+field Actor 38D bool mTouchesWater
+field Actor 38E bool mTouchesLava
+field Actor 38F bool mIsInWater
+field Actor 392 u8 mGroundMaterial
+field Actor 393 u8 mWallMaterial
+field Actor 394 u8 mGroundKind
+field Actor 395 u8 mReflectCooldown
+field Actor 397 u8 mContactOptions
+field Actor 398 s32 mTouchedCodes
+field Actor 39C ContactFlags mContactFlags
+field Actor 3A0 HitAttr* mHitAttr
+field Actor 3A4 HitAttr* mDefaultHitAttr
+field Actor 3A8 RotationTracker* mRotationTracker
+field Actor 3AC f32 mViewDistanceSq
+field Actor 3B0 f32 mMinHeightDiff
+field Actor 3B4 f32 mMaxHeightDiff
+field Actor 3B8 s32 mCollisionMask
+field Actor 3BC ContactDelegate mDefaultContactDelegate
+field Actor 3CD bool mIsSoundPaused
+field Actor 3D0 sead::Vector3f mPosition
+field Actor 3DC sead::Vector3f mVelocity
+field Actor 3E8 s32 mAngle
+field Actor 3EC ContactDelegate* mContactDelegate
+field Actor 3F0 SoundSource* mFrameSoundSource
+field Actor 3F4 SoundSource* mSoundSource
+field ActorParam 0 ActorProfile* mProfile
+field ActorParam 4 sead::Vector3f mPosition
+field ActorParam 10 sead::Vector3f mScale
+field ActorParam 1C s32 mAngleX
+field ActorParam 20 s32 mAngleY
+field ActorParam 24 s32 mAngleZ
+field ActorParam 36 u8 mAppearFlagKind
+field ActorParam 37 u8 mEraseFlagKind
+field ActorParam 38 u16 mAppearFlagNum
+field ActorParam 3A u16 mEraseFlagNum
+field ActorParam 3C u8 mRailMode
+field ActorParam 3D u8 mRailSpeedKind
+field ActorParam 3E u16 mRailWaitFrames
+field ActorParam 40 u16 mRailTurnFrames
+field ActorParam 42 u16 mRailMoveFrames
+field ActorParam 4C s32 mParentId
+field ActorParam 50 s16 mRoom
+field ActorParam 54 s16 mPlacementId
+field ActorParam 2BC sead::SafeString* mModelName
+field ActorProfile 8 s32 mId
+field ActorProfile C sead::SafeString mName
+field ActorProfile 18 ActorShapeTable mShapeTable
+field ContactInfo 4 sead::Vector3f mNormal
+field ContactInfo 10 sead::Vector3f mPosition
+field ContactInfo 1C f32 mDepth
+field ContactInfo 20 u16 mAttribute
+field ContactInfo 28 s32 mOtherId
+field ContactInfo 2C ColliderAttr* mOtherAttr
+field ContactInfo 30 s32 mOtherUserData
+field ContactInfo 34 HitAttr* mQueryAttr
+field ContactInfo 3C sead::Vector3f mOtherPosition
+field HitAttr 4 u16 mLayer
+field HitAttr C s16 mDropTable
+field ColliderAttr 0 u8 mLayer
+field HitQuery 0 sead::Vector3f* mCorrection
+field HitQuery 4 ContactDelegate* mContactDelegate
+field HitQuery 8 ContactDelegate* mFilterDelegate
+field HitQuery C s32 mOwnerId
+field HitQuery 10 s16 mRoom
+field HitQuery 14 s32 mCodeMask
+field HitQuery 18 HitAttr* mHitAttr
+field HitQuery 1C CollisionShape* mShape
+field Collider 10 CollisionShape* mShape
+field Collider 14 s32 mOwnerId
+field Collider 18 s16 mRoom
+field Collider 1C ContactDelegate* mContactDelegate
+field Collider 20 ColliderAttr mAttr
+field Collider 38 s32 mUserData
+field CollisionShape 4 sead::Vector3f mPosition
+field CollisionShape 28 u16 mAttribute
+field CollisionShape 34 sead::Vector3f mMin
+field CollisionShape 40 sead::Vector3f mMax
+field CollisionShape 54 u16 mType
+field SoundHandle 10 SndObj* mSndObj
+field SoundSource 38 s32 mActorId
+field SoundSource 3C s32 mNum
+field SoundSource 48 bool mIsPaused
+field ContactDelegate 4 void* mOwner
+field ActorParam 28 s16 mArgs[4]
+field ActorParam 30 u8 mFlagKinds[2]
+field ActorParam 32 u16 mFlagNums[2]
+field RailMover 14 s32 mFrames
+field RailMover 18 f32 mInvFrames
+field RailMover 1C u8 mMode
+field RailMover 1D u8 mSpeedKind
+field RailMover 1E u16 mWaitFrames
+field RailMover 20 u16 mMoveFrames
+field RailMover 22 u16 mTurnFrames
+field RailMover 2C f32 mRate
+field RailMover 30 bool mIsReverse
+field RailMover 34 ActorParam* mParam
+field RailMover 3A s8 mPrevFlags[2]
+field RailPoint 0 sead::Vector3f mScale
+field RailPoint C sead::Vector3f mRotation
+field RailPoint 18 sead::Vector3f mPosition
+field RailPoint 94 sead::PtrArrayImpl mNextPoints
+field RailPoint A0 sead::PtrArrayImpl mPrevPoints
+field RailPoint AC Rail* mRail
+field RailMover 0 RailPoint* mFirstPoint
+field RailMover 4 RailPoint* mLastPoint
+field RailMover 8 RailPoint* mPoint
+field RailMover C RailPoint* mNextPoint
+field RailMover 10 s32 mTimer
+field RailMover 24 RailPoint* mSegmentStart
+field RailMover 28 RailPoint* mSegmentEnd
+field RailMover 54 C_006DBB6C* mEventOwner
+field RailMover 58 const char* mEventName
+field RailPoint B0 bool mIsFirst
+field RailPoint B1 bool mIsLast
+field RailMover 39 bool mIsTriggerMoving
+field RailMover 3C sead::Vector3f mRotation
+field RailMover 48 sead::Vector3f mRotationStep
+field MapPartsMoveBase 40C ActorModel* mModel
+field MapPartsMoveBase 410 CollisionBody* mCollisionBody
+field MapPartsMoveBase 414 RailMover* mRailMover
+field MapPartsMoveBase 41C sead::SafeString mFolder
+field MapPartsMoveBase 424 sead::FixedSafeString<64> mEventName
+field MapPartsMoveBase 474 bool mCarriesPlayer
+field MapPartsMoveBase 477 bool mIsAppeared
+field MapPartsMoveBase 479 bool mIsPlayerOn
+field MapPartsMoveBase 47C s32 mKind
+field RotationTracker 4 Actor* mActor
+field RotationTracker 74 bool mIsDirty
+field MapPartsMoveBase 475 bool mIsCameraShaken
+field MapPartsMoveBase 480 TouchDelegate mTouchDelegate
+field MapPartsMoveBase 418 u8 mRailState
+field ActorEvent 30 s32 mActorId
+field ActorEvent 34 sead::ListImpl mActiveActors
+field sead::FaderTaskBase 134 sead::MethodTreeNode mCalcNode
+field sead::FaderTaskBase 184 sead::MethodTreeNode mCalcCoreNode
+field sead::FaderTaskBase 1D4 s32 mFrame
+field sead::FaderTaskBase 1D8 s32 mFadeOutEnd
+field sead::FaderTaskBase 1DC s32 mWaitEnd
+field sead::FaderTaskBase 1E0 s32 mFadeInEnd
+field sead::FaderTaskBase 1E4 f32 mRate
+field sead::FaderTaskBase 1E8 bool mIsNextReady
+field sead::FaderTaskBase 1E9 u8 mFadeState
+field sead::FaderTaskBase 70 sead::CalculateTask* mPrevTask
+field sead::FaderTaskBase F4 sead::CalculateTask* mNextTask
+field RailMover 64 StateMachineBase mStateMachine
+field PlayerMgr 1C sead::Vector3f* mPlayerPosition
+field sead::FaderTaskBase 6C u8 mRequest
+field EffectCreateArg 0 sead::SafeString mName
+field EffectCreateArg 8 sead::Vector3f* mPosition
+field EffectCreateArg C sead::Vector3f* mScale
+field EffectCreateArg 10 s32 mMaterial
+field EffectCreateArg 14 s32 mStateNum
+field EffectLight 8 s8 mKind
+field EffectLight 30 s8 mLightIndices[16]
+field EffectLight 40 s32 mOwnerId
+field EffectLight 44 sead::Vector3f mPosition
+field LightMgr F9C EffectLight* mEffectLight
+field SoundSource 28 sead::ListImpl mSounds
+field SoundSource 34 s32 mSoundsOffset
+field Actor 3F8 sead::ListImpl mSoundSources
+field Actor 404 s32 mSoundSourcesOffset
+field Actor 408 C_006DA4A4* mSoundSourceFactory
+field ActorParam 48 s32 mPlacementType
+field ActorParam 52 s16 mPlacedRoom
+field ActorParam 56 s16 mSerial
+field ActorParam 58 u8 mLinkCount
+field ActorParam 59 u8 mRailCount
+field ActorParam 5A s16 mLinks[288]
+field ActorParam 29C s32 mRails[8]
+field ActorShapeTable 9 u8 mSpawnKind
+field ActorShapeTable B u8 mGroundMaterialMode
+field SndObj 10C bool mIsPaused
+field ModelCreateArg 0 sead::SafeString mPath
+field ModelCreateArg 8 sead::SafeString mName
+slot Actor 34 bool isInRange()
+slot Actor 3C void createEventPlayer()
+slot Actor 40 void initModelMaterial()
+slot Actor 44 void setModelMaterial(s32 material, s32 kind)
+slot RotationTracker 00 void getMove(sead::Vector3f* out, sead::Vector3f* position)
+slot RotationTracker 04 void savePrevious()
+slot MapPartsMoveBase 4C void checkStart()
+slot MapPartsMoveBase 50 void updateRail()
+func 0014D9D8 void Actor::recordContact(ContactFlags* flags, ContactInfo* contact)
+func 0014DBF4 s32 Actor::playSEAt(const sead::SafeString& name, sead::Vector3f* position, SoundHandle* handle)
+func 0014DD84 void Actor::resumeSounds()
+func 0014E460 void Actor::pauseSounds()
+func 0014E398 ActorModel* Actor::createModel(S_0014DE98* arg, bool isMain)
+func 0014E4B0 void Actor::setDirections(s32 angle)
+func 0014EB3C void Actor::updateDirections()
+func 0014E904 S_00133870* Actor::createAnimator(s32 num, bool isMain)
+func 0014FD6C void Actor::dropItemAt(sead::Vector3f* offset, s32 a2)
+func 0014EEB8 s32 Actor::moveAndCollide(sead::Vector3f* offset, s32 codeMask, f32 radius)
+func 0014EEC8 s32 Actor::moveAndCollide(sead::Vector3f* position, sead::Vector3f* offset, s32 codeMask, f32 radius)
+func 0014F0B0 void Actor::clearContacts()
+func 0014F0F8 s32 Actor::resolveSEName(const sead::SafeString& name, bool* isChanged)
+func 0014FAFC void Actor::setVelocity(s32 angle, f32 speed)
+func 001501C8 void Actor::checkGroundMaterial(ActorModel* model)
+func 001507A8 bool Actor::onContact(ContactInfo* contact)
+func 001507D8 bool Actor::playSE2(const sead::SafeString& name, SoundHandle* handle)
+func 00150A84 bool Actor::playSE(const sead::SafeString& name, SoundHandle* handle)
+func 001509A4 void Actor::stopSE(const sead::SafeString& name, s32 fadeFrames)
+func 00520ED8 bool Actor::touchesWater()
+func 00520EE4 bool Actor::touchesValley()
+func 00520FF8 bool Actor::isInWater()
+func 00521074 bool Actor::touchesLava()
+func 00520EF0 bool Actor::isPlayingSE(const sead::SafeString& name)
+func 00520F54 void Actor::getMove(sead::Vector3f* out, sead::Vector3f* position)
+func 00521004 bool Actor::isRoomActive()
+func 00521018 bool Actor::isOnWall()
+func 00521064 bool Actor::isOnGround()
+func 00521080 bool Actor::isPlayerId(s32* id)
+func 00521184 s32 Actor::getAngleToPlayer()
+func 005211A0 bool Actor::isFallenOut()
+func 005211BC bool Actor::isPlayerInRange(f32 distance, f32 offsetY)
+func 0054D964 CollisionShape* Actor::createShape(s32 index)
+func 0054DDF4 HitAttr* Actor::getHitAttr(s32 index)
+func 0054DE3C f32 Actor::getShapeHalfSize(s32 index, s32 axis)
+func 00588BE4 s32 Actor::getActorId()
+func 00150E40 Actor::Actor(ActorParam* param)
+func 0014E2A0 bool Actor::checkHitInRoom(CollisionShape* shape, ContactDelegate* onContact, s32 layerMask, ContactDelegate* filter, HitAttr* hitAttr)
+func 0014F510 void Actor::checkHit(CollisionShape* shape, ContactDelegate* onContact, s32 layerMask, ContactDelegate* filter, HitAttr* hitAttr)
+func 0014FA44 bool Actor::checkHitInRoom(sead::Vector3f* correction, CollisionShape* shape, ContactDelegate* onContact, s32 layerMask, ContactDelegate* filter, HitAttr* hitAttr)
+func 0014E670 bool Actor::playOnSoundSource(const sead::SafeString& name, const sead::SafeString& baseName, bool isChanged, SoundHandle* handle)
+func 0014E500 bool Actor::playSEFollowing(const sead::SafeString& name, SoundHandle* handle)
+func 001508C0 bool Actor::playSE2(s32 soundId, SoundHandle* handle)
+func 00150C80 bool Actor::playSE(s32 soundId, SoundHandle* handle)
+func 00150CD0 bool Actor::playSENum(const sead::SafeString& name, sead::Vector3f* position, s32 num, SoundHandle* handle)
+func 0014E9A0 void Actor::reflectWeapon(ContactInfo* contact, s32 hitFlags)
+func 0014FC94 void Actor::setHitAttr(Collider* collider)
+func 00150688 void Actor::setHitAttr(Collider* collider, HitAttr* hitAttr)
+func 002AE72C void Actor::createReactInvalidEffect(sead::Vector3f* position)
+func 0054D89C S_00151148* Actor::createShadow(s32 index)
+func 0054D978 CollisionShape* ActorShapeTable::createShape(ActorParam* param, s32 index)
+func 0054D8B0 S_00151148* ActorShapeTable::createShadow(C_006ED844* actor, s32 index)
+func 0054DE00 HitAttr* ActorShapeTable::getHitAttr(s32 index)
+func 0054DE18 bool ActorShapeTable::hasHitAttr(s32 index)
+func 0054DE54 f32 ActorShapeTable::getShapeHalfSize(ActorParam* param, s32 index, s32 axis)
+func 0054DD3C void* ActorShapeTable::getShadow(s32 index)
+func 0054D884 void* ActorShapeTable::getShape(s32 index)
+func 00547538 bool ActorParam::isEraseFlagOn()
+func 00547B20 bool ActorParam::isAppearFlagOn()
+func 00547B48 bool ActorParam::isFlagOn(s32 index)
+func 00547724 s32 ActorParam::getActorId()
+func 004ABA98 void MapMgr::load()
+func 005822A0 bool MapMgr::isFlagOn(s32 num, s32 kind)
+func 004AD9E8 void MapMgr::setFlag(s32 num, s32 kind, bool isOn)
+func 00581C9C bool MapMgr::isRoomActive(s32 room)
+func 004A8F40 bool CollisionMgr::checkHitInRoom(HitQuery* query, s32 layerMask)
+func 004A9640 bool CollisionMgr::checkHit(HitQuery* query, s32 layerMask)
+func 004A8BFC void CollisionMgr::addCollider(Collider* collider, u8 layer)
+func 004A9120 void CollisionMgr::removeCollider(Collider* collider)
+func 0014EB8C bool initCollider(Collider* collider, CollisionShape* shape, HitAttr* hitAttr, s32* ownerId, s16 room, ContactDelegate* delegate, u16 a6)
+func 00435BE8 void ColliderAttr::set(HitAttr* hitAttr)
+func 00297674 SoundSource* SoundMgr::getFreeSource(Actor* actor)
+func 00297574 void SoundMgr::freeSource(SoundSource* source)
+func 00587FCC s32 SoundMgr::getSoundId(const sead::SafeString& name)
+func 00569834 s32 SoundMgr::getSoundFlags(const sead::SafeString& name)
+func 00588354 bool SoundMgr::hasSound(const sead::SafeString& name)
+func 005881C8 bool SoundMgr::hasSoundFlag(const sead::SafeString& name, s32 flag)
+func 00588224 bool SoundMgr::hasSoundFlag(s32 soundId, s32 flag)
+func 00588154 const char* SoundMgr::getSoundName(s32 soundId)
+func 0019A014 SndObj* SoundSource::play(const sead::SafeString& name)
+func 0019AA88 SndObj* SoundSource::play(s32 soundId, SoundHandle* handle)
+func 0019A848 void SoundSource::stopAll()
+func 0019A9DC void SoundSource::resume()
+func 0019A778 void SoundSource::pause()
+func 0019A6DC void SoundSource::stop(s32 soundId, s32 fadeFrames)
+func 0052781C bool SoundSource::hasSounds()
+func 00527794 bool SoundSource::isPlaying(const sead::SafeString& name)
+func 0025B6A8 void SoundHandle::set(SndObj* sndObj)
+func 0052FBA0 Actor* ActorTable::findById(s32 id)
+func 0014E428 ActorModel* Actor::createModel(s32 type, s32 resourceKind, s32 index, bool isMain, u8 a5, u8 a6)
+func 0014DF18 ActorModel* createActorModel(ActorProfile* profile, s32 type, s32 resourceKind, s32 index, u8 a5, u8 a6)
+func 0027449C void RailMover::enterWait()
+func 00275550 void RailMover::executeWait()
+func 0027408C void RailMover::executeReverse()
+func 002743BC void RailMover::enterTurn()
+func 002754F8 void RailMover::executeTurn()
+func 00274308 void RailMover::enterRest()
+func 002754F4 void RailMover::executeRest()
+func 00275438 void RailMover::update()
+func 002754B0 void RailMover::rest()
+func 002758CC RailMover::RailMover(ActorParam* param)
+func 002745BC void RailMover::enterRound()
+func 00273CF4 void RailMover::executeRound()
+func 00274730 void RailMover::enterReverse()
+func 00274C28 void RailMover::enterRestRound()
+func 00274704 void RailMover::executeRestRound()
+func 00275068 void RailMover::enterRestReverse()
+func 00274878 void RailMover::executeRestReverse()
+func 00275158 void RailMover::enterTriggerRound()
+func 002748A4 void RailMover::executeTriggerRound()
+func 002752C8 void RailMover::enterTriggerReverse()
+func 00274D0C void RailMover::executeTriggerReverse()
+func 00273FFC void RailMover::setEvent(C_006DBB6C* owner, const char* name)
+func 001B9C94 void MapPartsMoveBase::onTouched(s32* otherId, bool isStoodOn)
+func 001BA1EC void MapPartsMoveBase::load()
+func 001B9D54 void MapPartsMoveBase::setTransform(sead::Vector3f* scale, sead::Vector3f* rotation, sead::Vector3f* position)
+func 0014E868 void Actor::createSoundSourceFactory(bool isForced)
+func 0036D100 void RotationTracker::getTurn(s32* angle)
+func 00520FA8 void Actor::getTurn(s32* angle)
+func 0053B0D0 void RailMover::calcTransform(sead::Vector3f* scale, sead::Vector3f* rotation, sead::Vector3f* position)
+func 0053B098 bool RailMover::isAtRest()
+func 001BA8C4 MapPartsMoveBase::MapPartsMoveBase(ActorParam* param, bool loadsNow, const sead::SafeString& folder)
+func 00230740 ActorEvent::ActorEvent(sead::SafeString* name, s32 actorId, s8 priority, bool endsOnClear)
+func 0048E140 sead::FaderTaskBase::FaderTaskBase(sead::TaskConstructArg* arg, const char* name)
+func 0048DD08 void sead::FaderTaskBase::calcCore_()
+func 0048D934 void sead::FaderTaskBase::onNextCreated(sead::CalculateTask* task)
+func 0048D9D0 bool sead::FaderTaskBase::createTask(S_0048D9D0_* arg)
+func 0048DAB4 bool sead::FaderTaskBase::changeTask(sead::CalculateTask* prev, S_0048D9D0_* arg)
+func 0019A4C4 void SoundSource::setPosition(const sead::Vector3f& position)
+func 001DF8F8 void SndObj::setBaseSound(const sead::SafeString& name)
+func 0026F4EC void EffectLight::start(s32 kind, sead::Vector3f* position)
+func 0026FC20 void EffectLight::start(s32 kind, s32* ownerId, sead::Vector3f* position)
+func 0026F748 void EffectLight::setPosition(s32 kind, s32* ownerId, sead::Vector3f* position)
+func 0014FC2C void createSwordHitLight(sead::Vector3f* position, s32 variant)
+func 0014FF58 void createSwordReboundLight(sead::Vector3f* position, s32 variant)
+func 0014FAE0 void createStampHitLight(sead::Vector3f* position)
+func 0014ED58 void setModelFrozen(ActorModel* model)
+func 0014F4EC void resetModelFrozen(ActorModel* model)
+func 0014FB58 bool Actor::turnTo(sead::Vector3f* target, s32 maxTurn, f32 rate)
+func 00199EC8 void SoundSource::pauseAll()
+func 0019AA44 SndObj* SoundSource::play(const sead::SafeString& name, SoundHandle* handle)
+func 0052782C SndObj* SoundSource::findSound(const sead::SafeString& name)
+func 0052EF04 bool SndObj::isPlaying(s32 soundId)
+func 004E87D4 Actor* createHeart(sead::Vector3f* position, s16 room)
+func 002B1514 void Actor::createReactCutEffect(sead::Vector3f* position, f32 distance)
+func 002B1510 void Actor::createReactCutEffect(sead::Vector3f* position, f32 distance)
+func 004C8AFC void EffectMgr::create(EffectCreateArg* arg)
+func 004CFF28 void ActorModel::getBoundingSphere(sead::Vector3f* center, f32* radius)
+func 004D0194 void ActorModel::setGroundMaterial(s32 material)
+func 004D0268 void ActorModel::setGroundKind(s32 kind)
+func 004F059C s32 selectSpecialDrop(s32 actorId)
+func 0055C01C s32 selectDrop(u16* rates)
+func 00547AC4 bool ActorParam::isRespawning()
+func 005474CC bool ActorParam::isRemoved()
+func 005474F0 bool ActorParam::isRoomSpawn()
+func 00547550 bool ActorParam::isAreaSpawn()
+func 00547578 bool ActorParam::isHiddenByFlags()
+func 00581AD8 bool MapMgr::isRemoved(s32 serial)
+func 0056128C s32 ByamlIter::getSize()
+func 00560EF8 bool ByamlIter::tryGetIterByKey(ByamlIter* result, const char* key)
+func 005610A8 bool ByamlIter::tryGetIterByIndex(ByamlIter* result, s32 index)
+func 00560E74 bool ByamlIter::tryGetIntByKey(s32* result, const char* key)
+func 00560FA0 bool ByamlIter::tryGetIntByIndex(s32* result, s32 index)
+func 00561114 bool ByamlIter::tryGetStringByKey(const char** result, const char* key)
+func 0027ACA4 bool ActorParam::loadArgs(ByamlIter* iter)
+func 0027B58C bool ActorParam::loadLinks(ByamlIter* iter)
+func 0027B680 bool ActorParam::loadRails(ByamlIter* iter)
+func 0027A3A8 void spawnRoomActors(s32 room)
+func 0052FBDC ActorBase* ActorTable::findByPlacementId(s32 placementId, s32 skipCount)
+func 004B070C const char* getMaterialName(s32 material)
+func 005895C4 bool isGroundContact(u16* attribute, sead::Vector3f* normal, bool isSlopeAllowed)
+func 0058791C bool SoundMgr::isSoundPlaying(const sead::SafeString* name)
+func 001E01A8 void SndObj::pause(s32 fadeFrames)
+func 001E05CC void SndObj::resume(s32 fadeFrames)
+func 0052F210 u32 SndObj::getSoundId()
+func 0054DD54 bool ActorShapeTable::hasShadow(s32 index)
+func 002C2D00 ActorModel* createActorModel(ModelCreateArg* arg)
+var 0070C8E0 MapMgr* sMapMgr
+var 00706E20 ActorMgr* sActorMgr
+var 00709D28 CollisionMgr* sCollisionMgr
+var 00711F50 SoundMgr* sSoundMgr
+var 0070B728 EventMgr* sEventMgr
+var 0070A500 EffectMgr* sEffectMgr
+var 00708998 CameraMgr* sCameraMgr
+var 0070FB60 PlayerMgr* sPlayerMgr
+var 0070BB18 LightMgr* sLightMgr
+var 0070BCD0 ShadowMgr* sShadowMgr
+local 0014D9D8 isWall=0,0.1.r7 isGround=0,0.8.r8 codeBit=19,0.2.r0 groundKind=37,0.6.r0 normalY=32,0.2.G0
+local 0014E138 next=5,0.2.r8 end=5,0.5.r5
+local 001B9AAC isAppearFlagOn=a,0.0.r0 isEnabled=6c,1.0.r1 tag=31,0.6.r0
+local 00273CF4 rate=c,1.0.s16 newFrames=b3,0.0.F0 followingPoint=8a,1.1.r0
+local 002748A4 rate=c,1.0.s16 goesForward=1e,1.0.r5 goesBack=2e,1.0.r1 newFrames=bb,0.0.F0 index=c6,0.3.r0 followingPoint=93,1.1.r0
+local 00150CD0 source=0,0.9.r0 end=0,0.10.r2 isNew=0,0.12.r7 isPlayed=0,0.13.r8
+local 0055C01C item=f,0.1.r5 random=f,0.6.r2 sum=f,0.8.r1 i=f,0.9.r0 result=c,1.0.r0
+local 0014FB58 direction=b30 sine=0,0.8.s1 cosine=0,0.9.r0
+local 0014E9A0 swordKind=6,0.5.r8 seName=1f,0.0.r1 material=6,0.8.r5 isMetal=1f,0.1.r6 lightKind=35,0.1.r1 effectArg=b38
+local 001501C8 center=bbc radius=bc0
+local 00150A84 isChanged=b28 length=0,0.19.r5 isPlayed=71,0.0.r6 isNew=45,0.2.r5
+local 0014E500 isChanged=b28 length=0,0.19.r4 canPlay=22,0.15.r0
+local 0014FD6C position=b18

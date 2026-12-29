@@ -1,0 +1,866 @@
+class 006C7D60 ShadowLinkMenu
+class S_0010E3B0 MiniGameMgr
+class S_0016A65C ColorSet
+class 006E6300 StageSceneEnv
+class S_00260E30 ActorCircleMgr
+class S_00260FA4 ActorCircleArg
+class 006EF68C ActorCircleMgrDisposer
+class S_00394D28 CameraLimitAreaMgr
+class 00726684 CameraLimitArea
+class 006E5F14 CameraLimitBox
+class 006EF828 CameraLimitAreaMgrDisposer
+class 006EBEE0 EnemyMgr
+class 006F80B8 EnemyMgrDisposer
+class 006EF7CC SceneCameraParamMgrDisposer
+class 006F80E8 CameraMgrDisposer
+class 006F8010 MapMgrDisposer
+class 006F7FF0 CollisionMgrDisposer
+class S_00709C78 WallTracerWork
+class S_004A26B0 xlink::ResourceBuffer
+class 006F8060 ShadowLinkMgrDisposer
+class 006F8174 PlayerObjectMgrDisposer
+class 006F8184 MenuMgrDisposer
+class S_00320CF8 MenuSaveData
+class C_006EBB94 DemoModel
+class C_006D2478 DemoPainting
+class S_004B76D4 DemoFogFade
+class S_004F1D20 DemoLightFade
+class S_004B0CD8 DemoScreenFade
+class S_004F19B0 DemoLightParam
+class S_00393508 ActorGeneralParam
+class C_006F79B0 sead::UnitHeap
+class C_006F7D40 sead::FrameHeap
+class S_00434E18 CollisionTriangle
+class C_006F3E88 ShopTutorial
+class C_006F4208 RentalShopTutorial
+class C_006F1564 ScreenB
+same S_0014D134 ShadowLinkMenu
+same S_001717B0 MiniGameMgr
+same S_001718C8 MiniGameMgr
+same S_00171C1C MiniGameMgr
+same S_00171D98 MiniGameMgr
+same S_00171F08 MiniGameMgr
+same S_001720D0 MiniGameMgr
+same S_001721F4 MiniGameMgr
+same S_00172704 MiniGameMgr
+same S_00172828 MiniGameMgr
+same S_00172228 MiniGameMgr
+same S_00171888 MiniGameMgr
+same S_001B6F24_ LightTransition
+same S_001B7660_ LightTransition
+same S_001B7070 LightTransition
+same S_001B7380_0 LightSlot
+same S_001B7070_14 LightSlot
+same S_0016C494 LightMgr
+same S_0026FB30 EffectLight
+same S_001B7660 LightSet
+same S_001B7380_0_0 LightSet
+same S_0016A878 ColorSet
+same S_002FEC08_ Light
+same S_002FEC08 Light
+same S_0030059C AreaSceneEnv
+same S_00300780 AreaSceneEnv
+same S_00394794 CameraLimitAreaMgr
+same S_00394834 CameraLimitAreaMgr
+same S_004CCFF0 EnemyMgr
+same S_003281AC_ SceneCameraParamMgr
+same S_004ADB44 MapMgr
+same S_004ACE20 MapMgr
+same S_002771F4 MapRooms
+same S_004A2658 xlink::ResourceBuffer
+same S_004A6CD4 xlink::ResourceBuffer
+same S_0043DAF0 MainSystemBase
+same S_0043D33C MainSystemBase
+same S_005737F8 MainSystemBase
+same S_0058DDB0 MenuMgr
+same S_0044F2BC MiniGameText
+same S_001FF08C DemoModel
+same S_004F076C DemoActor
+same S_004F1164 DemoActor
+same S_0053085C DemoActor
+same S_001FF628 DemoPainting
+same S_004F1FB4 DemoLightFade
+same S_004B0CD8_ sead::Color4f
+same S_0049ED20 sead::Color4u8
+same S_0049ED20_ sead::Color4u8
+same S_0049ED20__ sead::Color4u8
+same S_0058E0A8 MenuMgr
+same S_004493C4 FieldMap
+same S_00324AC4 ActorShapeTable
+same S_001CD204 ActorParam
+same S_001E1A88 sead::ResourceLoadArg
+same S_001E1228 sead::ResourceLoadArg
+same S_0043DBCC MainSystemBase
+same S_0046CD30 Stadium
+same S_00480484 AnalogTimer
+same S_002E2EDC ShadowLinkPacket
+same S_00259118 Bgm
+same S_00258F24 Bgm
+same S_00538274 EnvSoundMgr
+same S_0053819C EnvSoundMgr
+same S_0048B8B8 sead::ResourceMgr
+same S_001DFF84 SndObj
+same S_001DF950 SndObj
+enum Minigame/MiniGameKind u8 { cMiniGameKind_Kokko = 0, cMiniGameKind_GiriGiri = 1, cMiniGameKind_GiriGiriUra = 2, cMiniGameKind_RS = 3, cMiniGameKind_Race = 4, cMiniGameKind_Treasure = 5, cMiniGameKind_Tower0 = 6, cMiniGameKind_Tower1 = 7, cMiniGameKind_Tower2 = 8, cMiniGameKind_None = 9 }
+enum Minigame/MiniGameEnd s32 { cMiniGameEnd_Finish = 0, cMiniGameEnd_TimeUp = 1, cMiniGameEnd_PlayerDown = 2, cMiniGameEnd_FileSelect = 3, cMiniGameEnd_Cancel = 4 }
+enum Scene/SceneEnvScope s8 { cSceneEnvScope_Common = 0, cSceneEnvScope_Course = 1, cSceneEnvScope_Stage = 2, cSceneEnvScope_Object = 3 }
+size ColorSet 1E8
+size SceneEnv 588
+size AreaSceneEnv 620
+size ActorCircleMgr 5B0
+size CameraLimitAreaMgr 228
+size EnemyMgr 24
+size SceneCameraParam 28
+size SceneCameraParamMgr 5B0
+size CameraMgr 100
+size MapMgr 7AC0
+size CollisionMgr BFA8
+size PlayerObjectMgr 18
+size MenuMgr 344
+size MenuSaveData 200
+size DemoModel 4C
+size DemoFogFade 14
+size DemoLightFade 40
+size HitAttr 38
+size CollisionTriangle 68
+size SharedMessageSlot 34
+file C_006D1DB4 Scene/TaskMainGame
+file C_006C7D60 Menu/ShadowLinkMenu
+file C_006E6300 Scene/StageSceneEnv
+file C_006EBEE0 Actor/Enemy/EnemyMgr
+file C_006EBB94 Cutscene/DemoModel
+file C_006D2478 Cutscene/DemoPainting
+file C_006F79B0 Heap/UnitHeap
+file C_006F7D40 Heap/FrameHeap
+note LightMgr::exitStage keeps the lights that the next stage's start still needs, if asked to.
+note 0016BAF8 Dark rooms get brighter with the number of torches that burn.
+note ColorSet Colors of materials, shades, shadows and dark places, from a file in Byaml/ColorSet.
+note AreaSceneEnv The environment of the places with certain ids. A flag can switch it on.
+note StageSceneEnv The environment of a whole stage, which may be dark until torches are lit.
+note ActorCircleMgr Remembers circles that actors put around themselves for some frames. Nothing else in the game reads them.
+note CameraLimitAreaMgr How far the camera may go in each room, from Byaml/CameraLimitArea.byaml or from meshes in the room's model.
+note CameraLimitBox Keeps the camera inside a box.
+note EnemyMgr What all enemies share: the tilt of the camera, and the attack items that hit every enemy nearby.
+note 004CD094 The user is null if the player used it.
+note WallTracerWork The polygons that a search for walls finds: 256 of each kind, shared by all searches.
+note 00435920 The polygons of a square and of a box, for shapes of the kinds 5 and 7 to 9.
+note 004ACE20 MapMgr's copy of the stage's info ends before the flags: what is shown as mStageInfo.mFlags is the root of the tree of icons.
+note xlink::ResourceBuffer The files that a system of the library takes its data from. A free place is null.
+note 004A6CD4 The same as add; the sound library has its own copy.
+note 004A26B0 Removes all if the index is negative.
+note 0058843C True where one arrives in the dark world from a dungeon that isn't finished yet.
+note BgmMgr::calc The music gets muffled while the player is small or wears the hint glasses.
+note TaskMainGame The scene of the game itself. The title screen and the credits are made from it, too.
+note 004C397C Writes the received Shadow Links to the file if they changed. False means: not now.
+note 0044F2BC Start, time up, finish, start of the battle for points, or a miss in the game with the cuccos.
+note MenuSaveData What the save file knows about the menus: the order of the items and more.
+note DemoModel A model of a cutscene with its animators; the script says which animations it plays.
+note DemoModel::mIsAttached On the bone mActorNode of the actor mActorIndex instead of at mPosition.
+note DemoPainting A painting of a cutscene: flies until it meets a wall, then slides along it.
+note DemoFogFade Changes the color of the fog during a cutscene.
+note DemoLightFade Changes the colors and the reach of one light during a cutscene.
+note DemoScreenFade Lets a color cover the screen, stay and go again.
+note DemoMgr::mIsPaused The script waits for the message to be closed.
+note 004F2084 Six lights and, behind them, one color for the lights of the actors.
+note 0043DAF0 State 1 is the map of the weather vanes, 2 the same when a new one is added; step 9 closes it.
+note 00694940 Shadow Links for players who meet nobody over StreetPass.
+note 003C0408 The one with the highest reward that is not above the given one.
+note 003C04F8 Number 5 comes only for players whose own reward is 999.
+note ActorShapeTable::mMassByteSize In KB.
+note 00523AD0 Seconds after the time that the challenge gave; the extra time lies behind it.
+note 005236EC In frames, or points for the ball game.
+note 00537F54 True when the music that plays is the location's own or may go on there.
+note CollisionTriangle A triangle in the shape of the game's collision files: one corner, the normal, and the normals of the three edges.
+note 00734884 For each kind of shape: the number of its triangles and where they are.
+note 00694F64 The function of each state of the demo manager, as pointers to member functions.
+note DemoActor An actor of a cutscene; when the camera is steep it is tilted, by one angle when it faces the viewer and by another when it faces away.
+note 0043BC3C Chooses which of the three pictures the wipe shows: for places of the light world, of the dark world, or neither.
+field MiniGameMgr 0 sead::IDisposer mDisposer
+field MiniGameMgr 10 s32 mRecords[9]
+field MiniGameMgr 34 u8 mRecordFlags
+field MiniGameMgr 35 u8 mClearedRaces
+field MiniGameMgr 36 u8 mRecordFlagsHigh
+field MiniGameMgr 70 MiniGameKind mKind
+field MiniGameMgr 2B4 s32 mFlags
+field MiniGameMgr 2C0 s32 mTimeLimit
+field MiniGameMgr 2C4 s32 mTimeLimitHigh
+field MiniGameMgr 2C8 s32 mTime
+field MiniGameMgr 2CC s32 mScore
+field MiniGameMgr 2D0 s32 mBallNum
+field MiniGameMgr 2D4 u8 mLastEnd
+field MiniGameMgr 2D8 s32 mLastTime
+field MiniGameMgr 2DC s32 mLastTimeLeft
+field MiniGameMgr 2E0 bool mIsNewRecord
+field MiniGameMgr 2E2 s8 mTreasureNumMax
+field MiniGameMgr 2E3 s8 mTreasureNum
+field MiniGameMgr 2E4 u8 mRaceLevel
+field MiniGameMgr 2E6 u16 mRaceSeconds
+field MiniGameMgr 2E8 u16 mHardRaceSeconds
+field MiniGameMgr 2EA bool mHasRungBell
+field MiniGameMgr 2EB bool mIsRaceOver
+field MiniGameMgr 2EE u8 mGiriGiriResult
+field MiniGameMgr 2F0 s32 mGiriGiriTime
+field MiniGameMgr 2F4 u8 mKokkoLevel
+field MiniGameMgr 2F5 u8 mKokkoTalk
+field LightTransition 4 s16 mIndex
+field LightTransition 6 s16 mEnvIndex
+field LightTransition 8 LightSlot* mSlots[6]
+field LightTransition 20 C_006E757C* mDarkLights
+field LightSlot 4 s32 mIndex
+field LightMgr 7C sead::PtrArrayImpl mLightSets
+field LightMgr 88 void* mFreeLightSets
+field LightMgr 8C void* mLightSetWork
+field LightMgr 9C LightTransition* mFreeTransitions
+field LightMgr A0 void* mTransitionWork
+field LightMgr DAC LightSlot mPreviousSlots[6]
+field LightMgr F34 LightTransition mCommonTransition
+field LightMgr F6C LightSet* mCommonLightSet
+field LightMgr F70 LightSet* mCrossLightSet
+field LightMgr F74 LightTransition* mTransition
+field LightMgr F78 s32 mLitNum
+field LightMgr F94 u8 mHeapIndex
+field LightMgr F95 s8 mAppliedRoom
+field LightMgr F98 LightTransition* mAppliedTransition
+field LightMgr FA5 s8 mRoom
+field LightMgr FA8 bool mIsStopped
+field SceneEnv 4 sead::FixedSafeString<64> mName
+field SceneEnv 50 sead::FixedSafeString<64> mCharacterLights[3]
+field SceneEnv 134 sead::FixedSafeString<64> mBackgroundLights[3]
+field SceneEnv 218 sead::FixedSafeString<64> mFogs[2]
+field SceneEnv 2B0 sead::FixedSafeString<64> mColorSetName
+field SceneEnv 2FC sead::FixedSafeString<64> mFilter
+field SceneEnv 348 sead::Color4f mFilterColor
+field SceneEnv 358 sead::Color4f mAmbientColor
+field SceneEnv 368 sead::Vector3f mFixedLightDirections[2]
+field SceneEnv 380 ColorSet mColorSet
+field SceneEnv 568 sead::Vector3f mEffectLightParams
+field SceneEnv 574 s16 mChangeFrameNum
+field SceneEnv 576 u16 mFlagIndex
+field SceneEnv 578 s8 mFlagKind
+field SceneEnv 579 bool mFlagValue
+field SceneEnv 57A u8 mFilterFlags
+field SceneEnv 57B u8 mFixedLightFlags
+field SceneEnv 57C bool mIsDark
+field SceneEnv 57D bool mIsUsed
+field SceneEnv 57F u8 mDarkBackgroundKind
+field SceneEnv 580 s8 mFollowKind
+field SceneEnv 581 SceneEnvScope mScope
+field SceneEnv 582 u16 mIndex
+field SceneEnv 584 bool mIsSwitchedOn
+field SceneEnvMgr 10 SceneEnv* mScopeEnvs[3]
+field SceneEnvMgr 1C s32 mAreaEnvNum
+field SceneEnvMgr 20 s32 mAreaEnvNumMax
+field SceneEnvMgr 3D68 SceneEnv* mActiveEnvs[3]
+field SceneEnvMgr 3D74 s32 mSwitchedEnvNum
+field SceneEnvMgr 3D78 s32 mSwitchedEnvNumMax
+field SceneEnvMgr 7AC0 ColorSet mColorSet
+field SceneEnvMgr 7CAC s32 mAreaEnvIndex
+field SceneEnvMgr 7CB0 s16 mAreaId
+field SceneEnvMgr 7CB2 s16 mRoom
+field SceneEnvMgr 7CB4 s32 mChangeFrameNum
+field SceneEnvMgr 7CB8 s32 mOrderNum
+field SceneEnvMgr 7CBC s32 mOrderNumMax
+field SceneEnvMgr 7CC0 s16* mOrder
+field LightMgr F7C sead::Vector3f mEffectLightParams
+field AreaSceneEnv 5D4 s32 mAreaIdNum
+field AreaSceneEnv 5D8 s32 mAreaIdNumMax
+field AreaSceneEnv 5DC s16* mAreaIds
+field AreaSceneEnv 5E0 s16 mAreaIdBuffer[32]
+field SceneEnvMgr 24 AreaSceneEnv* mAreaEnvs
+field SceneEnvMgr 28 AreaSceneEnv mAreaEnvBuffer[10]
+field SceneEnvMgr 3D7C AreaSceneEnv* mSwitchedEnvs
+field SceneEnvMgr 3D80 AreaSceneEnv mSwitchedEnvBuffer[10]
+field SceneEnvMgr 7CD8 AreaSceneEnv* mDarkEnv
+field ActorCircleArg 0 u16 mFrameNum
+field ActorCircleArg 2 u16 mDelay
+field ActorCircleArg 4 sead::Vector3f mCenter
+field ActorCircleArg 10 f32 mRadius
+field ActorCircleMgr 10 sead::PtrArrayImpl mCircles
+field ActorCircleMgr 1C void* mFreeCircles
+field ActorCircleMgr 20 void* mCircleWork
+field ActorCircleMgr 524 sead::PtrArrayImpl mActiveCircles
+field CameraLimitAreaMgr 10 sead::PtrArrayImpl mAreas
+field CameraLimitAreaMgr 1C void* mFreeAreas
+field CameraLimitAreaMgr 20 void* mAreaWork
+field CameraLimitAreaMgr 224 C_006C7C18* mByaml
+field CameraLimitBox 8 s32 mAreaId
+field CameraLimitBox C MapRoom* mRoom
+field CameraLimitBox 10 sead::Vector3f mMin
+field CameraLimitBox 1C sead::Vector3f mMax
+field MapRoom 3D0 CameraLimitArea* mCameraLimitArea
+field MapRoom 3FC s8 mSceneEnvIndex
+field EnemyMgr 20 f32 mCameraTilt
+field SceneCameraParam 27 bool mIsDefault
+field SceneCameraParamMgr 538 SceneCameraParam mFlatReal
+field SceneCameraParamMgr 560 SceneCameraParam mFlatAppl
+field SceneCameraParamMgr 588 SceneCameraParam mFlatApplField
+field CameraMgr 1C sead::Matrix34f mInverseView
+field CameraMgr 96 bool mLastIgnoresFixedHeight
+field CameraMgr 97 bool mIsFixedHeightChanged
+field CameraMgr E4 CameraView mView
+field WallTracerWork C void* mFreePolygons
+field WallTracerWork 10 void* mPolygonWork
+field WallTracerWork 20 void* mFreeBodyPolygons
+field WallTracerWork 24 void* mBodyPolygonWork
+field xlink::ResourceBuffer 4 s32 mResourceNum
+field xlink::ResourceBuffer 8 void** mResources
+field xlink::SystemELink 2C xlink::ResourceBuffer* mResourceBuffer
+field xlink::SystemSLink 20 xlink::ResourceBuffer* mResourceBuffer
+field EffectMgr 2C EventPlayerHost* mCommonPlayer
+field EffectSystem 2C s32 mResourceNum
+field BgmMgr 128 u32 mFlags
+field SoundMgr 7B bool mHasStageBgm
+field SoundMgr 82 bool mHasLeftStage
+field StageMgr 54 StageLocation mRequestedLocation
+field StageMgr 63 bool mIsPlayerArriving
+field StageMgr 64 bool mIsChangeRequested
+field StageMgr 65 bool mUpdatesActors
+field StageMgr E4 sead::FixedSafeString<256> mArchivePath
+field PlayerObjectMgr 10 PlayerModelResources* mModelResources
+field MenuSaveData F0 u8 mItemOrder[20]
+field MenuMgr 136 MenuSaveData mSaveData
+field DemoModel 4 ModelResource* mResource
+field DemoModel 8 ActorModel* mModel
+field DemoModel C Animator* mBaseAnimator
+field DemoModel 10 Animator* mVisibilityAnimator
+field DemoModel 14 Animator* mMaterialAnimator
+field DemoModel 18 s32 mNextBaseAnim
+field DemoModel 1C s32 mNextBaseAnimBlend
+field DemoModel 20 s32 mNextMaterialAnim
+field DemoModel 30 bool mIsBasePlaying
+field DemoModel 31 bool mIsVisibilityPlaying
+field DemoModel 32 bool mIsMaterialPlaying
+field DemoModel 34 sead::Vector3f mPosition
+field DemoModel 40 s32 mActorIndex
+field DemoModel 44 s32 mActorNode
+field DemoModel 48 bool mIsAttached
+field DemoModel 49 bool mIsMoved
+field DemoActor 3C SoundSource* mSoundSource
+field DemoActor 48 sead::Vector3f mPosition
+field DemoActor EC xlink::HandleELink mAfterImage
+field DemoActor 114 s32 mTransNode
+field DemoActor 118 f32 mScale
+field DemoActor 11C bool mIsTransPlaying
+field DemoActor 120 f32 mFadeStart
+field DemoActor 124 f32 mFadeEnd
+field DemoActor 128 f32 mFade
+field DemoActor 12C s32 mFadeFrameNum
+field DemoActor 130 s32 mFadeFrame
+field DemoActor 134 bool mIsFading
+field DemoPainting 8 ActorModel* mModel
+field DemoPainting C Animator* mBaseAnimator
+field DemoPainting 10 Animator* mVisibilityAnimator
+field DemoPainting 14 Animator* mMaterialAnimator
+field DemoPainting 34 sead::Vector3f mPosition
+field DemoPainting 40 sead::Vector3f mPreviousPosition
+field DemoPainting 58 sead::Vector3f mWallNormal
+field DemoPainting 7C ModelTexture* mModelTexture
+field DemoPainting 80 ActorModel* mPaintingModel
+field DemoPainting 88 s32 mActorIndex
+field DemoPainting 98 f32 mSpeed
+field DemoPainting 9C bool mIsOnWall
+field DemoPainting 9D bool mIsMirrored
+field DemoFogFade 0 s32 mFrameNum
+field DemoFogFade 4 s32 mFrame
+field DemoFogFade 8 sead::Color4u8 mStart
+field DemoFogFade C sead::Color4u8 mEnd
+field DemoFogFade 10 bool mIsActive
+field DemoLightFade 0 sead::Color4u8 mStartDiffuse
+field DemoLightFade 4 sead::Color4u8 mStartAmbient
+field DemoLightFade 8 sead::Color4u8 mStartSpecular0
+field DemoLightFade C sead::Color4u8 mStartSpecular1
+field DemoLightFade 10 f32 mStartNear
+field DemoLightFade 14 f32 mStartFar
+field DemoLightFade 18 sead::Color4u8 mEndDiffuse
+field DemoLightFade 1C sead::Color4u8 mEndAmbient
+field DemoLightFade 20 sead::Color4u8 mEndSpecular0
+field DemoLightFade 24 sead::Color4u8 mEndSpecular1
+field DemoLightFade 28 f32 mEndNear
+field DemoLightFade 2C f32 mEndFar
+field DemoLightFade 30 s32 mFrameNum
+field DemoLightFade 34 s32 mFrame
+field DemoLightFade 38 bool mIsActive
+field DemoLightFade 39 bool mHasDiffuse
+field DemoLightFade 3A bool mHasAmbient
+field DemoLightFade 3B bool mHasSpecular0
+field DemoLightFade 3C bool mHasSpecular1
+field DemoLightFade 3D bool mHasRange
+field DemoScreenFade 0 s32 mFadeInEnd
+field DemoScreenFade 4 s32 mFadeOutStart
+field DemoScreenFade 8 s32 mFadeOutEnd
+field DemoScreenFade C s32 mFrame
+field DemoMgr 1458 DemoModel mProps[6]
+field DemoMgr 18A4 DemoPainting* mPaintings[4]
+field DemoMgr 23B0 DemoFogFade mFogFade
+field DemoMgr 23D4 s32 mTotalFrame
+field DemoMgr 23D8 s32 mFrame
+field DemoMgr 23F4 s32 mMessageFrame
+field DemoMgr 2400 u8 mMessageState
+field DemoMgr 2401 bool mIsPaused
+field DemoMgr 2404 DemoScreenFade mScreenFade
+field DemoMgr 2414 bool mIsScreenFading
+field DemoMgr 2418 sead::Color4f mScreenColor
+field Light 30 u32 mAmbientColor
+field Light 34 u32 mDiffuseColor
+field Light 38 u32 mSpecular0Color
+field Light 3C u32 mSpecular1Color
+field DemoLightParam 0 sead::Color4u8 mDiffuse
+field DemoLightParam 4 sead::Color4u8 mAmbient
+field DemoLightParam 8 sead::Color4u8 mSpecular0
+field DemoLightParam C sead::Color4u8 mSpecular1
+field DemoLightParam 10 f32 mNear
+field DemoLightParam 14 f32 mFar
+field DemoMgr 2204 DemoLightFade mLightFades[6]
+field MainSystemBase 98 StateMachine<MainSystemBase> mStepMachine
+field ActorShapeTable 0 sead::SafeString mName
+field ActorShapeTable 8 bool mIsValid
+field ActorShapeTable A u8 mLightType
+field ActorShapeTable C s32 mExtraName
+field ActorShapeTable 10 s32 mMassByteSize
+field ActorShapeTable 1C f32 mExecutableDistance
+field ActorShapeTable D0 HitAttr mHitAttrs[4]
+field HitAttr 0 u16 mAttack
+field HitAttr 2 u16 mLife
+field HitAttr 6 s16 mDamage
+field HitAttr 8 s16 mDamageAttr
+field HitAttr A s16 mWeapon
+field HitAttr E s16 mDamages[18]
+field HitAttr 34 s32 mIsValid
+field ActorGeneralParam 0 bool mIsValid
+field ActorGeneralParam 1 bool mIsClip
+field ActorGeneralParam 2 u8 mLightType
+field ActorGeneralParam 3 u8 mGroundColor
+field ActorGeneralParam 4 s32 mExtraName
+field ActorGeneralParam 8 s32 mMassByteSize
+field ActorGeneralParam C f32 mRotationScale
+field ActorGeneralParam 10 f32 mRotateNorthScale
+field ActorGeneralParam 14 f32 mExecutableDistance
+field MainSystemBase 16C bool mIsRaceGoalShown
+field Bgm 65 bool mIsPaused
+field BgmMgr 1A8 s32 mBattleRoomEndTimer
+field DemoMgr 2384 sead::Color4f mActorLightStart
+field DemoMgr 2394 sead::Color4f mActorLightEnd
+field DemoMgr 23A4 s32 mActorLightFrameNum
+field DemoMgr 23A8 s32 mActorLightFrame
+field DemoMgr 23AC bool mIsActorLightFading
+field CollisionTriangle 1C sead::Vector3f mPosition
+field CollisionTriangle 28 sead::Vector3f mNormal
+field CollisionTriangle 34 sead::Vector3f mEdgeNormalA
+field CollisionTriangle 40 sead::Vector3f mEdgeNormalB
+field CollisionTriangle 4C sead::Vector3f mEdgeNormalC
+field CollisionTriangle 58 f32 mThickness
+field CollisionTriangle 5C f32 mThicknessSq
+field CollisionTriangle 60 f32 mHeight
+field SharedMessageSlot 8 sead::Heap* mHeap
+field SharedMessageSlot C LayoutWindow* mWindow
+field DemoActor 4 ModelResource* mResource
+field DemoActor 14 Animator* mMaterialAnimator
+field DemoActor 18 s32 mNextBaseAnim
+field DemoActor 1C s32 mNextBaseAnimBlend
+field DemoActor 20 s32 mNextMaterialAnim
+field DemoActor 24 s32 mCenterNode
+field DemoActor 28 s32 mFrontTilt
+field DemoActor 2C s32 mBackTilt
+field DemoActor 30 bool mIsBasePlaying
+field DemoActor 31 bool mIsVisibilityPlaying
+field DemoActor 32 bool mIsMaterialPlaying
+field DemoActor 11D bool mFollowsTransNode
+field SndObj E8 s32 mStartDelay
+field SndObj EC s32 mBaseStartDelay
+slot SceneEnv 0 void reset()
+slot SceneEnv 4 void load(ByamlIter* iter)
+slot DemoModel 00 void loadModel(const sead::SafeString& name)
+slot DemoModel 04 void playAnim(s32 index, s32 blendFrame)
+slot DemoModel 08 bool createAnimators(DemoAnimList* anims)
+func 00429F94 s32 toFrames(f32 seconds)
+func 00171670 bool MiniGameMgr::updateKokko()
+func 0017173C bool MiniGameMgr::updateTower()
+func 00171744 static s32 MiniGameMgr::toCentiseconds(s32 frames)
+func 001717B0 void MiniGameMgr::onKokkoStart()
+func 00171874 void MiniGameMgr::onTowerStart()
+func 00171888 void MiniGameMgr::setRecord(s32 kind, s32 record)
+func 001718C8 void MiniGameMgr::onRaceEnd(MiniGameEnd end)
+func 00171B2C bool MiniGameMgr::updateRS()
+func 00171B54 void MiniGameMgr::onRSStart()
+func 00171C14 bool MiniGameMgr::isRaceRunning()
+func 00171C1C void MiniGameMgr::onKokkoEnd(MiniGameEnd end)
+func 00171D64 void MiniGameMgr::onTowerEnd(MiniGameEnd end)
+func 00171D88 bool MiniGameMgr::updateGiriGiri()
+func 00171D90 bool MiniGameMgr::updateTreasure()
+func 00171D98 void MiniGameMgr::onGiriGiriStart()
+func 00171E48 void MiniGameMgr::onTreasureStart()
+func 00171E4C bool MiniGameMgr::isKokkoRunning()
+func 00171E54 bool MiniGameMgr::isTowerRunning()
+func 00171E74 void MiniGameMgr::cancel()
+func 00171E8C static void MiniGameMgr::createInstance(sead::Heap* heap)
+func 00171EF0 void MiniGameMgr::resetScore(s32 ballNum)
+func 00171F00 void MiniGameMgr::endByTimeUp()
+func 00171F08 void MiniGameMgr::onRSEnd(MiniGameEnd end)
+func 00172010 void MiniGameMgr::endByPlayerDown()
+func 00172018 void MiniGameMgr::end(MiniGameEnd reason)
+func 001720C0 bool MiniGameMgr::isRSRunning()
+func 001720C8 void MiniGameMgr::endByFileSelect()
+func 001720D0 void MiniGameMgr::onGiriGiriEnd(MiniGameEnd end)
+func 001721F4 void MiniGameMgr::onTreasureEnd(MiniGameEnd end)
+func 00172210 void MiniGameMgr::finish()
+func 00172218 bool MiniGameMgr::isGiriGiriRunning()
+func 00172220 bool MiniGameMgr::isTreasureRunning()
+func 00172228 void MiniGameMgr::startGame(MiniGameKind kind, s32 timeLimit, s32 timeLimitHigh)
+func 0017222C void MiniGameMgr::start(MiniGameKind kind, s32 timeLimit, s32 timeLimitHigh)
+func 001722A4 void MiniGameMgr::startRace(u8 level)
+func 00172380 void MiniGameMgr::addRupees(s32 num)
+func 001723A0 void MiniGameMgr::startGiriGiri()
+func 0017244C void MiniGameMgr::addScore(s32 score)
+func 0017247C void MiniGameMgr::setRaceCleared(s32 level)
+func 00172498 void MiniGameMgr::recordTower(s32 kind)
+func 0017254C void MiniGameMgr::startKokko()
+func 001725AC static s32 MiniGameMgr::toSeconds(s32 frames)
+func 001725D0 void MiniGameMgr::update()
+func 001726E0 void MiniGameMgr::loadSaveData(const void* data)
+func 00172704 bool MiniGameMgr::updateRace()
+func 00172778 void MiniGameMgr::onRaceStart()
+func 00172828 MiniGameMgr* MiniGameMgr::construct()
+func 00320D34 void MiniGameMgr::reset()
+func 00320D48 static void MiniGameMgr::clearSaveData(void* data)
+func 0016AF1C void LightMgr::loadCommon()
+func 0016B1B8 void LightMgr::prepareStage()
+func 0016B438 void LightMgr::prepareCourse()
+func 0016B6F4 void LightMgr::startStageTransition()
+func 0016C704 void LightMgr::disable()
+func 0016C710 void LightMgr::exitStage(bool keepsLights)
+func 0016B110 bool LightMgr::setLightSet(s32 slotIndex, s32 envIndex, const sead::SafeString& name, sead::Color4f* color)
+func 0016C494 bool LightMgr::setDarkLights(const sead::SafeString& name, s32 envIndex)
+func 0016B2E4 ModelResource* LightMgr::loadResource(const sead::SafeString& name)
+func 0016C588 LightSet* LightMgr::findOrLoadLightSet(const sead::SafeString& name)
+func 0016A91C bool LightMgr::addTransition(s16 envIndex)
+func 0016B444 bool LightMgr::startEnvironment(s32 room, s32 envIndex)
+func 0016B5B8 void LightMgr::changeEnvironment(s32 envIndex, f32 frameNum)
+func 0016B8DC void LightMgr::applyPlayerLights()
+func 0016BAF8 void LightMgr::addLitNum(s32 num, s32 room)
+func 00522E00 s32 LightMgr::getMainSlotIndex()
+func 0016C524 void LightMgr::setLightDirection(s32 slotIndex, sead::Vector3f* direction)
+func 0016C42C void LightMgr::setSecondLightDirection(s32 slotIndex, sead::Vector3f* direction)
+func 001B7380 void LightTransition::start(s32 frameNum, LightSlot** previousSlots)
+func 001B6F24 void LightTransition::start(s32 frameNum, LightTransition* previous)
+func 001B7660 void LightTransition::setLightSet(s32 slotIndex, LightSet* lightSet, sead::Color4f* color, sead::Heap* heap)
+func 001B78E0 void LightTransition::setSlot(s32 slotIndex, LightSet* lightSet, sead::Color4f* color)
+func 001B7070 void LightTransition::setDarkLights(ModelResource* resource, sead::Heap* heap)
+func 0026FB30 void EffectLight::stop()
+func 0016A878 ColorSet::ColorSet()
+func 0016A65C void ColorSet::reset()
+func 0016A508 void ColorSet::load(ByamlIter* iter)
+func 0016A7E8 void ColorSet::override(ColorSet* source)
+func 001B8114 void SceneEnv::loadColorSet()
+func 00270E38 void SceneEnvMgr::loadLightSets(s32 areaEnvIndex)
+func 002725D8 void SceneEnvMgr::addSwitchedEnvs()
+func 002714A4 void SceneEnvMgr::loadAreaEnvs(const sead::SafeString& name)
+func 002715F8 void SceneEnvMgr::loadScopeEnv(SceneEnvScope scope, const sead::SafeString& name)
+func 00271494 static void SceneEnvMgr::loadCommonLights()
+func 002738B0 static void SceneEnvMgr::disableLights()
+func 00272C20 void SceneEnvMgr::applyEffectLightParams()
+func 00273210 void SceneEnvMgr::updateSwitches(bool appliesChange)
+func 00272FA4 void SceneEnvMgr::chooseAreaEnv()
+func 002738C0 void SceneEnvMgr::exitStage(bool keepsLights)
+func 002FEC08 void Light::lerp(Light* target, bool copiesAttenuation, f32 rate)
+func 0049C154 void sead::Color4f::setLerp(const sead::Color4f& a, const sead::Color4f& b, f32 t)
+func 0030059C void AreaSceneEnv::load(ByamlIter* iter)
+func 00300780 void AreaSceneEnv::reset()
+func 00272128 AreaSceneEnv* SceneEnvMgr::findOrAddEnv(const sead::SafeString& name, AreaSceneEnv* like)
+func 00260D10 static void ActorCircleMgr::createInstance(sead::Heap* heap)
+func 00260E30 void ActorCircleMgr::update()
+func 00260FA4 void ActorCircleMgr::add(Actor* actor, ActorCircleArg* arg)
+func 00394794 void CameraLimitAreaMgr::clear()
+func 003947D0 static void CameraLimitAreaMgr::createInstance(sead::Heap* heap)
+func 00394D28 CameraLimitAreaMgr::CameraLimitAreaMgr()
+func 00394834 CameraLimitArea* CameraLimitAreaMgr::createArea(MapRoom* room, H3dContents* contents)
+func 00394BC4 CameraLimitArea* CameraLimitAreaMgr::createMeshArea(MapRoom* room, H3dContents* contents)
+func 0016E9D4 void MapRoom::setCameraLimitArea(CameraLimitArea* area)
+func 004CD000 static void EnemyMgr::createInstance(sead::Heap* heap)
+func 004CD094 void EnemyMgr::useDalian(EnemyShadowLink* user)
+func 004CD1D8 void EnemyMgr::usePotion(EnemyShadowLink* user, s32 power)
+func 00328114 static void SceneCameraParamMgr::createInstance(sead::Heap* heap)
+func 003281AC SceneCameraParamMgr::SceneCameraParamMgr()
+func 002E1BC4 bool SceneCameraParam::load(ByamlIter* root, const char* name)
+func 004ED408 static void CameraMgr::createInstance(sead::Heap* heap)
+func 004ED898 CameraMgr::CameraMgr()
+func 004AC7EC static void MapMgr::createInstance(sead::Heap* heap)
+func 004ADB44 MapMgr::MapMgr()
+func 004ACE20 void MapMgr::loadMapIcons()
+func 002771F4 void MapRooms::update()
+func 004A90B8 static void CollisionMgr::createInstance(sead::Heap* heap)
+func 004AB348 CollisionMgr::CollisionMgr()
+func 001E8E70 void createWallTracerWork()
+func 0043283C void initIndexTable()
+func 00435920 void createShapePolygons()
+func 004A2658 s32 xlink::ResourceBuffer::add(void* resource)
+func 004A6CD4 s32 xlink::ResourceBuffer::addForSound(void* resource)
+func 004A26B0 void xlink::ResourceBuffer::remove(s32 index)
+func 004A2650 void xlink::SystemELink::addResource(void* resource)
+func 004A26A8 void xlink::SystemELink::removeResource(s32 index)
+func 004A6CCC void xlink::SystemSLink::addResource(void* resource)
+func 004C8C3C void EffectMgr::loadLinks()
+func 004C90A4 void EffectMgr::unloadLinks()
+func 002E4324 void EffectSystem::unloadResources()
+func 00293F60 void BgmMgr::calc()
+func 004EA15C void SoundMgr::calcBgm()
+func 004EA1E4 void SoundMgr::updateStageBgm(bool isStageSwitch)
+func 00540AE8 bool BgmMgr::isAnyPlaying()
+func 00540784 bool BgmMgr::isAnyPlayingOrStarting()
+func 00296C48 void BgmMgr::reset(s32 fadeFrames)
+func 0058843C bool SoundMgr::playsDarkWorldIntro(StageLocation* location)
+func 004EE6C8 void StageMgr::initialize(sead::TaskMgr* taskMgr, TaskMainGame* scene)
+func 004EF2E4 void StageMgr::onEventCalc(Event* event)
+func 004EF628 void StageMgr::loadArchive(sead::ResourceLoadArg* arg)
+func 004EFCA0 static void StageMgr::exitScene()
+func 0053FD24 bool PlayerMgr::canLeave()
+func 002923B0 bool PlayerMgr::walkToExit(RoomExit* exit, sead::Vector3f* direction, f32 distance)
+func 002923B8 bool PlayerStateMgr::walkToExit(RoomExit* exit, sead::Vector3f* direction, f32 distance)
+func 004C6668 static void ShadowLinkMgr::createInstance(sead::Heap* heap)
+func 004C78E4 ShadowLinkMgr::ShadowLinkMgr()
+func 004C397C bool SaveMgr::saveShadowLinks()
+func 005182D0 void PlayerObjectMgr::createPlayer()
+func 005183CC static void PlayerObjectMgr::createInstance(sead::Heap* heap)
+func 00518488 void PlayerObjectMgr::exitScene()
+func 00292770 void PlayerObject::resetState()
+func 002FD10C void PlayerMgr::finishRoomChangeEvent()
+func 005191F4 void MenuMgr::initialize()
+func 0051AA64 static void MenuMgr::createInstance(sead::Heap* heap)
+func 0051B2D8 void MenuMgr::closeSharedWindows()
+func 0051C54C void MenuMgr::leavePause()
+func 0051C60C static void MenuMgr::unloadLayouts()
+func 0051C84C void MenuMgr::loadSaveData(const void* data)
+func 0051B888 void MenuMgr::showMiniGameText(s32 kind)
+func 0044F2BC void MiniGameText::show(s32 kind)
+func 00320CF8 void MenuSaveData::resetItemOrder()
+func 0043E0AC void MainSystemBase::exitStage()
+func 0014D6CC void ShadowLinkMenu::exitStage()
+func 004C7A54 void DemoModel::update()
+func 001FF08C void DemoModel::updateMaterialAnim()
+func 001FF174 void DemoModel::updateBaseAnim()
+func 004F076C void DemoActor::updateFade()
+func 004F1310 void DemoActor::update()
+func 004F1164 void DemoActor::updateAfterImage(const sead::Vector3f& position, const sead::Vector3f& direction)
+func 0053085C sead::Matrix34f* DemoActor::getNodeMatrix(s32 node)
+func 004B201C DemoActor* DemoMgr::getActor(s32 index)
+func 00582DA4 sead::Matrix34f* DemoMgr::getActorNodeMatrix(s32 index, s32 node)
+func 00582C90 f32 DemoMgr::getActorFade(s32 index)
+func 001FF628 void DemoPainting::update()
+func 004B76D4 void DemoFogFade::update()
+func 004F1D20 void DemoLightFade::update(s32 slot)
+func 004F1FB4 DemoLightFade::DemoLightFade()
+func 004B0CD8 bool DemoScreenFade::update(sead::Color4f* color)
+func 0049ED20 void sead::Color4u8::setLerp(const sead::Color4u8& a, const sead::Color4u8& b, f32 ratio)
+func 004B08FC void DemoMgr::calcPlaying()
+func 004B1ADC void DemoMgr::start()
+func 004B7810 void DemoMgr::runCommands()
+func 0058D840 bool MenuMgr::isMessageDone()
+func 0058E0A8 bool MenuMgr::isDemoAButtonHidden()
+func 004F19B0 static void DemoLightFade::start(DemoLightFade* fades, const DemoLightParam* param, s32 slot, s32 frameNum)
+func 004F2084 static void DemoLightFade::updateAll(DemoLightFade* fades)
+func 0043DAF0 void MainSystemBase::closeWarpMap()
+func 0043D33C void MainSystemBase::closeForGetItem()
+func 0051AD24 void MenuMgr::closeForGetItem()
+func 005737F8 bool MainSystemBase::isItemMenuOpen()
+func 0058DB74 bool MenuMgr::isItemMenuOpen()
+func 004493C4 void FieldMap::skipWarpAnimations()
+func 003C02E0 void loadMadeUpEntry(ShadowLinkEntry* entry, s32 index)
+func 003C0408 void makeUpPacket(ShadowLinkPacket* packet, s32 maxReward)
+func 003C04F8 void makeUpRandomPacket(ShadowLinkPacket* packet, bool allowsAll)
+func 00324AC4 void ActorShapeTable::load(ByamlIter* iter)
+func 0043377C s32 getReactionDamageIndex(const sead::SafeString& name)
+func 00434AB8 s32 getReactionDamageAttrIndex(const sead::SafeString& name)
+func 00433944 s32 getReactionWeaponIndex(const sead::SafeString& name)
+func 004349EC s32 getReactionGroupIndex(const sead::SafeString& name)
+func 00433B08 void getReactionWeaponName(sead::SafeString* name, s32 index)
+func 00434C3C void getReactionGroupName(sead::SafeString* name, s32 index)
+func 00436758 s32 getActorExtraNameIndex(const sead::SafeString& name)
+func 00436824 void getActorExtraName(sead::SafeString* name, s32 index)
+func 00560EB0 bool ByamlIter::tryGetBoolByKey(bool* value, const char* key)
+func 00560F64 bool ByamlIter::tryGetFloatByKey(f32* value, const char* key)
+func 00393508 void ActorGeneralParam::load(ByamlIter* iter)
+func 00547904 bool ActorParam::usesSmallHeap(s32 actorId)
+func 00547AE8 bool ActorParam::isMass()
+func 004C4870 void removeActor(ActorBase* actor, s32 room)
+func 00325004 void ActorShapeTable::loadFromArchive(S_00325004* archive)
+func 005237F8 s32 MiniGameMgr::getTime()
+func 00523800 s32 MiniGameMgr::getTimeLeft()
+func 005238E4 s32 MiniGameMgr::getTreasureItem(s32 index)
+func 00523958 f32 MiniGameMgr::getProgress()
+func 00523AD0 s32 MiniGameMgr::getGiriGiriSecondsOver()
+func 004EC4FC void SoundMgr::playLocationBgm(s32 fadeFrames, bool kind)
+func 00561060 bool ByamlIter::tryGetBoolByIndex(bool* value, s32 index)
+func 004A0038 static sead::Heap* sead::UnitHeap::tryCreate(u32 unitSize, u32 unitNum, const sead::SafeString& name, s32 alignment, sead::Heap* parent, bool isLockEnabled)
+func 004A107C static sead::Heap* sead::FrameHeap::tryCreate(u32 size, const sead::SafeString& name, sead::Heap* parent, s8 direction, bool isLockEnabled)
+func 00407EF8 void nw::snd::SoundPlayer::setFxSend(s32 bus, f32 send)
+func 0029536C void BgmMgr::resetFilters()
+func 004C3E44 bool SaveMgr::save(s32 a1)
+func 0058DEA4 bool MenuMgr::isRaceGoalShown()
+func 0043DBCC void MainSystemBase::hideRaceGoal()
+func 0051BAEC void MenuMgr::hideRaceGoal()
+func 0058D9B4 bool MenuMgr::isStadiumClosed()
+func 0051A324 void MenuMgr::openStadium()
+func 0051BE80 void MenuMgr::showStadiumResult()
+func 0046CD30 void Stadium::showResult()
+func 004816B4 void DigitalTimer::updateText()
+func 0051C32C void MenuMgr::updateDigitalTimer()
+func 00480484 void AnalogTimer::showTimeUp()
+func 0051C2C4 void MenuMgr::showAnalogTimerTimeUp()
+func 0051C048 void MenuMgr::closeAnalogTimer()
+func 0051BE54 void MenuMgr::openAnalogTimer()
+func 00481810 void DigitalTimer::open(bool countsUp)
+func 004C76D4 void ShadowLinkMgr::startReceiveTimer()
+func 004918CC void scaleMatrix(sead::Matrix34f* matrix, f32 x, f32 y, f32 z)
+func 002E2EDC ShadowLinkPacket::ShadowLinkPacket()
+func 002E01AC s32 getActorModelNum(s32 actorId)
+func 00296B84 void SoundMgr::stopBgm(const sead::SafeString& name, s32 fadeFrames)
+func 00296B8C void BgmMgr::stop(const sead::SafeString& name, s32 fadeFrames)
+func 00540848 bool SoundMgr::isBgmPlayingOrPrepared(const sead::SafeString& name)
+func 00540850 bool BgmMgr::isPlayingOrPrepared(const sead::SafeString& name)
+func 00258ED4 void Bgm::setSurroundPan(f32 pan)
+func 00259118 void Bgm::resetSurroundPan()
+func 001DD354 void PlayerObject::onStageSwitch()
+func 00130134 void WorldRenderer::resetActorLightSets()
+func 004CF51C void ActorModel::resetLightSet()
+func 00538F00 bool EnvSoundMgr::isBgmOfLocation(const sead::SafeString& name)
+func 001E1EDC C_006C7C18* GameResourceMgr::load(ModelLoadArg* arg)
+func 004EBFFC void SoundMgr::setStageSoundVolume(s32 frames, f32 volume)
+func 00588268 bool SoundMgr::isReadingRiddle()
+func 00258F24 void Bgm::resume(s32 fadeFrames)
+func 002972C0 void BgmMgr::resumeAll(s32 fadeFrames)
+func 0058DDB0 bool MenuMgr::hidesMainGameScene()
+func 0053819C bool EnvSoundMgr::wasInDemoStage()
+func 00538274 bool EnvSoundMgr::wasIndoors()
+func 00538FEC bool EnvSoundMgr::keepsBgm()
+func 00537F54 bool EnvSoundMgr::keepsBgmAt(StageLocation* location)
+func 0025A654 void EnvSoundMgr::clearKeptCourses()
+func 0025AA50 void EnvSoundMgr::onStageStart(bool isStageSwitch)
+func 002599A4 void EnvSoundMgr::updateLocation(bool isStageSwitch)
+func 0029669C void BgmMgr::startAfterBattleRoom()
+func 001E1228 S_00325004* GameResourceMgr::loadArchive(sead::ResourceLoadArg* arg, sead::Heap* workHeap)
+func 001E1A88 S_001E06AC* GameResourceMgr::loadStageArchive(sead::ResourceLoadArg* arg, s32 a2)
+func 0048B8B8 void sead::ResourceMgr::registerFactory(sead::IDisposer* factory, const sead::SafeString& extension)
+func 002DFFC0 ActorParam::ActorParam()
+func 00434E18 void CollisionTriangle::set(sead::Vector3f* corners, sead::Vector3f* normal)
+func 004867F8 bool ShopTutorial::setItem(s32 kind)
+func 00488C14 bool RentalShopTutorial::setItem(s32 kind)
+func 0025B7B0 void SoundHandle::setStartDelay(s32 frames)
+func 001DFF84 void SndObj::setStartDelay(s32 frames)
+func 004EB350 void SoundMgr::setEnvFrontBypass(bool isBypassed)
+func 0025B74C void SoundHandle::setFrontBypass(bool isBypassed)
+func 001DF950 void SndObj::setFrontBypass(bool isBypassed)
+func 0043BC3C void S_0043BC3C::setCourse(Course course)
+var 0070D858 MiniGameMgr* sMiniGameMgr
+var 0070D85C sead::IDisposer* sMiniGameMgrDisposer
+var 0070D860 const char* sGiriGiriBgmName
+var 0070D864 const char* sRaceBgmName
+var 0070D868 s32 sGiriGiriExtraTime
+var 0070D86C s32 sGiriGiriTime
+var 0070D870 s32 sGiriGiriUraTime
+var 0070BC78 sead::SafeString sSceneEnvFollowKey
+var 0070BC80 sead::SafeString sSceneEnvDarkKey
+var 0070BC88 sead::SafeString sSceneEnvDarkBackgroundKey
+var 0070BC90 sead::SafeString sSceneEnvDarkLightKey
+var 0070BC98 sead::SafeString sSceneEnvColorSetKey
+var 0070BCA0 sead::SafeString sSceneEnvAmbientKey
+var 0070BCA8 sead::SafeString sSceneEnvSwitchKey
+var 0070BCB0 sead::SafeString sSceneEnvFilterKey
+var 0070BCB8 sead::SafeString sSceneEnvNoFilterKey
+var 0070BCC0 sead::SafeString sSceneEnvFilterColorKey
+var 0070BCC8 sead::SafeString sSceneEnvEffectLightKey
+var 0079DFAC sead::Color4f sBlack
+var 00706CC8 ActorCircleMgr* sActorCircleMgr
+var 00706CCC sead::IDisposer* sActorCircleMgrDisposer
+var 00708974 CameraLimitAreaMgr* sCameraLimitAreaMgr
+var 00708978 sead::IDisposer* sCameraLimitAreaMgrDisposer
+var 0070ADB0 EnemyMgr* sEnemyMgr
+var 0070ADB4 sead::IDisposer* sEnemyMgrDisposer
+var 00708A54 sead::IDisposer* sSceneCameraParamMgrDisposer
+var 0070899C sead::IDisposer* sCameraMgrDisposer
+var 0070C8E4 sead::IDisposer* sMapMgrDisposer
+var 00709D2C sead::IDisposer* sCollisionMgrDisposer
+var 00709C78 WallTracerWork* sWallTracerWork
+var 00733E3C s32 sIndexTable[256]
+var 00711F58 const char* sBgmFieldDarkName
+var 00711F5C const char* sBgmFieldDarkIntroName
+var 00711F60 const char* sBgmFieldDarkFinalName
+var 00711F64 const char* sBgmCrossBattleName
+var 00711F68 const char* sBgmBossClearName
+var 00711F6C const char* sBgmStaffCreditName
+var 00709F34 sead::IDisposer* sShadowLinkMgrDisposer
+var 00711014 sead::IDisposer* sPlayerObjectMgrDisposer
+var 007142CC sead::IDisposer* sMenuMgrDisposer
+var 00694940 ShadowLinkEntry sMadeUpEntries[20]
+var 00709EB0 sead::SafeString sMadeUpPlayerNamePrefix
+var 00709EA8 sead::SafeString sMadeUpMessageFile
+var 00709EB8 sead::SafeString sMadeUpUserNameLabel
+var 00708A68 SceneCameraParam sDefaultCameraParam
+var 00709D34 sead::IDisposer* sKclResourceFactory
+var 007348EC CollisionTriangle sPlaneTriangles[2]
+var 007349BC CollisionTriangle sBoxTriangles[12]
+var 0073483C f32 sPlaneCorners[18]
+var 00734E9C sead::Vector3f sBoxCorners[8]
+var 00734EFC sead::Vector3f sBoxNormals[12]
+var 006947A4 u16 sBoxCornerIndices[36]
+var 00734884 s32 sShapeTriangles[26]
+var 00694F64 s32 sDemoStateFunctions[4]
+local 004EA1E4 bgmName=ba4 mayChange=b,0.4.r9 wasStopped=b,0.5.r10 isDemo=b,0.6.F0 fadeOutFrames=b,0.7.r7 resetsMusic=b,0.8.r11 onlyPrepares=b,0.9.r8 frames=b58 keepsBgm=27,0.1.r0 wasIndoors=31,0.3.r0 playsBossClear=51,1.0.r0 stopsForStage=7d,0.0.r0 stopsForStage2=b4,0.0.r0 playsIntro=13b,0.3.r0 isDarkIntro=119,0.18.r0 isPlayerReturning=e4,0.3.r0 fadeInFrames=161,1.0.r5 fadeInFrames2=178,1.0.r5 stopFrames=80,0.2.r1
+local 003C02E0 message=b30 label=b68 playerName=0,0.0.r4 userName=0,0.4.r5
+local 003C0408 entry=b60 best=0,0.17.r8 smallestDifference=0,0.23.r7 index=0,0.25.r4 difference=21,0.6.r0
+local 003C04F8 entry=b58 index=0,0.7.r1
+local 0016AF1C name=15,0.5000.r0 sceneName=f,1.0.r0 crossResource=1f,0.11.r6 i=49,1.2.r0
+local 0016B6F4 slots=b38 zero=10,0.6.r7 end=37,0.0.r2 index=43,1.0.r0
+local 00171670 seconds=4,0.7.r3 minutes=4,0.15.r2 hundredths=4,0.17.s0 roundedHundredths=20,1.0.r1 shownHundredths=21,0.1.r1
+local 001E3704 first=24,1.1.r0 counter=2d,1.0.r5 shownNum=40,0.1.F0 wantsToShow=4b,0.5.r0 newFlags=6f,1.0.r1 idleCounter=4b,0.1.r6 shownNum2=21,0.0.r1 idleNum=47,0.0.r7
+local 002E1BC4 iter=b20 index=18,0.0.r6 hasHeightFixed=18,0.5.F0 index2=1f,0.2.r4 hasAngleFixed=25,0.1.F0 isFound=0,0.8.r0 stereoIndex=28,0.0.r2 angleIndex=1f,0.1.r2
+local 004F2084 color=b20 frameNum=11,0.1.r2 frame=11,0.2.r1 ratio=17,0.1.s0 transition=3d,1.0.r2 slot=45,0.1.r3 lightSet=48,0.1.r3
+local 0016C710 slotIndex=f,0.2.r2 lightSet=3c,1.1.r0 slot=45,0.0.F0 end=50,0.1.r8 start=50,0.4.r1 index=55,1.0.r0 index2=68,1.2.r0 zero=77,0.2.r8 transitionIndex=94,0.1.r5
+local 001718C8 record=1d,1.1.r1 isRaceBgm=32,0.5.r0 isGoalSound=45,0.7.r0 isRaceBgm2=50,0.12.r0 isRaceBgm3=71,0.5.r0 isGoalShown=82,0.3.r0
+local 001B7380 frames=0,0.3.r11 slotIndex=0,0.4.r7 slot=b,0.0.r8
+local 001E5884 remainingSize=10,0.1.r1 count=10,0.2.r2 isSameSerial=b20 nextSerial=4c,0.1.r0 index=8,0.3.F1
+local 001E8E70 work=0,0.2.r0 nodes=2f,0.6.r0 offset=39,0.1.r1 bodyNodes=4b,0.6.r0 bodyOffset=55,0.1.r1
+local 00260E30 circle=a,1.1.r0 activeNum=13,0.2.F0 index=13,0.2.F1 endedCircle=18,1.0.r2 end=25,0.0.r2 freedIndex=28,1.0.r0 framesLeft=46,0.1.r2 waitingCircle=43,1.1.r1 startedCircle=4d,1.1.r1
+local 002715F8 env=6,0.0.r5 root=b28 entries=b30 entry=b38 value=b20
+local 0027170C zero=0,0.9.r7 index=0,0.10.r2 switchName=b70 switchNameBuffer=b64 scope=5a,0.0.F0 fogOffset=6d,0.2.r7 isLoaded=84,0.0.r0
+local 00293F60 playerMgr=6d,0.0.r5 playerMgr2=6d,0.3.r0 bgm0=e,0.2.r0 end=e,0.4.r2 isBattleRoom=1d,0.1.r8 end2=21,0.3.r6 isReadingRiddle=55,0.1.r0 isScaled=79,0.0.r0 newFlags=bd,0.3.r0 end3=9f,0.3.r7 isStillScaled=10f,0.4.k-56 isBattleRoomPlaying=105,0.2.r0 framesLeft=10b,0.1.r0
+local 00324AC4 general=b68 shapeNum=1c,0.0.r8 shape=27,0.1.r5 shadowNum=58,0.3.r8 shadow=67,0.2.r5 hitAttrNum=bd,0.0.r9 hitAttrIndex=bd,0.1.r6 damageName=de,0.0.r1 damageAttrName=fe,0.0.r1 weaponName=10b,0.0.r1 groupName=118,0.0.r1 releaseName=12c,0.0.r1 weapon=132,0.0.r4 damage=b30 damage2=133,0.14.r1 damages=133,0.13.r0
+local 003280C4 courseParams=0,0.5.r2 param=a,1.0.r1
+local 003281AC path=b70 arg=b3c root=b30 params=91,0.3.r8 nodes=91,0.9.r0 offset=a3,1.0.r1 nodesLeft=a3,1.1.r3 stageName=b7,0.10.r9 param=c4,1.0.r6 paramNum=d5,0.1.r1
+local 00435920 entry=a,0.0.r6 cornerOffset=27,0.0.r2 corners=b64 shape=0,0.0.r5 triangle=6f,0.1.r4 boxTriangle=1a,0.12.r4
+local 004ACE20 path=bd0 arg=b9c entry=b50 name=b5c values=b58 value=bd8 frame=43,0.1.s16 y=43,0.2.s18 key=b88 icon=d3,1.0.r0 length=6e,0.27.r7 name1=ae,0.11.r10 name2=ae,0.15.r1 iter=b48 iconX=43,0.2.s17
+local 004ADB44 offset=36,0.2.r0
+local 004AD9E8 isChanged=2,0.5.r5 mask=10,0.7.r2 wasOn=10,0.8.r0
+local 004B7810 next=c,1.1.r0 next2=26,1.1.r0 isPauseChanged=0,0.4.r1 command=17,0.3.r0 isMessageDone=56,0.1.r0
+local 004C4884 isMass=18,0.1.r0 usesSmallHeap=46,0.2.r0 previousHeap=61,0.17.r7 actor=0,0.9.r9 newActor=61,0.27.r0
+local 004C4AF4 previousHeap=28,1.0.r7 previousHeap2=2d,0.17.r1 actor=11,0.4.r4
+local 004C4C80 id=0,0.6.r6 end=0,0.9.r8 next=0,0.11.r4
+local 004C5080 end=0,0.4.r8 actor=0,0.6.r4 next=0,0.9.r6
+local 004C5100 holdsRequests=0,0.5.r4 createsMass=0,0.6.r7 isRightKind=1b,0.4.r0 actorMode=24,0.0.r0 requestIndex=123,0.3.r0 requestsLeft=d4,0.2.k-84 createdNum=d4,0.5.k-64 count=da,0.4.k-68 index=43,0.4.r0 isMass=49,0.5.r0 massIndex=52,0.4.r0 removedIndex=6d,0.1.r6 toIndex=79,0.2.r0 fromIndex=79,0.3.r1 nextCount=da,0.3.F1 limit=e9,1.0.r5 limitMax=eb,0.0.r0 nextStart=110,0.3.r2 newActorsEnd=142,0.5.k-76 newActor=142,0.8.r4 nextNewActor=142,0.10.r10 previousHeap=160,1.0.r7 previousHeap2=166,0.17.r1 newActorId=166,0.2.r1 id=18c,0.4.r6 actorsEnd=18c,0.7.r7 end=1bb,0.5.r8 activeActor=1bb,0.7.r4 nextActor=1bb,0.10.r5 result=1cc,0.1.r10 isCalculated=1cc,0.4.r0
+local 004C6DD0 madeUpPackets=b588 madeUpBuffer=b578 freeRooms=b798 packets=b5,0.1.r11 maxReward=75,0.1.r4 madeUpIndex=a0,0.0.r0 madeUpPacket=ab,0.2.r0 freeEntryNum=bb,0.10.r0 entryIndex=bb,0.13.r12 entry=c8,0.0.r3 packetNum=d9,0.5.r9 linkNum=e5,0.0.r0 roomIndex=e8,0.6.r0 room=e8,0.3.r14 freeEntry=154,0.1.r4 packetIndex=154,0.3.r2 newNum=18e,0.2.r0 isSaved=194,0.3.r0 newState=1cd,1.0.r0 isIdle=1bd,0.1.r0 isSaveStarted=1cf,0.4.r0 isSaveStarted2=1da,0.3.r0
+local 004CDBEC isDone=7,0.4.F0 receiver=18,0.2.r0 hasEvent=2c,1.0.r4 hasEvent2=47,1.0.r0
+local 004EE6C8 classId=b20 arg=ba0
+local 004EF2E4 work=b60 distance=2c,1.0.s0
+local 004EF7EC wasRunning=12,1.0.r0 otherIndex=13,0.9.r0 otherHeap=13,0.7.r1 heap0=1f,0.1.r0 heaps=1f,0.6.r0 stageHeap=29,0.1.r1 prevHeap2=62,0.39.r1
+local 004F1310 matrix=ba8 axis=b78 direction=b6c directionAngle=b60 rotation=b5c quat=b38 angle=65,0.2.r0 wavePhase=8b,0.17.r0 tilt=8b,0.40.r5 directionX=3e,0.9.s1 transMatrix=1d,1.0.r1 nodeMatrix=102,0.5.r0 soundMatrix=128,0.5.r0 follower=fa,0.4.r1 hasSounds=123,0.0.r0
+local 0051C63C hasItem=62,0.2.r0 hasItem2=41,0.1.r0 heldKind=69,1.1.r1
+local 0051C84C item=12,0.0.r1 place=d,0.0.r0
+local 0051C900 isWipeClosed=39,1.0.r1 newFlags=93,0.1.r1
+local 001E0AF4 side=0,0.3.r5 otherSide=0,0.5.r7 resourceNum=c,0.1.r0 resources=c,0.2.r5 resource=11,1.1.r0 side2=1b,0.3.r0 heap=23,0.0.r0
+local 004AD81C animFrame=11,0.0.r0 previousFrame=11,0.2.s1 frame=11,0.4.s0 isLooping=11,0.5.F0 frameNum=11,0.8.s1 loopCount=30,0.2.r2 loopCount2=1d,0.2.r2
+local 004B76D4 color=b18 start=b14 end=b10 ratio=11,0.2.s0 frame=6,0.2.r0 frameNum=6,0.7.s1 rgba=27,0.0.r0
+local 004AD918 end=12,0.4.r12 flags=24,1.0.r2
+local 004B77C4 state=0,0.1.r1 function=4,0.1.r1 adjust=4,0.2.r2 object=4,0.4.r0
+local 00325004 fileName=b68 fileIndex=0,0.14.r0 file=13,0.5.r1 iter=b18
+local 002714A4 root=b28 entries=b30 entry=b38 value=b20
+local 001725D0 isRunning=12,0.1.r0 calc=21,0.1.r0 nextTime=1b,0.1.r1
+local 001E38D4 window=0,0.35.r0 layoutName=b30 enterFunctions=29,0.61.r0 exitFunctions=79,0.2.r0 statesLeft=6e,0.4.r3 stateNames=97,0.3.r0 nameBuffer=a9,0.6.r11 length=a9,0.10.r6 stateName=a9,0.3.r9 bufferSize=d1,0.1.r0
+local 005183CC memory=6,0.3.r0 mgr=b,1.1.r4 resources=e,0.9.r0
+local 004ED898 camera=0,0.7.r0 fissureIds=39,0.1.r2 offsetAreaIds=41,0.1.r2
+local 004CD000 memory=6,0.3.r0 disposer=c,1.0.r1 mgr=16,1.0.r0
+local 004C8C3C path=b60 arg=b2c host=0,0.40.r0
+local 00260D10 memory=2e,0.9.r0 mgr=6,0.4.r4 offset=1c,0.1.r2
+local 001E5A50 actors=d,0.1.r0 count=16,0.0.r0 index=16,0.2.r1
+local 004C78E4 icons=0,0.6.r0
+local 002E2940 swordFlags=0,0.27.r0 ganbariFlags=0,0.33.r0
+local 0016B1B8 light=b1d0 heapIndex=36,0.3.r0
+field StageMgr 98 EventReceiver mEventReceiver
+field DemoMgr 2C EventReceiver mEventReceiver

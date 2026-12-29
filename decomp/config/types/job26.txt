@@ -1,0 +1,494 @@
+class 006C8604 EnemyOmugai
+class C_006F44F4 EnemyOmugaiDelegate
+class 006C87D4 EnemyTendol
+class C_006F4554 ObjHookShotDelegate
+class 006CEBA4 EnemySoldier
+class C_006D3AD0 FlowEvent
+class C_006D3A4C BellEvent
+class C_006F47DC BellEventDelegate
+class C_006EF5E8 WindowFocusMgrDisposer
+class C_006EF5F8 LayoutTextSearcher
+class C_006D682C ArrowIcon
+class C_006EFEC0 nw::lyt::AnimTransformBasic
+class S_003FD888_ nw::lyt::AnimResource
+class S_C_006EFEC0_8 nw::lyt::ResAnimationInfo
+class S_00167E44_ nw::lyt::TextInfo
+class S_0016A4F8 ColorGroup
+class S_003FA4B8 H3dBlendWeights
+class S_003FA4B8_0 H3dBlendWeight
+class S_00690ADC_ H3dAnimFrame
+class C_006C86EC EnemyTainon
+class C_006DB6E0 EnemyTainonBase
+class S_00407538 nw::lyt::AnimPaneTree
+class S_001B6E54_ AnimShareGroup
+class S_005689B4_ nw::lyt::ResAnimationTag
+class S_005689D8 nw::lyt::ResAnimationShare
+same S_00573824 MainSystemBase
+same S_00168204 AnimLayoutTrack
+same S_001B6E54 GameLayout
+same S_0040449C GameLayout
+same S_003FDF90 nw::lyt::GroupContainer
+same S_00166C20 nw::lyt::Group
+same S_002BFF00 TouchArea
+same S_002C020C TouchArea
+same S_00167E04 nw::lyt::Pane
+same S_00690F94__ H3dAnimFrame
+same S_00567588_ H3dAnimFrame
+same S_00690ADC H3dAnimElement
+same S_00690F94 H3dAnimElement
+same S_00690F94_ H3dBoneTransform
+same S_006784F8 H3dBoneTransform
+same S_006905DC AnimBinding
+same S_0069077C AnimBinding
+same S_003FAEF8 AnimKeyCaches
+same S_003FAEF8_0 AnimKeyCache
+same S_003E1C24 sead::Quatf
+same S_003E1C24_ sead::Matrix34f
+same S_005670D8 H3dCurve
+same S_0043A1F8 WarpChoices
+same S_00407538___4 nw::lyt::ResAnimationInfo
+same S_00407538__ nw::lyt::AnimResource
+same S_00407538_ nw::lyt::Pane
+same S_00569578 nw::lyt::AnimPaneTree
+same S_00569578_ nw::lyt::Pane
+same S_001B6E54__ nw::lyt::ResourceAccessor
+same S_003FE298 nw::lyt::ResAnimationInfo
+size nw::lyt::AnimResource 10
+size AnimLayoutTrack 38
+size ColorGroup 8
+size H3dAnimFrame 8
+size H3dBlendWeight C
+size nw::lyt::AnimPaneTree 48
+size AnimShareGroup 24
+file C_006C8604 Actor/Enemy/EnemyOmugai
+file F_00163524 Actor/Enemy/EnemyOmugaiStates
+file C_006C87D4 Actor/Enemy/EnemyTendol
+file F_00164B08 Actor/Enemy/EnemyTendolStates
+file F_00163768 Actor/Enemy/EnemyOmugaiShellOff
+file F_001639AC Actor/Enemy/EnemyOmugaiFly
+file F_00163DB0 Actor/Enemy/EnemyOmugaiReaction
+file ObjHookShot Actor/Object/ObjHookShot
+file C_006D3AD0 Event/FlowEvent
+file C_006D3A4C Event/BellEvent
+file F_00165E20 Event/BellEventEnd
+file C_006EF5E8 Layout/WindowFocusMgrDisposer
+file F_0016656C Layout/WindowFocusMgrWindows
+file F_00166C00 Layout/AnimLayoutAddTrack
+file F_001673D0 Layout/AnimLayoutLoad
+file C_006EF5F8 Layout/LayoutTextSearcher
+file F_00168100 Layout/AnimLayoutCreatePart
+file F_00168204 Layout/AnimLayoutTrack
+file C_006D682C Layout/ArrowIcon
+file ObjPotMagic Actor/Object/ObjPotMagic
+file F_00169688 Gfx/AnimatorLoadResource
+file F_00169A28 Gfx/AnimBindingSlot
+file F_0016A4F8 Gfx/ColorGroup
+file C_006C86EC Actor/Enemy/EnemyTainon
+note EnemyOmugai Flies in a shell and hides in it. The hookshot pulls it out; it then walks back to its shell and puts it on again.
+note EnemyOmugai.mCaughtHookShotId The hookshot that hit it and pulls it out of its shell.
+note EnemyOmugai.mHookShotWaitTimer Frames until a hookshot can hit it again.
+note 00163DD4 Looks for its shell, or the player if there is none. True if it was near enough to put the shell on.
+note 001635F8 Puts it on the ground, or a little above the water, within the range up and down.
+note 0028AEF8 Gives back the id of the shell, or 0.
+note EnemyTendol Rises when the player comes near, circles above the place the camera looks at and dives at the player.
+note EnemyTendol.mLandingSpeed How fast it fell when it reached the ground; the last animation of the attack slows it down from there.
+note 00164B08 Moves the target on along an ellipse around the point the camera looks at.
+note 00164FFC The player's own movement is added so that it keeps up, except while the player dashes.
+note ObjHookShot The hook of the hookshot and its chain, shot by the player or by a Shadow Link.
+note ObjHookShot.mHitReaction What the flags of the thing that was hit say: 1 pulls the player there, 2 bounces off, 0 leaves it to the material.
+note ObjHookShot.mItemShape A second shape below the tip that picks up items lying lower; only four dungeons have it.
+note ObjHookShot.mStickDistance How far the player still has to be pulled after reaching the end of the chain.
+note ObjHookShot.mShadowLinkId The Shadow Link who shot it, or 0 for the player.
+note ObjHookShot.mHookedSwitch The switch that is being pulled.
+note 0018CB70 Hides the chain and jumps to the one who shot it.
+note 0018D524 Puts the shapes one after the other between the last and the new position of the tip.
+note 0018DC1C Looks for walls between the shapes of the chain and sticks to them, bounces off or pulls a switch.
+note 0018E070 Items are taken only while the hook flies out.
+note 001B0744 Walks on for half a second, then stands and turns to the player, and gives up in the end.
+note FlowEvent An event that plays a flowchart and ends with it.
+note BellEvent The bell: choosing a place on the map, being picked up by the witch on the broom, flying off, and arriving.
+note FlowEvent.mStartLabel The flowchart to play.
+note BellEvent.mIsDeparture The next start opens the map; otherwise it is the arrival at the chosen place.
+note BellEvent.mHasMissed The bell was rung where it does nothing.
+note BellEvent.mHasFoundTelephone The weather vane near the player goes on moving during the arrival.
+note 00166620 If it was the last one, the touch areas of the next one are reset.
+note 0016656C The window added last gets the touches and buttons.
+note ArrowIcon The arrow below a text that says that it goes on; touching it closes it.
+note LayoutTextSearcher Finds the text of a text box in the game's message files while its layout is being made.
+note AnimLayoutTrack.mShareGroup If several panes share the animation, the one that stands for all of them.
+note 001677CC Loads the picture of the chosen language if the pane's user data says "Localize".
+note TouchArea.mButtons Count only while the area is selected.
+note TouchArea.mShortcutButtons Count always.
+note ObjPotMagic The witch's pot; its brew stops moving once an event flag is set.
+note H3dBlendWeights How much of the scale, rotation and translation of each bone the blended animations have given so far.
+note H3dAnimFrame Where an animation is to be evaluated, and the caches that make it faster.
+note 001696F8 Does nothing if the same animations are playing already; tells whether they were started.
+note 006784F8 A bone that blended to no rotation at all gets the identity.
+note EnemyTainon Has nothing of its own; everything is in its base class.
+note EnemySoldier The soldiers of both worlds with sword, spear or dagger, and the Moriblins.
+note 001AFCB4 The shield flies to the one who pulled it off with the hookshot.
+note EnemySoldier.mLostFrames For how long the soldier has not seen the player during a charge.
+note nw::lyt::AnimPaneTree What an animation does with one pane, so that other panes can be moved the same way.
+note AnimShareGroup The panes of an animation that several groups of panes share.
+note 00492078 Keeps the translation of matrix.
+note 005416A0 Returns 2 if the next place is only loaded ahead, 1 if the change was requested.
+note TalkEvent.mTalker Whom the player talks to.
+field EnemyOmugaiDelegate 4 EnemyOmugai* mOwner
+field EnemyOmugaiDelegate 8 s32 mFunction[2]
+field EnemyOmugai 8E0 EnemyOmugaiDelegate mOwnHitDelegate
+field EnemyOmugai 8F0 HitAttr* mShellHitAttr
+field EnemyOmugai 8F4 HitAttr* mBareHitAttr
+field EnemyOmugai 8F8 s32 mShellId
+field EnemyOmugai 8FC s32 mCaughtHookShotId
+field EnemyOmugai 900 s32 mShellJoint
+field EnemyOmugai 904 s32 mTargetAngle
+field EnemyOmugai 908 Timer mTimer
+field EnemyOmugai 914 Timer mHookShotWaitTimer
+field EnemyOmugai 920 bool mHasShell
+field EnemyOmugai 921 bool mHitWall
+field ObjOmugaiShell 5D6 bool mIsOwnerDead
+field EnemyTendol 8E0 sead::Vector3f mTargetPosition
+field EnemyTendol 8EC s32 mCircleAngle
+field EnemyTendol 8F0 s32 mRollAngle
+field EnemyTendol 8FC f32 mLandingSpeed
+field EnemyTendol 900 f32 mFollowRate
+field EnemyTendol 904 Timer mTimer
+field EnemyTendol 910 bool mIsPlayerNear
+field ObjHookShotDelegate 4 ObjHookShot* mOwner
+field ObjHookShotDelegate 8 s32 mFunction[2]
+field ObjHookShot 40C ObjHookShotDelegate mSweepDelegate
+field ObjHookShot 41C ObjHookShotDelegate mLineDelegate
+field ObjHookShot 42C CollisionShape** mChainShapes
+field ObjHookShot 430 Collider* mChainColliders
+field ObjHookShot 434 CollisionShape* mItemShape
+field ObjHookShot 438 Collider mItemCollider
+field ObjHookShot 4CC sead::Vector3f mTipPosition
+field ObjHookShot 4D8 sead::Vector3f mPrevTipPosition
+field ObjHookShot 4E4 u8 mHitMaterial
+field ObjHookShot 4E8 s32 mHitActorId
+field ObjHookShot 4EC sead::Vector3f mStartOffset
+field ObjHookShot 4F8 f32 mPushBackDistance
+field ObjHookShot 4FC C_006D20A0* mHookedSwitch
+field ObjHookShot 500 sead::Vector3f mHitPosition
+field ObjHookShot 50C sead::Vector3f mSwitchOffset
+field ObjHookShot 518 s32 mSwitchFrames
+field ObjHookShot 51C f32 mStickDistance
+field ObjHookShot 520 s32 mHookedEnemyId
+field ObjHookShot 524 s32 mHookedFrames
+field ObjHookShot 528 ActorModel* mHookModel
+field ObjHookShot 52C ActorModel** mChainModels
+field ObjHookShot 530 Shadow* mHookShadow
+field ObjHookShot 534 Shadow** mChainShadows
+field ObjHookShot 538 ObjHookShotDelegate mHitDelegate
+field ObjHookShot 548 ObjHookShotDelegate mItemDelegate
+field ObjHookShot 558 u8 mHitCode
+field ObjHookShot 559 u8 mHitReaction
+field ObjHookShot 55A u16 mReleaseFrames
+field ObjHookShot 55C bool mHasSweepContact
+field ObjHookShot 55D bool mIsReturning
+field ObjHookShot 55E bool mIsLv2
+field ObjHookShot 55F bool mHasHitWall
+field ObjHookShot 560 bool mWasInLava
+field ObjHookShot 561 bool mIsInLava
+field ObjHookShot 562 bool mIsShadowLink
+field ObjHookShot 563 bool mIsMaxLength
+field ObjHookShot 564 sead::Vector3f mLavaNormal
+field ObjHookShot 570 sead::Vector3f mLavaPosition
+field ObjHookShot 57C s32 mShadowLinkId
+field FlowEvent 12C s32 mWaitFrames
+field FlowEvent 130 bool mIsStateDone
+field FlowEvent 131 bool mBlocksMenu
+field FlowEvent 138 sead::FixedSafeString<64> mStartLabel
+field BellEventDelegate 4 BellEvent* mOwner
+field BellEventDelegate 8 s32 mFunction[2]
+field BellEvent 108 C_006E861C mFlowPlayer
+field BellEvent 250 StateMachine<BellEvent> mStateMachine
+field BellEvent 274 bool mIsDeparture
+field BellEvent 275 bool mHasMissed
+field BellEvent 276 bool mHasFoundTelephone
+field BellEvent 278 s32 mMapleId
+field BellEvent 27C BellEventDelegate mFlowDelegate
+field TalkEvent 184 C_006DF7B4 mFlowPlayer
+field TalkEvent 2E0 Talker* mTalker
+field nw::lyt::ResAnimationInfo 8 u16 mFrameNum
+field nw::lyt::ResAnimationInfo A bool mIsLoop
+field nw::lyt::TextInfo 0 const char* mText
+field nw::lyt::TextInfo 8 s32 mBufferLength
+field nw::lyt::AnimResource 0 nw::ut::BinaryFileHeader* mFile
+field AnimLayout 0 GameLayout* mLayout
+field AnimLayout 14 sead::ListImpl mShareGroups
+field AnimLayout 20 s32 mShareGroupsOffset
+field AnimLayoutTrack 0 nw::lyt::AnimResource mResource
+field AnimLayoutTrack 10 C_006EFEC0* mTransform
+field AnimLayoutTrack 2C AnimShareGroup* mShareGroup
+field ArrowIcon 38 LayoutAnim mLoopAnim
+field TouchArea 8 s32 mTouchFrames
+field TouchArea C s32 mButtons
+field TouchArea 10 s32 mShortcutButtons
+field ObjPotMagic 430 ModelResource* mModelResource
+field ObjPotMagic 434 ActorModel* mModel
+field ObjPotMagic 438 Animator* mAnimator
+field ObjPotMagic 43C CollisionShape* mShape
+field ObjPotMagic 440 CollisionBody* mBody
+field ObjPotMagic 444 bool mHasMixStopped
+field ColorGroup 0 s32 mNum
+field ColorGroup 4 void* mColors
+field H3dAnimFrame 0 f32 mFrame
+field H3dAnimFrame 4 AnimKeyCache* mCaches
+field H3dBlendWeights 0 H3dBlendWeight* mWeights
+field H3dBlendWeights 4 s32 mValueNum
+field H3dBlendWeight 0 f32 mScale
+field H3dBlendWeight 4 f32 mRotation
+field H3dBlendWeight 8 f32 mTranslation
+field ActorModel 34 H3dBlendWeights mBlendWeights
+field EnemySoldier A14 HitInfo* mShieldHit
+field EnemySoldier A1C s32 mLostFrames
+field EnemySoldier A24 s32 mShieldHitKind
+field EnemySoldier A33 bool mIsShieldHit
+field EnemySoldier A34 bool mHasShield
+field nw::lyt::AnimResource 4 nw::lyt::ResAnimationInfo* mInfo
+field nw::lyt::AnimResource 8 nw::lyt::ResAnimationTag* mTag
+field nw::lyt::AnimResource C nw::lyt::ResAnimationShare* mShare
+field nw::lyt::ResAnimationInfo E u16 mContentNum
+field nw::lyt::ResAnimationInfo 10 s32 mContentsOffset
+field nw::lyt::ResAnimationTag A u16 mGroupNum
+field nw::lyt::ResAnimationTag 10 s32 mGroupsOffset
+field nw::lyt::ResAnimationShare 8 s32 mInfosOffset
+field nw::lyt::ResAnimationShare C u16 mInfoNum
+field nw::lyt::AnimPaneTree 0 nw::lyt::AnimResource mResource
+field nw::lyt::AnimPaneTree 10 void* mPaneContent
+field nw::lyt::AnimPaneTree 14 void* mMaterialContents[9]
+field nw::lyt::AnimPaneTree 38 u16 mLinkNum
+field nw::lyt::AnimPaneTree 3A u8 mMaterialNum
+field nw::lyt::AnimPaneTree 44 nw::lyt::Pane* mPane
+field AnimShareGroup 0 sead::ListNode mNode
+field AnimShareGroup 8 nw::lyt::AnimResource mResource
+field AnimShareGroup 18 sead::PtrArrayImpl mPaneTrees
+field nw::lyt::AnimTransformBasic 10 f32 mFrame
+field nw::lyt::AnimTransformBasic 14 bool mIsEnabled
+field nw::lyt::AnimTransformBasic 1C void* mLinks
+field nw::lyt::AnimTransformBasic 20 u16 mLinkNum
+field nw::lyt::AnimTransformBasic 22 u16 mLinkNumMax
+field nw::lyt::ResAnimationInfo C u16 mTextureNum
+field nw::lyt::AnimTransformBasic C nw::lyt::ResAnimationInfo* mResource
+field nw::lyt::AnimTransformBasic 18 void** mTextures
+slot ObjHookShot 4C bool onSweepContact(ContactInfo* contact)
+slot ObjHookShot 50 bool filterLineContact(ContactInfo* contact)
+slot FlowEvent 40 FlowPlayer* getFlowPlayer()
+slot FlowEvent 44 void startAreaChange()
+slot LayoutTextSearcher 08 void searchText(nw::lyt::TextInfo* out, const char* label, s32 a3, GameTextBox* textBox, GameLayout* layout)
+slot nw::lyt::AnimTransformBasic 10 void setEnabled(bool isEnabled)
+slot nw::lyt::AnimTransformBasic 20 void setResource(nw::lyt::ResAnimationInfo* info, nw::lyt::ResourceAccessor* accessor)
+slot nw::lyt::AnimTransformBasic 2C void bindGroup(nw::lyt::Group* group)
+slot nw::lyt::AnimTransformBasic 24 void setResource(nw::lyt::ResAnimationInfo* info, nw::lyt::ResourceAccessor* accessor, u16 linkNum)
+slot TalkEvent 48 bool requestTalk(Talker* talker, u8* option, sead::SafeString* label)
+func 00164284 EnemyOmugai::EnemyOmugai(ActorParam* param)
+func 00603154 void createEnemyOmugai(ActorParam* param)
+func 00162E64 bool EnemyOmugai::onOwnHit(ContactInfo* contact)
+func 001634F8 bool EnemyOmugai::startHooked()
+func 00163988 void EnemyOmugai::startCarry()
+func 00163D8C void EnemyOmugai::endHooked()
+func 001635F8 void EnemyOmugai::placeOnGround(s32 a1, f32 range)
+func 00163DD4 bool EnemyOmugai::turnToShell(bool takesShell)
+func 00163A30 void EnemyOmugai::setHasShell(bool hasShell)
+func 0028AEF8 static s32 ObjOmugaiShell::spawn(sead::Vector3f* position, EnemyOmugai* owner)
+func 0028AA74 bool ObjOmugaiShell::startBinding()
+func 0028AE30 void ObjOmugaiShell::onOwnerDie()
+func 0028B008 void ObjOmugaiShell::attachTo(sead::Matrix34f* joint, sead::Vector3f* position, s32* angle)
+func 0028B148 bool ObjOmugaiShell::hasLanded()
+func 00289FCC void ObjOmugaiShell::startFall()
+func 001657FC EnemyTendol::EnemyTendol(ActorParam* param)
+func 006031BC void createEnemyTendol(ActorParam* param)
+func 00164B08 void EnemyTendol::circleCamera(bool keepsAngle)
+func 00164FFC void EnemyTendol::moveToTarget(f32 rate)
+func 00556914 bool PlayerMgr::isDashing()
+func 0018FBA8 ObjHookShot::ObjHookShot(ActorParam* param)
+func 00603694 void createObjHookShot(ActorParam* param)
+func 0018CB70 void ObjHookShot::putAway()
+func 0018CFAC void ObjHookShot::updateModels()
+func 0018D524 void ObjHookShot::updateChainShapes()
+func 0018DC1C void ObjHookShot::checkWalls(bool onlyFirst)
+func 0018DFE4 void ObjHookShot::playReflect(sead::Vector3f* position, u8 material)
+func 0018E070 bool ObjHookShot::onItemContact(ContactInfo* contact)
+func 0018E15C void ObjHookShot::moveTip()
+func 0018F62C bool ObjHookShot::onHit(ContactInfo* contact)
+func 0018FAD0 void ObjHookShot::updatePosition()
+func 0018EB94 bool ObjHookShot::letGoOfEnemy()
+func 0018EC1C bool ObjHookShot::startHookedEnemy(s32 enemyId)
+func 00556CB8 ModelResource* getPlayerHookShotResource()
+func 0028F268 void PlayerMgr::onHookShotEnd(sead::Vector3f* tip, s32 material, s32 code)
+func 0028F270 void PlayerStateMgr::onHookShotEnd(sead::Vector3f* tip, s32 material, s32 code)
+func 0028FBF0 void PlayerMgr::moveByHookShot(sead::Vector3f* move)
+func 0028FBF8 void PlayerStateMgr::moveByHookShot(sead::Vector3f* move)
+func 002B76FC void EnemyShadowLink::moveByHookShot(sead::Vector3f* move)
+func 002B6240 void EnemyShadowLink::onHookShotEnd()
+func 001E85D0 void MainCamera::hold()
+func 004EC324 void SoundMgr::playShadowLinkHookShotReturn()
+func 004EC410 void SoundMgr::playShadowLinkHookShotRelease()
+func 001B03EC void EnemySoldier::loseShield()
+func 001B083C void EnemySoldier::endShieldHook()
+func 001B044C void EnemySoldier::enterCharge()
+func 001B040C void EnemySoldier::exitCharge(s32 next)
+func 001B0550 void EnemySoldier::executeShieldHook()
+func 001B05C8 bool EnemySoldier::onShieldContact(ContactInfo* contact)
+func 001B06C4 bool EnemySoldier::onSwordContact(ContactInfo* contact)
+func 001B0744 void EnemySoldier::searchPlayer()
+func 0018D3E4 bool ObjHookShot::cancel(s32 a1, s32 a2, s32 a3)
+func 0018ECE8 void ObjHookShot::finish(bool tellsOwner, bool isStuck, s32 a3)
+func 0022FA4C bool BellEvent::onFlowEvent(s32 kind)
+func 00503180 bool TalkEvent::requestTalk(Talker* talker, u8* option, sead::SafeString* label)
+func 005032CC void TalkEvent::abort()
+func 00503064 void TalkEvent::startAreaChange()
+func 00503178 FlowPlayer* TalkEvent::getFlowPlayer()
+func 00230AD8 bool TalkEvent::calc()
+func 0051C52C void MenuMgr::requestWarpToSelectedPoint()
+func 0058D954 bool MenuMgr::isWarpMapCanceled()
+func 0058DB14 bool MenuMgr::isWarpPointDecided()
+func 00519B8C void MenuMgr::closeWarpMap()
+func 0051AF38 void MenuMgr::openWarpMap()
+func 0051BD54 void MenuMgr::closeTopWindow()
+func 00519B4C void MenuMgr::skipWipe()
+func 00573824 bool MainSystemBase::isWarpMapOpen()
+func 00462C48 Wipe* MenuMgr::startWipeOut(s32 a1, bool a2, f32 x, f32 y, f32 frames)
+func 004EFAF4 void StageMgr::requestWarp(StageLocation* location)
+func 0016656C void addFocusWindow(void* windowFocusMgr, LayoutWindow* window)
+func 00166620 void removeFocusWindow(void* windowFocusMgr, LayoutWindow* window)
+func 00166C00 void setWindowFocusEnabled(void* windowFocusMgr, bool isEnabled)
+func 00522958 bool isWindowTouched(void* windowFocusMgr)
+func 005228A4 bool hasWindowFocus(void* windowFocusMgr, LayoutWindow* window)
+func 005228DC bool isWindowTouched(void* windowFocusMgr, LayoutWindow* window)
+func 00166C20 void AnimLayout::addTrack(s32 index, const sead::SafeString& name, nw::lyt::Group* group)
+func 001677CC void AnimLayout::localizePicture(nw::lyt::Pane* picture)
+func 00254EFC ArrowIcon::ArrowIcon(AnimLayout* parent, const sead::SafeString& partName)
+func 00168204 AnimLayoutTrack::AnimLayoutTrack()
+func 003FD6F4 nw::lyt::Pane* getNextPane(nw::lyt::Pane* pane)
+func 0040449C nw::lyt::Pane* GameLayout::findPartsPane(const char* name)
+func 00404550 nw::lyt::AnimTransformBasic* GameLayout::createAnimTransform()
+func 003FDF90 nw::lyt::Group* nw::lyt::GroupContainer::findGroupByName(const char* name)
+func 003FD888 void nw::lyt::AnimResource::set(nw::ut::BinaryFileHeader* file)
+func 003FD92C void nw::lyt::AnimResource::initialize()
+func 005689B4 u16 nw::lyt::AnimResource::getGroupNum()
+func 005689C4 void* nw::lyt::AnimResource::getGroups()
+func 005689D8 u16 nw::lyt::AnimResource::getShareInfoNum()
+func 005689E8 void* nw::lyt::AnimResource::getShareInfos()
+func 003FDD84 void nw::lyt::bindAnimation(nw::lyt::Group* group, nw::lyt::AnimTransformBasic* transform, bool isEnabled)
+func 003FF924 void nw::lyt::Pane::setUserData(const char* data)
+func 00254ECC void Widget::setTouchButtons(s32 buttons)
+func 005438EC bool TouchArea::canBeTouched()
+func 002BFF00 bool TouchArea::updateTouch(bool isTouched, bool isTouchStarted, sead::Vector2f* position)
+func 002C0174 bool TouchArea::updateButtons(S_001684B8_* pad)
+func 002C020C bool TouchArea::updateShortcutButtons(S_001684B8_* pad)
+func 004077E4 bool nw::lyt::Pane::isHit(sead::Vector2f* position)
+func 001940B4 ObjPotMagic::ObjPotMagic(ActorParam* param)
+func 0060376C void createObjPotMagic(ActorParam* param)
+func 0016A4F8 ColorGroup::ColorGroup()
+func 003FA4B8 void H3dBlendWeights::initialize(f32* values, s32 num)
+func 001696F8 bool Animator::playIfChanged(AnimRequest* request)
+func 003FAEF8 void AnimKeyCaches::clear()
+func 00567F30 void applyVisibilityAnim(H3dAnimation* animation, S_00522F44* visibility, AnimBinding* binding, f32 frame)
+func 005670D8 F2 H3dCurve::evaluateCached(AnimKeyCache* caches, f32 frame)
+func 006905DC void applySkeletalAnim(H3dAnimation* animation, H3dSkeletonState* skeleton, AnimBinding* binding, H3dAnimFrame* frame)
+func 0069077C void blendSkeletalAnim(H3dAnimation* animation, H3dSkeletonState* skeleton, H3dBlendWeights* weights, AnimBinding* binding, f32 weight, H3dAnimFrame* frame)
+func 00678674 bool H3dBlendWeights::normalizeTransforms(H3dSkeletonState* skeleton)
+func 006784F8 bool H3dBoneTransform::normalize(f32 scaleWeight, f32 rotationWeight, f32 translationWeight)
+func 00690ADC void H3dAnimElement::evaluateBoneTransformCached(H3dBoneTransform* out, H3dAnimFrame* frame)
+func 00690F94 void H3dAnimElement::blendBoneTransform(H3dBoneTransform* out, H3dAnimFrame* frame, f32 weight)
+func 006912A8 void H3dAnimElement::blendBakedBoneTransform(H3dBoneTransform* out, f32 frame, f32 weight)
+func 0068FC18 void H3dCurve::evaluateBakedQuat(sead::Quatf* out, f32 frame)
+func 0068FD18 void H3dCurve::evaluateBakedVector3(sead::Vector3f* out, f32 frame)
+func 003E1C24 void nn::math::MatrixToQuaternion(sead::Quatf* out, sead::Matrix34f* matrix)
+func 003E1DC8 void nn::math::QuaternionToMatrix(sead::Matrix34f* out, sead::Quatf* quat, bool clearsTranslation)
+func 003E1F40 void nn::math::RotationXYZToMatrix(sead::Matrix34f* out, bool clearsTranslation, f32 angleX, f32 angleY, f32 angleZ)
+func 00603180 void createEnemyTainon(ActorParam* param)
+func 002BC00C EnemyTainonBase::EnemyTainonBase(ActorParam* param)
+func 001AFCB4 void EnemySoldier::dropShield()
+func 001AFE14 void EnemySoldier::executeCharge()
+func 001B0C48 void EnemySoldier::enterShieldHook()
+func 001B0B98 void EnemySoldier::exitShieldHook(s32 next)
+func 0053F930 bool PlayerMgr::isUsingHookShot()
+func 0053F938 bool PlayerStateMgr::isUsingHookShot()
+func 0029205C void PlayerMgr::startHookShotPull(C_006D20A0* pullSwitch)
+func 00292064 void PlayerStateMgr::startHookShotPull(C_006D20A0* pullSwitch)
+func 0043A1F8 void WarpChoices::requestWarp()
+func 00407788 void nw::lyt::AnimPaneTree::initialize()
+func 00407538 void nw::lyt::AnimPaneTree::set(nw::lyt::Pane* pane, nw::lyt::AnimResource* resource)
+func 00569578 nw::lyt::AnimTransformBasic* nw::lyt::AnimPaneTree::bind(GameLayout* layout, nw::lyt::Pane* pane, nw::lyt::ResourceAccessor* accessor)
+func 001B6E54 nw::lyt::AnimTransformBasic* AnimShareGroup::bind(GameLayout* layout, nw::lyt::Group* group, nw::lyt::ResourceAccessor* accessor)
+func 001B6F0C static bool AnimShareGroup::isOtherAnimation(AnimShareGroup* group, AnimLayoutTrack* track)
+func 004045A8 void GameLayout::build(const void* resource, nw::lyt::ResourceAccessor* accessor, nw::lyt::ControlCreator* controlCreator, C_006EF5F8* textSearcher)
+func 00492078 void multiplyRotation(sead::Matrix34f* out, sead::Matrix34f* matrix, sead::Matrix33f* rotation)
+func 004EA9E4 void SoundMgr::playPlayerSEAt(const sead::SafeString& name, sead::Vector3f* position)
+func 004B06FC void* getMaterialInfo(s32 material)
+func 005416A0 s32 AreaChangeScene::requestChange()
+func 005532D8 ModelResource* PlayerModelResources::loadItemModel(s32 item, s32 level)
+func 00230DD0 FlowEvent::FlowEvent(const sead::SafeString& name, s32 actorId, s8 priority, bool endsOnClear)
+template 0065AF54 StateMachine<EnemySoldier>::change(s32 state)
+var 007438A4 sead::Vector3f sEnemyOmugaiShellOffset
+var 0070B50C s32 sEnemyTendolRollAngle
+var 0070B510 s32 sEnemyTendolCircleSpeed
+var 0074D0AC sead::Vector3f sEnemyTendolCircleRadius
+local 00163054 shellPosition=b18 shellId=8,0.2.r0
+local 0016318C nextState=1a,1.0.r1
+local 00163210 shell=d,0.12.r0
+local 001633AC query=b30
+local 001634B8 shell=0,0.8.r0
+local 001635F8 from=b6c to=b60 query=b54 correction=b28 isOnGround=0,0.11.r5 waterHeight=47,0.5.s0
+local 001637A4 shell=0,0.23.r0
+local 00163870 shell=0,0.23.r0
+local 00163B88 frames=0,0.25.r0
+local 00163C5C frames=2c,0.11.r0 targetAngle=14,0.1.r0
+local 00163DD4 shell=0,0.7.r0 deltaX=e,0.4.s0 deltaZ=e,0.6.s1
+local 00164020 shell=57,0.5.r0
+local 001641E4 shell=0,0.12.r0
+local 0028AEF8 param=b2d8 shell=28,0.7.F0
+local 00164B08 toTarget=b30 cos=b20 sin=b1c angle=0,0.13.r2 offsetZ=0,0.25.s1
+local 00164C14 fromCamera=b20 targetHeight=a,0.34.G0 height=a,0.27.s0 newHeight=a,0.30.s0
+local 00164CF4 toPlayer=b30 targetHeight=2c,0.23.s0 fallSpeed=6a,0.4.s1 positionX=72,0.2.s0 positionZ=72,0.7.s0 landingSpeed=8f,0.0.s0 speedY=97,0.7.s17 recoverSpeedY=a5,0.5.s1
+local 00164FFC playerMove=b20 chaseSpeed=0,0.6.s0
+local 001650DC fromCamera=b28 frames=0,0.17.r0
+local 00165290 targetHeight=0,0.17.s0 heightToPlayer=19,0.6.s0
+local 00165420 toPlayer=b18
+local 00165470 rotation=b50 rollMatrix=b40
+local 00165614 query=b60 from=b34 to=b28 targetHeight=0,0.19.s0
+local 001657B8 isNear=6,1.0.r0
+local 0018C8C0 toStart=b54 prevStart=b48 move=b38 deltaX=0,0.15.s0 deltaZ=0,0.17.s1 speed=1e,1.0.s0 length=20,0.0.s16 isAtEnd=20,0.2.r7 owner=65,0.0.r5
+local 0018CB08 other=0,0.5.r0
+local 0018CB70 toOwner=b30 ownerPosition=b24 linkNum=e,1.0.r6 deltaX=52,0.11.s0 deltaZ=52,0.12.s1 owner=21,0.4.r0
+local 0018CD68 result=0,0.3.r5 ownerId=d,0.3.r1 owner=11,0.3.r1
+local 0018CDEC toTip=b20 deltaX=0,0.9.s0 deltaZ=0,0.11.s1 minDistance=15,0.0.s1 angleDistance=1a,0.11.r0
+local 0018CFAC scale=b108 move=b104 matrix=bd8 linkPosition=b90 rotation=b80 ownerPosition=b4c start=b40 linkNum=16,1.0.r7 rate=52,0.17.s3 chainModel=52,0.37.r2 owner=24,0.5.r6 owner2=c2,0.4.r0
+local 0018D3E4 enemy=a,0.6.r4 omugai=1f,0.4.r0 soldier=3a,0.1000.r0
+local 0018D524 position=b48 prevPosition=b3c ratio=a,0.0.s0 shapeNum=a,0.2.r9 isAtTip=15,0.3.r7 index=15,0.11.r4 lastIndex=15,0.14.r10 distance=23,0.9.s0 rate=34,0.1.s3
+local 0018D728 step=b7c tip=b68 toTip=b50 distance=28,0.22.s16 stepLength=44,0.6.s0 length=51,0.3.s1 rate=58,0.0.s3
+local 0018DA54 sin=b30 cos=b2c move=b28 distance=c,1.0.s16 remaining=5c,0.1.s0 owner=1e,0.5.r5
+local 0018DC1C sweep=bc8 from=bdc query=b8c to=b60 effect=b50 tip=b48 toTip=b40 ratio=45,0.0.s0 shapeNum=45,0.2.r8 lastIndex=53,0.5.r10 isInScreen=7c,0.5.r0
+local 0018DFE4 effect=b18 effectUser=0,0.2.r1
+local 0018E070 isReleased=0,0.2.r2 other=e,0.5.r0
+local 0018E15C toTip=b28 deltaX=0,0.20.s0 deltaZ=0,0.21.s1
+local 0018E270 enemy=0,0.8.r5 omugai=5d,0.4.r0 frames=4c,0.1.r2 sin=b28 cos=b24 speed=8a,1.0.s0
+local 0018E508 sin=b20 cos=b1c speed=23,1.0.s0
+local 0018E5DC linkNum=c,1.0.r6
+local 0018E6CC speed=0,0.4.s18
+local 0018EAB4 grip=b30 angle=b24
+local 0018EC1C enemy=21,0.0.r4
+local 0018ECE8 wasStuck=0,0.3.r6 owner=a,0.5.r5
+local 0018EF54 backward=b58 direction=b44 cross=b38 materialInfo=15,0.3.r0 material=b7,0.1.r1 cosine=b7,0.26.s0 distance=d8,0.1.s1 dot=66,0.4.s5 other=38,0.5.r0
+local 0018F348 direction=bbc pushBack=bb0 back=ba4 up=b98 matrix=b88 axisY=b58 axisX=b44 cross=b38 cosine=4c,0.8.s0
+local 0018F62C query=b50 material=a3,0.2.r1 reaction=a3,0.9.r0 isGuarded=24,0.6.r0 isBlocked=eb,0.34.r0 other=34,0.3.r0 other2=dd,0.4.r0
+local 0018FAD0 rotation=b48 offset=b18 deltaX=0,0.13.s0 deltaZ=0,0.14.s1 rate=0,0.19.s0
+local 00525BE0 sin=b44 cos=b40 ownerPosition=b3c fromOwner=b30 offset=b24 length=0,0.4.s17
+local 0016656C windowNum=0,0.0.r12 windows=8,1.0.r4 windows2=12,1.0.r3
+local 00166620 windowNum=0,0.1.r3 windows=a,1.0.r4 windows2=15,1.0.r12 lastWindow=24,1.1.r2
+local 0016773C tracks=c,0.3.r0
+local 00168100 partsPane=0,0.10.r0 layout=0,0.16.r0
+local 0022FD8C param=b2e0 maple=0,0.19.r0
+local 0022FE74 param=b2d8 maple=0,0.21.r0
+local 00230050 maple=0,0.7.r4
+local 0022FA4C maple=3,0.6.r4
+local 00503064 speaker=5,0.0.r0 linked=15,0.5.r7
+local 0018EB94 sin=b10 cos=bc speed=f,1.0.s0
+local 00166C20 fileName=bd0 shareInfo=47,0.5.r11 shareGroup=a2,0.0.k-256 sourceGroup=47,0.15.r8 memberGroup=5f,0.13.r0 isMember=6e,1.0.r0 paneGroup=ab,0.0.r4 paneTree=bc,0.1.r0 shareIndex=d4,0.1.r9 memberIndex=85,0.0.r4 treeIndex=ab,0.1.r0 groupIndex=116,0.0.r4
+local 001677CC fileName=b148 folder=bf0 pictureName=6a,1.0.r9 texture=b38 material=171,0.14.r0
+local 00167E48 message=b48 width=3f,0.1.s16 height=3f,0.1.s17 font=3f,0.3.r0 letterSize=3f,0.6.r0 letterNum=3f,0.20.r0 length=6b,0.1.r5
+local 0051AF38 oldWindow=32,0.0.r0 topWindow=43,0.0.r0
+local 0043A1F8 location=b10 point=0,0.1.r1 entry=4,0.1.r0

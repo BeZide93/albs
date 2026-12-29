@@ -1,0 +1,146 @@
+class S_00103B8C nn::os::AddressSpaceManager
+class S_00101D4C nn::os::SharedMemoryBlock
+class S_001015FC nn::srv::NotificationHandler
+class S_00101F74 SleepMgr
+class S_00104164 nn::os::LightEvent
+class S_00101BC8 SaveMgr
+same S_00101F80 SleepMgr
+same S_004C4218 SaveMgr
+enum System/SleepState s32 { cSleepState_None = 0, cSleepState_Requested = 1, cSleepState_Asleep = 2, cSleepState_Awake = 3 }
+size nn::os::AddressSpaceManager 18
+size SleepMgr 40
+size nn::os::LightEvent 8
+file F_00100000 System/Startup
+note 00100000 The program's entry point.
+note 00100AC4 The C library: hands one conversion of a format string (the letter behind the %) to the code that prints it.
+note 00100E60 Gives the program 384 KB of heap memory and the library's own allocator 256 KB of it.
+note 00100F68 Makes the root heap, the framework and the first managers, then stays in the framework's main loop.
+note 00100EC4 Asked when the console is closed: 0 refuses to sleep, 1 agrees, 2 means the answer comes later.
+note nn::os::AddressSpaceManager Hands out the addresses of one region to memory blocks.
+note nn::os::SharedMemoryBlock The heap's plain memory blocks are the same without the last two fields.
+note 00101300 Slows down reading as a developer's console is told to; does nothing on others.
+note 0010145C Tells the network services which of their daemons may run while the game does.
+note SleepMgr Lets the console sleep when its lid is closed, but not while files are written or a scene is loading.
+note 00100C94 Sets the library's services up, runs the game, and closes the program when the game returns.
+note SaveMgr The save data and the thread that reads and writes it. In states 0 and 1 nothing is going on.
+field nn::os::AddressSpaceManager 0 s32 mBegin
+field nn::os::AddressSpaceManager 4 s32 mEnd
+field nn::os::AddressSpaceManager 8 S_00101D4C* mBlocks
+field nn::os::AddressSpaceManager C nn::os::CriticalSection mLock
+field nn::os::SharedMemoryBlock 0 nn::os::SharedMemoryBlock* mPrev
+field nn::os::SharedMemoryBlock 4 nn::os::SharedMemoryBlock* mNext
+field nn::os::SharedMemoryBlock 8 s32 mAddress
+field nn::os::SharedMemoryBlock C s32 mSize
+field nn::os::SharedMemoryBlock 14 s32 mHandle
+field nn::os::SharedMemoryBlock 18 bool mIsMapped
+field nn::srv::NotificationHandler 4 S_00716180 mNode
+field nn::srv::NotificationHandler C s32 mMessage
+field S_00716180 0 S_00716180* mPrev
+field S_00716180 4 S_00716180* mNext
+field SleepMgr 10 SleepState mState
+field SleepMgr 14 bool mIsAnyThreadBusy
+field SleepMgr 15 bool mIsAwake
+field SleepMgr 16 bool mIsScenePreparing
+field SleepMgr 17 bool mIsEnabled
+field SleepMgr 18 sead::PtrArrayImpl mBusyThreads
+field SleepMgr 34 s32 mWaitFrames
+field SleepMgr 38 S_00104164 mAwakeEvent
+field SaveMgr 9B9 bool mIsMounted
+field SaveMgr 9C0 s32 mState
+func 00100000 void start()
+func 00100024 void clearBss()
+func 00100B88 s32 nnsvcExitProcess()
+func 00100B90 void nninitCallStaticInitializers()
+func 00100BC4 s32 nninitLocale()
+func 00100C18 s32 nninitSetup()
+func 00100C38 s32 nninitSetupApplet(s32 attributes)
+func 00100C94 void runProgram()
+func 00100D88 void nn::init::initializeSystem()
+func 00100E60 void nninitStartUp()
+func 00100DA4 void nn::os::setupHeapForMemoryBlock(s32 size)
+func 00100E78 void nn::init::initializeAllocator(s32 size)
+func 0010168C void nn::init::initializeAllocator(s32 address, s32 size)
+func 00100F68 void runGame()
+func 00100EA4 void onAwake()
+func 00100EC4 s32 onSleepQuery()
+func 00101354 void nn::os::initializeAddressArbiter()
+func 00101390 void nn::os::initializeMemoryBlockSpace(s32 address, s32 size)
+func 001013C4 S_001023E8* nn::os::setDefaultAutoStackManager()
+func 001013D0 void nn::os::initializeStackSpace()
+func 001013E4 void nn::os::initializeSharedMemorySpace()
+func 001013F8 void nn::os::storeMainThread()
+func 00101DC4 s32 nn::svc::controlMemory(S_00101DC4* outAddress, s32 address0, s32 address1, s32 size, s32 operation, s32 permission)
+func 00101DE8 s32 nn::svc::createAddressArbiter(S_00101DE8* outHandle)
+func 00103B8C void nn::os::AddressSpaceManager::initialize(s32 address, s32 size)
+func 001082BC s32 nn::os::AddressSpaceManager::allocate(S_00101D4C* block, s32 size, s32 gap)
+func 0010C0F8 void nn::os::AddressSpaceManager::free(S_00101D4C* block)
+func 00101D4C void nn::os::SharedMemoryBlock::createInHeap(s32 size)
+func 001023E8 void nn::os::setAutoStackManager(S_001023E8* manager)
+func 00101300 bool nn::fs::initializeLatencyEmulation()
+func 0010140C void nn::cfg::initialize()
+func 00101434 void nn::hid::initialize()
+func 0010144C s32 nn::hid::finalize()
+func 0010145C s32 nn::ndm::setUpForApplication()
+func 0010149C s32 nn::ptm::initialize()
+func 001014EC s32 nn::ptm::finalize()
+func 00101528 void nn::srv::initializeAndStartNotification()
+func 00101538 s32 nn::srv::startNotification()
+func 001015FC s32 nn::srv::registerNotificationHandler(nn::srv::NotificationHandler* handler, s32 message)
+func 0010173C void nn::applet::disableSleep(bool isReplyReject)
+func 00101774 void nn::applet::setAwakeCallback(void* callback, s32 arg)
+func 00101788 void nn::applet::setSleepQueryCallback(void* callback, s32 arg)
+func 001017AC s32 nn::applet::closeApplication(s32 parameter, s32 parameterSize, s32 handle)
+func 0010190C s32 nn::applet::initialize(s32 id, s32 attributes, s32 threadPriority)
+func 00101A70 s32 nn::applet::prepareToCloseApplication(bool isPreloadCanceled)
+func 00101B1C s32 nn::applet::enable(bool isSleepEnabled)
+func 00101BE8 void nngxFinalize()
+func 00101F74 void SleepMgr::setAsleep()
+func 00101F80 bool SleepMgr::request()
+func 00101FBC static SleepMgr* SleepMgr::createInstance(sead::Heap* heap)
+func 001049DC void SleepMgr::onAwake()
+func 002DF2B4 void SleepMgr::update()
+func 002DF3E4 void SleepMgr::startScenePreparation()
+func 002DF44C s32 SleepMgr::removeBusyThread(sead::Thread* thread)
+func 002DF504 void SleepMgr::addBusyThread(sead::Thread* thread)
+func 00104164 void nn::os::LightEvent::initialize(bool isManualReset)
+func 0010A8D4 void nn::os::LightEvent::clearSignal()
+func 0010A7BC void nn::os::LightEvent::wait()
+func 001080D4 void nn::os::LightEvent::signal()
+func 0010A884 bool nn::os::LightEvent::tryWait()
+func 00100B84 void nn::svc::exitProcess(s32 a0)
+func 00100C90 void nnMain(s32 a0)
+func 00100D84 void nninitSystem(s32 a0)
+func 00101458 s32 nninitSetupDaemons(s32 a0)
+func 00101BC8 void SaveMgr::unmount()
+func 004C3914 static void SaveMgr::createInstance(sead::Heap* heap)
+func 00101E00 static void GfxMemoryMgr::createInstance(sead::Heap* heap)
+func 00101E6C static void S_001E06AC_::createInstance(sead::Heap* heap)
+var 00714A38 s32 sHeapSize
+var 00714A3C bool sIsMemoryBlockSpaceReady
+var 00716130 s32 sAddressArbiter
+var 00716120 s32 sMainThreadGuard
+var 0071611C S_001023E8* sAutoStackManager
+var 0071613C s32 sPtmSession
+var 00716180 S_00716180* sNotificationHandlers
+var 0071617C s32 sNotificationSemaphore
+var 007148A8 void* sSleepQueryCallback
+var 007148E8 s32 sSleepQueryCallbackArg
+var 007148B4 void* sAwakeCallback
+var 007148F4 s32 sAwakeCallbackArg
+var 0071483A bool sIsAppletInitialized
+var 0071483B bool sIsGpuRightAssigned
+var 00712588 SleepMgr* sSleepMgr
+var 00712470 SleepMgr* sSleepMgrForCallbacks
+var 00711DE8 SaveMgr* sSaveMgr
+local 00100DA4 result=0,0.1.r0 address=b10 oldSize=7,0.0.r0
+local 00100F68 memorySize=0,0.1.r4 rootHeap=0,0.23.r0 root=29,1.0.r2 frameworkHeap=2b,0.8.r4 previousHeap=36,1.0.r5 framework=6f,1.1.r0 framework2=71,0.0.r5 graphicsHeap=71,0.15.r4 root2=9d,1.1.r1 previousHeap2=a1,1.0.r4 runArg=b100 createArg=b110 upperSize=bf8 lowerSize=bf0 createSize=b108 initializeArg=b30 rootHeapNum=1e,1.0.r0 rootHeapNum2=0,0.26.r1 gfxMemoryMgr=41,0.43.r0
+local 00101538 arg=b40 result=0,0.4.r0 threadResult=e,0.22.r0
+local 001017AC result=10,0.3.r4 closeResult=25,0.5.r4
+local 00101A70 result=a,0.3.r4
+local 0010190C result=17,0.1.r0 lockResult=a,0.9.r0 state=1b,0.3.r6 initializeResult=34,0.10.r0 handles=b20
+local 00101B1C buffer=12,0.2.r0 wakeUpState=12,0.14.r4 sender=b1c handle=b10 result=5,0.2.r0
+local 00100EA4 sleepMgrForCallbacks=0,0.1.r0
+local 00100EC4 sleepMgr=11,0.0.r0 sleepMgrForCallbacks=0,0.1.r0 padMgr=a,0.2.r1
+local 001014EC ptmSession=0,0.1.r0
+local 001015FC notificationHandlers=0,0.8.r1
+local 00101BE8 deallocator=20,0.0.r12 deallocator2=3d,0.0.r12 cmdlists=11,0.1.r4 deallocator3=19,0.0.r12 displaybuffers=2e,0.1.r4 deallocator4=36,0.0.r12 deallocator5=4a,0.0.r12

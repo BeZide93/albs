@@ -1,0 +1,589 @@
+class C_006CE630 EnemyHipLoop
+class C_006CE718 EnemyKodongo
+class C_006CE800 EnemyKuChase
+class C_006CE8E8 EnemyOctorok
+class C_006CE9D0 EnemyPoe
+class C_006CEAB8 EnemyShooter
+class C_006CEC90 EnemyStalfos
+class C_006F45CC EnemyHipLoopDelegate
+class C_006F45D8 EnemyKodongoDelegate
+class C_006F45E4 EnemyKuChaseDelegate
+class C_006F45F0 EnemyOctorokDelegate
+class C_006F45FC EnemyPoeDelegate
+class C_006F4608 EnemyShooterDelegate
+class C_006F4620 EnemyStalfosDelegate
+class C_006E5044 EnemyKuChaseJointCallback
+class C_006E0784 EnemyPoeJointCallback
+class C_006E6E14 EnemyStalfosJointCallback
+class C_006E12D0 EnemyGraveyardPoe
+class C_006D7134 EnemyForestPoe
+class C_006EBDF8 EnemyHyu
+class C_006DB428 EnemyLightGhini
+class S_001AF0AC_994 EnemyShooterSpeeds
+same S_0058A4BC sead::Vector3f
+same S_004E2880 sead::Vector3f
+enum Actor/Enemy/HipLoopMaskState u8 { cHipLoopMaskState_Worn = 0, cHipLoopMaskState_Pulled = 1, cHipLoopMaskState_Falling = 2, cHipLoopMaskState_Gone = 3 }
+size EnemyShooterSpeeds C
+file C_006CE630 Actor/Enemy/EnemyHipLoop
+file C_006CE718 Actor/Enemy/EnemyKodongo
+file F_001A71A0 Actor/Enemy/EnemyKodongoStates
+file C_006CE800 Actor/Enemy/EnemyKuChase
+file F_001A8B48 Actor/Enemy/EnemyKuChaseStates
+file C_006CE8E8 Actor/Enemy/EnemyOctorok
+file F_001AA3EC Actor/Enemy/EnemyOctorokStiff
+file F_001AA414 Actor/Enemy/EnemyOctorokStates
+file C_006CE9D0 Actor/Enemy/EnemyPoe
+file F_001AB7E8 Actor/Enemy/EnemyPoeStates
+file C_006CEAB8 Actor/Enemy/EnemyShooter
+file F_001AE2F4 Actor/Enemy/EnemyShooterStates
+file C_006CEC90 Actor/Enemy/EnemyStalfos
+file F_001B20E8 Actor/Enemy/EnemyStalfosStates
+file C_006E5044 Actor/Enemy/EnemyKuChaseJointCallback
+file C_006E0784 Actor/Enemy/EnemyPoeJointCallback
+file C_006E6E14 Actor/Enemy/EnemyStalfosJointCallback
+file F_001AFA80 Actor/Enemy/EnemySoldierHit
+file F_001B00E4 Actor/Enemy/EnemySoldierContact
+file F_001B0854 Actor/Enemy/EnemySoldierStates
+file F_001B4598 Actor/Enemy/EnemyZazakkuAppear
+note EnemyHipLoop Hardhat-like masked beetle: guards with the mask on its nose, which the hookshot pulls off.
+note EnemyKodongo Lizard that walks along the four directions and breathes fire at the player.
+note EnemyKuChase Zora that swims after the player and climbs onto land to chase them.
+note EnemyOctorok Octorok and Slarok: walks around its start position and spits rocks.
+note EnemyPoe Base of the Poes, Hyus and Ghinis: hides, appears and floats around the player.
+note EnemyShooter Archers and spear throwers.
+note EnemyStalfos Skeleton that jumps away from sword swings; the red kind throws bones.
+note EnemyHipLoop.mHomePosition Where it turns back to: it strays at most 2 from it and notices the player only within 2.5 of it.
+note EnemyHipLoop.mBlockedTimer Frames in which it doesn't look for the player, after something stood between them.
+note EnemyHipLoop.mHasGuarded The hit of this frame was caught by the mask.
+note 005283C8 False for hits near the point 0.4 behind it.
+note 001A5E58 The mask jumps off to one side and fades out.
+note 001A5458 Also starts the time in which it doesn't look for the player.
+note EnemyKodongo.mTurnBackTimer After it turned right around it walks at least this long before breathing fire.
+note EnemyKodongo.mAttackWaitTimer Runs after the fire hit the player; until it ends it doesn't go for the player again.
+note EnemyKodongo.mDirection 0 to 3, a quarter turn each.
+note EnemyKodongo.mFireReach How much of the fire's full length is free: 1 with nothing in the way.
+note EnemyKodongo.mHasFired It doesn't turn back the way it came right after breathing fire.
+note 001A786C Grows the fire's collider to its reach, or shrinks it from the mouth outward at the end.
+note 00528734 The distance from the mouth to the position, as a part of the fire's full length.
+note 005287F4 The reach up to the first obstacle; playerReach gets the part needed to reach the player.
+note 001A71A8 The best shield stops the fire; hitting the player ends the fire that was aimed at them.
+note EnemyOctorok.mRocks The ids of its rocks, which are made with it and wait to be shot.
+note EnemyOctorok.mRangeSq Farther than this from its start position it turns back.
+note EnemyOctorok.mWallCount After 3 walls in a row it turns to the side instead of back.
+note 00289120 Fails when the rock isn't waiting.
+note 001AB9C8 Passes the event on to the other seven; true once all of them are done.
+note 001AB87C Only Ghinis; they fade out in light.
+note EnemyPoe.mSlots Which of the 8 places on the circle each Poe of the group has.
+note EnemyPoe.mMemberIds The ids of the other Poes of the group, which the first one makes.
+note EnemyPoe.mTargetOffsets Where the Poes come to rest after the shuffling, as pairs of x and z.
+note EnemyPoe.mShuffleLevel 0 to 2, from the event flags of the rounds already won.
+note EnemyPoe.mShuffleSeed The same for the whole group, so that all shuffle alike.
+note EnemyPoe.mWaitsHidden Stays hidden until its first flag is set.
+note EnemyShooter.mBow Only the archer has one.
+note EnemyShooter.mSpeeds The row of the enemy's kind: the speed when walking, the speed when lining up a shot, and how fast the next weapon grows.
+note EnemyShooter.mShootWaitFrames It doesn't shoot before this has counted down.
+note EnemyShooter.mLostFrames How long it hasn't seen the player.
+note EnemyShooter.mSwayAngle Makes it swing a little to the side while it lines up with the player.
+note EnemyStalfos.mStep Which part of the look around or of the throw it is at; while it walks, the frames left.
+note EnemyStalfos.mEscapeWaitFrames Counts up after a jump: only from 20 on does it jump away from the sword again.
+note EnemyStalfos.mSweepStart From here to mSweepEnd the way of a jump is checked for walls.
+note EnemyStalfos.mShadowTimer Frames until the shadow goes away when it falls apart; -1 while it lives.
+note EnemyStalfos.mJumpRate One divided by how many frames the jump takes.
+note 001B23F0 Touching one that lies in wait wakes it up.
+note 001AE8FC The spear can be parried like the body.
+note EnemyKuChase.mTargetOffset What it swims toward, seen from the player: to the side as long as the player looks at it.
+note EnemyKuChase.mLandShadowScale Nearly 0 in the water, 1 on land.
+note EnemyKuChase.mWaterFrames How long it has been in water while chasing or going back.
+note 001A9468 A point near the player, or beside them when they look toward it.
+note 001AA3EC Stands still a while after shooting.
+note 001B2E28 The start of a Stalfos that a burned Gibdo leaves behind.
+field EnemyHipLoopDelegate 4 EnemyHipLoop* mOwner
+field EnemyHipLoopDelegate 8 s32 mFunction[2]
+field EnemyKodongoDelegate 4 EnemyKodongo* mOwner
+field EnemyKodongoDelegate 8 s32 mFunction[2]
+field EnemyKuChaseDelegate 4 EnemyKuChase* mOwner
+field EnemyKuChaseDelegate 8 s32 mFunction[2]
+field EnemyOctorokDelegate 4 EnemyOctorok* mOwner
+field EnemyOctorokDelegate 8 s32 mFunction[2]
+field EnemyPoeDelegate 4 EnemyPoe* mOwner
+field EnemyPoeDelegate 8 s32 mFunction[2]
+field EnemyShooterDelegate 4 EnemyShooter* mOwner
+field EnemyShooterDelegate 8 s32 mFunction[2]
+field EnemyStalfosDelegate 4 EnemyStalfos* mOwner
+field EnemyStalfosDelegate 8 s32 mFunction[2]
+field EnemyKuChaseJointCallback 4 EnemyKuChase* mOwner
+field EnemyKuChaseJointCallback 8 s32 mHeadJoint
+field EnemyKuChaseJointCallback C s32 mAngle
+field EnemyPoeJointCallback 4 EnemyPoe* mOwner
+field EnemyPoeJointCallback 8 s32 mEyeJoint
+field EnemyPoeJointCallback C s32 mAngle
+field EnemyStalfosJointCallback 4 EnemyStalfos* mOwner
+field EnemyStalfosJointCallback 8 s32 mHeadJoint
+field EnemyStalfosJointCallback C s32 mAngle
+field EnemyHipLoop 8E0 Timer mStateTimer
+field EnemyHipLoop 8EC Timer mSearchTimer
+field EnemyHipLoop 8F8 f32 mSpeed
+field EnemyHipLoop 8FC f32 mMaskAlpha
+field EnemyHipLoop 900 C_006D7124* mMask
+field EnemyHipLoop 904 HipLoopMaskState mMaskState
+field EnemyHipLoop 908 s32 mMaskHookShotId
+field EnemyHipLoop 91C sead::Vector3f mHomePosition
+field EnemyHipLoop 928 sead::Vector3f mMaskPosition
+field EnemyHipLoop 934 sead::Vector3f mMaskVelocity
+field EnemyHipLoop 940 s32 mMaskAngleY
+field EnemyHipLoop 944 s32 mMaskAngleX
+field EnemyHipLoop 948 s32 mTargetAngle
+field EnemyHipLoop 94C u16 mBlockedTimer
+field EnemyHipLoop 94E bool mHasGuarded
+field EnemyHipLoop 94F bool mHasTouchedWall
+field EnemyHipLoop 950 bool mAlwaysFindsPlayer
+field EnemyKodongo 8E0 CollisionShape* mFireShape
+field EnemyKodongo 8E4 Collider* mFireCollider
+field EnemyKodongo 8E8 Timer mStateTimer
+field EnemyKodongo 8F4 Timer mTurnTimer
+field EnemyKodongo 900 Timer mTurnBackTimer
+field EnemyKodongo 90C Timer mAttackWaitTimer
+field EnemyKodongo 918 s32 mTurnSpeed
+field EnemyKodongo 91C s32 mFirePitch
+field EnemyKodongo 920 s32 mTargetAngle
+field EnemyKodongo 924 s8 mDirection
+field EnemyKodongo 928 f32 mFireLength
+field EnemyKodongo 92C s32 mFireFrames
+field EnemyKodongo 930 s32 mMouthJoint
+field EnemyKodongo 934 bool mIsTouchingWall
+field EnemyKodongo 935 bool mWasTouchingWall
+field EnemyKodongo 936 bool mHasFired
+field EnemyKodongo 937 bool mAimsAtPlayer
+field EnemyKodongo 938 bool mHasFireHit
+field EnemyKodongo 939 bool mFiresAfterReaction
+field EnemyKodongo 94C EnemyKodongoDelegate mFireDelegate
+field EnemyKodongo 95C f32 mFireReach
+field EnemyKodongo 960 xlink::HandleELink mBreathEffect
+field EnemyKodongo 968 xlink::HandleELink mBreathEndEffect
+field EnemyKuChase 8E4 Timer mWaitTimer
+field EnemyKuChase 8F0 f32 mSpeed
+field EnemyKuChase 8F4 Timer mChaseTimer
+field EnemyKuChase 900 Timer mTargetTimer
+field EnemyKuChase 90C sead::Vector3f mTargetOffset
+field EnemyKuChase 91C f32 mLandShadowScale
+field EnemyKuChase 920 s32 mWaterFrames
+field EnemyKuChase 924 EnemyKuChaseDelegate mWaterFilter
+field EnemyKuChase 934 EnemyKuChaseJointCallback mJointCallback
+field EnemyKuChase 944 s32 mTargetHeadAngle
+field EnemyOctorok 904 StateMachine<EnemyOctorok> mStateMachine
+field EnemyOctorok 928 s32 mTargetAngle
+field EnemyOctorok 92C Timer mWalkTimer
+field EnemyOctorok 938 s32 mMouthJoint
+field EnemyOctorok 93C s32 mShotCount
+field EnemyOctorok 940 s32 mWallCount
+field EnemyOctorok 944 f32 mRangeSq
+field EnemyOctorok 948 Timer mReturnTimer
+field EnemyOctorok 964 bool mHasHitWall
+field EnemyOctorok 965 bool mTurnsLeft
+field EnemyOctorok 966 bool mReturnsHome
+field EnemyOctorok 8BC sead::ListImpl mRocks
+field EnemyOctorok 8C8 void* mFreeRocks
+field EnemyOctorok 8CC void* mRockWork
+field EnemyOctorok 8D0 s32 mRockNumMax
+field EnemyPoe 8E0 EnemyPoeJointCallback mJointCallback
+field EnemyPoe 8F0 s32 mFloatAngle
+field EnemyPoe 8F4 s32 mTargetAngle
+field EnemyPoe 8F8 sead::Vector3f mCurveEnd
+field EnemyPoe 904 sead::Vector3f mCurveControl
+field EnemyPoe 910 sead::Vector3f mCurveStart
+field EnemyPoe 91C f32 mCurveRate
+field EnemyPoe 920 Timer mMoveTimer
+field EnemyPoe 92C Timer mShuffleCounter
+field EnemyPoe 938 Timer mTurnTimer
+field EnemyPoe 944 Timer mAppearTimer
+field EnemyPoe 950 s32 mRoundSpeed
+field EnemyPoe 954 s32 mRoundAngle
+field EnemyPoe 95C s32 mSlots[8]
+field EnemyPoe 97C s32 mMemberIds[8]
+field EnemyPoe 9A4 s32 mShuffleFrames
+field EnemyPoe 9A8 EnemyPoeDelegate mEventDelegate
+field EnemyPoe 9B8 f32 mAlpha
+field EnemyPoe 9BC s32 mEyeAngle
+field EnemyPoe 958 f32* mTargetOffsets
+field EnemyPoe 99C s32 mShuffleSeed
+field EnemyPoe 9A0 s32 mShuffleLevel
+field EnemyPoe 9C0 bool mWaitsHidden
+field EnemyShooter 998 C_006D7124* mWeapon
+field EnemyShooter 99C C_006D7124* mBow
+field EnemyShooter 9A0 Collider* mWeaponCollider
+field EnemyShooter 9A4 CollisionShape* mWeaponShape
+field EnemyShooter 9A8 HitAttr* mWeaponHitAttr
+field EnemyShooter 9AC sead::Vector3f mWeaponOffset
+field EnemyShooter 9B8 EnemyShooterDelegate mWeaponDelegate
+field EnemyShooter 9C8 s32 mSwayAngle
+field EnemyShooter 9CC s32 mShootWaitFrames
+field EnemyShooter 9D0 s32 mProjectileModel
+field EnemyShooter 9D4 s32 mLostFrames
+field EnemyShooter 9D8 f32 mWeaponScale
+field EnemyShooter 9DC f32 mWeaponScaleSpeed
+field EnemyShooter 9E0 bool mIsWeaponVisible
+field EnemyShooterSpeeds 0 f32 mWalkSpeed
+field EnemyShooterSpeeds 4 f32 mMoveSpeed
+field EnemyShooterSpeeds 8 f32 mWeaponScaleSpeed
+field EnemyShooter 994 EnemyShooterSpeeds* mSpeeds
+field EnemyShooter 9E1 bool mIsFindAnim
+field C_006E60E4 96C s32 mOnFound[2]
+field C_006E60E4 974 s32 mOnReactionEnd[2]
+field C_006E60E4 97C s32 mWaitFrames
+field C_006E60E4 984 s32 mAppearAnim
+field C_006E60E4 98C bool mIsUpdated
+field EnemyStalfos 8E0 sead::Vector3f mTarget
+field EnemyStalfos 8EC f32 mJumpSpeed
+field EnemyStalfos 8F0 f32 mJumpRate
+field EnemyStalfos 8F4 f32 mJumpStartHeight
+field EnemyStalfos 8F8 EnemyStalfosJointCallback mJointCallback
+field EnemyStalfos 908 s32 mStep
+field EnemyStalfos 90C f32 mSpeed
+field EnemyStalfos 910 bool mIsFocused
+field EnemyStalfos 914 f32 mJumpGroundHeight
+field EnemyStalfos 918 u16 mEscapeWaitFrames
+field EnemyStalfos 91C sead::Vector3f mSweepStart
+field EnemyStalfos 928 sead::Vector3f mSweepEnd
+field EnemyStalfos 934 EnemyStalfosDelegate mAttackDelegate
+field EnemyStalfos 944 s32 mShadowTimer
+field EnemyStalfos 948 u16 mFallFrames
+field HitInfo 20 u8 mLayer
+slot EnemyKuChaseJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot EnemyPoeJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot EnemyStalfosJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot C_006E60E4 7C void playWeaponAnim(s32 anim, s32 blendFrames)
+func 001A6788 EnemyHipLoop::EnemyHipLoop(ActorParam* param)
+func 001A82F8 EnemyKodongo::EnemyKodongo(ActorParam* param)
+func 001A9CC4 EnemyKuChase::EnemyKuChase(ActorParam* param)
+func 001AB038 EnemyOctorok::EnemyOctorok(ActorParam* param)
+func 001AD594 EnemyPoe::EnemyPoe(ActorParam* param)
+func 001AF0AC EnemyShooter::EnemyShooter(ActorParam* param)
+func 001B3C90 EnemyStalfos::EnemyStalfos(ActorParam* param)
+func 0060396C void createEnemyHipLoop(ActorParam* param)
+func 00603998 void createEnemyKodongo(ActorParam* param)
+func 006039C0 void createEnemyKuChase(ActorParam* param)
+func 006039EC void createEnemyOctorok(ActorParam* param)
+func 00603A18 void createEnemyShooter(ActorParam* param)
+func 00603A70 void createEnemyStalfos(ActorParam* param)
+func 001A56C8 void EnemyHipLoop::updateSpeed(f32 targetSpeed)
+func 001A59B8 void EnemyHipLoop::updateMask()
+func 001A5D24 bool EnemyHipLoop::findPlayer()
+func 001A5E58 void EnemyHipLoop::dropMask()
+func 005283C8 bool EnemyHipLoop::isMaskHit(sead::Vector3f* position)
+func 001A634C bool EnemyHipLoop::onCollide(ContactInfo* contact)
+func 001A5458 bool EnemyHipLoop::isWayBlocked(sead::Vector3f* target, s32 a2)
+func 001A6E30 bool EnemyKodongo::isWallAhead()
+func 001A6F14 void EnemyKodongo::chooseDirection()
+func 001A786C f32 EnemyKodongo::updateFireShape(bool isEnding)
+func 001A7B50 void EnemyKodongo::updateFireEffect(xlink::HandleELink* effect)
+func 001A7F24 bool EnemyKodongo::onCollide(ContactInfo* contact)
+func 001A71A8 bool EnemyKodongo::onFireContact(ContactInfo* contact)
+func 005285A4 bool EnemyKodongo::canFireAtPlayer()
+func 00528734 f32 EnemyKodongo::getFireReach(sead::Vector3f* position, bool isPitched)
+func 005287F4 f32 EnemyKodongo::checkFireReach(f32* playerReach, s32* angleY, s32* angleX)
+func 001A91A8 void EnemyKuChase::lookAtPlayer()
+func 001A9468 F3 EnemyKuChase::chooseTargetOffset()
+func 001A9610 bool EnemyKuChase::isWaterAhead()
+func 001A991C bool EnemyKuChase::filterWater(ContactInfo* contact)
+func 00288CAC void EnemyOctorok::requestRock()
+func 001AAE38 bool EnemyOctorok::onCollide(ContactInfo* contact)
+func 00289120 bool ObjOctorokRock::shoot(sead::Vector3f* position, s32 angle, s32 ownerId)
+func 001ABBC0 void EnemyPoe::enterHide()
+func 001AD568 void EnemyPoe::executeHide()
+func 001ABDE0 void EnemyPoe::enterAppear()
+func 001AB7E8 void EnemyPoe::executeAppear()
+func 001AC370 void EnemyPoe::enterMoveWait()
+func 001ABC4C void EnemyPoe::executeMoveWait()
+func 001AC794 void EnemyPoe::enterRandomMove()
+func 001ABE78 void EnemyPoe::executeRandomMove()
+func 001AC4CC void EnemyPoe::enterEventWait()
+func 001ABCB8 void EnemyPoe::executeEventWait()
+func 001ACE40 void EnemyPoe::enterShuffleTurn0()
+func 001AC42C void EnemyPoe::executeShuffleTurn0()
+func 001ACB24 void EnemyPoe::enterShuffleMove()
+func 001AC1D8 void EnemyPoe::executeShuffleMove()
+func 001ACEA4 void EnemyPoe::enterShuffleTurn1()
+func 001AC47C void EnemyPoe::executeShuffleTurn1()
+func 001AC6B0 void EnemyPoe::enterRoundMove()
+func 001ABCBC void EnemyPoe::executeRoundMove()
+func 001AC92C void EnemyPoe::enterTargetMove()
+func 001AC0AC void EnemyPoe::executeTargetMove()
+func 001ACB00 void EnemyPoe::enterTargetWait()
+func 001AC1D4 void EnemyPoe::executeTargetWait()
+func 001AC3E0 void EnemyPoe::enterReaction()
+func 001ABC80 void EnemyPoe::executeReaction()
+func 001ABB68 void EnemyPoe::enterDie()
+func 001AD558 void EnemyPoe::executeDie()
+func 001AB87C bool EnemyPoe::isInLight()
+func 001AB9C8 bool EnemyPoe::onEvent(s32 event)
+func 0060823C void createEnemyGraveyardPoe(ActorParam* param)
+func 00605888 void createEnemyForestPoe(ActorParam* param)
+func 0060A6E0 void createEnemyHyu(ActorParam* param)
+func 006027D8 void createEnemyGhini(ActorParam* param)
+func 006068F0 void createEnemyLightGhini(ActorParam* param)
+func 001AE638 void EnemyShooter::enterMove()
+func 001AEB78 void EnemyShooter::executeMove()
+func 001AE5E4 void EnemyShooter::exitMove(s32 next)
+func 001AE888 void EnemyShooter::enterShoot()
+func 001AE2F4 void EnemyShooter::executeShoot()
+func 001AE85C void EnemyShooter::exitShoot(s32 next)
+func 001AE8BC void EnemyShooter::enterThrow()
+func 001AE3F4 void EnemyShooter::executeThrow()
+func 001AE868 void EnemyShooter::exitThrow(s32 next)
+func 001AE8FC bool EnemyShooter::onWeaponContact(ContactInfo* contact)
+func 00549010 sead::Matrix34f* EnemyShooter::getHandMatrix()
+func 001AE934 void EnemyShooter::onFound()
+func 001AE958 void EnemyShooter::onReactionEnd()
+func 001B23F0 bool EnemyStalfos::onAttackContact(ContactInfo* contact)
+func 004E2880 static void ObjArrow::shoot(sead::Vector3f* position, s32 angle, s16 kind, s32 ownerId, f32 speed, s16 model)
+var 0073E18C EnemyParam sEnemyHipLoopParam
+var 00740C00 EnemyParam sEnemyKodongoParam
+var 00740F00 EnemyParam sEnemyKuChaseParam
+var 00743574 EnemyParam sEnemyOctorokParam
+var 00745068 EnemyParam sEnemyPoeParam
+var 0074C24C EnemyParam sEnemyStalfosParam
+var 0070AA3C s32 sEnemyHipLoopSearchTurnMin
+var 0070AA40 s32 sEnemyHipLoopSearchTurnMax
+var 0070AA44 s32 sEnemyHipLoopWallAngle
+var 0070AA48 s32 sEnemyHipLoopSightAngle
+var 0070AA4C s32 sEnemyHipLoopMoveTurnMin
+var 0070AA50 s32 sEnemyHipLoopMoveTurnMax
+var 00740BF4 f32 sEnemyKodongoFireWidth
+var 00740BF8 f32 sEnemyKodongoFireHeight
+var 00740BFC f32 sEnemyKodongoFireLength
+var 0070ABF8 f32 sEnemyKodongoWallCos
+var 0070AC00 s32 sEnemyKodongoHalfSightAngle
+var 0070AC04 s32 sEnemyKodongoPitchMax
+var 0070AC08 s32 sEnemyKodongoSightAngle
+var 0070AE10 s32 sEnemyOctorokTurnSpeed
+var 0070AE14 s32 sEnemyOctorokAttackTurnSpeed
+var 00693938 s32 cActorId_EnemyOctorok
+var 0069393C s32 cActorId_EnemySlarok
+var 00693974 s32 cActorId_EnemyHipLoop
+var 00693978 s32 cActorId_EnemyKodongo
+var 00693A20 s32 cActorId_EnemyKuChase
+var 00693944 s32 cActorId_EnemyGraveyardPoe
+var 00693948 s32 cActorId_EnemyForestPoe
+var 0069394C s32 cActorId_EnemyHyu
+var 00693950 s32 cActorId_EnemyGhini
+var 00693954 s32 cActorId_EnemyLightGhini
+var 0069389C s32 cActorId_EnemySoldierBlue
+var 00693858 s32 cActorId_EnemyStalfos
+var 0069385C s32 cActorId_EnemyStalfosBone
+var 00693898 s32 cActorId_EnemySoldierGreen
+var 006938AC s32 cActorId_EnemyShooterArrow
+var 006938B0 s32 cActorId_EnemyShooterSpear
+var 006938BC s32 cActorId_EnemyMoriblinShooterSpear
+var 006938CC s32 cActorId_EnemyShooterGreat
+var 0070AEA4 s32 sEnemyPoeSideAngle
+var 0070AEA8 s32 sEnemyPoeTurnSpeed
+var 0070AEAC s32 sEnemyPoeEyeAngleMax
+var 0070AEB0 s32 sEnemyPoeEyeTurnSpeed
+var 006987DC f32 sEnemyPoeTargetOffsets0[16]
+var 0069881C f32 sEnemyPoeTargetOffsets1[16]
+var 0069885C f32 sEnemyPoeTargetOffsets2[16]
+var 0069A5A4 EnemyShooterSpeeds sEnemyShooterArrowSpeeds
+var 0069A5B0 EnemyShooterSpeeds sEnemyShooterSpearSpeeds
+var 0069A5BC EnemyShooterSpeeds sEnemyMoriblinShooterSpeeds
+var 0069A5C8 EnemyShooterSpeeds sEnemyShooterGreatSpeeds
+var 0070B460 s32 sEnemyStalfosSightAngle
+var 0070B464 s32 sEnemyStalfosLookTurnSpeed
+var 0070B468 s32 sEnemyStalfosWalkTurnSpeed
+var 0074C234 sead::Vector3f sEnemyStalfosExtraSphereOffset
+var 0074C240 sead::Vector3f sEnemyStalfosThrowOffset
+var 0074C294 sead::Vector3f sEnemyStalfosBoneOffset
+var 006930A4 s32 cActorId_EnemyTogegoma
+var 006930A8 s32 cActorId_EnemyFallMaster
+var 006930AC s32 cActorId_EnemyLikeLike
+var 006930B0 s32 cActorId_EnemyRupeeLike
+var 006930C0 s32 cActorId_EnemyHagureBoss
+var 00693178 s32 cActorId_ObjGoroIron
+var 0069317C s32 cActorId_ObjGoroNeedle
+var 00693308 s32 cActorId_MiniGameRSPeace
+var 0069330C s32 cActorId_MiniGameRSCrowly
+var 0069382C s32 cActorId_EnemyShadowLink
+var 00693830 s32 cActorId_EnemyAmos
+var 00693834 s32 cActorId_EnemyGimos
+var 00693838 s32 cActorId_EnemyIceGimos
+var 0069383C s32 cActorId_EnemyBigIceGimos
+var 00693840 s32 cActorId_EnemyFireGimos
+var 00693844 s32 cActorId_EnemyGueldMan
+var 00693848 s32 cActorId_EnemyBuzzBlob
+var 0069384C s32 cActorId_EnemyLeever
+var 00693850 s32 cActorId_EnemyIronBall
+var 00693854 s32 cActorId_EnemyStal
+var 00693860 s32 cActorId_EnemyTektight
+var 00693864 s32 cActorId_EnemyPamet
+var 00693868 s32 cActorId_EnemyRopa
+var 0069386C s32 cActorId_EnemyRope
+var 00693870 s32 cActorId_EnemyPawn
+var 00693874 s32 cActorId_EnemyCrowly
+var 00693878 s32 cActorId_EnemyKyune
+var 0069387C s32 cActorId_EnemyTail
+var 00693880 s32 cActorId_EnemyUraTail
+var 00693884 s32 cActorId_EnemyDegTail
+var 00693888 s32 cActorId_EnemyDegTail2
+var 0069388C s32 cActorId_EnemyEyegore
+var 00693890 s32 cActorId_EnemyBlueEyegore
+var 00693894 s32 cActorId_EnemyRedEyegore
+var 006938A0 s32 cActorId_EnemySoldierDagger
+var 006938A4 s32 cActorId_EnemySoldierGreenSpear
+var 006938A8 s32 cActorId_EnemySoldierRedSpear
+var 006938B4 s32 cActorId_EnemyMoriblinSword
+var 006938B8 s32 cActorId_EnemyMoriblinSpear
+var 006938C0 s32 cActorId_EnemyTarosBlue
+var 006938C4 s32 cActorId_EnemyTarosRed
+var 006938C8 s32 cActorId_EnemySoldierGreat
+var 006938D0 s32 cActorId_EnemyGooze
+var 006938D4 s32 cActorId_EnemyKnuckleMaster
+var 006938D8 s32 cActorId_EnemyDeadRock
+var 006938DC s32 cActorId_EnemySalamander
+var 006938E0 s32 cActorId_EnemyBiri
+var 006938E4 s32 cActorId_EnemyBari
+var 006938E8 s32 cActorId_EnemyKatabiri
+var 006938EC s32 cActorId_EnemyKatabari
+var 006938F0 s32 cActorId_EnemyGigabari
+var 006938F4 s32 cActorId_EnemyPopo
+var 006938F8 s32 cActorId_EnemyRedPopo
+var 006938FC s32 cActorId_EnemyBubble
+var 00693900 s32 cActorId_EnemyIceBubble
+var 00693904 s32 cActorId_EnemyGibdo
+var 00693908 s32 cActorId_EnemySandBoss
+var 0069390C s32 cActorId_EnemySandBossChild
+var 00693914 s32 cActorId_EnemyMediumGanon
+var 0069392C s32 cActorId_EnemyZora
+var 00693930 s32 cActorId_EnemyZazakku
+var 00693934 s32 cActorId_EnemyZazakkuRed
+var 00693940 s32 cActorId_EnemyDeviland
+var 00693958 s32 cActorId_EnemyWirtBody
+var 00693960 s32 cActorId_EnemyUraWirtBody
+var 00693968 s32 cActorId_EnemyPeace
+var 0069396C s32 cActorId_EnemyGoo
+var 00693970 s32 cActorId_EnemyCoppi
+var 0069397C s32 cActorId_EnemyJewelRock
+var 00693984 s32 cActorId_EnemyBee
+var 00693988 s32 cActorId_EnemyHinox
+var 0069398C s32 cActorId_EnemyIceHinox
+var 00693990 s32 cActorId_EnemyClione
+var 00693994 s32 cActorId_EnemyCreepee
+var 00693998 s32 cActorId_EnemyIceCreepee
+var 0069399C s32 cActorId_EnemyTendol
+var 006939A0 s32 cActorId_EnemyHover
+var 006939A4 s32 cActorId_EnemyMoldworm
+var 006939A8 s32 cActorId_EnemyFireMoldworm
+var 006939AC s32 cActorId_EnemyHockBock
+var 006939B0 s32 cActorId_EnemyHockBockBullet
+var 006939B4 s32 cActorId_EnemyIronSoldier
+var 006939B8 s32 cActorId_EnemyIronSoldierSilver
+var 006939BC s32 cActorId_EnemyIronSoldierFire
+var 006939C0 s32 cActorId_EnemyBubbleRope
+var 006939C4 s32 cActorId_EnemyKu
+var 006939C8 s32 cActorId_EnemyGapura
+var 006939CC s32 cActorId_EnemyKyameron
+var 006939D0 s32 cActorId_EnemyOmugai
+var 006939D4 s32 cActorId_EnemyGeeze
+var 006939DC s32 cActorId_EnemyKeese
+var 006939E0 s32 cActorId_EnemyChasupa
+var 006939E4 s32 cActorId_EnemySoldierBomb
+var 006939E8 s32 cActorId_EnemyBombZako
+var 006939F0 s32 cActorId_EnemyTainon
+var 006939F8 s32 cActorId_EnemyBlackShueyes
+var 00693A00 s32 cActorId_EnemyWizrobeFire
+var 00693A04 s32 cActorId_EnemyWizrobeIce
+var 00693A08 s32 cActorId_EnemyLynel
+var 00693A0C s32 cActorId_EnemyNuranuru
+var 00693A10 s32 cActorId_EnemyFunguin
+var 00693A14 s32 cActorId_EnemyGiibo
+var 00693A18 s32 cActorId_EnemyJellyGiibo
+var 00693A1C s32 cActorId_EnemyHinoxCharge
+var 00693A24 s32 cActorId_EnemyKuLand
+local 001A5458 start=b50 end=b44 query=b38 isBlocked=0,0.43.r0
+local 001A5534 offset=b20 playerAngle=8,1.9.r0
+local 001A56C8 rate=0,0.4.s1 newSpeed=d,0.4.s0
+local 001A5738 frames=0,0.11.r0 turn=17,0.5.r0
+local 001A57D8 frames=0,0.11.r0
+local 001A5884 rate=3c,0.0.s0 layer=14,0.0.r1
+local 001A59B8 tipPosition=b28 velocityY=64,0.3.s16 minVelocityY=64,0.5.s0 newAlpha=72,0.8.s0 hookShot=30,0.4.r0
+local 001A5C4C frames=b,0.16.r0
+local 001A5D24 toPlayer=b20 difference=b14 absDifference=19,0.13.r0 deltaX=2c,0.7.s0 deltaZ=2c,0.9.s1
+local 001A5E58 velocity=b18 goesLeft=0,0.2.r0
+local 001A5F84 effect=b28
+local 001A634C offset=b40 difference=b34 turn=b30 wallAngle=e,0.3.r11 backAngle=e,0.4.r8 absDifference=e,0.9.r0 direction=1f,0.8.r6 playerDirection=1f,0.12.r5 absTurn=1f,0.20.r0 newAngle=72,0.0.r0 turnsBack=3f,0.2.r0 spread=44,0.5.r0
+local 001A65D8 toHome=b28 deltaX=19,0.6.s0 deltaZ=19,0.8.s1 frames=2a,0.6.r0
+local 001A6730 newState=11,1.0.r1
+local 001A6788 modelName=b40 mask=0,0.34.r0
+local 005283C8 offset=b28 maskPosition=b1c deltaX=0,0.19.s1 deltaZ=0,0.20.s0
+local 001A6E30 query=b58 start=b2c end=b20
+local 001A6F14 excluded=0,0.2.r6 newDirection=10,0.6.r0 opposite=1d,1.1.r1 frames=29,0.9.r0
+local 001A786C sin=b6c cos=b5c offset=b68 mouthPosition=b48 reachLength=0,0.12.s16 step=10,0.0.s2 newLength=16,0.0.s2 centerDistance=55,1.1.s0 targetLength=0,0.8.s0
+local 001A7B50 mouthX=0,0.10.s19 mouthY=0,0.11.s20 mouthZ=0,0.12.s21
+local 001A7F24 forward=b20 angle=1a,0.3.r0
+local 001A8024 pitch=b10
+local 001A80F4 pitch=b18 targetAngle=0,0.5.r1 hasTurned=9,0.2.r6 isTimeUp=3e,1.1.r0 canStop=41,0.0.F0 reach=53,0.6.s0
+local 001A82F8 fireCollider=0,0.25.r0 ownerId=b3c
+local 005285A4 work=b28 halfAngle=13,0.5.s0 absDifference=26,0.27.r0 absPitch=48,0.1.r0 playerAngle=26,0.20.r0 reach=4e,0.4.s0
+local 00528734 deltaX=0,0.20.s2 deltaZ=0,0.22.s0 deltaY=18,0.2.s2 fullLength=0,0.21.s4 reach=18,0.6.s0 mouthY=0,0.13.s5 mouthMatrix=0,0.16.r0
+local 005287F4 target=b68 hit=b58 mouthPosition=b38 end=b2c direction=b20 mouthMatrix=0,0.10.r0 isBlocked=2e,0.12.r0 reach=3a,1.0.s0
+local 001A71A8 isHit=18,0.0.r0 reach=21,0.3.s0
+local 001A72C4 effect=b18 frames=17,0.3.r0
+local 001A73C4 frames=0,0.20.r0
+local 001A7490 frames=11,0.7.r0 waitFrames=26,1.0.r0
+local 001A75E4 lastFrame=0,0.7.s16 framesLeft=0,0.14.r5
+local 001A76B8 effect=b18
+local 001A77B8 playerReach=b18 pitch=b14 reach=b,0.6.s0
+local 001A7A90 toPlayer=b18
+local 001A8B48 target=b3c move=b30 toTarget=b24 waterFrames=15,0.1.r1 deltaX=26,0.16.s0 deltaZ=26,0.17.s3 targetDeltaX=3f,0.2.s0 targetDeltaZ=3f,0.3.s3 startDeltaX=4d,0.3.s0 startDeltaZ=4d,0.4.s1 newSpeed=74,0.26.s0
+local 001A8E1C toStart=b28 move=b1c isWet=0,0.1.r0 waterFrames=a,0.1.r0 deltaX=3c,0.4.s0 deltaZ=3c,0.6.s1
+local 001A9098 frames=0,0.13.r0
+local 001A91A8 difference=b28 toPlayer=b24 playerAngle=0,0.11.r0 headAngle=15,1.0.r0
+local 001A9468 offset=b50 fromPlayer=b44 difference=b2c angle=0,0.17.r7 distance=25,0.12.s16 absDifference=25,0.14.r7
+local 001A9610 query=b70 start=b44 end=b38 offset=b2c ahead=b20 isHit=0,0.61.r0
+local 001A993C shadowScale=b20 velocityY=5b,0.3.s1
+local 001A9B8C toPlayer=b30 deltaX=9,0.5.s0 deltaZ=9,0.7.s1
+local 001A9CC4 headJoint=99,0.232.r0
+local 003714E0 matrix=b70 rotation=b40
+local 00320AB8 matrix=b70 rotation=b40
+local 0038F2E4 matrix=b58 sin=b28 cos=b24 cosAngle=a,0.21.s9 sinAngle=a,0.19.s10
+local 001AA41C toStart=b30 deltaX=9,0.4.s0 deltaZ=9,0.6.s1 isTooFar=0,0.2.r6 newAngle=90,0.4.r0 homeAngle=68,0.2.r0
+local 001AA6BC frames=16,0.6.r0
+local 001AA86C position=b30 rock=22,0.3.r4 newState=4b,1.2.r1
+local 001AAA5C position=b30 rock=2e,0.3.r4
+local 001AAF3C isVisible=0,0.5.r0 deltaX=1c,0.4.s0 deltaZ=1c,0.6.s1
+local 00288CAC param=b2d0
+local 00289120 isShot=7,1.0.r0 owner=1d,0.1000.r0
+local 004E2880 param=b2e8
+local 001AB7E8 oldTime=0,0.6.F0 newTime=9,0.0.r2 alpha=19,1.0.s0
+local 001AB87C lightShape=b68 isLit=40,0.6.r0
+local 001AB9C8 isDone=0,0.2.r7 member=6,0.0.r1
+local 001ABCBC position=b28 cos=b1c sin=b18 newRoundAngle=14,0.3.r1 slot=14,0.8.r0
+local 001ABE78 rate=0,0.6.s0 endX=0,0.11.s3 endZ=0,0.12.s2 startWeight=1d,0.9.s5 controlWeight=1d,0.5.s7 isLit=35,0.1.r0 isQuiet=64,1.0.r0
+local 001AC0AC rate=8,0.20.s0 endX=8,0.22.s4 endZ=8,0.23.s3 restRate=2b,0.18.s4
+local 001AC1D8 rate=a,0.23.s0 endX=a,0.25.s5 endZ=a,0.26.s4 restRate=39,0.0.s1 height=39,0.25.s0
+local 001AC4CC position=b48 offset=b3c cos=b30 sin=b2c arrangement=0,0.4.r10 slot=2c,0.1.r0 ownSlot=4b,0.3.r0
+local 001AC6B0 position=b38 offset=b2c cos=b20 sin=b1c slot=0,0.7.r0
+local 001AC794 randomBits=0,0.4.r0 range=e,0.14.r0 oldAngle=0,0.2.r7
+local 001AC92C arrangement=b,0.0.r1 slot=39,0.12.r3
+local 001ACB24 cos=b68 sin=b64 random=b60 offset=b50 position=b44 newSlot=c,0.7.r1 otherSlot=18,0.0.r0 ownSlot=18,0.1.r1 oldSlot=18,0.3.r2 firstSlot=25,0.7.r1 slot=3a,0.9.r0 frames=9d,1.0.r0 extraFrames=9f,0.7.r0
+local 001AD140 eyeAngle=b20 newFloatAngle=1d,0.4.r0 moveAngle=6b,1.0.r0 velocityX=b5,0.3.G2 velocityX2=5c,0.0.s1
+local 001AD594 spawnParam=b308 eyeJoint=89,0.7.r0 offsets=6d,0.0.r0 arrangement=0,0.81.r1
+local 001AE2F4 position=b14
+local 001AE3F4 position=b20 javelin=7,0.13.r5
+local 001AE6F8 request=b70
+local 001AE8FC isHit=a,1.0.r0
+local 001AE9E0 position=b28 handPosition=b1c scale=11,0.3.s0
+local 001AEB78 roundedAngle=2c,0.16.r0 newSwayAngle=2c,0.17.r1 sway=2c,0.32.s0 isArcher=78,1.0.r7 hasTurned=7a,0.4.r8 absTurn=84,0.4.r0 playerX=91,0.4.s0 playerZ=91,0.5.s1 moveZ=91,0.12.s1 moveX=91,0.14.s0 isBlocked=be,0.71.r0 sight=11a,0.2.r0
+local 001AF0AC actorId=0,0.66.r8 modelName=b7c weaponName=ba8 collider=d1,0.1.r0 newWeapon=13d,0.15.r0 newBow=168,0.8.r0 bowModel=168,0.6.r5 ownerId=b44
+local 001B20E8 newState=e,1.0.r1
+local 001B2130 toPlayer=b7c forward=b88 tiltMatrix=b5c offset=b68 position=ba4 boneOffset=b34 playerAngle=23,0.10.r0
+local 001B23F0 isHit=0,0.2.r5
+local 001B2424 newScale=0,0.14.s0 height=0,0.17.s1 progress=32,0.1.s1 velocityY=32,0.2.s4 velocityX=32,0.7.s0 velocityZ=4a,0.1.s0 touchesWall=64,0.1.r0
+local 001B2660 newState=1b,1.0.r1
+local 001B280C excess=0,0.5.s0 newScale=e,1.0.s0 isAnimDone=44,0.0.r0 isReactionDone=49,1.0.r1
+local 001B296C heightDiff=12,0.4.s0 deltaX=1e,0.6.s0 deltaZ=1e,0.7.s1
+local 001B2AF8 heightDiff=23,0.4.s3 deltaX=23,0.6.s0 deltaZ=23,0.7.s1
+local 001B2C60 offset=b48 toPlayer=b30 playerAngle=0,0.26.r0
+local 001B305C query=b90 emptyQuery=b54 deltaX=8c,0.4.s1 deltaZ=8c,0.6.s0 fallFrames=5b,0.2.r0
+local 001B33FC difference=b20 heightDiff=3d,0.4.s0 deltaX=49,0.6.s0 deltaZ=49,0.7.s1 rangeHeight=68,1.0.s1 turn=19,0.4.r0 playerAngle=73,0.10.r0 absDifference=73,0.16.r0
+local 001B369C toPlayer=b38 difference=b20 heightDiff=18,0.4.s0 deltaX=24,0.6.s0 deltaZ=24,0.7.s1 rangeHeight=37,0.5.s1 playerAngle=4b,0.11.r0 absDifference=4b,0.17.r0 newStep=87,1.0.r0
+local 001B3970 difference=b28 newSpeed=8,0.10.s0 turn=1a,0.4.r0 heightDiff=3f,0.3.s0 deltaX=4a,0.6.s0 deltaZ=4a,0.7.s1 targetDeltaX=5d,0.5.s0 targetDeltaZ=5d,0.7.s1 rangeHeight=6a,0.5.s1 playerAngle=7e,0.11.r0 absDifference=7e,0.17.r0 framesLeft=b0,0.1.r1
+local 001B3C90 headJoint=3e,0.19.r0 parent=b8,0.255.r0

@@ -1,0 +1,446 @@
+class S_00362834 PlayerAction
+class 006E3098 PlayerStateMove
+class 006E58AC PlayerPathCheck
+class 006E4984 PlayerStateDamage
+class S_002D13A4 PlayerKnockDown
+class 006DD780 PlayerStateDie
+class S_TagSoundPlayer_448 TagSoundPlayerNode
+class 006F4C2C ObjPotDelegate
+same S_C_006E6DA8_1C PlayerObject
+same S_0028F2F0 PlayerStateMgr
+same S_00291CB4 PlayerStateMgr
+same S_002900EC PlayerStateMgr
+same S_0053F958 PlayerStateMgr
+same S_0053F958_10 PlayerObject
+same S_0054CB00 PlayerWallInfo
+same S_005531F8 PlayerMover
+same S_00377220 PlayerPathCheck
+same S_00376DF8 PlayerPathCheck
+same S_001DD3A0 PlayerObject
+same S_0054640C PlayerMagic
+same S_0054C9F0 PlayerInput
+same S_0054A588 C_006DF018
+same S_002D41D4 PlayerPart
+same S_002D4054 PlayerMagic
+same S_002902CC PlayerStateMgr
+same S_004D74A8 MassTree
+same S_TagSoundPlayer_4C0 TagSoundPlayerNode
+same S_0029A460 TagSoundPlayer
+same S_001DF6DC SndObj
+same S_001DFFC4 SndObj
+same S_001DF7A4 SndObj
+same S_001DFE74 SndObj
+same S_001DFECC SndObj
+same S_001E0018 SndObj
+same S_0025B630 SoundHandle
+same S_0025B7C4 SoundHandle
+same S_0025B79C SoundHandle
+same S_001DF86C_ SndObj
+same S_004B0214 ContactInfo
+same S_002D4210_ PlayerPart
+same S_002D4210 ActorModel
+same S_002760A4 sead::Vector3f
+same S_002707A4 FilterMgr
+same S_002706E0 FilterMgr
+enum Actor/Player/PlayerActionKind u8 { cPlayerAction_None = 0, cPlayerAction_OpenBox = 1, cPlayerAction_OpenDoor = 2, cPlayerAction_OpenDoorFailure = 3, cPlayerAction_Grab = 4, cPlayerAction_GrabHeavy = 5, cPlayerAction_Lift = 6, cPlayerAction_Throw = 7, cPlayerAction_EnterWall = 8, cPlayerAction_LeaveWall = 9, cPlayerAction_Swim = 10, cPlayerAction_Talk = 11, cPlayerAction_Read = 12, cPlayerAction_Look = 13, cPlayerAction_Check = 14, cPlayerAction_Grasp = 15, cPlayerAction_Touch = 16, cPlayerAction_Start = 17, cPlayerAction_Pullup = 18, cPlayerAction_GraspPull = 19, cPlayerAction_CantGrab = 20, cPlayerAction_TakeAlong = 21, cPlayerAction_TakeAlongBandolero = 22, cPlayerAction_KeepWait = 23, cPlayerAction_GetItem = 24, cPlayerAction_Swing = 25, cPlayerAction_GetPouch = 26, cPlayerAction_CheckKinSta = 27 }
+enum Actor/TagSoundPlayerKind u8 { cTagSoundPlayerKind_Mover = 0, cTagSoundPlayerKind_RoomLink = 1, cTagSoundPlayerKind_EnvSound = 2 }
+enum Actor/TagSoundPlayerSound s32 { cTagSoundPlayerSound_StartUp = 0, cTagSoundPlayerSound_Rest = 1, cTagSoundPlayerSound_Move = 2, cTagSoundPlayerSound_Start = 3, cTagSoundPlayerSound_Stop = 4 }
+enum Actor/Object/ObjPotState u8 { cObjPotState_Wait = 0, cObjPotState_Carried = 1, cObjPotState_Thrown = 2, cObjPotState_Fall = 3 }
+enum Actor/Object/ObjPotFloor u8 { cObjPotFloor_Unknown = 0, cObjPotFloor_Hole = 1, cObjPotFloor_Water = 2, cObjPotFloor_Ground = 3 }
+enum Collision/Material u8 { cMaterial_Default = 0, cMaterial_Ground = 1, cMaterial_Soil = 2, cMaterial_Wood = 3, cMaterial_Grass = 4, cMaterial_Stone = 5, cMaterial_Sand = 6, cMaterial_Iron = 7, cMaterial_Carpet = 8, cMaterial_Ice = 9, cMaterial_Snow = 10, cMaterial_Lava = 11, cMaterial_Water = 12, cMaterial_Fire = 13, cMaterial_WireNet = 14, cMaterial_Close = 15, cMaterial_Valley = 16, cMaterial_Air = 17, cMaterial_Air2 = 18, cMaterial_Jump = 19, cMaterial_Leaf = 20, cMaterial_Pikopiko = 21, cMaterial_Ice2 = 22, cMaterial_Stone2 = 23, cMaterial_Close2 = 24 }
+size ActionInfo 18
+size ObjPotDelegate 10
+file C_006E6DA8 Actor/Player/PlayerTalker
+file C_006E3098 Actor/Player/PlayerStateMove
+file C_006E4984 Actor/Player/PlayerStateDamage
+file C_006DD780 Actor/Player/PlayerStateDie
+file F_001DD354 Actor/Player/PlayerObjectStageSwitch
+file F_001DDCC4 Actor/Player/PlayerObjectLookAt
+file F_001DE134 Actor/Player/PlayerObjectApple
+file F_001DF478 Save/SaveFileReset
+file ObjApple Actor/Object/ObjApple
+file TagSoundPlayer Actor/TagSoundPlayer
+file F_001DF744 Sound/SndObjFxSend
+file F_001DF950 Sound/SndObjUpdate
+file F_001DFE74 Sound/SndObjHandle
+file F_001DFFA8 Sound/SndObjStart
+file F_001E0018 Sound/SndObjPrepare
+file F_001E0634 Resource/GameResourceMgrArchive
+file ObjPot Actor/Object/ObjPot
+file F_001E0B94 Resource/GameResourceMgrDevice
+file F_001E0C5C Resource/GameResourceMgrPushHeaps
+note 001DBF54 The name may hold two animations with a colon between them; the second one follows the first.
+note PlayerAction What the A button would do now, and with which actor.
+note PlayerStateMove Link standing, walking and jumping; from here the A button and the items lead to the other states.
+note PlayerPathCheck Finds out whether something is in the way of a sphere that moves along a line.
+note 0028F344 Whether the angles are more than 100 degrees apart.
+note PlayerStateDamage Everything that is done to Link: knocked back, burnt, frozen, swallowed, falling into holes, lava and water.
+note PlayerKnockDown Throws Link to the floor, forward or backward, and brings them to rest there.
+note PlayerStateDie Link out of life: the darkness closes in on them, then a fairy brings them back or the game is over.
+note TagSoundPlayer Plays the sounds of things that move on rails: for starting, moving, stopping and resting.
+note TagSoundPlayerKind A room link only lends its room to the sound players it is linked to; an environment sound follows the actor's direction.
+note TagSoundPlayerNode While it is free, mValue holds the next free node.
+note TagSoundPlayer.mStartedMovers One bit for each mover, like the three after it.
+note ObjPot A pot that can be carried and thrown; it breaks where it lands.
+note PickupItem.mCollisionKind 0 moves the item with full collision, 2 without any.
+note 004EBC10 Appends the name of the ground's material if there is a sound of that name.
+note 001DDCDC Fills the first empty bottle on the item buttons with what was caught or bought.
+note 00347FE8 A jump off a ledge is made longer where the ground below is further away.
+note 00553720 The table's flags say whether an action needs or allows being merged, in the air, or carrying something.
+note 00299C04 Each mover has one bit in the four masks, so that a sound starts only when what it does changes.
+note PlayerStateDamage.mIsHarmless No damage was taken, so there is no voice, no glow and no blinking.
+note PlayerState.mExtraSpeed Grows slowly while Link runs at full speed.
+field PlayerTalker 1C PlayerObject* mPlayer
+field PlayerAction 0 PlayerActionKind mKind
+field PlayerAction 4 s32 mActorId
+field PlayerStateMgr 20 PlayerAction mAction
+field PlayerStateMgr C8 bool mIsDestroying
+field PlayerStateMgr 170 sead::Vector3f mTornadeCameraPosition
+field PlayerState 38 sead::Vector3f* mMoveInput
+field PlayerState 40 PlayerWallInfo* mWallInfo
+field PlayerState 44 s32* mCarriedId
+field PlayerState 54 PlayerColliders* mColliders
+field PlayerState 5C s32 mStickAngle
+field PlayerState 60 f32 mExtraSpeed
+field PlayerMover 4C0 sead::Vector3f mLedgeNormal
+field PlayerMover 4CC f32 mLedgeContact
+field PlayerMover 4F4 f32 mStickPower
+field PlayerMover 4F8 s32 mStickAngle
+field PlayerMover 52B bool mIsJumping
+field PlayerMover 52C bool mIgnoresMaterial
+field PlayerAction 8 ActionInfo mInfo
+field PlayerStateMove 70 bool mHasLanded
+field PlayerStateMove 71 bool mIsFallingFast
+field PlayerStateMove 74 bool mIsGetDemoWanted
+field PlayerStateMove 78 GetItem mGetItem
+field PlayerStateMove 80 s32 mJumpAngle
+field PlayerStateMove 88 f32 mStartHeight
+field PlayerPathCheck 14 s32 mOwnerId
+field PlayerPathCheck 18 f32 mRadius
+field PlayerPathCheck 1C Material mMaterial
+field PlayerPathCheck 1E u16 mAttribute
+field PlayerPathCheck 20 sead::Vector3f mNormal
+field PlayerPathCheck 2C s32 mAngle
+field PlayerPathCheck 30 bool mIgnoresLedges
+field PlayerPathCheck 31 bool mIsFloorOnly
+field PlayerPathCheck 32 bool mIsAngleChecked
+field PlayerInput 14 sead::ControllerBase* mPad
+field PlayerKnockDown 0 PlayerObject* mPlayer
+field PlayerKnockDown 4 PlayerMover* mMover
+field PlayerKnockDown 8 PlayerModel* mModel
+field PlayerKnockDown C sead::Vector3f* mPosition
+field PlayerKnockDown 10 sead::Vector3f* mVelocity
+field PlayerKnockDown 14 s32* mAngle
+field PlayerKnockDown 18 bool mHasLanded
+field PlayerKnockDown 19 bool mIsFromBehind
+field PlayerKnockDown 1C f32 mTurnRate
+field PlayerStateDamage 70 PlayerKnockDown mKnockDown
+field PlayerStateDamage 90 s32 mBounceFrames
+field PlayerStateDamage 94 bool mIsBlinkOff
+field PlayerStateDamage 95 bool mWasShieldDamage
+field PlayerStateDamage 96 bool mCanFlutter
+field PlayerStateDamage 98 bool mIsHarmless
+field PlayerStateDamage 99 bool mIsLavaJumpLow
+field PlayerStateDamage 9A bool mIsReturnWanted
+field PlayerStateDamage 9B bool mIsFromTornade
+field PlayerStateDamage A0 s32 mPullingActorId
+field PlayerStateDamage A4 sead::Matrix34f mGrabMatrix
+field PlayerStateDamage D4 bool mIsStageChangeWanted
+field PlayerStateDamage D5 bool mIsStageChanging
+field PlayerStateDamage D6 bool mHasGrabMatrix
+field PlayerStateDamage D7 bool mHasLikeLikeMatrix
+field PlayerStateDamage D8 sead::Vector3f mBounceVelocity
+field PlayerStateDamage E4 s32 mStruggleFrames
+field PlayerStateDamage E8 f32 mStartHeight
+field PlayerStateDamage EC s32 mLikeLikeDamage
+field PlayerStateDamage F0 s32 mLavaFrames
+field PlayerStateDamage F4 f32 mCameraOffset
+field PlayerStateDamage F8 Spring mCameraSpring
+field PlayerStateDie 74 ActorModel* mStencilSphere
+field PlayerStateDie 78 ActorModel* mStencilPlane
+field PlayerStateDie 7C f32 mSphereScale
+field PlayerStateDie 80 Timer mTimer
+field PlayerStateDie 8C Spring mAngleSpring
+field PlayerStateDie 94 f32 mGoalAngle
+field PlayerStateDie 98 f32 mStartAngle
+field PlayerStateDie 9C s32 mStep
+field ObjApple 4F8 Timer mMoveTimer
+field ObjApple 504 sead::Vector3f mDropPosition
+field ObjApple 510 sead::Vector3f mDropGoal
+field ObjApple 51C sead::Vector3f mGoalVelocity
+field ObjApple 528 sead::Quatf mRotation
+field ObjApple 538 sead::Quatf mGoalRotation
+field ObjApple 548 f32 mHangRate
+field ObjApple 54C f32 mDropDistance
+field ObjApple 550 s32 mBounceNum
+field TagSoundPlayerNode 0 s32 mValue
+field TagSoundPlayerNode 4 sead::ListNode mListNode
+field TagSoundPlayer 40C sead::FixedSafeString<32> mName
+field TagSoundPlayer 438 TagSoundPlayerKind mKind
+field TagSoundPlayer 43C sead::ListImpl mMoverIds
+field TagSoundPlayer 448 TagSoundPlayerNode* mFreeMoverNode
+field TagSoundPlayer 44C TagSoundPlayerNode* mMoverNodes
+field TagSoundPlayer 450 s32 mMoverNodeMax
+field TagSoundPlayer 4B4 sead::ListImpl mLinkedRooms
+field TagSoundPlayer 4C0 TagSoundPlayerNode* mFreeRoomNode
+field TagSoundPlayer 4C4 TagSoundPlayerNode* mRoomNodes
+field TagSoundPlayer 4C8 s32 mRoomNodeMax
+field TagSoundPlayer 4FC u32 mStartedMovers
+field TagSoundPlayer 500 u32 mRestingMovers
+field TagSoundPlayer 504 u32 mMovingMovers
+field TagSoundPlayer 508 u32 mStoppedMovers
+field TagSoundPlayer 50C xlink::LocatorSLink mLocators[5]
+field TagSoundPlayer 570 s32 mSoundIds[5]
+field TagSoundPlayer 584 SoundHandle mSoundHandles[5]
+field TagSoundPlayer 764 s32 mRailTurnCondition
+field TagSoundPlayer 768 bool mIsInitialized
+field TagSoundPlayer 769 bool mPlaysHere
+field TagSoundPlayer 76A bool mPlaysInAllRooms
+field TagSoundPlayer 76B bool mIsInLinkedRoom
+field TagSoundPlayer 76C bool mCanPlay
+field TagSoundPlayer 76D bool mIsPauseWanted
+field SndObj 2C SoundHandle* mOwner
+field SoundHandle 14 nw::snd::StartInfo mStartInfo
+field ObjPot 4F4 ActorModel* mPotModel
+field ObjPot 4F8 Animator* mColorAnimator
+field ObjPot 4FC ObjPotState mState
+field ObjPot 500 CollisionShape* mShape
+field ObjPot 504 Collider mCollider
+field ObjPot 568 Shadow* mShadow
+field ObjPot 56C bool mIsBroken
+field ObjPot 56D bool mIsThrowOver
+field ObjPot 56E ObjPotFloor mFloorState
+field ObjPot 574 f32 mBaseHeight
+field ObjPot 578 f32 mHeightScale
+field ObjPot 57C f32 mShapeOffsetY
+field ObjPot 580 f32 mGravity
+field ObjPot 584 f32 mShapeHeightMax
+field ObjPot 588 f32 mFloorHeight
+field ObjPot 58C Timer mThrowTimer
+field ObjPot 598 sead::Vector3f mScale
+field ObjPot 5A4 FallMotion mFallMotion
+field ObjPotDelegate 4 ObjPot* mOwner
+field ObjPotDelegate 8 s32 mFunction[2]
+field ObjPot 5B8 ObjPotDelegate mMoveDelegate
+field ObjPot 5C8 ObjPotDelegate mHitDelegate
+field ObjPot 56F bool mTouchesQuicksand
+field GroundContact 18 Material mMaterial
+field PlayerMover 534 Material mSplashMaterial
+field PlayerStateMgr 7C bool mAreItemsDisabled
+field PlayerStateMgr C9 bool mIsSwordPutAway
+field PlayerStateMgr C4 bool mWasPeaceful
+field PlayerStateMgr 160 u8 mMiniGameItem
+field PlayerStateMgr BE bool mIsCameraEventWanted
+field WorldRenderer 2C1C bool mIsWorldHidden
+field BgmMgr 1A5 bool mIsPlayerDownEnding
+field PickupItem 42C s16 mCollisionKind
+field FilterMgr 20 GlassFilter* mSuspendedExtraFilter
+field PlayerItemSlot 7 bool mCanUse
+field PlayerMover 168 bool mCountsAsOnGround
+field PlayerStateMgr CF bool mIsMoveBlocked
+field PlayerStateMove 7C s32 mGiverId
+field PlayerStateArg 4 PlayerStateMgr* mStateMgr
+slot PlayerPathCheck 00 bool onContact(ContactInfo* contact)
+slot PlayerState 1C void onModelUpdate()
+slot PickupItem 50 bool onShadowLinkTouch(EnemyShadowLink* shadowLink)
+slot PlayerState 14 void execute(PlayerStateId state, bool isInEvent)
+slot PlayerState 18 void onEventCalc(Event* event)
+func 0028F2F0 void PlayerStateMgr::startTalk()
+func 0028FC40 void PlayerStateMgr::endTalk()
+func 001DBF54 void PlayerObject::playFlowAnim(const sead::SafeString& name)
+func 0028DFA4 PlayerAnimId findPlayerAnim(const sead::SafeString& name)
+func 0028F370 void PlayerStateMgr::enterStage()
+func 003772FC void DeadTimer::reset()
+func 00362834 void PlayerAction::reset()
+func 00556A74 PlayerActionKind PlayerMgr::getActionKind()
+func 00291CB4 void PlayerStateMgr::startBlinking(u8 noBlinkFrames)
+func 002900EC f32 PlayerStateMgr::getWalkSpeed(bool isMerged)
+func 0053F958 bool PlayerStateMgr::canTakeOutShield()
+func 003408A4 void PlayerMover::setStick(s32 angle, f32 power)
+func 005531F8 bool PlayerMover::getLedgeJumpAngle(s32* angle)
+func 0034AF60 PlayerStateMove::PlayerStateMove(PlayerStateArg* arg)
+func 00376DF8 bool PlayerPathCheck::check(sead::Vector3f* start, sead::Vector3f* end)
+func 00377220 PlayerPathCheck::PlayerPathCheck(s32 ownerId, bool ignoresLedges, bool isFloorOnly, f32 radius)
+func 00377288 PlayerPathCheck::PlayerPathCheck(s32 angle)
+func 001DCD60 bool PlayerObject::canJumpOffLedge(s32* angle, f32 rate)
+func 001DD3A0 bool PlayerObject::isBoomerangOut()
+func 002D5ADC f32 PlayerStateMove::updateWalk(f32 rate)
+func 00348558 bool PlayerStateMove::updateAction()
+func 00349190 void PlayerStateMove::startLedgeJump()
+func 00553720 bool PlayerStateMove::canDoAction(PlayerActionKind kind)
+func 005468EC bool PlayerStateMove::hasFloorAhead(s32* angle, f32 distance, f32 depth)
+func 0054CB00 s32 PlayerInput::checkCut(s32* outAngle, s32 angle, PlayerWallInfo* wallInfo)
+func 005466E8 PlayerStateId PlayerStateMove::checkCut(s32* outAngle, s32 angle)
+func 00362104 bool PlayerColliders::checkMoveContact()
+func 00552FDC bool PlayerMover::isMovingIntoLedge(f32 rate)
+func 004EAA98 void SoundMgr::playJumpSound()
+func 00519D38 void MenuMgr::startGaugeFailure()
+func 0052E2B8 bool PlayerObject::canUseEscapeFruit()
+func 0052E83C bool PlayerObject::canLeaveWall()
+func 005462AC bool PlayerMagic::canUseBomb()
+func 005462CC bool PlayerMagic::canUseHammer()
+func 005462EC bool PlayerMagic::canMerge()
+func 0054630C bool PlayerMagic::canUseBow()
+func 0054632C bool PlayerMagic::canUseTornadeRod()
+func 0054634C bool PlayerMagic::canUseFireRod()
+func 0054638C bool PlayerMagic::canUseIceRod()
+func 005463AC bool PlayerMagic::canUseSandRod()
+func 005463CC bool PlayerMagic::canUseHookShot()
+func 005463EC bool PlayerMagic::canUseBoomerang()
+func 0054640C bool PlayerMagic::canUseBowLight()
+func 0054C984 bool PlayerInput::isDashPressed()
+func 0054C9CC bool PlayerInput::isShieldHeld()
+func 0054C9F0 bool PlayerInput::isAnyItemPressed()
+func 0054CA0C bool PlayerInput::isShieldPressed()
+func 0054CA88 bool PlayerInput::isBowPressed()
+func 0054CB5C bool PlayerInput::isEscapeFruitPressed()
+func 0054CB88 bool PlayerInput::isHammerPressed()
+func 0054CC00 bool PlayerInput::isIceRodPressed()
+func 0054CCD0 bool PlayerInput::isBottlePressed(s32 index)
+func 0054CD04 bool PlayerInput::isBombPressed()
+func 0054CD30 bool PlayerInput::isFireRodPressed()
+func 0054CD5C bool PlayerInput::isStopFruitPressed()
+func 0054CE94 bool PlayerInput::isBoomerangPressed()
+func 0054CF70 bool PlayerInput::isBowLightPressed()
+func 0054CF9C bool PlayerInput::isInsectNetPressed()
+func 0054CFC8 bool PlayerInput::isKandelaarPressed()
+func 0054D020 bool PlayerInput::isHintGlassesPressed()
+func 0054D108 bool PlayerInput::isItem2Pressed()
+func 0054D11C bool PlayerInput::isItem1Pressed()
+func 0054A588 bool C_006DF018::isLocked()
+func 00291FCC void PlayerStateMgr::changeFlowAnim(PlayerAnimId anim, PlayerAnimId nextAnim)
+func 0028F344 bool isAngleBehind(s32 angle, s32 otherAngle)
+func 00365C84 PlayerStateDamage::PlayerStateDamage(PlayerStateArg* arg)
+func 002D13A4 void PlayerKnockDown::start(bool isFromBehind, f32 speed)
+func 002D1418 bool PlayerKnockDown::update()
+func 002D1678 void PlayerKnockDown::initialize(PlayerObject* player, PlayerMover* mover)
+func 002D16C0 void PlayerKnockDown::finish()
+func 001DCF28 void PlayerObject::setPartsShown(bool isShown)
+func 0028BFC0 void PlayerModel::setTransform(sead::Matrix34f* matrix, sead::Vector3f* scale)
+func 00364864 void PlayerStateDamage::requestStageChange()
+func 00364954 void PlayerStateDamage::setGrabMatrix(sead::Matrix34f* matrix)
+func 00364980 void PlayerStateDamage::setLikeLikeMatrix(sead::Matrix34f* matrix, bool struggles)
+func 002DBAF4 PlayerStateDie::PlayerStateDie(PlayerStateArg* arg)
+func 0029061C void PlayerStateMgr::requestStageChange()
+func 00291710 void PlayerStateMgr::setGrabMatrix(sead::Matrix34f* matrix)
+func 0028F824 bool PlayerStateMgr::grabByLikeLike(sead::Matrix34f* matrix, bool struggles, s32 damage)
+func 0028C76C void PlayerModel::resetTilt()
+func 001DDB38 void PlayerObject::setDrawnOverDarkness(bool isOn)
+func 004CF828 void PlayerModel::setDrawnOverDarkness(bool isOn)
+func 002D41D4 void PlayerPart::setDrawnOverDarkness(bool isOn)
+func 001DE0CC bool PlayerObject::addLife(s32 num)
+func 002959E4 void BgmMgr::playPlayerDown()
+func 002963D0 void BgmMgr::playPlayerDownResurge()
+func 00296044 void BgmMgr::endPlayerDown()
+func 0029603C void SoundMgr::endPlayerDown()
+func 004E9C1C void SoundMgr::startPlayerDown()
+func 00540A64 f32 getPlayerDownFadeFrames()
+func 002D4054 void PlayerMagic::fillUp()
+func 002D404C void PlayerObject::fillUpMagic()
+func 00584D14 f32 ActorModel::getTiltBackRate()
+func 00584D0C f32 PlayerModel::getTiltBackRate()
+func 001DDCD4 bool PlayerMgr::fillBottle(s32 kind)
+func 001DDCDC bool PlayerObject::fillBottle(s32 kind)
+func 001DE128 bool PlayerMgr::eatApple(s32 life, bool isRed)
+func 001DE370 void PlayerMgr::setPosition(sead::Vector3f* position, s32 angle)
+func 001DE134 bool PlayerObject::eatApple(s32 life, bool isRed, bool a3)
+func 002902CC bool PlayerStateMgr::startEatingApple(bool isRed)
+func 0038AF5C void PlayerApple::startEating()
+func 004E10A4 ObjApple::ObjApple(ActorParam* param)
+func 0037D62C void ObjApple::updateModel(sead::Matrix34f* rotation, sead::Vector3f* position)
+func 002B9EA4 void EnemyShadowLink::addLife(s32 num)
+func 00255BAC ItemId toBottleItem(s32 item)
+func 003459C8 bool PlayerModelResources::loadStageAnims()
+func 004D74A8 ActorModel* MassTree::getModel()
+func 0029A4F4 TagSoundPlayer::TagSoundPlayer(ActorParam* param)
+func 00299C04 void TagSoundPlayer::updateMoverSounds(s32 room)
+func 0029A03C void TagSoundPlayer::initialize()
+func 0029A460 void TagSoundPlayer::playMoverSound(Actor* actor, TagSoundPlayerSound sound)
+func 001DF6DC void SndObj::setPanBySpeed(f32 pan, f32 speed)
+func 001DFFC4 void SndObj::setSurroundPanBySpeed(f32 surroundPan, f32 speed)
+func 001DF7A4 void SndObj::addPan(f32 pan)
+func 001DF86C void SndObj::setTempoRatio(f32 ratio)
+func 001DFE74 void SndObj::attachHandle(SoundHandle* handle)
+func 001DFECC void SndObj::detachHandle(SoundHandle* handle)
+func 001E0018 void SndObj::setPlayerId(u32 playerId)
+func 0025B7D8 void SoundHandle::setPlayerId(u32 playerId)
+func 0025B630 void SoundHandle::setPanBySpeed(f32 pan, f32 speed)
+func 0025B7C4 void SoundHandle::setSurroundPanBySpeed(f32 surroundPan, f32 speed)
+func 0025B810 void SoundHandle::setPan(s32 frames, f32 pan)
+func 0025B79C void SoundHandle::stopAfter(s32 delay, s32 fadeFrames)
+func 004E99C8 void SoundMgr::setEnvSoundPan(f32 pan)
+func 004EB36C void SoundMgr::setEnvSoundSurroundPan(f32 surroundPan)
+func 0025B66C void SoundHandle::addPan(f32 pan)
+func 0025B694 void SoundHandle::setTempoRatio(f32 ratio)
+func 0025B70C void SoundHandle::detach()
+func 005391EC nw::snd::SoundAmbientParam* SoundHandle::getAmbientParam()
+func 004B0310 ObjPot::ObjPot(ActorParam* param)
+func 004AF3C4 void ObjPot::changeState(ObjPotState state)
+func 004AF514 void ObjPot::updateModel()
+func 004AF5C4 void ObjPot::updateThrown()
+func 0025B61C void SoundHandle::setLowPassFilterFrequency(s32 frames, f32 frequency)
+func 004AFEB8 bool ObjPot::onMoveContact(ContactInfo* contact)
+func 004B0214 bool ObjPot::onHit(ContactInfo* contact)
+func 00392E48 FloorKind getFloorKind(sead::Vector3f* position, bool isNear, f32* outHeight, s32 a3)
+func 004B070C const char* getMaterialName(Material material)
+func 001E06AC ArchiveResource* GameResourceMgr::exchangeArchive(s32 index, ArchiveResource* archive)
+func 001E0B94 sead::FileDevice* GameResourceMgr::findDevice(const sead::SafeString& path, s32 index)
+func 00270300 void FilterMgr::suspendExtraFilter(bool isScrollingOnly, s32 frames)
+func 002706E0 void FilterMgr::resumeExtraFilter(s32 frames)
+func 0028D7B4 void PlayerAnim::resetBlend()
+func 0054682C s32 PlayerState::getCarriedCameraTarget(s32 carriedId)
+func 004EAA3C void SoundMgr::endScreenBasedSound()
+func 0028C854 void PlayerModel::setColor(s32 index, sead::Color4u8* color)
+func 0028C8A0 void PlayerModel::restoreColor(s32 index)
+func 002D4210 void PlayerPart::setGlowEnabled(bool isEnabled)
+func 0038F174 PlayerTalker::PlayerTalker(PlayerObject* player)
+func 002707A4 void FilterMgr::hideExtraFilters(s32 frames)
+func 0025B788 void SoundHandle::extendHold(s32 frames)
+func 0025B680 void SoundHandle::setFxSendA(s32 frames, f32 send)
+func 0025B658 void SoundHandle::setFxSendB(s32 frames, f32 send)
+func 0029218C bool PlayerStateMgr::startGetDemo(GetItem item, s32 giverId, s32 a3, ObjPendantDelegate* onEnd)
+func 002D5C70 PlayerState::PlayerState(PlayerStateArg* arg)
+func 004EBC10 bool SoundMgr::addMaterialToName(const sead::SafeString& name)
+func 002DF0B0 void SoundMgr::stopSound(const sead::SafeString& name, s32 fadeFrames)
+func 002DF0B8 void SndObjPool::stop(const sead::SafeString& name, s32 fadeFrames)
+var 007127B8 const char* sTagSoundPlayerSoundNames[5]
+var 00709B0C const char* sMaterialNames[27]
+local 001DBF54 nextAnim=0,0.5.k-64 anim=85,0.2.r4 nameLength=0,0.14.r4 separatorLength=1a,0.5.r10 isSeparator=59,0.0.r0 nextName=b8c flowAnims=112,0.1.r0
+local 0028F370 nextState=66,1.0.r5
+local 0028F344 isBehind=7,1.0.r0
+local 001DCD60 canJump=b,1.0.r0
+local 001DD3A0 isOut=d,0.0.r0
+local 002D5ADC extraSpeed=27,1.0.s1 speed=33,0.2.s16 isMerged=b,1.0.r5 wallMove=3a,0.3.G2
+local 00347FE8 dropHeight=67,1.0.r5 speed=68,0.1.s17 jumpSpeed=b3,0.15.s5 halfStep=1d,0.4.r0 togegoma=83,0.6.r0 isFloorFar=37,0.9.r0 isFloorAside=46,0.9.r0 isFloorNear=54,0.10.r0 isFloorLow=62,0.3.r0
+local 00348558 hasMagic=298,0.2.r0 lineEnd=b38 lineStart=b6c ahead=b44 query=bd4
+local 00349214 canAct=a,1.0.r0 cutState=1f9,0.6.r0 walkSpeed=50f,0.4.s16 isUpperBodyBusy=523,1.0.r1 jumpScale=55f,0.12.s0 glideScale=59f,0.42.s18 glideAngle=59f,0.3.r5 glideRate=59f,0.15.s16 walkState=6fb,0.0.r1 isEmptySlot2=32,1.0.r5 isItem1=35,0.2.F0
+local 00362104 query=b30
+local 00376DF8 query=ba4 step=b68 distance=0,0.49.s16 stepLength=0,0.51.s17 stepStart=b5c stepEnd=bec corrected=bb0
+local 005465D0 pathStart=b28 pathEnd=b1c isBlocked=1d,0.10.r0
+local 0054668C pathCheck=b48
+local 005468EC pathCheck=b48
+local 005466E8 cutState=0,0.0.r4 cutKind=9,0.2.r0
+local 0054CB00 cutKind=12,0.0.r0
+local 00553720 isMerged=f,1.0.r0 isInAir=21,0.2.r1 flags=21,0.3.r0 action=8,0.2.r5
+local 002D1418 goalAngle=65,1.0.r5 floorHeight=59,0.4.s0 height=59,0.8.s0 anim=45,1.0.r1
+local 00363A0C upSpeed=0,0.20.s17 knockSpeed=0,0.28.s18 face=2a6,0.1.r1 angleFront=51,0.0.r1 angleBack=67,0.0.r1 angleFaint=1b0,0.16.r1
+local 003647C4 scale=b20
+local 00364888 location=b20
+local 00364A34 shadowScale=141,0.14.s16 lavaScale=16c,0.23.s17 belchScale=3b3,0.17.s16
+local 002DAE08 distance=78,0.15.s0 modelScale=10e,0.6.s0
+local 002DB3E0 direction=b48 progress=1f,0.15.s20 closeScale=7b,0.5.s18
+local 001DDCDC content=0,0.2.r4 bottle=1d,0.4.r0 bottle2=2b,0.1.r0
+local 0037D62C modelPosition=b20 goalOffset=a,1.0.s0
+local 004E0E44 lifeNum=7,1.0.r5 isEaten=11,0.2.r0
+local 001DE134 damage=18,0.0.r0
+local 002999EC roomIndex=c,0.6.r5 envHandle=b88
+local 00299C04 node=0,0.6.r4 isAudible=3c,0.1.r11 stopBit=e3,0.2.r10 moveBit=7f,0.2.r10 restBit=58,0.2.r10
+local 004AF5C4 query=bd0 sound=be8 isThrowDone=11,1.0.r10 correction=b64 offset=b58 fallSpeed=23,0.0.s2 nextGravity=66,0.0.s2
+local 004AFF14 query=b54 itemPosition=b28 heightScale=69,0.16.s0
+local 004B01A4 isThrown=0,0.2.r0
+local 004B02E8 isLifted=0,0.1.r0
+local 004B0214 itemPosition=b18
+local 004AFEB8 isAccepted=13,1.0.r0
+local 004B0310 colorFrame=7f,0.37.s0
+local 004AF514 scale=0,0.16.s0
+local 001E0B94 isLockNeeded=0,0.3.r1

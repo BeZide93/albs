@@ -1,0 +1,849 @@
+class C_006E0790 GameAudioPlayer
+class C_006E07F8 GameAudioRenderer
+class C_006C7BC0 GameAudio3DMgr
+class C_006D68A0 GameSound3DEngine
+class C_006F02C0 nw::snd::Sound3DEngine
+class C_007275AC nw::snd::SoundStartable
+class C_006F43D0 Fader
+class C_006F5784 VolumeNode
+class C_006F56C4 sead::AudioPlayer
+class C_006F572C sead::AudioRenderer
+class C_006F5270 sead::AudioFxMgr
+class C_006F51D8 sead::Audio3DMgr
+class C_006F6E1C sead::AudioSystemArg
+class C_006F7064 sead::AudioResourceLoader
+class S_0049E89C sead::AudioSystem
+class S_0048CA2C sead::AudioFxSocket
+class C_006F5240 sead::AudioFxObject
+class S_00297450 SoundSourceMgr
+class S_002DE9CC SndObjPool
+class S_001E0090 SEPlayer
+class S_00297950 SoundStartQueue
+class S_00379AF4 SoundGroupMgr
+class S_00321900 SoundGroup
+class S_00109DE4 Bgm
+class S_0010BB50 EnvSoundMgr
+class S_002568B4 nw::snd::SoundAmbientParam
+class S_0010C7E0 BgmMgr
+class S_0010C58C SoundListenerParam
+same S_00408EC4 nw::snd::Sound3DManager
+class S_0010C5EC nw::snd::Sound3DListener
+class S_002569FC_ nw::snd::Sound3DParam
+class S_00409BC8 nw::snd::StreamSoundHandle
+class S_0040C5C0 nw::snd::SequenceSoundHandle
+class S_005697B8 nw::snd::Sound3DInfo
+class S_0068B070 Ray
+class C_006F6C94 sead::AudioDataMgr
+class S_0048EB14 sead::AudioPlayerSetupArg
+class C_006F07E8 nw::snd::internal::driver::BasicSoundPlayer
+class S_0010994C nn::os::ThreadStartInfo
+class S_0010B368 NewSoundList
+class C_006F5160 AnyFileDevice
+class C_006F7260 sead::GameFrameworkCtrTriple
+class C_006F6960 sead::AudioDataHeap
+class S_0056A1A4_ nw::snd::StreamDataInfo
+same S_00105DBC S_00149D90
+same S_001064D0 C_006C7BC0
+same S_00106714 S_0010BB50
+same S_00106FC4 S_001E0090
+same S_00107018 S_0010C7E0
+same S_00107AE0 S_00297950
+same S_00109730 C_006F6E1C
+same S_00109790 C_006F7064
+same S_00109A64 SndObj
+same S_00109D6C C_006D68A0
+same S_00109E58 S_00109DE4
+same S_0010A4CC S_00321900
+same S_0010C7F8 C_006F43D0
+same S_00110DDC S_00407A60
+same S_00149D98 C_006C7BC0
+same S_00199EC8 C_006CE070
+same S_00199F6C C_006CE070
+same S_001DF678 SndObj
+same S_001DF7F0 SndObj
+same S_001DF968 SndObj
+same S_001DF9E4 SndObj
+same S_001DFEB4 SndObj
+same S_002568A8 C_006D68A0
+same S_002568BC C_006D68A0
+same S_00257130 C_006D68A0
+same S_00258038_ S_00109DE4
+same S_0025825C S_00109DE4
+same S_00320E80 C_006E0790
+same S_00322274 S_00321900
+same S_00379AEC S_00321900
+same S_00407F88 S_0011224C
+same S_004090A0 C_007275AC
+same S_004090E0 C_007275AC
+same S_00409100 C_007275AC
+same S_00409100_ S_00407A60
+same S_0040D5E4 C_006F047C
+same S_0040D5EC C_006F047C
+same S_0040D8C0 C_006F047C
+same S_0040DB44 C_006F047C
+same S_0040DB4C C_006F047C
+same S_0040E1A8 C_006F047C
+same S_0040E1B0 C_006F047C
+same S_0040E1BC C_006F047C
+same S_0048BCD8 SndObj
+same S_0048BCE0 S_00407A60
+same S_0048C6A0 S_0049E89C
+same S_0048C990 S_0048CA2C
+same S_0048CD0C C_006F5270
+same S_0048EAC0 C_006F56C4
+same S_004991E4 S_0049E89C
+same S_00540504 S_00149D90
+same S_0056A10C C_006F047C
+same S_0056A120 C_006F047C
+same S_0057E558 C_006F5784
+same S_00258244 C_006F0248
+same S_001DF730 SndObj
+same S_0040C58C S_0040C5C0
+same S_002569FC nw::snd::Sound3DManager
+same S_00409200 S_0010C5EC
+same S_00409258 S_0010C5EC
+same S_004088D0 S_002569FC_
+same S_0010ACB8_ S_0010467C
+same S_00109470 C_006F5160
+same S_00494504 C_006F6960
+same S_0056A1A4 C_006F04CC
+same S_00257F48 C_006F04CC
+same S_0040ECC8 C_006F04CC
+same S_00410260 C_006F0598
+same S_002583A0 S_00109DE4
+same S_00257A40 S_00109DE4
+enum Sound/AudioArchiveKind u8 { cAudioArchiveKind_Rom = 1, cAudioArchiveKind_Memory = 2, cAudioArchiveKind_LoadedIntoMemory = 3 }
+size nw::snd::Sound3DManager 3C
+size nw::snd::Sound3DListener 6C
+size nw::snd::Sound3DParam 2C
+file C_006E0790 Sound/GameAudioPlayer
+file C_006E07F8 Sound/GameAudioRenderer
+file C_006D68A0 Sound/GameSound3DEngine
+file C_006F56C4 Sound/AudioPlayer
+file C_006F5270 Sound/AudioFxMgr
+file C_006F51D8 Sound/Audio3DMgr
+file C_006F6E1C Sound/AudioSystemArg
+file C_006F7064 Sound/AudioResourceLoader
+file F_00109A64 Sound/SndObj
+file F_00109DE4 Sound/Bgm
+file F_00109730 Sound/AudioSystemArgModules
+file F_00109790 Sound/AudioResourceLoaderPath
+file C_006F07E8 Sound/BasicSoundPlayer
+file F_0010818C Library/OsConfigDsp
+file F_00108990 Library/GxInterruptMgrFinalize
+file F_00108AA4 Library/AppletNotifications
+file F_00108DA8 Library/AppletSession
+file F_00108FBC Library/AppletSleep
+file F_001092BC Library/AppletInquiry
+file F_0010994C Library/OsThreadEntry
+file F_0010A4CC Library/OsLightEvent
+file F_0010B2B4 Library/CameraSleep
+file F_0010B32C Library/CameraActivate
+file F_0010983C Heap/HeapMgrCurrent
+file C_006F5930 System/MethodTreeNode
+file C_006F7260 System/TripleBufferFramework
+file F_00109470 Resource/AnyFileDeviceAdd
+file C_006F5160 Resource/AnyFileDevice
+file F_0010B47C System/SystemStart
+note GameAudioPlayer Plays the game's sound archive; a fader for each of the archive's players sets its volume.
+note GameSound3DEngine Volume, pan and pitch of a sound: by its place on the screen where the camera looks down, else around the listener.
+note Fader A value that goes to another one in a number of frames, and tells somebody about it if wanted.
+note VolumeNode A fader in a tree, whose value can be put together with those of its parent and children.
+note SndObj One sound that plays or waits to start, with everything that was set for it.
+note SndObjPool The game's 128 sounds.
+note SoundGroup All sounds with one id. Its flags: 1 makes later ones quieter, 2 starts them one after the other, 4 keeps the sum of their volumes in bounds, 8 replaces those that start together by one sound, 16 merges all into one.
+note SoundStartQueue Sounds that were asked for in this frame and start with the next update.
+note SEPlayer Plays sounds that have no place: menus, jingles, the player's own.
+note Bgm One piece of music. Its flags come from its name: 1 field, 4 battle room, 8 battle room done, 0x10 boss, 0x20 boss defeated, 0x40 bard.
+note BgmMgr Keeps the pieces of music: which play, which wait, which are ready.
+note EnvSoundMgr Sounds and echo of the surroundings.
+note SoundSourceMgr Hands out the places that sounds come from.
+note 001DFE4C Starts the sound unless something still holds it back.
+note 001E0364 The sound starts with the next update; what the archive says about it decides whether it goes into a group.
+note 001E0098 Has to be called in every frame, or the sound stops.
+note 001DFEE0 A held sound goes on for so many frames without being held.
+note 0057E558 The operation is 0 for the product, 1 for the sum, 2 for the least and 3 for the greatest value.
+note 00321D9C Looks first for one sound that stands for several: NAME_2 for two at once, or NAME_BIND.
+note 00321A24 Volume, pan and sends of the merged sound come from what the single ones would have.
+note 003223B8 The merged sound has the same name with _PLAY behind it.
+note 004E9A08 Called by the player before it updates its sounds.
+note 0025BF64 Called by the player when its sounds are up to date.
+note 002569FC Volume, pan and send go to their new values in small steps, except the first time.
+note 0068B070 Where a ray meets a plane: 1 if it does, 0 if not, 3 if it lies in the plane.
+note 0010B40C In units per frame.
+note 00257528 Some pieces have a state of their own, which their sound id decides.
+note 0025828C Returns true when the music has started.
+note 0025825C During an event the music plays its second track.
+note 00407F04 The least volume of the tree times that of the four faders.
+note 0025AF44 The kind of the room decides how loud the lava is.
+note 00320EBC Called by a fader when its value changes.
+note 0056A0D0 0xA000 bytes for each stream channel.
+note 0048CE44 Takes all effects off and keeps them waiting until resume.
+note 0049E89C The player first, then the task, then each module: effects and 3D sound.
+note Bgm::onStart Some pieces have a state of their own, which their sound id decides.
+note 00294D18 Pauses what is playing and plays this piece meanwhile.
+note 00296D70 The flag 0x10000 is all music; a sound id of -1 is any.
+note 0032181C 0 is the music of the place where the player is.
+note 00321368 Sets the output mode to the one that the console's settings have.
+note 001087BC The heap goes into the list of the heap that it lies in, or into the list of all heaps.
+note 00108990 Ends the thread that waits for the graphics chip's interrupts, and gives its memory back.
+note AnyFileDevice The drive "any": it asks one device after the other and uses the first that has the file.
+note C_006F7260 The frame of a game that draws to one of three display buffers while the graphics chip is still busy with the frame before.
+note 0049ABAC Waits until the frame has lasted as many vertical blanks as it should.
+note 0049AD24 The graphics library calls this when it has run a command list.
+note 0040D9C8 Counts down from this many frames and then stops the sound.
+note 002589F8 In events the music waits when it is ahead of the picture.
+note 00149D98 In screen-based mode the listener is where the camera's view meets the ground.
+note 0049AB00 Waits until the graphics chip is done with the frame before, and shows that one next.
+field SndObj 0 sead::ListNode mListNode
+field Bgm 14 StateMachine<Bgm> mStateMachine
+field EnvSoundMgr 0 StateMachine<EnvSoundMgr> mStateMachine
+field SndObj 20 nw::snd::SoundHandle mOwnHandle
+field SndObj 24 nw::snd::SoundHandle* mHandle
+field SndObj 28 SoundSource* mSource
+field SndObj 30 u8 mStartResult
+field SndObj 34 nw::snd::StartInfo mStartInfo
+field SndObj 7C sead::PtrArray<Fader> mParamFaders
+field SndObj E0 s32 mSoundId
+field SndObj E4 s32 mBaseSoundId
+field SndObj E8 s32 mStartDelay
+field SndObj F0 s32 mGroupDelay
+field SndObj F4 s32 mStopDelay
+field SndObj F8 s32 mStopFadeFrames
+field SndObj FC s32 mPlayFrames
+field SndObj 100 f32 mVolume
+field SndObj 104 f32 mAppliedVolume
+field SndObj 108 bool mIsStarted
+field SndObj 109 bool mIsWaiting
+field SndObj 10A bool mIsStartSuspended
+field SndObj 10B bool mIsPrepared
+field SndObj 10D bool mIsHeld
+field SndObj 10E bool mIsGroupHandled
+field SndObj 110 bool mUsesOtherHandle
+field SndObj 111 bool mIsSoundIdChanged
+field SndObj 114 nw::snd::SoundStartable* mStartable
+field SndObj 118 f32 mPitch
+field SndObj 11C f32 mPan
+field SndObj 120 f32 mSurroundPan
+field SndObj 124 f32 mLowPassFilterFrequency
+field SndObj 128 f32 mMainSend
+field SndObj 12C f32 mFxSendA
+field SndObj 130 f32 mFxSendB
+field SndObj 134 f32 mTempoRatio
+field Fader 4 f32 mValue
+field Fader 8 f32 mTarget
+field Fader C f32 mStep
+field Fader 10 s32 mFrames
+field VolumeNode 4 f32 mValue
+field VolumeNode 8 f32 mTarget
+field VolumeNode C f32 mStep
+field VolumeNode 10 s32 mFrames
+field VolumeNode 18 u8 mKind
+field VolumeNode 1C VolumeNode* mParent
+field VolumeNode 20 sead::ListImpl mChildren
+field VolumeNode 2C s32 mChildrenOffset
+field VolumeNode 30 sead::ListNode mListNode
+field SoundGroup 0 sead::ListNode mListNode
+field SoundGroup 8 sead::ListImpl mSounds
+field SoundGroup 14 s32 mSoundsOffset
+field SoundGroup 18 s32 mFlags
+field SoundGroup 1C s32 mStartedNum
+field SoundGroup 20 s32 mPrevStartedNum
+field SoundGroup 24 s32 mMergedSoundId
+field SoundGroup 28 s32 mSoundId
+field SoundGroup 2C u16 mOverlapFrames
+field SoundGroup 30 Fader mVolume
+field SoundGroup 48 Fader mPan
+field SoundGroup 60 Fader mSurroundPan
+field SoundGroup 78 Fader mFxSend
+field SoundGroup 90 Fader mLowPassFilterFrequency
+field SoundGroup A8 bool mIsPaused
+field SoundGroupMgr 0 sead::PtrArray<SoundGroup> mGroups
+field SoundStartQueue 0 sead::ListImpl mSounds
+field SoundStartQueue C s32 mSoundsOffset
+field SndObjPool 0 sead::PtrArray<SndObj> mObjects
+field SndObjPool 34 bool mIsPaused
+field SEPlayer 0 C_006F0248 mSoundActor
+field SEPlayer 58 sead::ListImpl mSounds
+field SEPlayer 64 s32 mSoundsOffset
+field SEPlayer 68 s32 mHeartTimer
+field SEPlayer 70 s32 mHeartCount
+field SEPlayer 78 s32 mHeldSoundId
+field SEPlayer 7C s32 mTimerSoundId
+field SoundSourceMgr 0 sead::PtrArray<SoundSource> mSources
+field SoundMgr 20 GameAudioRenderer* mRenderer
+field SoundMgr 24 GameAudioPlayer* mPlayer
+field SoundMgr 28 sead::AudioSystemArg* mSystemArg
+field SoundMgr 2C sead::AudioResourceLoader* mResourceLoader
+field SoundMgr 30 sead::AudioFxMgr* mFxMgr
+field SoundMgr 34 GameAudio3DMgr* m3DMgr
+field SoundMgr 38 SoundSourceMgr* mSourceMgr
+field SoundMgr 3C SndObjPool* mSndObjPool
+field SoundMgr 40 SEPlayer* mSEPlayer
+field SoundMgr 44 SoundStartQueue* mStartQueue
+field SoundMgr 48 SoundGroupMgr* mGroupMgr
+field SoundMgr 4C BgmMgr* mBgmMgr
+field SoundMgr 50 EnvSoundMgr* mEnvSoundMgr
+field SoundMgr 78 bool mIsInitialized
+field SoundMgr 79 bool mIsPaused
+field nw::snd::Sound3DManager 8 nw::snd::internal::PoolImpl mParamPool
+field nw::snd::Sound3DManager C nw::ut::internal::LinkListImpl mListenerList
+field nw::snd::Sound3DManager 18 nw::snd::Sound3DEngine* mEngine
+field nw::snd::Sound3DManager 1C s32 mMaxPriorityReduction
+field nw::snd::Sound3DManager 20 f32 mPanRange
+field nw::snd::Sound3DManager 24 f32 mSonicVelocity
+field nw::snd::Sound3DManager 28 s32 mBiquadFilterType
+field nw::snd::Sound3DManager 2C void* mBuffer
+field nw::snd::Sound3DManager 30 u32 mBufferSize
+field nw::snd::Sound3DManager 38 bool mIsInitialized
+field nw::snd::Sound3DListener 0 sead::Matrix34f mMatrix
+field nw::snd::Sound3DListener 30 sead::Vector3f mPosition
+field nw::snd::Sound3DListener 3C sead::Vector3f mVelocity
+field nw::snd::Sound3DListener 48 f32 mInteriorSize
+field nw::snd::Sound3DListener 4C f32 mMaxVolumeDistance
+field nw::snd::Sound3DListener 50 f32 mUnitDistance
+field nw::snd::Sound3DListener 54 u32 mUserParam
+field nw::snd::Sound3DListener 60 bool mIsReset
+field nw::snd::Sound3DListener 64 nw::ut::internal::LinkListNode mListNode
+field nw::snd::Sound3DParam 0 sead::Vector3f mPosition
+field nw::snd::Sound3DParam C sead::Vector3f mVelocity
+field nw::snd::Sound3DParam 18 s32 mControlFlags
+field nw::snd::Sound3DParam 1C u32 mActorUserParam
+field nw::snd::Sound3DParam 20 u32 mSoundUserParam
+field nw::snd::Sound3DParam 24 f32 mDecayRatio
+field nw::snd::Sound3DParam 28 u8 mDecayCurve
+field nw::snd::Sound3DParam 29 u8 mDopplerFactor
+field nw::snd::Sound3DInfo 0 s32 mFlags
+field nw::snd::Sound3DInfo 4 f32 mDecayRatio
+field nw::snd::Sound3DInfo 8 u8 mDecayCurve
+field nw::snd::Sound3DInfo 9 u8 mDopplerFactor
+field nw::snd::SoundAmbientParam 0 f32 mVolume
+field nw::snd::SoundAmbientParam 4 f32 mPitch
+field nw::snd::SoundAmbientParam 8 f32 mPan
+field nw::snd::SoundAmbientParam C f32 mSurroundPan
+field nw::snd::SoundAmbientParam 10 f32 mFxSend
+field nw::snd::SoundAmbientParam 18 f32 mBiquadFilterValue
+field nw::snd::SoundAmbientParam 1C s32 mBiquadFilterType
+field nw::snd::SoundAmbientParam 20 s32 mPriority
+field nw::snd::SoundAmbientParam 24 u32 mUserData
+field GameSound3DEngine 14 GameAudio3DMgr* mMgr
+field GameSound3DEngine 18 sead::Vector3f* mViewDirection
+field GameSound3DEngine 1C f32 mCenterHeight
+field GameSound3DEngine 20 f32 mHalfWidthPerHeight
+field GameSound3DEngine 24 f32 mHalfDepthPerHeight
+field GameSound3DEngine 28 Fader mFxSend
+field GameSound3DEngine 44 f32 mBaseFxSend
+field GameSound3DEngine 48 bool mIsScreenBased
+field S_0068B070 0 sead::Vector3f mOrigin
+field S_0068B070 C sead::Vector3f mDirection
+field S_0049EE1C_ 0 sead::Vector3f mNormal
+field S_0049EE1C_ C f32 mDistance
+field GameAudio3DMgr 18 GameSound3DEngine* mEngine
+field GameAudio3DMgr 80 sead::Vector3f mViewDirection
+field SoundListenerParam 0 f32 mInteriorSize
+field SoundListenerParam 4 f32 mMaxVolumeDistance
+field SoundListenerParam 8 f32 mUnitDistance
+field SoundListenerParam C u32 mUserParam
+field Bgm 0 sead::ListNode mListNode
+field Bgm 8 BgmMgr* mMgr
+field Bgm C nw::snd::SoundHandle mHandle
+field Bgm 10 u8 mStartResult
+field Bgm 38 s32 mFlags
+field Bgm 40 s32 mNextSoundId
+field Bgm 44 s32 mStartDelay
+field Bgm 48 s32 mStartOffset
+field Bgm 4C s32 mPlayFrames
+field Bgm 60 u16 mTrackMask
+field Bgm 62 u16 mSampleRate
+field Bgm 64 bool mIsStarted
+field Bgm 65 bool mIsPaused
+field Bgm 6B bool mIsLoop
+field BgmMgr 0 sead::PtrArray<Bgm> mBgms
+field BgmMgr 64 nw::snd::SoundActor mSoundActor
+field BgmMgr BC nw::snd::SoundPlayer* mSoundPlayer
+field BgmMgr C4 StateMachine<BgmMgr> mStateMachine
+field BgmMgr 12C VolumeNode mVolume
+field BgmMgr 164 sead::PtrArray<VolumeNode> mVolumeNodes
+field BgmMgr 178 sead::PtrArray<Fader> mVolumeFaders
+field BgmMgr 1A4 bool mCanStart
+field EnvSoundMgr 24 S_0025954C mLocation
+field EnvSoundMgr 30 S_0025954C mPrevLocation
+field EnvSoundMgr 3C s32 mKind
+field EnvSoundMgr 40 s32 mPrevKind
+field EnvSoundMgr 44 s32 mRoomKind
+field EnvSoundMgr 48 s32 mPrevRoomKind
+field EnvSoundMgr 4C s32 mFloor
+field EnvSoundMgr 50 s32 mPrevFloor
+field EnvSoundMgr 64 sead::Heap* mFxHeap
+field EnvSoundMgr 78 SoundHandle mSound
+field EnvSoundMgr D8 bool mIsInitialized
+field GameAudioPlayer 16C sead::PtrArrayImpl mVolumes
+field GameAudioPlayer 194 sead::PtrArrayImpl mVolumeCallbacks
+field sead::AudioPlayerSetupArg 0 f32 mStreamBufferScale
+field sead::AudioPlayerSetupArg 4 s32 mStreamCacheSizePerSound
+field sead::AudioPlayerSetupArg 8 s32 mUserParamSizePerSound
+field sead::AudioPlayerSetupArg C sead::Heap* mHeap
+field sead::AudioDataMgr 224 void* mBuffer
+field sead::AudioDataMgr 22C bool mIsInitialized
+field sead::AudioPlayer 120 void* mSetupBuffer
+field sead::AudioPlayer 128 void* mStreamBuffer
+field sead::AudioPlayer 12C s32 mStreamBufferSize
+field sead::AudioPlayer 130 s32 mRequiredStreamBufferSize
+field sead::AudioPlayer 138 void* mStreamCacheBuffer
+field sead::AudioPlayer 13C s32 mStreamCacheSize
+field sead::AudioPlayer 140 sead::AudioDataMgr* mDataMgr
+field sead::AudioPlayer 148 bool mIsPaused
+field sead::AudioPlayer 14C sead::CriticalSection mCriticalSection
+field sead::AudioPlayer 168 bool mUsesLock
+field sead::AudioFxMgr C sead::AudioSystem* mSystem
+field sead::AudioFxMgr 10 s32 mSocketNum
+field sead::AudioFxMgr 14 bool mIsInitialized
+field sead::AudioFxMgr 18 sead::AudioFxSocket** mSockets
+field sead::AudioFxSocket 4 sead::AudioSystem* mSystem
+field sead::AudioFxSocket 8 u8 mBus
+field sead::AudioFxSocket C sead::ListImpl mWaiting
+field sead::AudioFxSocket 18 s32 mWaitingOffset
+field sead::AudioFxSocket 1C sead::ListImpl mAttached
+field sead::AudioFxSocket 28 s32 mAttachedOffset
+field sead::AudioFxSocket 2C sead::ListImpl mReleasing
+field sead::AudioFxSocket 38 s32 mReleasingOffset
+field sead::AudioFxSocket 3C bool mIsSuspended
+field sead::AudioFxObject C sead::Heap* mHeap
+field sead::Audio3DMgr C nw::snd::Sound3DManager* mManager
+field sead::Audio3DMgr 10 nw::snd::Sound3DListener* mListener
+field sead::Audio3DMgr 14 void* mBuffer
+field sead::AudioSystem 14 sead::AudioRenderer* mRenderer
+field sead::AudioSystem 1C sead::AudioPlayer* mPlayer
+field sead::AudioSystem 20 sead::AudioResourceLoader* mResourceLoader
+field sead::AudioSystem 24 sead::ListImpl mModules
+field sead::AudioSystem 30 s32 mModulesOffset
+field sead::AudioSystem 34 sead::Heap* mHeap
+field sead::AudioSystem 38 bool mIsInitialized
+field sead::AudioSystemArg 4 sead::AudioRenderer* mRenderer
+field sead::AudioSystemArg C sead::AudioPlayer* mPlayer
+field sead::AudioSystemArg 10 sead::AudioResourceLoader* mResourceLoader
+field sead::AudioSystemArg 14 sead::ListImpl mModules
+field sead::AudioSystemArg 20 s32 mModulesOffset
+field sead::AudioResourceLoader 4 AudioArchiveKind mArchiveKind
+field sead::AudioResourceLoader 8 sead::Heap* mHeap
+field sead::AudioResourceLoader C s32 mDataHeapSize
+field sead::AudioResourceLoader 10 s32 mExtraStreamBufferSize
+field sead::AudioResourceLoader 14 f32 mStreamBufferScale
+field sead::AudioResourceLoader 18 s32 mStreamCacheSizePerSound
+field sead::AudioResourceLoader 1C s32 mUserParamSizePerSound
+field sead::AudioResourceLoader 20 sead::SafeString mPath
+field sead::AudioResourceLoader 28 void* mArchiveData
+field sead::AudioResourceLoader 2C sead::AudioSystem* mSystem
+field Bgm 6A bool mIsInterrupting
+field nw::snd::internal::driver::BasicSoundPlayer 4 nn::os::LightEvent mFinalizedEvent
+field nw::snd::internal::driver::BasicSoundPlayer F bool mIsFinished
+field nw::snd::internal::driver::BasicSoundPlayer 14 f32 mVolume
+field nw::snd::internal::driver::BasicSoundPlayer 18 f32 mPitch
+field nw::snd::internal::driver::BasicSoundPlayer 28 f32 mBiquadFilterValue
+field nw::snd::internal::driver::BasicSoundPlayer 2C s8 mBiquadFilterType
+field nw::snd::internal::driver::BasicSoundPlayer 38 f32 mFxSend[2]
+field nn::os::ThreadStartInfo 0 void* mDestructor
+field nn::os::ThreadStartInfo 4 void* mFunction
+field nn::os::ThreadStartInfo 8 s32 mArg
+field nn::os::ThreadStartInfo C s32 mObject
+field nn::os::ThreadStartInfo 10 s32 mAutoStack
+field NewSoundList 0 sead::ListImpl mList
+field NewSoundList C s32 mOffset
+field AnyFileDevice 50 sead::PtrArray<sead::FileDevice> mDevices
+field AnyFileDevice 5C sead::FileDevice* mCurrentDevice
+field sead::MethodTreeNode 14 sead::TreeNode* mChildNode
+field sead::MethodTreeNode 18 sead::TreeNode* mNextNode
+field C_006F7260 128 s32 mCmdlists[2]
+field C_006F7260 148 s32 mCmdlistIndex
+field C_006F7260 14C s32 mFrameNum
+field C_006F7260 150 sead::TickTime mCmdlistDoneTick
+field sead::AudioPlayer 144 sead::AudioDataHeap* mDataHeap
+field sead::AudioDataMgr 228 sead::AudioDataHeap* mDataHeap
+field sead::AudioDataHeap 28 sead::AudioDataMgr* mDataMgr
+field sead::AudioDataHeap 2C nw::snd::SoundArchive* mArchive
+field EnvSoundMgr 68 sead::AudioFxObject* mReverb
+field EnvSoundMgr 70 sead::AudioFxObject* mDelay
+field SoundGroupMgr 34 NewSoundList* mNewSounds
+field nw::snd::StreamDataInfo 0 bool mIsLoop
+field nw::snd::StreamDataInfo 4 s32 mSampleRate
+field nw::snd::StreamDataInfo 8 u32 mLoopStart
+field nw::snd::StreamDataInfo C u32 mLoopEnd
+field nw::snd::StreamSoundHandle 0 nw::snd::internal::StreamSound* mSound
+field nw::snd::SequenceSoundHandle 0 nw::snd::internal::SequenceSound* mSound
+field Bgm 54 s32 mSyncStartFrame
+field Bgm 66 bool mIsPausedForInterruption
+field Bgm 67 bool mIsPausedForSync
+field GameAudio3DMgr 90 f32 mFieldOfView
+field GameAudio3DMgr 94 f32 mCameraHeight
+field GameAudio3DMgr 9C f32 mCameraDistance
+field GameAudio3DMgr A0 bool mIsScreenBased
+field GameAudio3DMgr A2 bool mIsCameraKnown
+field sead::AudioSystem 39 bool mOwnsRenderer
+field sead::AudioSystem 3B bool mOwnsPlayer
+field sead::AudioFxObject 10 sead::ListNode mListNode
+slot Fader 8 void update()
+slot VolumeNode 8 void update()
+slot nw::snd::Sound3DEngine 10 void updateAmbientParam(nw::snd::Sound3DManager* manager, nw::snd::Sound3DParam* param, u32 soundId, s32 updateFlags, nw::snd::SoundAmbientParam* ambientParam)
+slot nw::snd::Sound3DEngine 8 void updateAmbientParam(nw::snd::Sound3DManager* manager, nw::snd::Sound3DParam* param, u32 soundId, nw::snd::SoundAmbientParam* ambientParam)
+slot nw::snd::Sound3DEngine C s32 getAmbientPriority(nw::snd::Sound3DManager* manager, nw::snd::Sound3DParam* param)
+slot sead::AudioPlayer 14 void finalize()
+slot sead::AudioPlayer 18 void calc()
+slot sead::AudioFxMgr 14 void initialize(sead::AudioSystem* system, sead::Heap* heap)
+slot sead::AudioFxMgr 18 void finalize()
+slot sead::AudioFxMgr 1C void calc()
+slot sead::Audio3DMgr 14 void initialize(sead::AudioSystem* system, sead::Heap* heap)
+slot sead::Audio3DMgr 18 void finalize()
+slot sead::Audio3DMgr 1C void calc()
+slot nw::snd::internal::driver::BasicSoundPlayer 8 void initialize()
+slot nw::snd::internal::driver::BasicSoundPlayer C void finalize()
+slot AnyFileDevice 20 bool doIsMatchDevice(const sead::FileHandle* handle)
+slot AnyFileDevice 24 bool doIsAvailable()
+slot AnyFileDevice 28 u8* doLoad(sead::FileLoadArg* arg)
+slot sead::AudioResourceLoader 10 void load(sead::AudioSystem* system)
+slot sead::GameFrameworkCtrTriple 8C void onCmdlistDone(s32 a0)
+slot sead::AudioResourceLoader 14 void setUpPlayer()
+func 00109A64 SndObj::SndObj()
+func 001DFA10 void SndObj::update()
+func 001DFB30 bool SndObj::startNow()
+func 001DFE4C bool SndObj::startIfReady()
+func 001E0040 void SndObj::start(s32 delay)
+func 001E0090 bool SndObj::hold(nw::snd::SoundStartable* startable, s32 soundId)
+func 001E0098 bool SndObj::hold(nw::snd::SoundStartable* startable, s32 soundId, nw::snd::SoundHandle* handle)
+func 001E0628 bool SndObj::holdWithHandle(nw::snd::SoundStartable* startable, s32 soundId, nw::snd::SoundHandle* handle)
+func 001E035C bool SndObj::prepare(nw::snd::SoundStartable* startable, s32 soundId)
+func 001E0364 bool SndObj::prepare(nw::snd::SoundStartable* startable, s32 soundId, nw::snd::SoundHandle* handle)
+func 001E02B4 bool SndObj::prepare(nw::snd::SoundStartable* startable, const sead::SafeString& name)
+func 001DF624 bool SndObj::prepareWithHandle(nw::snd::SoundStartable* startable, const sead::SafeString& name, nw::snd::SoundHandle* handle)
+func 001DFFA8 void SndObj::scaleStartVolume(f32 scale)
+func 001DFEE0 void SndObj::extendHold(s32 frames)
+func 001E0634 void SndObj::setVolume(s32 frames, f32 volume)
+func 001E02FC void SndObj::setPan(s32 frames, f32 pan)
+func 001DF984 void SndObj::setSurroundPan(s32 frames, f32 surroundPan)
+func 001DF5C4 void SndObj::setLowPassFilterFrequency(s32 frames, f32 frequency)
+func 001DF80C void SndObj::setFxSendA(s32 frames, f32 send)
+func 001DF744 void SndObj::setFxSendB(s32 frames, f32 send)
+func 001DF690 void SndObj::setMainSend(f32 send)
+func 001DF9E4 void SndObj::scaleVolume(f32 scale)
+func 001E007C nw::snd::SoundAmbientParam* SndObj::getAmbientParam()
+func 0052EF6C bool SndObj::isActive()
+func 00110DB8 void SndObj::stop(s32 fadeFrames)
+func 001DFF3C void SndObj::stopAfter(s32 delay, s32 fadeFrames)
+func 001DF730 void SndObj::suspendStart()
+func 001DF8C4 bool SndObj::resumeStart()
+func 001E01C4 void SndObj::reset()
+func 0048BCD8 void SndObj::applyPan(f32 pan)
+func 001DFEB4 void SndObj::applySurroundPan(f32 surroundPan)
+func 001DF678 void SndObj::applyLowPassFilterFrequency(f32 frequency)
+func 001DF968 void SndObj::applyFxSendA(f32 send)
+func 001DF7F0 void SndObj::applyFxSendB(f32 send)
+func 0010C864 Fader::Fader(f32 value)
+func 0010C7F8 void Fader::set(s32 frames, f32 target)
+func 00489A8C void Fader::setBySpeed(f32 target, f32 speed)
+func 0010B7D8 VolumeNode::VolumeNode(u8 kind, f32 value)
+func 0057E558 f32 VolumeNode::getValue(s32 operation)
+func 0010A4CC SoundGroup::SoundGroup()
+func 00321900 void SoundGroup::normalizeVolume()
+func 00321A24 void SoundGroup::updateMergedSound()
+func 00321D9C void SoundGroup::startSounds()
+func 003221DC void SoundGroup::reset()
+func 00322274 void SoundGroup::add(SndObj* sound)
+func 003222C4 void SoundGroup::update()
+func 003223B8 void SoundGroup::addFlag(s32 flag)
+func 0054D254 bool SoundGroup::hasSounds()
+func 00107E6C SoundGroupMgr::SoundGroupMgr()
+func 00429AA4 void SoundGroupMgr::update()
+func 00379AF4 SoundGroup* SoundGroupMgr::find(s32 soundId)
+func 00379B54 SoundGroup* SoundGroupMgr::create(s32 soundId, SndObj* sound)
+func 00429A78 void SoundGroupMgr::addNewSound(SndObj* sound)
+func 0057049C bool SoundGroupMgr::isNewSound(s32 soundId)
+func 00107AE0 SoundStartQueue::SoundStartQueue()
+func 00297950 void SoundStartQueue::add(SndObj* sound)
+func 0049F5A8 void SoundStartQueue::startAll()
+func 00107AF8 SndObjPool::SndObjPool()
+func 002DE9CC void SndObjPool::resumeAll(s32 fadeFrames)
+func 002DEA2C void SndObjPool::pauseAll(s32 fadeFrames)
+func 002DEAD0 void SndObjPool::free(SndObj* sound)
+func 002DEB3C SndObj* SndObjPool::allocate()
+func 002DED00 void SndObjPool::extendHolds(s32 frames)
+func 002DF17C void SndObjPool::stop(s32 soundId, s32 fadeFrames)
+func 0054722C bool SndObjPool::isPlaying(s32 soundId)
+func 002DF220 void SndObjPool::update()
+func 00106FC4 SEPlayer::SEPlayer()
+func 0025B904 void SEPlayer::playHeartRecover()
+func 0025B970 bool SEPlayer::canPlay(s32 soundId)
+func 0025BAAC SndObj* SEPlayer::hold(const sead::SafeString& name)
+func 0025BAE4 SndObj* SEPlayer::hold(s32 soundId)
+func 0025BCAC void SEPlayer::stop(const sead::SafeString& name, s32 fadeFrames)
+func 0025BCE8 void SEPlayer::stop(s32 soundId, s32 fadeFrames)
+func 0025BDA4 SndObj* SEPlayer::play(const sead::SafeString& name)
+func 0025BE98 SndObj* SEPlayer::play(s32 soundId)
+func 0025BF90 void SEPlayer::update()
+func 001078C0 SoundSourceMgr::SoundSourceMgr()
+func 0029757C void SoundSourceMgr::free(SoundSource* source)
+func 0029767C SoundSource* SoundSourceMgr::allocate(Actor* actor)
+func 002977C8 void SoundSourceMgr::update()
+func 00199F6C sead::Vector3f* SoundSource::getPosition()
+func 0019A2EC void SoundSource::removeStoppedSounds()
+func 00105DBC SoundMgr::SoundMgr()
+func 004EC564 void SoundMgr::initialize()
+func 004E9A08 void SoundMgr::update()
+func 0025BF64 void SoundMgr::updateAfterPlayer()
+func 002DEB34 SndObj* SoundMgr::allocateSndObj()
+func 002DEAC8 void SoundMgr::freeSndObj(SndObj* sound)
+func 00297948 void SoundMgr::addToStartQueue(SndObj* sound)
+func 00379AEC SoundGroup* SoundMgr::findSoundGroup(s32 soundId)
+func 00379B4C SoundGroup* SoundMgr::createSoundGroup(s32 soundId, SndObj* sound)
+func 004EB380 void SoundMgr::addNewSound(SndObj* sound)
+func 00588250 bool SoundMgr::isNewSound(s32 soundId)
+func 00588174 s32 SoundMgr::getSoundFlags(s32 soundId)
+func 00588194 s32 SoundMgr::getSoundStartInfo(s32 soundId)
+func 005883B0 s32 SoundMgr::getPlayerId(s32 soundId)
+func 00588A64 nw::snd::SoundPlayer* SoundMgr::getSoundPlayer(s32 index)
+func 0048CD04 void SoundMgr::attachFx(s32 bus, sead::AudioFxObject* fx, sead::Heap* heap)
+func 004EA174 void SoundMgr::calculateAmbientParam(s32 soundId, SoundSource* source, nw::snd::SoundAmbientParam* param)
+func 00409F64 nw::snd::SoundPlayer* SoundMgr::getBgmSoundPlayer()
+func 0010C5EC nw::snd::Sound3DListener::Sound3DListener()
+func 004088D0 nw::snd::Sound3DParam::Sound3DParam()
+func 00408EC4 bool nw::snd::Sound3DManager::initialize(nw::snd::SoundArchive* archive, void* buffer, u32 size)
+func 00408F50 u32 nw::snd::Sound3DManager::getRequiredMemSize(nw::snd::SoundArchive* archive)
+func 00409008 bool nw::snd::Sound3DManager::finalize()
+func 00409940 static void nw::snd::Sound3DEngine::calculateVolumeAndPriority(nw::snd::Sound3DManager* manager, nw::snd::Sound3DListener* listener, nw::snd::Sound3DParam* param, f32 distance, f32* volume, s32* priority)
+func 00409BC8 nw::snd::StreamSoundHandle::StreamSoundHandle(nw::snd::SoundHandle* handle)
+func 00409B8C void nw::snd::StreamSoundHandle::detachSound()
+func 0040C5C0 nw::snd::SequenceSoundHandle::SequenceSoundHandle(nw::snd::SoundHandle* handle)
+func 0040C58C void nw::snd::SequenceSoundHandle::detachSound()
+func 0057D86C bool nw::snd::SoundHandle::isAttachedSound()
+func 00110DDC void nw::snd::SoundHandle::stop(s32 fadeFrames)
+func 0048BD2C void nw::snd::SoundHandle::setVolume(s32 frames, f32 volume)
+func 0048BD10 void nw::snd::SoundHandle::setPitch(f32 pitch)
+func 0048BCE0 void nw::snd::SoundHandle::setPan(f32 pan)
+func 0048BCBC void nw::snd::SoundHandle::pause(s32 fadeFrames)
+func 0048BCF4 void nw::snd::SoundHandle::resume(s32 fadeFrames)
+func 004090A0 s32 nw::snd::SoundStartable::startSound(nw::snd::SoundHandle* handle, u32 soundId, nw::snd::StartInfo* startInfo)
+func 004090E0 s32 nw::snd::SoundStartable::prepareSound(nw::snd::SoundHandle* handle, u32 soundId, nw::snd::StartInfo* startInfo)
+func 00409100 s32 nw::snd::SoundStartable::holdSound(nw::snd::SoundHandle* handle, u32 soundId, nw::snd::StartInfo* startInfo)
+func 0056A120 bool nw::snd::internal::BasicSound::isPause()
+func 0056A10C s32 nw::snd::internal::BasicSound::getRemainingPauseFadeFrames()
+func 0056A138 f32 nw::snd::internal::BasicSound::getMoveVolume()
+func 0040D9C8 void nw::snd::internal::BasicSound::setAutoStopCounter(s32 frames)
+func 00109D78 GameSound3DEngine::GameSound3DEngine(GameAudio3DMgr* mgr, sead::Vector3f* viewDirection)
+func 00109D6C void GameSound3DEngine::startScreenBased()
+func 002569E0 void GameSound3DEngine::stopScreenBased()
+func 00257130 void GameSound3DEngine::update()
+func 002568A8 void GameSound3DEngine::setHalfSizePerHeight(f32 size)
+func 002569F4 void GameSound3DEngine::setFxSend(s32 frames, f32 send)
+func 002570F0 void GameSound3DEngine::reset()
+func 002568BC void GameSound3DEngine::calculateAmbientParam(s32 soundId, SoundSource* source, nw::snd::SoundAmbientParam* ambientParam)
+func 0068B070 s32 intersectRayPlane(S_0068B070* ray, S_0049EE1C_* plane, f32* t)
+func 00257128 void GameAudio3DMgr::update()
+func 0010C58C void GameAudio3DMgr::setListenerParam(SoundListenerParam* param)
+func 002568B4 void GameAudio3DMgr::calculateAmbientParam(s32 soundId, SoundSource* source, nw::snd::SoundAmbientParam* ambientParam)
+func 002569EC void GameAudio3DMgr::setFxSend(s32 frames, f32 send)
+func 00149D44 void GameAudio3DMgr::reset()
+func 0010B40C void GameAudio3DMgr::setSonicVelocity(f32 velocity)
+func 00109E58 Bgm::Bgm(BgmMgr* mgr)
+func 00109DE4 void Bgm::reset()
+func 0025716C void Bgm::setUp(s32 soundId)
+func 00257528 void Bgm::onStart(s32 soundId)
+func 00257EA0 void Bgm::update()
+func 00258038 void Bgm::setTrackVolume(s32 trackMask, s32 frames, f32 volume)
+func 00258244 void Bgm::prepareNext(nw::snd::SoundActor* soundActor)
+func 0025828C bool Bgm::countDown()
+func 00258F5C bool Bgm::prepare(nw::snd::SoundActor* soundActor, s32 soundId, s32 startOffset)
+func 00258E74 bool Bgm::prepare(nw::snd::SoundActor* soundActor, const sead::SafeString& name, s32 startOffset)
+func 00258CF4 bool Bgm::play(nw::snd::SoundActor* soundActor, s32 soundId)
+func 00258520 void Bgm::start(s32 delay)
+func 00258CA8 void Bgm::stop(s32 fadeFrames)
+func 00258CCC void Bgm::pause(s32 fadeFrames)
+func 00537E04 bool Bgm::isPlaying(s32 soundId)
+func 0025825C void Bgm::enterKinSta()
+func 00257A3C void Bgm::executeNormal()
+func 00257A68 void Bgm::executeBardSong()
+func 00258998 void Bgm::enterDemoFrameCheck()
+func 00258830 void Bgm::enterStaffCredit()
+func 002583E4 void Bgm::executeStaffCredit()
+func 00257E5C void Bgm::enterRace()
+func 0025915C void Bgm::executeRace()
+func 00257A38 void Bgm::executeKinSta()
+func 00258778 void Bgm::enterEventZora()
+func 0025808C void Bgm::executeEventZora()
+func 002585A0 void Bgm::executeDungionCastle()
+func 0025862C void Bgm::executeEventTriforce()
+func 00258B2C void Bgm::enterBossMediumGanon2nd()
+func 00258890 void Bgm::executeBossMediumGanon2nd()
+func 00258C68 void Bgm::enterBossMediumGanon2ndEvent()
+func 00258B6C void Bgm::executeBossMediumGanon2ndEvent()
+func 00107018 BgmMgr::BgmMgr()
+func 00294644 void BgmMgr::update()
+func 00407F04 void BgmMgr::updateVolume()
+func 00294404 Bgm* BgmMgr::play(const sead::SafeString& name, s32 delay, s32 a3, s32 a4)
+func 00297140 Bgm* BgmMgr::prepare(const sead::SafeString& name)
+func 00540A78 bool BgmMgr::isPlaying(const sead::SafeString& name)
+func 00294E80 void BgmMgr::setTrackVolume(s32 trackMask, s32 frames, f32 volume)
+func 00540568 Bgm* BgmMgr::findPrepared(s32 soundId)
+func 005405D4 Bgm* BgmMgr::findPreparing(s32 soundId)
+func 00106714 EnvSoundMgr::EnvSoundMgr()
+func 0025AF44 void EnvSoundMgr::update()
+func 0025B324 void EnvSoundMgr::initialize()
+func 0025B1B4 void EnvSoundMgr::createFx()
+func 00107C90 GameAudioPlayer::GameAudioPlayer()
+func 00320E80 void GameAudioPlayer::setPlayerVolume(s32 playerId, s32 frames, f32 volume)
+func 00320EC4 void GameAudioPlayer::resetPlayerVolumes()
+func 00320F90 void GameAudioPlayer::createPlayerVolumes()
+func 002587A8 void Bgm::executeDemoFrameCheck()
+func 00495834 void sead::AudioDataMgr::openMemoryLoadedArchive(const sead::SafeString& path, sead::Heap* heap, u8 a3)
+func 004959A8 void sead::AudioDataMgr::openRomArchive(const sead::SafeString& path, sead::Heap* heap, u8 a3)
+func 00495B14 void sead::AudioDataMgr::openMemoryArchive(void* data, sead::Heap* heap)
+func 004957DC void sead::AudioDataMgr::close()
+func 0057F260 nw::snd::SoundArchive* sead::AudioDataMgr::getArchive()
+func 0048EE5C void sead::AudioPlayer::pauseAll(s32 fadeFrames)
+func 0048EAC0 void sead::AudioPlayer::resumeAll(s32 fadeFrames)
+func 0048ED44 void sead::AudioPlayer::stopAll(s32 fadeFrames)
+func 0048EB14 void sead::AudioPlayer::setUp(sead::AudioPlayerSetupArg* arg)
+func 0048EB80 void sead::AudioPlayer::setUp(s32 extraStreamBufferSize, s32 streamCacheSizePerSound, s32 userParamSizePerSound, sead::Heap* heap)
+func 0048EBE8 void sead::AudioPlayer::setUp(nw::snd::SoundArchive* archive, s32 streamBufferSize, s32 streamCacheSizePerSound, s32 userParamSizePerSound, sead::Heap* heap)
+func 00495760 void sead::AudioPlayer::createDataHeap(s32 size, sead::Heap* heap)
+func 00569F1C bool nw::snd::SoundArchivePlayer::isAvailable()
+func 00569F3C u32 nw::snd::SoundArchivePlayer::getRequiredMemSize(nw::snd::SoundArchive* archive, s32 userParamSizePerSound)
+func 0056A0A0 u32 nw::snd::SoundArchivePlayer::getRequiredStreamCacheSize(nw::snd::SoundArchive* archive, s32 sizePerSound)
+func 0056A0D0 u32 nw::snd::SoundArchivePlayer::getRequiredStreamBufferSize(nw::snd::SoundArchive* archive)
+func 001095EC sead::AudioFxMgr::AudioFxMgr()
+func 0048CD0C bool sead::AudioFxMgr::attach(s32 bus, sead::AudioFxObject* fx, sead::Heap* heap)
+func 0048CE10 void sead::AudioFxMgr::resume()
+func 0048CE44 void sead::AudioFxMgr::suspend(s32 fadeFrames)
+func 0048CA2C void sead::AudioFxSocket::attachWaiting()
+func 0048C7F8 bool sead::AudioFxObject::allocateBuffer()
+func 0048C91C void sead::AudioFxObject::freeBuffer()
+func 0048C980 u32 sead::AudioFxObject::getRequiredMemSize()
+func 0049E89C void sead::AudioSystem::calc()
+func 0049E9DC void sead::AudioSystem::initialize(sead::AudioSystemArg* arg, sead::Heap* heap)
+func 0049E74C static sead::AudioSystem* sead::AudioSystem::createInstance(sead::Heap* heap)
+func 00109758 sead::AudioSystemArg::AudioSystemArg()
+func 00109730 void sead::AudioSystemArg::addModule(void* module)
+func 001097A4 sead::AudioResourceLoader::AudioResourceLoader()
+func 004991F0 void sead::AudioResourceLoader::openArchive(sead::Heap* heap)
+func 004992F4 void sead::AudioResourceLoader::setUpPlayer(sead::Heap* heap)
+func 00109790 void sead::AudioResourceLoader::setPath(const sead::SafeString& path)
+func 00294D18 void BgmMgr::interrupt(s32 soundId)
+func 00293DC0 Bgm* BgmMgr::playNow(s32 soundId, bool isInterrupting)
+func 0054030C bool BgmMgr::isPlaying()
+func 00540988 bool BgmMgr::isPlayingOrStarting()
+func 0054050C bool BgmMgr::isInterrupted()
+func 00540370 bool BgmMgr::isPlayingAnyOf(s32 flags)
+func 00540288 bool BgmMgr::isPlaying(s32 soundId)
+func 00540488 bool BgmMgr::isInterruptedBy(s32 soundId)
+func 00296D70 bool BgmMgr::stop(s32 flags, s32 soundId, s32 fadeFrames, bool isInterruptionKept)
+func 00295D34 void BgmMgr::stopPlaying(s32 soundId, s32 fadeFrames, bool isOnlyInterruption)
+func 002972A0 void BgmMgr::stop(s32 fadeFrames)
+func 00296BD0 void BgmMgr::stopAll(s32 fadeFrames)
+func 00295E40 void BgmMgr::cancelPrepared(s32 flags)
+func 00537D70 bool Bgm::isStarting()
+func 002581CC void Bgm::resumeAfterInterruption(s32 fadeFrames)
+func 00257FC4 void Bgm::setNext(const sead::SafeString& name, s32 startOffset)
+func 00540A70 bool SoundMgr::isBgmPlaying(const sead::SafeString& name)
+func 00540980 bool SoundMgr::isBgmPlayingOrStarting()
+func 00540368 bool SoundMgr::isBgmPlayingAnyOf(s32 flags)
+func 00540504 bool SoundMgr::isBgmInterrupted()
+func 00297298 void SoundMgr::stopBgm(s32 fadeFrames)
+func 00259354 void SoundMgr::playBgm(const sead::SafeString& name, s32 delay)
+func 00297138 void SoundMgr::prepareBgm(const sead::SafeString& name)
+func 004EBB28 void SoundMgr::playBgmAfterEvent(sead::SafeString* name, s32 delay)
+func 00539000 bool SoundMgr::getLocationBgmName(sead::BufferedSafeString* outName)
+func 002944C4 void SoundMgr::interruptBgm(const sead::SafeString& name)
+func 002944CC void BgmMgr::interrupt(const sead::SafeString& name)
+func 00407F88 void nw::snd::SoundPlayer::setVolume(f32 volume)
+func 00320EBC void setSoundPlayerVolume(nw::snd::SoundPlayer** soundPlayer, f32 volume)
+func 00107CFC GameAudioRenderer::GameAudioRenderer()
+func 0010B6D4 void sead::AudioRenderer::setThreadPriorities(s32 soundThreadPriority, s32 taskThreadPriority)
+func 00321368 void GameAudioRenderer::initialize()
+func 003DCB98 void nn::snd::MasterSettings::setSurroundDepth(f32 depth)
+func 003DCC08 void nn::snd::MasterSettings::setSpeakerPosition(u8 position)
+func 003DDB5C void nn::snd::setSurroundDepth(f32 depth)
+func 003DE2D0 void nn::snd::setSpeakerPosition(u8 position)
+func 003DDE34 void nn::snd::DspMasterSettings::setSurroundDepth(f32 depth)
+func 003DE064 bool nn::snd::DspMasterSettings::setSpeakerPosition(u8 position)
+func 004195B4 nw::snd::internal::driver::BasicSoundPlayer::BasicSoundPlayer()
+func 0041959C void nw::snd::internal::driver::BasicSoundPlayer::setBiquadFilter(s8 type, f32 value)
+func 004195A8 void nw::snd::internal::driver::BasicSoundPlayer::setFxSend(s32 bus, f32 send)
+func 00108010 void nn::fs::initialize()
+func 0010818C void nn::os::initializeSimpleLock(s32* lock)
+func 0010A938 void nn::os::unlockSimpleLock(s32* lock)
+func 00108534 s32 nn::cfg::initializeSystemService()
+func 0010846C void nn::cfg::finalizeSystemService(s32 a0, const char* a1, s32 a2)
+func 001085B0 s32 nn::cfg::initializeInitService()
+func 001084D4 void nn::cfg::finalizeInitService(s32 a0, const char* a1, s32 a2)
+func 00108630 s32 nn::cfg::getConfig(void* out, s32 size, s32 block)
+func 00108634 s32 nn::cfg::cmdGetConfig(void* out, s32 size, s32 block)
+func 0010AA40 s32 nn::cfg::openSession(s32* session, const char* service)
+func 0010A9FC s32 nn::cfg::closeSession(s32* session, s32 a1, s32 a2)
+func 00108680 void nn::dsp::wakeUpIfPending()
+func 0010AB74 void nn::dsp::wakeUp()
+func 0010AA9C bool nn::dsp::isComponentLoaded()
+func 0010AAAC s32 nn::dsp::cmdLoadComponent(s32* session, void* component, s32 size, u16 programMask, s32 dataMask, bool* outIsLoaded)
+func 001087BC void nn::fnd::ExpHeapHead::initialize(s32 signature, void* start, void* end, s32 options)
+func 0010AC54 void* nn::fnd::ExpHeap::allocate(s32 size, s32 alignment, u16 group, s32 mode, bool isReused)
+func 00108878 s32 nn::srv::cmdGetServiceHandle(s32* outHandle, const char* name, s32 nameLength, s32 flags)
+func 00108990 void nn::gxlow::InterruptMgr::finalize()
+func 0010AED0 s32 nn::gxlow::cmdUnregisterInterruptRelayQueue(s32* session)
+func 00108ADC void nn::os::initializeHandle(s32* handle)
+func 00108B18 void nn::applet::setShutdownNotification()
+func 00108B2C bool nn::applet::getShutdownNotification()
+func 00108B3C void nn::applet::clearShutdownNotification()
+func 00108B60 void nn::applet::setPowerButtonNotification()
+func 00108B74 bool nn::applet::getPowerButtonNotification()
+func 00108B84 void nn::applet::clearPowerButtonNotification()
+func 00109208 s32 nn::applet::cmdSleepSystem(s32 a0, s32 a1)
+func 0010B2B4 s32 nn::camera::cmdSetSleepCamera(u8 cameras)
+func 0010B32C s32 nn::camera::cmdActivate(u8 cameras)
+func 0010994C void nn::os::runThread(nn::os::ThreadStartInfo* info)
+func 0010998C s32 nn::svc::exitThread()
+func 0010A574 void VramHeapSet::createHeapA(VramHeap* parent, s32 size)
+func 0010A644 void VramHeapSet::createHeapB(VramHeap* parent, s32 size)
+func 0010B368 NewSoundList::NewSoundList()
+func 0010B380 void* sead::allocatePtrArrayBuffer(sead::PtrArrayImpl* array, s32 capacity, sead::Heap* heap, s32 alignment)
+func 0010B3C0 bool sead::isRoomInPtrArray(sead::PtrArrayImpl* array, s32 position, s32 num)
+func 0010B47C void sead::initializeSystem(sead::SystemInitializeArg* arg)
+func 0010AD78 void nn::fnd::List::initialize(u16 nodeOffset)
+func 0010AD10 void nn::fnd::List::append(void* item)
+func 0010ACB8 nn::fnd::ExpHeapHead* nn::fnd::List::findContainingHeap(void* address)
+func 0010949C AnyFileDevice::AnyFileDevice(s32 capacity, sead::Heap* heap, s32 alignment)
+func 0057DE78 sead::FileDevice* AnyFileDevice::findDevice(const sead::SafeString& path)
+func 00109470 bool AnyFileDevice::addDevice(sead::FileDevice* device)
+func 001096AC sead::MethodTreeNode::MethodTreeNode(sead::CriticalSection* criticalSection)
+func 0049AD24 void onCmdlistDone(s32 a0)
+func 00494504 void sead::AudioDataHeap::setArchive(sead::AudioDataMgr* dataMgr, nw::snd::SoundArchive* archive)
+func 004957A8 void sead::AudioDataMgr::setDataHeap(sead::AudioDataHeap* heap)
+func 00494510 sead::AudioDataHeap::AudioDataHeap(s32 size, sead::Heap* heap)
+func 0048ECF0 void sead::AudioPlayer::update()
+func 0010B64C sead::AudioPlayer::AudioPlayer()
+func 0010B418 sead::Audio3DMgr::Audio3DMgr()
+func 0040DB4C void nw::snd::internal::BasicSound::update()
+func 0048C990 void sead::AudioFxSocket::moveAll(sead::ListImpl* destination, sead::ListImpl* source, bool isBufferFreed)
+func 004EC178 bool SoundMgr::isWaitingForEventBgm()
+func 001097FC sead::GameFrameworkCtrTriple::GameFrameworkCtrTriple(s32 a1)
+func 0056A1A4 bool nw::snd::internal::StreamSound::readStreamDataInfo(nw::snd::StreamDataInfo* out)
+func 0040ECC8 void nw::snd::internal::StreamSound::setTrackVolume(s32 trackMask, s32 frames, f32 volume)
+func 00410260 void nw::snd::internal::SequenceSound::setTempoRatio(f32 ratio)
+func 0056A1C0 s32 nw::snd::internal::StreamSound::getPlaySamplePosition()
+func 002583A0 s32 Bgm::getPlaySamplePosition()
+func 002589F8 void Bgm::resumeWhenInSync(s32 samplePosition, s32 a2)
+func 00257A40 void Bgm::pauseForInterruption(s32 fadeFrames)
+func 00537DB4 bool Bgm::isPlaying(const sead::SafeString& name)
+func 00149D98 void GameAudio3DMgr::setCamera(S_0012159C* a1)
+template 0010CF7C StateMachine<Bgm>::change(s32 state)
+template 0010BC94 StateMachine<EnvSoundMgr>::change(s32 state)
+var 007165A0 sead::AudioSystem* sAudioSystem
+var 00711FC8 const char* sEventSENames[71]
+var 007158E8 bool sIsDspWakeUpPending
+var 007148B8 void* sShutdownCallback
+var 007148F8 s32 sShutdownCallbackArg
+var 007148BC void* sPowerButtonCallback
+var 007148FC s32 sPowerButtonCallbackArg
+var 00714FA8 C_006F7260* sGameFrameworkCtrTriple
+local 002569FC distance=2b,0.0.s19 soundDistance=c5,0.3.s17 halfWidth=40,0.0.s16 halfDepth=44,0.0.s18 height=46,0.3.s0
+local 00296D70 isAnySound=6,1.0.r6 isStopped=96,0.19.k-72 wasBattleRoom=94,1.1.k-68 isAllMusic=8,0.5.r8 next=12,0.7.r5 next2=79,0.1.r5 next3=81,0.5.r5 end=12,0.3.r10 end2=53,0.4.r9 end3=81,0.4.r9
+local 0049ABAC vSyncCount=16,0.2.r5 elapsedVSyncs=1c,1.1.r0 elapsedVSyncs2=46,1.1.r5 firstVSyncCount=42,0.1.r0
+local 0025AF44 isFirst=a,1.0.r6 prevD9=b,0.4.r5
+local 0048CD0C isAttached=1f,0.0.r0
+local 00321D9C soundName=19,0.4.r6 newSoundNum=13,1.0.r4 volumeSum=94,0.2.s16 panSum=8d,0.1.s17 surroundPanSum=8d,0.3.s18 fxSendSum=48,0.3.s21 frequencySum=48,0.8.s20 next=7f,0.1.r6 playingNum=af,0.2.r7 startDelay=af,0.3.r9 volume=5f,0.15.s0 startVolume=cc,0.3.s0
+same S_0048C7F8 sead::AudioFxObject

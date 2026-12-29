@@ -1,0 +1,438 @@
+class C_006F4458 MojCurtainDelegate
+class C_006F4464 MojIceCubeDelegate
+class C_006F4470 MojLiftIceDelegate
+class C_006F447C MojMokuzouDelegate
+class C_006F4488 ObjEyeBallDelegate
+class C_006F4494 ObjGoroIwaDelegate
+class C_006F7C14 MojLiftIceTouchDelegate
+class 006C67AC MojFanBase
+class 006EF5B8 FontMgrDisposer
+class S_MojCurtain_4A0 FadeStepper
+class S_ObjGoroIwa_42C ObjGoroIwaParam
+class 006DBB28 ShadowVolume
+same S_001368FC MojCurtain
+same S_001368FC_ ContactInfo
+same S_001368FC__2C ColliderAttr
+same S_0043625C_ CollisionModel
+same S_0043625C sead::Vector3f
+same S_00137F88 ActorParam
+same S_001390A4 ActorParam
+same S_005474CC ActorParam
+same S_0013AA50 ContactInfo
+same S_0013AA50_2C ColliderAttr
+same S_004C15CC NpcBase
+same S_00173F4C MojEyeStand
+same S_00173FC0 MojEyeStand
+same S_0037C320 ThrowGuide
+same S_0013E298 ActorParam
+same S_0013CC64 ContactInfo
+same S_0013CC64_2C ColliderAttr
+same S_00140ED8 ActorParam
+same S_0013F9C0 ObjGoroIwa
+same S_0013FE38 ObjGoroIwa
+same S_00140194 ObjGoroIwa
+same S_ObjGoroIwa_40C Rail
+same S_0013F9C0_40C Rail
+same S_ObjGoroIwa_40C_28_0 RailPoint
+same S_0013F9C0_40C_28_0 RailPoint
+same S_001E5FC4__28_0 RailPoint
+same S_0018E508 ObjHookShot
+same S_00525BE0 ObjHookShot
+same S_002C34A4 C_006DBB28
+enum Actor/Object/MojDoorKeyStep u8 { cDoorKeyStep_Closed = 0, cDoorKeyStep_Opening = 1, cDoorKeyStep_EndEvent = 2, cDoorKeyStep_Opened = 3 }
+enum Actor/Npc/NpcClimberPose u8 { cClimberPose_Stand = 0, cClimberPose_Down = 1, cClimberPose_Bottle = 2, cClimberPose_Bar = 3 }
+enum Actor/Npc/NpcSoldierKind u8 { cSoldierKind_Wait = 0, cSoldierKind_Cut = 1, cSoldierKind_CutTurn = 2, cSoldierKind_Clean = 3 }
+size CollisionModel AC
+file MojCurtain Actor/Object/MojCurtain
+file MojDoorKey Actor/Object/MojDoorKey
+file MojDoorOre Actor/Object/MojDoorOre
+file F_00137CAC Actor/Object/MojFanBaseStates
+file C_006C67AC Actor/Object/MojFanBase
+file F_00138C88 Actor/Object/MojIceCubeErase
+file MojIceCube Actor/Object/MojIceCube
+file MojLiftIce Actor/Object/MojLiftIce
+file MojMokuzou Actor/Object/MojMokuzou
+file MojOutFanL Actor/Object/MojOutFanL
+file MojOutFanS Actor/Object/MojOutFanS
+file C_006EF5B8 Layout/FontMgrDisposer
+file NpcBardUra Actor/Npc/NpcBardUra
+file NpcClimber Actor/Npc/NpcClimber
+file NpcLakeMan Actor/Npc/NpcLakeMan
+file NpcMaskMan Actor/Npc/NpcMaskMan
+file NpcOldLady Actor/Npc/NpcOldLady
+file NpcScholar Actor/Npc/NpcScholar
+file F_0013BC6C Actor/Npc/NpcSoldierStates
+file NpcSoldier Actor/Npc/NpcSoldier
+file ObjBombIce Actor/Object/ObjBombIce
+file F_0013C5B4 Actor/Object/ObjCrystalAppear
+file ObjCrystal Actor/Object/ObjCrystal
+file ObjEyeBall Actor/Object/ObjEyeBall
+file F_0013D820 Actor/Object/ObjEyeBallCarry
+file MojEyeStand Actor/Object/MojEyeStand
+file F_0013D868 Actor/Object/ObjEyeBallStates
+file F_0013EA00 Actor/Object/ObjGoroIwaWait2
+file ObjGoroIwa Actor/Object/ObjGoroIwa
+file F_00141A3C Actor/Object/ObjJavelinThrow
+note MojCurtain Curtain that a sword cuts and fire burns; it stays gone.
+note FadeStepper Goes from one value to another; its progress runs from 0 to 1.
+note 0051CF68 Moves the progress on and follows a quarter of a sine: fast at first, slow at the end.
+note MojDoorKey Door that a small key opens; it disappears once the player is in another room.
+note MojIceCube Block of ice that fire melts; it stays gone.
+note MojLiftIce Floe of ice on a rail: fire makes it smaller and it grows back later.
+note MojEyeStand Stand that unlocks something once an eyeball lies on it.
+note ObjGoroIwa Boulder or iron ball that rolls along a rail, then starts again.
+note ObjGoroIwaParam How one kind of boulder rolls; the boulder's kind picks the row.
+note Rail Path of points in a map that actors follow.
+note 0013ED4C Speeds up toward the next point and goes on to the point after it once that is close enough.
+note 0013F9C0 False if the boulder leaves the rail or has no point left.
+note 0013F7C4 A boulder that rolls sideways and has drifted too far toward the camera is thrown back across the rail instead.
+note ObjEyeBall Eyeball that can be carried and thrown onto a stand; it comes back if it falls into a hole, water or lava.
+note 0013DD1C Looks for a free stand near the ball, in the direction it is thrown.
+note MojFanBase Fan that a flag turns on or off after a delay.
+note NpcSoldier Soldier who cuts or cleans until the player comes near.
+note 0014064C A boulder falls and collides only every other frame; new boulders take turns with the frame they start on.
+note ShadowVolume Volume of a shadow, in one of the lists of ShadowMgr while it is visible.
+field ColliderAttr 1 HitKind mHitKind
+field ColliderAttr 3 u8 mElement
+field ColliderAttr 4 sead::Vector3f mAttackDirection
+field ColliderAttr 10 u16 mDamage
+field HitInfo 21 HitKind mKind
+field MojCurtainDelegate 4 MojCurtain* mOwner
+field MojCurtainDelegate 8 s32 mFunction[2]
+field MojIceCubeDelegate 4 MojIceCube* mOwner
+field MojIceCubeDelegate 8 s32 mFunction[2]
+field MojLiftIceDelegate 4 MojLiftIce* mOwner
+field MojLiftIceDelegate 8 s32 mFunction[2]
+field MojMokuzouDelegate 4 MojMokuzou* mOwner
+field MojMokuzouDelegate 8 s32 mFunction[2]
+field ObjEyeBallDelegate 4 ObjEyeBall* mOwner
+field ObjEyeBallDelegate 8 s32 mFunction[2]
+field ObjGoroIwaDelegate 4 ObjGoroIwa* mOwner
+field ObjGoroIwaDelegate 8 s32 mFunction[2]
+field MojLiftIceTouchDelegate 4 MojLiftIce* mOwner
+field MojLiftIceTouchDelegate 8 s32 mFunction[2]
+field MojCurtain 430 ActorModel* mModel
+field MojCurtain 434 CollisionBody mCollisionBody
+field MojCurtain 47C CollisionShape* mHitShape
+field MojCurtain 480 CollisionShape* mBodyShape
+field MojCurtain 484 Animator* mAnimator
+field MojCurtain 488 Animator* mMaterialAnimator
+field MojCurtain 48C MojCurtainDelegate mHitDelegate
+field MojCurtain 49C f32 mAlpha
+field MojCurtain 4A0 FadeStepper* mFade
+field FadeStepper 0 f32 mStart
+field FadeStepper 4 f32 mEnd
+field FadeStepper 8 f32 mStep
+field FadeStepper C f32 mProgress
+field FadeStepper 10 f32 mValue
+field CollisionModel 0 CollisionShape* mShape
+field CollisionModel 4 sead::Vector3f mScale
+field CollisionModel 18 sead::Matrix33f mRotation
+field CollisionModel A8 u8 mFlags
+field CollisionBody 14 CollisionModel* mModel
+field CollisionBody 28 TouchDelegate* mTouchDelegate
+field MojDoorKey 498 MojDoorKeyStep mStep
+field MojDoorKey 49C Timer unk49C
+field MojDoorKey 4A8 Timer mVanishTimer
+field MojDoorKey 4B4 s32 mDoorRoom
+field MojDoorKey 4B8 bool mIsEventPending
+field MojFanBase 430 ActorModel* mModel
+field MojFanBase 434 Animator* mAnimator
+field MojFanBase 438 CollisionBody* mCollisionBody
+field MojFanBase 43C Timer mDelayTimer
+field MojFanBase 448 bool mIsFlagInverted
+field MojIceCube 430 ActorModel* mModel
+field MojIceCube 434 CollisionBody* mCollisionBody
+field MojIceCube 438 CollisionShape* mHitShape
+field MojIceCube 43C HitInfo* mHit
+field MojIceCube 440 MojIceCubeDelegate mHitDelegate
+field MojIceCube 450 sead::Vector3f mScale
+field MojLiftIce 434 ActorModel* mModel
+field MojLiftIce 438 RailMover* mRailMover
+field MojLiftIce 43C CollisionBody* mCollisionBody
+field MojLiftIce 440 CollisionShape* mShape
+field MojLiftIce 444 HitInfo* mHit
+field MojLiftIce 448 MojLiftIceDelegate mHitDelegate
+field MojLiftIce 458 MojLiftIceTouchDelegate mTouchDelegate
+field MojLiftIce 468 Timer mGrowTimer
+field MojLiftIce 474 Timer mMeltTimer
+field MojLiftIce 480 f32 mRadius
+field MojLiftIce 484 f32 mTargetRadius
+field MojLiftIce 488 xlink::HandleELink mWaitEffect
+field MojLiftIce 490 xlink::HandleELink mMeltEffect
+field MojLiftIce 498 xlink::HandleELink mRevivalEffect
+field MojLiftIce 4A0 bool mIsHitByFire
+field MojLiftIce 4A1 bool mIsMelting
+field MojLiftIce 4A2 bool mIsHitByIce
+field MojMokuzou 40C CollisionBody* mCollisionBody
+field MojMokuzou 410 CollisionShape* mBodyShape
+field MojMokuzou 414 ActorModel* mModel
+field MojMokuzou 418 Shadow* mShadow
+field MojMokuzou 440 s16 mHitCooldown
+field MojMokuzou 450 MojMokuzouDelegate mHitDelegate
+field NpcClimber 989 NpcClimberPose mPose
+field NpcClimber 98C s32 mTalkAction
+field NpcClimber 990 s32 mTalkActionTimer
+field NpcSoldier 989 NpcSoldierKind mKind
+field NpcSoldier 98C Timer mCutWaitTimer
+field ObjCrystal 40C ModelResource* mModelResource
+field ObjCrystal 410 ActorModel* mModel
+field ObjCrystal 414 Animator* mAnimator
+field ObjCrystal 43C u16 mAppearDelay
+field MojEyeStand 40C CollisionBody* mCollisionBody
+field MojEyeStand 410 ActorModel* mModel
+field MojEyeStand 414 ActorModel* mEyeBallModel
+field MojEyeStand 43C WaitEvent* mUnlockEvent
+field MojEyeStand 440 Timer mUnlockTimer
+field MojEyeStand 450 bool mIsEventPending
+field ObjEyeBall 4F4 ActorModel* mBallModel
+field ObjEyeBall 51C Timer mMoveTimer
+field ObjEyeBall 528 Timer mFloorCheckTimer
+field ObjEyeBall 534 Timer mEraseTimer
+field ObjEyeBall 540 Timer mStuckTimer
+field ObjEyeBall 54C Shadow* mShadow
+field ObjEyeBall 550 s32 mEyeStandId
+field ObjEyeBall 554 sead::Vector3f mGoalPosition
+field ObjEyeBall 560 sead::Vector3f mBaseScale
+field ObjEyeBall 56C sead::Vector3f mContactNormal
+field ObjEyeBall 578 sead::Vector3f mGroundMove
+field ObjEyeBall 594 f32 mGroundY
+field ObjEyeBall 598 f32 mHalfHeight
+field ObjEyeBall 59C f32 mHeightScale
+field ObjEyeBall 5A0 CollisionShape* mHitShape
+field ObjEyeBall 5A4 Collider mCollider
+field ObjEyeBall 608 ObjEyeBallDelegate mMoveDelegate
+field ObjEyeBall 618 ObjEyeBallDelegate mHitDelegate
+field ObjEyeBall 628 s32 mHookShotId
+field ObjEyeBall 62D bool mIsStandChecked
+field ObjEyeBall 62E bool mIsOnFixedFloor
+field Rail 0 s32 mNumber
+field Rail 8 s32 mArgs[4]
+field Rail 18 f32 mFloatArgs[2]
+field RailPoint 24 sead::Vector3f mControlPoints[2]
+field RailPoint 3C s32 mRailNumber
+field RailPoint 40 s32 mIndex
+field RailPoint 44 s32 mArgs[4]
+field RailPoint 54 f32 mFloatArgs[2]
+field ObjGoroIwaParam 0 f32 mRollRate
+field ObjGoroIwaParam 4 f32 mGravity
+field ObjGoroIwaParam 8 f32 mMaxFallSpeed
+field ObjGoroIwaParam C f32 mMaxAcceleration
+field ObjGoroIwaParam 10 f32 mAccelerationStep
+field ObjGoroIwaParam 14 f32 mMaxSpeed
+field ObjGoroIwaParam 18 f32 mStartSpeed
+field ObjGoroIwaParam 1C f32 mPushZ
+field ObjGoroIwaParam 20 f32 mBounceRate
+field ObjGoroIwaParam 24 f32 mReachDistance
+field ObjGoroIwa 40C Rail* mRail
+field ObjGoroIwa 410 ActorModel* mModel
+field ObjGoroIwa 414 Shadow* mShadow
+field ObjGoroIwa 418 Collider* mCollider
+field ObjGoroIwa 41C CollisionShape* mShape
+field ObjGoroIwa 420 HitInfo* mHit
+field ObjGoroIwa 424 CollisionShape* mBodyShape
+field ObjGoroIwa 428 CollisionBody* mCollisionBody
+field ObjGoroIwa 42C ObjGoroIwaParam* mRollParam
+field ObjGoroIwa 430 sead::Vector3f mShapeOffset
+field ObjGoroIwa 43C f32 mRadius
+field ObjGoroIwa 440 ObjGoroIwaDelegate mHitDelegate
+field ObjGoroIwa 450 ObjGoroIwaDelegate mMoveDelegate
+field ObjGoroIwa 490 sead::Vector3f mLastMovePosition
+field ObjGoroIwa 49C sead::Vector3f mGroundNormal
+field ObjGoroIwa 4A8 sead::Vector3f mWallNormal
+field ObjGoroIwa 4B4 sead::Vector3f mRailDirection
+field ObjGoroIwa 4C0 sead::Vector3f mSegmentStart
+field ObjGoroIwa 4CC sead::Vector3f mSegmentEnd
+field ObjGoroIwa 4D8 sead::Quatf mRotation
+field ObjGoroIwa 4E8 s32 mRailAngle
+field ObjGoroIwa 4EC xlink::HandleELink mTwinkleEffect
+field ObjGoroIwa 4F4 s32 mHitCooldown
+field ObjGoroIwa 4F8 s32 mPointIndex
+field ObjGoroIwa 4FC f32 mAcceleration
+field ObjGoroIwa 500 f32 mPendingFall
+field ObjGoroIwa 504 s32 mCounter
+field ObjGoroIwa 508 s32 mTwinkleState
+field ObjGoroIwa 50C s32 mStartDelay
+field ObjGoroIwa 510 f32 mLavaY
+field ObjGoroIwa 514 f32 mModelScale
+field ObjGoroIwa 518 f32 mShrinkRate
+field ObjGoroIwa 51C bool mIsGoingDown
+field ObjGoroIwa 51D bool mIsVisible
+field ObjGoroIwa 51F bool mMovesThisFrame
+field ObjGoroIwa 520 bool mIsWallHit
+field ObjGoroIwa 521 bool mIsStopped
+field ObjGoroIwa 522 bool mIsStill
+field ObjGoroIwa 523 bool mWaitsForPlayer
+field C_006C9C9C 984 s32 mFirstState
+field C_006C9DB8 984 s32 mFirstState
+field Actor 391 bool mCalcsOutOfRange
+field ActorBase 5D u8 mRailCount
+field ObjGoroIwa 51E bool mIsOutOfRange
+field ObjEyeBall 590 f32 unk590
+field Shadow 10 sead::Vector3f mScale
+field ColliderAttr 12 u16 unk12
+field ShadowVolume 64 sead::Matrix33f mRotation
+field ShadowVolume 94 sead::Vector3f mScale
+field ShadowVolume A0 bool mIsScaleChanged
+field ShadowVolume A1 bool mIsVisible
+field ShadowVolume A2 s8 mListKind
+field Shadow 1C ShadowVolume* mVolume
+slot Actor 38 bool calcOutOfRange()
+func 001368FC bool MojCurtain::onHit(ContactInfo* contact)
+func 001364F0 void MojCurtain::updateModel()
+func 0013696C MojCurtain::MojCurtain(ActorParam* param)
+func 0051CF68 f32 stepEaseOut(f32* progress, f32 from, f32 to, f32 step)
+func 004D7E0C void makeRotationXY(sead::Matrix33f* out, s32 angleX, s32 angleY)
+func 00491624 void makeRotationXYZ(sead::Matrix33f* out, s32 angleX, s32 angleY, s32 angleZ)
+func 00491938 void makeRotationZXY(sead::Matrix34f* out, s32 angleX, s32 angleY, s32 angleZ)
+func 0048B57C void makeQuat(sead::Quatf* out, sead::Vector3f* axis, f32 angle)
+func 0048B620 void multiplyQuat(sead::Quatf* out, sead::Quatf* a, sead::Quatf* b)
+func 0043625C void CollisionModel::setPosition(sead::Vector3f* position)
+func 004EDB28 void CollisionBody::loadModel(const sead::SafeString& path)
+func 00361554 void PlayerMgr::useSmallKey()
+func 005569F8 s32 PlayerMgr::getSmallKeyNum()
+func 00581D48 s32 MapMgr::getRoomAt(sead::Vector3f* position)
+func 00581D60 s32 MapMgr::getCurrentRoom()
+func 00137458 MojDoorKey::MojDoorKey(ActorParam* param)
+func 0016A2FC Animator::Animator(s32 resourceNum, const sead::SafeString& name, s32 trackNum)
+func 00169688 void Animator::loadResource(s32 index, const sead::SafeString& name, ModelResource* resource)
+func 00137F88 MojFanBase::MojFanBase(ActorParam* param)
+func 001390A4 MojIceCube::MojIceCube(ActorParam* param)
+func 00138DC0 bool MojIceCube::onHit(ContactInfo* contact)
+func 0013A340 MojLiftIce::MojLiftIce(ActorParam* param)
+func 00139B28 bool MojLiftIce::onHit(ContactInfo* contact)
+func 0013AB5C MojMokuzou::MojMokuzou(ActorParam* param)
+func 0013AA50 bool MojMokuzou::onHit(ContactInfo* contact)
+func 0013B6FC NpcClimber::NpcClimber(ActorParam* param)
+func 0060B8A8 bool NpcClimber::updateWait(bool looksAtPlayer)
+func 0013BF0C NpcSoldier::NpcSoldier(ActorParam* param)
+func 0060C73C bool NpcSoldier::updateWait(bool looksAtPlayer)
+func 0060C930 void NpcSoldier::startWait(bool playsAnim)
+func 004C15CC bool NpcBase::isLookingAhead()
+func 0013C7B8 ObjCrystal::ObjCrystal(ActorParam* param)
+func 00174264 MojEyeStand::MojEyeStand(ActorParam* param)
+func 0013D85C f32 getEyeBallHeight()
+func 00173F4C bool MojEyeStand::unlock()
+func 00173FC0 bool MojEyeStand::setUnlocked()
+func 0017401C void MojEyeStand::createCollisionBody()
+func 0037C320 void ThrowGuide::scaleSpeed(f32 rate)
+func 00151150 void Shadow::setScale(sead::Vector3f* scale)
+func 00521380 bool Shadow::isVisible()
+func 0013E298 ObjEyeBall::ObjEyeBall(ActorParam* param)
+func 0013CC64 bool ObjEyeBall::onHit(ContactInfo* contact)
+func 0013CF3C void ObjEyeBall::updateShapes()
+func 0013DC0C void ObjEyeBall::updateScale()
+func 0013DD1C bool ObjEyeBall::findEyeStand(sead::Vector3f* velocity)
+func 0013DED4 bool ObjEyeBall::onMoveContact(ContactInfo* contact)
+func 0015116C void ObjEyeBall::updateModel()
+func 00140ED8 ObjGoroIwa::ObjGoroIwa(ActorParam* param)
+func 0013EA58 void ObjGoroIwa::updateRoll()
+func 0013ED4C bool ObjGoroIwa::moveAlongRail()
+func 0013EF04 void ObjGoroIwa::dropRupees(Actor* actor)
+func 0013F1D0 void ObjGoroIwa::endTwinkle(bool isFading)
+func 0013F428 void ObjGoroIwa::startTwinkle()
+func 0013F614 void ObjGoroIwa::createCollisionBody()
+func 0013F7C4 void ObjGoroIwa::bounceOffWall()
+func 0013F9C0 bool ObjGoroIwa::goToNextPoint()
+func 0013FC48 void ObjGoroIwa::restart()
+func 0013FD5C void ObjGoroIwa::breakApart()
+func 0013FE38 bool ObjGoroIwa::onMoveContact(ContactInfo* contact)
+func 00140194 bool ObjGoroIwa::onHit(ContactInfo* contact)
+func 0014064C void ObjGoroIwa::move()
+func 005811E8 bool xlink::HandleELink::isAlive()
+func 004A3138 void xlink::EventELink::setPositionAndScale(sead::Vector3f* position, f32 scale)
+func 004A2D1C void xlink::EventELink::setMatrix(sead::Matrix34f* matrix)
+func 0053B348 void RailMover::getPosition(sead::Vector3f* out)
+func 005568E8 s32 PlayerMgr::getPlayerId()
+func 005568BC sead::Vector3f* PlayerMgr::getSafePosition()
+func 0025B838 void SoundHandle::setVolume(s32 frames, f32 volume)
+func 006824D4 void CollisionShape::setTransform(sead::Vector3f* size, sead::Matrix34f* matrix, sead::Vector3f* position)
+func 001BF70C void MojCubeBreak::breakApart()
+func 003413DC void PlayerMgr::addCarryMove(sead::Vector3f* move, s32* turn)
+func 003413E4 void PlayerMover::addCarryMove(sead::Vector3f* move, s32* turn)
+func 004EB418 void SoundMgr::playThrowSound(Actor* actor, bool hasVoice)
+func 004EAF08 void SoundMgr::playLiftSound(bool hasVoice)
+func 004EAF8C bool SoundMgr::playRandomVoice(const sead::SafeString& name, SoundHandle* handle)
+func 0052E32C void PlayerMgr::getHandsPosition(sead::Vector3f* out)
+func 0052E334 void PlayerObject::getHandsPosition(sead::Vector3f* out)
+func 0060B6E8 void C_006C9C9C::changeState(s32 state, u8 talkPhase)
+func 0060C57C void C_006C9DB8::changeState(s32 state, u8 talkPhase)
+func 00151148 void Shadow::setVisible(bool isVisible)
+func 001511F0 void Shadow::updateScale()
+func 0018E508 bool ObjHookShot::startReturn()
+func 00525BE0 bool ObjHookShot::getTipPosition(sead::Vector3f* out, f32 minDistance)
+func 004FA8A0 bool startHookShotReturn(ContactInfo* contact)
+func 0018B718 void ObjFireBall::breakApart()
+func 002917A4 S_001B0DF4* PlayerMgr::startSwordRecoil(sead::Vector3f* position, s32 a2)
+func 0015137C Shadow::Shadow(Actor* actor, s32 kind)
+func 002C34A4 void ShadowVolume::setVisible(bool isVisible)
+func 002C352C void ShadowVolume::setListKind(s8 kind)
+func 00581B9C bool MapMgr::hasRails()
+var 006A1540 ObjGoroIwaParam sObjGoroIwaParams[4]
+var 0077148C NpcParam sNpcClimberParam
+var 0077FF98 NpcParam sNpcSoldierParam
+local 0013646C timer=11,0.3.r0
+local 001364F0 shapePosition=b40 rotation=b34
+local 0013671C request=b80
+local 001367EC request=b80 fadeFrames=0,0.44.s1
+local 001368FC state=15,1.0.r1
+local 00137394 nextStep=25,0.3.r0
+local 00137458 rotation=b84 doorRotation=b60 ownerId=b3c isSameRotation=d5,1.0.r0 rotationFlags=107,0.3.r0 isSameScale=12c,1.0.r1 scaleFlags=14f,0.7.r1 flags=da,0.1.r0 scaleX=131,0.4.s1
+local 00361554 keyNum=0,0.3.r1
+local 0051EC78 action=18,1.0.r0 distanceX=1b,0.5.s0 distanceY=1b,0.6.s2 distanceZ=1b,0.7.s1 distanceX2=d,0.3.s0 distanceY2=d,0.4.s1 distanceZ2=d,0.5.s2
+local 00137AD0 paneName=2f,1.0.r0
+local 00137D78 speed=0,0.5.s0
+local 00137E14 timer=11,0.3.r0
+local 00137EB0 speed=0,0.7.s0
+local 00138DDC shapePosition=b34 shapeOffset=b20 timer=12,0.3.r0 halfHeight=24,0.3.s1
+local 00138F20 framesLeft=0,0.3.r1 framesLeftX=8,0.0.s2 framesLeftY=c,1.0.r2 scaleX=e,0.4.s2 scaleY=e,0.16.s2 scaleZ=e,0.23.s1
+local 00139B44 id=11,0.0.r1 firePillar=2a,0.4.r0 fireBall=40,0.4.r0
+local 00139CF0 timer=12,0.3.r0 newRadius=b4,0.0.s2 waitEvent=e6,0.3.r0 meltEvent2=f7,0.1.r0 meltEvent=41,0.0.r0 waitEffectScale=e6,0.5.s0 meltEffectScale=f7,0.3.s0 shapeOffsetY=144,0.3.s1 diameter=144,0.11.s1 modelScale=15f,0.3.s0
+local 0013AA90 cooldown=0,0.4.r0
+local 0013B4BC isDone=67,0.0.r0 timer=2b,0.1.r0
+local 004BE9B4 timer=10,0.3.r0
+local 0060BBFC waitFrames=e,1.0.r0
+local 004BC850 timer=10,0.3.r0
+local 0060C930 waitFrames=10,1.0.r0
+local 0013C6D4 position=b20 timer=12,0.4.r0
+local 0013C7B8 position=b38
+local 0013CD58 hookTip=b3c step=b20 distanceX=1e,0.5.s1 distanceZ=1e,0.7.s0 framesLeft=2c,0.4.r0 length=4e,0.10.s4 invLength=5c,0.0.s0
+local 0013CF3C colliderY=2f,0.4.s1 hitShapeY=3d,0.7.s1
+local 0013D0F4 shapeOffset=b40 isMoveOver=f,1.0.r6 contacts=49,0.14.r0 hasFallenOut=103,0.1.r0 velocityZ=35,0.4.s0 normalX=7c,0.0.s0 velocityX=8a,0.0.s2 oldSpeedSq=8a,0.8.s17 towardWall=8a,0.9.s0 newVelocityX=a9,0.0.s0 newVelocityZ=a9,0.1.s1 positionX=e9,0.2.s5 positionY=e9,0.5.s4 positionZ=e9,0.9.s3 movedX=e9,0.6.s1 movedY=e9,0.8.s0 movedZ=e9,0.10.s2
+local 0013D6AC isMoveOver=7,1.1.r2 rate=d,1.0.s0 arc=16,0.8.s1 startX=16,0.11.s3 height=16,0.19.s1
+local 0013DC0C scaleBits=0,0.13.r0 scale=0,0.7.s0
+local 0013DD1C toStand=b60 direction=b48 eyeStand=25,0.0.r5 firstStand=17,0.7.r0 standEntry=17,0.9.r4 nextStand=5a,0.3.r0 toStandX=29,0.5.s0 toStandY=29,0.5.s1 standY=48,0.5.s0
+local 0013DED4 actorId=b,0.1.r4
+local 0013DFC0 timer=11,0.3.r0
+local 0013E044 isThrown=0,0.2.r0 state=c,1.0.r1
+local 0013E088 isLifted=0,0.1.r0
+local 0013E0BC shapeOffset=b28 positionY=2a,0.5.s0
+local 0013E298 ownerId=b3c
+local 0015116C scale=0,0.15.s0
+local 00173FC0 isChanged=3,1.0.r0
+local 0037C320 startSpeed=3,0.3.s2 endSpeed=3,0.4.s0
+local 00173F4C isChanged=5,1.0.r0
+local 0017401C ownerId=b10
+local 001740FC correction=b30 shapeOffset=b24 fallSpeed=0,0.3.G0 timer=1f,0.4.r0
+local 00174264 eyeBallPosition=b40
+local 0013D8B8 velocityX=0,0.26.s6 speed=0,0.32.s4 scale=26,0.0.s3 velocityZ=0,0.27.s1 velocityY=0,0.33.G0
+local 0013D9D4 isMoveOver=a,1.0.r2 rate=f,1.0.s5 arc=18,0.7.s0 startX=18,0.21.s3 height=18,0.19.s0 isUnlocked=3e,0.7.r0
+local 0013EA00 startVelocity=b18
+local 0013EA58 turn=b68 moved=b54 newRotation=b48 axis=b38 movedX=10,0.5.s0 movedZ=10,0.7.s1 isStill2=24,1.0.r5 savedBits=34,0.4.r2 angle=4f,0.7.s18 axisLength=4f,0.11.s0 length=6c,0.19.s2 invLength=83,0.0.s1
+local 0013ED4C toGoal=b20 isEnd=67,0.0.r0 acceleration=28,0.4.s1 velocityX=30,0.3.s0 velocityZ=65,1.0.s0 oldVelocityZ=4e,0.0.s2 directionZBits=41,1.0.r1
+local 0013EF04 velocity=b4c rupeeNum=0,0.10.r6 random=16,0.3.r5 speed=16,0.15.s17 upSpeed=16,0.33.s0 percent=16,0.51.F0 sineEntry=16,0.17.r0 cosineEntry=16,0.35.r0 velocityX=16,0.24.s19 cosineStep=16,0.36.s3 cosine=16,0.39.s1
+local 0013F34C pointIndex=0,0.33.r1 point=2b,0.0.r1
+local 0013F428 handle=b50 matrix=b48
+local 0013F54C distanceX=6,0.11.s0 distanceZ=6,0.12.s1
+local 0013F7C4 wallAngle=42,0.11.r0
+local 0013F9C0 pointIndex=0,0.9.r2 point=1b,0.0.r2
+local 0013FB00 pointPosition=b20 point=b,0.0.r5
+local 0013FC48 startVelocity=b18 point=c,0.0.r0
+local 0013FD5C handle=b10
+local 0013FE38 isAccepted=2d,0.3.r8 landVolume=67,0.4.s0 wallVolume=ab,0.4.s0 sound=b90
+local 00140194 middle=b30
+local 00140AA0 shrinkRate=10,0.6.s1
+local 00140B94 wallAngle=b2c goalVelocity=b24 newAcceleration=4b,0.0.s0 moveAngle=d,0.2.r5 step=33,0.10.s1
+local 00140E68 pointIndex=8,0.1.r2 point=14,0.0.r1
+local 00141A3C toTarget=b80 direction=b74 distance=0,0.19.s19 frames=1f,0.10.s17 extraHeight=46,0.7.s0 forward=b38 side=b44 rotation=b68 velocityX=68,0.0.s0 velocityZ=68,0.1.s1 yaw=68,0.39.r0 pitch=68,0.48.r5 parentAngle=b8,0.2.r2
+local 00140ED8 playerFloor=89,0.4.r2 foundRail=fb,1.1.r0 foundPoints=101,1.0.r1 point=114,0.0.r8 actorId=11a,0.4.r1 kind=11a,0.6.r6 startDelay=294,0.1.r1 startX=152,0.6.s17 startZ=152,0.7.s18 startY=152,0.8.s16 distanceX=2b4,0.4.s0 distanceZ=2b4,0.6.s1

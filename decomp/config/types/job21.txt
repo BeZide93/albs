@@ -1,0 +1,343 @@
+class S_002E28B8 ShadowLinkPacket
+class S_00293C70 ShadowLinkSaveData
+class S_C_006F2CB4_E4 SRCSetting
+class 006C7F9C CrossMgr
+class 006DA4E4 CrossThread
+class 006CE25C ShadowLinkList
+class S_003C8968__ ShadowLinkListSaveData
+class S_004C6A78 ShadowLinkProgressSaveData
+class S_005845EC RoomRingBuffer
+class 006CE268 CrossIcons
+same S_00100858 ShadowLinkPacket
+same S_002E2940 ShadowLinkPacket
+same S_00560A68 ShadowLinkPacket
+same S_00370754_ ShadowLinkSaveData
+same S_00293C70_ ShadowLinkEntry
+same S_003B6EFC ShadowLinkEntry
+same S_0037081C ShadowLinkEntry
+same S_00370754 ShadowLinkEntry
+same S_003707B0 ShadowLinkEntry
+same S_003705A0 ShadowLinkEntry
+same S_0015212C CrossMgr
+same S_0015212C_DF4 CrossThread
+same S_005847DC ShadowLinkEntry
+same S_005847EC_51C ShadowLinkEntry
+same S_005847C0_51C ShadowLinkEntry
+same S_00527E00 ShadowLinkList
+same S_004C6C64 sead::Vector3f
+same S_004ACC90 sead::Vector3f
+same S_004ACC90_ MapMgr
+same S_004C6A08 ShadowLinkListSaveData
+same S_00584084 sead::WBufferedSafeString
+same S_004C3BB8 SaveMgr
+same S_004C684C ShadowLinkMgr
+same S_004C6C64_ ShadowLinkMgr
+same S_00584564 ShadowLinkMgr
+same S_005845EC_ ShadowLinkMgr
+same S_005844C4 ShadowLinkMgr
+same S_004C6C2C ShadowLinkMgr
+same S_0058450C ShadowLinkMgr
+same S_005847DC_ ShadowLinkMgr
+same S_005847EC ShadowLinkMgr
+same S_005847C0 ShadowLinkMgr
+same S_004C78E4 ShadowLinkMgr
+same S_005843F0 ShadowLinkList
+same S_005846E4 ShadowLinkList
+same S_001520CC CrossMgr
+same S_00152220 CrossMgr
+same S_004C6A78_ ShadowLinkMgr
+enum Net/ShadowLinkRegisterState u8 { cShadowLinkRegisterState_Done = 0, cShadowLinkRegisterState_Ready = 1, cShadowLinkRegisterState_Sending = 2, cShadowLinkRegisterState_Failed = 3, cShadowLinkRegisterState_Save = 4, cShadowLinkRegisterState_Saving = 5 }
+enum Net/ShadowLinkPractice u8 { cShadowLinkPractice_None = 0, cShadowLinkPractice_Running = 1, cShadowLinkPractice_Lost = 2, cShadowLinkPractice_Draw = 3, cShadowLinkPractice_Won = 4 }
+enum Net/ShadowLinkItem u8 { cShadowLinkItem_None = 0, cShadowLinkItem_Bomb = 1, cShadowLinkItem_Boomerang = 2, cShadowLinkItem_Bow = 3, cShadowLinkItem_Hammer = 4, cShadowLinkItem_SandRod = 5, cShadowLinkItem_FireRod = 6, cShadowLinkItem_IceRod = 7, cShadowLinkItem_TornadeRod = 8, cShadowLinkItem_HookShot = 9, cShadowLinkItem_Kandelaar = 10, cShadowLinkItem_InsectNet = 11, cShadowLinkItem_HintGlasses = 12, cShadowLinkItem_EmptyBottle = 13, cShadowLinkItem_PotionRed = 14, cShadowLinkItem_PotionBlue = 15, cShadowLinkItem_PotionPurple = 16, cShadowLinkItem_PotionYellow = 17, cShadowLinkItem_Fairy = 18, cShadowLinkItem_Bee = 19, cShadowLinkItem_GoldenBee = 20, cShadowLinkItem_EscapeFruit = 21, cShadowLinkItem_StopFruit = 22, cShadowLinkItem_Heart = 23, cShadowLinkItem_AppleRed = 24, cShadowLinkItem_AppleGreen = 25, cShadowLinkItem_Message = 26, cShadowLinkItem_Milk = 27, cShadowLinkItem_MilkMatured = 28 }
+enum Net/CrossOwnState u8 { cCrossOwnState_Registered = 0, cCrossOwnState_None = 1, cCrossOwnState_NoBox = 2, cCrossOwnState_Error = 3 }
+enum Net/CrossTask u8 { cCrossTask_Load = 0, cCrossTask_Receive = 1, cCrossTask_Register = 2 }
+size ShadowLinkList 504
+size ShadowLinkEntry 40
+size ShadowLinkPacket 3C
+size ShadowLinkSaveData 38
+size ShadowLinkListSaveData 600
+size SRCSetting 40
+size ShadowLinkMgr 5B4
+size C_006CB2CC 98C
+size C_006CB1B0 98C
+file NpcCrossOldMan Actor/Npc/NpcCrossOldMan
+file NpcShadowLink Actor/Npc/NpcShadowLink
+file F_0014D594 Menu/ShadowLinkMenuRecordList
+note NpcCrossOldMan The old man who registers the player's shadow Link for StreetPass, shows the medals and offers a battle to practice.
+note NpcShadowLink A shadow Link met over StreetPass, waiting in a room of the field; talking to it starts the battle.
+note ShadowLinkEntry What is known of one shadow Link: its equipment, items, names and the room where it stands (-1 if the entry is free).
+note ShadowLinkPacket The message sent over StreetPass; the equipment is packed into bits and a CRC-32 follows.
+note ShadowLinkSaveData A shadow Link in the save file, packed like the StreetPass message.
+note ShadowLinkList The twenty shadow Links that can wait on the field; the file select and the staff roll have one of their own.
+note SRCSetting Goes to the setting windows and comes back with the result: 1 for canceled, 2 for decided.
+note RoomRingBuffer Field rooms in which a shadow Link can still be placed.
+note CrossMgr Sends and receives the StreetPass messages in a thread of its own.
+note 004C6C64 The battle's stage depends on the room; for practice, it is a random one.
+note 003B6EFC Full equipment with two random items; only the sand rod is of use in stage 2.
+note 005845EC Rooms that were visited, plus the first five as the number of shadow Links grows.
+note 00584368 Trees carry more apples the more shadow Links were met: 3 to 20.
+note 002819C0 Answers the questions of the conversation; -1 waits for the answer.
+note 004BDCE8 Only a second entry of createAnimators.
+note ShadowLinkProgressSaveData What the save file holds beside the shadow Links themselves: medals, wins and the rooms visited.
+note 001522C0 The packet has to stay where it is until the thread is done.
+note NpcCrossOldMan::updateWait Looks at the player, plays the idle animation now and then and starts to walk when its time has come.
+note 004ACC90 Where the player appears when the stage is loaded again, if the position is in the current room.
+note NpcCrossOldMan::updateTalkAction Opens the settings (0), the list of medals (1) or the practice battle (2); 6 and 7 register the packet behind the save icon.
+note NpcShadowLink::updateTalkAction Opens the list of medals (0), starts the battle (1) or takes the opponent back (2).
+note 00584084 The name the player gave the file.
+field ShadowLinkEntry 0 bool mIsPractice
+field ShadowLinkEntry 1 bool mHasBadgeBee
+field ShadowLinkEntry 2 bool mHasBoots
+field ShadowLinkEntry 3 bool mHasGanbariPowerUp
+field ShadowLinkEntry 4 bool mHasPowerUpSword
+field ShadowLinkEntry 5 bool mIsNew
+field ShadowLinkEntry 6 s8 mRoom
+field ShadowLinkEntry 7 u8 mMedalNum
+field ShadowLinkEntry 8 s8 mLife
+field ShadowLinkEntry 9 s8 mSwordLevel
+field ShadowLinkEntry A s8 mShieldLevel
+field ShadowLinkEntry B s8 mClothesLevel
+field ShadowLinkEntry C u8 mItemLevelX
+field ShadowLinkEntry D u8 mItemLevelY
+field ShadowLinkEntry E ShadowLinkItem mItemX
+field ShadowLinkEntry F ShadowLinkItem mItemY
+field ShadowLinkEntry 10 char16 mPlayerName[11]
+field ShadowLinkEntry 28 char16 mUserName[11]
+field ShadowLinkEntry 3E bool mIsUserNameBad
+field ShadowLinkPacket 0 u32 mBits
+field ShadowLinkPacket 4 char16 mPlayerName[11]
+field ShadowLinkPacket 1C char16 mUserName[11]
+field ShadowLinkPacket 32 bool mIsUserNameBad
+field ShadowLinkPacket 34 s32 mVersionFlags
+field ShadowLinkPacket 38 s32 mCrc
+field ShadowLinkSaveData 0 u32 mBits
+field ShadowLinkSaveData 4 char16 mPlayerName[11]
+field ShadowLinkSaveData 1C char16 mUserName[11]
+field ShadowLinkSaveData 32 bool mIsUserNameBad
+field ShadowLinkSaveData 34 s8 mRoom
+field ShadowLinkSaveData 36 u16 mFlags
+field ShadowLinkListSaveData 0 ShadowLinkSaveData mEntries[20]
+field ShadowLinkListSaveData 460 s32 mReceivedNum
+field ShadowLinkListSaveData 464 s32 mMadeUpNum
+field ShadowLinkListSaveData 468 s32 mNewNum
+field ShadowLinkProgressSaveData 2 u16 mWinStreak
+field ShadowLinkProgressSaveData 4 s32 mWinNum
+field ShadowLinkProgressSaveData 8 s32 mPlayTime
+field ShadowLinkProgressSaveData C u32 mMedals[2]
+field ShadowLinkProgressSaveData 14 u32 mVisitedRooms[4]
+field SRCSetting 0 u8 mResult
+field SRCSetting 4 ShadowLinkPacket mPacket
+field RoomRingBuffer 0 s32* mRooms
+field RoomRingBuffer 4 s32 mCapacity
+field RoomRingBuffer 8 s32 mFirst
+field RoomRingBuffer C s32 mNum
+field CrossMgr 10 C_006CE268* mIcons
+field CrossMgr 920 ShadowLinkPacket* mReceived
+field CrossMgr 924 s32 mReceivedNumMax
+field CrossMgr 928 s32 mFirstReceived
+field CrossMgr 92C s32 mReceivedNum
+field CrossMgr 930 ShadowLinkPacket mReceivedPackets[20]
+field CrossMgr DE0 u8 mRegisterResult
+field CrossMgr DE4 ShadowLinkPacket* mPacketToSend
+field CrossMgr DE8 s32 mReceiveNumMax
+field CrossMgr DEC u8 mBoxResult
+field CrossMgr DF0 sead::Heap* mHeap
+field CrossMgr DF4 CrossThread* mThread
+field CrossThread 8C CrossMgr* mMgr
+field CrossThread 90 CrossTask mTask
+field ShadowLinkMgr 514 C_006CE268* mIcons
+field ShadowLinkMgr 518 CrossMgr* mCrossMgr
+field ShadowLinkMgr 520 StageLocation mReturnLocation
+field ShadowLinkMgr 52C ShadowLinkEntry mPracticeEntry
+field ShadowLinkMgr 56C u32 mMedals[2]
+field ShadowLinkMgr 574 s32 mWinNum
+field ShadowLinkMgr 578 s32 mWinStreak
+field ShadowLinkMgr 57C s32 mReceivedNum
+field ShadowLinkMgr 580 s32 mMadeUpNum
+field ShadowLinkMgr 584 s32 mNewNum
+field ShadowLinkMgr 588 u32 mVisitedRooms[4]
+field ShadowLinkMgr 598 s32 mPlayTime
+field ShadowLinkMgr 59C bool mIsLoading
+field ShadowLinkMgr 59D bool mNeedsLoad
+field ShadowLinkMgr 59E bool mIsReceiving
+field ShadowLinkMgr 59F bool mNeedsReceive
+field ShadowLinkMgr 5A0 bool mNeedsSave
+field ShadowLinkMgr 5A2 u16 mReceiveTimer
+field ShadowLinkMgr 5A4 ShadowLinkRegisterState mRegisterState
+field ShadowLinkMgr 5A8 s32 mSaveEntrance
+field ShadowLinkMgr 5AC ShadowLinkPractice mPractice
+field C_006CB2CC 984 s32 mFirstState
+field C_006CB2CC 988 u8 mTalkPhase
+field C_006CB1B0 984 s32 mFirstState
+field C_006CB1B0 988 u8 mTalkPhase
+field NpcCrossOldMan 98C ActorHeap mAnimatorHeap
+field NpcCrossOldMan 990 bool mIsBattleRequested
+field NpcCrossOldMan 992 bool mIsFirstRegistration
+field NpcCrossOldMan 993 bool mNeedsRegistration
+field NpcCrossOldMan 995 bool mIsRecordListOpen
+field NpcCrossOldMan 998 SRCSetting mSetting
+field NpcCrossOldMan 9D8 sead::Vector3f mBodyBasePosition
+field NpcShadowLink 98C ActorHeap mAnimatorHeap
+field NpcShadowLink 990 bool mIsBattleRequested
+field NpcShadowLink 991 bool mIsRecordListOpen
+field NpcShadowLink 994 sead::Vector3f mBodyBasePosition
+field C_006CB2CC 989 u8 mRegisterStep
+field PlayerObject 6BD bool mIsInFightStance
+field CrossMgr 20 nn::cec::MessageBox mBox
+field CrossIcons 10 void* mBoxIcon
+field CrossIcons 14 void* mMessageIcon
+field nn::cfg::UserName 0 char16 mUserName[11]
+field nn::cfg::UserName 16 bool mIsNgUserName
+field MapMgr 770C sead::Vector3f mReturnPosition
+field MapMgr 7718 s32 mReturnAngle
+field MapMgr 771C s32 mReturnRoom
+field MapMgr 7720 s32 mReturnStage
+field MapMgr 7724 Course mReturnCourse
+field MapMgr 7ABD bool mHasReturnPosition
+slot MessageWindow 60 void startSaveIcon(u8 loopNum)
+slot MessageWindow 64 void endSaveIcon()
+slot MessageWindow 68 bool isSaveIconShown()
+func 0014D494 void ShadowLinkMenu::openSettingBottom()
+func 0014D4E8 void ShadowLinkMenu::openSetting(SRCSetting* setting)
+func 0014D4FC void ShadowLinkMenu::closeSettingBottom()
+func 0014D594 void ShadowLinkMenu::openRecordList()
+func 0014D604 void ShadowLinkMenu::openShadowLinkInfo()
+func 0014D630 void ShadowLinkMenu::closeShadowLinkInfo()
+func 001522C0 void CrossMgr::requestRegister(ShadowLinkPacket* packet)
+func 0015212C void CrossMgr::requestReceive(s32 maxNum)
+func 00152360 void CrossMgr::requestLoad()
+func 005215DC bool CrossMgr::isIdle()
+func 00521610 bool CrossMgr::isRegistered()
+func 00152444 void CrossMgr::load()
+func 001525B8 void CrossMgr::receive()
+func 00152798 void CrossMgr::registerPacket()
+func 00293C70 void ShadowLinkSaveData::set(ShadowLinkEntry* entry)
+func 003C4AAC void ShadowLinkSaveData::setProfile(ShadowLinkEntry* entry)
+func 002E29F8 void ShadowLinkPacket::setFromPlayer()
+func 002E2A54 void ShadowLinkPacket::setFromPlayerWithItems(ShadowLinkItem itemX, ShadowLinkItem itemY)
+func 002E28B8 void ShadowLinkPacket::setItems(ShadowLinkItem itemX, ShadowLinkItem itemY)
+func 002E2940 void ShadowLinkPacket::set(ShadowLinkEntry* entry)
+func 00370A58 ShadowLinkEntry::ShadowLinkEntry(ShadowLinkPacket* packet)
+func 0037081C void ShadowLinkEntry::setProfile(ShadowLinkSaveData* data)
+func 00370754 void ShadowLinkEntry::load(ShadowLinkSaveData* data)
+func 003707B0 bool ShadowLinkEntry::fillBottle(ShadowLinkItem item)
+func 003705A0 void ShadowLinkEntry::useItem(ShadowLinkItem item)
+func 003706B0 void ShadowLinkEntry::setPlayerName(const char16* name)
+func 00370608 void ShadowLinkEntry::setUserName(const char16* name)
+func 003B6EFC void ShadowLinkEntry::initPractice(s32 stage)
+func 003B6ECC s32 getRandomPracticeStage()
+func 003B7144 s32 getShadowLinkBattleStage(s32 room)
+func 004C6760 void ShadowLinkMgr::requestReceive()
+func 004C684C bool ShadowLinkMgr::registerOwn(ShadowLinkPacket* packet, s32 saveEntrance)
+func 004C6C64 bool ShadowLinkMgr::changeToBattle(bool isPractice, s32 room, sead::Vector3f* returnPosition, s32 returnAngle)
+func 004C6D4C void ShadowLinkMgr::setOpponentByIndex(s32 index)
+func 004C6D68 void ShadowLinkMgr::setOpponent(s32 room)
+func 004C6D7C bool ShadowLinkMgr::startPractice(sead::Vector3f* returnPosition, s32 returnAngle)
+func 004C6D98 bool ShadowLinkMgr::startBattle(sead::Vector3f* returnPosition, s32 returnAngle)
+func 004C6A08 void C_006EBB80::load(ShadowLinkListSaveData* data)
+func 0058450C void ShadowLinkMgr::save(ShadowLinkListSaveData* out)
+func 00584368 s32 ShadowLinkMgr::getAppleNum()
+func 00584428 ShadowLinkPacket* ShadowLinkMgr::getOwnPacket()
+func 00584438 s32 ShadowLinkMgr::getMedalNum()
+func 00584564 s32 ShadowLinkMgr::getReceivableNum()
+func 005845EC void ShadowLinkMgr::getFreeRooms(RoomRingBuffer* out)
+func 00521608 bool ShadowLinkMgr::isRegistered()
+func 004F0028 s32 getShadowLinkItemLevel(ShadowLinkItem item)
+func 004F01F4 bool isShadowLinkItemLevelless(ShadowLinkItem item)
+func 004F0240 ShadowLinkItem getShadowLinkBottleItem(s32 bottle)
+func 004F031C ShadowLinkItem getShadowLinkItem(s32 item)
+func 004F042C ShadowLinkList* getShadowLinkList()
+func 00527E00 ShadowLinkEntry* ShadowLinkList::findEntry(s32 room)
+func 00527E38 bool ShadowLinkList::hasEntry(s32 room)
+func 005843F0 bool ShadowLinkList::hasEntries()
+func 005846E4 bool ShadowLinkList::hasNewEntries()
+func 0019CDBC void ShadowLinkList::load(ShadowLinkListSaveData* data)
+func 004ACC90 void MapMgr::setReturnPosition(s32 angle, sead::Vector3f* position)
+func 003E300C s32 calcCrc32(void* data, s32 size, s32 seed)
+func 0061DE9C void C_006CB2CC::changeState(s32 state, u8 talkPhase)
+func 0061D008 void C_006CB1B0::changeState(s32 state, u8 talkPhase)
+func 0061E05C bool NpcCrossOldMan::updateWait(bool looksAtPlayer)
+func 0061D1C8 bool NpcShadowLink::updateWait(bool looksAtPlayer)
+func 004BDCE8 void NpcBase::createAnimatorsThunk(u8 tableSize, s32 extraNum, NpcAnimEntry* table)
+func 004BDCE0 void NpcBase::startAnim()
+func 005844C4 bool ShadowLinkMgr::func_005844C4()
+func 00520E34 bool ShadowLinkMenu::isRecordListDone()
+func 0046FFCC void SRCSettingTop::open(SRCSetting* setting)
+func 0051ABC8 void MenuMgr::startSaveIcon(u8 loopNum)
+func 0051AE40 void MenuMgr::endSaveIcon()
+func 0058D8F0 bool MenuMgr::isSaveIconShown()
+func 001DDCC4 void PlayerMgr::setFightStance(bool isOn)
+func 001DDCCC void PlayerObject::setFightStance(bool isOn)
+func 004F0460 bool isShadowLinkItemConsumable(ShadowLinkItem item)
+func 004F061C bool isShadowLinkBottleItem(ShadowLinkItem item)
+func 00560A68 s32 checkShadowLinkPacket(ShadowLinkPacket* packet, bool checksNames)
+func 00540270 s32 checkShadowLinkSaveData(ShadowLinkSaveData* data, bool checksNames)
+func 00560AB8 s32 checkShadowLinkProfile(ShadowLinkSaveData* data, bool checksNames)
+func 00539210 s32 checkShadowLinkName(const sead::SafeString& name)
+func 00548798 s32 ShadowLinkPacket::getReward()
+func 0061EB20 C_006CB2CC::C_006CB2CC(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061DC8C C_006CB1B0::C_006CB1B0(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00282040 NpcCrossOldMan::NpcCrossOldMan(ActorParam* param)
+func 00246008 NpcShadowLink::NpcShadowLink(ActorParam* param)
+func 001520CC void CrossMgr::func_001520CC(s32 a1)
+func 00152A08 bool CrossMgr::createBox()
+func 004C6A78 void ShadowLinkMgr::loadProgress(ShadowLinkProgressSaveData* data)
+func 00584740 void ShadowLinkMgr::saveProgress(ShadowLinkProgressSaveData* out)
+func 005568A4 s32 PlayerMgr::getLifeMax()
+func 0047F234 void SRCRecordListWindow::setMedals(u32* medals)
+func 00584084 void SaveMgr::getPlayerName(sead::WBufferedSafeString* out)
+var 00709EC0 ShadowLinkList* sFileSelectShadowLinks
+var 0070A1A8 ShadowLinkList* sStaffrollShadowLinks
+var 00709FC8 s32 sShadowLinkRooms[116]
+var 00694E7F u8 sPracticeStages[8]
+var 00694E87 u8 sPracticeItems[12]
+var 00709F58 sead::SafeString sPracticeMessageFile
+var 00709F60 sead::SafeString sPracticePlayerNameLabel
+var 00709F68 sead::SafeString sPracticeUserNameLabel
+var 0070DB78 sead::SafeString sNpcCrossOldManForceTalkLabel
+var 0070DB80 sead::SafeString sNpcCrossOldManHeadJointName
+var 0070DB88 sead::SafeString sNpcCrossOldManSpineJointName
+var 0070DB90 sead::SafeString sNpcCrossOldManSubModelJointName
+var 0070EB70 sead::SafeString sNpcShadowLinkHeadJointName
+var 0070EB78 sead::SafeString sNpcShadowLinkSpineJointName
+var 007719FC NpcParam sNpcCrossOldManParam
+var 00771A24 NpcModelInfo sNpcCrossOldManModelInfo
+var 0077E1A8 NpcParam sNpcShadowLinkParam
+var 0077E1D0 NpcModelInfo sNpcShadowLinkModelInfo
+local 00281798 menuMgr=0,0.6.r0
+local 002819C0 isRegistered=42,0.0.r0 answer=91,1.0.r0
+local 00281D18 request=b80 entry=b74
+local 00281E2C returnPosition=b20
+local 00281EC4 request=b78 entry=b6c
+local 00293C70 flags=0,0.13.r0 flags2=0,0.18.r0 flags3=0,0.23.r0
+local 002E29F8 itemX=0,0.2.r4 itemY=0,0.3.r2
+local 004C684C isStarted=b,0.1.r0
+local 00245BE8 isDone=13,1.0.r0 menuMgr=0,0.5.r0
+local 00245D84 request=b80 entry=b74
+local 00245EE0 request=b78 entry=b6c
+local 0061E05C waitTime=68,0.1.r0
+local 0061D1C8 waitTime=68,0.1.r0
+local 0061E3B0 waitTime=e,1.0.r0
+local 0061D51C waitTime=e,1.0.r0
+local 0061E450 blendFrames=b,1.0.r2
+local 0061D5BC blendFrames=b,1.0.r2
+local 0061E968 result=11,0.6.r0 pointIndex=11,0.0.r7 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0061DAD4 result=11,0.6.r0 pointIndex=11,0.0.r7 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0061E5D8 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0061D744 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0061DCDC isTurned=2b,0.6.r0
+local 0061CE48 isTurned=2b,0.6.r0
+local 002E2A54 playerName=b70 playerNameBuffer=b64 shieldBits=51,1.1.r0 oldBits=54,0.2.r0 oldBits2=61,0.2.r0 clothesBits=65,1.0.r0 emptyString=90,0.12.r0 specialMoveLevel=19,0.4.r0 ganbariLevel=23,0.2.r0 badgeLevel=2b,0.2.r0 shieldLevel=4c,0.3.r0 clothesLevel=5b,0.2.r0 bootsLevel=67,0.26.r0 itemLevelX=67,0.1.r0 itemLevelY=67,0.9.r0 emptyLength=90,0.19.r5 playerNameLength=ba,0.27.r5 userNameLength=e4,0.23.r5 playerNameString=b38 userName=b60 swordBits=42,1.0.r0
+local 00584438 num=0,0.3.r5 i=0,0.4.r4 bitNum=6,0.1.r0 medalNum=c,0.1.r0
+local 0058450C index=0,0.5.r4
+local 00584564 rooms=b218 roomBuffer=b208 receivableNum=0,0.11.r0 index=0,0.14.r1 entry=11,0.0.r12 roomNum=18,0.0.r1
+local 005845EC linkNum=0,0.6.k-40 position=20,0.3.r0 room=10,0.0.r5
+local 003B7144 stage=0,0.1.r12
+local 004C6C64 location=b40 position=b34 stage=c,0.1.r6 returnStage=28,0.3.r0 isRequested=c,0.13.r0
+local 00527E38 isFound=e,0.0.r0
+local 003B6ECC index=0,0.5.r0
+local 003B6EFC items=b40 index=2f,0.4.r0 itemX=2f,0.5.r0 item=44,0.1.r1 num=48,0.0.r2 capacity=4c,0.2.r3 position=4c,0.3.r2 pick=58,0.4.r0 picked=66,0.1.r0 capacity2=61,0.0.r1 position2=65,1.0.r0 itemY=68,0.0.r0
+local 004F0240 result=0,0.2.r0
+local 004ACC90 room=0,0.0.r3
+local 00282040 bodyOffset=b78 createArg=b6c oldHeap=95,0.21.r1
+local 00246008 bodyOffset=bdc createArg=bd4 oldHeap=84,1.0.r8 request=b90 entry=b84

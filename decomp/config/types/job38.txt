@@ -1,0 +1,435 @@
+class C_006F4644 MojArrowWallDelegate
+class C_006F4650 MojBoardFallDelegate
+class C_006F465C MojCubeBreakDelegate
+class C_006F4668 MojIcePillarDelegate
+class C_006F4674 MojSignboardDelegate
+class C_006F4680 MojSwitchHitDelegate
+class C_006F468C MojTelephoneDelegate
+class C_006F4698 MojTrapFloatDelegate
+class C_006F46A4 MojWarpSagesDelegate
+class C_006F4CD4 MojBeamosDelegate
+class C_006E4F14 MojBeamosJointCallback
+class C_006E9D84 MojWaterExitJointCallback
+class C_006CF60C LockedDoorBase
+same S_00439A60 WarpChoices
+same S_0043D944 MainSystemBase
+same S_0043D944_154 FieldMap
+enum Actor/Object/SwitchHitKind u8 { cSwitchHitKind_On = 0, cSwitchHitKind_OnOff = 1, cSwitchHitKind_Timer = 2 }
+enum Actor/Object/TelephoneAnim u8 { cTelephoneAnim_Start = 0, cTelephoneAnim_Save = 1, cTelephoneAnim_Wait = 2, cTelephoneAnim_Tornado = 3, cTelephoneAnim_Appeal = 4 }
+file MojArrowWall Actor/Object/MojArrowWall
+file MojBoardFall Actor/Object/MojBoardFall
+file MojBoardHook Actor/Object/MojBoardHook
+file MojCubeBreak Actor/Object/MojCubeBreak
+file C_006CF60C Actor/Object/LockedDoorBase
+file MojDoorGanon Actor/Object/MojDoorGanon
+file MojDoorHouse Actor/Object/MojDoorHouse
+file F_001C099C Actor/Object/MojIcePillarErase
+file MojIcePillar Actor/Object/MojIcePillar
+file F_001C1880 Actor/Object/MojLightHoleLight
+file MojLightHole Actor/Object/MojLightHole
+file F_001C1DDC Actor/Object/MojQuicksandAppear
+file MojQuicksand Actor/Object/MojQuicksand
+file F_001C1EA8 Actor/Object/MojQuicksandWait
+file F_001C227C Actor/Object/MojQuicksandWaitExecute
+file MojSignboard Actor/Object/MojSignboard
+file MojSwitchHit Actor/Object/MojSwitchHit
+file MojBeamos Actor/Object/MojBeamos
+file MojTelephone Actor/Object/MojTelephone
+file MojTombBoneA Actor/Object/MojTombBoneA
+file MojTrapFloat Actor/Object/MojTrapFloat
+file MojWarpSages Actor/Object/MojWarpSages
+file MojWaterExit Actor/Object/MojWaterExit
+file F_001C8D7C Actor/Object/MojWaterFlowToOff
+note MojArrowWall Wall that shoots an arrow every so often, or whenever its flag is switched on.
+note 001BCF78 Leaves out arrows that fly away from the wall, which it has just shot itself.
+note MojBoardFall Board that falls over when the player walks behind it as a painting, and stays down.
+note MojCubeBreak Block that a bomb or a rolling boulder breaks; it stays broken if it has a flag.
+note LockedDoorBase Base of the big doors that open and close with their flag; examining a closed one shows a message.
+note MojIcePillar Pillar of ice that fire melts and a bomb breaks; what stands on it is told when that happens.
+note MojLightHole Place where light falls in from above once its flag is on; only an effect.
+note MojQuicksand Pool of quicksand that can be hidden until its flag is on.
+note MojSignboard Sign to read, which can be cut in two, burned and broken.
+note MojSignboard.mPartPositions The lower part and the upper part, which a sword separates.
+note MojSignboard.mIsReadable Whether the player stands in front of it and it is not too dark.
+note MojSwitchHit Crystal switch that lights up when it is hit; the kind says whether it stays on, goes off with the next hit or by itself.
+note 001C4508 The cooldown starts anew each time, so that a beam that stays on it toggles it only once.
+note 0025B894 The ticking gets faster in the last six seconds and again in the last two.
+note MojBeamos Stone eye that turns a beam in a full circle when the player comes near.
+note MojBeamos.mTurnTimer For the first second of a turn its end isn't looked for.
+note 00508D50 Keeps the nearest thing that the beam runs into.
+note 005090DC A shield blocks the beam for some frames; switches are hit by it.
+note MojTelephone Weather vane: the player saves here, and it becomes a point to warp to.
+note 001C5470 Whether the animation has ended.
+note StageMgr.mLongPlayTimer Frames since the weather vane last reset it; after half an hour its talk takes another turn.
+note 0051B494 Shows on the map where the weather vane is that has just been turned on; nothing can be chosen.
+note MojTrapFloat Spinning trap that floats along a rail; ice stops it for a while.
+note MojWarpSages Warp hole that leads out of the sages' room; it opens when its flag is on.
+note 00391558 Goes on to the next step of what happens in the sages' room.
+note MojWaterExit Way out of the water that opens and closes with its flag.
+note 001C3230 Places the models, the body, the shape for reading and the shadow.
+note 001C33C0 The lower part tips over; the upper part flies off and bounces while both fade.
+note 001C4538 The third kind counts down before it goes off by itself.
+note 001C4E78 It asks for attention when the player has more hearts than at the last save or hasn't saved for half an hour.
+note 005088D0 Casts a line from the eye to find where the beam ends, then fits the model and the collision to it.
+note 0058C060 Whether the beam is about to point where the statue looks again.
+note 001C6354 It only moves on while no ice holds it.
+note 001C6FA8 Only if the player already stands on the warp hole when it opens.
+note 001C5664 First the animation, then the save, then the icon goes away.
+note 001C3D30 The states: 0 normal, 1 cut, 2 burning, 3 broken, 4 gone.
+field MojArrowWallDelegate 4 MojArrowWall* mOwner
+field MojArrowWallDelegate 8 s32 mFunction[2]
+field MojBoardFallDelegate 4 MojBoardFall* mOwner
+field MojBoardFallDelegate 8 s32 mFunction[2]
+field MojCubeBreakDelegate 4 MojCubeBreak* mOwner
+field MojCubeBreakDelegate 8 s32 mFunction[2]
+field MojIcePillarDelegate 4 MojIcePillar* mOwner
+field MojIcePillarDelegate 8 s32 mFunction[2]
+field MojSignboardDelegate 4 MojSignboard* mOwner
+field MojSignboardDelegate 8 s32 mFunction[2]
+field MojSwitchHitDelegate 4 MojSwitchHit* mOwner
+field MojSwitchHitDelegate 8 s32 mFunction[2]
+field MojTelephoneDelegate 4 MojTelephone* mOwner
+field MojTelephoneDelegate 8 s32 mFunction[2]
+field MojTrapFloatDelegate 4 MojTrapFloat* mOwner
+field MojTrapFloatDelegate 8 s32 mFunction[2]
+field MojWarpSagesDelegate 4 MojWarpSages* mOwner
+field MojWarpSagesDelegate 8 s32 mFunction[2]
+field MojBeamosDelegate 4 MojBeamos* mOwner
+field MojBeamosDelegate 8 s32 mFunction[2]
+field MojBeamosJointCallback 4 MojBeamos* mOwner
+field MojBeamosJointCallback 8 s32 mHeadJoint
+field MojBeamosJointCallback C s32 mAngle
+field MojWaterExitJointCallback 4 MojWaterExit* mOwner
+field MojWaterExitJointCallback 8 sead::Vector3f mJointPosition
+field MojWaterExitJointCallback 14 s32 mJoint
+field MojArrowWall 430 ActorModel* mModel
+field MojArrowWall 434 Animator* mAnimator
+field MojArrowWall 438 Timer mStateTimer
+field MojArrowWall 444 Timer mAnimDelay
+field MojArrowWall 450 bool mIsSwitched
+field MojArrowWall 451 bool mWasFlagOn
+field MojArrowWall 454 CollisionBody* mCollisionBody
+field MojArrowWall 458 CollisionShape* mBodyShape
+field MojArrowWall 45C CollisionShape* mHitShape
+field MojArrowWall 460 MojArrowWallDelegate mHitFilter
+field MojBoardFall 430 ActorModel* mModel
+field MojBoardFall 434 Animator* mAnimator
+field MojBoardFall 438 CameraEvent* mCameraEvent
+field MojBoardFall 43C CollisionShape* mBodyShape
+field MojBoardFall 440 CollisionShape* mContactShape
+field MojBoardFall 444 CollisionBody* mCollisionBody
+field MojBoardFall 448 CollisionShape* mAttackShape
+field MojBoardFall 44C Collider* mAttackCollider
+field MojBoardFall 450 s32 mAngularVelocity
+field MojBoardFall 454 s32 mAngleX
+field MojBoardFall 468 bool mIsCameraRequested
+field MojBoardHook 430 ActorModel* mModel
+field MojBoardHook 434 CollisionBody* mCollisionBody
+field MojCubeBreak 40C ActorModel* mModel
+field MojCubeBreak 410 CollisionShape* mBodyShape
+field MojCubeBreak 414 CollisionShape* mHitShape
+field MojCubeBreak 418 CollisionBody* mCollisionBody
+field MojCubeBreak 41C MojCubeBreakDelegate mHitDelegate
+field LockedDoorBase 4BC sead::SafeString mMessageLabel
+field LockedDoorBase 4C4 C_006DB998* mMessageEvent
+field LockedDoorBase 4C8 WaitEvent* mWaitEvent
+field LockedDoorBase 4CC bool mIsEventRequested
+field LockedDoorBase 4CD bool mIsMessageRequested
+field MojIcePillar 430 ActorModel* mModel
+field MojIcePillar 434 CollisionShape* mShape
+field MojIcePillar 438 CollisionBody* mCollisionBody
+field MojIcePillar 43C HitInfo* mHitInfo
+field MojIcePillar 440 sead::Vector3f mMeltScale
+field MojIcePillar 44C s32 mIsTilted
+field MojIcePillar 450 sead::Matrix33f mRotation
+field MojIcePillar 474 s32 mLinkedActorId
+field MojIcePillar 478 bool mIsLinkSearched
+field MojIcePillar 47C MojIcePillarDelegate mHitDelegate
+field MojQuicksand 40C ActorModel* mModel
+field MojQuicksand 410 Animator* mAnimator
+field MojQuicksand 414 Animator* mWaitMaterialAnimator
+field MojQuicksand 418 Animator* mStartMaterialAnimator
+field MojQuicksand 440 Timer mAppearDelay
+field MojQuicksand 44C bool mIsShown
+field MojQuicksand 450 CollisionBody* mCollisionBody
+field MojSignboard 7AC ModelResource* mModelResource
+field MojSignboard 7B0 ActorModel* mModels[2]
+field MojSignboard 7B8 CollisionShape* mShape
+field MojSignboard 7BC CollisionBody* mCollisionBody
+field MojSignboard 7C0 Shadow* mShadow
+field MojSignboard 7C4 HitInfo* mHitInfo
+field MojSignboard 7C8 MojSignboardDelegate mHitDelegate
+field MojSignboard 7D8 sead::Vector3f mShadowScale
+field MojSignboard 7E4 f32 mInteractHeight
+field MojSignboard 7E8 f32 mInteractDistance
+field MojSignboard 7EC u16 mCutDelay
+field MojSignboard 7F0 f32 mAlpha
+field MojSignboard 7F4 f32 mAlphaStep
+field MojSignboard 7F8 f32 mBounceSpeed
+field MojSignboard 7FC f32 mUpperVelocityY
+field MojSignboard 800 f32 mUpperSpeed
+field MojSignboard 804 s32 mWobbleVelocity
+field MojSignboard 808 s32 mWobbleAngle
+field MojSignboard 80C s32 mPartAngularVelocity[2]
+field MojSignboard 814 s32 mPartAngleX[2]
+field MojSignboard 81C s32 mPartAngleY[2]
+field MojSignboard 824 s32 mPartAngleZ[2]
+field MojSignboard 82C s32 mPartDirections[2]
+field MojSignboard 834 sead::Vector3f mPartPositions[2]
+field MojSignboard 84C u16 mHitCooldown
+field MojSignboard 84E bool mIsWobbleEnded
+field MojSignboard 84F bool mHasFallenOver
+field MojSignboard 850 bool mIsPlayerScaled
+field MojSignboard 851 bool mIsReadable
+field MojSignboard 854 xlink::HandleELink mUpperSmokeEffect
+field MojSignboard 85C xlink::HandleELink mLowerSmokeEffect
+field MojSwitchHit 40C u8 mIsOn
+field MojSwitchHit 40D SwitchHitKind mKind
+field MojSwitchHit 410 Timer mHitCooldown
+field MojSwitchHit 41C Timer mOnTimer
+field MojSwitchHit 428 s32 mOnFrames
+field MojSwitchHit 42C ActorModel* mModel
+field MojSwitchHit 430 CollisionShape* mBodyShape
+field MojSwitchHit 434 CollisionShape* mHitShape
+field MojSwitchHit 438 CollisionBody* mCollisionBody
+field MojSwitchHit 43C MojSwitchHitDelegate mHitDelegate
+field MojSwitchHit 44C s32 mColorMaterial
+field MojSwitchHit 450 Animator* mAnimator
+field MojBeamos 40C ActorModel* mModel
+field MojBeamos 410 ActorModel* mBeamModel
+field MojBeamos 414 Animator* mBeamAnimator
+field MojBeamos 418 Animator* mBeamMaterialAnimator
+field MojBeamos 41C CollisionShape* mBodyShape
+field MojBeamos 420 CollisionShape* mBeamShape
+field MojBeamos 424 Collider* mBeamCollider
+field MojBeamos 428 CollisionBody* mCollisionBody
+field MojBeamos 42C sead::Vector3f mMoveOffset
+field MojBeamos 438 s32 mHeadAngle
+field MojBeamos 43C s32 mBeamAngleY
+field MojBeamos 440 s32 mBeamAngleX
+field MojBeamos 444 sead::Vector3f mBeamStart
+field MojBeamos 450 sead::Vector3f mBeamHitPosition
+field MojBeamos 45C sead::Vector3f mBeamEnd
+field MojBeamos 468 f32 mBeamLength
+field MojBeamos 46C f32 mFadeStartAlpha
+field MojBeamos 470 f32 mBeamAngleSin
+field MojBeamos 474 s32 mHeadJoint
+field MojBeamos 478 s32 mEffectJoint
+field MojBeamos 47C Timer mFadeTimer
+field MojBeamos 488 Timer mTurnTimer
+field MojBeamos 494 Timer mFreezeTimer
+field MojBeamos 4A0 Timer mHitCooldown
+field MojBeamos 4AC Timer mBlockTimer
+field MojBeamos 4B8 MojBeamosJointCallback mJointCallback
+field MojBeamos 4C8 MojBeamosDelegate mBeamDelegate
+field MojBeamos 4D8 MojBeamosDelegate mBeamLineDelegate
+field MojBeamos 4E8 MojBeamosDelegate mHitDelegate
+field MojBeamos 4F8 xlink::HandleELink mBeamEffect
+field MojBeamos 500 xlink::HandleELink mLaunchEffect
+field MojBeamos 508 xlink::HandleELink mFlashEffect
+field MojBeamos 534 bool mIsTurnReversed
+field MojBeamos 535 bool mIsBeamBlocked
+field MojBeamos 536 bool mIsTurnUnfinished
+field MojTelephone 7AC ModelResource* mModelResource
+field MojTelephone 7B0 ActorModel* mModel
+field MojTelephone 7B4 Animator* mAnimator
+field MojTelephone 7B8 Animator* mMaterialAnimator
+field MojTelephone 7BC CollisionShape* mShape
+field MojTelephone 7C0 HitInfo* mHitInfo
+field MojTelephone 7C4 CollisionBody* mCollisionBody
+field MojTelephone 7C8 MojTelephoneDelegate mHitDelegate
+field MojTelephone 7D8 f32 mShapeHeight
+field MojTelephone 7DC s32 mSavePoint
+field MojTelephone 7E0 TelephoneAnim mAnim
+field MojTelephone 7E1 u8 mMaterialAnim
+field MojTelephone 7E2 u8 mSaveStep
+field MojTelephone 7E3 bool mIsSaving
+field StageMgr 84 s32 mLongPlayTimer
+field SaveMgr 9BB u8 mSavedLifeMax
+field SaveMgr 9C8 s32 mLastSaveFrame
+field WarpChoices 1B4 s32 mNewPointFlag
+field MojTrapFloat 40C ActorModel* mModel
+field MojTrapFloat 410 Shadow* mShadow
+field MojTrapFloat 438 RailMover* mRailMover
+field MojTrapFloat 43C Collider mCollider
+field MojTrapFloat 4A0 CollisionShape* mShape
+field MojTrapFloat 4A4 sead::Vector3f mShakeOffset
+field MojTrapFloat 4B0 Timer mRecoverTimer
+field MojTrapFloat 4BC s32 mShakePhase
+field MojTrapFloat 4C0 f32 mShakeRate
+field MojTrapFloat 4C4 s16 mHitCooldown
+field MojTrapFloat 4C8 MojTrapFloatDelegate mHitDelegate
+field MojWarpSages 40C CollisionShape* mShape
+field MojWarpSages 410 f32 mShapeRadius
+field MojWarpSages 438 Timer mTimer
+field MojWarpSages 444 bool mIsSceneAdvanceRequested
+field MojWarpSages 445 bool mIsWarpRequested
+field MojWarpSages 446 bool mIsWarping
+field MojWarpSages 447 bool mHasAdvancedScene
+field MojWarpSages 448 xlink::HandleELink mLandEffect
+field MojWarpSages 450 StageLocation mLocation
+field MojWarpSages 46C CameraRequest mCameraRequest
+field MojWarpSages 474 s32 mCameraFrames
+field TagSageRoomCameraMgr 4DC s32 mWarpId
+field MojWaterExit 40C MojWaterExitJointCallback mJointCallback
+field MojWaterExit 424 CollisionBody* mCollisionBody
+field MojWaterExit 428 ActorModel* mModel
+field MojWaterExit 42C Animator* mAnimator
+field MojWaterExit 454 Timer mWaitTimer
+field MojWaterExit 460 bool mIsFlagInverted
+slot MojBeamosJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot MojWaterExitJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+func 001BCF78 bool MojArrowWall::filterHit(ContactInfo* contact)
+func 001BD088 void MojArrowWall::playAnim()
+func 001BD460 MojArrowWall::MojArrowWall(ActorParam* param)
+func 001BDD6C bool MojBoardFall::onContact()
+func 001BDEF0 void MojBoardFall::registerCollisionBody()
+func 001BE1E8 void MojBoardFall::updateAttackShape()
+func 001BE498 MojBoardFall::MojBoardFall(ActorParam* param)
+func 001BED8C MojBoardHook::MojBoardHook(ActorParam* param)
+func 001BF634 bool MojCubeBreak::onHit(ContactInfo* contact)
+func 001BF7C0 MojCubeBreak::MojCubeBreak(ActorParam* param)
+func 001BFE64 LockedDoorBase::LockedDoorBase(ActorParam* param)
+func 001C0428 MojDoorGanon::MojDoorGanon(ActorParam* param)
+func 001C0744 MojDoorHouse::MojDoorHouse(ActorParam* param)
+func 001C0C18 bool MojIcePillar::onHit(ContactInfo* contact)
+func 001C0FD0 MojIcePillar::MojIcePillar(ActorParam* param)
+func 001C1A04 MojLightHole::MojLightHole(ActorParam* param)
+func 001C2080 void MojQuicksand::updateModel()
+func 001C2280 MojQuicksand::MojQuicksand(ActorParam* param)
+func 001C3114 void MojSignboard::enterNormal()
+func 001C2BC4 void MojSignboard::executeNormal()
+func 001C2DF8 void MojSignboard::enterCut()
+func 001C33C0 void MojSignboard::executeCut()
+func 001C2FE4 void MojSignboard::enterFire()
+func 001C3CA4 void MojSignboard::executeFire()
+func 001C3054 void MojSignboard::enterBroken()
+func 001C2BA8 void MojSignboard::executeBroken()
+func 001C30D8 void MojSignboard::enterDelete()
+func 001C2BC0 void MojSignboard::executeDelete()
+func 001C332C bool MojSignboard::onHit(ContactInfo* contact)
+func 001C3230 void MojSignboard::updateModels()
+func 001C3D30 MojSignboard::MojSignboard(ActorParam* param)
+func 004D01E0 void ActorModel::setMaterialFlag400(s32 a1, s32 material)
+func 001C4388 void MojSwitchHit::setOn(u8 isOn)
+func 001C4428 bool MojSwitchHit::onHit(ContactInfo* contact)
+func 001C4538 void MojSwitchHit::toggle(bool playsSound)
+func 001C48F0 MojSwitchHit::MojSwitchHit(ActorParam* param)
+func 001C4508 void MojSwitchHit::hitByBeam(bool playsSound)
+func 0027EA00 void MojSwitchColor::hitByBeam(bool playsSound)
+func 0025B88C void SoundMgr::updateSwitchTimer(s32 framesLeft)
+func 0025B894 void SEPlayer::updateSwitchTimer(s32 framesLeft)
+func 00507AE0 bool MojBeamos::onHit(ContactInfo* contact)
+func 00508758 void MojBeamos::registerCollisionBody()
+func 005088D0 void MojBeamos::updateBeam()
+func 00508D50 bool MojBeamos::onBeamLineContact(ContactInfo* contact)
+func 005090DC bool MojBeamos::onBeamContact(ContactInfo* contact)
+func 005094E0 MojBeamos::MojBeamos(ActorParam* param)
+func 0058C060 bool MojBeamos::isTurnDone()
+func 00556B54 bool PlayerMgr::isBracingSword()
+func 005569BC bool PlayerMgr::isEnteringWall()
+func 001C51C8 void MojTelephone::playMaterialAnim(u8 anim, s32 blendFrames)
+func 001C52B0 void MojTelephone::playAnim(TelephoneAnim anim, s32 blendFrames)
+func 001C5470 bool MojTelephone::updateAnims()
+func 001C5648 bool MojTelephone::onHit(ContactInfo* contact)
+func 001C57A0 MojTelephone::MojTelephone(ActorParam* param)
+func 00439A60 void WarpChoices::openForNewPoint(s32 flagNum)
+func 0043D944 void MainSystemBase::openWarpMapForNewPoint()
+func 0051B494 void MenuMgr::openWarpMapForNewPoint(s32 flagNum)
+func 00476CA0 void ItemMenu::hide(bool isInstant)
+func 001C62B4 bool MojTrapFloat::onHit(ContactInfo* contact)
+func 001C6354 void MojTrapFloat::updatePosition()
+func 001C6690 MojTrapFloat::MojTrapFloat(ActorParam* param)
+func 001C71BC bool MojWarpSages::onContact()
+func 001C6FA8 void MojWarpSages::startArrivalCamera()
+func 001C7538 MojWarpSages::MojWarpSages(ActorParam* param)
+func 00391558 bool TagSageRoomCameraMgr::advance()
+func 001C811C MojWaterExit::MojWaterExit(ActorParam* param)
+func 005279FC s32 MojWaterExit::findModelResource(const sead::SafeString& name)
+func 00527A04 s32 ActorProfile::findModelResource(const sead::SafeString& name)
+func 0034CA20 HitInfo* HitInfo::reset()
+template 0065B8F0 StateMachine<MojLightHole>::change(s32 state)
+var 0070C1F8 sead::SafeString sMojSignboardBackLabel
+var 0070C200 sead::SafeString sMojSignboardDarkLabel
+var 0070BDC0 s32 sMojBeamosBeamAngle
+var 0070BDC4 s32 sMojBeamosBeamLag
+var 0070BE10 s32 sMojBoardFallAcceleration
+var 0070BE14 s32 sMojBoardFallMaxSpeed
+var 0070C370 s32 sMojTrapFloatSpin
+var 0070C374 s32 sMojTrapFloatShakeStep
+var 0070C3C8 s32 sSageRoomCameraMgrActorId
+var 0069D8A0 f32 sMojSignboardPivotHeights[2]
+var 0069D8A8 s32 sMojSignboardStartSpins[2]
+var 0070C060 s32 sMojIcePillarModelTilt
+local 001BD088 request=b70 entry=b64
+local 001BD154 isOn=14,0.2.r0
+local 001BDD88 angleX=0,0.10.r1
+local 001BDEF0 position=b34 offset=b1c
+local 001BE004 entry=0,0.9.r4 centerY=20,0.10.s0
+local 001BE128 cameraParam=b68 target=b28 offset=b1c
+local 001BE1E8 position=b78 center=b6c matrix=b60 turn=b30
+local 001BE2A8 position=b78 center=b6c matrix=b60 turn=b30
+local 001BE3C8 timer=10,0.3.r1
+local 001BED10 timer=10,0.3.r1
+local 001BED8C hasSameRotation=b3,1.0.r0 hasSameScale=fe,1.0.r1 flags=d9,0.3.r0 scaleFlags=121,0.7.r1
+local 001BF6DC inRange=0,0.2.r5
+local 001BF7C0 bodyY=18,0.17.s0 hitY=18,0.54.s0
+local 001BFDB0 timer=11,0.3.r0
+local 0052AD58 distanceX=4,0.6.s0 distanceY=4,0.7.s2 distanceZ=4,0.8.s1 action=13,1.0.r0
+local 001C0428 rotation=b8c turn=b58
+local 001C0744 modelKind=0,0.4.r2 messageKind=2e,0.2.r0
+local 001C0BD4 inRange=0,0.2.r5
+local 001C0D20 framesLeft=0,0.6.r0 stepsX=0,0.14.r1 stepsZ=18,0.22.r0 scaleX=18,0.1.s1 scaleY=18,0.14.s1 scaleZ=31,0.3.s1 cosTilt=5f,0.7.s1 sinTilt=5f,0.9.s3
+local 001C0FD0 up=b40 cosTilt=11e,0.9.s0 sinTilt=11e,0.8.s4
+local 001C1A04 kind=cc,0.13.r0
+local 001C215C inRange=0,0.2.r5
+local 001C21A4 timer=10,0.3.r1
+local 001C2BC4 distanceX=0,0.6.s2 distanceZ=0,0.8.s3 nextState=42,0.1.r1 isScaled=64,0.0.r0
+local 001C2DF8 flyAngle=0,0.23.r7 range=22,1.0.r6 turn=25,0.4.r0 spread=3c,0.4.r0 positionOwner=44,0.4.r0 toSign=b4c startSpin=44,0.3.r2
+local 001C3118 toPlayer=b2c playerAngle=19,0.15.r0 angleDiff=b14
+local 001C3230 position=b20
+local 001C3348 timer=10,0.3.r1
+local 001C33C0 shadowScale=1f1,0.4.s0 isFaded=1f1,0.18.r0 newSpeed=bd,0.0.s0 targetSpeed=a8,1.0.s2 speedStep=aa,0.3.s0 speed=e4,0.5.s0 direction=e4,0.4.r0 angleX=e4,0.30.r1 angularVelocity=e4,0.32.r0 velocityY=4e,0.4.s0 floorY=57,0.15.s0 restAngle=152,1.0.r0 pivotHeight=1a5,0.17.r11 newVelocity=10d,0.16.r0 lastAngleX=129,0.5.r8
+local 001C3CA4 shadowScale=0,0.6.s0 scale=b18 isFaded=0,0.18.F0
+local 001C3D30 isDeleted=29,0.88.r0 modelIndex=7f,0.2.r0
+local 004D01E0 flags=0,0.10.r1
+local 001C4388 color=b10 brightness=10,0.4.r0
+local 001C4538 effectUser=69,0.0.r1 effectName=69,0.1.r2
+local 001C47AC inRange=0,0.2.r5
+local 001C48F0 material=94,0.39.r0 kind=94,0.50.r0 centerY=2b,0.24.s16
+local 00507DA0 step=30,0.15.r0 isReversed=30,0.20.F0 isDone=56,0.1.r0 alpha=29,0.1.s0
+local 0050805C isEntering=7,0.2.r0
+local 00508144 isEntering=0,0.4.r0
+local 005084C0 matrix=b50
+local 005085A8 toPlayer=b20
+local 00508690 alpha=17,0.2.s1
+local 00508758 centerY=0,0.6.s0
+local 005088A0 inRange=0,0.2.r5
+local 005088D0 pointsForward=9,0.80.r10 beamAngle=dd,0.42.r0 startX=bf,0.1.s18 startY=bf,0.2.s16 startZ=bf,0.3.s22 endX=bf,0.0.s19 endY=bf,0.0.s20 endZ=bf,0.0.s21
+local 00508D50 cosine=2d,0.11.s0
+local 00508F5C velocityY=2c,0.3.s0 correction=b18
+local 0050929C query=b60 start=b30 end=b24
+local 005093DC step=0,0.18.r0 isReversed=0,0.23.F0 isDone=29,0.1.r0
+local 005094E0 headJoint=1a,0.161.r0 effectJoint=1a,0.180.r0
+local 0058C060 quadrant=12,0.10.r1 sine=12,0.15.s0
+local 001C4E78 cycle=1d,0.4.r1
+local 001C51C8 request=b70 entry=b64
+local 001C52B0 request=b70 entry=b64
+local 001C552C timer=12,0.3.r0 distanceX=1f,0.8.s1 distanceZ=1f,0.9.s0 offset=b30 target=b24
+local 001C5664 isAnimDone=0,0.2.r5
+local 001C60D0 progress=a,1.0.s1 stepsDown=30,0.4.r0 stepsUp=1b,0.5.r0 offset=3e,0.17.s0
+local 001C6354 modelPosition=b18
+local 001C6500 cooldown=0,0.4.r0
+local 001C6CD0 entry=1a,0.6.r0 actor=1a,0.7.r4
+local 001C6EB0 entry=8,0.6.r0 actor=26,0.0.r5
+local 001C6FA8 distanceX=0,0.10.s0 distanceZ=0,0.11.s2 distanceY=0,0.4.s3 target=b24 offset=b40 cameraParam=b5c
+local 001C70E4 timer=11,0.3.r0
+local 001C71BC course=7,0.2.r3 stage=7,0.1.r2 entrance=7,0.3.r1
+local 001C722C effectUser=1a,0.0.r1
+local 001C7300 entry=6,0.6.r0 actor=24,0.0.r4
+local 001C73CC entry=15,0.7.r0 actor=15,0.8.r4
+local 001C7F7C waitFrames=0,0.1.r0
+local 001C7FC4 waitFrames=0,0.1.r0
+local 001C800C timer=10,0.3.r0
+local 001C811C resource=5a,0.19.r0 hasSameRotation=132,1.0.r0
+local 001C8DB0 request=b68 entry=b5c

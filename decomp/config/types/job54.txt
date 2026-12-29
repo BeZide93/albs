@@ -1,0 +1,573 @@
+class C_006DE6BC CameraFocusEvent
+class C_006EF69C StaffrollShadowLinksDisposer
+class C_006F1984 StaffCredit
+class C_006DAB14 StaffCreditMgr
+class C_006D6C60 TitleTriforce
+class S_001E1EDC EventPlayerArg
+class C_006D6CCC NumberCounter
+class C_006E3210 CounterWidget
+class C_006F0D6C LiverNumberCounter
+class C_006E327C NumberWidget
+class C_006D6F60 AreaSwitchBase
+class C_006F4890 AreaSwitchContactDelegate
+class C_006F2C0C MapArrowButton
+class C_006F26A0 MapSwitchButton
+class C_006F35F8 MapKinStaButton
+class C_006F3214 MapMarker
+class S_004951F0 sead::UVArg
+same S_00445FC4 FieldMap
+same S_00446B60 FieldMap
+same S_00446D0C FieldMap
+same S_004478BC FieldMap
+same S_0044797C FieldMap
+same S_00448244 FieldMap
+same S_00448354 FieldMap
+same S_00448850 FieldMap
+same S_00448880 FieldMap
+same S_004488CC FieldMap
+same S_00448DA8 FieldMap
+same S_004490FC FieldMap
+same S_00449680 FieldMap
+same S_00449A00 FieldMap
+same S_0044A238 FieldMap
+same S_0044BB74 FieldMap
+same S_00455CC0_BC FieldMap
+same S_00455CC0 PinSticked
+same S_00455FE8 PinSticked
+same S_00455CC0_14 TouchArea
+same S_00455CC0_A4 nw::lyt::Pane
+same S_00455CC0_B0 nw::lyt::Pane
+same S_00455CC0_B4 nw::lyt::Pane
+same S_00481500 nw::lyt::Pane
+same S_00481500_ AreaMapArrow
+same S_0046A1D4 C_006F26A0
+same S_004563D0 sead::Vector2f
+same S_00474728 C_006F3214
+same S_00474780 C_006F3214
+same S_00474728_ sead::Vector2f
+same S_00529E54 MapIcon
+same S_0025E370 TaskStaffroll
+same S_00541604 StaffCreditMgr
+same S_0057464C StaffCredit
+same S_00260214 LiverNumberCounter
+same S_0026045C NumberCounter
+same S_00260440 NumberCounter
+same S_00260500 NumberCounter
+same S_002604BC NumberCounter
+same S_00260848 NumberCounter
+same S_00260250 NumberCounter
+same S_00261468 ActorParam
+same S_0053B6B0 MapRooms
+same S_00447E28 nw::lyt::Pane
+same S_0043D660 MainSystemBase
+same S_00454C38 LinkChecker
+same S_00454C38_ sead::Vector3f
+same S_00575EB4 LinkChecker
+struct FieldMapSlit C
+struct StaffrollStage 24
+struct ActorCircle 24
+struct PinRecord 6
+size NumberCounter 54
+size AreaSwitchContactDelegate 10
+file C_006F1A4C Menu/FieldMap
+file F_0025B70C Sound/SoundHandleDetach
+file F_0025B74C Sound/SoundHandleBypass
+file F_0025B788 Sound/SoundHandleHold
+file F_0025B894 Sound/SEPlayerTimer
+file F_0025B904 Sound/SEPlayerHold
+file F_0025BCAC Sound/SEPlayerPlay
+file F_0025BF90 Sound/SEPlayerUpdate
+file C_006E997C Menu/ShadowLinkItemButton
+file C_006D68CC Resource/ArchiveResource
+file F_0025D4F4 System/BackgroundThreadQuit
+file TagCameraFocus Actor/TagCameraFocus
+file TagLightFocus Actor/TagLightFocus
+file FaderNone Scene/FaderNone
+file C_006D6B90 Scene/TaskStaffroll
+file F_0025DB78 Scene/TaskStaffrollStates
+file C_006EF69C Scene/StaffrollShadowLinksDisposer
+file C_006D6C60 Scene/TitleTriforce
+file F_00260214 Hud/NumberCounterChanged
+file C_006D6CCC Hud/NumberCounter
+file C_006E4AB8 Hud/LiverCounter
+file F_00260C78 Actor/AnimTrackFramePassed
+file C_006EF68C Actor/ActorCircleMgrDisposer
+file F_00260FA4 Actor/ActorCircleMgrAdd
+file F_0026110C Actor/ActorProfileUnloadModels
+file AreaBellReject Actor/AreaBellReject
+file AreaChangeClip Actor/AreaChangeClip
+file AreaSimpleTalk Actor/AreaSimpleTalk
+file C_006D6F60 Actor/AreaSwitchBase
+file AreaSwitchCube Actor/AreaSwitchCube
+file C_006D70D8 Camera/CameraController
+file C_006DDE40 Camera/RequestedCamera
+note FieldMap The map on the lower screen: the whole field with its icons, pins and cracks, or an area of it close up, which can be scrolled.
+note FieldMapSlit A crack between the two worlds that the map shows, where it lies in the world (x and z).
+note FieldMap.mAreaScroll Where the area was scrolled to before Maiamais or the warp took over; it goes back there afterward.
+note FieldMap.mIsZoomedByStage The player went into a house, cave or dungeon, and the map showed the area by itself: it zooms out again outside.
+note FieldMap.mDoubleTapTimer Two taps within 20 frames zoom.
+note MenuMgr::closeKinStaWindow The window that counts the Maiamais on the lower screen goes at once, without its animation.
+note MapIcon::isFlagOn The first flag shows the icon, the second one takes it away again.
+note MapMgr::getIcons The floor counts only in dungeons.
+note SEPlayer.mIsEnabled Off while a stage is left: then only the sounds of a few players may still be heard.
+note SEPlayer.mIsTalkEnabled The sounds of the letters in messages; off in the staff roll's course.
+note SEPlayer.mTimerFrames The least time left of all timed switches in this frame: the ticking gets faster at 180 and 60 frames.
+note CameraFocusEvent The event of a camera that shows something for a while; its target may move.
+note TagCameraFocus Shows another actor with the camera when its first flag goes on or the second one off, such as a door that opens.
+note TagCameraFocus.mOpenDelay The door that is shown opens after these frames, when the camera has got there.
+note TagCameraFocus.mTargetOffset From the tag's three angles, which hold a distance here.
+note CameraMgr.mIsNextFocusWaiting Another TagCameraFocus waits for the same flag: the camera goes there without coming back first.
+note TagLightFocus Lights up what a TagCameraFocus shows.
+note TaskStaffroll The staff roll: the camera goes through twelve places of the game, shown on a picture that turns around for each new one.
+note StaffrollStage A place that the staff roll shows, with its picture and its camera animation.
+note StaffCredit The names of the staff that go up the upper screen, from the message file of the same name.
+note TitleTriforce The Triforce that comes together on the title screen, in front of a black filter that fades away.
+note EventPlayerArg What an event player is made from: the name of its events and where the effects and sounds play.
+note NumberCounter A number on the screen that runs up or down to the real one, a digit at a time, with a sound; then it stays for a while.
+note NumberWidget A number made of pictures (P_Num_00 is the ones), whose texture is moved to the digit.
+note NumberCounter.mDigitFlags A bit for every digit that turns in this step, and the bit mUpBit: the number goes up.
+note NumberCounter.mSoundIds Up, the end of it, down, the end of it.
+note LiverNumberCounter::place To its own place in the row, or to the one where a single kind is shown.
+note AreaSwitchBase An area that turns its first flags on and its second ones off when the player comes in.
+note AreaBellReject While one of these is there, the bell can't call the witch.
+note AreaChangeClip Where the edge of a room leads to the next one: the player goes on at the linked entrance that lies ahead.
+note ActorCircle.mNextFree The actor's own number at 4Ch while the circle is used.
+note MapMarker A mark that stays at its place in the world while the map on the lower screen is scrolled or zoomed.
+note MapSwitchButton Shows the map of the other world while it is held.
+note MapIcon.mKindFlags 400000h a crack to the other world, 100000h a destination of the story, 40000000h left out.
+note MenuMgr::setLinkCheckerPlace Where Link is shown on the map while they are in a house or cave of which the map knows no place.
+note PinRecord Where a pin sticks in the map and which color it has (0: not placed), as the save file keeps it.
+field FieldMapSlit 0 sead::Vector2f mPosition
+field FieldMapSlit 8 bool mIsUsed
+field FieldMap C8 LayoutAnim mZoomAnim
+field FieldMap D4 LayoutAnim mSetWarpAnim
+field FieldMap E0 LayoutAnim mSetMapAnim
+field FieldMap 17C sead::PtrArrayImpl mMapIcons
+field FieldMap 188 C_006F2C0C* mArrows[4]
+field FieldMap 1B8 void* mStuckPinBuffer[20]
+field FieldMap 208 s8 mPinStockNum
+field FieldMap 218 nw::lyt::Pane* mMapTouchPane
+field FieldMap 228 GameTextBox* mPinStockTextBox
+field FieldMap 234 ModelResource* mMapResource
+field FieldMap 238 ModelResource* mOtherWorldMapResource
+field FieldMap 244 bool mIsOtherWorldShown
+field FieldMap 248 sead::Vector2f mScroll
+field FieldMap 250 sead::Vector2f mTargetScroll
+field FieldMap 258 sead::Vector2f mStartScroll
+field FieldMap 260 f32 mScrollFramesLeft
+field FieldMap 264 sead::Vector2f mScrollVelocity
+field FieldMap 26C sead::Vector2f mTouchPosition
+field FieldMap 274 sead::Vector2f mPrevTouchPosition
+field FieldMap 27C bool mIsDragging
+field FieldMap 280 s32 mDoubleTapTimer
+field FieldMap 284 bool mIsWarpRequested
+field FieldMap 285 bool mIsWarpEndRequested
+field FieldMap 288 sead::Vector2f mAreaScroll
+field FieldMap 290 bool mIsArea
+field FieldMap 291 bool mIsZoomedByStage
+field FieldMap 292 bool mIsTouchDisabled
+field FieldMap 293 bool mIsDisabledForKinsta
+field FieldMap 294 bool mNeedsSlitSearch
+field FieldMap 295 bool mNeedsSlitUpdate
+field FieldMap 298 FieldMapSlit mSlits[30]
+field FieldMap 400 sead::Viewport mTouchViewport
+field nw::lyt::Pane 34 sead::Vector2f mScale
+field nw::lyt::Pane 45 u8 mAlpha
+field C_006F3214 80 sead::Vector2f mPosition
+field C_006F3214 88 s32 mIndex
+field C_006F3214 8C bool mIsShown
+field C_006F3214 90 nw::lyt::Pane* mAreaMapPane
+field MapIcon 1A s16 mFloor
+field SEPlayer 80 s32 mTimerFrames
+field SEPlayer 84 bool mIsEnabled
+field SEPlayer 86 bool mIsTalkEnabled
+field CameraFocusEvent 108 s32 mActiveActorId
+field CameraFocusEvent 10C sead::Vector3f mTarget
+field CameraFocusEvent 118 bool mIsTargetMoving
+field TagCameraFocus 40C bool mIsInitialized
+field TagCameraFocus 40D bool mIsRequested
+field TagCameraFocus 40E bool mIsStartFlagTurnedOn
+field TagCameraFocus 40F bool mIsEndFlagTurnedOff
+field TagCameraFocus 411 bool mIsEventStarting
+field TagCameraFocus 414 CameraFocusEvent* mEvent
+field TagCameraFocus 418 s32 mFramesLeft
+field TagCameraFocus 41C s32 mOpenDelay
+field TagCameraFocus 420 CameraParam mCameraParam
+field TagCameraFocus 44C s32 mTargetId
+field TagCameraFocus 450 bool mHasTarget
+field TagCameraFocus 451 s8 mWasStartFlagOn
+field TagCameraFocus 452 s8 mWasEndFlagOn
+field TagCameraFocus 454 s32 mTargetPlacementId
+field TagCameraFocus 458 sead::Vector3f mTargetOffset
+field TagCameraFocus 464 s32 mLightFocusId
+field CameraMgr E1 bool mIsNextFocusWaiting
+field TagLightFocus 40C sead::Vector3f mLightPosition
+field TagLightFocus 418 bool mIsOn
+field SwitchDoorBase 4BD bool mIsOpenRequested
+field Fog 74 f32 mDensity
+field TaskStaffroll BC StageLocation mStageLocation
+field TaskStaffroll EC ModelResource* mCameraAnimResource
+field TaskStaffroll F0 CameraAnimPlayer* mCameraAnimPlayer
+field TaskStaffroll 134 s32 mStageIndex
+field TaskStaffroll 138 bool mNeedsStageChange
+field TaskStaffroll 140 sead::TickTime mStartTime
+field StaffrollStage 0 f32 mPictureFrame
+field StaffrollStage 4 Course mCourse
+field StaffrollStage 8 s32 mStage
+field StaffrollStage C f32 mLevelDistance
+field StaffrollStage 10 bool mIsPlayerVisible
+field StaffrollStage 14 sead::SafeString mCameraAnimName
+field StaffCreditMgr 14 StaffCredit* mStaffCredit
+field StaffCreditMgr 18 StaffCreditFade* mFade
+field TitleTriforce 4 EventPlayer mEventPlayer
+field TitleTriforce 6C ActorModel* mModel
+field TitleTriforce 70 ActorModel* mFilterModel
+field TitleTriforce 74 Animator* mAnimator
+field TitleTriforce 78 Animator* mMaterialAnimator
+field TitleTriforce 7C f32 mFilterAlpha
+field TitleTriforce 80 s32 mFrame
+field TitleTriforce 84 sead::LookAtCamera mCamera
+field TitleTriforce DC sead::PerspectiveProjection mProjection
+field TitleTriforce 194 bool mIsCameraStarting
+field TitleTriforce 195 bool mIsLogoStarting
+field EventPlayerArg 0 const char* mName
+field EventPlayerArg 4 EventPlayerHost* mHost
+field EventPlayerArg 8 sead::Matrix34f* mMatrix
+field EventPlayerArg C sead::Vector3f* mPosition
+field EventPlayerArg 10 sead::Vector3f* mScale
+field NumberCounter 4 s32 mDigitNum
+field NumberCounter 8 s32 mUpBit
+field NumberCounter 30 NumberWidget* mNumberWidget
+field NumberCounter 34 s32 mShownNumber
+field NumberCounter 38 u8 mDigitFlags
+field NumberCounter 3C s32 mSoundIdNum
+field NumberCounter 40 s32* mSoundIds
+field NumberCounter 44 bool mIsDone
+field NumberCounter 48 s32 mStepFrames
+field NumberCounter 4C s32 mHoldFrames
+field NumberCounter 50 f32 mStepRate
+field LiverNumberCounter 54 nw::lyt::Pane* mPane
+field LiverNumberCounter 58 sead::Vector3f mPosition
+field NumberWidget 20 sead::PtrArrayImpl mMaterials
+field NumberWidget 2C s32 mDigitNum
+field NumberWidget 30 s32 mMaxNumber
+field CounterWidget 38 nw::lyt::Pane* mPane
+field LiverCounter 48 void* mCounterBuffer[3]
+field LiverCounter 54 sead::Vector3f mPositions[3]
+field LiverCounter 78 NumberCounter* mHeldCounter
+field AreaSwitchContactDelegate 4 AreaSwitchBase* mOwner
+field AreaSwitchContactDelegate 8 s32 mFunction[2]
+field AreaSwitchBase 40C CollisionShape* mShape
+field AreaSwitchBase 420 s8 mOnFlagNum
+field AreaSwitchBase 421 s8 mOffFlagNum
+field AreaSwitchBase 422 bool mIsReusable
+field AreaSwitchBase 423 bool mIsPlayerInside
+field ActorCircle 0 ActorCircle* mNextFree
+field ActorCircle 4 ActorProfile* mProfile
+field ActorCircle 8 sead::Vector3f mCenter
+field ActorCircle 14 f32 mRadius
+field ActorCircle 18 f32 mRadiusSquared
+field ActorCircle 1C s32 mFramesLeft
+field ActorCircle 20 s32 mDelay
+field ActorCircleMgr 1C ActorCircle* mFreeCircles
+field MapSwitchButton 38 LayoutAnim mPushAnim
+field FieldMap 23C nw::lyt::Pane* mSmallMapPicture
+field FieldMap 240 nw::lyt::Pane* mLargeMapPicture
+field LinkChecker B8 bool mIsInAnimPlayed
+field LinkChecker BC sead::Vector3f mPlayerPosition
+field PinRecord 0 s16 mX
+field PinRecord 2 s16 mY
+field PinRecord 4 u8 mColor
+field MenuSaveData 0 PinRecord mLightWorldPins[20]
+field MenuSaveData 78 PinRecord mDarkWorldPins[20]
+field sead::UVArg 0 sead::Vector2f mMin
+slot C_006F3214 4C void updatePosition()
+slot FaderNone 68 void startFade()
+slot FaderNone 6C void drawFade(FaderDrawInfo* info)
+slot TitleTriforce 5C void load(ModelResource* resource)
+slot TitleTriforce 60 void calc()
+slot NumberCounter 08 sead::SafeString* getPaneName()
+slot NumberCounter 0C s32 getNumber()
+slot NumberCounter 10 s32 isHeld()
+slot NumberCounter 14 void playEndSE(s32 soundId)
+slot NumberCounter 18 void holdCountSE(s32 soundId)
+slot CounterWidget 3C void initialize(AnimLayout* layout, LayoutWindow* window)
+slot CounterWidget 40 void reset()
+slot CounterWidget 44 s32 isChanged()
+slot CounterWidget 4C void setShown(s32 isShown)
+slot AreaSwitchContactDelegate 00 s32 invoke(ContactInfo* contact)
+slot AreaSwitchBase 4C void onPlayerTouch()
+func 0025B694 void SoundHandle::setTempoRatio(f32 ratio)
+func 00446304 void FieldMap::startIn()
+func 004460E4 bool FieldMap::isInDone()
+func 00446254 void FieldMap::startWait()
+func 00445FC4 void FieldMap::updateWait()
+func 00446DEC void FieldMap::startOut()
+func 00446D0C bool FieldMap::isOutDone()
+func 0044B400 void FieldMap::onHidden()
+func 004483A8 void FieldMap::enterField()
+func 004458B4 void FieldMap::executeField()
+func 004490FC void FieldMap::enterAreaAnim()
+func 00447B00 void FieldMap::executeAreaAnim()
+func 00447C28 void FieldMap::enterArea()
+func 0044B758 void FieldMap::executeArea()
+func 00449680 void FieldMap::enterFieldAnim()
+func 00448354 void FieldMap::executeFieldAnim()
+func 0044AAE8 void FieldMap::enterPrepareKinsta()
+func 00449A00 void FieldMap::executePrepareKinsta()
+func 0044A238 void FieldMap::enterStartKinsta()
+func 00448DA8 void FieldMap::executeStartKinsta()
+func 00448880 void FieldMap::enterKinsta()
+func 00446B60 void FieldMap::executeKinsta()
+func 004494C0 void FieldMap::enterEndKinsta()
+func 00448244 void FieldMap::executeEndKinsta()
+func 00449D7C void FieldMap::enterSwitchWarp()
+func 004488CC void FieldMap::executeSwitchWarp()
+func 00447E24 void FieldMap::enterWarp()
+func 0044BB74 void FieldMap::executeWarp()
+func 00449D78 void FieldMap::enterEndWarpReq()
+func 00448850 void FieldMap::executeEndWarpReq()
+func 00448CA8 void FieldMap::enterEndWarp()
+func 00447770 void FieldMap::executeEndWarp()
+func 004460EC void FieldMap::hideMarkers()
+func 00446668 void FieldMap::loadPins()
+func 00446EAC void FieldMap::loadMapResources()
+func 00447E28 void FieldMap::setMapTexture(s32 index, nw::lyt::Pane* pane, s32 isOtherWorld)
+func 00448138 void FieldMap::holdMoveSE(s32 isShort, f32 distance)
+func 004484E0 void FieldMap::updateScroll()
+func 00448A94 void FieldMap::updateDrag()
+func 00449B1C void FieldMap::scrollTowardPin()
+func 00449C40 void FieldMap::scrollToPlayer()
+func 00449FD0 void FieldMap::updateIcons(bool isAnimated)
+func 0044AEC8 void FieldMap::updateArrows()
+func 0044AF90 FieldMapSlit::FieldMapSlit()
+func 0044AFE8 void FieldMap::updatePinStock()
+func 0044A198 void FieldMap::resetPinBase()
+func 0044AA80 void FieldMap::resetPinBaseHidden()
+func 0044A798 s32 FieldMap::updateOtherWorld()
+func 00447390 void FieldMap::prepareStage()
+func 00447A40 void FieldMap::showMarkers()
+func 004479B4 void FieldMap::resetState()
+func 0044797C void FieldMap::turnOffKinStaButton()
+func 004478BC void FieldMap::updateTouchViewport()
+func 00445EDC void FieldMap::closeControls()
+func 00448ECC void FieldMap::openControls()
+func 004562C8 void PinSticked::updatePlace()
+func 004563D0 void PinSticked::setPanePosition(sead::Vector2f* position)
+func 00455CC0 void PinSticked::updateFade()
+func 00455C80 void PinSticked::standLarge()
+func 00455FE8 void PinSticked::standSmall()
+func 00455B5C void PinSticked::remove()
+func 0046A1D4 void C_006F26A0::setTouchable(s32 isTouchable)
+func 0047E8C4 void C_006F35F8::setTouchable(s32 isTouchable, s32 isForced)
+func 00481500 void AreaMapArrow::setPosition(nw::lyt::Pane* pane)
+func 00474728 void C_006F3214::show(sead::Vector2f* position, s32 index, s32 isAnimated)
+func 00474780 void C_006F3214::hide(s32 isAnimated)
+func 005194F4 void MenuMgr::closeRaceGoalIcon()
+func 00519544 void MenuMgr::closeLinkChecker()
+func 0051B8B0 void MenuMgr::requestCloseLinkChecker()
+func 0051AD38 void MenuMgr::closeDestinationIcons()
+func 0051ADD4 s32 MenuMgr::getTakenPinNum()
+func 0051B8C4 void MenuMgr::showDestinationIcons(sead::PtrArrayImpl* mapIcons, bool isAnimated)
+func 0051BC64 void MenuMgr::hideOldDestinationIcons(sead::PtrArrayImpl* mapIcons, bool isAnimated)
+func 0051BAA0 void MenuMgr::closeKinStaWindow()
+func 0051C274 void MenuMgr::setFieldMap(Widget* fieldMap)
+func 0051C340 void MenuMgr::setAreaMapPane(nw::lyt::Pane* pane)
+func 0058D8C8 bool MenuMgr::isLinkCheckerReady()
+func 0058E048 bool MenuMgr::isPinOutsideMap()
+func 00574B9C bool Pin::isOutsideMap()
+func 00582224 s32 MapMgr::getOtherWorldIcons(sead::PtrArrayImpl* outIcons)
+func 0058208C s32 MapMgr::getIcons(sead::PtrArrayImpl* outIcons, s32 floor)
+func 0052A438 s32 CourseInfo::getOtherWorldIcons(sead::PtrArrayImpl* outIcons, StageLocation* location)
+func 0052A1D4 s32 CourseInfo::getIcons(sead::PtrArrayImpl* outIcons, StageLocation* location, s32 floor)
+func 00529E54 bool MapIcon::isFlagOn(s32 index)
+func 0025B8E0 void SoundMgr::playTalkSE(const sead::SafeString& name)
+func 0025B8E8 void SEPlayer::playTalkSE(const sead::SafeString& name)
+func 0025D640 BackgroundThread::BackgroundThread(const sead::SafeString& name, sead::Heap* heap, s32 priority, s32 stackSize, s32 messageNum, s32 isBlocking)
+func 002982F4 void TagCameraFocus::initialize()
+func 0025D764 void TagLightFocus::setPlace(sead::Vector3f* position, s32 angle)
+func 002E0268 void SwitchDoorBase::requestOpen()
+func 0050462C void FogMgr::fadeOut()
+func 005045C4 void FogMgr::fadeIn()
+func 002615BC void createStaffrollShadowLinks(sead::Heap* heap)
+func 0025DCF8 void TaskStaffroll::startCameraAnim()
+func 0025E370 void TaskStaffroll::onEventCalc(Event* event)
+func 00541604 bool StaffCreditMgr::isTitleDone()
+func 0057464C bool StaffCredit::isTitleDone()
+func 0036158C void PlayerMgr::setPlayerShown(bool isShown)
+func 0025F4BC void TitleTriforce::setUpCamera()
+func 0025F794 void TitleTriforce::updateModels()
+func 0025F9FC void TitleTriforce::startWait(s32 isSkipped)
+func 003529A0 EventPlayerArg::EventPlayerArg(const char* name, EventPlayerHost* host)
+func 002C41BC void EventPlayerHost::createEventPlayerFromArg(EventPlayerArg* arg, Actor* actor)
+func 002608C8 NumberCounter::NumberCounter(s32 digitNum, s32 maxNumber, s32 stepFrames, s32 holdFrames)
+func 00260214 s32 NumberCounter::isNumberChanged()
+func 0026045C s32 NumberCounter::isChanged()
+func 002607AC void NumberCounter::enterCounting()
+func 00260250 void NumberCounter::executeCounting()
+func 00260440 void NumberCounter::enterHold()
+func 00260848 void NumberCounter::executeHold()
+func 00260520 void NumberCounter::setSounds(const sead::SafeString& name)
+func 00260700 void NumberCounter::updateDigitFlags()
+func 00260820 void NumberCounter::reset()
+func 00260500 s32 NumberCounter::restartHold()
+func 002604BC void NumberCounter::initialize(AnimLayout* layout, LayoutWindow* window)
+func 00428B0C void LiverNumberCounter::initializeWithPane(AnimLayout* layout, LayoutWindow* window)
+func 00428B84 void LiverNumberCounter::place(s32 isAtOwnPlace)
+func 00428B64 void LiverNumberCounter::hide()
+func 00428BEC void LiverNumberCounter::show()
+func 0034C57C void NumberWidget::setNumber(s32 number)
+func 0034C4C0 void NumberWidget::setDigit(s32 index, s32 digit, f32 rate)
+func 0034BA3C void NumberWidget::initialize(AnimLayout* parent, const sead::SafeString& name)
+func 0034C200 void NumberWidget::setSounds(const sead::SafeString& name)
+func 0034C698 NumberWidget::NumberWidget(s32 digitNum)
+func 0034C74C NumberWidget::NumberWidget(s32 digitNum, s32 maxNumber)
+func 00587FA0 bool SoundMgr::playSEId(s32 soundId, SoundHandle* handle)
+func 00261468 AreaSwitchBase::AreaSwitchBase(ActorParam* param)
+func 0026145C void AreaSwitchBase::onContact(ContactInfo* contact)
+func 0053B6B0 bool MapRooms::getEntrance(StageEntrance* outEntrance, s32 placementId)
+func 00581F54 bool MapMgr::getEntrance(StageEntrance* outEntrance, s32 placementId)
+func 0051B524 void MenuMgr::reopenRaceGoalIcon()
+func 0051B5C4 void MenuMgr::showLinkChecker()
+func 0051BC08 void MenuMgr::showPins()
+func 0051BE94 void MenuMgr::reopenDestinationIcons()
+func 0058E1A8 bool MenuMgr::isAnyPinTaken()
+func 0058DABC bool MenuMgr::isKinStaWindowClosed()
+func 0058DA7C bool MenuMgr::isKinStaWindowReady()
+func 00519D74 void MenuMgr::openKinStaWindow()
+func 0051AA20 void MenuMgr::requestCloseKinStaWindow()
+func 0043D660 bool MainSystemBase::isFieldMapReady()
+func 0051B0B4 bool MenuMgr::isFieldMapReady()
+func 00454C38 void LinkChecker::setPlace(sead::Vector3f* position)
+func 00455054 void LinkChecker::setPlaceToPlayer()
+func 0051AC40 void MenuMgr::setLinkCheckerPlace(sead::Vector3f* position)
+func 0051B5F0 void MenuMgr::updateLinkCheckerPlace()
+func 0051B7D8 void MenuMgr::setRaceGoalIconShown(bool isShown)
+func 00575EB4 bool LinkChecker::isPlayerOnMap()
+func 0051AB94 PinRecord* MenuMgr::getPinRecord(s32 isLightWorld, s32 index)
+func 004951F0 void sead::PrimitiveRenderer::drawTexturedQuad(C_006F5134* texture, const sead::QuadArg* arg, const sead::UVArg* uv)
+func 0051AB7C sead::Vector3f* MenuMgr::getLinkCheckerPlace()
+func 0058FB88 PinRecord* MenuMgr::setPinRecord(s32 isLightWorld, s32 index, PinRecord* record)
+template 0066CC58 StateMachine<FieldMap>::change(s32 state)
+template 00660208 StateMachine<NumberCounter>::change(s32 state)
+var 0070A1AC StaffrollShadowLinksDisposer* sStaffrollShadowLinksDisposer
+var 00712FC0 StaffrollStage sStaffrollStages[12]
+var 00712FA8 const char* sStaffrollBgmName
+var 007143B8 StaffCreditMgr* sStaffCreditMgr
+var 007946B8 sead::Vector3f sTitleFilterScale
+var 007946C4 sead::Vector3f sTitleLightPosition
+var 007946D0 sead::Vector3f sTitleCameraAt
+var 007946DC sead::Vector3f sTitleCameraPosition
+var 0070FA94 f32 sTitleCameraFovy
+var 0079BA48 sead::Vector3f sSingleLiverPosition
+var 00713480 sead::SafeString sLiverCounterSEName
+var 006A4D44 u16 sLiverFlags[3]
+var 0079BBE0 sead::Vector3f sLinkPlaceIndoorLight0
+var 0079BBEC sead::Vector3f sLinkPlaceCaveDark4
+var 0079BBF8 sead::Vector3f sLinkPlaceCaveLight17
+var 0079BC04 sead::Vector3f sLinkPlaceAttractionDark1
+var 0079BC10 sead::Vector3f sLinkPlaceFieldLight37
+var 0079BC1C sead::Vector3f sLinkPlaceIndoorDark3
+var 0079BC28 sead::Vector3f sLinkPlaceFieldLight44
+var 0079BC34 sead::Vector3f sLinkPlaceIndoorLight13
+local 0025B894 prevFramesLeft=0,0.1.F0
+local 0025B970 result=13,0.0.r0 endObj=29,0.3.r6
+local 0025BAE4 endObj=16,0.3.r7 isNew=23,0.1.r6 node=31,0.1.r0
+local 0025BCE8 node=2a,0.1.r5 endObj=9,0.6.r7
+local 0025BDA4 result=23,0.0.r0 node=13,0.1.r0
+local 0025BE98 node=b,0.1.r0
+local 0025BF90 node=1a,0.1.r5 endObj=5,0.6.r8 secondTimer=25,0.0.r1
+local 0025C060 nameLength=0,0.69.r5
+local 0025D4F4 ticksPerSecond=5,0.9.r3 ticksLow=5,0.10.r0 ticksHigh=5,0.13.r1
+local 0025D6E4 wasStarted=0,0.3.F0
+local 0025D764 rotation=b20 offset=b30 matrix=b60
+local 0025D7DC lightId=b18
+local 0025DAA8 rendererFlags=0,0.9.r0 skipFlags=0,0.15.r0 rendererFlags2=0,0.21.r0
+local 0025DB78 isFadeHidden=0,0.3.r0 stateName=34,0.3.r0 exitAdjust=15,0.1.r12 enterAdjust=44,0.1.r3
+local 0025DCF8 animName=10,0.8.r9 cameras=10,0.9.r4 animIndex=10,0.15.r0 mapField=8c,0.5.r4 mapFieldActor=73,0.0.r6 nextMapField=8c,0.3.r0
+local 0025E01C sceneId=b18 isHardMode=0,0.8.F1
+local 0025E0E8 isFadedOut=13,0.0.r3
+local 0025E25C tickLow=0,0.1.r0 tickHigh=0,0.1.r1
+local 0025E3B0 loadArg=b60 eventFlags=be0 picture=2f,0.1.r0 savedFlags=52,0.10.r4 lastFlagNum=34,0.18.r3 wordIndex=4a,0.0.r1 bitIndex=4a,0.1.r5 flagMask=52,0.16.r2 flagMask2=69,0.5.r0 flagWord=71,0.1.r1
+local 0025E6C0 cameraAnimPlayer=0,0.25.r0 delegateFunction=4c,0.3.r5 delegateAdjust=4c,0.4.s16
+local 0025EE50 request=b118 createArg=bb8 eventPlayerArg=b64 animator=31,0.5.r12 materialAnimator=72,0.8.r0 modelFlags=0,0.34.r1 modelNum=79,0.81.F0 filterModelFlags=d0,0.18.r1
+local 0025F374 trackFrame=0,0.6.r1 frame=0,0.7.s1 prevFrame=0,0.7.s2 endFrame=0,0.8.s3
+local 0025F414 request=b78
+local 0025F4BC rendererFlags=0,0.40.r0
+local 0025F794 alpha=54,0.20.s0 alphaInt=71,1.0.r0
+local 0025F9FC effectUser=13,0.3.r0 stateName=3e,0.3.r0 exitAdjust=4f,0.1.r12 enterAdjust=55,0.1.r3
+local 0025FBA4 timer=f,0.3.r0 filterAlpha=30,0.7.s0
+local 00260214 isChanged=c,1.0.r0
+local 00260250 isUp=0,0.12.r0 target=18,0.9.F1 nextNumber=16,1.0.r0 shownNumberNow=18,0.9.F0 upMask=40,0.3.r1 progress=e,0.4.s16 quotientBits=58,0.0.r0 negativeQuotient=58,0.4.r0 quotientBits2=62,0.0.r0
+local 00260520 soundName=b58 nameLength=0,0.19.r5 upEndSoundId=22,0.35.r1 downSoundId=4b,0.12.r1 downEndSoundId=5d,0.10.r1
+local 00260700 nextNumber=23,0.3.r2 shownQuotientBits=d,0.0.r8 nextQuotientBits=d,0.1.r5 shownQuotient=d,0.3.r8 nextQuotient=d,0.6.r5 shownDigit=d,0.11.r1 nextDigit=d,0.12.r2 isDigitChanged=d,0.13.r1 digitMask=1c,0.3.r1
+local 002607AC isUp=f,1.0.r0 upMask=11,0.3.r0
+local 002608C8 numberWidget=0,0.18.r0 soundIds=b9,0.26.r0
+local 00261160 profile=b10 result=10,1.0.r0 area=5,0.6.r0
+local 002611BC direction=b38 entrance=b60 directionX=7,0.19.s16
+local 002612E8 result=0,0.0.r1
+local 0026137C endFlagNum=9,0.2.r6 endFlagNum2=19,0.2.r6
+local 00261468 contactFunction=27,0.1.r1 contactAdjust=27,0.1.r2
+local 002615BC buffer=7,0.3.r0
+local 00297E28 targetPosition=b34 focusPosition=b40 focusTag=7a,0.8.r4 focusTagActor=8c,0.0.r0 nextFocusTag=9f,0.4.r0 startFlagNum=7a,0.3.r10 isAfterThis=7a,0.11.k-52
+local 002982F4 offsetX=14,1.0.s1 offsetY=4,0.10.s2 offsetZ=1c,0.5.s0
+local 00298394 targetPosition=b30 fadesFog=17,0.3.r0 hasEndFlag=3b,1.0.r10 isEndFlagOn=3d,0.1.r0 endsWhenRidden=70,0.3.r0 nextFramesLeft=12b,0.3.r0 isEnded=181,0.2.r0 fadesFog2=18e,0.3.r0 isReadingRiddle=136,0.2.r0 isEnded2=140,0.2.r0 fadesFog3=14d,0.3.r0 targetY=11d,0.9.s0
+local 00298B90 event=0,0.34.r0 eventBuffer=0,0.35.r12
+local 002C0B34 vertices=b70 nextBufferIndex=0,0.4.r0 buffer=0,0.7.r1 mesh=0,0.8.r0 meshEnd=0,0.10.r1 clearedMesh=10,0.0.r2 slit=16,0.2.r4 vertexOffset=20,0.0.r2 sourceVertex=20,0.2.r1 vertex=20,0.3.r2 meshIndex=2e,0.1.r0 buffer2=2e,0.3.r1 slitMesh=34,1.1.r0 slitCount=37,0.3.r2 floatIndex=3d,0.1.r2 buffer3=4b,0.3.r0 usedMesh=4b,0.4.r4 usedMeshEnd=4b,0.6.r6 drawnMesh=59,0.0.r0 drawnSlitCount=59,0.4.r1 centerX=1e,0.1.s0 centerY=20,0.4.s2
+local 002C0CF4 vertexIndex=1f,0.1.r2 movedVertexNum=1f,0.2.r1 halfHeight=19,0.4.s0
+local 002E19EC offset=b20
+local 002E1A5C isRelative=0,0.14.r1 angleXNow=30,0.2.r2 angleXMin=35,0.2.r1 distanceNow=1f,0.0.s0 levelDistanceNow=25,0.2.s0
+local 003696D4 ptrsEnd=0,0.3.r6
+local 0036972C paneName=b58 shareName=b1058 noPane=0,0.6.r8 counterBuffer=3b,0.3.r12 firstCounter=3f,1.0.r4 counterBuffer2=5b,0.2.r12 secondCounter=5e,1.0.r4 counterBuffer3=7a,0.2.r12 thirdCounter=7d,1.0.r4
+local 00369AA0 isDone=0,0.0.r6 ptrsEnd=0,0.4.r7 timer=17,0.5.r0
+local 00369B60 counter=0,0.18.r5 ptrsEnd=4e,0.3.r7 stateName=82,0.3.r0 kind=0,0.19.r4 isFlagOn=16,0.3.r0 numberGetter=1d,0.1.r1 getterAdjust=1d,0.2.r0 getterObject=1d,0.4.r0 number=27,0.0.r0 hiddenPane=43,0.1.r0 shownPane=2b,0.1.r0 movedPane=33,0.3.r0 firstState=56,0.3.r1 prevState=56,0.4.r0 exits=5e,0.0.r3 exitAdjust=62,0.1.r12 events=72,0.0.r1 prevStateByte=72,0.1.r0 stateNow=79,0.1.r0 enteredState=8c,0.0.r2 enters=8c,0.1.r0 enterAdjust=91,0.1.r3
+local 00369E0C ptrsEnd=0,0.2.r2 pane=5,0.1.r3
+local 00369E50 ptrsEnd=0,0.3.r5
+local 00369E80 ptrsEnd=0,0.3.r5
+local 003B5F78 timer=f,0.3.r0
+local 003B6294 isPlaying=0,0.2.r0
+local 003B62F0 wasVisible=5,0.1.r12
+local 003B638C otherItem=27,0.1.r2 otherItem2=51,0.1.r2 item=9b,0.1.r1 itemKind=a0,0.1.r1 prevIndex=15,0.2.r1 nextIndex=44,0.2.r1
+local 00445C68 position=b60 negatedX=19,0.9.s16 scaleX=19,0.10.s18 exactX=3c,0.4.s0 roundedX=48,0.1.s1 exactY=48,0.6.s0 offsetX=53,0.1.s0 roundedY=53,0.2.s1 offsetY=5d,0.0.s0
+local 00445FC4 executeEntry=23,0.6.r1 adjust=23,0.7.r0 object=23,0.9.r0 timer=31,0.4.r1
+local 004460EC pin=29,1.1.r0 shownPin=33,1.1.r6 arrow=40,0.1.r0 arrowButton=43,0.0.r0 shownArrow=49,0.1.r0 shownArrowButton=4c,0.0.r0
+local 00446304 speed=17,0.3.s0 speed2=8e,0.3.s0
+local 00446668 record=b38 isLightWorld=c,1.0.r7 zero=1e,0.1.r9 color=20,0.7.r1 pinX=2a,0.0.r6 pinY=34,0.0.r8 distanceX=2a,0.3.s0 distanceY=34,0.2.s0
+local 00448138 handle=b80 volume=18,0.3.s0
+local 004484E0 velocityX=0,0.2.s0 targetX=b,0.3.s0 roundedX=17,0.1.r0 newTargetX=20,0.1.s3 targetY=20,0.4.s0 roundedY=2c,0.2.r0 moveX=36,0.7.s1 moveY=36,0.8.s0 velocityX2=36,0.22.s4 brakeX=36,0.26.s2 brakeY=36,0.27.s1 velocityLength=36,0.30.s5 lengthInverse=5b,0.0.s3 newVelocityY=5b,0.5.s3 targetXBits=63,0.1.r0
+local 00448700 isPlaying=2d,0.7.r0
+local 004488CC isDone=0,0.1.r2 arrow=4,0.1.r0 arrowButton=7,0.0.r0 waitingArrow=d,0.1.r0 waitingArrowButton=10,0.0.r1 closedArrow=16,0.1.r0 pin=2a,1.1.r0
+local 00448A94 touchX=f,0.5.s0 touchY=f,0.6.s2 dragX=1a,0.2.s1 dragY=1a,0.3.s0 distanceX=33,0.1.s5 distanceY=33,0.2.s6 velocityX=44,0.2.s7 scrollX=44,0.0.s8 roomX=3a,0.0.s1 sign=66,1.0.s4 roomY=55,0.0.s1 maxSpeedY=63,0.2.s0 newVelocityX=69,0.0.s4 velocityLength=69,0.6.s0 lengthRatio=76,0.0.s2
+local 00449B1C directionX=7,0.3.s5 directionY=17,0.2.s1 directionLength=7,0.12.s4 lengthRatio=17,0.0.s3 targetX=1a,0.2.s0 targetY=1a,0.3.s1 moveX=31,0.5.s2 moveY=31,0.6.s0
+local 00449C40 targetX=e,0.3.s0 roundedX=1a,0.2.r0 targetY=24,0.4.s0 roundedY=30,0.1.r0
+local 00449D7C hasPane=34,0.11.r1 arrow=4f,0.1.r0 pin=6f,1.1.r1 placedPin=77,1.1.r1
+local 00449FD0 slitIndex=1d,0.2.r0 zero=1d,0.3.r5 clearedIndex=21,0.0.F0 usedIndex=39,0.0.F0 ptrsEnd=2e,0.3.r12 iconZ=3d,0.1.s1
+local 0044AEC8 arrowNum=0,0.2.F1 direction=8,0.0.r0 shownArrow=28,0.1.r0 hiddenArrow=20,0.1.r0
+local 0044AFE8 i=0,0.6.r0 pin=a,1.1.r1 freePinNum=16,0.5.r0 text=b40 string=21,0.16.r0
+local 0044B264 startX=8,0.0.s2 progress=8,0.6.s4 progressTerm=8,0.9.s1 rateX=8,0.17.s8 rateY=8,0.5.s9 scrollX=8,0.11.s10 roundedX=29,0.2.r0 roundedBack=8,0.14.s11 exactX=29,0.6.G3 newX=34,0.2.s1 roundedY=34,0.3.r0 newY=3f,0.3.s2
+local 0044B62C isFading=1f,0.8.r0 pin=33,1.1.r0
+local 0044B758 isOtherWorld=9,0.1.r0 arrow=83,0.1.r1 arrowButton=86,0.1.r1 isLinkCheckerReady=8f,0.1.r0 isAnyPinTaken=aa,0.1.r0 isTouchable=bb,1.0.r0 touchMask=c7,0.7.r2 tapDistanceX=c7,0.4.s1 tapDistanceY=c7,0.6.s0 velocityX=c7,0.11.s1 lengthBits=c7,0.17.F0 lengthLimit=c7,0.17.F1 isTap=db,1.0.r0 isTooFar=dd,0.0.F1 isTouched=e4,0.2.r0 touchPosition=e9,0.2.r0 touchX=e9,0.3.r1 touchY=e9,0.3.r2
+local 0044BB94 paneStorage=b50 scopeButton=0,0.460.r0 kinStaButton=1f1,0.4.r0 hasKinSta=1fa,0.4.r0 mapSwitch=202,0.2.r0 canSwitchMap=23c,0.3.r0 arrowBuffer=27b,0.1.r0 arrow=27e,1.0.r7 direction=280,0.2.r9 areaMapArrow=280,0.18.r0 areaMapArrow2=292,0.16.r0 arrowSlot=2a9,0.1.r0 pinBaseTouchArea=2b1,0.1.r0 pin=2c8,0.1.r0 typeInfo=2e7,0.3.r0 typeInfo2=300,0.3.r0 typeInfo3=314,0.3.r0 touchArea=34b,0.2.r0 arrowChild=35e,0.1.r0 slitIndex=4d0,0.0.F0
+local 004562C8 panePosition=b10 centerY=a,0.12.s1
+local 00481500 positionY=5,0.5.s0
+local 004951F0 quadMatrix=b88 matrix=b58 size=b98 turnedSize=b1098 rotation=b28
+local 005045C4 fog=b,1.1.r3 density=e,0.1.s0
+local 0050462C fog=d,1.0.r2
+local 0051AD38 icon=3,0.1.r0 usedIcon=b,1.0.r0 destinationIcon=c,0.0.r0 shownIcon=12,0.1.r0 closedIcon=19,0.1.r0 endedIcon=1c,0.3.r0
+local 0051ADD4 pinIndex=0,0.1.r1 pin=2,0.1.r2 usedPin=a,1.0.r2 takenPin=f,0.1.r2
+local 0051B8C4 ptrsEnd=b,0.4.r6 icon=17,0.1.r1 usedIcon=1d,0.1.r1 usedDestinationIcon=20,0.0.r1 shownIcon=26,0.1.r1 freeSlot=32,0.1.r1 freeIcon=38,0.1.r1 freeDestinationIcon=3b,0.0.r1 unusedIcon=41,0.1.r1 newIcon=48,0.2.r2 position=b20 iconZ=4c,0.1.r3
+local 0051BC64 ptrsEnd=0,0.6.r6 icon=a,1.0.r0 usedIcon=e,0.1.r0 destinationIcon=11,0.0.r0 shownIcon=17,0.1.r0 iconSlot=20,1.1.r2 comparedIcon=23,0.1.r1 hiddenIcon=32,0.1.r0
+local 0051C274 pin=4,0.1.r0 usedPin=a,0.1.r0
+local 0051C340 icon=3,0.1.r3
+local 00532CC0 textureUnit=b138 uv=b78 quad=b68 color=b30 texture=b8c eyeTextures=1c,0.9.r0 pixelAddress=41,0.3.k-312 viewportWidth=5c,0.11.s0 centerX=80,0.2.r1
+local 0053993C handle=b68
+local 0053999C handle=b68
+local 0055F908 result=c,1.0.r0
+local 0055FA60 buttonIndex=0,0.3.r1
+local 0055FB10 isTouched=0,0.2.r0
+local 00574B9C pinPosition=b10 result=29,1.0.r0 touchPointY=6,0.7.s2
+local 00587FA0 result=0,0.2.r0
+local 00587FCC itemName=0,0.7.r4
+local 005887F8 ownHandle=b88 fullName=bd4 isPlayed=0,0.4.r11 isPositionPlayed=7b,0.5.r4 layoutName=15,0.6.r8 fullString=15,0.22.r8 paneString=3a,0.14.r5 layoutName2=5f,0.6.r4 layoutString=5f,0.20.r4
+local 0058E048 pin=3,0.1.r0 usedPin=b,1.0.r0
+field TaskStaffroll F8 EventReceiver mEventReceiver

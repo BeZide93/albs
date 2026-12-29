@@ -1,0 +1,58 @@
+MojLoruleBarrier::MojLoruleBarrier(ActorParam* param)
+    : Actor(param), mEvent("\214\213\212\105\224\152\211\363\203\103\203\170\203\223\203\147" /* 結界破壊イベント */, mId, 0, true)
+{
+    s32 b50;
+    sead::Vector3f vector2;
+    sead::Vector3f vector;
+    f32 x;
+    mStateMachine.mOwner = NULL;
+    mBodyShape = NULL;
+    mCollisionBody = NULL;
+    mModel = NULL;
+    mWaitAnimator = NULL;
+    mBreakAnimator = NULL;
+    field<f32>(this, 0x454) = 1.0f;
+    mPhase = (MojLoruleBarrierPhase)0;
+    mFrames = 0;
+    CollisionShape* collisionShape = createShape(0);
+    collisionShape->mPosition = mPosition;
+    collisionShape->update();
+    CollisionShape* collisionShape2 = createShape(0);
+    mBodyShape = collisionShape2;
+    collisionShape2->mPosition = mPosition;
+    s32 v6 = (s32)((u8*)mBodyShape + 0x58);
+    vector.setMul(*(sead::Vector3f*)((u8*)collisionShape + 0x58), 0.9f);
+    copy<3>((void*)v6, &vector);
+    mBodyShape->update();
+    CollisionShape* bodyShape = mBodyShape;
+    field<u16>(&vector2, 0x8) = 0xA4;
+    bodyShape->mAttribute = 0xA4;
+    CollisionBody* p2 = new CollisionBody();
+    mCollisionBody = p2;
+    field<s32>(p2, 0x18) = (s32)mBodyShape;
+    b50 = mId;
+    mCollisionBody->setOwner(&b50);
+    mCollisionBody->mRoom = (u16)mRoom;
+    sCollisionMgr->addStaticBody(mCollisionBody, 2);
+    mEventPlayer.mStateMachine = (StateMachineBase*)&mStateMachine;
+    mEventPlayer.mStateNum = 4;
+    mStateMachine.initialize(this, 4);
+    mStateMachine.registerState(cState_Wait, "cState_Wait", &MojLoruleBarrier::enterWait, &MojLoruleBarrier::executeWait, NULL);
+    mStateMachine.registerState(cState_OnStart, "cState_OnStart", &MojLoruleBarrier::enterOnStart, &MojLoruleBarrier::executeOnStart, NULL);
+    mStateMachine.registerState(cState_OnBreak, "cState_OnBreak", &MojLoruleBarrier::enterOnBreak, &MojLoruleBarrier::executeOnBreak, NULL);
+    mStateMachine.registerState(cState_WaitOpen, "cState_WaitOpen", &MojLoruleBarrier::enterWaitOpen, &MojLoruleBarrier::executeWaitOpen, NULL);
+    mStateMachine.change(cState_Wait);
+    b50 = 0;
+    vector2.x = 0.0f;
+    vector2.y = 0.0f;
+    mModel = createModel(1, 0, 0, b50, bits(vector2.x), bits(vector2.y));
+    vector.setAdd(mPosition, sMojLoruleBarrierModelOffset);
+    vector2 = vector;
+    ActorModel* model = mModel;
+    model->mFlags |= 0x40000000;
+    makeMatrixY(&model->mMatrix, mAngle, &vector2);
+    mModel->updateMatrix();
+    createAnimators();
+    mFlags |= 2;
+    registerEventReceiver();
+}

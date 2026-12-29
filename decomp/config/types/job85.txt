@@ -1,0 +1,336 @@
+class S_00436444 ClipTriangle
+class S_004371D8 GameDrawVisitor
+class S_004373AC PaneBatchVisitor
+class 006EB14C PlayerStateSwordWallFilter
+class 006F162C LoadingWindow
+same S_00436428 sead::ListNode
+same S_00570D00 ClipTriangle
+same S_00437244 GameDrawVisitor
+same S_0043729C GameDrawVisitor
+same S_004372F4 GameDrawVisitor
+same S_004371D8_ PartsPane
+same S_00437244_ nw::lyt::Window
+same S_0043729C_ nw::lyt::Picture
+same S_004372F4_ nw::lyt::TextBox
+same S_0043734C nw::lyt::Bounding
+same S_0043736C nw::lyt::Pane
+same S_0043738C nw::lyt::Parts
+same S_00437414 MapRoom
+same S_00437414_ MapRoom
+same S_00437438 ActorBase
+same S_00437560 ActorBase
+same S_004377EC ContactInfo
+same S_0043BD0C LoadingWindow
+same S_0043BC3C LoadingFader
+same S_0043C818 MainSystemBase
+same S_0043C818_154 FieldMap
+same S_0043D874 MainSystemBase
+same S_00573A00 MainSystemBase
+same S_00503CA4 sead::Heap
+enum Layout/LoadingPicture s32 { cLoadingPicture_Light = 0, cLoadingPicture_Dark = 1, cLoadingPicture_Both = 2 }
+struct ContactQuery 1C
+file F_00435ED0 Collision/CollisionModelTransform
+file F_00436700 Math/DirectionVector
+file F_00437144 Layout/GameDrawVisitor
+file C_006EB14C Actor/Player/PlayerStateSwordWallFilter
+file F_00437870 Actor/Boss/MediumGanonBallRally
+file C_006F0FB8 Menu/CollectMenu
+file C_006F1080 Menu/SRCJudge
+file C_006F149C Menu/MaskKinstaButton
+file C_006F1500 Menu/WarpChoices
+file F_00439288 Menu/WarpChoicesSelect
+file F_00439A70 Menu/WarpChoicesIcons
+file C_006F1564 Menu/ScreenB
+file C_006F15C8 Hud/DungeonName
+file C_006F162C Layout/LoadingWindow
+file F_0043C4FC Menu/MainSystemBaseButtonWidth
+file F_0043C818 Menu/MainSystemBaseRequestCloseWarpMap
+file F_0043CE28 Menu/MainSystemBaseBellGet
+file F_0043D280 Menu/MainSystemBaseGetItem
+file F_0043D33C Menu/MainSystemBaseShowAll
+file F_0043D660 Menu/MainSystemBaseCollectWait
+file F_0043D7EC Menu/MainSystemBaseDisableMapTouch
+file F_0043D874 Menu/MainSystemBaseDungeonMapMask
+file F_0043D9B4 Menu/MainSystemBaseTutorial
+file F_0043DBC4 Menu/MainSystemBaseStepClose
+file F_0043DC8C Menu/MainSystemBaseKinstaTouch
+file F_00440C18 Message/MessageWindowReset
+file C_006F1814 Menu/PauseButton
+file F_004422E4 Menu/PauseWindowStates
+file C_006F1920 Menu/GuideWindow
+file F_0044482C Layout/StaffCreditStaff
+file C_006F1984 Layout/StaffCredit
+file F_00444C14 Layout/StaffCreditStates
+file F_004458B4 Menu/FieldMapField
+file F_00446828 Menu/FieldMapStorePins
+file F_00446B60 Menu/FieldMapKinsta
+file F_00446D0C Menu/FieldMapOut
+file F_004490C4 Menu/FieldMapAnim
+file F_0044A108 Menu/FieldMapPinBase
+file F_0044A798 Menu/FieldMapOtherWorld
+file F_0044AA80 Menu/FieldMapPrepareKinsta
+file F_0044D020 Menu/PinStick
+file F_0044DB70 Menu/PinStates
+file C_006F1AF4 Hud/MiniGameText
+note CollisionModel::updateMatrices Only after a change; the flags say whether it is scaled (2), turned (4) or changed (8).
+note CollisionModel.mNormalMatrix The inverse, transposed: it turns the normals.
+note ContactQuery What a HitQuery and a SweepQuery have in common.
+note ContactInfo::flip The same contact, seen from the other shape.
+note ClipTriangle A triangle with its corners, for cutting off what lies outside of a few planes.
+note GameDrawVisitor Like nw::lyt::DrawVisitor, but parts that look the same are drawn in one go, when their leader comes.
+note PaneBatchVisitor Draws the panes in the leader of a PaneBatch, the pictures once for each member.
+note CollectMenu The Gear screen; what it shows is loaded in the background when it opens.
+note CollectContents::load Runs on the thread for loading.
+note MenuMgr::destroyTopWindow Without waiting for its way out to be shown.
+note SRCJudge How a try at one of the minigames ended, in large letters.
+note WarpChoices The map with the weather vanes that Irene's broom can fly to; also shown when a new one is found.
+note WarpChoices.mSortedIcons The numbers of the icons in the order in which the control pad goes through them.
+note DungeonName The name of the dungeon, shown for two seconds on the way in.
+note LoadingWindow The picture on the loading screen: Hyrule's, Lorule's or both.
+note LoadingWindow::setPicture 0 is Hyrule's, 1 Lorule's, 2 both.
+note GuideWindow The line of text that says what to do while something is picked on the bottom screen.
+note StaffCredit The names at the end of the game.
+note MiniGameText What to do in a minigame, one of five texts.
+note 00436444 The constructor of ClipTriangle.
+note WarpChoices.mIsDecidedWithoutButton By the pad or by touching the icon again: then no button on the screen has an animation to wait for.
+note LayoutWindow.mTakesFocus Only ScreenB looks at it.
+note 00713FD8 Of the layout and of the file with its texts.
+note HomeButtonIcon Shown when the HOME button can't be used now.
+note MainSystemBase.mStateMachine States: 0 Normal, 1 Warp, 2 WarpPointAdd, 3 Collect, 4 Item, 5 ItemViewer.
+note MainSystemBase.mStepMachine Steps within a state: 0 Map, 1 Tutorial, 2 BellGet, 3 BellOpen, 4 TutorialKinsta, 5 ItemOpen, 6 ItemSelect, 7 ItemClose, 8 WarpOpen, 9 WarpClose, 10 CollectOpen, 11 CollectWait, 12 CollectClose.
+field CollisionModel 10 f32 mInverseMinScale
+field CollisionModel 14 f32 mMinScale
+field CollisionModel 3C sead::Matrix33f mMatrix
+field CollisionModel 60 sead::Matrix33f mInverseMatrix
+field CollisionModel 84 sead::Matrix33f mNormalMatrix
+field ContactQuery 0 sead::Vector3f* mCorrection
+field ContactQuery 4 ContactDelegate* mContactDelegate
+field ContactQuery 8 ContactDelegate* mFilterDelegate
+field ContactQuery C s32 mOwnerId
+field ContactQuery 10 s16 mRoom
+field ContactQuery 14 s32 mCodeMask
+field ContactQuery 18 HitAttr* mHitAttr
+field ClipTriangle 0 CollisionTriangle mTriangle
+field ClipTriangle 68 sead::Vector3f mCorners[3]
+field ClipTriangle 8C sead::Vector2f mCornerPoints[3]
+field GameDrawVisitor 0 void* mVTable
+field GameDrawVisitor 4 nngx::Command* mCommand
+field GameDrawVisitor 8 nw::lyt::DrawInfo* mDrawInfo
+field GameDrawVisitor C nw::lyt::Drawer* mDrawer
+field PaneBatchVisitor 0 void* mVTable
+field PaneBatchVisitor 4 nngx::Command* mCommand
+field PaneBatchVisitor 8 nw::lyt::DrawInfo* mDrawInfo
+field PaneBatchVisitor C nw::lyt::Drawer* mDrawer
+field PaneBatchVisitor 10 s32 mPaneIndex
+field PaneBatchVisitor 14 PaneBatch* mBatch
+field KclResource C8 s32 mPrismNodeNum
+field KclResource CC sead::ListNode* mPrismNodes
+field CollectMenu 74 AnimTouchButton* mCloseButton
+field CollectMenu 78 CollectContents* mContents
+field CollectMenu 7C bool mIsClosing
+field WarpChoices 74 LayoutAnim mBackInAnim
+field WarpChoices 80 LayoutAnim mOKInAnim
+field WarpChoices 8C LayoutAnim mCancelInAnim
+field WarpChoices 98 LayoutAnim mBackOutAnim
+field WarpChoices A4 LayoutAnim mOKOutAnim
+field WarpChoices B0 LayoutAnim mCancelOutAnim
+field WarpChoices BC LayoutAnim mInformationAnim
+field WarpChoices EC WarpButton* mButtons[13]
+field WarpChoices 120 WarpIcon* mNewPointIcons[13]
+field WarpChoices 154 sead::PtrArrayImpl mMapIcons
+field WarpChoices 160 s32 mIconNum
+field WarpChoices 164 s32 mSortedIcons[13]
+field WarpChoices 198 WarpBalloon* mBalloons[2]
+field WarpChoices 1A0 u8 mBalloonIndex
+field WarpChoices 1A4 AnimTouchButton* mBackButton
+field WarpChoices 1A8 AnimTouchButton* mOKButton
+field WarpChoices 1AC AnimTouchButton* mCancelButton
+field WarpChoices 1B0 s16 mSelectedIcon
+field WarpChoices 1B8 s32 mRepeatTimer
+field MenuMgr 84 ScreenB* mScreenB
+field DungeonName 74 LayoutAnim mWaitAnim
+field DungeonName 80 nw::lyt::TextBox* mNameTextBox
+field DungeonName 84 s32 mShowFrames
+field DungeonName 88 s32 mTimer
+field DungeonName 8C bool mIsShowRequested
+field LoadingWindow 74 LayoutAnim mLoopAnim
+field LoadingWindow 80 nw::lyt::Pane* mLightPane
+field LoadingWindow 84 nw::lyt::Pane* mDarkPane
+field LoadingWindow 88 nw::lyt::Pane* mBothPane
+field GuideWindow 74 LayoutAnim mWaitAnim
+field GuideWindow 80 LayoutAnim mTextChangeAnim
+field GuideWindow 8C GameTextBox* mTextBox
+field GuideWindow 90 GameTextBox* mShadowTextBox
+field GuideWindow 94 s8 mKind
+field GuideWindow 95 bool mIsTextChanging
+field StaffCredit C4 StaffCreditText mTexts[12]
+field StaffCredit 4B4 MessageWriter* mMessageWriter
+field StaffCredit 4B8 u16 mTimer
+field StaffCredit 4BA u8 mTextIndex
+field StaffCredit 4BB u8 mCreditIndex
+field LoadIcon 74 LayoutAnim mLoopAnim
+field MiniGameText 74 nw::lyt::Pane* mTextPanes[5]
+field StaffCredit 98 C_006F0E0C mTitle
+field PadMgr 10 Pad mPads[4]
+field WarpChoices 1B2 bool mIsDecidedWithoutButton
+field LayoutWindow 71 bool mTakesFocus
+field PauseButton 44 GameTextBox* mTextPane
+slot PlayerStateSwordWallFilter 00 bool isWall(ContactInfo* contact)
+func 0043627C void CollisionModel::updateMatrices()
+func 004331A0 ContactQuery::ContactQuery()
+func 00436384 SweepQuery::SweepQuery(ContactQuery* query)
+func 004363B4 void ContactInfo::flip()
+func 0043736C bool GameDrawVisitor::visitPane(nw::lyt::Pane* pane)
+func 0043734C bool GameDrawVisitor::visitBounding(nw::lyt::Bounding* bounding)
+func 0043729C bool GameDrawVisitor::visitPicture(nw::lyt::Picture* picture)
+func 004372F4 bool GameDrawVisitor::visitTextBox(nw::lyt::TextBox* textBox)
+func 00437244 bool GameDrawVisitor::visitWindow(nw::lyt::Window* window)
+func 004371D8 bool GameDrawVisitor::visitParts(PartsPane* parts)
+func 004373AC bool PaneBatchVisitor::visitPicture(nw::lyt::Picture* picture)
+func 0043738C bool PaneBatchVisitor::visitParts(nw::lyt::Parts* parts)
+func 005036A0 nngx::Command* drawPaneBatch(nw::lyt::Drawer* drawer, nngx::Command* command, PaneBatch* batch, nw::lyt::DrawInfo* drawInfo)
+func 00503388 nngx::Command* drawBatchPicture(nw::lyt::Drawer* drawer, nngx::Command* command, nw::lyt::Picture* picture, PaneBatch* batch, s32 paneIndex, nw::lyt::DrawInfo* drawInfo)
+func 00437144 s32 compareResourceName(GameResource* resource, const sead::SafeString& name)
+func 004371D0 StaffrollStage::~StaffrollStage()
+func 00437410 EffectLightInfo::~EffectLightInfo()
+func 00437414 s32 compareRoomHeight(MapRoom* a, MapRoom* b)
+func 00437438 void destroyIfOnFarFloor(ActorBase* actor, s32 floor)
+func 00437560 void destroyIfInRoom(ActorBase* actor, s32 room)
+func 00463C68 void CollectContents::startLoad()
+func 00463B34 void CollectContents::load()
+func 0051B240 void MenuMgr::destroyTopWindow()
+func 00439040 s32 WarpChoices::findNextIcon()
+func 00439178 void WarpChoices::playSelectSE(LayoutWidget* widget)
+func 00439E74 void WarpChoices::showIcons()
+func 0043B640 void DungeonName::updateName()
+func 0043BD0C void LoadingWindow::setPicture(LoadingPicture picture)
+func 0043BC3C void LoadingFader::setCourse(Course course)
+func 0043C818 void MainSystemBase::requestCloseWarpMap()
+func 0043D874 void MainSystemBase::updateDungeonMapMask()
+func 0051B20C void MenuMgr::updateDungeonMapMask()
+func 00573A00 bool MainSystemBase::isItemSelectionDone()
+func 0058DE90 bool MenuMgr::isItemSelectionDone()
+func 004441E8 void GuideWindow::updateText()
+func 00444180 void GuideWindow::show(s8 kind)
+func 004441E4 void GuideWindow::hide()
+func 00444C04 void StaffCredit::enterWait()
+func 00445250 void StaffCredit::executeWait()
+func 00441934 PauseButton::PauseButton(AnimLayout* parent, const sead::SafeString& name)
+template 0066D3F0 StateMachine<PinSticked>::changeTo(s32 state)
+var 0069C5F4 void* sGameDrawVisitorFunctions[6]
+var 0069C614 void* sPaneBatchVisitorFunctions[6]
+var 006A2058 s32 sGanonBallRallyMaxs[4]
+var 0079C9C4 sead::Vector3f sDirectionVectors4[4]
+var 0079C9F4 sead::Vector3f sDirectionVectors[8]
+var 007141D0 sead::SafeString sWarpChoicesLayoutName
+var 007141D8 sead::SafeString sWarpButtonLightLayoutName
+var 007141E0 sead::SafeString sWarpButtonDarkLayoutName
+var 007141E8 sead::SafeString sWarpIconLightLayoutName
+var 007141F0 sead::SafeString sWarpIconDarkLayoutName
+var 007135C0 sead::SafeString sWarpBalloonLayoutName
+var 00713608 sead::SafeString sCollectMenuLayoutName
+var 00713740 sead::SafeString sSRCJudgeLayoutName
+var 00713BA0 sead::SafeString sHomeButtonIconLayoutName
+var 00713D38 sead::SafeString sMaskKinstaButtonLayoutName
+var 00713870 sead::SafeString sDungeonNameLayoutName
+var 00713878 sead::SafeString sDungeonNamePaneName
+var 00713D50 sead::SafeString sLoadingWindowLayoutName
+var 00713B20 sead::SafeString sMiniGameTextLayoutName
+var 007135E0 sead::SafeString sLoadIconLayoutName
+var 00713550 sead::SafeString sPinStickedLayoutName
+var 00713FD8 const char* sGuideWindowName
+var 00713FDC const char* sGuideMessageLabels[2]
+local 00435ED0 isEqual=53,1.0.r0 flags=58,0.1.r0 newFlags=79,0.3.r0 difference00=0,0.4.s2 difference01=d,0.2.s2 difference02=16,0.2.s2 difference10=1f,0.2.s2 difference11=28,0.2.s2 difference12=31,0.2.s2 difference20=3a,0.2.s2 difference21=43,0.2.s2 difference22=4c,0.2.s2
+local 0043610C isEqual=1c,1.0.r2 newFlags=3f,0.7.r1 differenceX=0,0.4.s2 differenceY=b,0.3.s2 differenceZ=14,0.3.s3 scaleX=21,0.4.s2 fromOneX=21,0.6.s3 fromOneY=2e,0.2.s3 fromOneZ=37,0.2.s3
+local 0043627C scaleX=8,0.2.s2 scaleY=8,0.2.s3 minScale=10,1.0.s0 scaleZ=15,0.5.r0
+local 00436384 room=0,0.0.s4
+local 004363B4 scaledNormal=b1c offset=b28 normalX=0,0.17.s0 normalZ=0,0.18.s2 normalY=0,0.19.s1
+local 00436444 attribute=b8
+local 004364B0 corners=ba8 corner=b48 halfSize=b3c negativeSize=b2c negativeHalfSize=b103c negativeZ=7a,0.3.s8 negativeY=0,0.23.s1 maxX=6a,1.0.s0 minX=4e,0.6.s2 prevMaxX=66,0.0.s1 minY=4e,0.11.s1 cornerY=5b,0.1.s2 prevMaxY=6b,0.0.s1 maxY=6b,0.2.s0 minZ=65,1.0.s2 cornerZ=60,0.2.s1 maxZ=71,0.0.s1 otherZ=71,0.2.s0 centerX=7a,0.5.s0 centerY=7a,0.5.s1 centerZ=7a,0.5.s2 worldMaxZ=7a,0.10.s2 worldMinX=7a,0.11.s6 worldMinY=7a,0.12.s7 worldMaxX=7a,0.13.s0 worldMaxY=7a,0.14.s1 negativeZ=0,0.22.s2
+local 00436700 vector=0,0.2.r0
+local 0043672C vector=0,0.2.r0
+local 00436758 extraName=b20 notFound=0,0.3.r8 isFound=25,0.0.r0
+local 00437414 heightA=0,0.3.G2 heightB=0,0.3.G3
+local 00437438 roomFloor=8,0.5.r0 standFloor=1d,0.0.r0 castActor=31,0.1000.r0
+local 00437560 actorId=0,0.5.r6 shapeTable=0,0.6.r9 actorRoom=18,0.0.r3 castActor=8e,1.0.r0
+local 004377EC kind=0,0.2.r0
+local 00437874 offset=b20 offsetX=0,0.9.s1 offsetZ=0,0.10.s0 isOutside=13,1.0.r0
+local 004378FC maxs=b10 clampedLevel=0,0.3.s0 max0=0,0.4.r1 max1=a,0.2.s0 max2=a,0.2.s1 max3=a,0.2.s2
+local 00437950 difference=0,0.3.s0
+local 00437A78 seHandle=b1080
+local 00437E0C closeButton=0,0.39.r0 contents=31,0.2.r0 callbackFunction=38,0.11.r2 callbackOffset=38,0.11.r3
+local 00463C68 request=b60 thread=0,0.23.r0 index=20,0.6.r1 count=20,0.7.r0
+local 00438B94 timer=f,0.3.r0
+local 00438E0C isDone=0,0.2.r5
+local 00438C78 index=0,0.16.r5 balloonSlot=13,0.1.r0 iconSlot=35,0.1.r0 buttonSlot=20,0.1.r0
+local 00439040 buttons=5,0.9.r3 next=5,0.10.r1 nextPosition=25,0.1.r1 nextIcon=25,0.2.r0
+local 0043A24C index=0,0.17.r5 icon=64,0.0.r0 shownIcon=6d,0.0.r6 button=18,0.0.r0 shownButton=21,0.0.r6 balloon=83,0.0.r0 shownBalloon=8c,0.0.r6
+local 0043A4C4 isTouched=0,0.0.r1 index=0,0.3.r5 newTimer=0,0.4.r9 otherButton=38,0.0.r3 stateName=70,0.3.r0 isMoved=a7,0.6.r0 moveButtons=a7,0.7.F0 nearestSq=b1,0.1.s2 nearest=b1,0.2.r5 playerX=b1,0.5.s0 playerZ=b1,0.6.s1 button=bc,0.0.r1 scroll=e8,0.3.r1 distanceX=c5,0.3.s3 distanceZ=c5,0.4.s4 distanceSq=c5,0.6.s3 oldButton=df,0.0.r12 pressed=e8,0.7.r0 nearestButton=f7,0.0.r0 mapPosition=c5,0.1.r1
+local 0043939C isTouched=0,0.0.r8 index=0,0.2.r6 newTimer=0,0.5.r10 button=74,0.0.r0 otherButton=c6,0.0.r2 selectedButton=96,0.1.r0 canceledButton=e6,0.0.r0 trig=a7,0.8.r2 isReady=13b,0.2.r0 next=141,0.1.r0 oldButton=158,0.0.r12 scroll=161,0.2.r1 pressed=161,0.8.r2 nextButton=180,0.0.r0 shownButton=193,0.0.r0 nextRepeatTimer=11d,0.0.r0 stateName=3c,0.3.r0
+local 00439A70 balloonSlot=0,0.6.r0
+local 00439AA8 isDone=0,0.2.r1 button=b,0.0.r0 activeButton=14,0.0.r0 icon=35,0.0.r0 activeIcon=3e,0.0.r0 balloon=51,0.0.r0
+local 00439D84 icon=1b,0.0.r0 button=9,0.0.r0 balloon=2d,0.0.r0
+local 00439E74 buttons=b70 buttonBuffer=b64 index=f,0.5.r0 count=f,0.2.r3 hasIcons=16,0.3.r0 end=1d,0.5.r6 mapIcon=2f,0.0.r1 button=44,0.0.r2 newButton=4f,0.2.r7 mapX=4a,0.1.s1 mapZ=4f,0.0.s2 paneX=4f,0.1.s0 paneY=60,0.4.s0 roundedX=4f,0.10.r0 roundedY=6d,1.0.r0 balloonButton=85,0.1.r2 icon=3a,0.0.r2 newIcon=97,0.1.r0 balloon=97,0.0.r2 shownButton=ab,0.1.r0 sorted=ba,0.4.r3 sortedEnd=ba,0.6.r12 sortedIcon=c3,0.2.r5
+local 0043A908 balloon=11d,0.1.r0 button=12c,0.1.r0 icon=13c,0.1.r0 newBalloon=120,1.0.r1 newButton=12f,1.0.r1 newIcon=13f,1.0.r6 index=18c,0.6.r3 count=18c,0.8.r1 backButton=19d,0.1.r0 okButton=1aa,0.4.r0 cancelButton=1ba,0.4.r0
+local 0043B5CC timer=0,0.1.r1
+local 0043B640 message=b28 label=ba0 text=b74 length=82,0.12.r5 string=82,0.15.r0
+local 0043BA8C newLayout=0,0.22.r0
+local 0043BD0C lastLayout=1d,0.5.r0 isVisible=1d,0.7.r2
+local 0043C520 collectWindow=0,0.9.r0 collectBounding=14,0.6.r0 itemWindow=24,0.6.r0 itemBounding=33,0.6.r0
+local 0043D660 isReady=d,1.0.r0
+local 00441934 newLayout=0,0.25.r0 layout=1e,1.0.r5 textPane=22,0.54.r5
+local 004422E4 pressed=10,0.9.r0 continueButton=0,0.2.r0 decidedButton=1d,0.7.r4
+local 00442420 pressed=10,0.10.r0 button=1e,0.7.r0 decidedButton=3b,0.1.r4 endButton=0,0.1.r0
+local 00442818 pressed=f,0.9.r0 cancelButton=0,0.1.r0 decidedButton=1c,0.7.r4
+local 004425FC message=b40 text=b90 label=32,0.0.r3 buttonSlot=2f,0.1.r0 button=32,0.1.r5 length=42,0.12.k-68 string=42,0.16.r0 okButton=0,0.12.r4 cancelButton=19,0.3.r4
+local 00442948 message=b28
+local 004440F0 track=e,1.1.r0
+local 004441E8 rect=b50 message=b38 text=bf0 length=17,0.37.r0 string=55,0.4.r0 shadowLength=6c,0.0.r0 shadowString=73,0.4.r0 arrowX=73,0.25.s16 arrowR=73,0.26.r0 arrowShadowR=96,0.5.r0 arrowL=a4,0.5.r0 arrowShadowL=b3,0.5.r0
+local 004445BC name=b28 textBox=0,0.97.r5 shadowTextBox=6d,0.8.r5
+local 0044482C timer=0,0.3.r1
+local 00444888 rect=b30 nextTimer=6,1.0.r0 nextIndex=14,0.5.r0 height=2e,0.20.s0 text=14,0.3.r4 writer=2e,0.0.r6
+local 00444A68 timer=f,0.3.r0
+local 00444B6C isDone=0,0.2.r2
+local 00444C88 message=b68 emptyText=b58 rect=b40 label=b98 nextIndex=0,0.5.r0 jobLabel=1c,0.23.r0 hasJob=1c,0.35.r0 height=7c,1.0.s0 space=99,0.5.s2 nameLabel=a5,0.13.r0 hasName=a5,0.24.r0 length=a5,0.26.r4 letters=c1,0.12.r0 currentText=7d,0.17.r2 shownTextBox=99,0.4.F0
+local 0044508C nextIndex=0,0.4.r0
+local 00445118 nextCredit=0,0.4.r1 timer=d,1.0.r0
+local 00445250 timer=0,0.3.r1
+local 004458B4 isOtherWorld=a,0.1.r0 touchPosition=5d,0.3.r0 touchX=5d,0.4.r1 touchY=5d,0.4.r2 isReady=5d,0.13.r0 isPinTaken=7f,0.1.r0 isTouchable=90,1.0.r0 focusY=18,0.1.s17 targetX=a3,0.8.s0 roundedX=b4,0.1.r0 targetY=bd,0.5.s0 roundedY=ca,0.1.r0 tappedY=a3,0.5.s5 windowFocusMgr=a3,0.0.r0
+local 00446828 record=b20 isLight=b,1.0.r6 noColor=1c,0.0.r7 pin=1f,1.1.r0 y=22,0.5.r1 shownPin=2c,1.1.r1 color=36,0.0.r1
+local 00446D0C isDone=0,0.2.r1 scopeState=15,0.1.r2 kinStaState=20,0.1.r2 switchState=2b,0.1.r2
+local 00446DEC pane=0,0.5.r1 isItemMenuOpen=f,0.2.r0
+local 00446EAC mapPath=b51c otherMapPath=b410 worldPath=b304 otherWorldPath=b1f8 devicePath=b1304 otherDevicePath=b11f8 loadArgs=b128 otherDevice=10c,0.25.r0 isLight=0,0.36.r5 length=94,0.2.r5 bufferSize=b2,0.0.r0 buffer=8e,0.0.r7 pathString=67,0.13.r6 otherPathString=129,0.0.r2 lightPath=7b,0.0.r1 isLightMap=88,0.0.F0 lightPathString=b528
+local 00447390 place=64,0.0.r1 isFading=84,0.2.r0 isFadingNow=c9,0.1.r0 pin=93,1.1.r1
+local 004490C4 pins=0,0.1.r4 end=0,0.3.r5
+local 004490FC hasPane=0,0.10.r1 pin=19,1.1.r0 shownPin=21,1.1.r0 pinState=24,0.2.r0 pinExit=29,0.0.r2 pinEvents=3d,0.0.r2 prevState=3d,0.1.r1 stateName=4b,0.3.r0 newState=55,0.0.r2 pinEnter=55,0.1.r0
+local 00449680 hasPane=0,0.11.r1 arrow=1a,0.0.r1 pin=2d,1.1.r0 shownPin=35,1.1.r0 pinState=38,0.2.r0 pinExit=3d,0.0.r3 pinEvents=51,0.0.r2 prevState=51,0.1.r1 stateName=5f,0.3.r0 newState=69,0.0.r0 pinEnter=69,0.1.r2
+local 00449A00 arePinsGone=0,0.1.r5 pin=6,1.1.r2 shownPin=f,1.1.r2 isScopeMoving=24,0.1.r0
+local 0044A108 hasPane=a,0.6.r1
+local 0044A198 isPinHeld=0,0.4.r0
+local 0044A2D8 nearest=0,0.0.s0 pin=5,1.1.r4 pinPosition=11,0.0.r4 pinX=11,0.1.s2 pinY=11,0.1.s3 offsetX=11,0.2.s4 offsetY=11,0.3.s1 distance=11,0.6.s5
+local 0044AA80 hasPane=0,0.4.r1
+local 0044AAE8 hasPane=26,0.3.r1 arrow=36,0.0.r0 pin=50,1.1.r0 shownPin=58,1.1.r0 pinState=5b,0.0.r2
+local 0044DB70 position=b18
+local 0044DC2C position=b20
+local 0044DCC4 height=0,0.14.s0
+local 0044E168 targetY=14,0.3.s0
+local 0044F2BC textPane=b,0.0.r3 isShown=10,1.0.r5 wasShown=12,0.0.r9
+local 0044F34C textPane=24,0.5.r0
+local 00455728 timer=f,0.3.r0
+local 00455818 touchFlags=13,0.1.r0 newFlags=1f,0.1.r1
+local 004558BC mode=f,0.2.r3 colorAnim=f,0.4.r0 inMode=45,0.4.r0 paneX=29,0.2.r0 paneY=29,0.2.r1
+local 00455BA8 hasPane=0,0.2.r1 outMode=21,0.4.r0 paneY=11,0.2.r1
+local 00455CC0 panePosition=4,0.2.r2 paneX=4,0.3.r1 paneY=4,0.3.r2 fadeX=79,0.2.s1 fadeY=79,0.3.s0 edgeX=80,1.1.s1 edgeY=85,1.1.s3 opacity=8d,0.0.s0 alpha=99,0.9.r1 touchFlags=b2,1.0.r0 newFlags=b2,1.1.r1
+local 0045613C hasPane=0,0.2.r1
+local 004561AC hasPane=0,0.13.r1
+local 00456218 hasPane=0,0.13.r1
+local 00456354 hasPane=0,0.2.r1
+local 004563D0 roundedX=0,0.3.r2 paneX=c,0.2.s0 roundedY=c,0.3.r1
+local 00456468 touchArea=0,0.218.r0
+local 0051A988 pinSlot=4,0.1.r0 freeSlot=15,0.1.r0
+local 0043B4F0 name=b20
+local 0043DA74 position=b10
+local 0044278C okButton=0,0.2.r4 cancelButton=f,0.4.r4
+local 00442A5C continueButton=0,0.2.r4 endButton=f,0.4.r4
+local 00442AE8 continueButton=0,0.2.r4 endButton=f,0.3.r4
+local 00442BFC okButton=0,0.2.r4 cancelButton=f,0.3.r4

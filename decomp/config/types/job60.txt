@@ -1,0 +1,185 @@
+class C_006DB258 EnemyHagureHead
+class C_006EDCD0 EnemyPawn
+class C_006DB510 EnemySalamander
+class S_0037BD10 EnemyHitSlide
+class C_006E8FA4 EnemySalamanderJointCallback
+class C_006F4950 EnemySalamanderDelegate
+class C_006E9434 ShadowLinkStateDash
+same S_002A90E8 EnemyHagureBoss
+same S_004FE5CC ActorParam
+same S_002B4914 EnemySalamander
+same S_002B4914_ ContactInfo
+same S_002B49A0 ContactInfo
+same S_002B5DB8 EnemyShadowLink
+same S_002B5DB8_ ContactInfo
+enum Actor/Enemy/EnemyPawnMode s32 { cEnemyPawnMode_Chase = 0, cEnemyPawnMode_Return = 1, cEnemyPawnMode_Stroll = 2, cEnemyPawnMode_ChooseTarget = 3 }
+size EnemyHitSlide 30
+size EnemySalamanderJointCallback 20
+size EnemySalamanderDelegate 10
+file F_002A6B90 Actor/Boss/EnemyHagureBossMove
+file C_006DB258 Actor/Boss/EnemyHagureHead
+file F_002A9934 Actor/Enemy/EnemyJellyGiiboDie
+file C_006DB428 Actor/Enemy/EnemyLightGhini
+file C_006EDCD0 Actor/Enemy/EnemyPawn
+file F_002B04FC Actor/Enemy/EnemyReactionHammerShockGravity
+file C_006DB510 Actor/Enemy/EnemySalamander
+file F_002B35AC Actor/Enemy/EnemySalamanderWalk
+file F_002B38C4 Actor/Enemy/EnemySalamanderStates1
+file F_002B3D34 Actor/Enemy/EnemySalamanderStates2
+file C_006E8FA4 Actor/Enemy/EnemySalamanderJointCallback
+file C_006E9434 Actor/Enemy/ShadowLinkStateDash
+file F_002B5608 Actor/Enemy/EnemyShadowLinkTurnToCamera
+file F_002B5DB8 Actor/Enemy/EnemyShadowLinkSweepContact
+note 002A87FC The rest of the boss's constructor, which the tools take for a function of its own.
+note EnemyHagureHead The head of Stalblind, which flies on its own after the boss has thrown it. It breathes fire and comes back when the boss is beaten.
+note EnemyHagureHead.mStep In cState_Move 1 once it has flown out of view, in cState_Return once it is above the boss.
+note EnemyHagureHead.mMoveAngle Out of view the phase of the drifting along x.
+note EnemyHagureHead.mCurveAngle Out of view the phase of the drifting along z; in cState_Return the angle by which it still flies past the boss.
+note 002A9934 Dies because its nucleus has died.
+note EnemyPawn Chases the player near the place where it was put, and strolls around there otherwise.
+note EnemyPawn.mKind 1 has twice the life and hits twice as hard.
+note EnemySalamander Walks around burning and leaves fire behind. A gust of wind or a rod of ice puts it out; then it flees until it catches fire again.
+note EnemyHitSlide Pushes an enemy away from a hit that starts no reaction; its speed changes evenly until the end.
+note EnemySalamanderJointCallback Bends the body into the turn: the hip first, then the two joints of the tail.
+note 0037BDC8 Returns whether it is over.
+note EnemySalamander.mFireTimer Until it drops the next flame.
+note EnemySalamander.mHitCounter Counts the hits since it was put out: after five it catches fire.
+note EnemySalamander.mFlameAnim Moves the texture of the flames; its speed follows how much the salamander burns.
+note EnemySalamander.mIsTurning It has walked into something and waits until it has turned.
+note EnemySalamander.mWobbleFrames After a hit that did nothing to it.
+note 002B3834 Turns around if the point lies ahead.
+note 002B4914 Turns by a quarter away from a wall that it has walked into.
+note ShadowLinkStateDash Dashes at the player with the Pegasus Boots, as Link does: runs on the spot, races off, bounces back from walls.
+note 002B5DB8 Remembers whether cracked ice or a pillar of sand lies ahead.
+note 004FA890 Moving doesn't stop at surfaces with these collision codes; what flies does this.
+note 003B3554 It dashes in one of eight directions, the one nearest to the player.
+note 003B3228 Grows while it is in the air, as if it came toward the camera.
+note 004F7640 Asked by EnemyPawn, which then falls only where there is no ground around it.
+note ShadowLinkState.mActionFrames Until the next action; for ShadowLinkStateDash how long it still runs.
+field EnemyHagureHead 8E0 f32 mSpeed
+field EnemyHagureHead 8E4 f32 mAlpha
+field EnemyHagureHead 8E8 f32 mHoverHeight
+field EnemyHagureHead 8EC s32 mMoveAngle
+field EnemyHagureHead 8F0 s32 mCurveAngle
+field EnemyHagureHead 8F4 Timer unk8F4
+field EnemyHagureHead 900 Timer mFireTimer
+field EnemyHagureHead 90C u8 mStep
+field EnemyHagureHead 90D bool mBreathesFire
+field EnemyPawn 8E0 sead::Vector3f mTargetPosition
+field EnemyPawn 8EC EnemyPawnMode mMode
+field EnemyPawn 8F0 u8 mKind
+field EnemyBase 89D bool mFallChecksAround
+field EnemyHitSlide 0 EnemyBase* mEnemy
+field EnemyHitSlide 4 Timer mTimer
+field EnemyHitSlide 10 Timer mTurnTimer
+field EnemyHitSlide 1C s32 mStartAngle
+field EnemyHitSlide 20 sead::Vector3f mEndVelocity
+field EnemyHitSlide 2C bool mTurnsToPlayer
+field EnemySalamanderJointCallback 4 EnemySalamander* mOwner
+field EnemySalamanderJointCallback 8 s32 mHipJoint
+field EnemySalamanderJointCallback C s32 mTail1Joint
+field EnemySalamanderJointCallback 10 s32 mTail2Joint
+field EnemySalamanderJointCallback 14 s32 mHipAngle
+field EnemySalamanderJointCallback 18 s32 mTail1Angle
+field EnemySalamanderJointCallback 1C s32 mTail2Angle
+field EnemySalamanderDelegate 4 EnemySalamander* mOwner
+field EnemySalamanderDelegate 8 s32 mFunction[2]
+field EnemySalamander 8BC EnemyHitSlide mHitSlide
+field EnemySalamander 910 ActorHeap mAnimHeap
+field EnemySalamander 914 EnemySalamanderJointCallback mJointCallback
+field EnemySalamander 934 Timer mStateTimer
+field EnemySalamander 940 Timer mFireTimer
+field EnemySalamander 94C Timer mHitCounter
+field EnemySalamander 958 Animator* mFlameAnim
+field EnemySalamander 95C s32 mMoveAngle
+field EnemySalamander 980 s32 mWobbleFrames
+field EnemySalamander 984 bool mIsTurning
+field EnemySalamander 985 bool mIsBurning
+field EnemySalamander 986 bool mDiesNext
+field EnemySalamander 987 bool mHasWalked
+field EnemySalamander 988 bool mIsFocused
+field EnemySalamander 989 bool mIsAppealing
+field ShadowLinkStateDash 90 f32 mWallHitHeight
+field ShadowLinkState 62 bool mCanChangeWeapon
+field ShadowLinkState 63 bool mCanChangeState
+field ShadowLinkState 60 s16 mActionFrames
+field ShadowLinkModel 14 ActorModel* mModel
+field ShadowLinkModel 18 ActorModel* unk18
+field ShadowLinkModel 1C Animator* mUpperAnimator
+field ShadowLinkModel 20 Animator* mLowerAnimator
+field EnemyShadowLink 8C0 ShadowLinkModel mLinkModel
+field EnemyShadowLink 93C ShadowLinkStateMgr* mStateMgr
+field EnemyShadowLink A1C s32 unkA1C
+field EnemyShadowLink A20 s32 mTargetAngle
+field EnemyShadowLink 9DC sead::Vector3f mIceAheadPosition
+field EnemyShadowLink B14 s32 mWallActorId
+field EnemyShadowLink B37 bool mIsIceAhead
+field EnemyShadowLink B3B bool mIsSandPillarAhead
+slot EnemySalamanderJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot ShadowLinkState D8 void start()
+slot ShadowLinkState DC void init()
+slot ShadowLinkState E0 void end()
+slot ShadowLinkState E4 void update()
+slot ShadowLinkState EC void execute()
+slot ShadowLinkState F0 void postExecute()
+slot ShadowLinkState F4 s32 preExecute()
+slot ShadowLinkState FC void playWaitAnim()
+slot ShadowLinkState 100 void playMoveAnim()
+func 002A94DC EnemyHagureHead::EnemyHagureHead(ActorParam* param)
+func 002A90E8 EnemyHagureBoss* EnemyHagureHead::getBoss()
+func 006068A0 void createEnemyHagureHead(ActorParam* param)
+func 004FE5CC EnemyPawn::EnemyPawn(ActorParam* param)
+func 0060B038 void createEnemyPawn(ActorParam* param)
+func 004F7640 bool isInIceDungeon()
+func 002B04F4 EnemyReaction* EnemyBase::setHammerShockGravity(f32 gravity)
+func 002B04FC void EnemyReaction::setHammerShockGravity(f32 gravity)
+func 0037BD10 void EnemyHitSlide::start(s32 frames, f32 speed, f32 endSpeed)
+func 0037BDC8 bool EnemyHitSlide::update()
+func 002B4BA0 EnemySalamander::EnemySalamander(ActorParam* param)
+func 0060692C void createEnemySalamander(ActorParam* param)
+func 002B3834 void EnemySalamander::turnAwayFrom(f32 x, f32 y, f32 z)
+func 002B3C88 void EnemySalamander::updateWobble()
+func 002B4914 void EnemySalamander::onCollide(ContactInfo* contact)
+func 002B49A0 bool EnemySalamander::filterPush(ContactInfo* contact)
+func 003B3AF0 ShadowLinkStateDash::ShadowLinkStateDash(EnemyShadowLink* owner)
+func 002B55C8 void EnemyShadowLink::turnTo(s32 angle)
+func 002B5608 void EnemyShadowLink::turnToCamera()
+func 002B614C bool EnemyShadowLink::isWallAhead(f32 distance)
+func 002B5DB8 bool EnemyShadowLink::onSweepContact(ContactInfo* contact)
+func 003B147C bool ShadowLinkState::returnToWait(s8 state, s32 isForced)
+func 004FA114 void EnemyBase::enableCodes5And6()
+func 004FA890 void EnemyBase::disableCodes5And6()
+template 0066277C StateMachine<EnemySalamander>::changeTo(s32 state)
+var 0070A9AC s32 sEnemyHagureHeadDriftStepX
+var 0070A9B0 s32 sEnemyHagureHeadDriftStepZ
+var 0070A9B4 s32 sEnemyHagureHeadSpinStep
+var 0070A9C0 s32 sEnemyHagureHeadFirePitch
+var 0073D34C EnemyParam sEnemyHagureHeadParam
+var 00743E80 EnemyParam sEnemyPawnParam
+var 00746460 EnemyParam sEnemySalamanderParam
+local 004FE11C target=b38 toTarget=b2c accel=66,0.1.s17 speedMax=66,0.2.s18 targetAngle=b1,1.0.r0 turnSpeed=fd,0.7.r0 speed=fd,0.30.s1 newMode=59,0.0.r0
+local 004FE5CC pawnKind=21,0.20.r0
+local 002B4914 steepness=0,0.5.G0 normalAngle=c,0.1.r0 angleDiff=c,0.6.r0
+local 002B3834 position=b1c toPosition=b50 forward=b3c
+local 002B3C88 scale=c,0.20.s0 wobbleAngle=c,0.7.r1
+local 0037BD10 direction=b20
+local 0037BDC8 turnRate=66,1.0.s0 playerAngle=1f,1.0.r0 framesLeft=7c,0.0.r0 velocity=73,0.1.r0
+local 002B614C query=b60 end=b34 start=b28 offset=b1c isHit=0,0.51.r0
+local 002A8BF8 target=b28 newSpeed=7a,1.0.s0 diffX=5a,0.4.s0 diffZ=5a,0.6.s1 slowedSpeed=66,0.4.s0
+local 002A8EFC param=b2d8
+local 002A9170 drift=b38
+local 002A8F9C mouthMatrix=b58 mouthPosition=b28 mouthJoint=2d,0.8.r0
+local 002B3D34 moveAngle=b,0.1.r0 walkFrames=2e,0.7.r0 startDegrees=6,0.0.r0
+local 002B35AC param=b2e0 walkFrames=19,0.10.r0
+local 002B3E70 awayFromPlayer=b38 awayAngle=2c,0.12.r5
+local 002B41D4 kindOffset=0,0.2.F0 kindRange=0,0.2.F1
+local 002B4350 hitAngle=24,0.2.r0 weakerReaction=99,0.3.r0
+local 002B4634 isActive=9,0.1.r0 isSwordHit=83,0.6.r0 isHammerHit=93,0.6.r0
+local 002B4A5C frame=6,0.1.s16
+local 002B4B00 frame=f,0.2.s16
+local 002B4BA0 request=b98 tail1Joint=96,0.51.r0 tail2Joint=d8,0.5.r0 hipJoint=ed,0.5.r0 prevHeap=6a,1.0.r10
+local 003B3360 velocity=b30 forward=b24
+local 003B3554 toPlayer=b18 playerAngle=21,1.0.r0
+local 003B3768 velocity=b30 bounce=b24
+local 003B3228 noMove=b20 scale=0,0.20.s16
+local 002B5DB8 tile=2b,1.2.r1 sameTile=34,1.2.r1

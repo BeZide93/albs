@@ -1,0 +1,18 @@
+field sead::FileHandle 18 u8 mStreamBuffer[0x1C]
+field sead::CtrDevice 14 u8 mPadReaderBuffer[0x40]
+field sead::CtrDevice 54 u8 mTouchPanelReaderBuffer[0x10]
+field sead::CtrDevice 64 u8 mAccelerometerReaderBuffer[0x58]
+field sead::FaderTaskBase F8 sead::TaskDelegateSlot mNextCreatedSlot
+func 003CD3DC nn::gr::TextureUnit::TextureUnit()
+func 0049790C sead::PrimitiveBufferCtr::PrimitiveBufferCtr()
+field sead::RomAudioArchiveBase 19C sead::Heap* mHeap
+field sead::RomAudioArchiveBase 1A0 void* mInfoBlock
+field sead::RomAudioArchiveBase 1A4 void* mStringBlock
+field sead::RomAudioArchiveBase 1A8 bool mLoadsStrings
+field sead::MemoryLoadedAudioArchiveBase 19C sead::Heap* mHeap
+field sead::MemoryLoadedAudioArchiveBase 1A0 void* mInfoBlock
+field sead::MemoryLoadedAudioArchiveBase 1A4 void* mStringBlock
+field sead::MemoryLoadedAudioArchiveBase 1A8 bool mLoadsStrings
+func 00410E38 void nw::snd::FileSoundArchive::close()
+field sead::GameFramework 28 u8 mDisplayState
+func 00104914 void nngxStartLcdDisplay()

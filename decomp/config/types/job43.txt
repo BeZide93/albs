@@ -1,0 +1,287 @@
+class C_006DD810 PlayerStateTalk
+class C_006F471C AreaEventTalkSoundDelegate
+class C_006F4710 AreaEventTalkActorDelegate
+class C_006F76A0 AreaEventTalkEndDelegate
+class C_006F4E18 AreaEventTalkEpilogueBranchDelegate
+class C_006F4BC0 AreaEventTalkEpilogueEventDelegate
+class C_006F4728 AreaFirstSaveEventDelegate
+class C_006DDE40 RequestedCamera
+class S_C_006D2468_E24 CameraControllerBuffer
+same S_002DDB94 PlayerStateTalk
+same S_002DDEE8 PlayerStateTalk
+same S_001E6680_ RailWalker
+same S_001E6680__0 Rail
+same S_001E6680__0_28_0 RailPoint
+same S_001E7798 AreaFirstSave
+same S_001E8350 CameraStack
+same S_001E8BE4 CameraStack
+same S_001E804C____ CameraParam
+same S_001E8348 CameraParam
+same S_002E1904 RequestedCamera
+enum Actor/Player/RailWalkAnim u8 { cRailWalkAnim_Walk = 0, cRailWalkAnim_Dash = 1, cRailWalkAnim_BySpeed = 2 }
+enum Actor/Npc/NpcMapleKind u8 { cNpcMapleKind_Normal = 0, cNpcMapleKind_Appear = 1, cNpcMapleKind_Pot = 2, cNpcMapleKind_Sage = 10 }
+size CameraControllerBuffer 2D0
+file C_006DD810 Actor/Player/PlayerStateTalk
+file F_001E686C Field/RailWalker
+file NpcMaple Actor/Npc/NpcMaple
+file MojDiary Actor/Object/MojDiary
+file F_001E6D98 Event/AreaEventTalkStates
+file AreaEventTalk Event/AreaEventTalk
+file AreaEventTalkEpilogue Event/AreaEventTalkEpilogue
+file F_001E775C Event/AreaFirstSaveStates
+file AreaFirstSave Event/AreaFirstSave
+file CameraStack Camera/CameraStack
+file F_001E804C Camera/CameraStackPush
+file F_001E85D8 Camera/CameraStackRemove
+file F_001E8A70 Camera/CameraStackToggleWallMode
+file F_001E8B28 Camera/CameraStackResetFollowRate
+file F_001E8BE4 Camera/CameraStackSetTowerCamera
+file F_001E8C34 Camera/CameraStackSetVsGanon
+file F_001E8C4C Camera/CameraStackStartRoomScroll
+file TagTowerCamera Camera/TagTowerCamera
+file TagCameraVsGanon Camera/TagCameraVsGanon
+note PlayerStateTalk What the player does while a talk runs: turns to the partner, plays the animations of the flowchart and walks along its rails (states 0x91 to 0x97).
+note PlayerStateTalk.mPutsItemAway The player sheathes the sword and stands idle; off while a flowchart moves the player with the item in the hand.
+note PlayerStateTalk.mReturnState Where to go when the animations or the rail are over; -1 to stay.
+note PlayerStateTalk.mRailAnimStep Animations on top of the walk: -1 for none, 0 starts the first, 1 while it plays, 2 with the second one.
+note 002DD4B0 Some animations come with a face.
+note 002DD8F8 Without a partner in the talk the head goes back, unless something else asked the player to look at it.
+note RailWalker Walks an actor along a rail: turns it smoothly toward the next point and moves it forward.
+note RailWalker.mSkipsUnseen Jumps to the next point if neither the way there nor the actor is on the screen.
+note RailWalker.mSkipsRandomly Goes on by up to three points at once.
+note 001E5FC4 Returns 0 on the way, 1 near the point, 2 at the point, 3 near the last point, 4 at the end of the rail.
+note 001E6778 The last argument is mSkipsUnseen.
+note 001E66D8 The arguments of a point are for the way that starts there.
+note NpcMaple Maple, the witch who carries the player on her broom: in her first event she flies past, comes back and leaves again; as a sage she stands in the Sacred Realm.
+note NpcMaple.mDoneAction The last action of her event that is over; the flowchart waits for it.
+note NpcMaple.mBob How far she moves up or down in this frame while she floats on the broom.
+note 004DB4E0 At first she is put on the line through the rail's two ends, 25.4 m from the last one.
+note PlayerStateMgr.mIsDashWanted The flowchart asked for the animation Dash: the next walk along a rail is a run.
+note MojDiary A diary that opens while the player reads it. It is only there once the save file has a certain flag.
+note 001E6D98 The constructor of the handle of an actor, for arrays.
+note AreaEventTalk Starts a talk when the player walks into its area, once its first flag is on and as long as its second one is off.
+note AreaEventTalk.mSoundDelegate Made, but given to nobody.
+note 001E6EC8 The actors that the area is linked to go on moving during its talk.
+note 001E6F44 With 0 as its first argument the talk comes only once: flag 1 is set and the area goes.
+note AreaEventTalkEpilogue The player puts the Master Sword back into its pedestal while the camera moves along a rail; then the end of the epilogue is shown and the play record follows.
+note AreaEventTalkEpilogue.mSavedSwordLevel The epilogue has its own sword and tunic and no shield; the destructor brings back what the player really has.
+note AreaEventTalkEpilogue.mIsWithNpcs The second of the two stages, where everybody turns to the camera at the end.
+note 00394234 Before they look at the camera: their heads turn slower, and what they hold is hidden.
+note AreaFirstSave Starts the talk about saving once its first flag is on and the player is about to walk through its area; it is over with the first save.
+note 001E7798 Event 0 of the flowchart walks the player to the target and is over when it is reached.
+note 001E78AC One step from where the player is toward the middle of the area.
+note RequestedCamera The camera that somebody asked for with a CameraRequest: looks at a target from the angles and the distance of its parameters.
+note CameraControllerBuffer Room for a camera of any kind on the camera stack.
+note RequestedCamera.mBaseDistance Added to the distance of the parameters if they are only a change to the camera before.
+note CameraStack The cameras that are asked for at the same time: the player's at the bottom, requested ones on top of it. The last one is shown; each remembers the view from before it.
+note CameraStack.mViews The view that was shown before each requested camera.
+note CameraStack.mIsBattleStart In the battles against shadow Links the first camera that goes is blended into the player's over 65 frames.
+note 001E8350 Moves the camera on top if it is a requested one.
+note TagTowerCamera While its flags allow, the player's camera turns around this place, the middle of a tower.
+note TagCameraVsGanon The camera of the final battle: the player's camera takes this place into account.
+note 00541190 One of the two sets of numbers for the camera around a tower (angle, distance, heights, turn rate, radii), or 0 while the flags don't allow it.
+field PlayerStateTalk 70 RailWalker* mRailWalker
+field PlayerStateTalk 74 s32 mTargetId
+field PlayerStateTalk 78 s32 mLookFrames
+field PlayerStateTalk 7C sead::Vector3f mLookPosition
+field PlayerStateTalk 88 bool mIsTalkEnded
+field PlayerStateTalk 89 bool mIsAfterGetDemo
+field PlayerStateTalk 8A bool mIsFirstAnim
+field PlayerStateTalk 8B bool mPutsItemAway
+field PlayerStateTalk 8C PlayerAnimId mAnim
+field PlayerStateTalk 8E PlayerAnimId mNextAnim
+field PlayerStateTalk 90 s16 mReturnState
+field PlayerStateTalk 94 f32 mSpeed
+field PlayerStateTalk 98 RailWalkAnim mRailWalkAnim
+field PlayerStateTalk 9C s32 mRailAnimStep
+field PlayerStateTalk A0 f32 mGivenSpeed
+field PlayerStateTalk A4 f32 mRailHeight
+field PlayerStateTalk A8 bool mFollowsRailHeight
+field RailWalker 26 bool mSkipsUnseen
+field NpcMaple 99C sead::Vector3f mFlyTarget
+field NpcMaple 9A8 s32 mBobAngle
+field NpcMaple 9AC f32 mBob
+field NpcMaple 9B0 f32 mFlyHeight
+field NpcMaple 9B4 s32 mSavedMaxHeadYaw
+field NpcMaple 9BA u16 mFlyFrames
+field NpcMaple 9BC NpcMapleKind mKind
+field NpcMaple 9BD s8 mDoneAction
+field NpcMaple 9BE bool mHasFlownThrough
+field NpcMaple 9BF bool mIsStartPlaced
+field PlayerStateMgr CC bool mIsDashWanted
+field MojDiary 7AC ModelResource* mModelResource
+field MojDiary 7B0 ActorModel* mModel
+field MojDiary 7B4 Animator* mAnimator
+field AreaEventTalkSoundDelegate 4 AreaEventTalk* mOwner
+field AreaEventTalkSoundDelegate 8 s32 mFunction[2]
+field AreaEventTalkActorDelegate 4 AreaEventTalk* mOwner
+field AreaEventTalkActorDelegate 8 s32 mFunction[2]
+field AreaEventTalkEndDelegate 4 AreaEventTalk* mOwner
+field AreaEventTalkEndDelegate 8 s32 mFunction[2]
+field AreaEventTalk 7AC CollisionShape* mShape
+field AreaEventTalk 7B0 AreaEventTalkSoundDelegate mSoundDelegate
+field AreaEventTalk 7C0 AreaEventTalkActorDelegate mActorDelegate
+field AreaEventTalk 7D0 AreaEventTalkEndDelegate mEndDelegate
+field AreaEventTalk 7E0 TalkEvent mAreaTalkEvent
+field AreaEventTalk AC4 ActorTalker mAreaTalker
+field AreaEventTalk AEC bool mIsTalkWanted
+field AreaEventTalkEpilogueBranchDelegate 4 AreaEventTalkEpilogue* mOwner
+field AreaEventTalkEpilogueBranchDelegate 8 s32 mFunction[2]
+field AreaEventTalkEpilogueEventDelegate 4 AreaEventTalkEpilogue* mOwner
+field AreaEventTalkEpilogueEventDelegate 8 s32 mFunction[2]
+field AreaEventTalkEpilogue AF0 AreaEventTalkEpilogueBranchDelegate mBranchDelegate
+field AreaEventTalkEpilogue B00 AreaEventTalkEpilogueEventDelegate mEventDelegate
+field AreaEventTalkEpilogue B10 CameraRequest mCameraRequest
+field AreaEventTalkEpilogue B18 sead::Vector3f mCameraStart
+field AreaEventTalkEpilogue B24 sead::Vector3f mCameraEnd
+field AreaEventTalkEpilogue B30 sead::Vector3f mCameraTarget
+field AreaEventTalkEpilogue B3C u8 mSwordStep
+field AreaEventTalkEpilogue B40 s32 mSwordPlacementId
+field AreaEventTalkEpilogue B44 s32 mSavedSwordLevel
+field AreaEventTalkEpilogue B48 s32 mSavedShieldLevel
+field AreaEventTalkEpilogue B4C s32 mSavedClothesLevel
+field AreaEventTalkEpilogue B50 Timer mCameraTimer
+field AreaEventTalkEpilogue B5C Timer mSwordTimer
+field AreaEventTalkEpilogue B68 Timer mWaitTimer
+field AreaEventTalkEpilogue B74 Timer unkB74
+field AreaEventTalkEpilogue B80 ColorFade mFade
+field AreaEventTalkEpilogue BB8 bool mHasCameraStarted
+field AreaEventTalkEpilogue BB9 bool mIsPlayRecordWanted
+field AreaEventTalkEpilogue BBA bool mIsWithNpcs
+field MenuMgr 128 C_006F3D5C* mEpilogue
+field ColorFade 10 u16 mInFrames
+field ColorFade 12 u16 mHoldFrames
+field ColorFade 14 u16 mOutFrames
+field ColorFade 16 bool mIsPaused
+field ColorFade 18 f32 mInRate
+field ColorFade 1C f32 mOutRate
+field ColorFade 20 sead::Color4f mColor
+field AreaFirstSaveEventDelegate 4 AreaFirstSave* mOwner
+field AreaFirstSaveEventDelegate 8 s32 mFunction[2]
+field AreaFirstSave 7AC CollisionShape* mShape
+field AreaFirstSave 7B0 TalkEvent mAreaTalkEvent
+field AreaFirstSave A94 ActorTalker mAreaTalker
+field AreaFirstSave ABC AreaFirstSaveEventDelegate mEventDelegate
+field AreaFirstSave ACC sead::Vector3f mWalkTarget
+field AreaFirstSave AD8 s32 mWalkAngle
+field AreaFirstSave ADC bool mIsPlayerWalking
+field AreaFirstSave ADD bool mIsTalkWanted
+field RequestedCamera 20 sead::Vector3f mTarget
+field RequestedCamera 2C CameraParam mParam
+field RequestedCamera 58 f32 mBaseDistance
+field RequestedCamera 5C f32 mBaseLevelDistance
+field CameraStack 14 CameraControllerBuffer mControllerBuffer[5]
+field CameraStack E24 CameraControllerBuffer* mControllers
+field CameraStack E38 CameraView mViewBuffer[4]
+field CameraStack EA8 CameraView* mViews
+field CameraStack EAC s32 mViewNumMax
+field CameraStack EB0 s32 mFirstView
+field CameraStack EB4 s32 mViewNum
+field CameraStack EB8 StereoCameraParam mStereoParamBuffer[4]
+field CameraStack EE8 StereoCameraParam* mStereoParams
+field CameraStack EEC s32 mStereoParamNumMax
+field CameraStack EF0 s32 mFirstStereoParam
+field CameraStack EF4 s32 mStereoParamNum
+field CameraStack EF8 bool mIsBattleStart
+field CameraStack EFC s32 mBlendFrames
+field CameraStack F00 sead::Vector3f mBlendAt
+field TagCameraVsGanon 40C s16 mIndex
+field TagCameraVsGanon 40E bool mKeepsWallView
+func 002DE8E4 PlayerStateTalk::PlayerStateTalk(PlayerStateArg* arg)
+func 002DD4B0 void PlayerStateTalk::playAnim(PlayerAnimId anim)
+func 002DD8F8 void PlayerStateTalk::updateLookAt()
+func 002DDBA0 void PlayerStateTalk::updateIdle()
+func 002DDCE0 void PlayerStateTalk::playRailAnim(f32 speed)
+func 002DDB94 void PlayerStateTalk::endTalk()
+func 002DDEE8 void PlayerStateTalk::startRailAnims(PlayerAnimId anim, PlayerAnimId nextAnim)
+func 004EBA34 void SoundMgr::playSheatheSE()
+func 001E64E4 void RailWalker::skipUnseen(sead::Vector3f* position, s32* angle, s32 point, Rail* rail)
+func 001E6680 bool RailWalker::getPointPosition(sead::Vector3f* outPosition)
+func 001E66D8 s32 RailWalker::getPrevPointArg(s32 index)
+func 001E6720 bool RailWalker::getStartPosition(sead::Vector3f* outPosition)
+func 001E686C void RailWalker::initialize(sead::Vector3f* position)
+func 004DC1D8 NpcMaple::NpcMaple(ActorParam* param)
+func 004D9618 MojDiary::MojDiary(ActorParam* param)
+func 001E6D98 static void constructActorHandle(s32* handle)
+func 001E70EC AreaEventTalk::AreaEventTalk(ActorParam* param)
+func 001E6EC8 bool AreaEventTalk::isLinkedActor(ActorBase* actor)
+func 001E6F44 void AreaEventTalk::onAreaTalkEnd()
+func 001E7000 s32 AreaEventTalk::applySoundArg()
+func 0039433C AreaEventTalkEpilogue::AreaEventTalkEpilogue(ActorParam* param)
+func 00393850 bool AreaEventTalkEpilogue::updateSwordReplace()
+func 00393BE0 bool AreaEventTalkEpilogue::handleEvent(s32 event)
+func 00393BF8 bool AreaEventTalkEpilogue::handleEventAlone(s32 event)
+func 00393D7C bool AreaEventTalkEpilogue::handleEventWithNpcs(s32 event)
+func 00394234 static void AreaEventTalkEpilogue::prepareNpcs()
+func 00249920 void ObjGtEvSwordB::startScaleUp(s32 frames)
+func 002904E4 void PlayerMgr::clearHeldItem()
+func 002924D0 void PlayerMgr::startSwordReplace(bool holdsSword)
+func 002924D8 bool PlayerStateMgr::startSwordReplace(bool holdsSword)
+func 00518F90 void MenuMgr::showEpilogue()
+func 0058DB88 bool MenuMgr::isEpilogueOver()
+func 001E7B4C AreaFirstSave::AreaFirstSave(ActorParam* param)
+func 001E7798 bool AreaFirstSave::handleEvent(s32 event)
+func 001E78AC void AreaFirstSave::calcWalkTarget()
+func 00292010 bool PlayerMgr::startWalkToTarget(sead::Vector3f* target, s32 angle)
+func 00292018 bool PlayerStateMgr::startWalkToTarget(sead::Vector3f* target, s32 angle)
+func 0053FA48 bool PlayerMgr::hasReachedTarget()
+func 0053FA50 bool PlayerStateMgr::hasReachedTarget()
+func 00290248 bool PlayerStateMgr::walkOnRail(u8 rail, u8 isReversed, f32 speed)
+func 001E804C bool CameraStack::push(CameraRequest* request, CameraView* view, sead::Vector3f* target, f32 distance, f32 addDistance, CameraParam* param, StereoCameraParam* stereoParam, f32* levelDistance, s32 addAngleX)
+func 001E8348 void MainCamera::updateTopMove(sead::Vector3f* target, CameraParam* param)
+func 001E8350 bool CameraStack::updateTopMove(sead::Vector3f* target, CameraParam* param)
+func 001E8660 bool CameraStack::remove(bool* outWasTop, CameraRequest* request)
+func 001E89AC void CameraStack::clear()
+func 001E8BE4 void CameraStack::setTowerCamera(TagTowerCamera* towerCamera)
+func 002E1904 void RequestedCamera::updateMove(sead::Vector3f* target, CameraParam* param)
+func 002E1A5C RequestedCamera::RequestedCamera(s32* id, sead::Vector3f* target, CameraParam* param, f32 distance, f32 addDistance, f32* levelDistance, s32 addAngleX)
+func 00530780 bool CameraStack::getPrevView(CameraView* outView, StereoCameraParam* outStereoParam)
+func 0053084C f32 CameraStack::getDistance()
+func 00541190 s32 TagTowerCamera::getParam()
+func 0068A4B4 bool chasePosition(sead::Vector3f* position, sead::Vector3f* target, f32 step)
+var 00775FC4 NpcModelInfo sNpcMapleModelInfo
+var 00775F9C NpcParam sNpcMapleParam
+var 00775FD4 sead::Vector3f sNpcMapleHidePosition
+local 001E5FC4 currentPoint=0,0.1.r6 result=0,0.4.r10 step=0,0.5.s16 pointIndex=e,0.4.r0 targetAngle=1a,0.14.r0 turnFactor=3f,0.10.s0 offsetX=4c,0.4.s0 offsetZ=4c,0.6.s1 prevAngle=59,0.17.r0 angleDiff=59,0.23.r0 sinCos=75,0.6.r0 sinCos2=75,0.19.r0 goesBack=92,0.1.r8 deltaX=ab,0.6.s4 deltaY=ab,0.8.s0 deltaZ=ab,0.8.s1 distance=ab,0.11.s3 inverseDistance=e6,0.0.s2 pointStep=bb,0.0.r0 pointX=bb,0.1.r1 pointY=bb,0.1.r2 pointZ=bb,0.1.r3 oldPoint=d1,0.0.r2 nextPoint=d5,0.0.r1 endPoint=d5,0.1.r0 returnPoint=10e,0.0.r1 newPoint=118,0.0.r0 lowestTurn=128,1.0.r5 nextOffsetX=12a,0.0.s0 nextOffsetZ=12a,0.1.s1 walkFrames=12a,0.9.r1 targetPoint=17,0.0.r9 nextRailPoint=123,1.0.r0
+local 001E64E4 nextPosition=b70 sum=b64 direction=b58 prevPosition=b4c middle=b40 temp=b34 isNextHidden=20,0.33.r4 isPrevHidden=20,0.38.r5 isMiddleHidden=20,0.43.r8 isWalkerHidden=20,0.48.r0 prevRailPoint=1b,1.0.r0
+local 001E6680 railPoint=b,0.0.r0
+local 001E6720 firstPoint=b,0.0.r0
+local 002DD4B0 blendFrames=0,0.1.r5
+local 002DD5B0 vector=b30 dropsCarried=17,1.0.r6 anim=6f,0.0.r1 givenSpeed=ad,0.1.G0
+local 002DD8F8 lookAt=b40 direction=b34 targetAngle=67,0.2.r0 directionX=1f,0.5.s2 directionZ=1f,0.6.s3 lookAtX=70,0.1.s0 isSameTarget=7e,1.0.r0
+local 002DDBA0 idleAnim=16,0.1.r4
+local 002DDCE0 dashAnimSpeed=33,0.18.s16 walkAnimSpeed=6d,1.0.s16
+local 002DDEFC info=b40 nextState=1a0,0.0.r1 walkResult=1f1,0.8.r5 height=1fc,0.2.r0 oldHeight=1fc,0.3.s0
+local 004DB210 nextState=22,1.1.r1 flyFrames=5a,0.2.r0
+local 004DB3EC timer=10,0.3.r0
+local 004DB4E0 firstPoint=19,1.0.r6 lastPoint=20,1.0.r7 startX=26,0.25.s0 startZ=26,0.26.s2 offsetX=5d,0.12.s0 offsetZ=5d,0.14.s1 bobAngle=6f,0.11.r1 sinCos=6f,0.17.r0 bob=6f,0.24.s0
+local 00634D48 waitFrames=e,1.0.r0
+local 004D93F8 request=b68 entries=b5c
+local 004D9480 request=b70 entries=b64
+local 004D9508 timer=11,0.3.r0
+local 004D9618 request=b80 entries=b74
+local 001E6E60 talkOption=b10
+local 001E6F84 timer=10,0.3.r1
+local 00249920 request=b80 entries=b74
+local 00393850 waitFrames=54,1.0.r2 waitRate=54,1.1.s0
+local 003939F8 taskClassId=b58 cameraParam=b4c fader=3d,0.4.r5 sword=2c,0.10.r0
+local 00393BF8 isOver=52,0.0.r0 newTime=44,1.0.r0
+local 00393D7C isOver=11c,0.1.r0 hasRails=58,0.3.r0 railPoint=67,0.6.r0 rail=66,0.0.r1 npc=cf,0.4.r0
+local 00394234 actor=f,0.0.r5 subModel=2a,0.0.r0
+local 0039433C hasRails=8d,0.3.r0 firstPoint=9c,0.1.r2 points=a5,0.8.r3 secondPoint=b1,1.0.r1 rail=98,1.1.r1
+local 001E7798 isDone=c,0.5.r0
+local 001E78AC direction=b28 angle=14,1.0.r0 directionX=0,0.12.s1 directionZ=0,0.11.s2
+local 001E7A2C talkOption=b10
+local 001E7AA0 timer=12,0.4.r1
+local 001E804C id=b18 isPushed=c,1.0.r0 viewIndex=e,0.3.r0 keptView=14,0.2.r0 stereoParamIndex=29,0.4.r0 keptStereoParam=30,0.2.r0 controllerIndex=38,0.3.r0
+local 001E81A8 id=b18 controllerIndex=a,0.3.r0
+local 001E8270 index=0,0.5.r4 controller=a,0.3.r5 requestedCamera=28,0.0.r0
+local 001E8350 index=4,0.1.r4 controller=10,0.3.r5 requestedCamera=2e,0.0.r0
+local 001E8448 index=0,0.4.r4 controller=22,0.0.r5 playerCamera=23,0.0.r0
+local 001E8508 index=0,0.5.r4 controller=b,0.3.r5 playerCamera=25,0.0.r0
+local 001E85D8 index=0,0.2.r4 controller=5,0.3.r0
+local 001E8620 index=0,0.2.r4 controller=5,0.3.r0
+local 001E8660 index=cd,0.0.r6 controller=21,0.3.r0 controllerIndex=32,0.2.r4 nextControllerIndex=3e,0.2.r3 toController=3e,0.3.r0 fromController=44,0.0.r1 topIndex=5e,0.3.r0 viewIndex=68,0.5.r0 stereoParamIndex=78,1.0.r1 nextStereoParamIndex=84,0.2.r6 toStereoParam=84,0.3.r4 fromStereoParam=8a,0.0.r3 nextViewIndex=a6,0.2.r4 toViewIndex=a6,0.3.r2 fromViewIndex=ac,0.0.r1 fromView=af,0.3.r2 toView=af,0.4.r1
+local 001E89AC topIndex=18,0.4.r0
+local 001E8A78 index=0,0.2.r4 controller=20,0.0.r5 playerCamera=21,0.0.r0
+local 001E8BE4 index=0,0.3.r4 controller=6,0.3.r0

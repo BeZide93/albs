@@ -1,0 +1,612 @@
+class 006E13B8 EnemyHagureShield
+class 006E14A0 EnemyLikeLikeStateBase
+class 006E1588 EnemyRupeeLikeStateBase
+class C_006F552C MaterialHookBase
+class C_006E18E0 MojCandleBase
+class 006E1EC0 MojFloorBreakBase
+class 006E25B8 MojSwitchTileBase
+class C_006F4A94 MojFloorBreakDelegate
+class C_006F4AAC MojSwitchSunlightDelegate
+class C_006F4AB8 MojWindowSunlightDelegate
+class C_006F4AC4 ObjFlatLightArrowDelegate
+class C_006F7750 MojHeartDelegate
+class S_0038789C MaterialHookArg
+class S_006A103C DropRentalItemParam
+class C_006E372C MassBlockColorBase
+class S_0035A070 MassBlockColorUnit
+class C_006F7A94 TextMenu
+class C_006F69A4 TextMenuPage
+class C_006F5488 TextMenuListPage
+class C_006F546C TextMenuItem
+class C_006F6CD0 TextMenuDrawer
+same S_00330018 MaterialHookArg
+same S_00330018_0 CommandWriter
+same S_0038789C_0 CommandWriter
+same S_003319E4 ActorParam
+same S_0033711C ActorParam
+same S_003382D4 ActorParam
+same S_00338B24 ActorParam
+same S_0033B298 ActorParam
+same S_00338098 ContactInfo
+same S_00333F40 ContactInfo
+same S_0033924C ContactInfo
+same S_003392E4 ContactInfo
+same S_0033D35C ContactInfo
+same S_00336564 MojSagesPlaceStep
+same S_0033664C MojSagesPlaceStep
+same S_003368E8 MojSagesPlaceStep
+same S_0038789C_4 H3dMaterialState
+same S_004BD9E0 sead::Matrix34f
+same S_004BD1C8 ActorBase
+same S_C_006F69A4_20 TextMenu
+same S_004A0988 TextMenuPage
+same S_00688830 TextMenuItem
+same S_C_006F69A4_20_2C sead::Viewport
+same S_0048D7B8 TextMenuDrawer
+same S_0048D7DC TextMenuDrawer
+same S_C_006F69A4_34 TextMenuDrawer
+same S_0058077C sead::ListNode
+same S_0058077C_ sead::ListImpl
+same S_0049F634 sead::ListImpl
+same S_0049F634_ sead::ListNode
+same S_00495CF4 sead::Vector3f
+same S_00495CF4_ sead::Vector2f
+same S_00495F0C sead::Vector3f
+enum Actor/Object/MojHeartState u8 { cMojHeartState_Hidden = 0, cMojHeartState_Fall = 1, cMojHeartState_Land = 2, cMojHeartState_Wait = 3, cMojHeartState_Rise = 4 }
+enum Actor/Object/MassBlockColorState u8 { cMassBlockColorState_Up = 0, cMassBlockColorState_Sink = 1, cMassBlockColorState_Down = 2, cMassBlockColorState_Rise = 3 }
+size MaterialHookArg 8
+size MojFloorBreakDelegate 10
+size MojSwitchSunlightDelegate 10
+size MojWindowSunlightDelegate 10
+size ObjFlatLightArrowDelegate 10
+size MojHeartDelegate 10
+size DropRentalItemParam 20
+size MassBlockColorUnit 18
+size TextMenuPage 84
+file F_0032D554 Actor/Boss/EnemyBlackShueyesStates
+file F_0032ECE0 Math/LineXZCrossing
+file C_006E12D0 Actor/Enemy/EnemyGraveyardPoe
+file C_006E13B8 Actor/Enemy/EnemyHagureShield
+file C_006E14A0 Actor/Enemy/EnemyLikeLikeStateBase
+file C_006E1588 Actor/Enemy/EnemyRupeeLikeStateBase
+file C_006F552C Gfx/MaterialHookBase
+file C_006E16DC Menu/PauseMenu
+file MassBlockColorRed Actor/Object/MassBlockColorRed
+file MassYukaByunGanon Actor/Object/MassYukaByunGanon
+file C_006E18A0 Gfx/FadeBlendDrawable
+file C_006E18C0 Gfx/FadeDepthDrawable
+file C_006E18E0 Actor/Object/MojCandleBase
+file MojCandleWallWind Actor/Object/MojCandleWallWind
+file MojCaveZoraPillar Actor/Object/MojCaveZoraPillar
+file F_003314F8 Actor/Object/MojCaveZoraSpringFade
+file NpcZoraQueenSmall Actor/Npc/NpcZoraQueenSmall
+file MojCaveZoraSpring Actor/Object/MojCaveZoraSpring
+file MojDoorHyruleGate Actor/Object/MojDoorHyruleGate
+file F_003320F4 Actor/Object/MojDoorSwitchBaseStates
+file MojDoorSwitchEast Actor/Object/MojDoorSwitchEast
+file MojDoorSwitchWind Actor/Object/MojDoorSwitchWind
+file C_006E1EC0 Actor/Object/MojFloorBreakBase
+file MojFloorBreakDark Actor/Object/MojFloorBreakDark
+file MojFloorBreakHera Actor/Object/MojFloorBreakHera
+file MojHeart Actor/Object/MojHeart
+file MojLiftJumpStandL Actor/Object/MojLiftJumpStandL
+file F_00334DB4 Actor/Object/MojPushPullStates
+file MojSagesPlaceStep Actor/Object/MojSagesPlaceStep
+file MojSignboardStone Actor/Object/MojSignboardStone
+file F_00338094 Actor/Object/MojSwitchSunlightHit
+file MojSwitchSunlight Actor/Object/MojSwitchSunlight
+file C_006E25B8 Actor/Object/MojSwitchTileBase
+file F_00338B78 Actor/Object/MojWindowSunlightUpdate
+file MojWindowSunlight Actor/Object/MojWindowSunlight
+file NpcBlacksmithWife Actor/Npc/NpcBlacksmithWife
+file NpcShopManItemUra Actor/Npc/NpcShopManItemUra
+file ObjBoomerangHypha Actor/Object/ObjBoomerangHypha
+file F_0033AA14 Actor/Object/ObjDropRentalItemChain
+file F_0033ACD4 Actor/Object/ObjDropRentalItemStates
+file ObjDropRentalItem Actor/Object/ObjDropRentalItem
+file ObjFlatLightArrow Actor/Object/ObjFlatLightArrow
+file F_0033DB6C Actor/Object/ObjMoriblinShieldDrop
+file F_0032F46C Actor/Boss/WallRing
+note MaterialHookArg What a hook gets to change a material while its commands are written.
+note MaterialHookBase Is called when a mesh writes its material, and can add commands of its own.
+note TextureHook Replaces one texture of a material.
+note MojCaveZoraSpring The spring of the Zora queen. Its water has three pairs of colors and fades from each to the next as the story goes on.
+note MojCaveZoraSpring.mColorIndex The pair of colors it has, or fades away from.
+note MojCaveZoraSpring.mFadeDuration 0 while no fade runs.
+note EnemyHagureShield The shield that flies off and disappears after 50 frames.
+note EnemyHagureShield.mBaseMatrix The rotation that the angles are added to; always the identity here.
+note MojFloorBreakBase A floor that a hammer, a bomb or the player who hits it from below breaks for good.
+note MojCandleBase A candle on the floor or a wall, with a small body that can be run into.
+note MojFloorBreakBase.mHasBrokenBody Whether another body takes the floor's place when it is broken.
+note EnemyLikeLikeStateBase The states that EnemyLikeLike adds its own to.
+note EnemyRupeeLikeStateBase The same states as those of EnemyLikeLikeStateBase, built a second time for EnemyRupeeLike.
+note EnemyLikeLikeStateBase.mStateAfterEat The state when the player hasn't struggled free in time.
+note EnemyRupeeLikeStateBase.mStateAfterEat The state when the player hasn't struggled free in time.
+note MojHeart A heart container or a piece of heart. It can wait for a flag and then fall down in front of the camera; in the treasure box minigame it only rises.
+note MojHeart.mStateTimer Counts down until it appears, then up while it lies on the ground.
+note MojHeart.mWasPlayerAway It can only be taken when the player hasn't touched it for a frame before.
+note MojHeart.mGetDemoStep 1 when the player has touched it, 2 while the scene of getting it runs.
+note MojHeart.mEventStep 1 when the camera should move to it, 2 while it is there, 3 at the end.
+note 00336920 The parts that are nearer to the camera than the player are drawn after the effects.
+note MojSagesPlaceStep The steps in the place of the sages, with a place for each of the seven.
+note MojSagesPlaceStep.mTurnTimer Counts down after the steps have appeared; then the sages turn to their own angles.
+note MojSagesPlaceStep.mSageAnimators The light of each sage's place.
+note ObjDropRentalItem A rented item that the bird carries away, or that falls to the ground.
+note ObjDropRentalItem.mSecondModel Only for the bow.
+note DropRentalItemParam How the model of an item lies when it is dropped.
+note DropRentalItemParam.mModelIndex The model in PlayerModelResources; 32 for none.
+note ObjFlatLightArrow The arrow of light that flies along the wall in the last fight.
+note ObjFlatLightArrow.mJittersTrace The wall wasn't found, so the next try starts a little beside the last place.
+note ObjFlatLightArrow.mRiseTimer It moves up along the wall until this has run.
+note 005528F0 The point on the ring of walls of the boss's room that lies ahead of the arrow by an angle.
+note MojSignboardStone A stone with writing on its front; in the dark or from behind there is another message.
+note MojSwitchSunlight Lights up when its flag is on. A sword only bounces off it.
+note MojSwitchSunlight.mRecoilTimer A sword counts again when this has run out.
+note MassBlockColorBase Colored blocks that sink into the floor and rise again when their flag changes.
+note MassBlockColorBase.mIsInverted Up while the flag is off instead of on.
+note MassBlockColorBase.mIsLiftingPlayer The player stands on a block that rises and is carried along.
+note MassBlockColorBase.mMoveFrames How far down the blocks are, from 0 to 15.
+note MojWindowSunlight A closed window that lets in sunlight for good once it is broken by a bomb, fire or a shock wave.
+note MojWindowSunlight.mLightsFloorBelow The light also falls on the floor below, which has a switch for it.
+note 00338DD0 0 shows the closed window, 1 the broken one and 2 the open one.
+note 0033924C Only Ghinis feel the light.
+note FadeBlendDrawable A mesh of a model that fades: this part draws the colors, FadeDepthDrawable the depth before it.
+note TextMenu A plain menu of lines of text, made of pages.
+note TextMenu.mHistory The pages that were shown before the current one.
+note TextMenuPage.mFirstLine The first item that is shown when there are more than fit.
+note TextMenuListPage A page that holds its items itself.
+note TextMenuItem.mIndent How many characters further to the right it stands.
+note 004A09C4 If the page was shown before, everything after it is taken off the history.
+note TextMenuDrawer Draws the backs, the lines and the scroll bar of a TextMenu.
+note 00495CF4 The bar covers the part from start to end, both from 0 to 1.
+note 0011FE98 The player hangs a little below the middle of the body.
+field MaterialHookArg 0 CommandWriter* mWriter
+field MojFloorBreakDelegate 4 MojFloorBreakBase* mOwner
+field MojFloorBreakDelegate 8 s32 mFunction[2]
+field MojSwitchSunlightDelegate 4 MojSwitchSunlight* mOwner
+field MojSwitchSunlightDelegate 8 s32 mFunction[2]
+field MojWindowSunlightDelegate 4 MojWindowSunlight* mOwner
+field MojWindowSunlightDelegate 8 s32 mFunction[2]
+field ObjFlatLightArrowDelegate 4 ObjFlatLightArrow* mOwner
+field ObjFlatLightArrowDelegate 8 s32 mFunction[2]
+field MojHeartDelegate 4 MojHeart* mOwner
+field MojHeartDelegate 8 s32 mFunction[2]
+field MaterialHookArg 4 H3dMaterialState* mState
+field MaterialHookBase 10 sead::ListNode mListNode
+field MaterialHookBase 1C sead::ListImpl* mList
+field MaterialHookBase 38 bool mIsRegistered
+field EnemyLikeLikeStateBase 914 u8 mStateAfterEat
+field EnemyLikeLikeStateBase 915 u8 mStateAfterRun
+field EnemyLikeLikeStateBase 916 bool mIsHoldingPlayer
+field EnemyRupeeLikeStateBase 914 u8 mStateAfterEat
+field EnemyRupeeLikeStateBase 915 u8 mStateAfterRun
+field EnemyRupeeLikeStateBase 916 bool mIsHoldingPlayer
+field EnemyHagureShield 8EC sead::Matrix34f mBaseMatrix
+field EnemyHagureShield 920 s32 mAngleX
+field EnemyHagureShield 924 s32 mAngleZ
+field EnemyHagureShield 928 s32 mAngleSpeedX
+field EnemyHagureShield 92C s32 mAngleSpeedY
+field EnemyHagureShield 930 s32 mAngleSpeedZ
+field EnemyHagureShield 934 Timer mLifeTimer
+field MojCandleBase 40C ActorModel* mModel
+field MojCandleBase 410 CollisionShape* mShape
+field MojCandleBase 414 CollisionBody* mCollisionBody
+field MojCaveZoraPillar 40C ActorModel* mModel
+field MojCaveZoraPillar 410 CollisionBody* mCollisionBody
+field MojCaveZoraSpring 40C ModelResource* mModelResource
+field MojCaveZoraSpring 410 ActorModel* mModel
+field MojCaveZoraSpring 414 Animator* mAnimator
+field MojCaveZoraSpring 418 CollisionBody* mCollisionBody
+field MojCaveZoraSpring 41C s32 mWaterMaterial
+field MojCaveZoraSpring 420 s32 mColorIndex
+field MojCaveZoraSpring 424 s32 mFadeTimer
+field MojCaveZoraSpring 428 s32 mFadeDuration
+field MojFloorBreakBase 40C ActorModel* mModel
+field MojFloorBreakBase 410 CollisionBody* mFloorBody
+field MojFloorBreakBase 414 CollisionBody* mBrokenBody
+field MojFloorBreakBase 418 CollisionShape* mFloorShape
+field MojFloorBreakBase 41C CollisionShape* mHitShape
+field MojFloorBreakBase 420 CollisionShape* mBrokenShape
+field MojFloorBreakBase 424 bool mIsBroken
+field MojFloorBreakBase 425 bool mHasBrokenBody
+field MojFloorBreakBase 428 MojFloorBreakDelegate mHitDelegate
+field MojSignboardStone 788 ActorModel* mModel
+field MojSignboardStone 78C CollisionBody* mCollisionBody
+field MojSignboardStone 790 f32 mInteractHeight
+field MojSignboardStone 794 bool mIsReadFromFront
+field MojSwitchSunlight 40C ActorModel* mModel
+field MojSwitchSunlight 410 Animator* mAnimator
+field MojSwitchSunlight 438 CollisionBody* mCollisionBody
+field MojSwitchSunlight 43C CollisionShape* mShape
+field MojSwitchSunlight 440 s16 mRecoilTimer
+field MojSwitchSunlight 444 MojSwitchSunlightDelegate mHitDelegate
+field MojWindowSunlight 430 ActorModel* mModel
+field MojWindowSunlight 434 Animator* mAnimator
+field MojWindowSunlight 438 CollisionShape* mWindowShape
+field MojWindowSunlight 43C CollisionShape* mLightShape
+field MojWindowSunlight 440 MojWindowSunlightDelegate mHitDelegate
+field MojWindowSunlight 450 MojWindowSunlightDelegate mLightDelegate
+field MojWindowSunlight 460 Collider mLightCollider
+field MojWindowSunlight 4C4 Timer mFadeTimer
+field MojWindowSunlight 4D0 bool mLightsFloorBelow
+field MojHeart 40C CollisionShape* mShape
+field MojHeart 411 bool mIsVisible
+field MojHeart 43C ActorModel* mModel
+field MojHeart 440 CameraEvent* mCameraEvent
+field MojHeart 444 MojHeartDelegate mGetDemoDelegate
+field MojHeart 464 Shadow* mShadow
+field MojHeart 458 Timer mRiseTimer
+field MojHeart 454 f32 mRiseTargetY
+field MojHeart 434 f32 mHalfHeight
+field MojHeart 414 u8 mEventStep
+field MojHeart 412 u8 mGetDemoStep
+field MojHeart 413 bool mWasPlayerAway
+field MojHeart 424 f32 mScaleRate
+field MojHeart 428 sead::Vector3f mScale
+field MojHeart 438 MojHeartState mState
+field MojSagesPlaceStep 438 ModelResource* mModelResource
+field MojSagesPlaceStep 43C CollisionBody* mCollisionBody
+field MojSagesPlaceStep 440 ActorModel* mModel
+field MojSagesPlaceStep 444 Animator* mAnimator
+field MojSagesPlaceStep 448 Animator* mMaterialAnimator
+field MojSagesPlaceStep 44C Animator* mEnergyAnimator
+field MojSagesPlaceStep 450 Animator* mSageAnimators[7]
+field MojSagesPlaceStep 46C s32 mSageIds[7]
+field MojSagesPlaceStep 488 s32 mStairMaterial
+field MojSagesPlaceStep 48C u16 mTurnTimer
+field MojSagesPlaceStep 48E bool mHasPlacedSages
+field MojHeart 410 u8 mStateTimer
+field MojSagesPlaceStep 40C ActorHeap mModelHeap
+field ObjDropRentalItem 410 ActorModel* mSecondModel
+field ObjDropRentalItem 438 Timer mDropTimer
+field ObjDropRentalItem 44C sead::Vector3f mScale
+field ObjDropRentalItem 474 u16 mBounceNum
+field ObjDropRentalItem 470 DropRentalItemParam* mItemParam
+field DropRentalItemParam 0 s32 mItem
+field DropRentalItemParam 4 u8 mModelIndex
+field DropRentalItemParam 8 s32 mAngleX
+field DropRentalItemParam C s32 mAngleY
+field DropRentalItemParam 10 s32 mAngleZ
+field DropRentalItemParam 14 sead::Vector3f mOffset
+field ObjFlatLightArrow 438 Animator* mLineAnimator
+field ObjFlatLightArrow 43C ActorModel* mModel
+field ObjFlatLightArrow 440 WallTracer* mWallTracer
+field ObjFlatLightArrow 444 sead::Vector3f mWallPosition
+field ObjFlatLightArrow 450 sead::Vector3f mPrevWallPosition
+field ObjFlatLightArrow 45C bool mIsOnWall
+field ObjFlatLightArrow 45D bool mIsStarted
+field ObjFlatLightArrow 464 sead::Vector3f mDirection
+field ObjFlatLightArrow 480 CollisionShape* mShape
+field ObjFlatLightArrow 484 Collider mCollider
+field ObjFlatLightArrow 4E8 ObjFlatLightArrowDelegate mHitDelegate
+field ObjFlatLightArrow 4F8 s32 mBossId
+field ObjFlatLightArrow 4FC xlink::HandleELink mLocusEffect
+field ObjFlatLightArrow 504 xlink::HandleELink mGuardEffect
+field ObjFlatLightArrow 50C s32 mSpinAngle
+field ObjFlatLightArrow 510 s32 mSpinSpeed
+field ObjFlatLightArrow 514 bool mIsReflected
+field ObjFlatLightArrow 520 Timer mRiseTimer
+field ObjDropRentalItem 444 f32 mSpeed
+field ObjFlatLightArrow 430 ActorHeap mModelHeap
+field ObjFlatLightArrow 434 ActorHeap mTracerHeap
+field ObjFlatLightArrow 470 bool mJittersTrace
+field ObjFlatLightArrow 51C f32 mBalanceSpeedY
+field MassBlockColorUnit 0 ActorModel* mModel
+field MassBlockColorUnit 4 CollisionShape* mShape
+field MassBlockColorUnit 8 CollisionBody* mCollisionBody
+field MassBlockColorUnit C sead::Vector3f mPosition
+field MassBlockColorBase 61C f32 mHalfHeight
+field MassBlockColorBase 620 f32 mOffsetY
+field MassBlockColorBase 624 f32 mPrevOffsetY
+field MassBlockColorBase 628 f32 mMoveSpeed
+field MassBlockColorBase 62C f32 mRatePerFrame
+field MassBlockColorBase 630 s32 mMoveFrames
+field MassBlockColorBase 634 s32 mColorMaterial
+field MassBlockColorBase 638 MassBlockColorState mState
+field MassBlockColorBase 644 bool mIsInverted
+field MassBlockColorBase 645 bool mIsLiftingPlayer
+field TextMenu 4 sead::ListImpl mPages
+field TextMenu 10 s32 mPageNodeOffset
+field TextMenu 14 sead::ListImpl mHistory
+field TextMenu 20 s32 mHistoryNodeOffset
+field TextMenu 24 TextMenuPage* mCurrentPage
+field TextMenu 28 bool mIsVisible
+field TextMenu 2C sead::Viewport* mViewport
+field TextMenu 1C4 TextMenuDrawer* mDrawer
+field TextMenuPage 10 sead::ListNode mPageNode
+field TextMenuPage 18 sead::ListNode mHistoryNode
+field TextMenuPage 20 TextMenu* mMenu
+field TextMenuPage 24 s32 mId
+field TextMenuPage 28 s32 mSelected
+field TextMenuPage 2C s32 mFirstLine
+field TextMenuPage 34 TextMenuDrawer* mDrawer
+field TextMenuPage 38 sead::FixedSafeString<64> mTitle
+field TextMenuItem 4 s32 mIndex
+field TextMenuItem C s32 mIndent
+field TextMenuItem 10 sead::FixedSafeString<64> mText
+field PauseMenu 10 TextMenu mMenu
+field PauseMenu 1D8 sead::Viewport mViewport
+field NpcBlacksmithWife 98C xlink::HandleELink mNoticeEffect
+field TextMenuListPage 84 sead::ListImpl mItems
+field TextMenuListPage 98 s32 mItemMax
+slot ConstantColorHook 08 void apply(MaterialHookArg* arg)
+slot MaterialHook 08 void apply(MaterialHookArg* arg)
+slot TextureHook 08 void apply(MaterialHookArg* arg, s32 a2, s32* a3)
+slot TextMenu 0C void draw()
+slot TextMenuPage 14 void draw()
+slot TextMenuPage 1C s32 getItemNum()
+slot TextMenuPage 20 TextMenuItem* getItem(s32 index)
+slot TextMenuPage 24 TextMenuItem* getNextItem(TextMenuItem* item)
+slot TextMenuPage 28 s32 getLineNum()
+slot TextMenuItem 08 void getText(sead::BufferedSafeString* out)
+slot TextMenuItem 0C void drawText(TextMenuDrawer* drawer, sead::Vector3f* position)
+slot TextMenuItem 10 void drawBack(TextMenuDrawer* drawer, sead::Vector3f* position, sead::Vector2f* size)
+slot TextMenuDrawer 10 void beginBack(sead::Viewport* viewport)
+slot TextMenuDrawer 14 void endBack()
+slot TextMenuDrawer 18 void drawPageBack(sead::Vector3f* position, sead::Vector2f* size)
+slot TextMenuDrawer 1C void drawTitleBack(sead::Vector3f* position, sead::Vector2f* size)
+slot TextMenuDrawer 20 void drawItemBack(sead::Vector3f* position, sead::Vector2f* size)
+slot TextMenuDrawer 24 void drawScrollBar(sead::Vector3f* position, sead::Vector2f* size, f32 start, f32 end)
+slot TextMenuDrawer 28 void drawRect(sead::Vector3f* position, sead::Vector2f* size, sead::Color4f* topColor, sead::Color4f* bottomColor, s32 a5)
+slot TextMenuDrawer 2C void beginText(sead::Viewport* viewport)
+slot TextMenuDrawer 30 void endText()
+slot TextMenuDrawer 34 void drawTitle(sead::Vector3f* position, sead::SafeString* title)
+slot TextMenuDrawer 38 void drawItemText(sead::Vector3f* position, sead::SafeString* text)
+slot TextMenuDrawer 3C void drawCursor(sead::Vector3f* position)
+slot TextMenuDrawer 40 void drawMoreMark(sead::Vector3f* position)
+slot TextMenuDrawer 44 void drawText(sead::Vector3f* position, sead::SafeString* text, sead::Color4f* color)
+slot TextMenuDrawer 48 f32 getLineHeight()
+slot TextMenuDrawer 4C f32 getCharWidth()
+func 0032F6CC EnemyHagureShield::EnemyHagureShield(ActorParam* param)
+func 006553BC EnemyLikeLikeStateBase::EnemyLikeLikeStateBase(ActorParam* param, bool isRupeeLike, EnemyParam* enemyParam)
+func 00656370 EnemyRupeeLikeStateBase::EnemyRupeeLikeStateBase(ActorParam* param, bool isRupeeLike, EnemyParam* enemyParam)
+func 003319E4 MojCaveZoraSpring::MojCaveZoraSpring(ActorParam* param)
+func 0033711C MojSagesPlaceStep::MojSagesPlaceStep(ActorParam* param)
+func 003382D4 MojSwitchSunlight::MojSwitchSunlight(ActorParam* param)
+func 00338B24 MojSwitchTileBase::MojSwitchTileBase(ActorParam* param)
+func 0033B298 ObjDropRentalItem::ObjDropRentalItem(ActorParam* param)
+func 00608214 void createEnemyBlackShueyes(ActorParam* param)
+func 00608278 void createEnemyHagureShield(ActorParam* param)
+func 006082A0 void createMassBlockColorRed(ActorParam* param)
+func 006083B0 void createMojCaveZoraPillar(ActorParam* param)
+func 006083DC void createMojCaveZoraSpring(ActorParam* param)
+func 006084EC void createMojDoorSwitchEast(ActorParam* param)
+func 00608518 void createMojDoorSwitchWind(ActorParam* param)
+func 006085C4 void createMojHeart(ActorParam* param)
+func 00608658 void createMojSagesPlaceStep(ActorParam* param)
+func 00608680 void createMojSignboardStone(ActorParam* param)
+func 006086AC void createMojSwitchSunlight(ActorParam* param)
+func 006086D8 void createMojWindowSunlight(ActorParam* param)
+func 0060887C void createNpcZoraQueenSmall(ActorParam* param)
+func 006088EC void createObjDropRentalItem(ActorParam* param)
+func 00608918 void createObjFlatLightArrow(ActorParam* param)
+func 006548DC void EnemyLikeLikeStateBase::enterWalk()
+func 006552C0 void EnemyLikeLikeStateBase::executeWalk()
+func 006549BC void EnemyLikeLikeStateBase::enterGoHome()
+func 00654460 void EnemyLikeLikeStateBase::executeGoHome()
+func 00654D50 void EnemyLikeLikeStateBase::enterChasePlayer()
+func 006549D4 void EnemyLikeLikeStateBase::executeChasePlayer()
+func 00654D74 void EnemyLikeLikeStateBase::enterAttackPlayer()
+func 00654B58 void EnemyLikeLikeStateBase::executeAttackPlayer()
+func 00654C98 void EnemyLikeLikeStateBase::enterEatStart()
+func 00654770 void EnemyLikeLikeStateBase::executeEatStart()
+func 00654C3C void EnemyLikeLikeStateBase::exitEatStart(s32 next)
+func 006546F4 void EnemyLikeLikeStateBase::enterEat()
+func 00654F90 void EnemyLikeLikeStateBase::executeEat()
+func 00654550 void EnemyLikeLikeStateBase::exitEat(s32 next)
+func 00654884 void EnemyLikeLikeStateBase::enterSpit()
+func 0065522C void EnemyLikeLikeStateBase::executeSpit()
+func 0065472C void EnemyLikeLikeStateBase::enterRun()
+func 0065516C void EnemyLikeLikeStateBase::executeRun()
+func 00654D04 void EnemyLikeLikeStateBase::enterReaction()
+func 00654944 void EnemyLikeLikeStateBase::executeReaction()
+func 006546A4 void EnemyLikeLikeStateBase::enterDie()
+func 00654F80 void EnemyLikeLikeStateBase::executeDie()
+func 00655890 void EnemyRupeeLikeStateBase::enterWalk()
+func 00656274 void EnemyRupeeLikeStateBase::executeWalk()
+func 00655970 void EnemyRupeeLikeStateBase::enterGoHome()
+func 00655414 void EnemyRupeeLikeStateBase::executeGoHome()
+func 00655D04 void EnemyRupeeLikeStateBase::enterChasePlayer()
+func 00655988 void EnemyRupeeLikeStateBase::executeChasePlayer()
+func 00655D28 void EnemyRupeeLikeStateBase::enterAttackPlayer()
+func 00655B0C void EnemyRupeeLikeStateBase::executeAttackPlayer()
+func 00655C4C void EnemyRupeeLikeStateBase::enterEatStart()
+func 00655724 void EnemyRupeeLikeStateBase::executeEatStart()
+func 00655BF0 void EnemyRupeeLikeStateBase::exitEatStart(s32 next)
+func 006556A8 void EnemyRupeeLikeStateBase::enterEat()
+func 00655F44 void EnemyRupeeLikeStateBase::executeEat()
+func 00655504 void EnemyRupeeLikeStateBase::exitEat(s32 next)
+func 00655838 void EnemyRupeeLikeStateBase::enterSpit()
+func 006561E0 void EnemyRupeeLikeStateBase::executeSpit()
+func 006556E0 void EnemyRupeeLikeStateBase::enterRun()
+func 00656120 void EnemyRupeeLikeStateBase::executeRun()
+func 00655CB8 void EnemyRupeeLikeStateBase::enterReaction()
+func 006558F8 void EnemyRupeeLikeStateBase::executeReaction()
+func 00655658 void EnemyRupeeLikeStateBase::enterDie()
+func 00655F34 void EnemyRupeeLikeStateBase::executeDie()
+func 0065DF0C static void exitState(StateMachine<EnemyLikeLikeStateBase>* machine, s32 next)
+func 0065DF78 static void enterState(StateMachine<EnemyLikeLikeStateBase>* machine)
+func 00660AE4 static void exitState(StateMachine<EnemyRupeeLikeStateBase>* machine, s32 next)
+func 00660B50 static void enterState(StateMachine<EnemyRupeeLikeStateBase>* machine)
+func 006545D8 void EnemyLikeLikeStateBase::exitRun(s32 next)
+func 0065558C void EnemyRupeeLikeStateBase::exitRun(s32 next)
+func 0032F488 void EnemyHagureShield::updateModelMatrix()
+func 00330F70 void MojCandleBase::addCollisionBody(f32 forward)
+func 00331114 void MojCaveZoraPillar::updateCollisionBody()
+func 005646CC void convertColor(sead::Color4u8* out, sead::Color4f* color)
+func 00333F40 bool MojFloorBreakBase::onHit(ContactInfo* contact)
+func 00334010 void MojFloorBreakBase::requestBreak()
+func 00334024 void MojFloorBreakBase::breakFloor()
+func 00337D34 void MojSignboardStone::updateModel()
+func 00338098 bool MojSwitchSunlight::onHit(ContactInfo* contact)
+func 003392E4 bool MojWindowSunlight::onHit(ContactInfo* contact)
+func 0033924C bool MojWindowSunlight::filterLightContact(ContactInfo* contact)
+func 00338DD0 void MojWindowSunlight::showMeshes(s32 state)
+func 003310B8 MojCandleBase::MojCandleBase(ActorParam* param)
+func 003313C4 MojCaveZoraPillar::MojCaveZoraPillar(ActorParam* param)
+func 00334104 MojFloorBreakBase::MojFloorBreakBase(ActorParam* param, bool hasBrokenBody)
+func 00608304 void createMojCandleWallWind(ActorParam* param)
+func 00608544 void createMojFloorBreakDark(ActorParam* param)
+func 00608584 void createMojFloorBreakHera(ActorParam* param)
+func 003314F8 static void MojCaveZoraSpring::startFirstFade()
+func 003315C0 static void MojCaveZoraSpring::startSecondFade()
+func 00334774 void MojHeart::onGetDemoEnd()
+func 00334474 void MojHeart::changeState(MojHeartState state)
+func 0033456C void MojHeart::updateFall()
+func 0033479C void MojHeart::updateModel()
+func 003368AC void MojSagesPlaceStep::enterWait()
+func 00336DB0 void MojSagesPlaceStep::executeWait()
+func 003368E8 void MojSagesPlaceStep::enterAppear()
+func 0033664C void MojSagesPlaceStep::executeAppear()
+func 00336564 void MojSagesPlaceStep::createAnimator(Animator** out, const sead::SafeString& name)
+func 004BF400 static s32 getSageActorId(s32 index)
+func 00334B70 MojHeart::MojHeart(ActorParam* param)
+func 004BD9E0 void placeActorFacing(Actor* actor, sead::Vector3f* target, sead::Matrix34f* matrix)
+func 0058DA04 bool MenuMgr::isWipeClosed()
+func 00336920 void MojSagesPlaceStep::updateDrawOrder()
+func 0033AE94 void ObjDropRentalItem::updateModel()
+func 00361478 ModelData* PlayerMgr::getPlayerObjectModel(s32 index)
+func 0033C524 void ObjFlatLightArrow::moveOnWall()
+func 0033CB1C void ObjFlatLightArrow::createModels()
+func 0033D35C bool ObjFlatLightArrow::filterHit(ContactInfo* contact)
+func 0033CA24 void ObjFlatLightArrow::placeEffect(xlink::HandleELink* effect, f32 degreesAhead)
+func 005527F8 void ObjFlatLightArrow::getWallPoint(sead::Vector3f* outPosition, sead::Vector3f* outNormal, sead::Vector3f* outDirection)
+func 005528F0 void ObjFlatLightArrow::getRingPoint(sead::Vector3f* outPosition, sead::Vector3f* outNormal, sead::Vector3f* outDirection, f32 degreesAhead)
+func 0033D494 ObjFlatLightArrow::ObjFlatLightArrow(ActorParam* param)
+func 00337E5C MojSignboardStone::MojSignboardStone(ActorParam* param)
+func 003AAC44 void SwitchStepBase::initFromFlag()
+func 00359978 void MassBlockColorBase::updateBlocks()
+func 00359D98 void MassBlockColorBase::createUnits()
+func 00359F80 void MassBlockColorBase::setColorRate(f32 rate)
+func 0035A070 MassBlockColorUnit::MassBlockColorUnit()
+func 003306C0 MassBlockColorRed::MassBlockColorRed(ActorParam* param)
+func 00339324 MojWindowSunlight::MojWindowSunlight(ActorParam* param)
+func 00330D98 FadeDepthDrawable::FadeDepthDrawable(ActorModel* model, H3dMesh* mesh)
+func 00494CF8 TextMenuPage::TextMenuPage(s32 id, const sead::SafeString& title)
+func 004A0988 void TextMenu::addPage(TextMenuPage* page)
+func 004A09C4 void TextMenu::setPage(TextMenuPage* page, bool remembersCurrent)
+func 0033A340 NpcZoraQueenSmall::NpcZoraQueenSmall(ActorParam* param)
+func 0011FE98 void makeEatenPlayerMatrix(sead::Matrix34f* out, sead::Matrix34f* bodyMatrix)
+func 00333984 MojDoorSwitchEast::MojDoorSwitchEast(ActorParam* param)
+func 00333C10 MojDoorSwitchWind::MojDoorSwitchWind(ActorParam* param)
+func 0032F46C WallSegment::WallSegment()
+template 0065DDC8 StateMachine<EnemyLikeLikeStateBase>::change(s32 state)
+template 00665A3C StateMachine<MojSagesPlaceStep>::change(s32 state)
+var 0073D5FC EnemyParam sEnemyHagureShieldParam
+var 0070C218 sead::SafeString sSignboardBackMessageLabel
+var 0070C220 sead::SafeString sSignboardDarkMessageLabel
+var 00752668 sead::Color4f sMojCaveZoraSpringFirstColor0
+var 0070A9DC s32 sEnemyHagureShieldAngleSpeedX
+var 0070A9E0 s32 sEnemyHagureShieldAngleSpeedY
+var 0070A9E4 s32 sEnemyHagureShieldAngleSpeedZ
+var 0069D78C s32 sSageAngles[7]
+var 006A103C DropRentalItemParam sDropRentalItemParams[9]
+var 0070F410 s32 sObjDropRentalItemTiltAngle
+var 0070F414 s32 sObjDropRentalItemSecondAngleX
+var 0070F418 s32 sObjDropRentalItemSecondAngleY
+var 0070F41C s32 sObjDropRentalItemSecondAngleZ
+var 00784E90 sead::Vector3f sObjDropRentalItemSecondOffset
+var 0070BD58 f32 sPauseMenuWidth
+var 0070BD5C f32 sPauseMenuHeight
+var 0070BD60 f32 sPauseMenuX
+var 0070BD64 f32 sPauseMenuY
+var 00781D28 NpcParam sNpcZoraQueenSmallParam
+var 0079DBA0 TextMenuDrawer sDefaultTextMenuDrawer
+var 00752678 sead::Color4f sMojCaveZoraSpringFirstColor1
+var 00752688 sead::Color4f sMojCaveZoraSpringSecondColor0
+var 00752698 sead::Color4f sMojCaveZoraSpringSecondColor1
+var 007526A8 sead::Color4f sMojCaveZoraSpringLastColor0
+var 007526B8 sead::Color4f sMojCaveZoraSpringLastColor1
+local 0032D554 hasEnded=15,0.9.r5 explosionTime=15,0.13.F0 explosionDuration=15,0.13.F1 newFlags=25,1.0.r1
+local 0032D634 isGuarded=f,0.0.r0
+local 0032D6FC framesLeft=d,0.7.r0 newScale=17,0.7.s0
+local 0032D874 nextPosition=b28 nearPosition=b1028 positionX=0,0.19.s4 dx=0,0.23.s0 dz=0,0.25.s2 acceleration=20,1.0.s1 topSpeed=68,1.0.s0 hasArrived=31,0.1.r6 random=39,0.5.r0 attackRandom=50,0.4.r0
+local 0032DABC timer=0,0.13.r0
+local 0032ECE0 lines=be0 isCrossed=40,1.0.r0 side=0,0.27.s6 side2=29,0.18.s6
+local 0032F488 matrix=b58 rotation=b34 angleZ=0,0.13.r3
+local 0032F578 timer=11,0.3.r0
+local 00654DDC bodyMatrix=b70 playerMatrix=b40 playerMgr=52,0.1.r5
+local 00655D90 bodyMatrix=b70 playerMatrix=b40 playerMgr=52,0.1.r5
+local 00654F90 playerMgr=2b,0.0.r6 playerMgr2=49,0.0.r5
+local 00655F44 playerMgr=2b,0.0.r6 playerMgr2=49,0.0.r5
+local 0065516C stepRate=0,0.5.s0 animSpeed=0,0.7.s0
+local 00656120 stepRate=0,0.5.s0 animSpeed=0,0.7.s0
+local 0065522C toStart=b18
+local 006561E0 toStart=b18
+local 006552C0 newAngle=a,0.5.r0
+local 00656274 newAngle=a,0.5.r0
+local 00330018 nextBlock=b18 nextBlock2=b1018 nextBlock3=b2018 commandSize=2c,0.4.r6 commandSize2=51,0.5.r6 commandSize3=b,0.5.r6 padded=32,0.5.r0 padded2=57,0.5.r0 padded3=11,0.5.r0 afterCall=32,0.10.r0 afterCall2=57,0.10.r0 afterCall3=11,0.10.r0 nextSizeAddress=45,0.2.r2 nextSizeAddress2=6a,0.2.r2 nextSizeAddress3=24,0.2.r2 firstBlockSize=45,0.3.F0 firstBlockSize2=6a,0.3.F0 firstBlockSize3=24,0.3.F0
+local 003303D4 newPage=0,0.64.r0 page=3a,1.0.r9 itemBuffer=49,0.3.r0 name=5f,0.8.r1 item=6f,1.0.r4 newItem=71,0.0.r0 height=0,0.36.s2 width=0,0.37.s3 left=0,0.38.s0 bottom=0,0.42.s1 items=5f,0.11.r6
+local 004A09C4 isInHistory=a,0.2.r6 historyPage=a,0.3.r0 nextNode=a,0.5.r5 historyEnd=27,0.3.F1
+local 003306C0 stateOffset=45,0.4.r0 materialState=45,0.6.r0 isOn=52,0.5.r0
+local 003308E0 nextBlock=b20 worldRenderer=18,0.2.r0 worldRenderer2=52,0.2.r0 lastStateOffset=39,0.3.r1 stateOffset=39,0.11.r0 blendCommands=5b,0.2.r6 commandSize=5b,0.5.r7 padded=62,0.5.r0 afterCall=62,0.10.r0 nextSizeAddress=75,0.2.r2 firstBlockSize=75,0.3.F0
+local 00330B40 nextBlock=b20 worldRenderer=6c,0.0.r0 stateOffset=1c,0.6.r0 materialState=1c,0.8.r6 stateFlags=1c,0.9.r0 depthCommands=39,0.3.r6 commandSize=39,0.6.r7 padded=41,0.5.r0 afterCall=41,0.10.r0 nextSizeAddress=54,0.2.r2 firstBlockSize=54,0.3.F0
+local 00330D98 commandEnd=10,0.7.r9 nextCommand=67,1.0.r2 isFound=3e,0.0.r9 commandEnd2=48,0.0.r6
+local 00550954 isDrawn=d,1.0.r0
+local 00330F70 position=b3c offset=b30 forwardOffset=b24 ownerId=b18 attribute=b40 halfHeight=0,0.10.s0
+local 00331084 inRange=0,0.2.r5
+local 003310B8 body=0,0.14.r0
+local 00331114 tiltMatrix=b48 direction=b24 isSame=68,1.0.r0 changedFlags=6d,0.1.r0 newFlags=8c,0.3.r0
+local 003313C4 path=b68 pathBuffer=b5c ownerId=b18 body=0,0.23.r0
+local 003314F8 actorMgr=0,0.3.r0 found=0,0.6.r0 actor=d,1.0.r4 spring=1d,0.1000.r0
+local 003315C0 actorMgr=0,0.3.r0 found=0,0.6.r0 actor=d,1.0.r4 spring=1d,0.1000.r0
+local 0033A130 timer=10,0.3.r0 trackFrame=26,0.2.r0 frame=26,0.3.s1 prevFrame=26,0.3.s2 endFrame=26,0.4.s3
+local 004BEAAC isDone=6,1.0.r0
+local 00331688 rate=84,0.2.s16 timer=23,0.2.r2 timer2=7a,0.2.r3 color0=b38 color1=b1038 lastColor0=b2038 lastColor1=b3038
+local 003319E4 packedColor=bd0 rotation=bc4 request=ba0 ownerId=b44 newBody=0,0.26.r0 body=1d,1.0.r1 animator=2e,0.29.r0 isSameRotation=ff,1.0.r0 isSameScale=160,1.0.r1 changedFlags=104,0.1.r0 rotationFlags=13b,0.3.r0 scaleFlags=183,0.7.r1
+local 005646CC red=b,0.9.r2 green=1b,0.7.r3 blue=29,0.5.r12 zero=1b,0.6.s2
+local 003320F4 openSound=b1018 closeSound=b18
+local 0033222C frames=c,0.21.r0
+local 00333984 rotation=b6c turn=b48 ownerId=b24 body=10,0.3.r0 path=bb8
+local 00333C10 rotation=b6c turn=b48 ownerId=b24 body=10,0.3.r0
+local 00334104 newFloorBody=0,0.14.r0 newBrokenBody=12,0.3.r0 floorPosition=19,0.80.r0 hitPosition=19,0.96.r0 brokenPosition=19,0.110.r0 floorY=19,0.78.s0 hitY=19,0.95.s16 brokenY=19,0.108.s0
+local 00334450 isActive=0,0.0.r0
+local 0033456C newScaleRate=2a,0.6.s0 fallSpeed=2a,0.14.s0 groundY=3d,0.2.s1 bounceSpeed=53,0.10.s0 framesLeft=d,0.1.r1
+local 0033479C shapeY=1d,0.5.s0
+local 0033485C cameraParam=b48 target=b1c isStarted=4a,0.1.r0 isRequested=23,0.30.r0
+local 003349D4 inRange=0,0.2.r5
+local 00334A1C framesLeft=42,0.2.r0
+local 00334B70 newEvent=0,0.40.r0
+local 00334DF0 side=b18 direction=0,0.2.r0 position=2c,0.7.r0
+local 00334ECC isTooFar=a,0.0.r1
+local 00336564 request=b78
+local 0033664C joint=30,0.1.r0 actorMgr=d,0.0.r0
+local 00336920 vectors=b48 mesh=24,0.0.r2 isBehind=24,0.1.r1 targetModel=24,0.2.r0 cameraX=0,0.7.s16 cameraY=0,0.8.s17 cameraZ=0,0.9.s18 meshData=1f,0.1.r0 joint=28,0.3.r0 isNearer=3f,1.0.r7 jointMatrix=28,0.5.r0
+local 00336B18 position=b28 timer=13,0.3.r0 trackFrame=84,0.2.r0 currentFrame=8b,0.3.s0
+local 00336DB0 sage=64,1.0.r1 sageActor=26,0.0.r1 found=84,0.3.r0 joint=29,0.4.r0 isAppeared=3b,0.2.r0 sageIndex=66,0.0.F0 sageAnimator=69,0.1.r2 lastFrame=6c,0.4.s0 newTimer=92,0.2.r0 actorMgr=b,0.3.r11 actorMgr2=98,0.1.r6 angle=bf,0.6.r0
+local 0033711C request=b158 createArg=bfc rotation=bc0 path=b90 pathBuffer=b84 position=b44 ownerId=b34 format=c7,1.0.r0 isSame=135,1.0.r0 changedFlags=13a,0.1.r0 newFlags=17f,0.3.r0 prevHeap=34,1.0.r5 sageAnimator=af,0.1.r1 body=b8,0.3.r0
+local 004CF3AC drawable=17,1.1.r3 extraDrawable=26,1.1.r3
+local 00337B18 playerPos=b28 toPlayer=b1c angleDifference=b10 angle=66,0.2.r0 dx=19,0.12.s1 lightMgr=6,0.2.r0
+local 00337D34 position=b28 offset=b1c offsetZ=0,0.44.s2 sinCos=0,0.25.r1
+local 00337E5C query=b70 ownerId=b44 start=b40 end=b34 correction=b28 body=0,0.12.r0
+local 003381DC recoilTimer=0,0.4.r0
+local 003382D4 request=bac ownerId=b38 body=0,0.21.r0 shapeY=19,0.99.s0
+local 003AAC44 mapMgr=0,0.5.r0 isOn=16,0.0.r0 isOn2=a,0.0.r0
+local 00338B7C color=b20 alpha=12,1.0.s16
+local 00338C78 color=b20 i=0,0.11.r4
+local 00338D2C color=b20
+local 00338DD0 window=39,0.5.r0 closed=39,0.15.r0 broken=39,0.25.r0 open=39,0.35.r0 window2=64,0.0.r0 closed2=64,0.10.r0 broken2=64,0.20.r0 open2=64,0.31.r0 window3=13,0.0.r0 closed3=13,0.10.r0 broken3=13,0.20.r0 open3=13,0.30.r0
+local 00339034 effect=b18 user=1e,0.0.r1
+local 0033924C isGhini=1e,1.0.r0
+local 00339324 windowPosition=b1098 lightPosition=b2098 request=b98 ownerId=b3c newAnimator=0,0.69.r0 lightsFloorBelow=1f2,0.0.r0 materialState=a4,0.3.r1
+local 00339B54 effect=b18
+local 0033AA14 vectors=b58 dx=d,0.10.s0 dy=d,0.13.s1 dz=d,0.13.s2 offsetX=45,0.8.s6 offsetY=45,0.14.s3 offsetZ=45,0.14.s4 lengthSquared=45,0.17.s2 minLength=45,0.9.s0 maxLength=45,0.10.s1 stretchRate=6e,0.0.s1 shrinkRate=5e,0.0.s0 groundY=d,0.47.s0
+local 0033ACD8 speed=11,1.0.s0 speedY=11,1.1.s1
+local 0033AD64 length=17,1.0.s0 dx=19,0.5.s1 dy=19,0.6.s2 dz=19,0.7.s0
+local 0033AE10 timer=11,0.3.r0
+local 0033AE94 position=b88 modelPosition=b1088 itemRotation=b78 tiltRotation=b48 angles=68,0.6.r0 angles2=d,0.2.r0 scale=20,0.26.r0 scale2=47,0.22.r0 modelX=20,0.3.s0
+local 0033B070 y=0,0.8.s17
+local 0033B128 framesLeft=a,1.0.r0 newSpeed=b,0.13.s0 sinCos=b,0.21.r1 groundY=b,0.48.G0 speedY=3d,1.0.s0
+local 0033B298 createArg=bac secondCreateArg=b70 itemParam=0,0.49.r2 candidate=31,0.0.r1 secondActorModel=86,0.12.r0 playerMgr=40,0.4.r0
+local 0033BC78 speedX=33,1.0.s0 rotation=1d,0.5.s0 materialState=40,0.4.r2
+local 0033BEDC shotEvent=11,0.13.r5 shotEventId=20,1.0.r0 dot=2d,0.9.s0 isAlive=85,0.1.r0 user=11,0.11.r1
+local 0033C394 effect=b18
+local 0033C524 arg=bf0 directionX=d,0.4.G0 isMovingRight=39,1.0.r9 tracerWork=ce,0.6.r0 prevX=10d,0.0.r1 prevZ=10d,0.1.r2 dx=122,0.3.s1 dz=122,0.5.s0 speedX=ef,0.5.G0 polygon=d8,0.2.r2 bodyPolygon=e6,0.2.r2 tracerPosition=45,0.32.r0 newPosition=113,0.6.r0 axes=45,0.4.r0
+local 0033CA24 matrix=ba8 position=b78 rotation=b68 direction=b38 normal=b2c isMovingRight=11,1.0.r4
+local 0033CB1C createArg=b118 request=bdc loadArg=b80 prevHeap=b,1.0.r9 prevHeap2=c7,1.0.r5 modelData=10,0.20.r0 wallTracer=cc,0.1.r0
+local 0033D074 move=b24 direction=b30 front=b40 back=b50 frontOffset=b60 backOffset=b1060 frontSum=b2024 backSum=b4024 sum=b5024 hasRisen=8,1.1.r0 isSame=4f,1.0.r0 capsule=54,0.79.r0 centerX=54,0.58.s0 centerZ=54,0.62.s2
+local 0033D3A4 isAlive=11,0.3.r0 stateTime=1b,0.2.r0 riseTime=0,0.6.r0
+local 0033D494 attribute=b48 ownerId=b3c found=a4,0.6.r0 boss=a4,0.7.r0 capsule=7a,0.39.r0 capsuleShape=0,0.106.r6 actorMgr=a4,0.3.r0
+local 005527F8 difference=b28 move=b34 normal=b40 angle=0,0.14.r0
+local 005528F0 segment=b5c center=b50 fromCenter=b44 difference=b38 isMovingRight=36,1.0.r7 angle=53,0.2.r1 hitX=53,0.6.s0 hitY=53,0.6.s1 hitZ=53,0.6.s2 boss=22,0.1000.r0 normal2=6f,0.2.r0
+local 00359978 move=b40 ownerId=b34 shapeY=8c,0.3.s0 blockX=aa,0.3.s1 blockY=aa,0.5.s2

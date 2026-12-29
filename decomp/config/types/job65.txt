@@ -1,0 +1,537 @@
+class C_006F4B30 ObjMediumGanonBallDelegate
+class 006DE230 EnemySoldierBase
+class 006E60E4 EnemyShooterStateBase
+class 006E6E08 EnemySoldierJointCallback
+class 006F4B9C EnemyShooterStateBaseDelegate
+class 006F7790 EnemyShooterStateBaseModelDelegate
+class 006DE31C EnemySoldierBomb
+class 006DE404 EnemyStalfosBone
+class 006F49F8 EnemyStalfosBoneDelegate
+class 006DE4EC EnemyWizrobe
+class C_007268D4 EnemyWizrobeType
+class 006DE5D4 EnemyWizrobeFire
+class 006DE888 MassYukaByun
+class S_00301834 MassYukaByunUnit
+class 006F4D64 MassYukaByunUnitDelegate
+class 006DEB1C MassYukaPera
+class S_00301B90 MassYukaPeraUnit
+class 006DF018 InteractDoorBase
+same S_002F5924 EnemyMediumGanon
+same S_0035EA04 ObjMediumGanonBall
+same S_0035EF44 ObjMediumGanonBall
+same S_00360954 ObjMediumGanonBall
+same S_0035EA04_ ContactInfo
+same S_0035EF44_ ContactInfo
+same S_00360954_ ContactInfo
+same S_001AEB78 EnemyShooterStateBase
+same S_002F9100 EnemyShooterStateBase
+same S_00672A28 EnemyShooterStateBase
+same S_00672780 EnemyShooterStateBase
+same S_001AF0AC_ ActorParam
+same S_002F9C74 EnemySoldierBomb
+same S_002F9EB4 EnemySoldierBomb
+same S_002FA060 EnemySoldierBomb
+same S_002FA0EC EnemySoldierBomb
+same S_002FA200 EnemySoldierBomb
+same S_002FA2D8 EnemySoldierBomb
+same S_002FA5E8 EnemySoldierBomb
+same S_002FA684 EnemySoldierBomb
+same S_002FB544 ActorParam
+same S_002FAF84 EnemyStalfosBone
+same S_002FB310 EnemyStalfosBone
+same S_002FB310_ ContactInfo
+same S_002FC4CC ActorParam
+same S_00556B7C PlayerMgr
+same S_002FF4C0 ModelTexture
+same S_002FF5D0 ModelTexture
+same S_002FF5D0_ CommandWriter
+same S_00300E80 MassYukaByunUnit
+same S_0030153C MassYukaByunUnit
+same S_0034C8E4 MassYukaByunUnit
+same S_00301824 MassYukaByunUnit
+same S_0030200C MassYukaPeraUnit
+same S_00301944 ActorParam
+same S_00307CDC MojLoruleBarrier
+same S_00307F2C MojLoruleBarrier
+same S_00307FF8 MojLoruleBarrier
+same S_00308048 MojLoruleBarrier
+same S_00308110 MojLoruleBarrier
+same S_00308198 MojLoruleBarrier
+same S_003081B4 MojLoruleBarrier
+enum Actor/Enemy/EnemySoldierBombWalkKind u8 { cBombSoldierWalk_ToPlayer = 0, cBombSoldierWalk_AwayFromPlayer = 1, cBombSoldierWalk_Home = 2, cBombSoldierWalk_Random = 3, cBombSoldierWalk_None = 4 }
+enum Actor/Object/MassYukaByunState u8 { cMassYukaByunState_Wait = 0, cMassYukaByunState_Rise = 1, cMassYukaByunState_Aim = 2, cMassYukaByunState_Fly = 3, cMassYukaByunState_Broken = 4 }
+enum Actor/Object/MassYukaPeraState u8 { cMassYukaPeraState_Wait = 0, cMassYukaPeraState_Delay = 1, cMassYukaPeraState_Fall = 2, cMassYukaPeraState_Gone = 3 }
+enum Actor/Object/InteractDoorState u8 { cInteractDoorState_Closed = 0, cInteractDoorState_Opening = 1, cInteractDoorState_Closing = 2, cInteractDoorState_EndEvent = 3, cInteractDoorState_Open = 4 }
+enum Actor/Object/MojLoruleBarrierPhase u8 { cMojLoruleBarrierPhase_CameraWanted = 3, cMojLoruleBarrierPhase_CameraMoves = 4, cMojLoruleBarrierPhase_Breaks = 5 }
+size Light 70
+size MassYukaByunUnit CC
+size MassYukaPeraUnit 28
+file ObjMediumGanonBall Actor/Boss/ObjMediumGanonBall
+file C_006DE230 Actor/Enemy/EnemySoldierBase
+file C_006E60E4 Actor/Enemy/EnemyShooterStateBase
+file F_002F97A4 Actor/Enemy/EnemySoldierBase2
+file C_006DE31C Actor/Enemy/EnemySoldierBomb
+file F_002F9C74 Actor/Enemy/EnemySoldierBombThrow
+file C_006DE404 Actor/Enemy/EnemyStalfosBone
+file F_002FAF84 Actor/Enemy/EnemyStalfosBone2
+file F_002FB310 Actor/Enemy/EnemyStalfosBone3
+file C_006DE4EC Actor/Enemy/EnemyWizrobe
+file C_006DE5D4 Actor/Enemy/EnemyWizrobeFire
+file F_002FB980 Actor/Enemy/EnemyWizrobe2
+file C_006DE6BC Camera/CameraFocusEvent
+file F_002FCC34 Event/WaitEventRequest
+file F_002FD074 Event/TriForceBraveGetEventFlow
+file F_002FD11C Event/RoomChangeEventFinish
+file F_002FE72C Gfx/MosaicCaptureShow
+file C_006DE848 Gfx/CommandList
+file F_002FEC08 Gfx/LightFade
+file F_002FF8A4 Gfx/ModelTextureCreate
+file F_002FFFC0 Gfx/ModelTextureInit
+file C_006DE888 Actor/Object/MassYukaByun
+file MassYukaByunHera Actor/Object/MassYukaByunHera
+file MassYukaByunSand Actor/Object/MassYukaByunSand
+file C_006DEB1C Actor/Object/MassYukaPera
+file MassYukaPeraDark Actor/Object/MassYukaPeraDark
+file MassYukaPeraWind Actor/Object/MassYukaPeraWind
+file C_006DEDB0 Minigame/MiniGameRSCrowly
+file F_0030426C Actor/Object/MojDoorHolocaustOpen
+file C_006DF018 Actor/Object/InteractDoorBase
+file MojLoruleBarrier Actor/Object/MojLoruleBarrier
+file MojWallBreakBigL Actor/Object/MojWallBreakBigL
+file MojWallBreakBigM Actor/Object/MojWallBreakBigM
+file MojWallBreakCave Actor/Object/MojWallBreakCave
+file MojWallBreakDark Actor/Object/MojWallBreakDark
+file MojWallBreakO33A Actor/Object/MojWallBreakO33A
+file MojWallBreakO33B Actor/Object/MojWallBreakO33B
+file Talker Actor/Talker
+file TalkEvent Event/TalkEvent
+file NpcBlacksmithUra Actor/Npc/NpcBlacksmithUra
+file NpcMiddleLadyUra Actor/Npc/NpcMiddleLadyUra
+file NpcMilkBarMaster Actor/Npc/NpcMilkBarMaster
+file F_00310A4C Actor/Npc/NpcShopManKinStaStates
+file F_00313128 Actor/Npc/NpcShopManRentalStates
+file NpcThiefGirlMask Actor/Npc/NpcThiefGirlMask
+file NpcZoraAttendant Actor/Npc/NpcZoraAttendant
+note ObjMediumGanonBall The ball of light that Yuga Ganon and the player hit back and forth. mArgs[1] is its place in the boss's mBallIds, mArgs[2] is 1 if two come at once.
+note ObjMediumGanonBall.mRallyNum How often the ball was hit back; it gets faster with it.
+note ObjMediumGanonBall.mCanReflect False once the player has swung before the ball was there; the sword then misses it as soon as mEarlySwingTimer is over.
+note ObjMediumGanonBall.mHitChance In percent, how likely the boss misses the ball once the rally has its full length.
+note ObjMediumGanonBall.mHitsGanon The boss will miss the ball this time.
+note ObjMediumGanonBall.mIsPair Two balls were thrown together.
+note 002F5924 The ball hit a wall: it breaks into five small ones that fly toward the middle of the arena, and the rally is over.
+note 004378FC After how many hits the boss can miss the ball.
+note EnemyShooterStateBase The states that all soldiers have (waiting, walking about, looking around, finding the player, appearing), as the template makes them for EnemyShooter.
+note EnemyShooterStateBase.mLastDirection The direction (0 to 3) in which it last went back to its place, 4 for none.
+note EnemyShooterStateBase.mLookPhase How far the look around has come: 0 to one side, 1 waits, 2 to the other side, 3 waits, 4 back to the front, 5 done.
+note EnemyShooterStateBase.mIsStuck Whether it moved less than half as far as it wanted to.
+note EnemyShooterStateBase.mIsAppearing While it appears it can't be guarded against and doesn't watch for the player.
+note EnemyShooterStateBase.mAttackWaitFrames How long its body doesn't hurt the player yet.
+note EnemyShooterStateBase.mTerritoryRadius How far it goes from where it started. Comes from the second argument of the actor, else 7.
+note 002F8E54 Turns and walks to mTarget; says whether it is there or can't get there.
+note 002F93C8 Chooses the next place, one step away in one of four directions and within the territory: a random free one, else straight ahead or back to where it started.
+note 002F928C 0 the player is in view, 1 not in view, 2 outside the territory.
+note 00672EF0 Another enemy or object in front of it blocks its way.
+note EnemySoldierBomb The soldier that throws bombs: it walks about near the player and grows a new bomb in its hand after each throw.
+note EnemySoldierBomb.mBombTimer How far the next bomb has grown.
+note EnemySoldierBomb.mDropsNoBomb Set when it falls into something; else its bomb stays when it dies.
+note EnemySoldierBomb.mHasTouchedActor Somebody else than the player stood in its way: it turns.
+note EnemyStalfosBone The bone that a Stalfos throws. It hurts the player, or flies off when it is hit.
+note EnemyStalfosBone.mBounceHeight How high it was when it was hit; it gets larger the higher it flies from there.
+note EnemyStalfosBone.mBounceDirection The direction of the last contact, then where it flies when it was hit.
+note EnemyWizrobe The wizards that appear at a random point of their rail, shoot at the player once and disappear again. The children differ only in what they shoot, fire or ice.
+note EnemyWizrobeType What the code compares the type of an EnemyWizrobe with; nothing of its own.
+note EnemyWizrobe.mWaitTimer Counts how often the animation has run.
+note CameraFocusEvent Shows a place away from the player for a while; the camera can follow it while it moves. The player may stand still meanwhile.
+note CameraFocusEvent.mStopsPlayer Whether the player isn't active while this event runs.
+note 002FE72C Shows the step of the mosaic that is done and goes on to the next one.
+note ModelTexture.mFlags 8: the projection has to be made anew, 8000000h: the depth buffer is in video memory, 10000000h: the picture is, 20000000h: it isn't cleared.
+note ModelTexture.mClearColor What the picture is cleared with before each drawing.
+note ModelTexture.mMainModel The model that it was made for; the others are drawn with it.
+note Light.mSource The light of the file that this one is a copy of; it doesn't change.
+note 002FFFC0 Stops the program with a message when a thread can't be started.
+note 00300180 Divides a number of 64 bits by 10, for printing. Returns the quotient and the remainder, which its type doesn't show.
+note 00300720 Divides two numbers of the C library's own format for printing floats.
+note 00300750 Multiplies two numbers of the C library's own format for printing floats.
+note MassYukaByun Floor tiles that rise one after the other, spin and fly at the player.
+note MassYukaPera Floor tiles that fall one after the other when their flag is on.
+note MassYukaByunUnit One of the flying tiles.
+note MassYukaPeraUnit One of the falling tiles.
+note 00549C3C Not a destructor: returns the name of the material animation. So does 00549E80.
+note MassYukaByun.mAnimators One for each look that a tile can have, which its second argument chooses.
+note MassYukaByunUnit.mHasTouched Whether it has hit somebody, so that it breaks.
+note MassYukaByunUnit.mTimer Frames left in this state; the first state lasts 60 frames for each step of the tile's first argument.
+note MassYukaPeraUnit.mTimer Counts down until it falls, then up while it falls.
+note MiniGameRSCrowly The crow of the rupee rush: flies past, and leaves rupees and points when the player hits it.
+note MiniGameRSCrowly.mPointsEffect Shows the points where it was hit.
+note InteractDoorBase The doors that the player opens by hand. A locked one only shows a message.
+note InteractDoorBase.mIsLockedByFlag Whether its first flag locks the door instead of opening it.
+note InteractDoorBase.mIsEventWanted An event has to be requested: the message, or a wait until the door is open.
+note MojLoruleBarrier The barrier around Lorule Castle. It breaks in a scene of its own when its flag is on.
+note Talker.mTurnsBody Whether the whole body turns to the other one instead of only the head.
+note TalkEvent The player talks to somebody; the messages come from the flow of that actor.
+note 0030E120 The answer to the first branch of his flow, for a player whose sword has level 4: 0, 1 or 2 when two, three or all four kinds of ore have level 2. Else 3.
+note NpcZoraAttendant One of the attendants of the Zora queen. One flow speaks for all of them.
+note NpcZoraAttendant.mTalkNumber Which of them she is in the flow: its actions 0 to 4 choose who speaks.
+note 003142D4 0 to 4: that attendant speaks. The others are for all attendants: 5 they join the talk, 6 they leave it, 7 they look at the queen, 8 no longer, 9 they turn to the player, 10 to the queen, 11 they turn round and round, 12 they start their event.
+field ObjMediumGanonBallDelegate 4 ObjMediumGanonBall* mOwner
+field ObjMediumGanonBallDelegate 8 s32 mFunction[2]
+field ObjMediumGanonBall 434 Collider* mCollider
+field ObjMediumGanonBall 438 CollisionShape* mAttackShape
+field ObjMediumGanonBall 43C CollisionShape* mSwordShape
+field ObjMediumGanonBall 440 CollisionShape* mEarlySwingShape
+field ObjMediumGanonBall 444 Shadow* mShadow
+field ObjMediumGanonBall 448 ObjMediumGanonBallDelegate mSwordDelegate
+field ObjMediumGanonBall 458 ObjMediumGanonBallDelegate mEarlySwingDelegate
+field ObjMediumGanonBall 468 ObjMediumGanonBallDelegate mAttackDelegate
+field ObjMediumGanonBall 47C xlink::HandleELink mEffect
+field ObjMediumGanonBall 484 Timer mSpeedTimer
+field ObjMediumGanonBall 490 Timer mGuardTimer
+field ObjMediumGanonBall 49C Timer unk49C
+field ObjMediumGanonBall 4A8 Timer mEarlySwingTimer
+field ObjMediumGanonBall 4B4 Timer unk4B4
+field ObjMediumGanonBall 4C0 Timer mMoveSoundTimer
+field ObjMediumGanonBall 4CC sead::Vector3f mCollisionOffset
+field ObjMediumGanonBall 4D8 sead::Vector3f mAcceleration
+field ObjMediumGanonBall 4E4 sead::Vector3f mMoveStart
+field ObjMediumGanonBall 4F0 sead::Color4f mColor
+field ObjMediumGanonBall 508 s32 mColorLevel
+field ObjMediumGanonBall 50C s32 mHitChance
+field ObjMediumGanonBall 510 bool mCanReflect
+field ObjMediumGanonBall 511 bool mHitsGanon
+field ObjMediumGanonBall 512 bool mIsPair
+field ObjMediumGanonBall 518 f32 mGanonHeight
+field ObjMediumGanonBall 51C f32 mPlayerHeight
+field ObjMediumGanonBall 520 f32 mStartHeight
+field EnemySoldierJointCallback 4 EnemyBase* mOwner
+field EnemySoldierJointCallback 8 s32 mHeadJoint
+field EnemySoldierJointCallback C s32 mChestJoint
+field EnemySoldierJointCallback 10 s32 mAngle
+field EnemyShooterStateBaseDelegate 4 EnemyShooterStateBase* mOwner
+field EnemyShooterStateBaseDelegate 8 s32 mFunction[2]
+field EnemyShooterStateBaseModelDelegate 4 EnemyShooterStateBase* mOwner
+field EnemyShooterStateBaseModelDelegate 8 s32 mFunction[2]
+field EnemyShooterStateBase 930 EnemyShooterStateBaseDelegate mGuardContactDelegate
+field EnemyShooterStateBase 940 EnemyShooterStateBaseDelegate mCollideDelegate
+field EnemyShooterStateBase 950 EnemyShooterStateBaseModelDelegate mUpdateModelDelegate
+field EnemyShooterStateBase 980 s32 mAttackWaitFrames
+field EnemyShooterStateBase 988 s32 mStuckFrames
+field EnemyShooterStateBase 98D bool mIsBlocked
+field EnemyShooterStateBase 98E bool mIsAppearing
+field EnemyShooterStateBase 98F bool mTurnsFast
+field EnemyShooterStateBase 990 bool mIsStuck
+field EnemySoldierBomb 8E0 Timer mStateTimer
+field EnemySoldierBomb 8EC BlockedDirections mBlockedDirections
+field EnemySoldierBomb 9FC bool mHasTouchedActor
+field EnemySoldierBomb A00 RandomSelector* mDirectionSelector
+field EnemySoldierBomb A04 s32 mAirFrames
+field EnemySoldierBomb A08 s32 mHandJoint
+field EnemySoldierBomb A0C EnemyJointModel* mBomb
+field EnemySoldierBomb A10 f32 mWalkSpeed
+field EnemySoldierBomb A14 EnemySoldierBombWalkKind mWalkKind
+field EnemySoldierBomb A18 s32 mWalkAngle
+field EnemySoldierBomb A1C bool mHasTurned
+field EnemySoldierBomb A20 Timer mBombTimer
+field EnemySoldierBomb A2C bool mDropsNoBomb
+field EnemyStalfosBoneDelegate 4 EnemyStalfosBone* mOwner
+field EnemyStalfosBoneDelegate 8 s32 mFunction[2]
+field EnemyStalfosBone 8E0 EnemyStalfosBoneDelegate mCollideDelegate
+field EnemyStalfosBone 8F0 EnemyStalfosBoneDelegate mGuardContactDelegate
+field EnemyStalfosBone 900 sead::Vector3f mBounceDirection
+field EnemyStalfosBone 90C f32 mBounceHeight
+field EnemyStalfosBone 910 bool mIsHit
+field EnemyWizrobe 8E0 f32 mAlpha
+field EnemyWizrobe 8EC Timer mStopTimer
+field EnemyWizrobe 8F8 Timer mWaitTimer
+field EnemyWizrobe 904 s32 mRail
+field EnemyWizrobe 908 s32 mRailPoint
+field EnemyWizrobe 90C bool mWaitsForFlag
+field EnemyWizrobe 90D bool mHasShot
+field CameraFocusEvent 119 bool mStopsPlayer
+field ModelTexture 20 CommandBuffer mTextureCommands
+field ModelTexture 2C CommandBuffer mBindCommands
+field ModelTexture 38 sead::FrameBuffer* mFrameBuffer
+field ModelTexture 84 s32 mColorSize
+field ModelTexture 88 f32 mClearColor[4]
+field ModelTexture 98 RenderViewport* mViewport
+field ModelTexture CC sead::LookAtCamera mCamera
+field ModelTexture 124 sead::Matrix44f mProjection
+field ModelTexture 188 u32 mFlags
+field Light 6C Light* mSource
+field MassYukaByunUnitDelegate 4 MassYukaByunUnit* mOwner
+field MassYukaByunUnitDelegate 8 s32 mFunction[2]
+field MassYukaByunUnit 0 MassYukaByunState mState
+field MassYukaByunUnit 4 s32 mAngle
+field MassYukaByunUnit 8 s16 mTimer
+field MassYukaByunUnit A u8 mIndex
+field MassYukaByunUnit B bool mHasTouched
+field MassYukaByunUnit C f32 mScale
+field MassYukaByunUnit 10 ActorModel* mModel
+field MassYukaByunUnit 14 Shadow* mShadow
+field MassYukaByunUnit 18 CollisionShape* mShape
+field MassYukaByunUnit 1C HitInfo* mHit
+field MassYukaByunUnit 20 HitAttr* mHitAttr
+field MassYukaByunUnit 24 sead::Vector3f mPosition
+field MassYukaByunUnit 30 sead::Vector3f mPrevPosition
+field MassYukaByunUnit 3C sead::Vector3f mVelocity
+field MassYukaByunUnit 48 Collider mCollider
+field MassYukaByunUnit AC MassYukaByunUnitDelegate mHitDelegate
+field MassYukaByunUnit BC MassYukaByunUnitDelegate mAttackDelegate
+field MassYukaByun 624 f32 mUnitRadius
+field MassYukaByun 628 s32 mBrokenNum
+field MassYukaByun 62C MapRoom* mMapRoom
+field MassYukaByun 630 Animator* mAnimators[4]
+field MassYukaPeraUnit 0 ActorModel* mModel
+field MassYukaPeraUnit 4 CollisionShape* mShape
+field MassYukaPeraUnit 8 CollisionBody* mBody
+field MassYukaPeraUnit C sead::Vector3f mPosition
+field MassYukaPeraUnit 18 s32 mAngle
+field MassYukaPeraUnit 1C s32 mTimer
+field MassYukaPeraUnit 20 u16 mFlagNum
+field MassYukaPeraUnit 22 MassYukaPeraState mState
+field MassYukaPeraUnit 23 u8 mFlagKind
+field MassYukaPeraUnit 24 u8 mIndex
+field MassYukaPera 624 Animator* mAnimators[4]
+field MiniGameRSCrowly 8E0 Timer mLifeTimer
+field MiniGameRSCrowly 8F0 xlink::HandleELink mPointsEffect
+field InteractDoorBase 498 sead::SafeString mMessageLabel
+field InteractDoorBase 4A0 MessageEvent* mMessageEvent
+field InteractDoorBase 4A4 WaitEvent* mWaitEvent
+field InteractDoorBase 4A8 InteractDoorState mState
+field InteractDoorBase 4A9 bool mIsLockedByFlag
+field InteractDoorBase 4AA bool mIsEventWanted
+field InteractDoorBase 4AB bool mIsMessageWanted
+field MojLoruleBarrier 430 CollisionShape* mBodyShape
+field MojLoruleBarrier 434 CollisionBody* mCollisionBody
+field MojLoruleBarrier 438 sead::Vector2f mTextureOffsets[2]
+field MojLoruleBarrier 448 ActorModel* mModel
+field MojLoruleBarrier 44C Animator* mWaitAnimator
+field MojLoruleBarrier 450 Animator* mBreakAnimator
+field MojLoruleBarrier 458 CameraEvent mEvent
+field MojLoruleBarrier 560 MojLoruleBarrierPhase mPhase
+field MojLoruleBarrier 564 s32 mFrames
+field NpcZoraAttendant 990 s32 mSpinSpeed
+field NpcZoraAttendant 994 u16 mSpinFrames
+field NpcZoraAttendant 996 u8 mTalkNumber
+field NpcZoraAttendant 998 s32 mLookTargetId
+field NpcZoraAttendant 99C bool mLooksAtTarget
+slot EnemySoldierJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+func 00360C94 ObjMediumGanonBall::ObjMediumGanonBall(ActorParam* param)
+func 00360B48 void ObjMediumGanonBall::updateShapes()
+func 0035EA04 bool ObjMediumGanonBall::onSwordContact(ContactInfo* contact)
+func 0035EF44 bool ObjMediumGanonBall::onEarlySwing(ContactInfo* contact)
+func 00360954 bool ObjMediumGanonBall::onAttackContact(ContactInfo* contact)
+func 0035ECD4 bool ObjMediumGanonBall::hitByPlayer()
+func 004378FC s32 getGanonBallRallyMax(s32 level)
+func 003AD0E4 void spawnMediumGanonBallChild(ObjMediumGanonBall* ball, s32 angle)
+func 002F5924 void EnemyMediumGanon::onBallBreak(ObjMediumGanonBall* ball)
+func 002F9858 EnemySoldierBase::EnemySoldierBase(ActorParam* param)
+func 006733C4 EnemyShooterStateBase::EnemyShooterStateBase(ActorParam* param, s32 stateNum, EnemyShooter* owner)
+func 002F97A4 void createEnemySoldierAnims(EnemyBase* enemy, u16 num)
+func 00672174 void EnemyShooterStateBase::enterWait()
+func 006731FC void EnemyShooterStateBase::executeWait()
+func 00672198 void EnemyShooterStateBase::enterWalk()
+func 00673280 void EnemyShooterStateBase::executeWalk()
+func 00672080 void EnemyShooterStateBase::exitWalk(s32 next)
+func 00672514 void EnemyShooterStateBase::enterSearch()
+func 00672028 void EnemyShooterStateBase::executeSearch()
+func 006720B4 void EnemyShooterStateBase::enterFind()
+func 006730D4 void EnemyShooterStateBase::executeFind()
+func 004F8898 void EnemyShooterStateBase::exitFind(s32 next)
+func 0067277C void EnemyShooterStateBase::enterReaction()
+func 00672284 void EnemyShooterStateBase::executeReaction()
+func 0067206C void EnemyShooterStateBase::enterDie()
+func 006730C4 void EnemyShooterStateBase::executeDie()
+func 00672404 void EnemyShooterStateBase::enterAppear()
+func 00671F04 void EnemyShooterStateBase::executeAppear()
+func 006723CC void EnemyShooterStateBase::exitAppear(s32 next)
+func 00672850 void EnemyShooterStateBase::enterGrassAppear()
+func 00672688 void EnemyShooterStateBase::executeGrassAppear()
+func 00672820 void EnemyShooterStateBase::exitGrassAppear(s32 next)
+func 00672838 void EnemyShooterStateBase::enterAppearAfter()
+func 00672588 void EnemyShooterStateBase::executeAppearAfter()
+func 006727DC void EnemyShooterStateBase::exitAppearAfter(s32 next)
+func 00672EF0 bool EnemyShooterStateBase::onBodyContact(ContactInfo* contact)
+func 00672A28 bool EnemyShooterStateBase::onWallContact(ContactInfo* contact)
+func 00672780 void EnemyShooterStateBase::updateModelAndShadow()
+func 002FA8BC EnemySoldierBomb::EnemySoldierBomb(ActorParam* param)
+func 002F9EB4 EnemySoldierBombWalkKind EnemySoldierBomb::chooseWalkKind()
+func 002F9FFC void EnemySoldierBomb::enterFall()
+func 002FA5F8 void EnemySoldierBomb::executeFall()
+func 002FA0EC void EnemySoldierBomb::enterWalk()
+func 002FA684 void EnemySoldierBomb::executeWalk()
+func 002FA060 void EnemySoldierBomb::enterWait()
+func 002FA620 void EnemySoldierBomb::executeWait()
+func 002FA2AC void EnemySoldierBomb::enterThrow()
+func 002F9C74 void EnemySoldierBomb::executeThrow()
+func 002FA2D8 void EnemySoldierBomb::enterReaction()
+func 002FA200 void EnemySoldierBomb::executeReaction()
+func 002F9FC8 void EnemySoldierBomb::enterDie()
+func 002FA5E8 void EnemySoldierBomb::executeDie()
+func 002FB544 EnemyStalfosBone::EnemyStalfosBone(ActorParam* param)
+func 002FAF84 bool EnemyStalfosBone::onAttackContact(ContactInfo* contact)
+func 002FB310 bool EnemyStalfosBone::onWallContact(ContactInfo* contact)
+func 002FC4CC EnemyWizrobe::EnemyWizrobe(ActorParam* param)
+func 002FB984 void EnemyWizrobe::disableContact()
+func 002FC1A8 void EnemyWizrobe::enableContact()
+func 00607594 void createEnemySoldierBomb(ActorParam* param)
+func 006075BC void createEnemyStalfosBone(ActorParam* param)
+func 006075E8 void createEnemyWizrobeFire(ActorParam* param)
+func 00556B7C bool PlayerMgr::isSwordRolling()
+func 002FCBCC CameraFocusEvent::CameraFocusEvent(const sead::SafeString& name, s32 actorId, s8 priority, bool endsOnClear)
+func 002FCAD4 void CameraFocusEvent::stopPlayer()
+func 002FCAF8 void CameraFocusEvent::releasePlayer()
+func 003615F0 void PlayerMgr::clearPlayerActiveInEvents()
+func 00361658 void PlayerMgr::setPlayerActiveInEvents()
+func 002FE72C void MosaicCapture::showStep()
+func 00300218 void ModelTexture::cancelDraw()
+func 002FF488 Light::Light()
+func 002FFFC4 static void* allocateFromInitHeap(s32 size)
+func 003000A4 static u32 divideBy10(u32 value)
+func 00301944 MassYukaByun::MassYukaByun(ActorParam* param)
+func 00300E80 void MassYukaByun::updateUnit(MassYukaByunUnit* unit)
+func 003010D0 void MassYukaByun::updateUnitModel(MassYukaByunUnit* unit)
+func 003011EC void MassYukaByun::createUnits()
+func 0030153C void MassYukaByun::flyUnit(MassYukaByunUnit* unit)
+func 00301778 void MassYukaByun::breakUnit(MassYukaByunUnit* unit)
+func 00301834 MassYukaByunUnit::MassYukaByunUnit()
+func 00301824 bool MassYukaByunUnit::onAttackContact(ContactInfo* contact)
+func 0034C8E4 bool MassYukaByunUnit::onHit(ContactInfo* contact)
+func 00301A48 void MassYukaPera::createAnimators()
+func 00301B90 void MassYukaPera::fallUnit(MassYukaPeraUnit* unit)
+func 00301CC8 void MassYukaPera::createUnits()
+func 0030200C MassYukaPeraUnit::MassYukaPeraUnit()
+func 00607620 void createMassYukaByunHera(ActorParam* param)
+func 00607658 void createMassYukaByunSand(ActorParam* param)
+func 006082CC void createMassYukaByunGanon(ActorParam* param)
+func 00607690 MassYukaPeraDark* createMassYukaPeraDark(ActorParam* param)
+func 00607710 MassYukaPeraWind* createMassYukaPeraWind(ActorParam* param)
+func 003027B4 MiniGameRSCrowly::MiniGameRSCrowly(ActorParam* param)
+func 00305AF4 InteractDoorBase::InteractDoorBase(ActorParam* param)
+func 00305A48 void InteractDoorBase::open()
+func 003083F0 MojLoruleBarrier::MojLoruleBarrier(ActorParam* param)
+func 00307CDC void MojLoruleBarrier::createAnimators()
+func 00307E68 void MojLoruleBarrier::updateAnim()
+func 00308048 void MojLoruleBarrier::startBreakAnim()
+func 0030810C void MojLoruleBarrier::enterWait()
+func 00308378 void MojLoruleBarrier::executeWait()
+func 003081B0 void MojLoruleBarrier::enterOnStart()
+func 00307FF8 void MojLoruleBarrier::executeOnStart()
+func 00308198 void MojLoruleBarrier::enterOnBreak()
+func 00307F2C void MojLoruleBarrier::executeOnBreak()
+func 003081B4 void MojLoruleBarrier::enterWaitOpen()
+func 00308110 void MojLoruleBarrier::executeWaitOpen()
+func 0035D69C Talker::Talker(Actor* actor)
+func 00314BBC NpcZoraAttendant::NpcZoraAttendant(ActorParam* param)
+func 006278FC void NpcZoraAttendant::startEvent()
+func 00607E88 void createNpcZoraAttendant(ActorParam* param)
+func 00607790 void createMiniGameRSCrowly(ActorParam* param)
+func 00607810 void createMojLoruleBarrier(ActorParam* param)
+var 0074B664 sead::Vector3f sSoldierWalkSteps[4]
+var 0070B398 s32 sSoldierViewAngle
+var 0074E51C sead::Vector3f sEnemyWizrobeShotOffset
+var 0070D580 s32 sMassYukaByunTurnSpeed
+var 0075A3F8 sead::Vector3f sMojLoruleBarrierModelOffset
+var 0075A404 sead::Vector3f sMojLoruleBarrierCameraOffset
+var 0070C0E0 s32 sMojLoruleBarrierCameraAngleX
+var 0070C0E4 s32 sMojLoruleBarrierCameraAngleY
+var 0069FE34 s32 sNpcBlacksmithUraOres[4]
+var 0077EF60 f32 sNpcShopManRentalAppearOffset
+var 0074B694 EnemyParam sEnemySoldierParam
+var 0074B9DC EnemyParam sEnemySoldierBombParam
+var 0074C2A0 EnemyParam sEnemyStalfosBoneParam
+var 0074E528 EnemyParam sEnemyWizrobeParam
+var 0076F3C8 EnemyParam sMiniGameRSCrowlyParam
+var 0070B3B0 char* sSoldierModelFileNames[14]
+var 0070B3E8 char* sSoldierModelNames[14]
+var 0070B438 sead::SafeString sEnemySoldierBombHandName
+var 00781800 NpcModelInfo sNpcZoraAttendantModel
+var 007817D8 NpcParam sNpcZoraAttendantParam
+local 002F3DF4 playerPosition=8,0.16.r6 toPlayer=b28
+local 002F3F1C waitFrames=0,0.17.r0 request=b70
+local 002F3FE8 playerPosition=0,0.18.r1 toPlayer=b30
+local 002F4124 playerPosition=0,0.17.r5 toPlayer=b30
+local 002F5924 ballPosition=b50 toCenter=b34 centerAngle=0,0.13.r5 maxAngle=0,0.18.r8 childAngle=b58
+local 00360670 sound=b88 ganon=9f,0.4.r0
+local 00360954 isPlayer=23,1.0.r1 attackDirection=2c,0.2.r1 isGuarded=36,0.6.r0
+local 00360AD0 hasShot=5,1.0.r0
+local 00360C94 ganon=f0,0.151.r0
+local 003AD0E4 param=b2d0
+local 002F8E54 toTarget=b30 direction=b24 hasArrived=0,0.1.r5
+local 002F9008 nextPhase=1f,1.0.r0
+local 002F9100 playerPosition=7,0.3.r5 toPlayer=b30 heightDiff=19,0.13.G0 territoryRadius=19,0.5.s0 distanceSq=2d,0.5.s16 viewAngle=3a,0.2.r7 angleToPlayer=3a,0.8.r0
+local 002F928C playerPosition=0,0.3.r6 toPlayer=b2c heightDiff=2c,0.0.s0 territoryRadius=1b,0.5.s0 viewAngle=0,0.12.r7 playerAngle=0,0.15.r5 result=2a,1.0.r0
+local 002F93C8 target=b20e4 stepAhead=b10e4 position=bd0 query=bc4 baseQuery=b88 start=b54 step=b48 direction=70,1.0.r6 isBlocked=4c,0.12.r0 directionX=93,1.0.r4 isBlockedX=95,0.9.r0 directionZ=a7,1.0.r7 isBlockedZ=a9,0.9.r0 result=b7,1.0.r0 distanceX=bd,0.2.s0 distanceZ=c5,0.0.s1
+local 0065AF00 function=0,0.4.r2 adjustment=0,0.5.r1 object=c,0.2.r0
+local 00671F04 shooter=29,0.4.r0 object=32,0.2.r0
+local 006720B4 toPlayer=b14 headAngle=b18
+local 00672198 toTarget=b20
+local 00672284 shooter=28,0.4.r0 object=31,0.2.r0
+local 006723CC flags=0,0.3.r2
+local 006727DC flags=0,0.6.r2
+local 00672404 startPosition=b18
+local 00672588 shooter=1d,0.4.r0 object=26,0.2.r0
+local 00672688 hasAnimEnded=0,0.1.r0 shooter=1b,0.4.r0 object=24,0.2.r0
+local 00672780 shadowPosition=b18 jointMatrix=0,0.9.r0
+local 00672A28 isHit=0,0.3.r7 toMass=b1028 wallAngle=2d,0.2.r0 relativeAngle=b28 angleDiff=2d,0.7.r0 massAngle=65,0.13.r0
+local 00672C38 shadowPosition=b20 jointMatrix=70,0.16.r0 isStuck=a6,1.0.r0 movedX=97,0.4.s2 movedZ=97,0.6.s0
+local 00672EF0 layer=34,0.1.r0 toActor=b1038 angleDiff=b20
+local 006730D4 shooter=25,0.4.r0 object=2e,0.2.r0
+local 00673280 toTarget=b20 stuckFrames=24,0.1.r3 fromStartX=2a,0.4.s0 fromStartZ=2a,0.5.s1
+local 002F97EC turnedAngle=b18 turnSpeed=a,0.4.r0
+local 002F9C74 bombPosition=b88 handMatrix=b78 toPlayer=b48 playerAngle=9,0.28.r7 spread=9,0.32.s0 throwAngle=43,1.1.r5 distance=48,0.10.s16
+local 002F9EB4 homeDistanceSq=0,0.9.s17 playerDistanceSq=f,0.10.s16 walkKind=2d,1.0.r0
+local 002FA060 waitFrames=0,0.12.r0
+local 002FA0EC walkAngle=0,0.19.r0
+local 002FA200 handMatrix=b48 handPosition=b14
+local 002FA354 rotation=b38 velocityY=58,0.6.s1 bombScale=6b,0.3.s0
+local 002FA620 walkKind=a,0.1.r0
+local 002FA684 walkSpeed=0,0.6.s0 isBlocked=0,0.13.r0 toPlayerX=4b,0.9.s0 toPlayerZ=4b,0.11.s1 toPlayer=b48
+local 002FA8BC randomFrame=44,0.19.r0 startFrame=44,0.23.s0 selector=a9,0.123.r0 bombModel=140,0.14.r5 bomb=140,0.16.r0
+local 002FAF84 result=0,0.12.r1
+local 002FB054 randomSpeed=0,0.17.r0
+local 002FB140 playerDirection=b2c forward=b38 direction=b1020
+local 002FB33C timer=0,0.6.F0 angleSpeed=18,0.11.s1 pitchSpeed=2d,0.4.s0 velocityY=3c,0.3.s0
+local 002FB544 attackDirection=0,0.74.r5
+local 002FB9CC toPlayer=b1020 newAlpha=0,0.25.s0 heightDiff=31,0.5.s0
+local 002FBB10 shotKind=f,0.0.r6 pitch=16,0.12.r5 chestJoint=16,0.20.r0
+local 002FBE7C newAlpha=0,0.8.s0
+local 002FBEF4 toPlayer=b1028
+local 002FC31C railData=22,0.1.r6 pointIndex=26,0.3.r0 points=39,0.1.r1 point=3f,0.0.r5
+local 002FC4CC waitsForFlag=0,0.35.r0
+local 002FCC74 isRequested=b,1.0.r0
+local 002FD11C releaseFrames=4e,0.0.r0
+local 002FE72C textures=b10 nextStep=c,0.1.r1
+local 002FEAFC list=b18 i=d,0.6.r4
+local 002FEC08 inverseLength=f7,0.23.s2
+local 002FF068 inverseLength=e8,0.23.s2
+local 002FF5D0 commandSize=0,0.18.r7 firstBlockSize=27,0.3.F0 nextSizeAddress=b20
+local 002FF8A4 textureWidth=0,0.3.r8 textureHeight=0,0.6.r9 format=d,1.0.r0 fitsInA=22,0.8.r0 fitsInB=4e,0.4.F0 colorAddress=67,0.0.r0 frameBuffer=7c,1.0.r10 bindBuffer=c2,0.5.r0 textureBuffer=e4,0.10.r0 newViewport=101,0.1.r0 bindCommandNum=cf,0.8.r0 textureCommandNum=f6,0.7.r0 textureUnit=be8 halfHeight=10f,0.7.s0 aspect=10f,0.24.s3
+local 003000A4 quotient=0,0.5.r0
+local 0030059C areaIdIter=b1038 areaId=b30 lightName=b28
+local 00300CC8 request=ba0 animName=b40
+local 00300E80 ownerId=b1c scale=38,1.1.s0
+local 003010D0 rotation=b38
+local 003011EC block=c8,0.4.r7 end=1a,0.3.r10 blockParam=25,0.3.r1 hit=6c,0.5.r0 animIndex=ac,0.2.r0
+local 0030153C query=b64 baseQuery=b90 roomBounds=0,0.10.r0
+local 00301778 blockEvent=17,1.1.r0
+local 00301A48 request=ba0 animName=b40
+local 00301B90 position=b1020 effect=b20 timer=0,0.3.r0 rate=a,0.9.s0 scale=a,0.11.s0
+local 00301CC8 block=c4,0.3.r8 end=15,0.3.r11 blockParam=20,0.3.r1 body=3c,1.0.r9 animIndex=ab,0.2.r0 height=20,0.8.s0
+local 00302024 unit=b,0.1.r5
+local 00302200 effect=b20
+local 00302348 request=b78
+local 0030268C fromCamera=b20 scale=19,0.16.s0
+local 0030585C nextState=2b,1.0.r0
+local 0054A5E4 action=13,1.0.r0
+local 00307CDC request=b98 waitAnimator=0,0.3.r0 breakAnimator=19,0.3.r0
+local 00308048 request=b68
+local 00308110 frames=0,0.4.r0
+local 003081E4 cameraParam=b50 target=b24
+local 003082A0 modelPosition=b28
+local 0030E120 upgradedNum=0,0.0.r5 i=0,0.4.r4 answer=1f,1.0.r0
+local 00310B80 index=f,1.0.r0 position=13,0.2.r2
+local 00310C08 deliveredNum=0,0.2.r1 standingNum=0,0.10.r0 freeNum=12,0.10.r1
+local 00310D9C jumpTarget=b48 position=1a,0.2.r1 delay=41,0.4.r7
+local 003142D4 queen=aa,0.0.r1 turnQueen=141,0.0.r1
+local 00314A14 startFrame=7,0.13.s0
+local 00314A98 framesLeft=5,1.0.r0

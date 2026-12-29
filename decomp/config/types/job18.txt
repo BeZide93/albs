@@ -1,0 +1,599 @@
+class S_00149B68 Life
+class S_002D4678 PlayerItemSlot
+class S_00255070 PlayerItems
+class S_001E9098 WallTracer
+class 006E3024 PlayerModelResources
+class 006E492C PlayerColliders
+class 006E6CF0 PlayerSword
+class 006E88C4 PlayerFireRod
+class 006E8914 PlayerSandRod
+class 006E7FC0 PlayerIceRod
+class 006E495C PlayerBow
+class 006E6CA0 PlayerArrow
+class 006E7F98 PlayerHammer
+class 006E8F7C PlayerHookShot
+class 006E9904 PlayerBoomerang
+class 006E7FE8 PlayerShield
+class 006E9954 PlayerKandelaar
+class 006E992C PlayerNet
+class 006E7F48 PlayerBottle
+class 006E58B8 PlayerBell
+class 006EA6D8 PlayerHintGlasses
+class 006E9DD4 PlayerFruitEscape
+class 006EAA68 PlayerFruitStop
+class 006EA700 PlayerFin
+class 006E88EC PlayerPackage
+class 006E6C78 PlayerApple
+class 006E6CC8 PlayerPaper
+class 006E7F70 PlayerBranch
+class S_00169A28 AnimBindingSlot
+class S_003772FC DeadTimer
+class S_0028FE68_ PlayerModelEffect
+class S_002D3194 WallTraceArg
+class S_00676F18_ JointCallback
+class C_006EF744 PlayerFrescoJointCallback
+same S_00149C08 Life
+same S_00537B18 PlayerItems
+same S_002D4404 PlayerItemSlot
+same S_002D4434 PlayerItemSlot
+same S_002D4460 PlayerItemSlot
+same S_002D455C PlayerItemSlot
+same S_001DB520 PlayerObject
+same S_001DBDDC PlayerObject
+same S_001DDB70 PlayerObject
+same S_001DDA48 PlayerObject
+same S_0052E920 PlayerObject
+same S_0052EB7C PlayerObject
+same S_0052E860 PlayerObject
+same S_0052E58C PlayerObject
+same S_0053FC7C_10 PlayerObject
+same S_0053FC7C PlayerStateMgr
+same S_0053FF58 PlayerStateMgr
+same S_0053F98C PlayerStateMgr
+same S_0053F7B8 PlayerStateMgr
+same S_0053FD00 PlayerStateMgr
+same S_0053F6D8 PlayerStateMgr
+same S_0053F72C PlayerStateMgr
+same S_0053FF0C PlayerStateMgr
+same S_0053F5F4 PlayerStateMgr
+same S_0053F418 PlayerStateMgr
+same S_002914B0 PlayerStateMgr
+same S_00293388 PlayerStateMgr
+same S_001DB520_614 PlayerStateMgr
+same S_0028FE68__0 PlayerStateMgr
+same S_0054012C PlayerStateMgr
+same S_00341290 PlayerMover
+same S_005530A4 PlayerMover
+same S_0053FC7C_10_604 PlayerMover
+same S_0028FE68__0_1C PlayerMover
+same S_0052E920_604 PlayerMover
+same S_0052E860_604 PlayerMover
+same S_001E44C4 PlayerWallInfo
+same S_0028D820 PlayerWallInfo
+same S_002D175C PlayerFresco
+same S_002D2648 PlayerFresco
+same S_002D2AEC PlayerFresco
+same S_002D2C80 PlayerFresco
+same S_002D3040 PlayerFresco
+same S_004D012C PlayerFresco
+same S_002D4194 PlayerPart
+same S_002D41B0 PlayerPart
+same S_PlayerObject_610 PlayerTalker
+same S_002927A0 PlayerColliders
+same S_00361910 PlayerColliders
+same S_0053ECEC PlayerModel
+same S_002D4C30 PlayerModelResources
+same S_005591A0 S_003772FC
+same S_00676F18 sead::Matrix34f
+same S_004D8650 sead::Vector3f
+same S_0028D7DC PlayerAnim
+same S_00270A2C AnimTrack
+same S_0014A0F4 GameAudio3DMgr
+same S_002FF8A4 ModelTexture
+same S_00377354 DeadTimer
+same S_004D02B0 FissureModel
+same S_005299E4 MapPartsMoveBase
+enum Actor/Player/PlayerPartId s32 { cPlayerPart_Sword = 0, cPlayerPart_FireRod = 1, cPlayerPart_SandRod = 2, cPlayerPart_IceRod = 3, cPlayerPart_Bow = 4, cPlayerPart_Arrow = 5, cPlayerPart_Hammer = 6, cPlayerPart_TornadeRod = 7, cPlayerPart_HookShot = 8, cPlayerPart_Boomerang = 9, cPlayerPart_Shield = 10, cPlayerPart_Kandelaar = 11, cPlayerPart_Net = 12, cPlayerPart_Bottle = 13, cPlayerPart_Bell = 14, cPlayerPart_HintGlasses = 15, cPlayerPart_FruitEscape = 16, cPlayerPart_FruitStop = 17, cPlayerPart_FinR = 18, cPlayerPart_FinL = 19, cPlayerPart_Package = 20, cPlayerPart_AppleRed = 21, cPlayerPart_AppleGreen = 22, cPlayerPart_Paper = 23, cPlayerPart_Branch = 24, cPlayerPart_Num = 25 }
+enum Actor/Player/PlayerAnimId s16 { cPlayerAnim_Wait = 0, cPlayerAnim_WaitS = 1, cPlayerAnim_WaitK = 2, cPlayerAnim_WaitAtoFight = 3, cPlayerAnim_WaitFight = 4, cPlayerAnim_WalkSlow = 5, cPlayerAnim_WalkSlowS = 6, cPlayerAnim_Walk = 7, cPlayerAnim_WalkS = 8, cPlayerAnim_WalkK = 9, cPlayerAnim_Dash = 10, cPlayerAnim_DashS = 11, cPlayerAnim_DashK = 12, cPlayerAnim_BowWalkA = 13, cPlayerAnim_BowWalkB = 14, cPlayerAnim_Slipice = 15, cPlayerAnim_JumpSt = 16, cPlayerAnim_JumpAuto = 17, cPlayerAnim_JumpEdS = 18, cPlayerAnim_ShieldUp = 19, cPlayerAnim_ShieldWait = 20, cPlayerAnim_ShieldHit = 21, cPlayerAnim_CutRF = 22, cPlayerAnim_CutRFS = 23, cPlayerAnim_CutRFtoKeep = 24, cPlayerAnim_CutRFStoKeep = 25, cPlayerAnim_KeepWait = 26, cPlayerAnim_KeepWaitS = 27, cPlayerAnim_Compete = 28, cPlayerAnim_CompeteS = 29, cPlayerAnim_CutTurn = 30, cPlayerAnim_CutTurnL = 31, cPlayerAnim_CutTurnB = 32, cPlayerAnim_CutTurnB2 = 33, cPlayerAnim_BowWait = 34, cPlayerAnim_ArrowShoot = 35, cPlayerAnim_HammerWait = 36, cPlayerAnim_HammerAttack = 37, cPlayerAnim_HammerMiss = 38, cPlayerAnim_JumpB = 39, cPlayerAnim_JumpBLand = 40, cPlayerAnim_TornadoWait = 41, cPlayerAnim_TornadoAttack = 42, cPlayerAnim_CarryAway = 43, cPlayerAnim_HookshotWait = 44, cPlayerAnim_HookshotAttack = 45, cPlayerAnim_HookshotDrag = 46, cPlayerAnim_Bump = 47, cPlayerAnim_HookshotPullSt = 48, cPlayerAnim_HookshotPullEd = 49, cPlayerAnim_BoomWait = 50, cPlayerAnim_BoomAttack = 51, cPlayerAnim_RodWait = 52, cPlayerAnim_RodAttack = 53, cPlayerAnim_RodSandWait = 54, cPlayerAnim_RodSandAttack = 55, cPlayerAnim_RodIceWait = 56, cPlayerAnim_RodIceAttack = 57, cPlayerAnim_DamF = 58, cPlayerAnim_DamB = 59, cPlayerAnim_DamF2 = 60, cPlayerAnim_DamB2 = 61, cPlayerAnim_DamFF = 62, cPlayerAnim_DamFB = 63, cPlayerAnim_DamFFup = 64, cPlayerAnim_DamFBup = 65, cPlayerAnim_Fall = 66, cPlayerAnim_DamBiri = 67, cPlayerAnim_WaitQ = 68, cPlayerAnim_DamBoyon = 69, cPlayerAnim_DamSwimF = 70, cPlayerAnim_DamSwimB = 71, cPlayerAnim_FMhold = 72, cPlayerAnim_LLhold = 73, cPlayerAnim_LLstruggle = 74, cPlayerAnim_LLswallowSt = 75, cPlayerAnim_Drown = 76, cPlayerAnim_FallSand = 77, cPlayerAnim_FallLava = 78, cPlayerAnim_WaitAtoB = 79, cPlayerAnim_WaitB = 80, cPlayerAnim_Die = 81, cPlayerAnim_DieSt = 82, cPlayerAnim_DieEd = 83, cPlayerAnim_Revive = 84, cPlayerAnim_DieRental = 85, cPlayerAnim_GrabP = 86, cPlayerAnim_GrabP2 = 87, cPlayerAnim_GrabUp = 88, cPlayerAnim_GrabWait = 89, cPlayerAnim_GrabThrow = 90, cPlayerAnim_GrabHeavy = 91, cPlayerAnim_GrabReady = 92, cPlayerAnim_GrabHeavyUp = 93, cPlayerAnim_WaitPushPull = 94, cPlayerAnim_WaitPushGrave = 95, cPlayerAnim_WalkPush = 96, cPlayerAnim_WalkPull = 97, cPlayerAnim_Swim = 98, cPlayerAnim_SwimWait = 99, cPlayerAnim_SwimDive = 100, cPlayerAnim_SwimLand = 101, cPlayerAnim_SwimDrift = 102, cPlayerAnim_PDashReady = 103, cPlayerAnim_PDash = 104, cPlayerAnim_PDashCrash = 105, cPlayerAnim_PDashBrake = 106, cPlayerAnim_PDashStagger = 107, cPlayerAnim_UnlockA = 108, cPlayerAnim_UnlockB = 109, cPlayerAnim_ItemGetA = 110, cPlayerAnim_ItemGetA2 = 111, cPlayerAnim_ItemGetB = 112, cPlayerAnim_ItemGetW = 113, cPlayerAnim_WaitTelepathy = 114, cPlayerAnim_Dance = 115, cPlayerAnim_TurnBack = 116, cPlayerAnim_Kandelaar = 117, cPlayerAnim_Net = 118, cPlayerAnim_BottleDrink = 119, cPlayerAnim_BottleRelease = 120, cPlayerAnim_Bell = 121, cPlayerAnim_BellMiss = 122, cPlayerAnim_BroomRide = 123, cPlayerAnim_BroomWait = 124, cPlayerAnim_BroomTransfer = 125, cPlayerAnim_BroomLandA = 126, cPlayerAnim_BombSet = 127, cPlayerAnim_HintGlasses = 128, cPlayerAnim_ThrowFruit = 129, cPlayerAnim_PaintIn = 130, cPlayerAnim_PaintOutL = 131, cPlayerAnim_PaintOutR = 132, cPlayerAnim_PaintOut = 133, cPlayerAnim_PaintOutDown = 134, cPlayerAnim_AppleBite = 135, cPlayerAnim_Sheathe = 136, cPlayerAnim_Skyward = 137, cPlayerAnim_Read = 138, cPlayerAnim_Warp = 139, cPlayerAnim_PickUp = 140, cPlayerAnim_Beckon = 141, cPlayerAnim_Pull = 142, cPlayerAnim_WaitCross = 143, cPlayerAnim_WaitCrossS = 144, cPlayerAnim_WaitCrossEd = 145, cPlayerAnim_WaitCrossSEd = 146, cPlayerAnim_Dejected = 147, cPlayerAnim_Sad = 148, cPlayerAnim_Talk = 149, cPlayerAnim_LookAround = 150, cPlayerAnim_SwingBat = 151, cPlayerAnim_SwingBatReturn = 152, cPlayerAnim_SwingBatWait = 153, cPlayerAnim_SwingBatFollow = 154, cPlayerAnim_MSdraw = 155, cPlayerAnim_MSdrawWait = 156, cPlayerAnim_KnockDown = 157, cPlayerAnim_BedSleep = 158, cPlayerAnim_BedStandUp = 159, cPlayerAnim_BedSurprise = 160, cPlayerAnim_BedWake = 161, cPlayerAnim_BedWakeWait = 162, cPlayerAnim_TouchPicture = 163, cPlayerAnim_TouchPictureWait = 164, cPlayerAnim_Encounter = 165, cPlayerAnim_EncounterWait = 166, cPlayerAnim_Surprise = 167, cPlayerAnim_Down = 168, cPlayerAnim_StandUp = 169, cPlayerAnim_MSreplace = 170, cPlayerAnim_MMabsorb = 171, cPlayerAnim_KnockDownGuri = 172, cPlayerAnim_Smile = 173, cPlayerAnim_SmileWait = 174, cPlayerAnim_WaitTriForce = 175 }
+size PlayerItemSlot C
+size PlayerWallInfo 48
+size AnimBindingSlot 14
+size Animator A8
+size PlayerModelEffect 24
+size WallTraceArg A4
+size PlayerFrescoJointCallback C
+file PlayerObject Actor/Player/PlayerObject
+file C_006EF744 Actor/Player/PlayerFrescoJointCallback
+note PlayerModelResources The models and animations of the player and of what they hold. The items' models are loaded again when an item's level has changed.
+note PlayerColliders What of the player can be hit and what they push away: the body, the shield, and the space in front of them.
+note PlayerItemSlot One of the player's three slots for items; a change takes effect once a frame.
+note WallTracer The third row of mAxes is the normal of the wall; mResult is 0 when there is no wall.
+note Animator A new animation starts at the next update; the tracks before it are kept for blending.
+note AnimBindingSlot Which bone or material each curve of a track moves.
+note 001DC928 In dungeons and the like Link's outline can be seen through walls; elsewhere only in the attractions.
+note 001DC4C8 If the point lies inside a sand pillar, the player is put on top of it.
+note ModelTexture Models are drawn into this texture before the screen is drawn; the painting on the wall comes from it.
+note 002D3CD4 Merging into a wall uses the gauge up. True when it is empty and the player has to leave the wall.
+note 001E9098 Traces the wall to the given distance to that side and averages the normals of what lies there.
+note 0052E7D8 The blue and the red tunic take half and a quarter of the damage; in hero mode everything hurts four times as much.
+note 0052EEA4 How few hearts count as low depends on how many there are.
+note 0053F7CC What the player does while nothing is asked of them: with little life left they are out of breath.
+note 0053F418 Half of the time while the player blinks after being hit.
+note DeadTimer Counts how long the player has no life left; after five seconds they are put back to a safe point.
+note PlayerModelEffect mShadowRate: 0 puts the shadow under the middle of the body (lying in bed), 1 under the feet.
+note 0028FA44 Some walls hurt: the player loses life and is thrown back or forward.
+note 0053FF58 The player stays exactly where they were while they neither move nor are moved.
+note 00537C3C Ravio's bracelet works once this event flag is set.
+note 0052EE58 The player only watches in these stages and holds an item the stage chooses.
+note 003408B4 The only check while the player is a painting: a sphere from the last to the new position.
+note 00341328 Everything other actors do to the player's movement holds for one frame.
+note 00341458 Walking against a wall next to its edge pushes the player past the edge.
+note 0053F910 Stage changes, stairs, brooms and rails move the player along without the usual checks.
+note 0053FD00 The sword, fire rod and hammer lean the body forward, so the check for the body follows it.
+note 00540084 False on stairs and brooms, where the player moves past the ground.
+note WallTraceArg Where the player stands, how they are turned and where they want to go, for looking for a wall to merge into or to move along.
+note JointCallback Its only function is called for each joint while the matrices of a model are made, and may change the joint.
+note 00676BF4 The scale of a bone reaches its children the way the model was made: the plain one, Maya's or Softimage's.
+note 006772EC Maya: a child bone is not scaled by its parent when it says so.
+note 00677B90 Softimage: scales are multiplied from bone to bone apart from the matrices.
+note 004A8930 The world is cut into 26 x 26 cells; the one the position is in and those around it are collected.
+note 004A8564 The polygons near the way are looked up once, so several checks of the same frame can use them.
+note PlayerFrescoJointCallback Lets the lamp swing in the hand of the painting.
+note 001DD530 The hint glasses color the whole picture, so their filter is shown and hidden here too.
+note 0028D820 As a painting the player moves on every second frame only, twice as far.
+note 0034097C Remembers where the player last stood safely: no edge may be near in the eight directions, or the point is moved away from it.
+note PlayerWallInfo After three frames without a wall the painting has to come out.
+note 005299E4 The player is under the moving room and inside its box.
+note 004CF864 Puts the meshes into the lists of the world's renderer or takes them out; all of them if mesh is -1.
+note 00556F8C The player bounces off something springy.
+note 0028D580 With the shield, a package or the lantern out, the animation made for it is played instead.
+note 005C7318 Fills the table of the player's animations; their numbers are PlayerAnimId.
+field PlayerItemSlot 0 PlayerObject* mPlayer
+field PlayerItemSlot 4 s8 mIndex
+field PlayerItemSlot 5 s8 mItem
+field PlayerItemSlot 6 s8 mNextItem
+field PlayerObject 59C sead::Vector3f mMoveInput
+field PlayerObject 5A8 f32 mWallScaleGoal
+field PlayerObject 5AC PlayerWallInfo mWallInfo
+field PlayerObject 5F4 WallTracer* mWallTracer
+field PlayerObject 608 PlayerColliders* mColliders
+field PlayerObject 60C Shadow* mShadow
+field PlayerObject 610 PlayerTalker* mTalker
+field PlayerObject 61C FissureModel* mFissureModel
+field PlayerObject 620 s32 mCarriedId
+field PlayerObject 62C s32 mBoomerangId
+field PlayerObject 630 PlayerPart* mParts[25]
+field PlayerObject 694 PlayerItemSlot mItemSlots[3]
+field PlayerObject 6BB bool mIsHidden
+field PlayerObject 6BC bool mIsVisible
+field PlayerObject 6BE bool mAreItemModelsNew
+field PlayerObject 6BF bool mHasLookAt
+field PlayerObject 6C0 bool mIsRentItemBack
+field PlayerObject 6C1 bool mIsLifeLocked
+field PlayerObject 6C2 bool mWasInEvent
+field PlayerObject 6C3 bool mIsLowLifeSoundOff
+field PlayerObject 6C5 bool mIsWallInDisabled
+field PlayerObject 6C6 bool mIsCollisionOff
+field PlayerObject 6C7 bool mIsWallInDisabledByArea
+field PlayerObject 6C8 bool mRefillsLifeOnEnter
+field PlayerObject 6D0 f32 mShadowScale
+field PlayerObject 6D4 xlink::HandleELink mSplashEffect
+field PlayerObject 6DC xlink::HandleELink mRunEffect
+field PlayerObject 6E4 RailWalker mRailWalker
+field PlayerObject 70C sead::Vector3f mLookAtPosition
+field PlayerObject 718 f32 mLookAtRate
+field PlayerObject 71C s32 mPrevAngle
+field PlayerObject 720 f32 mSandPillarHeight
+field PlayerObject 724 f32 mModelOffsetY
+field PlayerModelResources 10 H3dModel* mModels[32]
+field PlayerModelResources 90 H3dModel* mSilhouetteModels[32]
+field PlayerModelResources 110 AnimData* mAnims[176]
+field PlayerColliders 10 PlayerObject* mPlayer
+field PlayerColliders 14 sead::Vector3f* mPosition
+field PlayerMgr 10 PlayerObject* mPlayer
+field PlayerMgr 18 PlayerMover* mMover
+field PlayerObjectMgr 10 PlayerModelResources* mModelResources
+field PlayerMover 50 WallTracer* mWallTracer
+field PlayerStateMgr 14 PlayerInput* mInput
+field PlayerStateMgr 18 PlayerModel* mModel
+field PlayerStateMgr 1C PlayerMover* mMover
+field AnimBindingSlot 0 AnimBinding mBinding
+field AnimBindingSlot 8 AnimKeyCaches mKeyCaches
+field AnimBindingSlot 10 bool mIsUsed
+field AnimBindingSlot 11 bool mIsMaterial
+field AnimTrack 4 AnimData* mResource
+field AnimTrack 24 s8 mSlotIndex
+field AnimTrack 25 bool mIsNew
+field AnimRequest 58 bool mKeepsPrevMoving
+field Animator 0 s32 mType
+field Animator 8 AnimData** mResources
+field Animator 10 s32 mTrackNumMax
+field Animator 1C s32 mPrevTrackNumMax
+field Animator 24 AnimRequest mRequest
+field Animator 90 s32 mSlotNum
+field Animator 94 AnimBindingSlot* mSlots
+field Animator 98 s32 mExcludedBoneNum
+field Animator 9C s32 mExcludedBoneNumMax
+field Animator A0 u16* mExcludedBones
+field SoundMgr 58 ActorBase* mPlayerActor
+field GameAudio3DMgr 8C ActorBase* mPlayer
+field ModelTexture 3C sead::RenderBuffer mRenderBuffer
+field ModelTexture 178 sead::PtrArrayImpl mModels
+field ModelTexture 184 ActorModel* mMainModel
+field PlayerMover 2C ModelTexture* mFrescoTexture
+field PlayerMover 34 PlayerInput* mPlayerInput
+field PlayerMover 38 PlayerModel* mPlayerModel
+field PlayerFresco 20 ModelTexture* mTexture
+field PlayerModel 30 ModelTexture* mTexture
+field PlayerModel 14 ActorModel* mSilhouetteModel
+field PlayerModel BC sead::Vector3f mGroundNormal
+field PlayerModel 124 s32 mAngle
+field PlayerModel 128 s32 mSlopeAngle
+field PlayerModel CD bool mIsTurning
+field PlayerModel C9 bool mIsSilhouetteEnabled
+field PlayerModel CC bool mIsInvincible
+field PlayerModel F4 s32 mInvincibleGlowPhase
+field PlayerModel F8 s32 mGlowFrames
+field PlayerModel B0 sead::Vector3f mOffset
+field PlayerModel AC s32 mAngleX
+field PlayerStateMgr C0 bool mIsUsingHintGlasses
+field PlayerStateMgr 7F u8 mBlinkFrames
+field PlayerStateMgr 80 u8 mNoBlinkFrames
+field PlayerStateMgr C6 bool mIsAppleRed
+field PlayerMagic 14 f32 mUseRate
+field PlayerMagic 2C f32 mRefilledAmount
+field PlayerMagic 39 bool mIsInUse
+field DeadTimer 4 PlayerObject* mPlayer
+field DeadTimer 8 s32 mFrames
+field PlayerModelEffect 0 PlayerStateMgr* mStateMgr
+field PlayerModelEffect 4 Spring mSpring
+field PlayerModelEffect C s32 mSwordBeamWait
+field PlayerModelEffect 10 s32 mFrames
+field PlayerModelEffect 14 f32 mOffsetY
+field PlayerModelEffect 18 bool mIsInvincible
+field PlayerModelEffect 1C f32 mShadowRate
+field PlayerModelEffect 20 f32 mShadowRateGoal
+field PlayerStateMgr 54 DeadTimer mDeadTimer
+field PlayerStateMgr 68 Event* mGameOverEvent
+field PlayerStateMgr 74 BellEvent* mBellEvent
+field PlayerStateMgr BD bool mIsGameOverWanted
+field PlayerStateMgr C5 bool mIsEatingApple
+field PlayerStateMgr C7 bool mCanPlayIdleAnim
+field PlayerStateMgr CB bool mIsHeldItemLowered
+field PlayerStateMgr CD bool mCanSetSafePoint
+field PlayerStateMgr CE bool mCanRingBell
+field PlayerStateMgr 84 s8 mHeldItem
+field PlayerStateMgr 150 u8 mWaitingItem
+field PlayerMover 16B bool mTouchesHurtingWall
+field PlayerMover 170 sead::Vector3f mHurtingWallNormal
+field PlayerStateMgr 164 StageLocation mPrevStage
+field PlayerFrescoModel 8 Animator* mLineAnimator
+field PlayerFrescoModel 10 s32 mHintGlassesMesh
+field PlayerFrescoModel 14 s32 mRingMesh
+field PlayerFrescoModel 18 s32 mFlippedRingMesh
+field PlayerFrescoModel 1C s32 mKandelaarMesh
+field PlayerFrescoModel 20 s32 mKandelaarBone
+field PlayerStateMgr 98 PlayerModelEffect mModelEffect
+field WallTraceArg 0 sead::Vector3f mPosition
+field WallTraceArg C sead::Matrix33f mAxes
+field WallTraceArg 30 sead::Vector2f mMove
+field WallTraceArg 38 sead::Vector3f mOffset
+field ActorModel 16C JointCallback* mJointCallback
+field PlayerFrescoJointCallback 4 PlayerFresco* mFresco
+field PlayerFrescoJointCallback 8 s32 mJoint
+field PlayerFresco CC PlayerFrescoJointCallback mKandelaarCallback
+field PlayerFresco D8 s32 mKandelaarAngle
+field PlayerFresco DC s32 mKandelaarAngleVelocity
+field PlayerFresco E0 sead::Vector3f mKandelaarPosition
+field PlayerFresco EC sead::Vector3f mPrevKandelaarPosition
+field WallTracer 0 WallTracerWork* mWork
+field WallTracer 3B40 sead::Vector3f mPosition
+field WallTracer 3B4C sead::Matrix33f mAxes
+field WallTracer 3B88 sead::Vector3f mSideNormals[2]
+field WallTracer 3BA4 s32 mActorId
+field WallTracer 3BAC u16 mAttribute
+field WallTracer 3BAE u8 mResult
+field PlayerModel CA bool mIsLookingAt
+field PlayerModel D0 sead::Vector3f mLookAtPosition
+field PlayerModel 11C f32 mLookAtRate
+field PlayerPart 8 PlayerItems* mItems
+field PlayerModel 110 u32 mConstantColor
+field PlayerAnim 18 s32 mWallFrames
+field PlayerStateMgr BC bool mIsRoomChangeWanted
+field PlayerStateMgr D8 bool mHasNextRoom
+field PlayerStateMgr D9 bool mIsNextRoomInStage
+field PlayerStateMgr DC RoomExit mNextRoom
+field PlayerStateMgr 104 sead::Vector3f mNextRoomDirection
+field PlayerStateMgr 110 f32 mNextRoomDistance
+field PlayerStateMgr 114 bool mHasNextFloor
+field PlayerStateMgr 118 RoomExit mNextFloor
+field WallTraceArg 68 ActorModel* mModel
+field WallTraceArg 9C s32* mActorId
+field PlayerInput 28 f32 mWallMove
+field PlayerInput 30 sead::Vector2f mAddedStick
+field PlayerModelResources 430 s8 mClothes
+field PlayerWallInfo 0 bool mIsFlipped
+field PlayerWallInfo 1 bool mIsLeavingForbidden
+field PlayerWallInfo 2 bool mHasWall
+field PlayerWallInfo 3 u8 mFramesWithoutWall
+field PlayerMover 534 u8 mSplashMaterial
+field PlayerMover 58 f32 mWallSteepness
+field PlayerMover 160 f32 mBodyCheckAhead
+field PlayerMgr 2C s32* mCarriedId
+field PlayerAnim 16 PlayerAnimId mAnim
+field Drawable 89 u8 mLayer
+field PlayerAnim 14 PlayerAnimId mNextAnim
+slot PlayerFrescoJointCallback 0 s32 updateJoint(s32 skeleton, s32 joint)
+func 00149D2C Life::Life()
+func 00149D90 void SoundMgr::setCamera(MainCamera* camera)
+func 00149D98 void GameAudio3DMgr::setCamera(MainCamera* camera)
+func 0014A0E8 void SoundMgr::setPlayer(ActorBase* player)
+func 001DC4C8 void PlayerObject::returnToSafePoint(s32 angle)
+func 001DC928 void PlayerObject::setSilhouetteEnabled(bool isEnabled)
+func 001DC844 void PlayerObject::setHidden(bool isHidden)
+func 001DC9C8 void PlayerObject::updateModel()
+func 001DCDA4 void PlayerObject::prepareStage()
+func 001DCF58 void PlayerObject::updateRunEffect()
+func 001DD1D8 void PlayerObject::updateLookAt()
+func 001DD484 bool PlayerMgr::addLife(s32 num, s32 a2)
+func 001DD530 void PlayerObject::updateParts()
+func 001DDA48 bool PlayerObject::onSandPillarContact(ContactInfo* contact)
+func 001DDAF0 PlayerItemSlot* PlayerObject::findItemSlot(ItemId item)
+func 001DDB70 void PlayerObject::setSplashEffect(bool isOn, s32 material)
+func 001DE378 bool PlayerObject::setPosition(sead::Vector3f* position, s32 angle)
+func 001DE958 void PlayerObject::onShieldGuard()
+func 001DEA54 PlayerObject::PlayerObject(ActorParam* param)
+func 001E45E0 void PlayerWallInfo::reset()
+func 001E44C4 bool PlayerWallInfo::getMove(sead::Vector3f* outMove, sead::Vector3f* position)
+func 0028BF6C void PlayerModel::createEventPlayers(EventPlayer* upperEventPlayer, S_001E1EDC* a2)
+func 0028C010 void PlayerModel::updateMatrix()
+func 0028C02C void PlayerModel::setVisible(bool isVisible)
+func 0028C068 void PlayerModel::update(sead::Vector3f* scale, s32 angle, sead::Vector3f* position, PlayerWallInfo* wallInfo)
+func 0028C1B0 void PlayerModel::updateGlow()
+func 0028C318 void PlayerModel::setSilhouetteEnabled(bool isEnabled)
+func 0028C328 void PlayerModel::stopGlow()
+func 0028C388 void PlayerModel::startGlow()
+func 0028C3E8 void PlayerModel::setGroundMaterial(s32 material, s32 kind)
+func 0028C40C void PlayerModel::setGloves(s32 level)
+func 0028C45C void PlayerModel::setSheath(s32 swordLevel, bool isVisible)
+func 0028C4CC void PlayerModel::setClothes(f32 frame)
+func 0028C4F8 void PlayerModel::setInvincible(bool isInvincible)
+func 0028C5D0 void PlayerModel::updateInvincibleGlow()
+func 0028D7DC void PlayerAnim::reload()
+func 0028F968 void PlayerStateMgr::getShadowPosition(sead::Vector3f* outPosition)
+func 0028FE4C void PlayerStateMgr::updateModel()
+func 00290EA8 void PlayerStateMgr::onEventCalc(Event* event)
+func 002914A0 void PlayerStateMgr::stopBlinking()
+func 002927A0 void PlayerStateMgr::update(PlayerColliders* colliders, bool isInEvent)
+func 002D175C void PlayerFresco::loadModel(s8 clothes, sead::Heap* heap)
+func 002D1C78 void PlayerFresco::createModels(ModelResource* resource, bool isSecond)
+func 002D2AEC void PlayerFresco::playStepSound(s32 modelIndex, s32 state)
+func 002D3040 void PlayerFresco::loadSecondModel()
+func 002D4188 void PlayerPart::setVisible(bool isVisible)
+func 002D41B0 void PlayerPart::setGroundMaterial(s32 material, s32 kind)
+func 002D4404 void PlayerItemSlot::initialize(PlayerObject* player, s8 index)
+func 002D4434 void PlayerItemSlot::dropLostItem()
+func 002D4460 void PlayerItemSlot::update()
+func 002D455C void PlayerItemSlot::setItem(ItemId item, bool a2, bool a3)
+func 002D4678 PlayerItemSlot::PlayerItemSlot()
+func 002D4C30 FissureModel::FissureModel(PlayerModelResources* resources)
+func 0031E324 void PlayerInput::update(PlayerWallInfo* wallInfo)
+func 0054D04C void PlayerInput::readStick(sead::Vector2f* stick, f32* outPower, s32* outAngle, s32* outStickAngle)
+func 0034097C void PlayerMover::updateGroundAndSafePoint()
+func 00341240 void PlayerMover::resetSweepStart()
+func 00341290 void PlayerMover::prepareStage(bool areItemModelsNew)
+func 003426E4 void PlayerMover::applyGravity()
+func 00342C24 void PlayerMover::update(bool ignoresCollision)
+func 005530A4 bool PlayerMover::isBelowFloatRoom()
+func 003613F0 void PlayerMgr::setPlayer(PlayerObject* player, PlayerStateMgr* stateMgr)
+func 003614CC static PlayerMgr* PlayerMgr::createInstance(sead::Heap* heap)
+func 00409250 void GameAudio3DMgr::setListenerMatrix(sead::Matrix34f* matrix)
+func 004A7620 bool CollisionMgr::checkSphere(SphereSweepQuery* query, s32 layerMask, f32 minRate, f32 maxRate)
+func 004CE9C4 void PlayerModel::setBracelet(bool isVisible, s32 level)
+func 004EAA74 void SoundMgr::setGroundMaterial(s32 material)
+func 0052E454 bool PlayerObject::hasNoGround(sead::Vector3f* position, bool a2, f32 depth)
+func 0052E58C bool PlayerObject::isShieldUp()
+func 0052E620 bool PlayerObject::canEnterWall(bool ignoresGround)
+func 0052E7D8 s32 PlayerObject::getDamage(s32 damage)
+func 0052E920 bool PlayerObject::isCarryingInState(s32 state)
+func 0052EB7C bool PlayerObject::isNotInDemoState()
+func 0052EE94 bool PlayerObject::hasFlippers()
+func 0052EEA4 bool PlayerObject::isLifeLow()
+func 0053ECEC sead::Matrix34f* PlayerModel::getMatrix()
+func 0053ECF8 sead::Matrix34f* PlayerModel::getCenterMatrix()
+func 0053F418 bool PlayerStateMgr::isBlinkedOut()
+func 0053F480 bool PlayerMgr::isCutting()
+func 0053F488 bool PlayerStateMgr::isCutting()
+func 0053F4BC bool PlayerStateMgr::isInEvent()
+func 0053F5E0 s32 PlayerStateMgr::getStateGroup()
+func 0053F5F4 s32 PlayerStateMgr::getPrevStateGroup()
+func 0053F608 bool PlayerStateMgr::canSearchWall()
+func 0053F7A8 bool PlayerMgr::isInvincible()
+func 0053F7B0 bool PlayerStateMgr::isInvincible()
+func 0053F7B8 bool PlayerStateMgr::isNotFalling()
+func 0053F7CC PlayerAnimId PlayerStateMgr::getIdleAnim()
+func 0053F98C s32 PlayerStateMgr::getNextState()
+func 0053F9B8 bool PlayerMgr::isUsingHintGlasses()
+func 0053F9C0 bool PlayerStateMgr::isUsingHintGlasses()
+func 0053F9C8 bool PlayerStateMgr::showsFins()
+func 0054000C bool PlayerStateMgr::showsShield()
+func 00540048 bool PlayerStateMgr::canChangeItems()
+func 005591A0 bool DeadTimer::isOver()
+func 00377308 void DeadTimer::update(bool isInEvent)
+func 004D8650 void slerp(sead::Vector3f* out, sead::Vector3f* from, sead::Vector3f* to, sead::Vector3f* up, f32 rate)
+func 004D891C void turnVectorTo(sead::Vector3f* out, sead::Vector3f* from, sead::Vector3f* to, sead::Vector3f* up, f32 rate, f32 maxAngle)
+func 004D89B8 f32 angleBetween(sead::Vector3f* a, sead::Vector3f* b)
+func 004997A0 F3 lerp(sead::Vector3f* from, sead::Vector3f* to, f32 rate)
+func 00169344 void Animator::startTracks(AnimRequest* request)
+func 001692F8 void Animator::setRequest(AnimRequest* request)
+func 00270A2C AnimTrack::AnimTrack()
+func 00169A28 AnimBindingSlot::AnimBindingSlot()
+func 0014A0F4 void GameAudio3DMgr::setPlayer(ActorBase* player)
+func 002FF7D0 void ModelTexture::removeModel(ActorModel* model)
+func 002FF73C void ModelTexture::clearModels()
+func 001DCE44 bool PlayerObject::enterOrLeaveWall(bool isForced, bool ignoresGround)
+func 001DD0C0 void PlayerMgr::setLightSets(s32 modelSet, s32 frescoSet, u8 frescoBowSet)
+func 001DD0C8 void PlayerObject::setLightSets(s32 modelSet, s32 frescoSet, u8 frescoBowSet)
+func 004CE7F4 void PlayerModel::setLightSet(s32 lightSet)
+func 002D4194 void PlayerPart::setLightSet(s32 lightSet)
+func 001E9098 bool WallTracer::getSideNormal(sead::Vector3f* outNormal, bool isKnown, f32 distance)
+func 0028F7B0 void* PlayerStateMgr::changeState(s32 state)
+func 002D3CD4 bool PlayerMagic::update(PlayerWallInfo* wallInfo, bool canRunOut, bool isInEvent)
+func 0028FE68 void PlayerModelEffect::update()
+func 002904F8 void PlayerStateMgr::updateCanRingBell()
+func 0028FA44 bool PlayerStateMgr::checkWallDamage()
+func 0053F72C bool PlayerStateMgr::isInAir()
+func 0053F768 bool PlayerStateMgr::showsBoomerang()
+func 0053F910 bool PlayerStateMgr::ignoresCollision()
+func 0053F998 bool PlayerStateMgr::canRunOutOfMagic()
+func 0053F6D8 bool PlayerStateMgr::isPressedToGround()
+func 00540230 bool PlayerStateMgr::showsPaper()
+func 0053F164 bool PlayerStateMgr::showsPackage()
+func 0053FC7C bool PlayerStateMgr::canSetSafePoint()
+func 0053FF58 bool PlayerStateMgr::canStandStill()
+func 003615D8 void PlayerMgr::disableSafePoint()
+func 00537C3C static bool PlayerObject::canMerge()
+func 00293388 void PlayerStateMgr::rememberStage()
+func 00341D28 void PlayerMover::collide(bool usesListener, bool isMoved)
+func 003408B4 void PlayerMover::collideMerged()
+func 00341328 void PlayerMover::resetFrame()
+func 00341458 void PlayerMover::slideAroundCorner()
+func 002D28D0 f32 PlayerFresco::getNormalMapFrame(s32* actorId, s32 attribute)
+func 002D2C80 void PlayerFresco::updateModelParts(PlayerFrescoModel* model, bool isFlipped)
+func 0052ED54 static bool PlayerObject::isDerivedFrom(PlayerObject* player, sead::RuntimeTypeInfo::Interface* typeInfo)
+func 0053FD00 bool PlayerStateMgr::isReachingOut()
+func 00540084 bool PlayerStateMgr::followsGround()
+func 0053FB04 bool PlayerStateMgr::isWalking()
+func 0052EE58 static bool PlayerObject::isMiniGameStage()
+func 00676BF4 void H3dSkeletonState::updateMatrices(sead::Matrix34f* root)
+func 006772EC void H3dSkeletonState::updateMatricesMaya(sead::Matrix34f* root)
+func 00677B90 void H3dSkeletonState::updateMatricesSoftimage(sead::Matrix34f* root)
+func 00676F18 void H3dSkeletonState::updateMatricesWithCallback(sead::Matrix34f* root, JointCallback* callback)
+func 006776F8 void H3dSkeletonState::updateMatricesMayaWithCallback(sead::Matrix34f* root, JointCallback* callback)
+func 00677FEC void H3dSkeletonState::updateMatricesSoftimageWithCallback(sead::Matrix34f* root, JointCallback* callback)
+func 004A8930 void CollisionMgr::collectCells(sead::Vector3f* position, sead::PtrArrayImpl* out, s32 layer)
+func 004A8334 void CollisionMgr::cachePolygons(SweepQuery* query, s32 a2, CollisionShape* shape, s32 layerMask, s32 a5)
+func 004A8564 void CollisionMgr::cachePolygonsForSweep(SphereSweepQuery* query, s32 layerMask, s32 a3)
+func 0028C920 void PlayerModel::setLookAt(bool isOn, sead::Vector3f* position, f32 rate, f32 a4)
+func 002914B0 void PlayerStateMgr::updateStage()
+func 002D43C8 PlayerPart::PlayerPart(PlayerItems* items)
+func 0053ED74 sead::Matrix34f* PlayerModel::getRightHandMatrix()
+func 00270878 void FilterMgr::showGlassFilter(bool isInstant)
+func 00270954 void FilterMgr::hideGlassFilter()
+func 004CF5DC void* ActorModel::setConstantColor(s32 material, s32 index, u32* color)
+func 0028C788 void PlayerModel::setGlowEnabled(bool isEnabled)
+func 0052E8A0 bool PlayerObject::isDead()
+func 00552FC0 bool PlayerMover::isOnGround()
+func 002FF74C void ModelTexture::addModel(ActorModel* model, bool isMain)
+func 00260C78 static bool AnimTrack::isFramePassed(f32 frame, f32 current, f32 previous, f32 end)
+func 0052E8BC bool PlayerObject::hasKandelaarOut()
+func 0052E8B4 bool PlayerStateMgr::hasKandelaarOut()
+func 002C1540 void ActorModel::setTextureScaleU(f32 scale)
+func 002C15CC void ActorModel::setTextureOffsetU(f32 offset)
+func 002D3194 void PlayerFresco::updateModel(WallTraceArg* arg, s16 state, bool isFlipped, f32 speed, s32 attribute)
+func 001DE0E8 void PlayerObject::updateModelMaterial(s32 material, s32 kind)
+func 004D02B0 void FissureModel::enterSleep()
+func 005299E4 bool MapPartsMoveBase::isPlayerBelow()
+func 004D0134 void ActorModel::setMeshLayer(u8 layer)
+func 004D012C void PlayerFresco::setMeshLayer(u8 layer)
+func 004D02E8 void ActorModel::setGlowFlag(bool isOn)
+func 004CF864 void ActorModel::setRegistered(bool isRegistered, s32 mesh)
+func 002D46A4 void FissureModel::executeSleep()
+func 004A8030 bool CollisionMgr::checkLine(SweepQuery* query, s32 layerMask)
+func 004CEAC0 void MapDungeon::setVisible(bool isVisible)
+func 00556F8C bool PlayerState::isBoyoyon()
+func 0028D580 void PlayerAnim::play(PlayerAnimId anim, bool isRestarted, bool isBlended, s32 blendFrames)
+func 00290470 bool PlayerStateMgr::startBell(s32 a1, s32 a2, s32 a3)
+var 0070FB7C u8 sGlowColor[4]
+var 0070FB80 s32 sGlowPhaseSpeed
+var 0070FB84 u8 sInvincibleGlowColor[4]
+var 0070FB88 u8 sInvincibleGlowBaseColor[4]
+local 00169A80 animName=b30 requestNum=0,0.2.r2 request=1d,1.1.r3 startFrame=68,0.2.s0 weight=d8,0.3.s16 request2=2a,0.1.r2 requestFrame=4c,0.2.s0 requestSpeed=4c,0.2.s1 isLoop=3e,0.1.r14 requestIndex=11,0.1.r0 trackIndex=26,0.1.r0 slotTrack=a7,0.1.r0 prevIndex=7f,0.2.r0 stopIndex=c6,0.2.r0 prevTrackIndex=f9,0.1.r1 playIndex=130,0.1.r1 nextFrame=108,0.4.s0 nextFrame2=13f,0.4.s16 loopNum=126,0.2.r3 loopNum2=114,0.2.r3 loopNum3=15e,0.2.r3 loopNum4=14c,0.2.r3 prevFrames=108,0.3.r0 frames=13f,0.6.r0
+local 0016A02C boneNum=0,0.4.r9 curveNumMax=0,0.5.r10 resourceIndex=0,0.8.r0 indexSize=28,0.2.r7 cacheSize=28,0.6.r8 size=34,0.2.r5 buffer=34,0.9.r6 indices=46,1.0.r1 slotIndex=69,0.0.r5 excludedNumMax=70,0.0.r5 excludedBones=75,0.1.r0
+local 0016A2FC trackSize=15,0.17.r8 tracks=15,0.20.r0 prevTracks=37,0.1.r0 slots=4d,0.2.r0 resources=5e,0.1.r0 index=67,0.2.r2
+local 00169344 entry=b,1.2.r0 anim=f,0.0.r1 resource=17,0.0.r8 frames=24,0.3.r1 isLoop=2c,0.1.r2 frame=39,0.2.s0 speed=39,0.2.s1 slot=48,0.7.r7
+local 001DBEE4 arg=b30
+local 001DC4C8 room=0,0.5.k-136 isInSandPillar=0,0.12.r6 position=b94 it=0,0.23.r4 pillar=24,0.1.r5 safePoint=a4,0.1.r0 lineStart=b38 query=b78 delegate=b48 offset=b7c
+local 001DC928 isAttraction=a,1.0.r2 isShooterRoom=f,1.0.r1 isShown=20,1.0.r1
+local 00149B68 lifeMax=a,1.0.r1 newLifeMax=b,0.0.r2 newLife=12,0.0.r1
+local 00149BD4 newLife=a,1.0.r1
+local 00149D98 atX=94,0.10.r1 atY=94,0.11.r0 atZ=94,0.11.r2
+local 001DB544 course2=0,0.3.r0
+local 001DC9C8 isCreditsStage=0,0.1.r1 isBare=1f,0.0.r5 clothes=1f,0.1.r0 clothesFrame=16,0.4.s0 canMerge=28,0.7.r0 turnSize=39,0.30.r0 part=80,0.1.r0 part2=92,0.1.r0 showsShadow=a9,1.0.r1 i=88,0.0.r5 j=8b,0.6.r5 slot=c8,0.0.r0 offset=b48 scale=b34 modelPosition=b28 position=b54 shadowPosition=b5c shadowScale2=b4c
+local 001DCDA4 areItemModelsNew=0,0.6.r0 part=d,0.1.r0
+local 001DCE44 canEnter=0,0.3.r0 state=2d,0.0.r0 state2=8,0.4.r0 wall=8,0.2.r4
+local 001DCF58 handle=b20
+local 001DD1D8 target=b50 headPosition=b44 minY=8,0.16.s1 toTarget=b5c forward=b38 direction=b20
+local 001DD530 hasBoomerang=d2,0.1.r0 showsShield=24,0.6.r0 showsPackage=32,0.1.r0 showsPaper=46,0.1.r0 slot=68,0.0.r0 showsFins=8d,0.1.r0
+local 001DDB70 effectName=21,0.1.r6 handle=b18
+local 001DE378 transition=19,1.1.r5
+local 001DE420 canChangeItems=3b,0.1.r0 newScale=50,0.0.s0 isInEvent=64,0.2.r5 canRunOut=64,0.4.r0 canRunOut2=64,0.7.r2 isEmpty=6e,0.6.r0 hasEvent=81,1.0.r6 ignoresCollision=83,0.22.r0 ignoresCollision2=83,0.27.r1 lowLife=a3,0.10.r0 isInEvent2=e5,1.0.r12 isGameOverStart=fb,0.0.r0
+local 001DE958 handPosition=b30 handle=b18 handMatrix=0,0.8.r0 elink=0,0.21.r1
+local 0028C068 scaleOrPosition=b30
+local 0028C40C frame=0,0.1.s0
+local 0028C45C frame=4,1.0.s0
+local 001E9098 hits=b300 hitBuffer=b2f4 center=bf4 traceArg=be0 corner=ba8 tracer=b98 reverseSide=b5c point=b50 radius=c9,0.8.s1 surface=25,0.7.r1 body=25,0.9.r5 polygon=25,0.12.r7 i2=3c,0.3.r1 i3=25,0.13.r1 weightSum=18a,1.0.s0 weightRate=198,0.6.s16 length=1bf,0.1.s0 n2=18a,1.1.r0 hit=198,0.4.r0
+local 0028C1B0 color=b20 sine=8,0.14.r1 sineStep=8,0.16.s4 sineBase=8,0.3.s2 newGlowFrames=33,0.6.r0 i=2b,0.5.r4 j=3d,0.2.r4
+local 0028C5D0 colors=b20 sine=6,0.12.r0 sineStep=6,0.13.s4 sineBase=6,0.3.s2 i=2c,0.5.r4 j=34,0.3.r4
+local 0028F968 feet=b38 center=b20 weightedFeet=b44 weightedCenter=b58 temp=b2c
+local 0028FA44 forward=b30 isFacingAway=2e,1.0.r5
+local 0028FE68 offsetGoal=61,0.5.s4 step=6a,1.0.s0 newRate=75,0.0.s0 stage2=54,0.3.r0
+local 002904F8 group=e,0.2.r0
+local 002908B8 hasChanged=168,0.0.r0 info=9,0.3.r7 group=9,0.4.r1 nextGroup=9,0.5.r6 leaveFunction=18,0.6.r0 heldItem=71,0.0.r0 flags=3c,0.0.r3 anim=ae,0.0.r6 blendFrames=c0,0.0.s18 isMerged=ed,1.0.r0 speed=f3,0.2.s16 heldId=f3,0.4.r1 isBlended2=dc,1.0.r8 stateName=159,0.5.r0 change=b60
+local 00290EA8 isShown=9b,0.0.r9 nextRoom=82,0.6.r0 parity=82,0.7.r3 shownRoom=92,1.1.r12 kind=d7,0.2.r1 kind2=133,0.2.r0 toArea=b38
+local 002927A0 isStaggering=75,0.0.r7 knockSpeed=138,0.0.s16 damageKind=135,0.0.r5 knockAngle=160,0.5.r10 turn=172,0.5.r0 isFromBehind=17c,1.0.r9 isShielded=17f,0.4.r11 damageState=189,0.7.r5 hasChanged=278,0.1.r0 idleAnim2=288,0.3.r6 isBattle=2e6,0.2.r0
+local 002D175C loadArg=b70 model3=a,0.1.r6 none=3,0.4.r9 oldHeap=17,1.0.r4
+local 002D2648 request=b88 isStateNew=b,1.0.r1 firstModel=e,1.0.r5 isFramePassed=78,0.9.r0 track=78,0.6.r0
+local 002D28D0 material=20,0.1.r0 frame=1e,0.0.s0
+local 002D2AEC side=1e,0.2.r6 front=11,0.1.r6 track=1e,0.5.r0 track2=32,0.3.r0 track3=11,0.4.r0 track4=4c,0.3.r0 track5=3f,0.3.r0 frame=1e,0.6.s1 prevFrame=1e,0.6.s2 endFrame=1e,0.7.s3
+local 002D2C80 goalAngle=73,1.0.r0 goalAngle2=b2c move=b38 other=8,0.1.r2 otherModel=8,0.2.r1 shownModel=cc,0.7.r0 bone=cc,0.9.r0
+local 002D3040 loadArg=b60 nextTunic2=14,1.0.r0
+local 002D3194 animSpeed=15,0.4.s0 shownModel=2d,0.55.r0 shownModel2=2d,0.67.r0
+local 002D1C78 first=4,1.0.r4 side=6,0.19.r4 lightSet=6,0.25.r0 lightSet2=db,0.65.r0
+local 002D4404 item=1,1.0.r3
+local 002D455C isElsewhere=3e,1.0.r0
+local 002D4C30 resource=0,0.19.r6 startFrame=173,0.40.r0 randomFrame=173,0.38.s0
+local 0031E324 stick=b20 padAngle=b24 slant=2c,0.2.r0 slantMax=33,0.1.r2 slantMin=36,1.0.r1 newAngle=4e,0.5.r0 stickX=f,0.10.s0 stickY=f,0.9.s2
+local 0034097C isSpecialRoom=9e,0.1.r10 dropNum=125,0.1.r9 directionIndex=125,0.10.r5 highestY=125,0.7.s16 wasDrop=125,0.9.r11 isDrop=16c,1.0.r6 isEdge=182,1.0.r5 dropDirection=b84 backOff=bdc direction=bcc heightDifference=1c9,0.2.r0 heightDifference2=165,0.1.s0 canStandStill=2b,0.2.r0
+local 003408B4 query=b98
+local 00341290 oldHeap=a,1.0.r5
+local 003413E4 moveX=0,0.1.s0 moveY=0,0.5.s1 moveZ=0,0.5.s2
+local 003425C4 groundY=16,0.37.s0
+local 003426E4 velocityY=11,0.3.s0
+local 00341D28 mover=8,0.2.r0 isNotFalling=77,0.0.r9 touchesWall=d,0.0.r11 isHeadHigh=39,0.9.r2 radiusScale=89,0.1.s16 radius=93,0.10.s17 isLow=c1,0.14.r0 radiusScale2=123,0.3.s16 originY=123,0.3.s16 extraRadius=1d9,0.6.s16 touchesWall2=1c0,0.0.r5
+local 00341458 isAgainstWall=17,0.8.r12 direction=b54 sine=b68 cosine=b64 maxSpeed=3c,0.8.s16 start=b40 end=b34 speed=b0,0.5.s2 speed2=96,0.6.s2 temp=b28 ahead=b60
+local 00342C24 velocityX=1c,0.6.s21 slopeDot=f8,0.19.s0 speed=f8,0.38.s2 carrySpeed=f8,0.42.s1 isOutOfWall=142,1.0.r0 followsGround=171,0.28.r0 groundY=190,0.31.s19 hasGround=190,0.39.r0 canSearchWall=218,0.2.r0 wall=325,0.2.r5 hasWall=325,0.4.r0 framesWithoutWall=3cb,0.2.r1 isFlipped=34c,0.26.F0 grip=4a3,0.1.s0 wallSpeed=38f,0.3.s0 pushVelocity=4b2,0.0.r2 minStep=4a9,1.0.s1 maxStep=4a9,1.8.s2 isWalking=510,0.2.r0 steepness=3a9,0.4.s0 steepness2=398,0.4.s0
+local 003614CC memory=6,0.3.r0 mgr=b,1.1.r4
+local 00377308 isDead=2,0.2.r0 newFrames=9,0.1.r0
+local 004997A0 temp=b1c move=b28
+local 004D8650 fromDirection=b48 side=b3c t=0,0.1.s16 fromLength=1b,0.5.s22 toLength=33,0.6.s23 fromRate=81,0.4.s20 toRate=81,0.7.s21 cosine=47,0.7.s0 angle=8b,0.0.s0 sine=8b,0.3.s24 sideLength=59,0.9.s0 length=98,0.5.s0 outZ=12,0.4.r0
+local 004D891C angle=e,0.0.s2 turn=1a,0.0.s16
+local 004D89B8 angle=0,0.4.s2 lengthA=0,0.8.s1 lengthB=12,0.6.s1 cosine=22,0.2.s1 angle=0,0.2.s0
+local 004CEA18 material=6,0.3.r3 state=17,0.4.r2 visibleBits=20,0.0.r0 oldBits=20,0.3.r1 bit=20,0.4.r2
+local 005530A4 it=11,0.8.r4 actor=21,0.0.r5
+local 0052E454 query=b90 up=b4c start=b40 end=b34 down=b64 temp=b28
+local 0052E5E4 slot=0,0.0.r2
+local 0052E620 isAtEdge=4c,0.19.r0 depth=49,1.0.s16 normal=b50 offset=b40 feet=b30 temp=b24 wall=31,0.1.r5 result=b,0.0.r0
+local 0052E7D8 result=0,0.1.r0 clothes=3,0.0.r1
+local 0052E920 isCarrying=7,1.0.r0
+local 0052EEA4 lowLife=0,0.2.r0
+local 0053F418 cycles=8,0.3.r2 isOut=f,1.0.r1
+local 0053F7CC anim3=d,1.0.r0
+local 0053F9C8 isShown=0,0.2.r0
+local 0054000C isShown=b,1.0.r0
+local 0054D04C power=17,0.4.s3 power2=17,0.6.s0 lockFrames=10,0.1.r3 lockLength=14,0.0.r0
+local 0055B350 slope=4f,0.0.r0 angle=12,1.0.r0 side=a,0.3.s2
+local 005299E4 box=f,0.3.r4 up=b28 point=b1c isBelow=30,1.0.r0 body=c,0.0.r0
+local 004A8564 sphereAndQuery=bb8
+local 004A8304 list=0,0.0.r4 node=0,0.1.r0
+local 00676BF4 bone=16,0.2.r5 parent=16,0.7.r0 rootBone=5c,0.0.r0 rootMatrix=5c,0.7.r10 identity=8b,0.0.r0 childBone=27,0.4.r3 parentBone=27,0.7.r2 parentMatrix=27,0.10.r1 localMatrix=65,1.0.r2 worldMatrix=65,1.1.r0 scaledBone=96,0.0.r1 scaledMatrix=9d,0.2.r0
+local 006772EC bone=c,0.2.r5 parent=c,0.7.r0 rootBone=9b,0.0.r0 rootMatrix=9b,0.7.r10 identity=cc,0.0.r0 childBone=1d,0.4.r3 parentBone=1d,0.7.r2 parentMatrix=75,0.26.r1 localMatrix=75,0.7.r2 worldMatrix=a4,1.1.r0
+local 00676F18 bone=16,0.1.r4 parent=16,0.7.r0 rootBone=76,0.0.r0 rootMatrix=76,0.7.r11 identity=91,0.0.r0 childBone=2a,0.4.r3 parentBone=2a,0.7.r2 parentMatrix=2a,0.6.r0 scaledBone=c1,0.0.r1 scaledMatrix=c9,0.2.r0
+local 006776F8 bone=c,0.2.r4 parent=c,0.7.r0 rootBone=ab,0.0.r0 rootMatrix=ab,0.7.r11 identity=c7,0.0.r0 childBone=20,0.4.r3 parentBone=20,0.7.r2 parentMatrix=20,0.6.r0 scaledBone=f7,0.0.r1 scaledMatrix=ff,0.2.r0
+local 00677B90 bone=c,0.1.r5 parent=c,0.7.r0 rootBone=96,0.0.r0 identity=b3,0.0.r0 freeBone=cb,0.0.r0 childBone=1e,0.1.r9 parentBone=1e,0.11.r0
+local 00677FEC bone=c,0.2.r4 parent=c,0.7.r0 rootBone=b3,0.0.r0 identity=d1,0.0.r0 freeBone=e8,0.0.r0 childBone=20,0.1.r9 parentBone=20,0.11.r0
+local 004A8334 ownerId=16,0.1.r5 layer=82,0.3.k-76 allCells=16,0.6.r8 cell=23,0.2.r7 listEnd=2a,0.1.r6 listStart=30,0.0.r0 node=32,0.0.r4 body=35,0.0.r0 cellNum=51,0.8.r9 cellIndex=7f,0.0.r7 listEnd2=60,1.1.r6 node2=67,0.0.r4 body2=6a,0.0.r0
+local 004A8030 hasHit=92,1.0.r9 corrections=b58 cell=2e,0.3.r7 listEnd=37,0.1.r6 node=3f,0.0.r4 body=42,0.0.r0 isHit=4f,0.1.r0 cellNum=6f,0.0.r0 cellIndex=6f,0.1.r7 listEnd2=77,1.1.r6 node2=7e,0.0.r4 body2=81,0.0.r0 isHit2=8e,0.1.r0 nextLayer=9f,0.1.r0
+local 004A8930 cell=0,0.9.r0 list=0,0.11.r2 layerOffset=f,0.1.r1 cellBehind=1a,0.0.r3 cellLeft=55,0.0.r3 cellInFront=75,0.0.r2 listBehind=1c,0.1.r2 listBehindLeft=2c,0.1.r2 listBehindRight=3a,0.2.r2 listLeft=57,0.1.r2 listRight=67,1.0.r2 listInFront=77,1.0.r0 listInFrontRight=87,1.0.r0
+local 004A7620 work=b228 hasHit=0,0.20.r10 moveX=0,0.24.s1 moveY=0,0.25.s0 moveZ=0,0.26.s3 length=0,0.32.s0 stepped=90,0.0.s16 step=6f,0.7.s17 stepMax=6f,0.9.s0 hasStepHit=ec,1.0.r9 cellNum=1dd,0.0.r0 cellIndex=1dd,0.1.r8 listEnd2=1e5,1.1.r7 node2=1ec,0.0.r4 body2=1ef,0.0.r0 isHit2=1fd,0.1.r0 node=1b2,0.0.r4 body=1b5,0.0.r0 isHit=1c3,0.1.r0 nextLayer=226,0.1.r0 result=163,0.0.r0
+local 001DEA54 wallTracer=0,0.29.r0 magic=21,0.2.r0 input=28,0.2.r0 colliders=3d,0.2.r0 talker=44,0.5.r0 stateMgr=4d,0.2.r0 cameraTarget=54,0.2.r0 fissureModel=64,0.5.r0 sword=c9,0.1.r0 fireRod=d4,0.2.r0 sandRod=e0,0.2.r0 iceRod=ec,0.2.r0 bow=10a,0.2.r0 arrow=116,0.2.r0 hammer=143,0.2.r0 tornadeRod=14f,0.2.r0 hookShot=15b,0.2.r0 boomerang=168,0.2.r0 shield=175,0.2.r0 kandelaar=185,0.2.r0 net=1a4,0.2.r0 bottle=1b0,0.2.r0 bell=1bc,0.2.r0 hintGlasses=1c8,0.2.r0 fruitEscape=1d4,0.2.r0 fruitStop=1e1,0.2.r0 finB=1ee,0.2.r0 finA=1fb,0.2.r0 package=208,0.2.r0 package2=213,0.2.r0 apple=21e,0.2.r0 apple2=230,0.2.r0 paper=242,0.2.r0 branch=24e,0.2.r0

@@ -1,0 +1,9 @@
+#pragma once
+
+#include "Types.hpp"
+
+// 0x4 bytes, as far as is known
+struct S_006A4A54
+{
+    s32 unk0; // 0
+};

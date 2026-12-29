@@ -1,0 +1,460 @@
+class C_006F480C MiniGameRSPotDelegate
+class C_006F4818 MojBlockBoundDelegate
+class C_006F7C68 MojBlockBoundTouchDelegate
+class C_006F4824 MojHeartPaintDelegate
+class C_006F4830 MojRupeePaintDelegate
+class C_006F483C ObjFirePillarDelegate
+class S_00352908 EventPlayerTarget
+class S_004A20B4 xlink::RootParam
+same S_0023C8F4 ContactInfo
+same S_0023D688 ContactInfo
+same S_0023F9EC_ ContactInfo
+same S_002402C4_ ContactInfo
+same S_0024714C ContactInfo
+same S_002481F0 ContactInfo
+same S_0023F9EC MojHeartPaint
+same S_002402C4 MojRupeePaint
+same S_0023CF98 ActorParam
+same S_002403C4 ActorParam
+same S_00240B00 ActorParam
+same S_00241554 ActorParam
+same S_00248370 ActorParam
+same S_004F9408 EnemyBase
+same S_00291518 PlayerMgr
+same S_00291520 PlayerStateMgr
+same S_00352908_ EventPlayer
+same S_002C425C EventPlayerHost
+same S_0026F8D4 EffectLight
+same S_00244E68 CameraParam
+same S_004DE3E0 CameraParam
+size EventPlayerTarget 14
+size xlink::RootParam C
+size MiniGameRSPotDelegate 10
+size MojBlockBoundDelegate 10
+size MojBlockBoundTouchDelegate 10
+size MojHeartPaintDelegate 10
+size MojRupeePaintDelegate 10
+size ObjFirePillarDelegate 10
+file C_006F480C Minigame/MiniGameRSPotDelegate
+file C_006F4818 Actor/Object/MojBlockBoundDelegate
+file C_006F7C68 Actor/Object/MojBlockBoundTouchDelegate
+file C_006F4824 Actor/Object/MojHeartPaintDelegate
+file C_006F4830 Actor/Object/MojRupeePaintDelegate
+file C_006F483C Actor/Object/ObjFirePillarDelegate
+file MiniGameRSPot Minigame/MiniGameRSPot
+file MojBlockBound Actor/Object/MojBlockBound
+file MojCandleWall Actor/Object/MojCandleWall
+file MojCrossBoard Actor/Object/MojCrossBoard
+file MojDoorHyrule Actor/Object/MojDoorHyrule
+file MojDoorSwitch Actor/Object/MojDoorSwitch
+file MojHeartPaint Actor/Object/MojHeartPaint
+file MojJumpStandL Actor/Object/MojJumpStandL
+file MojJumpStandS Actor/Object/MojJumpStandS
+file MojRupeePaint Actor/Object/MojRupeePaint
+file MojStatueHint Actor/Object/MojStatueHint
+file F_00240F40 Actor/Object/MojSwitchPullStates
+file MojSwitchPull Actor/Object/MojSwitchPull
+file MojSwitchStep Actor/Object/MojSwitchStep
+file MojTombNormal Actor/Object/MojTombNormal
+file MojTombStairs Actor/Object/MojTombStairs
+file MojTrialModel Actor/Object/MojTrialModel
+file NpcBlacksmith Actor/Npc/NpcBlacksmith
+file NpcDressWoman Actor/Npc/NpcDressWoman
+file NpcGhostGanon Actor/Npc/NpcGhostGanon
+file NpcMaskPriest Actor/Npc/NpcMaskPriest
+file NpcMiddleLady Actor/Npc/NpcMiddleLady
+file NpcOldLadyUra Actor/Npc/NpcOldLadyUra
+file NpcPriestGirl Actor/Npc/NpcPriestGirl
+file NpcSahasrahla Actor/Npc/NpcSahasrahla
+file NpcWoodcutter Actor/Npc/NpcWoodcutter
+file F_002467EC Actor/Object/ObjBowOfLightAppear
+file ObjBowOfLight Actor/Object/ObjBowOfLight
+file NpcZelda Actor/Npc/NpcZelda
+file ObjDisplay Actor/Object/ObjDisplay
+file ObjFirePillar Actor/Object/ObjFirePillar
+file ObjGtEvSwordA Actor/Object/ObjGtEvSwordA
+file F_0024A224 Actor/Object/ObjLittleBirdEscape
+note xlink::RootParam What effects without a joint of their own follow: a matrix or a position, and a scale.
+note EventPlayerTarget What an event player's effects follow, and the animation and states whose events it plays.
+note MiniGameRSPot A pot of the baseball minigame (RS): the ball breaks it for rupees, and one of them twinkles and is worth more.
+note 0023C994 One of the pots that still stand, by chance.
+note 0023C710 0 stands, 1 is broken.
+note MojBlockBound A block that throws back whoever dashes or hits against it.
+note 0023D2BC Without restarts, only once the last swing is over.
+note 00291518 Only during a dash: the player bounces off.
+note 004F9408 Reacts to it with its next update, as if hit from there.
+note MojCrossBoard The sign of a shadow Link met over StreetPass: reading it shows who it is, and it can be taken away.
+note 0023DCD8 The mark is drawn with the fourth constant color, which gets transparent.
+note 0023E21C The signs of one place lean and stand a little differently, by their number.
+note 004C6B5C Its place in the list gets free.
+note 004EFFF8 0 to 3, for rewards from 400, 700 and 999 rupees on.
+note 0023E570 Its shadow Link goes away, too.
+note MojHeartPaint A heart painted on a wall, which only a player in the wall can take.
+note MojRupeePaint A rupee painted on a wall, which only a player in the wall can take.
+note MojRupeePaint.mKind 0 is worth 1 rupee, 1 is worth 5 and 2 is worth 20.
+note MojStatueHint A statue that shows the item that is needed.
+note 0053007C At most four frames of its present speed are left.
+note NpcBlacksmith Forges the Master Sword once the player has brought enough ore.
+note 00243DA8 An ore counts once it is the player's own (level 2 or more).
+note NpcSahasrahla Shows the player the barrier of the castle with the camera and saves the game, as steps of its talk.
+note NpcSahasrahla.mKind 1 sleeps, 2 turns to the player.
+note 0024497C Action 0 moves the camera to the barrier, 1 brings it back and 2 saves the game; each takes several steps and returns true once it is done.
+note 00244E68 The way of the camera to the barrier, from 0 to 1.
+note 00244B24 Moves on for two seconds while the talk goes on.
+note ObjBowOfLight The Bow of Light that Zelda's picture gives the player: fades in and is moved to the player by NpcZelda.
+note 002CEF40 0 flashes, 1 is state SenseTalk, 2 turns back, 3 goes back to how it was before.
+note NpcZelda Zelda in person: the scenes of her talks move the camera, her picture (ObjPictureZelda) and the Bow of Light.
+note NpcZelda.mDemoZelda The NpcZeldaDemo with other animations, which takes this one's place for a scene.
+note 004DDBD0 The actions 1, 5 and 7 to 11 take several steps and return true once they are done.
+note 004DECDC Stops on her way when the player has stayed behind for 20 frames.
+note 004DE3E0 The view for a talk action, on its way from 0 to 1.
+note 004DF164 The camera goes from the picture to the player, where the bow appears; it comes down to the player in three seconds.
+note ObjDisplay The bee or the fairy that a shop shows.
+note ObjFirePillar The pillar of the fire rod; on levels 1 and 2 it moves on along the ground.
+note ObjFirePillar.mLevel Which of the models EfFlamePillar, EfFlamePillarLv1 and EfFlamePillarLv2 it has.
+note ObjFirePillar.mLaunchCurve The height while it shoots up: [0] * t * t + [1] * t + [2].
+note ObjFirePillar.mFloorMove How far the actor under it has moved in this frame.
+note ObjFirePillar.mHeightRate How much of its full height fits below the ceiling.
+note ObjFirePillar.mAirFrames Goes out after four frames without ground.
+note 0024714C A tornado puts it out.
+note 00246FD0 Looks up from the ground for how high the pillar can get.
+note ObjGtEvSwordA The blacksmith's sword that the player picks up to take it to the captain.
+note MojCrossBoard.mModel The one of mModels for the rank of the reward.
+note MojCrossBoard.mNewMarkAnimator Blinks the mark on a sign that hasn't been read yet.
+note NpcSahasrahla.mColorFade Fades in from the event that brought the player here.
+note MojDoorHyrule The large locked door of Hyrule Castle; gone once flag 0 is on.
+note NpcMaskPriest.mHeadHeight Its head hangs lower than others'.
+note ObjFirePillar.mCollider0 Hits what the first hit attribute of its kind says, mCollider1 what the second one says.
+note ObjFirePillar::updateCeiling The argument isn't used.
+note 0023D438 The player dashed into it.
+note 0023D6BC An enemy that touches it is stunned.
+field MiniGameRSPotDelegate 4 MiniGameRSPot* mOwner
+field MiniGameRSPotDelegate 8 s32 mFunction[2]
+field MojBlockBoundDelegate 4 MojBlockBound* mOwner
+field MojBlockBoundDelegate 8 s32 mFunction[2]
+field MojBlockBoundTouchDelegate 4 MojBlockBound* mOwner
+field MojBlockBoundTouchDelegate 8 s32 mFunction[2]
+field MojHeartPaintDelegate 4 MojHeartPaint* mOwner
+field MojHeartPaintDelegate 8 s32 mFunction[2]
+field MojRupeePaintDelegate 4 MojRupeePaint* mOwner
+field MojRupeePaintDelegate 8 s32 mFunction[2]
+field ObjFirePillarDelegate 4 ObjFirePillar* mOwner
+field ObjFirePillarDelegate 8 s32 mFunction[2]
+field xlink::RootParam 0 sead::Matrix34f* mMatrix
+field xlink::RootParam 4 sead::Vector3f* mPosition
+field xlink::RootParam 8 sead::Vector3f* mScale
+field EventPlayerTarget 0 xlink::RootParam mRoot
+field EventPlayerTarget C Animator* mAnimator
+field EventPlayerTarget 10 StateMachineBase* mStateMachine
+field MiniGameRSPot 4F4 ActorModel* mPotModel
+field MiniGameRSPot 4F8 Animator* mMaterialAnimator
+field MiniGameRSPot 4FC u8 mState
+field MiniGameRSPot 500 CollisionShape* mShape
+field MiniGameRSPot 504 f32 mShapeOffsetY
+field MiniGameRSPot 514 sead::Vector3f mBaseScale
+field MiniGameRSPot 520 MiniGameRSPotDelegate mHitDelegate
+field MiniGameRSPot 530 Spring mScaleSpring
+field MiniGameRSPot 538 bool mWasBroken
+field MiniGameRSPot 539 bool mIsTwinkling
+field MiniGameRSPot 53A bool mIsBroken
+field MiniGameRSPot 53C xlink::HandleELink mTwinkleEffect
+field MiniGameRSPot 544 xlink::HandleELink mPointsEffect
+field MojBlockBound 40C ActorModel* mModel
+field MojBlockBound 410 Animator* mAnimator
+field MojBlockBound 414 CollisionBody* mBody
+field MojBlockBound 418 Collider mCollider
+field MojBlockBound 47C CollisionShape* mShape
+field MojBlockBound 480 HitInfo* mHitInfo
+field MojBlockBound 484 MojBlockBoundDelegate mHitDelegate
+field MojBlockBound 494 MojBlockBoundDelegate mPlayerHitDelegate
+field MojBlockBound 4A4 MojBlockBoundTouchDelegate mTouchDelegate
+field MojBlockBound 4B4 f32 mShapeOffsetY
+field MojCandleWall 418 sead::FixedSafeString<20> mWallModelName
+field MojCrossBoard 7AC CollisionShape* mShape
+field MojCrossBoard 7B0 CollisionBody* mBoardBody
+field MojCrossBoard 7B4 ActorModel* mModels[4]
+field MojCrossBoard 7C4 ActorModel* mModel
+field MojCrossBoard 7C8 Animator* mNewMarkAnimator
+field MojCrossBoard 7CC Shadow* mShadow
+field MojCrossBoard 7D0 bool mIsRemoveRequested
+field MojCrossBoard 7D1 bool mIsNew
+field MojCrossBoard 7D4 SRCSignBoard* mSignBoard
+field MojHeartPaint 430 ActorModel* mModel
+field MojHeartPaint 434 CollisionShape* mShape
+field MojHeartPaint 438 Animator* mMaterialAnimator
+field MojHeartPaint 43C MojHeartPaintDelegate mHitDelegate
+field MojRupeePaint 430 ActorModel* mModel
+field MojRupeePaint 434 CollisionShape* mShape
+field MojRupeePaint 438 Collider mCollider
+field MojRupeePaint 49C MojRupeePaintDelegate mHitDelegate
+field MojRupeePaint 4AC u8 mKind
+field MojRupeePaint 4B0 Animator* mMaterialAnimator
+field MojStatueHint 40C ActorModel* mBaseModel
+field MojStatueHint 410 ActorModel* mItemModel
+field MojStatueHint 414 CollisionShape* mShape
+field MojStatueHint 418 CollisionBody* mBody
+field MojStatueHint 41C s32 mAngleX
+field MojStatueHint 420 sead::FixedSafeString<20> mItemModelName
+field MojSwitchPull 4B0 ActorModel* mModel
+field MojSwitchPull 4B4 Animator* mAnimator
+field MojSwitchPull 4B8 Shadow* mShadow
+field MojSwitchPull 4BC Shadow* mHandleShadow
+field MojSwitchPull 4E4 CollisionBody* mBaseBody
+field MojSwitchPull 4E8 CollisionBody* mHandleBody
+field MojSwitchPull 4EC CollisionShape* mBaseShape
+field MojSwitchPull 4F0 bool mIsEndSoundPlayed
+field NpcSahasrahla 98C ColorFade mColorFade
+field NpcSahasrahla 9C4 s32 mPrevActionStep
+field NpcSahasrahla 9C8 s32 mActionStep
+field NpcSahasrahla 9CC s32 mActionTimer
+field NpcSahasrahla 9D0 CameraRequest mCameraRequest
+field NpcSahasrahla 9D8 bool mIsCameraMoving
+field NpcSahasrahla 9D9 u8 mKind
+field NpcSahasrahla 9DC CollisionBody* mCollisionBody
+field NpcSahasrahla 9E0 CollisionShape* mCollisionShape
+field ObjBowOfLight 40C ModelResource* mModelResource
+field ObjBowOfLight 410 ActorModel* mModel
+field ObjBowOfLight 438 u16 mAppearTimer
+field ObjBowOfLight 43C s32 mPictureAngleX
+field ObjBowOfLight 440 s32 mPictureAngleY
+field ObjBowOfLight 444 s32 mPictureAngleZ
+field NpcZelda 98C s32 mPrevActionStep
+field NpcZelda 990 s32 mActionStep
+field NpcZelda 994 s32 mActionTimer
+field NpcZelda 99C ColorFade mColorFade
+field NpcZelda 9D4 CameraRequest mCameraRequest
+field NpcZelda 9DC NpcBase* mDemoZelda
+field NpcZelda 9E0 bool mIsDemoShown
+field NpcZelda 9E4 s32 mPlayerBehindTimer
+field NpcZelda 9E8 s32 mSavedLookTurnMax
+field NpcZelda 9EC s32 mSavedLookTurnMin
+field ObjDisplay 4D0 Animator* mAnimator
+field ObjFirePillar 40C s8 mLevel
+field ObjFirePillar 434 ActorModel* mModel
+field ObjFirePillar 438 Animator* mMaterialAnimator
+field ObjFirePillar 43C Animator* mFadeAnimator
+field ObjFirePillar 440 Animator* mAnimator
+field ObjFirePillar 444 CollisionShape* mShape
+field ObjFirePillar 448 Collider* mCollider0
+field ObjFirePillar 44C Collider* mCollider1
+field ObjFirePillar 450 sead::Vector3f mScale
+field ObjFirePillar 45C f32 mLaunchCurve[3]
+field ObjFirePillar 468 sead::Vector3f mShapeSize
+field ObjFirePillar 474 ObjFirePillarDelegate mCollisionDelegate
+field ObjFirePillar 484 ObjFirePillarDelegate mCeilingDelegate
+field ObjFirePillar 494 ObjFirePillarDelegate mHitDelegate
+field ObjFirePillar 4A4 sead::Vector3f mFloorMove
+field ObjFirePillar 4B0 f32 mHeightRate
+field ObjFirePillar 4B4 f32 mTargetHeightRate
+field ObjFirePillar 4B8 f32 mLaunchY
+field ObjFirePillar 4BC f32 mContactY
+field ObjFirePillar 4C0 bool mHasTouchedGround
+field ObjFirePillar 4C1 bool mTouchesGround
+field ObjFirePillar 4C2 u8 mAirFrames
+field ObjFirePillar 4C3 bool mIsMoving
+field ObjFirePillar 4C4 sead::Vector3f mSlopePosition
+field ObjFirePillar 4D0 sead::Vector3f mSlopeNormal
+field ObjFirePillar 4DC bool mIsOnSlope
+field ObjFirePillar 4DE u16 mLightKind
+field ObjGtEvSwordA 478 ActorModel* mModel
+field ObjGtEvSwordA 47C Shadow* mShadow
+field MiniGameRSObj 435 bool mHasHitPot
+field EffectLight C StateMachine<EffectLight> mStateMachine
+func 0023C4E8 void MiniGameRSPot::setTwinkling(bool isTwinkling)
+func 0023C710 void MiniGameRSPot::changeState(u8 state)
+func 0023C8F4 bool MiniGameRSPot::onHit(ContactInfo* contact)
+func 0023CB94 void MiniGameRSPot::updateModel()
+func 0023CF98 MiniGameRSPot::MiniGameRSPot(ActorParam* param)
+func 0023D2BC void MojBlockBound::playBound(bool restarts)
+func 0023D3A0 void MojBlockBound::updateModel()
+func 0023D688 bool MojBlockBound::onPlayerHit(ContactInfo* contact)
+func 0023D6BC bool MojBlockBound::onHit(ContactInfo* contact)
+func 0023D784 MojBlockBound::MojBlockBound(ActorParam* param)
+func 00291518 bool PlayerMgr::startBoyoyon(s32 angle, f32 speed)
+func 00291520 bool PlayerStateMgr::startBoyoyon(s32 angle, f32 speed)
+func 004F9408 bool EnemyBase::requestStun(sead::Vector3f* position)
+func 0023DB44 MojCandleWall::MojCandleWall(ActorParam* param)
+func 0023DCD8 void MojCrossBoard::hideNewMark()
+func 0023DF30 void MojCrossBoard::showNewMark()
+func 0023E21C void MojCrossBoard::updatePlacement()
+func 0023E834 MojCrossBoard::MojCrossBoard(ActorParam* param)
+func 002C425C void EventPlayerHost::changeModel(ActorModel* model, Animator* animator, StateMachineBase* stateMachine)
+func 004A1AEC xlink::RootParam::RootParam()
+func 004A20B4 void xlink::UserInstanceELink::changeRoot(xlink::RootParam* root)
+func 004541D8 void SRCSignBoard::closeWithAnim()
+func 00453C78 void SRCSignBoard::close()
+func 00575C2C bool SRCSignBoard::isAskingLeave()
+func 004C6B5C void ShadowLinkMgr::removeOpponent()
+func 004EFFF8 s32 getShadowLinkRewardRank(s32 reward)
+func 00491338 void makeRotationZXY(sead::Matrix33f* out, s32 angleX, s32 angleY, s32 angleZ)
+func 0023F8D8 void MojHeartPaint::updateModel()
+func 0023F9EC bool MojHeartPaint::onHit(ContactInfo* contact)
+func 0023FAD4 MojHeartPaint::MojHeartPaint(ActorParam* param)
+func 002401B4 void MojRupeePaint::updateModel()
+func 002402C4 bool MojRupeePaint::onHit(ContactInfo* contact)
+func 002403C4 MojRupeePaint::MojRupeePaint(ActorParam* param)
+func 00240B00 MojStatueHint::MojStatueHint(ActorParam* param)
+func 0024100C void MojSwitchPull::updateModel()
+func 00241164 void MojSwitchPull::createBodies()
+func 00241554 MojSwitchPull::MojSwitchPull(ActorParam* param)
+func 00530064 void PullSwitchBase::getHandleOffset(sead::Vector3f* out)
+func 0053007C bool PullSwitchBase::isNearEnd()
+func 00244B24 void NpcSahasrahla::updateBarrierCamera()
+func 00244D64 bool NpcSahasrahla::updateSaving()
+func 00244E68 static void NpcSahasrahla::calcCameraParam(CameraParam* out, NpcSahasrahla* npc, f32 rate)
+func 00244FFC bool NpcSahasrahla::startBarrierCamera()
+func 00245270 bool NpcSahasrahla::endBarrierCamera()
+func 00245484 static f32 NpcSahasrahla::interpolate(f32 from, f32 to, f32 rate)
+func 004C0AD0 void NpcBase::placeShape(CollisionShape* shape, sead::Vector3f* position, sead::Vector3f* offset)
+func 00246844 void ObjBowOfLight::setPosition(sead::Vector3f* position)
+func 002468E8 void ObjBowOfLight::appear(sead::Vector3f* position)
+func 00246A34 void ObjBowOfLight::hide()
+func 00246A50 ObjBowOfLight::ObjBowOfLight(ActorParam* param)
+func 004917C0 void makeMatrixXYZ(sead::Matrix34f* out, sead::Vector3f* scale, s32* angles, sead::Vector3f* position)
+func 0028F7E4 void PlayerMgr::lieDown()
+func 0028F7EC bool PlayerStateMgr::lieDown()
+func 002CEF40 void ObjPictureZelda::startEventAction(s32 action)
+func 003613E4 void PlayerMgr::setPlayerVisible(bool isVisible)
+func 004DE3E0 static void NpcZelda::calcCameraParam(CameraParam* out, NpcZelda* npc, s32 action, f32 rate)
+func 004DE944 bool NpcZelda::updateDemoCamera()
+func 004DEB70 bool NpcZelda::startTriForceCamera()
+func 004DECDC void NpcZelda::waitForPlayer()
+func 004DEE88 bool NpcZelda::updatePictureFlash()
+func 004DF164 bool NpcZelda::updateBowOfLight()
+func 004DF62C bool NpcZelda::updatePictureRevert()
+func 004DF890 bool NpcZelda::updatePictureCamera()
+func 004DFA60 f32 NpcZelda::interpolate(s32 action, f32 from, f32 to, f32 rate)
+func 004DFB2C void NpcZelda::showDemo(bool isShown)
+func 00246E74 ObjDisplay::ObjDisplay(ActorParam* param)
+func 00246FD0 void ObjFirePillar::updateCeiling(s32 a1)
+func 0024714C bool ObjFirePillar::onHit(ContactInfo* contact)
+func 00247830 void ObjFirePillar::updateMove()
+func 00247F58 bool ObjFirePillar::onCollision(ContactInfo* contact)
+func 002481F0 bool ObjFirePillar::onCeiling(ContactInfo* contact)
+func 00248344 void ObjFirePillar::startFadeout()
+func 00248370 ObjFirePillar::ObjFirePillar(ActorParam* param)
+func 0026F8D4 void EffectLight::addTarget(sead::Vector3f* position)
+func 00248D40 ObjGtEvSwordA::ObjGtEvSwordA(ActorParam* param)
+func 0024A228 void ObjLittleBird::updateEscape()
+func 00530280 static bool PullSwitchBase::isPullStarting()
+func 0053F224 bool PlayerMgr::isPullStarting()
+func 0053F22C bool PlayerStateMgr::isPullStarting()
+template 00660BA4 StateMachine<EffectLight>::change(s32 state)
+var 0069FE24 ItemId sNpcBlacksmithOres[4]
+var 00774A0C NpcParam sNpcGhostGanonParam
+var 0077D980 NpcParam sNpcPriestGirlParam
+var 0077DEE0 NpcParam sNpcSahasrahlaParam
+var 007814A0 NpcParam sNpcZeldaParam
+var 0070EAF8 s32 sNpcSahasrahlaCameraStartAngleX
+var 0070EAFC s32 sNpcSahasrahlaCameraStartAngleY
+var 0070EB00 s32 sNpcSahasrahlaCameraEndAngleX
+var 0070EB04 s32 sNpcSahasrahlaCameraEndAngleY
+var 0077DF08 sead::Vector3f sNpcSahasrahlaCameraStartOffset
+var 0077DF14 sead::Vector3f sNpcSahasrahlaCameraEndOffset
+var 0070F378 s32 sObjBowOfLightAngleOffset[3]
+var 0070F0A8 const char* sNpcZeldaBgmName
+var 0070F0AC s32 sNpcZeldaSlowLookTurnMax
+var 0070F0B0 s32 sNpcZeldaSlowLookTurnMin
+var 0070F0B4 s32 sNpcZeldaDemoCameraStartAngleX
+var 0070F0B8 s32 sNpcZeldaDemoCameraStartAngleY
+var 0070F0BC s32 sNpcZeldaDemoCameraEndAngleX
+var 0070F0C0 s32 sNpcZeldaDemoCameraEndAngleY
+var 0070F0C4 s32 sNpcZeldaTriForceCameraAngleX
+var 0070F0C8 s32 sNpcZeldaTriForceCameraAngleY
+var 0070F0CC s32 sNpcZeldaFlashCameraAngleX
+var 0070F0D0 s32 sNpcZeldaFlashCameraAngleY
+var 0070F0D4 s32 sNpcZeldaBowCameraAngleX
+var 0070F0D8 s32 sNpcZeldaBowCameraAngleY
+var 0070F0DC s32 sNpcZeldaPictureCameraAngleX
+var 0070F0E0 s32 sNpcZeldaPictureCameraAngleY
+var 007814F0 sead::Vector3f sNpcZeldaDemoCameraStartOffset
+var 007814FC sead::Vector3f sNpcZeldaDemoCameraEndOffset
+var 00781508 sead::Vector3f sNpcZeldaTriForceCameraOffset
+var 00781514 sead::Vector3f sNpcZeldaBowStartOffset
+var 00781520 sead::Vector3f sNpcZeldaBowEndOffset
+var 0078152C sead::Vector3f sNpcZeldaFlashCameraOffset
+var 00781538 sead::Vector3f sNpcZeldaBowCameraOffset
+var 00781544 sead::Vector3f sNpcZeldaPictureCameraOffset
+var 0070F4A4 s32 sObjFirePillarWaveSpeed
+var 0070F4B8 const s32* sObjFirePillarUpperFrames[3]
+var 0070E050 sead::SafeString sNpcGhostGanonSubModelJointName
+var 0069CB7C const s32 sMojCrossBoardPlacements[100]
+local 0023A9A8 actorMgr=0,0.3.r0 slot=0,0.6.r0 actor=0,0.7.r4
+local 0023C4E8 buffer=ba8 wasTwinkling=0,0.6.r0 prevEvent=1f,0.0.r0 newTracks=2c,0.24.r0
+local 0023C710 handle=b30 eLink=19,0.0.r1 rupeeKind=21,0.18.r5 pointsEvent=5c,0.1.r0
+local 0023C994 actorMgr=0,0.4.r0 slot=0,0.8.r4 pot=12,0.0.r5 nextSlot=2e,0.3.r0 potNum=0,0.0.r7 potIndex=6f,0.1.r7 chosen=37,0.7.k-40 actorMgr2=37,0.8.r0 slot2=71,0.5.r4 pot2=4a,0.1.r5 nextSlot2=71,0.3.r0 actor=57,0.1.F0 pot3=61,0.0.r0
+local 0023CB94 targetScale=0,0.15.s0 scaledModel=15,0.2.r1 scale=15,0.3.r0 shapeY=15,0.16.s0
+local 0023CC54 actorMgr=0,0.3.r0 firstSlot=0,0.6.r0 slot=0,0.8.r4 pot=11,0.0.r5 nextSlot=32,0.3.r0
+local 0023CD54 query=b48 scale=4e,0.17.s0 pointsEvent=4e,0.11.r0 pointsFlags=66,0.0.r1 pointsSet=44,0.0.r1 pointsSet2=6a,0.0.r1 x=4e,0.8.s0 y=4e,0.10.s1 z=4e,0.10.s2
+local 0023D2BC newTracks=1a,0.0.r1
+local 0023D438 playerMgr=0,0.3.r0
+local 0023D4E8 noDelegate=b18 hitInfo=0,0.13.r0 playerMgr=13,0.1.r3
+local 0023D688 isPlayer=0,0.1.r4
+local 0023DCD8 color=b20 i=e,0.12.r4 oldColor=e,0.3.r0
+local 0023DD54 toPlayer=b20 angleDiff=b14
+local 0023DE38 shadowLinkMgr=1e,0.1.r0
+local 0023DED0 result=d,1.0.r0
+local 0023DF30 request=b78 index=7,0.0.r1 entry=a,1.0.r0 startFrame=f,0.43.r0 frame=f,0.47.s0 list=0,0.1.r0
+local 0023E0E8 models=0,0.3.r5 reward=10,0.0.r4 model=1f,0.1.r1 index=15,0.0.r1 entry=15,0.1.r0 list=10,0.1.r0 rank=1b,0.1.r0
+local 0023E21C buffer=bc0 index=0,0.3.r1 placement=0,0.12.r0 angleY=0,0.22.r2 model=23,0.1.r0 halfHeight=34,0.14.s0 target=82,0.9.r0 targetZ=82,0.13.r1 axisX=68,0.0.r1 axisY=68,0.1.r2 axisZ=68,0.2.r3 axis=68,0.3.r0 startX=92,0.21.s16 startY=92,0.21.s17 startZ=92,0.21.s18 endX=92,0.33.s0 endY=92,0.33.s1 endZ=92,0.33.s2 interactHalfHeight=b9,0.5.s0
+local 0023E630 isInRange=0,0.2.r5
+local 0023E684 otherModel=7,1.0.r0
+local 0023E710 timer=11,0.3.r0
+local 002C425C root=b28
+local 00352908 root=b10 oldAnimator=7,0.0.r2 oldStateMachine=12,0.0.r2 newStateMachine=15,0.0.r2
+local 004C6B5C actorMgr=7,0.1.r3 slot=b,0.5.r0 shadowLink=18,0.1.r1
+local 004C6D4C entry=0,0.1.r2
+local 005345D4 toPlayer=b20 angleDiff=b14
+local 00575C2C result=7,1.0.r0
+local 0023F8D8 center=b40 rotation=b34 halfHeight=20,0.7.s1 visibleModel=0,0.23.r0
+local 002401B4 center=b40 rotation=b34 halfHeight=1f,0.7.s1 visibleModel=0,0.22.r0
+local 00241164 buffer=b20 baseBody=0,0.30.r0 handleBody=21,0.30.r0 baseShape=0,0.2.r0
+local 00241300 handlePosition=b18 timer=11,0.3.r0
+local 0053007C handleX=0,0.1.s0 endX=0,0.2.s2 distanceX=11,0.2.s3 speedX=b,0.4.s0 distanceZ=19,0.2.s0 speedZ=19,0.5.s2 result=26,1.0.r0
+local 00243DA8 oreNum=0,0.0.r5 i=0,0.4.r4 swordLevel=e,0.2.r0
+local 00243E8C flags=1,1.1.r1
+local 0061A53C timer=68,0.1.r0
+local 0061A890 walkWaitTimer=e,1.0.r0
+local 00243EDC timer=10,0.3.r0
+local 0024497C isDone=d,1.0.r0 isStarted=16,0.1.r0 isEnded=1c,0.1.r0
+local 00244A04 roomChange=15,0.2.r4 null=25,0.1.F1 foundRoomChange=2f,0.0.r0
+local 00244B24 target=b88 param=b7c newParam=b50 time=9,0.8.s1 actorMgr=9,0.15.r0 slot=9,0.20.r0 barrier=9,0.21.r0 isReal=25,0.4.s6 atOffsetX=25,0.4.s7 nextTimer=25,0.23.r0
+local 00244C40 timer=10,0.3.r0
+local 00244CF4 flags=f,0.3.r0
+local 00244D64 nextStep=27,1.0.r0 saveMgr=0,0.2.r2 menuMgr=6,0.4.r0
+local 00244E68 fovy=0,0.8.s12 angleX=0,0.17.s10 angleY=0,0.25.s11 distance=0,0.30.s16 levelDistance=0,0.35.s17 factor=0,0.40.s13 isReal=0,0.45.s14 atOffsetX=0,0.52.s18 atOffsetY=0,0.57.s15 atOffsetZ=0,0.62.s1
+local 00244FFC target=b94 param=b88 curve=b5c newParam=b50 isDone=12,1.0.r0 nextTimer=45,0.1.r0 actorMgr=14,0.8.r0 slot=14,0.11.r0 barrier=14,0.12.r0 isReal=28,0.5.s6 atOffsetX=28,0.5.s7
+local 0024516C toPlayer=b30 buffer=b24 playerAngle=0,0.13.r5 angleRate=0,0.23.s16
+local 00245270 target=b84 param=b78 newParam=b4c curve=b1c nextStep=14,0.5.r0 cameraMgr=0,0.6.r0 returnCamera=28,0.0.r5 actorMgr=2b,0.8.r0 slot=2b,0.11.r0 barrier=2b,0.12.r0 isReal=3f,0.4.s6 atOffsetX=3f,0.4.s7 nextTimer=21,0.1.r0
+local 0024540C playerPos=b30 toPlayer=b24 difference=b18 homeAngle=5,1.0.r0
+local 00245484 t=0,0.3.s4 tCurve=0,0.7.s9 tBlend=0,0.2.s3 eased=0,0.16.s2 easedCurve=0,0.19.s7 easedBlend=0,0.22.s4
+local 004C0AD0 shapePosition=b18
+local 00246868 actorMgr=0,0.4.r0 slot=0,0.7.r0 picture=0,0.8.r1
+local 004917C0 sinCosValues=b40 cosX=0,0.27.s13 scaleX=0,0.29.s14 scaleY=0,0.20.s8 scaleZ=0,0.21.s7 sinX=0,0.32.s15 sinY=0,0.22.s1 sinZ=0,0.22.s2 cosY=0,0.23.s3 cosZ=0,0.23.s4
+local 00246844 newY=0,0.5.r3
+local 002468E8 newY=0,0.7.s1 newZ=0,0.7.s2
+local 004DDBD0 isDone=c0,0.1.r0 isCameraDone=d6,0.1.r0 nextStep=e6,0.12.r0 eventCamera=fe,0.2.r0
+local 004DE094 actorMgr=0,0.5.r0 slot=0,0.8.r0 actor=0,0.9.r5 demoZelda=1b,0.1000.r0 stageMgr=2b,0.1.r0 stageName=2b,0.9.r5 isOtherStage=2b,0.28.r7 roomChange=75,0.0.r5 null=6c,0.1.F1 foundRoomChange=76,0.0.r0
+local 004DE3E0 triForceAngleX=71,0.10.s0 triForceAngleY=71,0.10.s1 triForceOffsetY=71,0.11.s6 triForceOffsetZ=71,0.11.s7 frames=71,0.15.r0 triForceOffsetX=71,0.5.s3 flashOffsetX=89,0.4.s2 flashOffsetY=89,0.5.s1 flashOffsetZ=89,0.6.s7 flashAngleX=89,0.7.s0 flashAngleY=89,0.8.s4 bowFovy=a4,0.7.s12 bowAngleX=a4,0.18.s10 bowAngleY=a4,0.28.s11 bowDistance=a4,0.36.s13 bowLevelDistance=a4,0.43.s14 bowFactor=a4,0.50.s15 bowIsReal=a4,0.57.s16 bowOffsetX=a4,0.66.s18 bowOffsetY=a4,0.73.s19 bowOffsetZ=a4,0.80.s1 demoFovy=14,0.7.s12 demoAngleX=14,0.18.s10 demoAngleY=14,0.28.s11 demoDistance=14,0.35.s13 demoLevelDistance=14,0.42.s14 demoFactor=14,0.49.s15 demoIsReal=14,0.56.s16 demoOffsetX=14,0.65.s18 demoOffsetY=14,0.72.s19 demoOffsetZ=14,0.79.s1 pictureOffsetX=118,0.4.s1 pictureOffsetY=118,0.5.s3 pictureOffsetZ=118,0.6.s5 pictureAngleX=118,0.7.s2 pictureAngleY=118,0.8.s0
+local 004DE8E0 demoAnim=b,1.0.r1
+local 004DE944 buffer=bcc param=bc4 nextParam=b98 startParam=b6c curve=b38 timer=29,0.31.r0 isReal=29,0.5.s6 atOffsetX=29,0.5.s7 movingCamera=51,0.1.r6 time=55,0.9.r0 nextAngleX=61,0.8.s1 nextAngleY=61,0.8.s2 nextDistance=61,0.8.s3 nextLevelDistance=61,0.8.s4 nextFactor=61,0.8.s5 nextIsReal=61,0.8.s6 nextAtOffsetX=61,0.8.s7
+local 004DEB70 target=bbc param=bb0 curve=b7c waitParam=b70 newParam=b44 isDone=14,1.0.r0 actorMgr=1f,0.8.r0 slot=1f,0.11.r0 triForce=1f,0.12.r0 isReal=33,0.5.s6 atOffsetX=33,0.5.s7 nextTimer=a,0.6.r0
+local 004DECDC buffer=b50 walkRail=d,0.5.r0 walkRail2=19,0.14.r0 walkPoints=19,0.15.r2 walkNumber=19,0.16.r1 toPointX=2e,0.4.s16 toPointY=2e,0.4.s17 toPointZ=2e,0.4.s18
+local 004DEE88 buffer=b9c newParam=b64 curve=b38 actorMgr=0,0.4.r3 slot=1e,0.8.r0 picture=1e,0.9.r0 waitTimer=4d,0.6.r0 slot4=8c,0.3.r0 picture4=8c,0.4.r4 talkingPicture=9d,0.1001.r0 slot3=5f,0.3.r0 picture3=79,0.0.r6 flashingPicture=70,0.1000.r0 flashTimer=83,0.1.r0
+local 004DF164 toPlayer=bbc target=bb0 offset=ba4 param=b98 buffer=b58 slot3=6a,0.2.r0 bow3=6a,0.3.r6 nextStep=98,1.0.r1 time2=9c,0.3.s0 actorMgr2=a4,0.53.r0 slot4=a4,0.57.r0 bow4=a4,0.58.r8 movingBow=e6,0.1001.r0 slot5=112,0.2.r0 bow5=112,0.3.r4 lastBow=122,0.1002.r0 time=20,0.8.s0 rate=2b,0.4.s16 slot=2b,0.5.r0 picture=2b,0.6.r0 actorMgr=0,0.11.r0 angleX=3a,0.27.r1 angleY=3a,0.27.r2 newBow=7a,0.1000.r0
+local 004DF62C param=b58 actorMgr2=47,0.0.r0 slot2=47,0.4.r0 actor2=47,0.5.r5 shownPicture=59,0.1001.r0 actorMgr=19,0.6.r0 slot=19,0.10.r0 actor=19,0.11.r7 picture=31,0.1000.r0
+local 004DF890 target=b94 param=b88 newParam=b5c curve=b2c nextStep=67,1.0.r0 slot=18,0.11.r0 picture=18,0.12.r0 actorMgr=18,0.8.r0 isReal=2c,0.6.s6 atOffsetX=2c,0.6.s7 waitTimer=4c,0.1.r0 returnCamera=57,0.0.r0 releaseTimer=63,0.1.r0 cameraMgr=0,0.7.r0
+local 004DFA60 startSlope=0,0.0.s6 t=f,0.3.s4 tCurve=f,0.6.s9 tBlend=f,0.9.s2 eased=f,0.15.s2 easedCurve=f,0.18.s6 easedBlend=f,0.21.s4
+local 004DFB2C wanted=0,0.2.F0 isSame=0,0.2.F1 demo=b,0.14.r0
+local 00246FD0 query=b58 start=b2c end=b20 endY=0,0.39.r3 endZ=0,0.39.r12 startY=0,0.67.G0 startZ=0,0.28.r12 rate=47,0.4.s16
+local 0024714C exitKind=3e,0.1.r12 prevState=1e,0.1.r2 stateName=2d,0.3.r0 newState=38,0.0.r2 enterKind=44,0.1.r3
+local 002472C4 newHeightRate=8,0.15.s0 waveAngle=8,0.20.r0 wave=8,0.25.r0
+local 002473B0 frame=0,0.16.s0
+local 00247434 ownerId=b28 eventMgr=13,0.1.r0
+local 0024754C frames=0,0.13.r0 frame=0,0.14.s1 prevFrame=0,0.14.s2 endFrame=0,0.15.s3
+local 002476E4 request=b80 ownerId=b24
+local 00247830 buffer=b88 slopeAngle=6a,0.2.r0 sizeX=20,0.7.s0 scaleX=20,0.8.s1 radius=20,0.13.s17 normalZ=4a,0.1.s2 normalX=4a,0.2.s1 uphillRate=90,0.12.s0 moveX=bd,0.0.s2 moveY=c6,0.0.s2 moveZ=cc,1.0.s2 isOverValley=d4,0.1.r0 scaleY=105,0.5.s2 scaleZ=105,0.7.r12 timer=105,0.9.s1 cosY=13e,0.13.r0 sinY=13e,0.14.s0 movedModel=13e,0.27.r0 scaledModel=13e,0.37.r0
+local 00247E7C request=b80
+local 00247F58 depthOffset=b30 buffer=b24 floorActor=62,0.1000.r0 isTouching=75,0.5.r6
+local 00248280 timer=10,0.3.r0
+local 0026FC20 keepsPosition=0,0.0.r4 oldKind=0,0.1.r12

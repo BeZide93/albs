@@ -1,0 +1,511 @@
+class 006E4AA8 ShadowLinkPanel
+class 006E997C ShadowLinkItemButton
+class S_003B6698 ItemIconLevels
+class S_C_006EB32C_6C WindowCursor
+class S_004277DC ShadowLinkSettingModel
+class 006F5D14 SelectButtonBase
+class 006E0730 StaffrollPicture
+same S_00256878 GameSound3DEngine
+same S_002590C4 Bgm
+same S_0048BD24 Bgm
+same S_00259388 EnvSoundMgr
+same S_00259460 EnvSoundMgr
+same S_0025A374 EnvSoundMgr
+same S_0025A56C EnvSoundMgr
+same S_0025A878 EnvSoundMgr
+same S_0025AC00 EnvSoundMgr
+same S_0025AEE8 EnvSoundMgr
+same S_005391D8_ SoundHandle
+same S_005391D8 SndObj
+same S_00367AD4 ShadowLinkPanel
+same S_003B5E14 ShadowLinkItemButton
+same S_003B5FF8 ShadowLinkItemButton
+same S_003B62F0 ShadowLinkItemButton
+same S_0055F908 ShadowLinkItemButton
+same S_00368C3C ShadowLinkItemButton
+same S_0031B390 ShadowLinkItemButton
+same S_004277DC_C ActorModel
+same S_004277DC_48 ActorModel
+same S_C_006F2CB4_DC LayoutAnim
+same S_0025B738 SoundHandle
+same S_0040EBA8 nw::snd::internal::StreamSound
+same S_0040EE34 nw::snd::internal::StreamSound
+same S_005883E8 SoundMgr
+same S_0031D4D4 StaffrollPicture
+same S_0031D8CC StaffrollPicture
+same S_0031D8C4 TaskStaffroll
+enum Actor/Npc/FairyRupeeAction s8 { cFairyRupeeAction_None = -1, cFairyRupeeAction_Heal = 0, cFairyRupeeAction_Disappear = 1, cFairyRupeeAction_SetHeal1 = 3, cFairyRupeeAction_SetHeal3 = 4, cFairyRupeeAction_SetHeal5 = 5, cFairyRupeeAction_SetHeal8 = 6, cFairyRupeeAction_SetHealAll = 7, cFairyRupeeAction_Pay50 = 8, cFairyRupeeAction_Pay200 = 9, cFairyRupeeAction_RemoveFairies = 10 }
+enum Layout/ItemIconKind s32 { cItemIconKind_Sword = 0, cItemIconKind_Shield = 1, cItemIconKind_Clothes = 2, cItemIconKind_Bomb = 3, cItemIconKind_Boomerang = 4, cItemIconKind_Hammer = 5, cItemIconKind_HookShot = 6, cItemIconKind_Bow = 7, cItemIconKind_BowLight = 8, cItemIconKind_FireRod = 9, cItemIconKind_IceRod = 10, cItemIconKind_SandRod = 11, cItemIconKind_TornadoRod = 12, cItemIconKind_Kandelaar = 13, cItemIconKind_Net = 14, cItemIconKind_HintGlasses = 15, cItemIconKind_EscapeFruit = 16, cItemIconKind_StopFruit = 17, cItemIconKind_Bottle = 18, cItemIconKind_PotionRed = 19, cItemIconKind_PotionBlue = 20, cItemIconKind_PotionYellow = 21, cItemIconKind_PotionPurple = 22, cItemIconKind_Fairy = 23, cItemIconKind_Bee = 24, cItemIconKind_GoldenBee = 25, cItemIconKind_Heart = 26, cItemIconKind_Apple = 27, cItemIconKind_GreenApple = 28, cItemIconKind_Milk = 29, cItemIconKind_MatureMilk = 30, cItemIconKind_Message = 31, cItemIconKind_None = 32 }
+file NpcFairyBigRupee Actor/Npc/NpcFairyBigRupee
+file F_00255D30 Actor/Player/PlayerItemsFairyRupees
+file F_00256810 Save/ShadowLinkListSaveData
+file F_002568B4 Sound/GameSound3DEngineAmbient
+file F_002569F4 Sound/GameSound3DEngineFxSend
+file F_002570E4 Sound/GameSound3DEngineFxSendRestore
+file F_00257130 Sound/BgmSetUp
+file F_00257A38 Sound/BgmBardSong
+file F_00257F48 Sound/BgmHomeMenu
+file F_00257FC4 Sound/BgmTracks
+file F_002583A0 Sound/BgmPlay
+file F_00259350 Sound/EnvSoundMgrMountain
+file F_002599A4 Sound/EnvSoundMgrStates
+file F_0025B57C Sound/EnvSoundMgrGroups
+file C_006F2CB4 Menu/SRCSettingTop
+file F_0025B66C Sound/SoundHandlePan
+file C_006E4AA8 Menu/ShadowLinkPanel
+note Bgm.mStep How far the state has come; each state counts for itself. In the staff roll it is the number of pictures that have turned.
+note Bgm.mLoopCheckPosition Ten seconds before the end of the loop, in samples. When the music was past it and is before it now, it has begun the loop again.
+note Bgm.mTrackMask The tracks of the stream that are to be heard.
+note Bgm.mKeepsVolumeInTalk Most music gets quieter while somebody speaks.
+note Bgm.mWaitsForInterruption The countdown to the start stands still while a fanfare or the like interrupts the music.
+note EnvSoundMgr.mKeptCourses One bit for each course in which the music goes on although the course has another one.
+note EnvSoundMgr.mIsOutdoors An argument of the room: here one hears the wind and no echo.
+note 002589F8 In a cutscene the music has to go with the picture: it waits until the scene's frames have caught up with it.
+note NpcFairyBigRupee The fairy in the spring that wants rupees: 50 or 200 at a time. The more it got in all, the bigger it becomes, and the more fairies stay behind.
+note NpcFairyBigRupee.mStartRupeeNum How many rupees it had when the talk began.
+note NpcFairyBigRupee.mHealLife In quarter hearts.
+note NpcFairyBigRupee.mPayStep Rupees fly into the water, they are taken from the player, a pause, the fairy appears.
+note NpcFairyBigRupee.mCanStartTalk The player has to leave the edge of the water before the fairy speaks again.
+note 0030E2B8 It is a quarter of its size from 250 rupees, half from 500, three quarters from 1000 and whole from 2000; false below 250.
+note 0030E4F4 The talk goes different ways depending on what the fairy has got so far.
+note ShadowLinkItemButton A button of the window in which one sets up the own Shadow Link: it shows an item, and Up and Down go through the items the player has.
+note ShadowLinkItemButton.mItems ItemIconKind values in the order of the item screen; the last one is None.
+note ShadowLinkItemButton.mOtherItemIndex The item on the other button, which can't be picked here a second time.
+note ShadowLinkItemButton.mButtonState 0 released, 1 selected, 2 pressed.
+note ItemIconLevels The level of each item the player has, by the kind of its icon.
+note ShadowLinkPanel Shows the data of a Shadow Link in the panes of a window: names, medals, hearts, items, power-ups and the reward.
+note ShadowLinkPanel.mDigitModes How each digit of the reward counts: 0 it turns only when the one before it does, 1 it turns smoothly, 2 it jumps.
+note ShadowLinkPanel.mCreatedParts 1 hearts, 2 reward counter, 4 item icons, 8 item buttons, 0x10 shoulder buttons.
+note ShadowLinkPanel.mPowerUpPlaces The panes that mark where a power-up may be shown; those the Shadow Link has move up to the first ones.
+note ShadowLinkSettingModel Link in the windows in which one sets up the own Shadow Link, with the clothes, sword and shield it takes along.
+note ShadowLinkSettingModel.mPose 0 waits, 1 the pose when the setting is done.
+note ShadowLinkSettingModel.mFlags 1 the angle has changed, 2 the model is up to date, 4 it is animated (only on the upper screen).
+note ShadowLinkSettingModel.mSetScreenVisibleFunc Together with the next field a pointer to the function of ActorModel that shows the models in front of the upper or of the lower screen.
+note SRCSettingTop The upper window for setting up the own Shadow Link for StreetPass: its two items and its model.
+note SRCSettingTop.mCursorPosition Bits 0-1 the column in the first row, 2-3 the column in the second row, 6-7 the row.
+note SRCSettingTop.mHasPouch Without the pouch there is only one item.
+note SelectButtonBase What a window needs of a button that can be chosen with the pad.
+note 005887F8 Plays the sound made for this layout: the name, the layout's name and that of its root pane, or without one of these two; if there is none, the plain one when that is wanted.
+note SoundMgr.mScreenBasedFlags 1 sounds are placed as on the screen, 4 this stays as it is and doesn't depend on whether the player is shrunk.
+note StaffrollPicture The picture of the staff roll that turns around: the back shows while the next one is loaded.
+note 002583E4 The pictures of the staff roll turn at fixed places of the music.
+note 0014A0C0 Like stopScreenBased, with other parameters for the listener.
+note EnvSoundMgr Plays the sounds of the surroundings, like the wind on a tower or a waterfall; there is a state for each kind of place, and it changes the music, the filter and the echo with it.
+note 002599A4 The dungeons have states of their own; everywhere else the sound kind of the stage decides.
+field Bgm 3C s32 mStep
+field Bgm 50 u32 mLoopCheckPosition
+field Bgm 58 u32 mLastPosition
+field Bgm 5C s32 mSyncWaitFrames
+field Bgm 68 bool mWaitsForInterruption
+field Bgm 69 bool mWaitsForEvent
+field Bgm 6C bool mKeepsVolumeInTalk
+field GameSound3DEngine 40 f32 mDefaultFxSend
+field EnvSoundMgr 54 s32 mIsForestSoundPlaying
+field EnvSoundMgr D9 bool mIsOutdoors
+field EnvSoundMgr DA bool mIsOutdoorsChanged
+field EnvSoundMgr DB bool mIsFrontBypassed
+field SoundMgr 68 s32 mFrame
+field NpcFairyBigRupee 98C xlink::HandleELink mCureEffect
+field NpcFairyBigRupee 994 sead::Vector3f mCureEffectPosition
+field NpcFairyBigRupee 9A0 sead::Random mRandom
+field NpcFairyBigRupee 9B0 f32 mAlpha
+field NpcFairyBigRupee 9B4 s32 mActionFrames
+field NpcFairyBigRupee 9B8 u16 mStartRupeeNum
+field NpcFairyBigRupee 9BA s8 mHealLife
+field NpcFairyBigRupee 9BB FairyRupeeAction mAction
+field NpcFairyBigRupee 9BC u8 mPayStep
+field NpcFairyBigRupee 9BD bool mCanStartTalk
+field NpcFairyBigRupee 9BE bool mIsCameraMoving
+field ItemIconLevels 0 s32 mLevels[45]
+field ShadowLinkItemButton 44 ItemIcon* mItemIcon
+field ShadowLinkItemButton 48 LayoutAnim mButtonAnim
+field ShadowLinkItemButton 54 LayoutAnim mLoopAnim
+field ShadowLinkItemButton 60 LayoutAnim mScrollAnim
+field ShadowLinkItemButton 6C ItemIconLevels mItemLevels
+field ShadowLinkItemButton 120 u8 mItems[32]
+field ShadowLinkItemButton 140 s8 mItemNum
+field ShadowLinkItemButton 141 s8 mPrevItemIndex
+field ShadowLinkItemButton 142 s8 mItemIndex
+field ShadowLinkItemButton 143 s8 mOtherItemIndex
+field ShadowLinkItemButton 144 u8 mButtonState
+field ShadowLinkItemButton 145 bool mIsItemChangeable
+field ShadowLinkPanel 4 sead::SafeString mMessageFile
+field ShadowLinkPanel C s32 mReward
+field ShadowLinkPanel 10 f32 mShownReward
+field ShadowLinkPanel 14 f32 mDigits[3]
+field ShadowLinkPanel 20 s32 mCountFrames
+field ShadowLinkPanel 24 u8 mDigitModes[3]
+field ShadowLinkPanel 28 MessageWriter* mMessageWriter
+field ShadowLinkPanel 2C GameTextBox* mPlayerNameText
+field ShadowLinkPanel 30 GameTextBox* mMedalNumText
+field ShadowLinkPanel 34 GameTextBox* mUserNameText
+field ShadowLinkPanel 38 GameTextBox* mRoomText
+field ShadowLinkPanel 3C C_006E327C* mRewardCounter
+field ShadowLinkPanel 40 LifeGauge* mLifeGauge
+field ShadowLinkPanel 44 LayoutAnim* mHeartLineAnims[2]
+field ShadowLinkPanel 4C nw::lyt::Pane* mHeartPanes[20]
+field ShadowLinkPanel 9C s32 mItemIconNum
+field ShadowLinkPanel A0 ItemIcon* mItemIcons
+field ShadowLinkPanel A4 s32 mItemButtonNum
+field ShadowLinkPanel A8 ShadowLinkItemButton* mItemButtons
+field ShadowLinkPanel AC s32 mShoulderButtonNum
+field ShadowLinkPanel B0 ShadowLinkItemButton* mShoulderButtons
+field ShadowLinkPanel B4 LayoutAnim* mRankAnims[4]
+field ShadowLinkPanel C4 sead::PtrArray<nw::lyt::Pane> mPowerUpPlaces
+field ShadowLinkPanel D0 void* mPowerUpPlaceBuffer[3]
+field ShadowLinkPanel DC sead::PtrArray<nw::lyt::Pane> mPowerUpPanes
+field ShadowLinkPanel E8 void* mPowerUpPaneBuffer[3]
+field ShadowLinkPanel F4 u8 mRewardRank
+field ShadowLinkPanel F5 u8 mCreatedParts
+field ShadowLinkSettingModel C ActorModel* mPlayerModel
+field ShadowLinkSettingModel 10 sead::PtrArray<ActorModel> mShieldModels
+field ShadowLinkSettingModel 1C void* mShieldModelBuffer[3]
+field ShadowLinkSettingModel 28 ActorModel* mShieldModel
+field ShadowLinkSettingModel 2C sead::PtrArray<ActorModel> mSwordModels
+field ShadowLinkSettingModel 38 void* mSwordModelBuffer[4]
+field ShadowLinkSettingModel 48 ActorModel* mSwordModel
+field ShadowLinkSettingModel 4C sead::PtrArrayImpl mPoseAnimators
+field ShadowLinkSettingModel 58 void* mPoseAnimatorBuffer[2]
+field ShadowLinkSettingModel 60 Animator* mClothesAnimator
+field ShadowLinkSettingModel 64 Animator* mBootsAnimator
+field ShadowLinkSettingModel 68 Animator* mBraceletAnimator
+field ShadowLinkSettingModel 6C Animator* mSheathAnimator
+field ShadowLinkSettingModel 70 Animator* mBlinkAnimator
+field ShadowLinkSettingModel 74 s32 mLeftHandJoint
+field ShadowLinkSettingModel 78 s32 mRightHandJoint
+field ShadowLinkSettingModel 7C s32 mAngle
+field ShadowLinkSettingModel 80 u8 mPose
+field ShadowLinkSettingModel 81 u8 mFlags
+field ShadowLinkSettingModel 4 s32 mSetScreenVisibleFunc
+field ShadowLinkSettingModel 8 s32 mSetScreenVisibleAdjust
+field WindowCursor 0 u8 mColumnNum
+field WindowCursor 2 u8 mRowNum
+field WindowCursor 4 u16 mStartColumn
+field WindowCursor 6 u16 mStartRow
+field WindowCursor 8 u16 mColumn
+field WindowCursor A u16 mRow
+field LayoutWindow 6C WindowCursor* mCursor
+field SRCSettingTop 98 ShadowLinkSettingModel* mModel
+field SRCSettingTop 9C LayoutAnim mLoopAnim
+field SRCSettingTop A8 LayoutAnim mHeartOneLineAnim
+field SRCSettingTop B4 LayoutAnim mHeartTwoLinesAnim
+field SRCSettingTop C0 LayoutAnim mButtonAnim
+field SRCSettingTop CC LayoutAnim mChangeAnim
+field SRCSettingTop D8 s32 mRankAnimNum
+field SRCSettingTop DC LayoutAnim* mRankAnims
+field SRCSettingTop E0 ShadowLinkPanel* mPanel
+field SRCSettingTop E8 nw::lyt::Pane* mPowerUpSwordPane
+field SRCSettingTop EC u8 mCursorPosition
+field SRCSettingTop ED bool mHasPouch
+field SRCSettingTop EE bool mWasClearing
+field SRCSettingTop EF u8 mSelectedItem
+field SRCSettingTop F0 s32 mModelAngle
+field SRCSettingBottom 74 ShadowLinkSettingModel* mModel
+field SRCSettingBottom 84 LayoutAnim mHeartOneLineAnim
+field SRCSettingBottom 90 LayoutAnim mHeartTwoLinesAnim
+field SRCSettingBottom 9C s32 mRankAnimNum
+field SRCSettingBottom A0 LayoutAnim* mRankAnims
+field SRCSettingBottom A4 ShadowLinkPanel* mPanel
+field SRCSettingBottom A8 nw::lyt::Pane* mPowerUpSwordPane
+field SRCSignBoard 98 ShadowLinkPanel* mPanel
+field SRCSignBoard B0 LayoutAnim mWindowAnim
+field SRCSignBoard BC LayoutAnim mGuideAnim
+field SRCSignBoard C8 s32 mRankAnimNum
+field SRCSignBoard CC LayoutAnim* mRankAnims
+field SRCSignBoard A0 nw::lyt::Pane* mGuidePane
+field SRCSignBoard 9C ArrowIcon* mArrowIcon
+field SRCSettingTop E4 SRCSetting* mSetting
+field SoundMgr 60 s32 mScreenBasedFlags
+field TaskStaffroll F4 StaffrollPicture* mPicture
+field StaffrollPicture 169 bool mIsNextReady
+field StaffrollPicture 16A bool mIsLast
+slot ShadowLinkItemButton 3C bool isPressed()
+slot ShadowLinkItemButton 40 bool isReady()
+slot ShadowLinkItemButton 44 void setSelected(s32 isSelected)
+slot ShadowLinkItemButton 48 void select()
+slot ShadowLinkItemButton 4C void deselect()
+slot ShadowLinkItemButton 50 void press()
+func 00256878 void GameSound3DEngine::setDefaultFxSend(s32 frames, f32 send)
+func 00199F78 sead::Vector3f* SoundSource::getVelocity()
+func 0019A23C s32 SoundSource::getUserParam()
+func 005697B8 bool SoundMgr::readSound3DInfo(s32 soundId, nw::snd::Sound3DInfo* info)
+func 00257F48 void Bgm::resumeAfterHomeMenu()
+func 002590C4 void Bgm::setPitch(f32 pitch)
+func 0048BD24 void Bgm::setVolume(s32 frames, f32 volume)
+func 002589F8 void Bgm::resumeWhenInSync(s32 samplePosition, bool resumesWhenLate)
+func 0029733C void BgmMgr::lowerForTalk()
+func 0029740C void BgmMgr::restoreAfterTalk()
+func 00294F54 void BgmMgr::setLocationVolume(s32 frames, f32 volume)
+func 00294F4C void SoundMgr::setLocationBgmVolume(s32 frames, f32 volume)
+func 00259388 void EnvSoundMgr::executeVolcano()
+func 00259460 void EnvSoundMgr::executeMountain()
+func 00259C6C void EnvSoundMgr::executeZoraSpring()
+func 00259350 void EnvSoundMgr::executeNormal()
+func 0025B614 void EnvSoundMgr::executeDemo()
+func 0025B618 void EnvSoundMgr::executeExit()
+func 00259D28 void EnvSoundMgr::executeDungeonEast()
+func 00259E44 void EnvSoundMgr::executeDungeonHera()
+func 0025A258 void EnvSoundMgr::executeDungeonWind()
+func 0025A668 void EnvSoundMgr::executeDungeonCastle()
+func 0025A4B0 void EnvSoundMgr::executeCastleHyrule()
+func 0025A878 void EnvSoundMgr::executeWalkwayHyrule()
+func 0025AC00 void EnvSoundMgr::executeWalkwayLowrule()
+func 0025A374 void EnvSoundMgr::executeForestSword()
+func 0025AEE8 void EnvSoundMgr::enterForestSwordEpilogue()
+func 0025AE88 void EnvSoundMgr::executeForestSwordEpilogue()
+func 0025AE8C void EnvSoundMgr::exitForestSwordEpilogue(s32 next)
+func 0025A56C void EnvSoundMgr::executeWaterFallPre()
+func 0025A460 void EnvSoundMgr::executeUnderBridge()
+func 00259CC4 void EnvSoundMgr::addKeptCourse(Course course)
+func 00259CBC void SoundMgr::addKeptCourse(Course course)
+func 0025A64C void SoundMgr::clearKeptCourses()
+func 00539024 bool EnvSoundMgr::getBossBgmName(sead::BufferedSafeString* outName)
+func 005391D8 bool SoundHandle::isSoundIdChanged()
+func 004E97BC void SoundMgr::playEnvSound(const sead::SafeString& name, SoundHandle* handle)
+func 005883F8 bool SoundMgr::isMissing(const sead::SafeString& name)
+func 00587BA8 bool SoundMgr::isDataLoaded(const sead::SafeString& name)
+func 004EA028 bool SoundMgr::loadData(const sead::SafeString& name)
+func 004EADBC void SoundMgr::saveHeapLevel(s32 level)
+func 00540448 bool SoundMgr::isBgmInterruptedBy(const sead::SafeString& name)
+func 00540450 bool BgmMgr::isInterruptedBy(const sead::SafeString& name)
+func 0030E1D8 bool NpcFairyBigRupee::updateAppear()
+func 0030E2B8 bool NpcFairyBigRupee::startAppear()
+func 0030E724 void NpcFairyBigRupee::startAction(FairyRupeeAction action)
+func 0030EA5C bool NpcFairyBigRupee::updateAction()
+func 0030E4F4 bool NpcFairyBigRupee::checkTalkBranch(s32 a1, s32 a2, s32 rupeeNum)
+func 006248AC void NpcFairyBigRupeeStateBase::exitHide(s32 next)
+func 0031B438 void ItemIcon::setIcon(ItemIconKind iconKind, s32 level, s32 keepsVisibility)
+func 0031B9C8 ItemIconKind getShadowLinkItemIconKind(ShadowLinkItem item)
+func 0031BB30 ShadowLinkItem getIconKindShadowLinkItem(ItemIconKind iconKind)
+func 003B672C void ShadowLinkItemButton::setItems(const ItemIconLevels* levels)
+func 0031B390 void ShadowLinkItemButton::selectItem(ItemIconKind iconKind)
+func 003B5FF8 void ShadowLinkItemButton::updateTouch()
+func 003B62F0 void ShadowLinkItemButton::setVisible(s32 isVisible)
+func 0055F908 bool ShadowLinkItemButton::isChanged()
+func 0036959C ShadowLinkPanel::ShadowLinkPanel(const sead::SafeString& messageFile)
+func 003693A0 void ShadowLinkPanel::setTextBoxes(AnimLayout* layout, const sead::SafeString& playerName, const sead::SafeString& medalNum)
+func 00368300 void ShadowLinkPanel::setUserNameTextBox(AnimLayout* layout, const sead::SafeString& name)
+func 00367E18 void ShadowLinkPanel::setRoomTextBox(AnimLayout* layout, const sead::SafeString& name)
+func 00367D48 void ShadowLinkPanel::showRoom(MessageInfo* message)
+func 003687AC void ShadowLinkPanel::clearRoom()
+func 00367C18 void ShadowLinkPanel::createHearts(AnimLayout* layout, LayoutAnim* oneLineAnim, LayoutAnim* twoLinesAnim, sead::FixedSafeString<32>* paneNames, s32 isGauge, LayoutWindow* window)
+func 00369560 void ShadowLinkPanel::createRewardCounter(AnimLayout* layout, const sead::SafeString& name, LayoutWindow* window)
+func 003681A4 void ShadowLinkPanel::createItemIcons(AnimLayout* layout, s32 num, const sead::SafeString* names, LayoutWindow* window)
+func 00368544 void ShadowLinkPanel::createItemButtons(AnimLayout* layout, s32 num, const sead::SafeString* names, LayoutWindow* window, s32 firstPriority)
+func 00367AD4 void ShadowLinkPanel::createShoulderButtons(AnimLayout* layout, s32 num, const sead::SafeString* names, LayoutWindow* window, s32 firstPriority)
+func 003687C4 void ShadowLinkPanel::setCancelButton(s32 index)
+func 00368828 void ShadowLinkPanel::setRankAnims(LayoutAnim* anim0, LayoutAnim* anim1, LayoutAnim* anim2, LayoutAnim* anim3)
+func 00368978 void ShadowLinkPanel::setPowerUpPanes(AnimLayout* layout, sead::PtrArrayImpl* paneNames, sead::PtrArrayImpl* placeNames)
+func 00368838 void ShadowLinkPanel::showPowerUps(s32 hasBadgeBee, s32 hasBoots, s32 hasGanbariPowerUp)
+func 00368398 void ShadowLinkPanel::showPlayerName(const sead::WSafeString& name)
+func 00367FB4 void ShadowLinkPanel::showMedalNum(s16 num)
+func 00368074 void ShadowLinkPanel::showUserName(const char16* name)
+func 00367EE8 void ShadowLinkPanel::showHearts(s32 num)
+func 00367F80 void ShadowLinkPanel::showItem(s32 index, ItemIconKind iconKind, s32 level)
+func 003694B4 void ShadowLinkPanel::showReward(s32 reward, s32 counts)
+func 003686A8 void ShadowLinkPanel::startRewardCount(s32 reward)
+func 00368CEC void ShadowLinkPanel::updateRewardCount()
+func 005575E4 bool ShadowLinkPanel::changesRewardRank(s32 reward)
+func 003684B8 void ShadowLinkPanel::setButtonItem(s32 button, ItemIconKind iconKind)
+func 00557698 ItemIconKind ShadowLinkPanel::getButtonItem(s32 button)
+func 00368ACC void ShadowLinkPanel::refreshButtonItems()
+func 00368B50 void ShadowLinkPanel::setButtonItemVisible(s32 button, s32 isVisible)
+func 00368B80 void ShadowLinkPanel::selectItemButton(s32 button, s32 isSelected)
+func 00368B1C void ShadowLinkPanel::selectShoulderButton(s32 button, s32 isSelected)
+func 00368BB4 bool ShadowLinkPanel::getDecidedItem(u8* outItem)
+func 00368C3C void ShadowLinkPanel::setItemButtonsEnabled(u8 isEnabled)
+func 00368C70 void ShadowLinkPanel::updateOtherItems()
+func 00367DB4 void ShadowLinkPanel::updateButtons()
+func 00557568 bool ShadowLinkPanel::isAnyButtonChanged()
+func 00557608 bool ShadowLinkPanel::areButtonsReady()
+func 005576F0 bool ShadowLinkPanel::isAnyButtonDecided()
+func 0055FA60 s32 ShadowLinkPanel::getDecidedButton()
+func 0031B7D0 ItemIconKind getItemIconKind(ItemId item)
+func 0031BC9C ItemIconKind getUsableItemIconKind(ItemId item)
+func 00427EC4 ShadowLinkSettingModel::ShadowLinkSettingModel(s32 isTop)
+func 004277DC void ShadowLinkSettingModel::hide()
+func 00427B8C void ShadowLinkSettingModel::show()
+func 00427CA8 void ShadowLinkSettingModel::update()
+func 00427E98 void ShadowLinkSettingModel::setScale(f32 scale)
+func 00427940 void ShadowLinkSettingModel::playPose(u8 pose, s32 blends)
+func 00427A84 void ShadowLinkSettingModel::setClothes(s32 level)
+func 004279E4 void ShadowLinkSettingModel::setShield(s32 level)
+func 004278A0 void ShadowLinkSettingModel::setSword(s32 level)
+func 00427B38 void ShadowLinkSettingModel::setBoots(s32 hasBoots)
+func 00427AF0 void ShadowLinkSettingModel::setPoseFrame(f32 frame)
+func 00570160 bool ShadowLinkSettingModel::isPoseEnd()
+func 005701DC bool ShadowLinkSettingModel::isPoseFramePassed(f32 frame)
+func 004B95B8 void LayoutWindow::createCursor(u8 columnNum, u8 rowNum, u16 column, u16 row)
+func 0047061C void SRCSettingTop::showSetting(s32 showsAll)
+func 00520B84 bool SceneMgr::isClearing()
+func 00520E60 bool ShadowLinkMenu::isSettingBottomShown()
+func 00588AB4 bool SoundMgr::playSE(s32 soundId, SoundHandle* handle)
+func 0025B738 void SoundHandle::setBaseSound(const sead::SafeString& name)
+func 005887F8 bool SoundMgr::playLayoutSE(const sead::SafeString& name, LayoutWidget* widget, SoundHandle* handle, s32 playsPlainSound)
+func 00532F70 bool LayoutWidget::playOwnSE(const sead::SafeString& name, SoundHandle* handle, s32 playsPlainSound)
+func 00498514 void sead::PerspectiveProjection::setFovy(f32 fovy)
+func 00587BE0 bool SoundMgr::playPanePositionSE(const sead::SafeString& name, LayoutWidget* widget, SoundHandle* handle)
+func 00588004 f32 SoundMgr::getPanePan(nw::lyt::Pane* pane)
+func 00587B50 bool SoundMgr::holdSE(const sead::SafeString& name, SoundHandle* handle)
+func 0040EBA8 void nw::snd::internal::StreamSound::setTrackPan(s32 trackMask, f32 pan)
+func 0040EE34 void nw::snd::internal::StreamSound::setTrackSurroundPan(s32 trackMask, f32 surroundPan)
+func 005883E8 bool SoundMgr::isPlayerPaused()
+func 0014A0C0 void GameAudio3DMgr::stopScreenBasedInStage()
+func 004EAE34 void SoundMgr::keepListenerBased()
+func 00293D10 Bgm* BgmMgr::playNow(const sead::SafeString& name)
+func 00259384 void EnvSoundMgr::onBgmPlayed()
+func 00296BF0 void BgmMgr::pausePlaying(s32 fadeFrames)
+func 0055326C ModelResource* getPlayerAnimResource()
+func 004CE4C8 void ActorModel::setOnBottomScreen(s32 isOnBottom, s32 drawable)
+func 004CF294 void ActorModel::setAfterLayout(s32 isAfterLayout)
+func 004CF118 void ActorModel::setAfterBottomLayout(s32 isAfterLayout)
+func 00130778 void WorldRenderer::addAfterLayoutDrawable(Drawable* drawable)
+func 00130930 void WorldRenderer::removeAfterLayoutDrawable(Drawable* drawable)
+func 001306E4 void WorldRenderer::addBottomAfterLayoutDrawable(Drawable* drawable)
+func 001308BC void WorldRenderer::removeBottomAfterLayoutDrawable(Drawable* drawable)
+func 0012FBAC void WorldRenderer::removeBottomDrawable(Drawable* drawable)
+func 0031D8CC bool StaffrollPicture::turn()
+func 0031D8C4 bool TaskStaffroll::turnPicture()
+func 0031D4D4 void StaffrollPicture::setPictureFrame(f32 frame)
+func 0046F0D0 void SRCSettingBottom::showSetting()
+var 00711EB0 const char* sBgmNameFieldLight
+var 00711EB4 const char* sBgmNameFieldLightIntro
+var 00711EB8 const char* sBgmNameFieldDark
+var 00711EBC const char* sBgmNameDungeonCastle
+var 00711EC0 const char* sBgmNameDungeonGanon
+var 00711EC4 const char* sBgmNameFieldKakariko
+var 00711EC8 const char* sBgmNameKinSta2
+var 00711ECC const char* sBgmNameBossMediumGanon2nd2
+var 00711ED0 const char* sBgmNameBossMediumGanon2ndEvent2
+var 00711ED4 const char* sBgmNameBossMediumGanon2ndLast
+var 00711ED8 const char* sBgmNameEventZora
+var 00711EDC const char* sBgmNameEventTriforce
+var 00711EE0 const char* sBgmNameEscape2
+var 00711EE4 const char* sBgmNameHyruleRace
+var 00711EE8 const char* sFanfareTriforceName
+var 007121D0 const char* sLocationBgmFieldLightMasterIntro
+var 007121D4 const char* sLocationBgmFieldDark
+var 007121D8 const char* sLocationBgmFieldDarkIntro
+var 007121DC const char* sLocationBgmFieldDarkFinal
+var 007121E0 const char* sLocationBgmCastleHyrule
+var 007121E4 const char* sLocationBgmDungeonCastle
+var 007121E8 const char* sLocationBgmDungeonGanon
+var 007121EC const char* sLocationBgmFieldKakariko
+var 007121F0 const char* sLocationBgmCave
+var 007121F4 const char* sLocationBgmZoraSpring
+var 007121F8 const char* sLocationBgmKinSta
+var 007121FC const char* sLocationBgmBoss
+var 00712200 const char* sLocationBgmCrossBattle
+var 00712204 const char* sLocationBgmBossDark
+var 00712208 const char* sLocationBgmBossMediumGanon
+var 0071220C const char* sLocationBgmBossMediumGanon2nd
+var 00712210 const char* sLocationBgmEnemyAttack
+var 00712214 const char* sLocationBgmEventDanger
+var 00712218 const char* sLocationBgmEventRento
+var 0071221C const char* sLocationBgmEventZora
+var 00712220 const char* sLocationBgmEventMediumPre2nd
+var 00712224 const char* sLocationBgmEscape
+var 00712228 const char* sLocationBgmHyruleRace
+var 00712368 u8 sEnvSoundStates[35]
+var 0077223C NpcParam sNpcFairyBigRupeeParam
+var 00772264 NpcModelInfo sNpcFairyBigRupeeModelInfo
+var 0070DCB8 s32 sNpcFairyBigRupeeTalkAngle
+var 006A4CA0 s32 sItemIconSortOrder[33]
+var 007137C8 sead::SafeString sSRCSettingTLayoutName
+var 007137D0 sead::SafeString sSRCSettingTPowerUpPaneNames[3]
+var 007137E8 sead::SafeString sSRCSettingTPowerUpPlaceNames[3]
+var 0079C228 sead::Vector3f sSRCSettingTCameraPosition
+var 0079C234 sead::Vector3f sSRCSettingTCameraAt
+var 0079C240 sead::Vector3f sSRCSettingTCameraUp
+var 007136E8 sead::SafeString sSRCSignBoardTLayoutName
+var 006A37C0 s32 sStaffCreditPositions[12]
+var 006A6C70 u8 sShadowLinkShieldModelIndices[3]
+var 006A6C73 u8 sShadowLinkSwordModelIndices[4]
+var 006A6C88 s16 sShadowLinkPoseAnimIndices[4]
+local 0030E1D8 framesLeft=0,0.9.r1 newAlpha=d,0.5.s0
+local 0030E2B8 request=b88 scale=b,0.3.s16 isShown=73,0.17.r0 frames=5c,0.1.r1 endFrame=67,0.0.r12
+local 0030E4F4 hasEnough=6,1.0.r0
+local 0030E51C timer=10,0.3.r0
+local 0030E5CC angle=b10 count=0,0.3.r4
+local 0030E604 angleDiff=b18 distanceBits=16,0.2.r0 distanceX=1d,0.2.s0
+local 0030E724 request=b90 requestFields=b88 requestEnd=b38 healLife=9f,0.0.r0 menuFlags=2e,0.24.r0 frames=7a,0.0.r2 endFrame=85,0.0.r12
+local 0030EA5C vectors=b84 fairyNum=0,0.7.r6 actionFrames=0,0.14.r2 firstFairy=1b5,0.6.r0 fairy=1b5,0.8.r2 nextFairy=1bf,0.4.r0 framesLeft=41,0.7.r1 fadeFramesLeft=8f,0.6.r0 newAlpha=98,0.5.s0 fairyCount=c9,0.5.r5
+local 0030F21C eventPlayerArg=b50 stateFunctions=0,0.57.r0 exitFunctions=4a,0.2.r0 stateNames=67,0.3.r0
+local 006245CC nextTimer=68,0.1.r0
+local 006248D4 waitTimer=e,1.0.r0
+local 00256810 i=0,0.3.r1 count=0,0.4.r0 nextEntry=7,0.5.r12
+local 002568BC soundInfo=b24 param=b50 positionX=0,0.8.r1 positionY=0,0.8.r2 velocityX=0,0.15.r1 velocityY=0,0.15.r2 newControlFlags=2f,0.5.r0
+local 0025716C name=bc0 isDark=6c,0.0.r0 newFlags=6e,1.1.r0 isLight=50,0.0.r0 chars=0,0.24.r0 length=0,0.25.r6 playingSoundId=0,0.15.r10
+local 00257A68 bardHandle=bf8 luteHandle=b98 streamHandle=b38 panHandle=b34 bardTracks=86,0.2.r5 luteTracks=be,0.2.r5 luteEntry=0,0.8.r5 bardEntry=0,0.14.r0 lute=19,0.0.r7 bardBase=19,0.1.r5 bard=28,0.1000.r0 bardParam=79,0.1.r0 luteParam=b1,0.1.r0 bardPan=79,0.3.s16 lutePan=b1,0.3.s16 bardSurroundPan=86,0.3.s16 luteSurroundPan=be,0.3.s16
+local 00257F48 streamHandle=b10
+local 00258038 streamHandle=b18
+local 0025808C streamHandle=b20 zoraQueen=11,0.6.r0
+local 002583A0 streamHandle=b10 samplePosition=7,0.1.r4
+local 002583E4 turnPositions=b48 streamHandle=b18
+local 002587A8 streamHandle=b10
+local 00258890 streamHandle=b20 samplePosition=f,0.1.r6 isBeforeLoop=19,0.0.r5 barQuotient=1a,0.3.r1
+local 00258B6C streamHandle=b20 samplePosition=e,0.1.r6 isNotPlaying=18,0.0.r5 barQuotient=19,0.3.r1
+local 002589F8 sceneKind=5,0.6.F0 isStaffroll=d,1.0.r3 sampleFrames=11,0.9.r12 quotient=11,0.11.r12 waitFrames=2e,0.1.r0
+local 00258CF4 startInfo=b60 isStarted=13,0.0.r0 startResult=35,0.22.r0 wasStarted=7,0.3.F0 isPlaying=e,0.1.r0 isAttached=16,0.1.r0 attachedSoundId=1d,1.0.r0
+local 00258F5C startInfo=b68 newStartResult=2d,0.22.r0 succeeded=55,1.0.r0 wasStarted=8,0.3.F0 isPlaying=e,0.1.r0 isAttached=13,0.1.r0 attachedSoundId=1a,1.0.r0
+local 002590C4 streamHandle=b10 streamSound=8,0.3.r0
+local 00259388 isAttached=0,0.11.r0 volume=10,0.2.s0
+local 00259460 isAttached=0,0.11.r0 volume=10,0.5.s0
+local 002599A4 exitAdjust=94,0.1.r12 stateName=83,0.3.r0 enterAdjust=9a,0.1.r3 newState=5a,0.4.r6 enteredState=8e,0.0.r0
+local 00259CC4 bit=2,0.0.F0
+local 00259E44 hasWind=14,1.0.r0 bgmVolume=0,0.6.s17 windVolume=27,0.6.s16 bgmName=b80 isOutdoors=73,0.2.F0
+local 0025A4B0 keepsBgm=20,1.0.r0
+local 0025A56C isAttached=0,0.11.r0 volume=10,0.5.s0
+local 0025A668 bgmVolume=0,0.5.s17 windVolume=17,0.6.s16
+local 0025AC00 playerX=5a,0.4.s1
+local 0025B57C isLoaded=21,0.0.r0 hasLoaded=a,0.1.r5
+local 0031B390 items=18,0.1.r1
+local 0031B438 hasLevel=13,1.0.r9 picture=28,0.3.r5 levelBit=8,0.4.r8 levelBits=0,0.3.r0 entry=32,0.0.r1 firstPicture=32,0.2.s16 frame=3a,0.5.r5
+local 00367AD4 buttons=c,1.4.r0 name=25,0.3.r0
+local 00367C18 arguments=b38 anims=b28 animSlot=11,0.0.r1 anim=11,0.1.r2 paneSlot=37,0.12.r0 gauge=1b,0.1.r0
+local 00367DB4 itemButton=0,0.2.r5
+local 003681A4 icons=d,0.6.r0 name=26,0.3.r0 iconName=30,0.4.r0
+local 00368300 typeInfo=17,0.3.r0
+local 00368398 message=b28 length=1b,0.12.r0
+local 003684B8 buttonOffset=5,0.2.r6 buttonNum=5,0.3.F0
+local 00368544 levels=bfc buttons=d,0.6.r0 name=28,0.3.r0
+local 003686A8 rollMode=0,0.11.r5 change=0,0.13.s0 mode=1f,0.1.r12 mode2=1a,0.1.r12 mode3=12,0.1.r12 quotient=23,0.0.r8 nextReward=23,0.5.r8 digits=23,0.3.r12 digit=2b,0.3.s2
+local 003687C4 nextButton=0,0.3.r2 buttonOffset=8,0.1.r12 buttonIndex=8,0.2.F0 button=8,0.4.r12 touchArea=8,0.5.r6 flags=11,0.0.r6
+local 00368838 isShownList=b38 isShownBuffer=b2c showsBadgeBee=b18 showsBoots=b14 showsGanbari=b10 place=29,0.1.r12 isShown=29,0.4.r1 placeEnd=29,0.5.r5 pane=29,0.6.r0 paneEnd=29,0.7.r14 y=3f,0.4.s1 z=3f,0.4.s2 shownPane=32,0.0.r3 movedPane=3f,0.2.r2 placePane=3f,0.0.r3
+local 00368978 paneName=27,0.0.r4 paneNameEnd=7,0.6.r9 placeName=2a,0.3.r4 placeNameEnd=2a,0.4.r9 place=30,0.11.r0
+local 00368ACC levels=bc8
+local 00368B1C buttonNum=0,0.1.F0
+local 00368B50 buttonNum=1,1.1.F0
+local 00368B80 buttonNum=0,0.1.F0
+local 00368BB4 item=18,1.0.r0 items=1a,0.1.r2
+local 00368C3C buttonOffset=5,0.1.r12
+local 00368C70 button=0,0.3.r2 otherButton=16,0.0.r1
+local 00368CEC finHandle=b118 countHandle=bb8 setDigit=9d,0.1.r1 newDigit=c4,0.1.s2 newShownReward=27,0.0.s2 isUp=13,1.0.r8 difference=15,0.1.s2 step=1b,0.1.s1 stepSize=22,0.0.s2 rest=41,0.5.s0 target=66,0.6.r0 wholeReward=66,0.8.s1 shownWhole=83,0.0.s0 nextTarget=83,0.11.r6 targetDigit=83,0.14.r0 rollingDigit=bb,0.2.r1 digit=bf,0.0.s1 digitRest=f3,0.2.s0 modes=97,0.1.r1 smoothDigit=104,0.3.r0 digitValue=10d,0.1.r0 digitIndex=110,0.0.r1 digitNow=110,0.1.s1 wholeDigit=110,0.4.r2 soundName=b144 nameLength=157,0.10.r6 nameEnd=16c,0.2.r5 suffixLength=172,0.3.r4 spaceLeft=180,0.1.r0 newLength=186,0.9.r0 usedHandle=192,0.11.r0
+local 003693A0 typeInfo=18,0.3.r0 typeInfo2=36,0.3.r0 playerNamePane=2,0.17.r4 medalNumPane=27,0.13.r4
+local 003694B4 rankAnim=c,0.3.r1 newRankAnim=15,0.1.r1 rank=7,0.1.r0 newRank=c,0.1.r0
+local 003B6698 kind=2,0.2.r1 count=2,0.4.r0
+local 003B672C itemId=43,0.0.r6 order=14,1.0.r2 level=1a,0.0.r0 nextIndex=32,0.0.r1 moveNum=36,0.2.r2
+local 00427E98 model=0,0.0.r1
+local 00427EC4 modelArg=b9c modelArgFields=b90 setVisibleFunc=a,1.0.r1 setVisibleAdjust=a,1.1.r0 blinkAnimator=68,0.8.r0 newPoseAnimator=14a,0.1.r0 poseAnimator=156,0.0.r10 animIndices=156,0.3.r7 request=bf8 sword=ed,0.0.r4 zero=ed,0.2.r10
+local 0046FA00 step=3f,1.0.r0 stepHigh=3f,1.1.r2 timer=17,0.4.r0 buttons=24,0.8.r0 newAngle=5e,0.1.r0 newAngle2=31,0.1.r0 nextAngle=43,0.0.r3
+local 0046FBAC isClearing=10,0.1.r0
+local 0046FC74 camera=b78 cameraFields=b74 selectedColumn=25,1.0.r7 isSelected=29,1.0.r2 selectedShoulder=33,1.0.r6 isShoulderSelected=3b,1.0.r2 row=44,0.2.r1 widget=51,0.2.r0
+local 004700C0 isReady=0,0.2.r0
+local 004701B8 decidedItem=b20 newItem=4d,0.1.r0 itemY=8,0.14.r5 itemX=8,0.18.r0 changesRank=8,0.32.r5
+local 0047035C soundHandle=b80 swingSoundId=19,0.10.r4
+local 00470544 itemY=0,0.5.r5 itemX=0,0.9.r0
+local 0047061C playerName=b20 isVisible=6e,0.4.r12 hasPowerUpSword=6e,0.6.r1 itemXIcon=4e,1.0.r0 itemYIcon=54,0.8.r0 packet=f,0.9.r5
+local 004708EC widget=0,0.5.r0
+local 00470980 row=0,0.4.r5 column=0,0.5.r6 isDecided=0,0.7.r0 savedColumn=27,0.0.F0 isChanged=3c,0.1.r0 newPosition=13,0.2.r0 rowColumn=19,0.0.r0
+local 00470A94 stack=b748 model=0,0.18.r0 panel=16,0.26.r0 rankAnims=18d,0.61.r0 heartNum=187,0.4.F0 animSlot=1e4,1.0.r1
+local 004B95B8 cursor=0,0.6.r0
+local 00520B48 isAnyFading=b,1.0.r0
+local 00520B84 clearBit=0,0.2.r0
+local 00520E60 isShown=e,1.0.r0
+local 00557568 isAnyChanged=0,0.0.r6 shoulderButton=0,0.2.r4 itemButton=0,0.5.r5 isItemChanged=9,0.3.r0 isShoulderChanged=15,0.3.r0
+local 00557608 isButtonReady=17,0.5.r0 itemButton=0,0.4.r4
+local 00557698 buttonNum=1,1.1.F0 items=e,0.1.r1
+local 005576F0 itemButton=0,0.4.r4
+local 00570160 track=6,0.0.r0
+local 005701DC frames=6,0.1.r0 frameNow=6,0.2.s1 prevFrame=6,0.2.s2 endFrame=6,0.3.s3
+local 00588AB4 isPlayed=0,0.2.r0

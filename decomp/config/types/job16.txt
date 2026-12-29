@@ -1,0 +1,538 @@
+class C_006F44A0 ObjJavelinDelegate
+class C_006F7640 ObjPendantDelegate
+class 006E2FFC PlayerMover
+class S_0038ADC0 GroundContact
+class S_00340470 WallContacts
+class S_003441D8 SafePoint
+class 006F4AE8 PlayerMoverDelegate
+class S_002D34B4 PlayerFresco
+class 006F44AC ObjSandRodDelegate
+class 006F4854 ObjSandPillarDelegate
+class 006F4D7C ContactListenerDelegate
+class S_004D00E4 sead::Color4u8
+class S_002D2C80_ PlayerFrescoModel
+same S_00142BE8 ActorParam
+same S_001428D0 sead::Vector3f
+same S_00142A90 ContactInfo
+same S_C_006EB7B0_798 ModelResource
+same S_005474CC ActorParam
+same S_002D1678 PlayerMover
+same S_003402A8 PlayerMover
+same S_00341A34 PlayerMover
+same S_00341C30 PlayerMover
+same S_00341328 PlayerMover
+same S_00340704 PlayerMover
+same S_0034097C PlayerMover
+same S_003405D8 PlayerMover
+same S_0034122C PlayerMover
+same S_00342C24 PlayerMover
+same S_002D28D0 PlayerFresco
+same S_002D1724 PlayerFresco
+same S_002D3428 PlayerFresco
+same S_002D18BC PlayerFresco
+same S_003408B4 PlayerMover
+same S_00143C00 ObjGtEvSwordB
+same S_00248E68 ObjGtEvSwordB
+same S_0024973C ObjGtEvSwordB
+same S_0024959C ObjGtEvSwordB
+same S_002903E0 StageLocation
+same S_002926D4 sead::Vector3f
+same S_00144F4C ActorParam
+same S_00147BC8 ContactInfo
+same S_001488DC ContactInfo
+same S_00148978 ContactInfo
+same S_00148C18 ActorParam
+same S_00145CE8 ObjSandRod
+same S_00145AD4 ObjSandRod
+same S_00147BA4 ObjSandRod
+same S_00250DD4 ActorParam
+same S_00250A30 sead::Vector3f
+same S_005373A0 ObjSandPillar
+same S_00537270 ObjSandPillar
+same S_0052EA80 PlayerObject
+same S_0049F6DC sead::ListImpl
+same S_005373A0_ sead::Vector3f
+same S_0014ED58 ActorModel
+same S_002D2648 PlayerFresco
+same S_002D2C80 PlayerFresco
+same S_002D2AEC PlayerFresco
+same S_00584A38 Event
+same S_0043DB7C C_006F1690
+same S_00478EB0 ItemMenu
+enum Actor/Enemy/JavelinState u8 { cJavelinState_Fly = 0, cJavelinState_Stick = 1, cJavelinState_Reflect = 2 }
+enum Actor/Object/PictureKind u8 { cPictureKind_Maple = 0, cPictureKind_BlacksmithBoy = 1, cPictureKind_SahasPupilWarp = 2, cPictureKind_PriestGirl = 3, cPictureKind_Inpa = 4, cPictureKind_Mountaineer = 5, cPictureKind_ZoraQueen = 6 }
+size GroundContact 24
+size WallContacts B8
+size SafePoint 28
+size PlayerMoverDelegate 10
+size ObjSandRodDelegate 10
+size ObjSandPillarDelegate 10
+size ContactListenerDelegate 10
+size PlayerFrescoModel 28
+file ObjJavelin Actor/Enemy/ObjJavelin
+file F_001430A8 Actor/Object/ObjPendantExist
+file F_00143B28 Actor/Object/ObjPendantDemo
+file ObjPendant Actor/Object/ObjPendant
+file C_006E2FFC Actor/Player/PlayerMover
+file F_0038ADC0 Collision/GroundContact
+file ObjGtEvSwordB Actor/Object/ObjGtEvSwordB
+file ObjPicture Actor/Object/ObjPicture
+file ObjSandRod Actor/Object/ObjSandRod
+file F_00145904 Actor/Object/ObjSandRodPillar
+file F_00145AD4 Actor/Object/ObjSandRodDestroy
+file F_00145CE8 Actor/Object/ObjSandRodSight
+file F_00147BA4 Actor/Object/ObjSandRodEnterPillar
+file ObjSandPillar Actor/Object/ObjSandPillar
+note ObjJavelin A javelin that an enemy throws: it sticks in what it hits, or falls off if something reflects it.
+note ObjPendant A pendant of virtue: it appears when the boss is gone, and getting it ends the dungeon.
+note 00141FB4 In flight the tip is also checked with a line from where the throw began.
+note 00142474 Keeps where the javelin is on the actor that it hit.
+note 00141A3C Aims at the target: the gravity follows from the distance and the height.
+note 001424F0 The shadow grows in flight, and shrinks away once the javelin sticks.
+note 00143EFC Appears once the linked actor (the boss) is gone, or after 300 frames.
+note 001433BC Called by the player's demo when it is over.
+note PlayerMover Moves the player through the room: what the ground is, which walls are touched, and where the player last stood safely.
+note GroundContact The ground under the player, the contact with the greatest depth counts; flags: 1 slope, 2 slope of a wall, 4 floor, 8 flat.
+note WallContacts The walls touched in this frame, each direction and each actor once.
+note SafePoint A place where the player stood safely and can be put back to.
+note PlayerFresco The player as a painting on a wall, with the bow of light used there.
+note 00341A34 Remembers up to four older points, each at least 1.5 away from the next.
+note 003402A8 Keeps the last frame's contacts for comparison.
+note ObjGtEvSwordB The Master Sword in its pedestal: the three pendants appear, the player pulls it out, and it gets the player's size.
+note 0024959C Grows back to one and a half times its size.
+note ObjPicture A painting of one of the seven sages on a wall of Hyrule Castle.
+note ObjSandRod The sand rod's magic: shows where the pillars will rise while the rod is held, raises them one after another and lets them fall.
+note 00145B68 Whether one of the rod's pillars is at the position.
+note ObjSandPillar A pillar of sand that rises from the ground, stands for a while and breaks.
+note 0014835C The next rod gets the list of the pillars that are still falling.
+note 002507E0 Whoever stands on the pillar must not be carried or blocked once a new row rises.
+note ContactListenerDelegate A delegate to an actor's second base, which has only the contact callback.
+note 001437A0 Steps: 1 looks at the pendant as it appears, 2 starts the player's item demo, 3 waits for its end, 4 goes to the next place.
+note 00248E68 Steps: 0 pendants appear, 1 they fade, 2 the sword is pulled and shrinks, 3 the item message, 4 to 6 back to the game.
+note 004D00E4 Keeps the alpha.
+note 00145CEC Finds the ground in front of the rod where pillars fit, a row of up to eight (or sixteen) with a half one at the end, and shows the effects there.
+note 002D2A74 Kind 0 walks, 1 stands; once the tunic of the current dungeon is on, the second pair of models is used.
+note 00584A38 Whether the event is neither running, waiting nor suspended.
+note PlayerFresco.mModels Walking and standing, then the same two in the tunic that the current dungeon holds.
+field ObjJavelinDelegate 4 ObjJavelin* mOwner
+field ObjJavelinDelegate 8 s32 mFunction[2]
+field ObjPendantDelegate 4 ObjPendant* mOwner
+field ObjPendantDelegate 8 s32 mFunction[2]
+field ObjJavelin 420 ObjJavelinDelegate mHitDelegate
+field ObjJavelin 430 ObjJavelinDelegate mMoveDelegate
+field ObjJavelin 440 ThrowGuide mThrowGuide
+field ObjJavelin 48C C_006F4D7C* mLineDelegate
+field ObjJavelin 490 ActorModel* mModel
+field ObjJavelin 494 Shadow* mShadow
+field ObjJavelin 498 CollisionShape* mShape
+field ObjJavelin 49C Collider mCollider
+field ObjJavelin 500 JavelinState mState
+field ObjJavelin 504 s32 mStateTimer
+field ObjJavelin 508 f32 mGravity
+field ObjJavelin 50C s32 mPitch
+field ObjJavelin 510 s32 mRoll
+field ObjJavelin 514 s32 mHitActorId
+field ObjJavelin 518 sead::Vector3f mHitActorPosition
+field ObjJavelin 524 sead::Vector3f mHitPosition
+field ObjJavelin 530 sead::Vector3f mTipOffset
+field ObjJavelin 53C sead::Vector3f mLineStart
+field ObjJavelin 548 sead::Matrix34f mThrowMatrix
+field ObjJavelin 588 f32 mRotationRate
+field ObjJavelin 58C f32 mShadowRate
+field ObjJavelin 590 bool mIsPlayerTouched
+field ActorProfile 1C8 ModelResource* mModelResources[4]
+field ActorBase 5E s16 mLinks[288]
+field ObjPendant 40C CollisionShape* mShape
+field ObjPendant 410 u8 mHoldFrames
+field ObjPendant 411 bool mIsVisible
+field ObjPendant 413 bool mIsGetDemoOver
+field ObjPendant 414 u8 mEventStep
+field ObjPendant 418 f32 mHalfHeight
+field ObjPendant 41C f32 mBaseHeight
+field ObjPendant 420 s32 mFloatAngle
+field ObjPendant 448 sead::Vector3f mScale
+field ObjPendant 454 sead::Vector3f mMoveEnd
+field ObjPendant 460 sead::Vector3f mMoveStart
+field ObjPendant 46C ActorModel* mModel
+field ObjPendant 470 Animator* mAnimator
+field ObjPendant 474 CameraEvent* mCameraEvent
+field ObjPendant 478 WaitEvent* mWaitEvent
+field ObjPendant 47C ObjPendantDelegate mGetDemoDelegate
+field ObjPendant 48C Shadow* mShadow
+field ObjPendant 490 Timer mDelayTimer
+field ObjPendant 49C Timer mStepTimer
+field ObjPendant 4A8 Timer mTransitionTimer
+field ObjPendant 4B4 Timer mSceneChangeTimer
+field ObjPendant 4C0 s32 mBossPlacementId
+field ObjPendant 4C4 bool mIsTouchEnabled
+field GroundContact 0 u8 mFlags
+field GroundContact 1 u8 mKind
+field GroundContact 4 s32 mCodes
+field GroundContact 8 sead::Vector3f mNormal
+field GroundContact 14 s32 mActorId
+field GroundContact 18 u8 mMaterial
+field GroundContact 1C f32 mDepth
+field GroundContact 20 bool mIsFromWall
+field WallContacts 0 sead::Vector3f mNormals[10]
+field WallContacts 78 bool mIsWall[10]
+field WallContacts 84 s32 mNormalNum
+field WallContacts 88 s32 mActorIds[10]
+field WallContacts B0 s32 mActorIdNum
+field SafePoint 0 sead::Vector3f mPosition
+field SafePoint C sead::Vector3f mPrevPosition
+field SafePoint 18 StageLocation mLocation
+field SafePoint 24 bool mIsInWater
+field PlayerMoverDelegate 4 PlayerMover* mOwner
+field PlayerMoverDelegate 8 s32 mFunction[2]
+field PlayerFresco 0 PlayerObject* mPlayer
+field PlayerFresco 8 ActorModel* mModel
+field PlayerFresco C Animator* mNormalMapAnimator
+field PlayerFresco 10 ActorModel* mBowModel
+field PlayerFresco 14 Animator* mBowShootAnimator
+field PlayerFresco 18 Animator* mBowStringAnimator
+field PlayerFresco 1C s32 mArrowMesh
+field PlayerMover 24 PlayerObject* mPlayer
+field PlayerMover 28 PlayerFresco* mFresco
+field PlayerMover 3C sead::Vector3f* mPosition
+field PlayerMover 40 sead::Vector3f* mPrevPosition
+field PlayerMover 44 sead::Vector3f* mVelocity
+field PlayerMover 48 s32* mAngle
+field PlayerMover 4C PlayerWallInfo* mWallInfo
+field PlayerMover 60 sead::Vector3f* mInput
+field PlayerMover 64 s32 mPlayerId
+field PlayerMover 68 SafePoint mSafePoint
+field PlayerMover 90 SafePoint mOldSafePoints[4]
+field PlayerMover 130 SafePoint mFallbackPoint
+field PlayerMover 169 bool mIsGoingUp
+field PlayerMover 16A bool mIsGoingDown
+field PlayerMover 16C bool mIsOutOfWall
+field PlayerMover 16D bool mIsHeadOnOnly
+field PlayerMover 184 PlayerMoverDelegate mGroundDelegate
+field PlayerMover 194 PlayerMoverDelegate mAnyContactDelegate
+field PlayerMover 1A4 PlayerMoverDelegate mWallDelegate
+field PlayerMover 1B4 PlayerMoverDelegate mHeadOnDelegate
+field PlayerMover 1C4 PlayerMoverDelegate mWaterDelegate
+field PlayerMover 1D4 sead::Vector3f mHighestContact
+field PlayerMover 1E4 s32 mFrescoAnimTimer
+field PlayerMover 1E8 sead::Vector3f mLineDirection
+field PlayerMover 1F4 s32 mTouchedIdNum
+field PlayerMover 1F8 s32 mTouchedIdMax
+field PlayerMover 1FC s32* mTouchedIds
+field PlayerMover 200 s32 mTouchedIdBuffer[64]
+field PlayerMover 300 GroundContact mPrevGround
+field PlayerMover 324 GroundContact mGround
+field PlayerMover 348 WallContacts mWalls
+field PlayerMover 400 WallContacts mPrevWalls
+field PlayerMover 4B8 bool mTouchesValley
+field PlayerMover 4B9 bool mTouchesWall
+field PlayerMover 4BA bool mTouchesGround
+field PlayerMover 4D4 bool mIsCarried
+field PlayerMover 4D8 sead::Vector3f mCarryMove
+field PlayerMover 4E4 sead::Vector3f mPrevCarryMove
+field PlayerMover 4F0 s32 mCarryTurn
+field PlayerMover 504 sead::Vector3f mSweepStart
+field PlayerMover 510 sead::Vector3f mAddedVelocity
+field PlayerMover 530 f32 mSpeedRate
+field ObjGtEvSwordB 478 ActorModel* mModel
+field ObjGtEvSwordB 47C Animator* mAnimator
+field ObjGtEvSwordB 484 CollisionBody* mBody
+field ObjGtEvSwordB 4AC sead::Vector3f mScale
+field ObjGtEvSwordB 4B8 bool mIsPulled
+field ObjGtEvSwordB 4B9 bool mIsHideRequested
+field ObjGtEvSwordB 4BA bool mIsWaitRequested
+field ObjGtEvSwordB 4BB bool mIsHidden
+field ObjGtEvSwordB 4BC Timer mTimer
+field ObjGtEvSwordB 4C8 Timer mScaleTimer
+field ObjGtEvSwordB 4D4 s32 mDemoStep
+field ObjGtEvSwordB 4D8 f32 mModelScale
+field ObjGtEvSwordB 4DC CameraEvent* mCameraEvent
+field ObjGtEvSwordB 4E0 WaitEvent* mWaitEvent
+field ObjGtEvSwordB 4E4 s32 mPendantIds[3]
+field PlayerMgr 14 PlayerStateMgr* mStateMgr
+field PlayerStateMgr 154 StageLocation mWarpLocation
+field ObjPicture 788 ModelResource* mModelResource
+field ObjPicture 78C ActorModel* mModel
+field ObjPicture 7B4 Animator* mAnimator
+field ObjPicture 7B8 CollisionShape* mShape
+field ObjPicture 7BC CollisionBody* mBody
+field ObjPicture 7C0 RailMover* mRailMover
+field ObjPicture 7C4 s32 mAngleX
+field ObjPicture 7C8 u8 mBrightness
+field ObjPicture 7C9 PictureKind mKind
+field ObjPicture 7CA bool mIsSceneChangeRequested
+field ObjPicture 7CB bool mIsMoving
+field ObjSandRodDelegate 4 ObjSandRod* mOwner
+field ObjSandRodDelegate 8 s32 mFunction[2]
+field ObjSandRod 40C ObjSandRodDelegate mGroundDelegate
+field ObjSandRod 41C ObjSandRodDelegate mGroundFilter
+field ObjSandRod 42C ObjSandRodDelegate mPathDelegate
+field ObjSandRod 470 f32 mGroundHeight
+field ObjSandRod 474 bool mHasContact
+field ObjSandRod 478 f32 mContactHeight
+field ObjSandRod 47C f32 mMinHeight
+field ObjSandRod 480 f32 mMaxHeight
+field ObjSandRod 484 sead::Vector3f mTargetPosition
+field ObjSandRod 490 Timer mTimer
+field ObjSandRod 49C s16 mPillarNum
+field ObjSandRod 49E s16 mDestroyIndex
+field ObjSandRod 4A0 bool mIsLastHalf
+field ObjSandRod 4A1 bool mIsSand
+field ObjSandRod 4A2 bool mIsDestroyRequested
+field ObjSandRod 4A3 bool mIsLong
+field ObjSandRod 4A4 s16 mNeedleNum
+field ObjSandRod 4A8 s32 mOwnerId
+field ObjSandRod 4AC s32 mPillarIds[16]
+field ObjSandRod 4EC xlink::HandleELink mSightEffects[16]
+field ObjSandRod 56C xlink::HandleELink mEdgeEffects[16]
+field ObjSandRod 5EC sead::Vector3f mOldPillarPositions[16]
+field ObjSandRod 6AC s32 mOldPillarIds[16]
+field ObjSandRod 6EC s32 mOldPillarFrames[16]
+field ObjSandRod 72C s16 mOldPillarNum
+field ObjSandPillarDelegate 4 ObjSandPillar* mOwner
+field ObjSandPillarDelegate 8 s32 mFunction[2]
+field ObjSandPillar 40C ObjSandPillarDelegate mBodyDelegate
+field ObjSandPillar 440 sead::Vector3f mSize
+field ObjSandPillar 44C sead::Vector3f mRodPosition
+field ObjSandPillar 458 s32 mRodAngle
+field ObjSandPillar 45C CollisionBody* mBody
+field ObjSandPillar 460 CollisionShape* mShape
+field ObjSandPillar 464 CollisionShape* mBreakShape
+field ObjSandPillar 468 CollisionBody* mRiseBody
+field ObjSandPillar 46C CollisionShape* mRiseShape
+field ObjSandPillar 470 s32 mRodId
+field ObjSandPillar 474 Timer mStartTimer
+field ObjSandPillar 480 ActorModel* mModel
+field ObjSandPillar 484 Animator* mRiseAnimator
+field ObjSandPillar 488 Animator* mAnimator
+field ObjSandPillar 48C bool mIsRiseMeshVisible
+field ObjSandPillar 48E bool mHasBody
+field ObjSandPillar 48F bool mHasRiseBody
+field ObjSandPillar 492 bool mIsBreaking
+field ObjSandPillar 493 bool mIsRisen
+field ObjSandPillar 494 bool mIsLong
+field ObjSandPillar 495 bool mIsPlayers
+field ObjSandPillar 498 f32 mRiseBodyRate
+field ObjSandPillar 49C bool mIsUnderPlayer
+field ObjSandPillar 4A0 s32 mOwnerId
+field ObjSandPillar 4A4 s32 mFrameCounter
+field PlayerFresco 24 u8 mModelIndex
+field ObjSandPillar 49E bool mIsInterrupted
+field ContactListenerDelegate 4 void* mListener
+field ContactListenerDelegate 8 s32 mFunction[2]
+field ObjJavelin 410 ContactListenerDelegate mDefaultLineDelegate
+field PlayerMover 14 ContactListenerDelegate mContactDelegate
+field sead::Color4u8 0 u8 r
+field sead::Color4u8 1 u8 g
+field sead::Color4u8 2 u8 b
+field sead::Color4u8 3 u8 a
+field PlayerObject 624 s32 mSandRodId
+field PlayerFrescoModel 0 ActorModel* mModel
+field PlayerFrescoModel 4 Animator* mBodyAnimator
+field PlayerFrescoModel C Animator* mFaceAnimator
+field PlayerFrescoModel 24 s32 mBowBone
+field PlayerFresco 4 s16 mState
+field PlayerFresco 28 PlayerFrescoModel mModels[4]
+field PlayerFresco F8 s32 mBlinkCounter
+field PlayerFresco FC f32 mScroll
+field PlayerFresco 101 bool mIsBlocked
+field PlayerObject 604 PlayerMover* mMover
+field PlayerObject 614 PlayerStateMgr* mStateMgr
+field PlayerStateMgr 70 RoomChangeEvent* mRoomChangeEvent
+field PlayerMover 5C s32 mWallAngle
+field PlayerMover 158 f32 mGrip
+field PlayerMover 4D0 f32 mGripRate
+field PlayerMover 164 bool mIsBodyCheck
+field PlayerMover 166 bool mIsBodyCheckEnabled
+field PlayerMover 167 bool mHasExtraCheck
+field PlayerMover 16E bool mIsCorrected
+field PlayerMover 17C f32 mExtraCheckHeight
+field PlayerMover 180 f32 mExtraCheckScale
+field PlayerMover 52D bool mIsRadiusSmall
+field PlayerMover 538 s32 mIgnoredActorId
+field PlayerMover 15C f32 mGravityRate
+field PlayerMover 4FC f32 mSlipperyGripRate
+field PlayerMover 500 f32 mWaterGripRate
+field PlayerMover 51C sead::Vector3f mPushVelocity
+field PlayerFresco C8 s8 mTunic
+field PlayerFresco C9 s8 mNextTunic
+slot PlayerMover 08 bool onContact(ContactInfo* contact)
+slot PlayerMover 0C bool onGroundContact(ContactInfo* contact)
+slot PlayerMover 10 bool onWaterContact(ContactInfo* contact)
+slot ObjSandRod 4C bool onGroundContact(ContactInfo* contact)
+slot ObjSandRod 50 bool filterGround(ContactInfo* contact)
+slot ObjSandRod 54 bool onPathContact(ContactInfo* contact)
+slot ObjSandPillar 4C bool onContact()
+func 00141D9C void ObjJavelin::changeState(JavelinState state)
+func 00141FB4 void ObjJavelin::move()
+func 00142474 bool ObjJavelin::recordHit(ContactInfo* contact)
+func 001424F0 void ObjJavelin::updateModel(bool isShadowFading)
+func 001428D0 static ActorBase* ObjJavelin::create(sead::Vector3f* position, s32 angle, s32 parentId, s32 modelNum)
+func 00142978 bool ObjJavelin::onMoveContact(ContactInfo* contact)
+func 00142A90 bool ObjJavelin::onHit(ContactInfo* contact)
+func 00142BE8 ObjJavelin::ObjJavelin(ActorParam* param)
+func 00141A3C void ObjJavelin::throwAt(sead::Vector3f* target, sead::Matrix34f* matrix)
+func 002DFF7C void ActorParam::reset()
+func 001433BC void ObjPendant::onGetDemoEnd()
+func 001433C8 void ObjPendant::setKind(s32 kind)
+func 0014362C void ObjPendant::updateModel()
+func 001436A8 void ObjPendant::createMaterialAnimator()
+func 00144150 ObjPendant::ObjPendant(ActorParam* param)
+func 00143CD8 void ObjPendant::startDemoAppear(sead::Vector3f* target, s32 delay, s32 frames)
+func 00143DB0 void ObjPendant::startDemoDisappear(s32 delay, s32 frames, f32 height)
+func 004D8548 void interpolateHermite(sead::Vector3f* out, sead::Vector3f* start, sead::Vector3f* end, f32 time, f32 startTime, f32 startSlope, f32 endTime, f32 endSlope)
+func 00547514 void ActorParam::markRemoved()
+func 0036174C bool PlayerMgr::startGetDemo(s32 item, ObjPendantDelegate* onEnd)
+func 0029218C bool PlayerStateMgr::startGetDemo(s32 item, S_0028F218* a2, s32 a3, ObjPendantDelegate* onEnd)
+func 0058E2D0 bool ObjJavelin::onLineContact(ContactInfo* contact)
+func 004A1B9C static void xlink::UserInstanceELink::searchAndEmit(xlink::HandleELink* out, xlink::UserInstanceELink* user, const char* name)
+func 004A2F38 void xlink::EventELink::setPosition(sead::Vector3f* position)
+func 004A2E80 void xlink::EventELink::setMatrix(sead::Matrix34f* matrix, f32 scale)
+func 004A3700 void xlink::EventELink::killEmitterSet()
+func 004A3948 xlink::HandleELink::HandleELink()
+func 00142A6C void ObjJavelin::calc()
+func 0038ADC0 void GroundContact::add(ContactInfo* contact, bool isFromWall)
+func 0038AF14 void GroundContact::reset()
+func 0055B350 s32 GroundContact::getSlopeAngle()
+func 00340470 void WallContacts::add(ContactInfo* contact)
+func 003441D8 SafePoint::SafePoint()
+func 002D34B4 PlayerFresco::PlayerFresco(PlayerObject* player)
+func 003441F0 PlayerMover::PlayerMover(PlayerObject* player)
+func 003402A8 void PlayerMover::clearContacts()
+func 003417D0 static bool PlayerMover::acceptContact()
+func 003418B8 static bool PlayerMover::filterWall(void* owner, ContactInfo* contact)
+func 003427A0 bool PlayerMover::filterHeadOn(ContactInfo* contact)
+func 003418E0 bool PlayerMover::isBlocked(sead::Vector3f* position, bool isOutOfWall)
+func 00341A34 bool PlayerMover::updateSafePoint(sead::Vector3f* position, bool isReset, bool isForced)
+func 00341C30 void PlayerMover::updateFrescoAnim()
+func 0034122C void PlayerMover::slowDown()
+func 003405D8 bool PlayerMover::isLineBlocked(sead::Vector3f* start, sead::Vector3f* end, bool isHeadOnOnly)
+func 003425C4 SafePoint* PlayerMover::findSafePoint()
+func 002D2A74 void PlayerFresco::setModel(s32 kind)
+func 0024961C void ObjGtEvSwordB::enterWait()
+func 00249AE8 void ObjGtEvSwordB::executeWait()
+func 0024973C void ObjGtEvSwordB::enterGetDemo()
+func 00248E68 void ObjGtEvSwordB::executeGetDemo()
+func 0024959C void ObjGtEvSwordB::executeScaleUp()
+func 002496A4 void ObjGtEvSwordB::updateModel()
+func 00143C00 bool ObjGtEvSwordB::spawnPendants()
+func 00249AEC ObjGtEvSwordB::ObjGtEvSwordB(ActorParam* param)
+func 002923F0 bool PlayerMgr::startPullSword(s32 a1)
+func 002923F8 bool PlayerStateMgr::startPullSword(s32 a1)
+func 00292508 void PlayerMgr::startWait()
+func 00292510 bool PlayerStateMgr::startWait()
+func 002925A0 bool PlayerMgr::startCatchInsect(s32 item, s32 a2)
+func 002925A8 bool PlayerStateMgr::startCatchInsect(s32 item, s32 a2)
+func 002926D4 void PlayerMgr::setDemoPosition(sead::Vector3f* position, s32 angle)
+func 002926DC bool PlayerStateMgr::setDemoPosition(sead::Vector3f* position, s32 angle)
+func 002903E0 bool PlayerMgr::startWarpSagesOut(StageLocation* location)
+func 002903E8 bool PlayerStateMgr::startWarpSagesOut(StageLocation* location)
+func 0051B874 void MenuMgr::showNewItem(s32 item)
+func 00478EB0 void ItemMenu::showNewItem(s32 item)
+func 00144AE0 bool ObjPicture::brighten()
+func 00144F4C ObjPicture::ObjPicture(ActorParam* param)
+func 00148C18 ObjSandRod::ObjSandRod(ActorParam* param)
+func 00145B64 void ObjSandRod::enterWait()
+func 00145CE8 void ObjSandRod::executeWait()
+func 00147BA4 void ObjSandRod::enterPillar()
+func 00145904 void ObjSandRod::executePillar()
+func 00148344 void ObjSandRod::enterDestroy()
+func 00145AD4 void ObjSandRod::executeDestroy()
+func 00145CEC void ObjSandRod::updateSight()
+func 00145A30 void ObjSandRod::removePillar(s32 pillarId)
+func 00520814 bool ObjSandRod::isPlayers()
+func 00520770 ObjSandPillar* ObjSandRod::getPillar(s32 index)
+func 00145B68 static bool ObjSandRod::isOnPillar(sead::Vector3f* position, s32 rodId)
+func 0024FC98 void ObjSandPillar::setUpBody(CollisionBody* body, CollisionShape* shape, s32 code)
+func 0024FE90 void ObjSandPillar::destroy()
+func 0024FED0 void ObjSandPillar::removeBodies()
+func 002500F4 void ObjSandPillar::updateModel()
+func 00250A30 static s32 ObjSandPillar::create(s32 rodId, sead::Vector3f* position, s32 delay, s32 isLong, f32 sizeX, f32 sizeZ, f32 sizeY)
+func 00250DD4 ObjSandPillar::ObjSandPillar(ActorParam* param)
+func 004A9510 void CollisionMgr::addBodyFirst(CollisionBody* body, s32 layer)
+func 0052EA80 bool PlayerObject::isAtSandPillar()
+func 0014835C bool ObjSandRod::destroy(s32 nextRodId)
+func 00148614 bool ObjSandRod::isPathClear(sead::Vector3f* start, sead::Vector3f* end, s32 side)
+func 00147DBC bool ObjSandRod::createPillars()
+func 002507AC void ObjSandPillar::releaseBodies(bool isPlayers)
+func 00537270 bool ObjSandPillar::isStanding()
+func 005373A0 bool ObjSandPillar::contains(sead::Vector3f* position)
+func 002507E0 void ObjSandPillar::removeBodiesUnderOwner()
+func 004D00E4 void ActorModel::setMaterialColor(s32 material, s32 index, sead::Color4u8* color)
+func 0049F6DC void insertListNodeFirst(sead::ListImpl* list, sead::ListNode* node)
+func 002D3428 void PlayerFresco::resetFace()
+func 002D18BC void PlayerFresco::updateBlinkAndScroll()
+func 002D1724 void PlayerFresco::restartWalk()
+func 002D2648 void PlayerFresco::updateAnim(s32 modelIndex, s16 state, f32 speed)
+func 002D3194 void PlayerFresco::updateModel(S_002D3194* arg, s16 state, s32 isReversed, f32 speed, s32 attribute)
+func 002D16D8 void PlayerFresco::setVisible(bool isVisible)
+func 002D16D0 void PlayerMover::setFrescoVisible(bool isVisible)
+func 00292528 void PlayerMgr::requestRoomChangeEvent()
+func 00292530 void PlayerStateMgr::requestRoomChangeEvent()
+func 00584A38 bool EventMgr::isUnused(Event* event)
+func 0043DB7C void C_006F1690::showNewItem(s32 item)
+local 00141D9C stickUser=21,0.12.r1 reflectUser=40,0.18.r1 effectPosition=35,0.5.r1 stickEffect=b40 reflectEffect=b28 stickPosition=b30
+local 00141FB4 tipOffset=bfc rotation=b60 stateTimer=0,0.8.r0 isHit=bc,0.28.r6 query=bec emptyQuery=bb0 lineStart=b108 lineEnd=b70 oldX=bc,0.2.s16 oldY=bc,0.2.s17 oldZ=bc,0.2.s18 angle=42,0.2.r2
+local 00142474 actor=0,0.7.r0
+local 001424F0 pitchBack=0,0.8.r6 throwRotation=bd4 flyRotation=b8c throwQuat=b48 flyQuat=b38 quat=b58 matrix=b110 shapePosition=be0 playerPosition=3d,0.55.r6 toPlayer=b68 chestHeight=86,0.4.s1 heightDiff=86,0.8.s0 shadowRotation=bb0 cosEntry=bb,0.12.r1 cosPitch=bb,0.21.s0 fadedIn=b5,0.0.s0 fadedOut=a7,0.0.s0
+local 001428D0 param=b2d8
+local 00142978 hitKind=6,0.2.r0 isFloor=16,1.0.r3 material=19,0.1.r0 isHit=2b,0.0.r0
+local 00142A90 material=1e,0.3.r0
+local 00142BE8 scale=7c,0.3.s16 parentBase=5e,0.5.r7 parent=b3,0.1000.r0 modelNum=85,0.3.F0 ownerId=b38 modelArg=b78 groundMaterial=bc,0.1.r0 groundKind=bc,0.7.r0 parentActorId=67,0.2.r0
+local 001430A8 y=0,0.4.s1 sinEntry=0,0.12.r1
+local 001431A4 y=2a,0.5.s1 sinEntry=2a,0.11.r1
+local 001433C8 frame=15,0.1.s0
+local 00143460 progress=36,1.0.s0 progressTerm=3f,0.4.s2 blend=3f,0.6.s1 scale=3f,0.11.s16
+local 001436A8 request=b78 animNo=b6c
+local 001437A0 param=b58 lookAt=b2c appearKind=2e,0.0.r0 distance=3c,0.22.s0 distance2=15,0.22.s0 menuFlags=c6,0.3.r0
+local 00143F8C y=0,0.6.s0 sinEntry=0,0.13.r1
+local 00144058 y=0,0.4.s1 sinEntry=0,0.12.r1
+local 00144150 eventArg=b50 cameraEvent=0,0.61.r0 waitEvent=45,0.2.r0 pedestal=1fa,0.8.r0 pendantIds=206,0.3.r0 pendantIndex=206,0.4.r1 centerY=1ad,0.5.s0
+local 00248E68 menuFlags=0,0.12.r0 j=2c,0.6.r5 pendantBase=3a,0.5.r6 pendant=50,0.4.r0 nextStep=1a3,0.0.r0 framesLeft=a8,0.3.r0 pullTrack=d4,0.3.r0 pullFrame=d4,0.4.s0 pullPrevFrame=d4,0.5.s2 pullEndFrame=d4,0.6.s3 giveTrack=118,0.4.r0 giveFrame=118,0.5.s2 givePrevFrame=118,0.6.s0 giveEndFrame=118,0.7.s3 distance=107,0.9.s0 lookAt=ba0 direction=b94
+local 0024973C playerPosition=b44 pendantPosition=b50 offsetX=1e,0.13.s16 delay=1e,0.20.r8 pendantBase=33,0.5.r5 pendant=47,0.4.r0 playerX=50,0.1.r1
+local 00143C00 param=b2f0 pendantKind=15,0.7.r0
+local 00249A1C lookAt=b28 distance=8,0.6.s0 pendantId=1d,0.0.r1
+local 0024959C framesLeft=5,0.0.r1 scale=8,0.9.s0
+local 00144AE0 color=b18 isDone=1c,1.0.r6 step=14,1.0.r0 nextBrightness=1e,0.1.r0
+local 00144D80 scale=b34 angles=b44 railPosition=b54 angleX=10,0.17.r7 angleY=10,0.23.r6 angleZ=10,0.30.r3 center=b60
+local 00144F4C request=bd0 animNo=bc4 blend=bc0 position=b70 ownerId=b4c kind=4a,1.0.r0
+local 00144C10 lookAt=b18 distanceX=1e,0.5.s2 distanceZ=1e,0.7.s3
+local 0024FC98 ownerId=b30 attribute=0,0.16.r0 offsetY=0,0.26.s1 offset=b28 center=b1c
+local 0024FF24 request=b90 animNo=b84 blend=b80
+local 002500F4 offset=b3c riseMeshName=58,0.1.r0 riseMesh=58,0.6.r0 topHeight=65,0.5.s17 rate=8f,0.1.s19 risenRate=d0,0.3.s0 nextRate=c8,0.2.s18 standingId=96,0.1.r7
+local 00250588 request=b80 animNo=b74 blend=b70
+local 002507E0 standingId=d,0.1.r6
+local 00250A30 param=b2f0 actor=26,0.5.r0 pillarOrNull=3a,0.1000.r0 pillar=42,1.0.r0
+local 004A9510 list=22,0.1.r5 oldList=22,0.2.r6 node=22,0.3.r4
+local 0014835C nextRod=a,0.1.r6 groundActor=13,0.4.r0 pillarBase=7e,0.0.r5 pillarBase2=75,0.1.F0 pillar=7f,0.0.r0 isAnyLeft=9d,0.1.r10 j=a0,0.1.r4 oldIds=52,0.2.k-56 oldPositions=52,0.5.k-48 oldFrames=52,0.8.k-44 result=0,0.4.r0
+local 00148614 query=b50 lineStart=b24 lineEnd=b18
+local 00145904 lastIndex=6,0.3.r1 lastPillarId=d,1.0.r0 lastPillarBase=e,0.4.r6 lastPillar=20,0.1000.r0
+local 00145A30 pillar=a,1.0.r12 to=12,1.0.r1 from=16,1.0.r12
+local 00145AD4 duration=0,0.4.F1 isTimeUp=a,1.0.r0 nextIndex=1a,0.3.r0 pillarNum=1a,0.4.F0
+local 00520770 pillarId=0,0.3.r0 pillar=19,0.1000.r0
+local 00145CEC ownerX=13,0.4.k-308 ownerY=13,0.5.s19 ownerZ=13,0.6.s0 sinAngle=b23c cosAngle=b238 gridSize=b244 query=b228 lineStart=b10c lineEnd=b118 cornerMin=b1f0 cornerMax=b198 isFirstTry=35,0.23.r10 shift=536,0.0.s21 minGround=b3,0.35.s17 maxGround=b3,0.37.s21 isClear=3f2,0.19.r7 isCornerSand=be8 halfTile=b130 oldTargetZ=71,0.18.k-424 wasLastHalf=255,0.3.k-460 pillar=49b,0.1.r0 isFilterHit=3a7,0.15.F0 isHalfFilterHit=451,0.15.F0 fullNum=4a8,0.2.r6 oldHalfIndex=4d2,0.0.r0 newIndex=4e2,0.1.r7 j=527,0.1.r6 matrix=b188 needle=601,0.2.r0 maxNeedleNum=604,1.0.r1 isNeedleClear=608,0.2.r10 isOffScreen=690,0.2.r0 isLastRow=6c8,0.0.F1 k=76b,0.3.r5 minNeedleGround=608,0.56.s17 maxNeedleGround=608,0.57.s16 sightUser=4e6,0.0.r0 edgeUser=739,0.0.r0 oldFullNum=4a8,0.3.r0 lineX=db,0.6.s0 lineZ=ea,0.6.s0 isBelowOwner=178,1.0.r14 isSideways=1b4,0.3.r6 direction=1c0,1.0.s16 isPathOk=277,0.3.r0 isRowPathOk=2f7,0.4.r0 isNextPathOk=3e3,0.4.r0 isHalfPathOk=490,0.4.r0
+local 00147DBC sinAngle=ba0 cosAngle=b9c offset=bb4 position=b6c sizeX=7d,0.23.s17 sizeZ=7d,0.0.s16 entry=36,0.5.r4 pillarBase=18,0.1.r5 pillarBase2=25,0.1.F0 oldPillar=2f,0.0.r0 nextEntry=36,0.3.r0 pillarId=44,0.1.r0 raisedBase=48,0.4.r7 raised=63,0.0.r0 needlePosition=b74 needleId=f2,0.27.r0 needleBase=111,0.5.r8 needle=12e,0.0.r0 result=e4,0.4.r0 pillarNum=69,0.7.F0 absSin=9a,0.22.r0 raisedBase2=59,0.1.F0 needleOffset=b68 step=b60 quarterStep=b54 pillarOffset=b90 sin=9a,0.21.s0 needleBase2=124,0.1.F0
+local 005373A0 shape=2c,1.0.r0 min=a,0.3.r2 max=17,0.2.r2
+local 00147BC8 material=10,0.2.r0 contactAngle=1f,1.0.r0 angleDiff=b10
+local 001488DC height=b,0.2.s0 isSand=14,1.0.r2 result=1b,0.1.r0 materialBits=b,0.4.r2
+local 00148978 standingId=22,0.1.r7 result=4b,1.0.r0 shadowBase=26,0.4.r5 shadow=40,0.1000.r0
+local 00148AF0 frames=d,1.0.r0 framesToCount=12,0.1.r0
+local 00250C60 rodBase=0,0.8.r6 rod=17,0.1000.r0
+local 00250DD4 rodBase=1e3,0.47.r0 rod=236,0.1000.r0 isHalf=5d,1.0.r5 modelName=5d,1.1.r9 riseMesh=66,0.18.r0 mesh=66,0.29.r0 offset=b58 ownerId=b34 sizeX=50,0.10.s1
+local 0052EA80 front=b38 back=b2c result=1c,0.11.r0 frontPosition=b50 backPosition=b44 sum=b20
+local 00145B68 rodBase=4,0.4.r0 rod=18,0.1000.r0 pillarBase=30,0.4.r5 pillarBase2=41,0.1.F0
+local 003402A8 wordIndex=2b,0.0.r12 from=2b,0.2.r14 to=2b,0.3.r12
+local 00341A34 isUpdated=7c,0.0.r0 oldPoint=25,0.2.r3 nextPoint=53,0.2.r0 distanceX=3d,0.3.s0 distanceZ=3d,0.4.s1 distanceX2=48,0.2.s0 distanceZ2=48,0.3.s1 entrance=b,0.11.r2
+local 003427F8 result=90,0.0.r7 isTrue=1c,0.2.r9 material=1c,0.6.r5 isWall=6a,0.0.r2 pushX=c0,0.3.s1 pushNormal=cd,0.1.r0 newX=cd,0.2.r1 newY=cd,0.2.r2 newZ=cd,0.2.r3 zeroOrSpeed=84,1.0.s16 touchedId=c,1.0.r2
+local 00341C30 input=15,1.0.s0
+local 003418E0 start=bc8 end=b78 query=bbc height=0,0.27.s16
+local 00342764 result=5,1.0.r0
+local 003418B8 code=0,0.1.r0
+local 00340470 isWall=23,1.1.r3 code=45,0.1.r3 isNew=2d,0.1.r12 entry=32,0.0.r4 other=9,0.1.r3 newNormal=18,0.2.r2
+local 002D3428 request=b70
+local 002D1724 request=b68
+local 002D34B4 loadArg=b120 frescoArg=b160 bowArg=b6c bowLoadArg=b150 frescoRequest=bb8 bowRequest=bc8 frescoModel=73,0.0.r6 bowModel=d8,0.20.r0 normalMap=9b,0.6.r0 arrowShoot=139,0.7.r0 lineVibrate=160,0.7.r0 frescoResource=0,0.65.r0 bowResource=c1,0.13.r0
+local 002925A8 label=b20
+local 003425C4 offset=b30 groundPosition=b24 above=b18 groundHeight=16,0.38.s0
+local 003405D8 query=bb8 direction=b78
+local 002D2A74 firstModel=0,0.2.r2 tunicItem=7,0.1.r3 modelIndex_=16,0.1.r2
+local 002D18BC isBlocked=34,0.1.r8 blinkFrame=0,0.18.r0 move=b90 ownMove=b84 distance=82,0.13.s1 newScroll=92,0.0.s0 moveX=82,0.6.s1 moveZ=82,0.8.s0 material=a2,0.3.r1

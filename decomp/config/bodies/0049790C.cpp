@@ -1,0 +1,3 @@
+sead::PrimitiveBufferCtr::PrimitiveBufferCtr()
+{
+}

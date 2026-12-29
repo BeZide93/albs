@@ -1,0 +1,23 @@
+# Parts of the game that many classes have inside
+0036D0C8 ActorHeap::create
+0036D0E0 ActorHeap::destroy
+002E1BB4 CameraRequest::CameraRequest(s32)
+002E1B70 CameraRequest::end
+
+# What an actor's states and animations play
+006E34E8 table EventPlayer
+003529C0 EventPlayer::EventPlayer
+00352A28 EventPlayer::~EventPlayer
+0010BEB4 EventPlayer::start
+00352210 EventPlayer::update
+0010DBB4 EventPlayer::play
+0010DBBC EventPlayer::playEvents
+0035227C EventPlayer::setMaterial
+003521F0 EventPlayer::setVariation
+003525AC EventPlayer::initialize
+00352908 EventPlayer::changeTarget
+003524B0 EventPlayer::calc
+00352128 EventPlayer::startEffect
+00352198 EventPlayer::playNamed
+003522A8 EventPlayer::playEffectSound
+00351FC0 EventPlayer::lightEmitterSet

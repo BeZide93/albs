@@ -1,0 +1,491 @@
+class C_006EF508 ShadowVolumeDrawable
+class C_006DBB44 FadeActorModel
+class C_006E18C0 FadeDepthDrawable
+class C_006E18A0 FadeBlendDrawable
+class C_006E6310 ShadowModelVolume
+class C_006E9A04 DemoSkyColorChangeCommand
+class C_006F4C5C MassFireContactDelegate
+class S_MassFire_624 MassFireUnit
+class C_006DC058 MojDoorWallHideBase
+class C_006F7C8C MojBeltConveyorTouchDelegate
+class C_006F4980 MojNeedleRollerDelegate
+class S_MojNeedleRoller_47C MojNeedleRollerSegment
+class C_006F498C MojSwitchCandleDelegate
+class C_006F4998 MojVolcanicRockDelegate
+class C_006E0CD8 MojTreasureBoxBase
+class C_006E5394 NpcGameTreasureBase
+class C_006F7C98 NpcTurtleMotherTouchDelegate
+same S_002C35A4 ShadowVolume
+same S_0051E740 sead::BoundBox3f
+same S_002C3870 ShaderEntry
+same S_002C3870_ ModelData
+same S_00582014 ActorModel
+same S_002C44C4 MapLoruleCastle
+same S_004D3D14 MassFire
+same S_004D3D14_624 MassFireUnit
+same S_004D3F2C MassFireUnit
+same S_004D3AD8 MassFire
+same S_002C5E88 ActorParam
+same S_002C7794 ActorParam
+same S_002C8598 ActorParam
+same S_002C6DCC ContactInfo
+same S_002C7520 ContactInfo
+same S_00609614 MojDoorWallHideBase
+same S_00609B30 MojDoorWallHideBase
+same S_002C948C ActorParam
+same S_002CA184 ActorParam
+same S_002CAED0 ActorParam
+same S_00309850 ActorParam
+same S_002C8C3C ContactInfo
+same S_002C9314 ContactInfo
+same S_002CEA4C CameraParam
+same S_0053B538 MapRooms
+same S_0053B538_15B54_0 Rail
+struct ShadowModelBounds 1C
+struct NpcTurtleMotherPathPoint 14
+size C_006EF508 98
+size C_006E9A04 3C
+size C_006F4C5C 10
+size C_006F7C8C 10
+size C_006F4980 10
+size C_006F498C 10
+size C_006F4998 10
+size C_006DC864 1C
+size C_006F7C98 10
+file C_006EF508 Gfx/ShadowVolumeDrawable
+file C_006DBB28 Gfx/ShadowVolume
+file C_006DBB44 Gfx/FadeActorModel
+file MassFire Actor/Object/MassFire
+file F_002C4378 Actor/Object/MapLoruleCastleHold
+file C_006E9A04 Cutscene/DemoSkyColorChangeCommand
+file MapSurfaceFixed Actor/Object/MapSurfaceFixed
+file F_002C4AB8 Minigame/MiniGameRSPeaceStates
+file C_006DBE00 Minigame/MiniGameRSPeace
+file MojBarrierIbara Actor/Object/MojBarrierIbara
+file MojBeltConveyor Actor/Object/MojBeltConveyor
+file F_002C64D8 Actor/Object/MojDoorWallHideBaseEnterOpen
+file C_006DC058 Actor/Object/MojDoorWallHideBase
+file MojNeedleRoller Actor/Object/MojNeedleRoller
+file F_002C8168 Actor/Object/MojSoliderPaintExecuteErase
+file MojSoliderPaint Actor/Object/MojSoliderPaint
+file MojSwitchCandle Actor/Object/MojSwitchCandle
+file F_002C9BB0 Actor/Object/MojSwitchTongueExecuteReverse
+file MojSwitchTongue Actor/Object/MojSwitchTongue
+file MojTreasureBoxL Actor/Object/MojTreasureBoxL
+file MojTreasureBoxS Actor/Object/MojTreasureBoxS
+file MojVolcanicRock Actor/Object/MojVolcanicRock
+file MojWallBreakO37 Actor/Object/MojWallBreakO37
+file F_002CB118 Message/MessageFlowMgrUpdate
+file C_006DC704 Message/MessageFlowMgr
+file NpcBardFluteUra Actor/Npc/NpcBardFluteUra
+file C_006DC864 Actor/Npc/NpcLookCallback
+file NpcBridgeManUra Actor/Npc/NpcBridgeManUra
+file NpcCommanderUra Actor/Npc/NpcCommanderUra
+file NpcDungeonStart Actor/Npc/NpcDungeonStart
+file NpcGameGiriGiri Actor/Npc/NpcGameGiriGiri
+file NpcGameTreasure Actor/Npc/NpcGameTreasure
+file NpcKakarikoGirl Actor/Npc/NpcKakarikoGirl
+file NpcMiddleManUra Actor/Npc/NpcMiddleManUra
+file NpcShopManMagic Actor/Npc/NpcShopManMagic
+file NpcTurtleMother Actor/Npc/NpcTurtleMother
+file NpcZoraQueenBig Actor/Npc/NpcZoraQueenBig
+file F_002CE148 Actor/Object/ObjPictureZeldaStates
+file ObjPictureZelda Actor/Object/ObjPictureZelda
+file F_002CE75C Actor/Object/ObjPictureZeldaEnter
+file F_002CEFC8 Actor/Object/ObjPictureZeldaEnterSenseTalk
+file F_002D03D4 Actor/Object/ObjVolcanicBombExecute
+file F_002D04D4 Actor/Object/ObjVolcanicBombEnter
+file C_006DD634 Hud/KeyIcon
+file F_002D12B4 Actor/Player/PlayerCameraTargetReset
+file C_006DD678 Actor/Player/PlayerCameraTarget
+file F_002D16D0 Actor/Player/PlayerFrescoSetVisible
+file F_002D3B08 Actor/Player/PlayerMagicUseBomb
+note ShadowVolumeDrawable Draws the front or the back faces of all volumes in one list of ShadowMgr into the stencil.
+note FadeActorModel A model that can fade as a whole: while its alpha is below 1, each mesh is drawn twice, first into the depth buffer only and then blended.
+note FadeDepthDrawable Draws a mesh as usual while the model is opaque, and only its depth while it fades.
+note FadeBlendDrawable Blends a mesh with the alpha of the whole model after FadeDepthDrawable has drawn its depth.
+note ShadowModelVolume A shadow whose shape is a model of the actor's own.
+note MassFire Fires that hurt the player; tornadoes and ice put them out for a while.
+note 002C35A4 A volume that was in view is looked at again only after 300 frames.
+note ActorModel.mDrawAlpha mAlpha times the fade of the model's room.
+note MiniGameRSPeace The crab of Octoball Derby, which walks from side to side; hitting it puts all the pots back.
+note MojBarrierIbara A barrier of thorns.
+note MojBeltConveyor A conveyor belt that carries the player along and changes its direction with a flag.
+note MojDoorWallHideBase A door that disappears for good when a flag is set; a player who is merged into it has to leave the wall first.
+note MojNeedleRoller A spiked roller that rolls to and fro between walls and that ice stops for a while.
+note MojNeedleRollerSegment One of the models that make up the length of a MojNeedleRoller.
+note MojSoliderPaint A painting of a soldier who comes out of it when the player stands near.
+note MiniGameRSPeace.mMoveAngle mDirection rounded to a quarter turn.
+note 002C58C8 Starts the mirrored frame, so that the belt's picture doesn't jump when its direction changes.
+note 002C5C3C Also shifts the collision box by half a unit every other frame while the player stands on the belt.
+note 002C661C Makes the player leave the wall when they are merged into one of the MojDoorWallHide doors; returns whether they were.
+note MojNeedleRoller.mIceTimer Frames that it stays frozen, and then frames that it trembles before it rolls on.
+note 002C7520 Only a steep surface that faces the direction it moves in counts as a wall.
+note MojSwitchCandle A torch that works as a switch: its flag is on while it burns, and it goes out by itself after 600 frames unless it is made to stay lit.
+note MojSwitchTongue A switch in the shape of a tongue that the player pulls out.
+note MojVolcanicRock A rock that only the hammer, a bomb or a volcanic bomb breaks; some hold rupees.
+note NpcLookCallback Turns the head and the upper body of an NPC toward what it looks at while the matrices of its model are made.
+note NpcGameTreasureBase The host of the game in which the player opens treasure chests; the subclasses differ in the chests.
+note MojSwitchCandle.mGroundColor The AreaGroundColor that colors the ground around the fire.
+note MojSwitchCandle.mIsLocked Set by the second flag: from then on the fire doesn't go out by itself.
+note 002C9314 The fire doesn't touch a bomb whose fuse already burns.
+note 006636BC Does nothing when it is in that state already; returns whether the state changed.
+note MojVolcanicRock.mHasTwinkled Whether the effect that marks a rock with rupees has been started; a rock without any starts with true.
+note NpcGameTreasureBase.mItems Pointers to the item numbers of the chests, in random order.
+note NpcTurtleMother The mother of the three lost turtles: once all of them are back, they dock with her and she carries the player over the lake.
+note NpcZoraQueenBig The queen of the Zoras in her swollen shape; gone for good once event flag 0x144 is on.
+note ObjPictureZelda The painting of Princess Zelda: it falls off the wall, floats, is carried by Yuga, and hangs on rails.
+note NpcTurtleMotherPathPoint A place on the closed path over the lake: how far it is from one point of the path to the next.
+note NpcTurtleMother.mRideHit Marked while the player stands on her back.
+note 00545A08 From the player to a point in front of her head.
+note ObjPictureZelda.mBaseMatrix Where the painting was before it started to move into the hand of the one who carries it.
+note ObjPictureZelda.mLeanAngle The angle at which it comes to rest against the wall behind it after it has fallen.
+note ObjPictureZelda.mIsAttached Whether it follows the hand of the one who carries it.
+note 002CECA0 Holds the camera for 180 frames, then moves it for 300; returns true at the end.
+note NpcZoraQueenBig.mFishModel The fish that she eats, shown from frame 25 of that animation on.
+note Frustum.mHasBox Whether a box is tested against mMin and mMax before the planes.
+note DemoSkyColorChangeCommand The command SkyColorChange of a cutscene: at its frame, it starts to fade the sky of a MapLoruleCastle.
+field ShadowVolumeDrawable 8C ShadowMgr* mOwner
+field ShadowVolumeDrawable 90 ModelData* mModel
+field ShadowVolumeDrawable 94 bool mIsFront
+field ShadowVolumeDrawable 95 bool mIsVisible
+field ShadowVolumeDrawable 96 s8 mListKind
+field ShadowModelBounds 0 sead::BoundBox3f* mBox
+field ShadowModelBounds 4 sead::Vector3f mCenter
+field ShadowModelBounds 10 sead::Vector3f mHalfSize
+field ShadowMgr 38 ShadowModelBounds mModelBounds[8]
+field ShadowMgr 118 sead::OffsetListHead mVolumeLists[2]
+field ShadowVolume 10 sead::ListNode mNode
+field ShadowVolume 18 u8 mKind
+field ShadowVolume 1C sead::BoundBox3f mBounds
+field ShadowVolume 34 sead::Matrix34f mWorldMatrix
+field ShadowVolume A3 bool mIsInView
+field ShadowVolume A4 u16 mInViewFrames
+field ShadowVolume A6 bool mIsBoundsChanged
+field ShadowVolume A7 bool mHasBounds
+field ActorModel 30 bool mIsVisible
+field ActorModel 154 f32 mDrawAlpha
+field ActorModel 16A u8 mPriority
+field FadeActorModel 178 sead::PtrArrayImpl mDepthDrawables
+field FadeActorModel 184 sead::PtrArrayImpl mBlendDrawables
+field FadeDepthDrawable AC FadeBlendDrawable* mBlendDrawable
+field FadeDepthDrawable B0 bool mIsDepthWriteOff
+field FadeDepthDrawable B1 bool mIsAlphaTestOn
+field FadeBlendDrawable AC FadeDepthDrawable* mDepthDrawable
+field FadeBlendDrawable B0 bool mIsDepthWriteOff
+field FadeBlendDrawable B1 bool mIsAlphaTestOn
+field Drawable 88 bool mIsTranslucent
+field MassFireContactDelegate 4 MassFire* mOwner
+field MassFireContactDelegate 8 s32 mFunction[2]
+field MassFireUnit 0 bool mIsOut
+field MassFireUnit 4 Collider* mCollider
+field MassFireUnit 8 CollisionShape* mBodyShape
+field MassFireUnit C CollisionShape* mHitShape
+field MassFireUnit 10 CollisionBody* mCollisionBody
+field MassFireUnit 14 s16 mOutTimer
+field MassFireUnit 16 bool mIsInView
+field MassFireUnit 18 xlink::HandleELink mEffect
+field MassFire 61C f32 mShapeOffsetY
+field MassFire 628 HitInfo* mHit
+field MassFire 62C MassFireContactDelegate mPlayerDelegate
+field MassFire 63C MassFireContactDelegate mHitDelegate
+field MiniGameRSPeace 8E0 s32 mDirection
+field MiniGameRSPeace 8E4 s32 mMoveAngle
+field MiniGameRSPeace 8E8 Timer mWaitTimer
+field MiniGameRSPeace 8F4 f32 mSpeed
+field MojBarrierIbara 40C ActorModel* mModel
+field MojBarrierIbara 410 Animator* mAnimator
+field MojBeltConveyorTouchDelegate 4 MojBeltConveyor* mOwner
+field MojBeltConveyorTouchDelegate 8 s32 mFunction[2]
+field MojBeltConveyor 40C sead::PtrArrayImpl mModels
+field MojBeltConveyor 418 MojBeltConveyorTouchDelegate mTouchDelegate
+field MojBeltConveyor 44C Animator* mAnimator
+field MojBeltConveyor 450 CollisionShapeOrientedBox* mShape
+field MojBeltConveyor 454 CollisionBody* mCollisionBody
+field MojBeltConveyor 458 sead::Vector3f mShapePosition
+field MojBeltConveyor 464 s32 mLength
+field MojBeltConveyor 468 s32 mWidth
+field MojBeltConveyor 46C f32 mAngleCos
+field MojBeltConveyor 470 f32 mAngleSin
+field MojBeltConveyor 474 f32 mSpeed
+field MojBeltConveyor 478 f32 mAnimSpeed
+field MojBeltConveyor 47C bool mIsPlayerOn
+field MojBeltConveyor 47D bool mIsShapeShifted
+field MojBeltConveyor 47E bool mIsMoving
+field MojDoorWallHideBase 4E4 Timer mTimer
+field MojNeedleRollerDelegate 4 MojNeedleRoller* mOwner
+field MojNeedleRollerDelegate 8 s32 mFunction[2]
+field MojNeedleRollerSegment 0 sead::Vector3f mPosition
+field MojNeedleRollerSegment C sead::Vector3f mPrevPosition
+field MojNeedleRoller 430 f32 mAngleCos
+field MojNeedleRoller 434 f32 mAngleSin
+field MojNeedleRoller 438 s32 mRollAngle
+field MojNeedleRoller 43C CollisionShapeOrientedBox* mShape
+field MojNeedleRoller 440 CollisionShapeOrientedBox* mAttackShape
+field MojNeedleRoller 444 CollisionBody* mCollisionBody
+field MojNeedleRoller 448 MojNeedleRollerDelegate mWallDelegate
+field MojNeedleRoller 458 s32 mLength
+field MojNeedleRoller 45C f32 mSpeed
+field MojNeedleRoller 460 u16 mIceTimer
+field MojNeedleRoller 462 s16 mWallCheckTimer
+field MojNeedleRoller 464 s16 mRestTimer
+field MojNeedleRoller 466 u16 mRestFrames
+field MojNeedleRoller 468 bool mIsReversed
+field MojNeedleRoller 469 bool mHasHitWall
+field MojNeedleRoller 46A bool mIsHitByIce
+field MojNeedleRoller 46B bool mIsSolid
+field MojNeedleRoller 46C sead::PtrArray<ActorModel> mModels
+field MojNeedleRoller 480 Collider mCollider
+field MojNeedleRoller 4E4 MojNeedleRollerDelegate mHitDelegate
+field MojNeedleRoller 4F4 ActorHeap mModelHeap
+field MojSoliderPaint 430 ActorModel* mModel
+field MojSoliderPaint 434 CollisionBody mCollisionBody
+field MojSoliderPaint 47C CollisionShapeOrientedBox* mShape
+field MojSoliderPaint 480 Animator* mAnimator
+field MojSoliderPaint 484 s32 mLastFrame
+field MojSoliderPaint 488 f32 mModelScale
+field MojSoliderPaint 48C s32 mTimer
+field MojSwitchCandleDelegate 4 MojSwitchCandle* mOwner
+field MojSwitchCandleDelegate 8 s32 mFunction[2]
+field MojSwitchCandle 430 ActorModel* mModel
+field MojSwitchCandle 434 CollisionShape* mBodyShape
+field MojSwitchCandle 438 CollisionShape* mHitShape
+field MojSwitchCandle 43C CollisionShape* mFireShape
+field MojSwitchCandle 440 Collider* mCollider
+field MojSwitchCandle 444 CollisionBody* mCollisionBody
+field MojSwitchCandle 448 Actor* mGroundColor
+field MojSwitchCandle 44C u8 mStaysLit
+field MojSwitchCandle 450 xlink::HandleELink mFireEffect
+field MojSwitchCandle 458 MojSwitchCandleDelegate mHitDelegate
+field MojSwitchCandle 468 MojSwitchCandleDelegate mFireDelegate
+field MojSwitchCandle 478 bool mIsBurning
+field MojSwitchCandle 479 bool mIsLocked
+field MojSwitchCandle 47A bool mWasLitByFlag
+field MojSwitchTongue 4B0 ActorModel* mModel
+field MojSwitchTongue 4B4 Animator* mAnimator
+field MojSwitchTongue 4DC CollisionBody* mCollisionBody
+field MojSwitchTongue 4E0 CollisionBody* mHandleBody
+field MojSwitchTongue 4E4 CollisionShapeOrientedBox* mShape
+field MojSwitchTongue 4E8 bool mIsLocked
+field MojSwitchTongue 4E9 bool mHasPlayedEnd
+field MojVolcanicRockDelegate 4 MojVolcanicRock* mOwner
+field MojVolcanicRockDelegate 8 s32 mFunction[2]
+field MojVolcanicRock 40C ActorModel* mModel
+field MojVolcanicRock 410 CollisionShape* mShape
+field MojVolcanicRock 414 CollisionBody* mCollisionBody
+field MojVolcanicRock 418 HitInfo* mHit
+field MojVolcanicRock 41C MojVolcanicRockDelegate mHitDelegate
+field MojVolcanicRock 42C xlink::HandleELink mTwinkleEffect
+field MojVolcanicRock 434 s32 mRecoilTimer
+field MojVolcanicRock 438 bool mHasTwinkled
+field NpcLookCallback 4 NpcBase* mOwner
+field NpcLookCallback 8 s32 mHeadJoint
+field NpcLookCallback C s32 mSpineJoint
+field NpcLookCallback 10 s32 mHeadPitch
+field NpcLookCallback 14 s32 mHeadYaw
+field NpcLookCallback 18 s32 mSpineYaw
+field NpcBase 91C NpcLookCallback mLookCallback
+field NpcGameTreasureBase 9B0 sead::PtrArrayImpl mItems
+field NpcGameTreasureBase 9BC Event mEvent
+field NpcTurtleMotherTouchDelegate 4 NpcTurtleMother* mOwner
+field NpcTurtleMotherTouchDelegate 8 s32 mFunction[2]
+field NpcTurtleMotherPathPoint 0 sead::Vector3f mPosition
+field NpcTurtleMotherPathPoint C s32 mIndex
+field NpcTurtleMotherPathPoint 10 f32 mRate
+field NpcTurtleMother 998 sead::Vector3f mSpeakPosition
+field NpcTurtleMother 9B1 bool mHasAllChildren
+field NpcTurtleMother 9B4 CollisionBody* mWaitBody
+field NpcTurtleMother 9B8 CollisionBody* mRideBody
+field NpcTurtleMother 9BC HitInfo* mRideHit
+field NpcTurtleMother 9C0 NpcTurtleMotherTouchDelegate mTouchDelegate
+field NpcTurtleMother 9D0 bool mIsFamilyTalkPending
+field NpcTurtleMother 9D1 bool mIsDocked
+field NpcTurtleMother 9E0 s32 mMoveAngle
+field NpcTurtleMother 9E4 sead::Vector3f mLakePoints[80]
+field NpcTurtleMother DA4 s32 mLakePointNum
+field NpcTurtleMother DA8 NpcTurtleMotherPathPoint mPathPoint
+field NpcZoraQueenBig 98C ActorModel* mFishModel
+field NpcZoraQueenBig 990 Animator* mFishAnimator
+field ObjPictureZelda 430 ActorModel* mModel
+field ObjPictureZelda 438 Animator* mMaterialAnimator
+field ObjPictureZelda 43C RailMover* mRailMover
+field ObjPictureZelda 440 CollisionShapeOrientedBox* mShape
+field ObjPictureZelda 444 CollisionBody* mCollisionBody
+field ObjPictureZelda 448 sead::Matrix34f mBaseMatrix
+field ObjPictureZelda 47C s32 mTiltAngle
+field ObjPictureZelda 480 s32 mLeanAngle
+field ObjPictureZelda 484 s32 mTiltSpeed
+field ObjPictureZelda 488 sead::Vector3f mMoveStartPosition
+field ObjPictureZelda 494 f32 mGroundDistance
+field ObjPictureZelda 498 f32 mFallOffset
+field ObjPictureZelda 49C s32 mFrames
+field ObjPictureZelda 4A1 bool mIsAttached
+field ObjPictureZelda 4A2 bool mIsRailStarted
+field ObjPictureZelda 4A8 ColorFade mColorFade
+field ObjPictureZelda 4E0 CameraRequest mCameraRequest
+field ObjPictureZelda 4E8 s32 mCameraStep
+field NpcModelInfo 0 s32 mType
+field NpcModelInfo 8 s32 mIndex
+field Frustum 78 bool mHasBox
+field DemoSkyColorChangeCommand 4 s32 mFrame
+field DemoSkyColorChangeCommand 8 s32 mKind
+field DemoSkyColorChangeCommand C sead::FixedSafeString<32> mModelName
+field DemoSkyColorChangeCommand 38 s32 mFrameNum
+slot ShadowVolumeDrawable 08 bool draw(s32 pass, CommandWriter* writer)
+slot ShadowVolumeDrawable 10 bool isDrawnIn(s32 pass)
+slot ShadowVolume 10 void draw(CommandWriter* writer, ShaderEntry* shader, ModelData* model)
+slot ActorModel 10 void setPriority(u8 priority)
+slot ActorModel 14 Drawable* createDrawable(H3dMesh* mesh)
+slot ActorModel 18 void setDrawAlpha(s32 priorityOffset, f32 alpha)
+slot ActorModel 1C void initialize(ModelData* model, H3dMaterialStates* materials, H3dSkeletonState* skeleton, ModelCreateArg* arg)
+slot MojBeltConveyorTouchDelegate 0 void invoke(s32* actorId)
+slot NpcLookCallback 0 s32 updateJoint(s32 skeleton, s32 joint)
+slot NpcGameTreasureBase B0 void createItems()
+slot NpcGameTreasureBase B4 void updateItems()
+slot NpcGameTreasureBase B8 void startGame()
+slot NpcGameTreasureBase BC bool startEndTalk()
+slot NpcTurtleMotherTouchDelegate 0 void invoke(s32* actorId)
+slot DemoSkyColorChangeCommand 0 void execute(DemoMgr* demoMgr)
+func 005189DC ShadowVolumeDrawable::ShadowVolumeDrawable(ShadowMgr* owner, ModelData* model, bool isFront, s8 listKind)
+func 0051E740 bool isBoxInView(WorldRenderer* view, sead::BoundBox3f* box)
+func 002C35A4 bool ShadowVolume::updateIsInView()
+func 002C3980 ShadowVolume::ShadowVolume(u8 kind)
+func 00582014 void MapMgr::updateModelAlpha(s32 room, ActorModel* model)
+func 004ECF14 void updateModelAlpha(Actor* actor, ActorModel* model)
+func 002C424C void EventPlayerHost::setEffectClipped(bool isClipped)
+func 004D3F2C MassFireUnit::MassFireUnit()
+func 004D3AA0 bool MassFire::isPlayerContact(ContactInfo* contact)
+func 004D3AD8 bool MassFire::onHit(ContactInfo* contact)
+func 004D3D14 void MassFire::createUnits()
+func 0060A8F0 MassFire* createMassFire(ActorParam* param)
+func 002C44C4 void MapLoruleCastle::startChangeSky(s32 frameNum)
+func 002C4F30 MiniGameRSPeace::MiniGameRSPeace(ActorParam* param)
+func 00606B18 void createMiniGameRSPeace(ActorParam* param)
+func 002C5590 MojBarrierIbara::MojBarrierIbara(ActorParam* param)
+func 00606B44 void createMojBarrierIbara(ActorParam* param)
+func 00606B70 void createMojBeltConveyor(ActorParam* param)
+func 002C5E88 MojBeltConveyor::MojBeltConveyor(ActorParam* param)
+func 002C5740 void MojBeltConveyor::createCollision()
+func 002C58C8 void MojBeltConveyor::playAnim(s32 anim)
+func 002C59A8 void MojBeltConveyor::initAnimator()
+func 002C5C3C void MojBeltConveyor::movePlayer()
+func 00522B68 void Animator::markAnimatedMaterials(ActorModel* model)
+func 002C661C bool rejectPlayerFromWall()
+func 002C6868 MojDoorWallHideBase::MojDoorWallHideBase(ActorParam* param)
+func 00609614 MojDoorWallHideBase* createMojDoorWallHideWater(ActorParam* param)
+func 00609B30 MojDoorWallHideBase* createMojDoorWallHideDokuro(ActorParam* param)
+func 00606B98 void createMojNeedleRoller(ActorParam* param)
+func 002C7794 MojNeedleRoller::MojNeedleRoller(ActorParam* param)
+func 002C7348 MojNeedleRollerSegment::MojNeedleRollerSegment()
+func 002C6DCC bool MojNeedleRoller::onHit(ContactInfo* contact)
+func 002C7520 bool MojNeedleRoller::onWallContact(ContactInfo* contact)
+func 002C6F50 void MojNeedleRoller::checkWalls()
+func 002C713C void MojNeedleRoller::updateSegments()
+func 00606BC4 void createMojSoliderPaint(ActorParam* param)
+func 002C8598 MojSoliderPaint::MojSoliderPaint(ActorParam* param)
+func 002C81E8 void MojSoliderPaint::summonEnemy()
+func 002C8348 void MojSoliderPaint::updateModel()
+func 002C83FC void MojSoliderPaint::updateShape()
+func 00606BEC void createMojSwitchCandle(ActorParam* param)
+func 002C948C MojSwitchCandle::MojSwitchCandle(ActorParam* param)
+func 002C8C3C bool MojSwitchCandle::onHit(ContactInfo* contact)
+func 002C900C void MojSwitchCandle::updateGroundColor()
+func 002C9314 bool MojSwitchCandle::onFireContact(ContactInfo* contact)
+func 00606C18 void createMojSwitchTongue(ActorParam* param)
+func 002CA184 MojSwitchTongue::MojSwitchTongue(ActorParam* param)
+func 002C9C78 void MojSwitchTongue::updateModel()
+func 002C9DA0 void MojSwitchTongue::createCollisionBodies()
+func 0032740C MojTreasureBoxBase::MojTreasureBoxBase(ActorParam* param, const char* name)
+func 00606D50 void createMojVolcanicRock(ActorParam* param)
+func 002CAED0 MojVolcanicRock::MojVolcanicRock(ActorParam* param)
+func 002CABDC void MojVolcanicRock::breakApart()
+func 002CACF0 bool MojVolcanicRock::onHit(ContactInfo* contact)
+func 004E97FC void SoundMgr::playSEAt(const sead::SafeString& name, sead::Vector3f* position)
+func 00606D7C WallBreakBase* createMojWallBreakO37(ActorParam* param)
+func 003734F8 NpcGameTreasureBase::NpcGameTreasureBase(ActorParam* param)
+func 006636BC bool changeCandleState(StateMachine<MojSwitchCandle>* stateMachine, s8 state)
+func 00607218 void createNpcTurtleMother(ActorParam* param)
+func 002CC800 NpcTurtleMother::NpcTurtleMother(ActorParam* param)
+func 002CBFF4 void NpcTurtleMother::moveAlongPath(s32 index, NpcTurtleMotherPathPoint* out, f32 rate, f32 distance)
+func 00545A08 sead::Vector3f* NpcTurtleMother::getPlayerOffset(sead::Vector3f* out)
+func 00607244 void createNpcZoraQueenBig(ActorParam* param)
+func 002CD968 NpcZoraQueenBig::NpcZoraQueenBig(ActorParam* param)
+func 00607270 void createObjPictureZelda(ActorParam* param)
+func 002CF96C ObjPictureZelda::ObjPictureZelda(ActorParam* param)
+func 002CEFDC f32 interpolateSmoothly(f32 start, f32 end, f32 rate)
+func 002CEA4C void calcEventCamera(CameraParam* out, ObjPictureZelda* picture, f32 rate)
+func 002CECA0 bool ObjPictureZelda::updateEventCamera()
+func 004914B4 void makeQuat(sead::Quatf* out, sead::Matrix33f* matrix)
+func 00590570 f32 acosF(f32 x)
+func 002D1348 PlayerCameraTarget::PlayerCameraTarget(PlayerObject* player, PlayerStateMgr* stateMgr)
+func 0053B530 RailPoint* MapMgr::getRailPoint(s32 rail, s32 point)
+func 0053B538 RailPoint* MapRooms::getRailPoint(s32 rail, s32 point)
+func 004FD464 EnemyBase::EnemyBase(ActorParam* param, EnemyParam* enemyParam)
+func 006071EC void createNpcShopManMagic(ActorParam* param)
+func 00691884 bool isEqual(const sead::SafeString& a, const sead::SafeString& b)
+func 00606C44 MojTreasureBoxBase* createMojTreasureBoxL(ActorParam* param)
+func 006070D0 NpcGameTreasureBase* createNpcGameTreasure(ActorParam* param)
+func 00608DE4 NpcGameTreasureBase* createNpcGameTreasureUra(ActorParam* param)
+local 002C35A4 axisX=b58 axisY=b1058 axisZ=b2058 halfSize=b4c center=b40 min=b34 max=b1034 modelBounds=47,0.10.r1 bounds=53,0.1.r6
+local 00518694 sizeAddress=b28 isDrawn=0,0.5.r0 commandList=24,1.0.r0 commands=30,0.0.r8 commandSize=30,0.4.k-44 padded=36,0.5.r0 commandEnd=36,0.10.r0 renderer=a,0.1.r0 endList=9e,0.1.r0 list=a1,0.2.r0 end=a1,0.1.r6 volume=a5,0.3.r4 isInView=aa,0.1.r0 models=af,0.1.r0 volumeModel=b3,0.0.r3
+local 0051E740 minX=0,0.2.s3 minY=a,0.1.G0 minZ=0,0.1.s8 maxX=0,0.5.s5 maxY=0,0.5.s6 maxZ=0,0.5.s7 isInView=0,0.6.r0 nearX=24,0.2.s0 nearY=24,0.7.s1 nearZ=2d,0.3.s2 normalX=24,0.3.s10 normalY=24,0.6.s11 normalZ=2d,0.2.s12
+local 0058D680 list=5,0.2.r0
+local 002C3980 list=35,0.3.r6 modelBounds=45,0.2.r0
+local 002C3B08 list=e,1.0.r5
+local 002C3B70 mesh=1c,0.4.r8 depthMemory=1c,0.6.r0 depthDrawable=25,1.0.r6 blendDrawable=2b,0.1.r0
+local 002C3DA4 isTranslucent=5,1.0.r2 depthPriority=a,0.2.r4 depthDrawable=e,1.1.r3 depthDrawable2=1a,1.1.r3 blendDrawable=26,1.1.r3 blendDrawable2=35,1.1.r3 blendPriority=29,0.2.r4
+local 002C3EB4 depthDrawable=38,1.1.r3 depthDrawable2=47,1.1.r3 depthPriority=3b,0.2.r6 blendDrawable=51,1.1.r3 blendDrawable2=60,1.1.r3 blendPriority=54,0.2.r6
+local 002C424C user=0,0.0.r0
+local 004D3AF4 effect=b70 arg=b58 blockIndex=0,0.2.r4 host=12,0.2.r9 block=3f,1.1.r0 isBurning=49,0.1.r0
+local 004D3D14 unitMemory=c,0.5.r0 blockEnd=15,0.4.r10 bodyShape=1f,0.3.r8 block=1f,0.4.r0 body=1f,0.21.r0 newHitShape=39,0.28.r0 block2=39,0.29.r1 collider=6e,1.2.r0 unit=6f,0.8.r0 ownerId=b28 bodyY=1f,0.9.s2
+local 004D3F58 isInView=1e,0.2.r0 isBurning=4b,0.1.r0 timedUnit=30,0.0.r0 litUnit=12f,0.0.r0 burningUnit=b5,0.0.r0 effectUnit=c3,0.3.r0 block=41,1.1.r0 host=67,1.0.r3 hitHost=c0,1.1.r0 firePosition=8c,0.2.r2 burningPosition=145,0.1.r2
+local 0055FBB8 actorMgr=0,0.3.r5 iterator=3f,0.0.r4 castle=15,0.0.r5
+local 002C4C28 ball=17,0.1000.r0
+local 002C5590 request=b7c
+local 002C5740 lengthSteps=7,0.19.s1 widthSteps=7,0.21.s2 shapePosition=7,0.39.r0 centerY=7,0.42.s1 centerZ=7,0.43.s2 centerX=7,0.44.s0 body=3e,1.2.r0 ownerId=b10
+local 002C58C8 request=b80
+local 002C59A8 request=b80
+local 002C5C3C move=b28 otherId=b1c moveX=e,0.4.s0 moveZ=e,0.6.s1 shapeX=38,1.0.s0 shapeZ=38,1.1.s1 startX=2a,0.7.s0 startZ=2a,0.9.s1 shapePosition=2a,0.13.r0
+local 002C5E88 length2=0,0.52.r1 animIndex=4d,0.0.r3 model=55,0.6.r0 beltModel=79,1.1.r6 modelPosition=b60 isBackward=139,0.25.r0 speedKind=159,0.0.r0 width=36,0.1.r0
+local 002C6F50 query=b98 baseQuery=b5c correction=b30 timer=a,1.0.r0
+local 002C713C modelPosition=b30 model=28,1.1.r9 centerX=4d,0.18.s0 centerY=4d,0.5.k-44 centerZ=4d,0.9.k-40 lengthSteps=4d,0.13.s1 current=18,1.5.r1
+local 002C734C playerAngle=b1018 angleDiff=43,0.8.r0
+local 002C7520 wallAngle=12,1.0.r0 angleDiff=53,0.4.s0 normalY=0,0.4.G0 normalZ=c,0.0.s2 normalX=c,0.1.s1
+local 002C816C offsetX=3,0.10.s0 offsetZ=3,0.11.s1
+local 002C81E8 kind=0,0.2.r3 hasFlag=10,0.2.r0 enemyKind=0,0.1.r0 summonerId=b14 angleX=b10
+local 002C82F4 scale=0,0.3.s0
+local 002C83FC offset=b40 rotation=b34 size=0,0.12.r0
+local 002C8E24 matrix=b50 effect=b20
+local 002C8FC8 isActive=4,1.0.r0 isNear=6,0.2.r5
+local 002C900C param=b2d0
+local 002C9314 isSolid=21,1.0.r0 bomb=16,0.1000.r0
+local 002C9C78 move=b18
+local 002C9DA0 shape=0,0.2.r0 body=0,0.27.r0 handleBody=1d,0.31.r0 shapeY=0,0.22.s1
+local 002C9F30 handlePosition=b18 shapeY=1f,0.6.k-20
+local 002CA950 rupeeNum=0,0.10.r6 angle=16,0.3.r5 speed=16,0.15.s17 sinEntry=16,0.17.r1 cosEntry=16,0.34.r0 velocity=b4c velocityX=16,0.23.s19 velocityY=16,0.32.s0
+local 002CABDC effect=b18 user=7,0.8.r1
+local 002CAD88 effect=b20 hitKind=33,0.0.r1
+local 002CB758 jointMatrix=b78 rotation=b48 translation=b18 currentJoint=0,0.2.r5
+local 002CBCE4 isHandled=d,0.0.r0
+local 002CBD8C otherId=b1034 rotation=b40
+local 002CBF8C jointMatrix=b40 joint=0,0.1.r0 jointY=b,0.8.r1 jointZ=b,0.9.r2
+local 002CBFF4 point=0,0.6.r4 nextPoint=0,0.20.r8 currentRate=17,0.3.s3 remaining=17,0.8.s4 length=17,0.11.s0 newRate=35,0.1.s16 nextPosition=13,0.1.r0 startPosition=30,0.2.r1 startPart=b30 endPart=b1030 position=b2030 result=0,0.8.r6 mother=0,0.7.r7
+local 002CC144 playerMgr=0,0.3.r0
+local 002CC18C offset=b18 offsetX=0,0.3.s0 offsetZ=0,0.4.s1
+local 002CC1E0 prevPosition=b38 next=b88 ahead=b58 farAhead=b2c sum=b44 sum2=b1044 sum3=b2044 average=b3044 move=b4044 moveX=0,0.78.s1 moveY=0,0.80.G0 moveZ=0,0.76.s2 angle=6c,0.2.r0
+local 002CC644 offset=b20 offsetX=0,0.3.s0 offsetZ=0,0.4.s1
+local 00545A08 playerPosition=b58 headMatrix=b48 direction=b18
+local 00622C50 waitFrames=e,1.0.r0
+local 002CD390 request=b78
+local 002CE148 yuga=16,0.1000.r0
+local 002CE258 angle=0,0.7.r0 sinEntry=0,0.12.r0
+local 002CE314 yuga=0,0.8.r8 from=b90 to=bd0 rotation=b78 handRotation=b64 baseRotation=bb4 newRotation=b10b4 handJoint=69,0.11.r0 handMatrix=69,0.18.r0 handY=69,0.25.s3 handZ=69,0.68.s4 scale=4b,0.3.s18 handJoint2=69,0.46.r0 handJoint3=58,0.8.r0 cosAngle=69,0.73.s0 angle=be,0.0.s0 sinAngle=be,0.2.s0 absSin=be,0.5.s1 inverseSin=c9,0.1.s16 isNegated=bb,1.1.r5
+local 002CEFDC t=0,0.3.s4 smoothRate=0,0.16.s2
+local 002CF134 hasLanded=0,0.5.r6 frames=23,0.1.r1 tiltAngle=36,0.2.r0 endAngle=36,0.5.r1 velocityY=c,0.2.s0 bounceY=19,0.1.s0
+local 002CF448 yuga=19,0.1000.r0 handJoint=3a,0.4.r0 handJoint2=7f,0.4.r1 handJoint3=c7,0.8.r0 handMatrix=3a,0.7.r0 handMatrix2=b10d8 handPosition2=b10e4 handPosition=bb0 handOffset=be4 hasReached=3a,0.35.r0 rotation=bd8 baseRotation=b10a8 handRotation=b80 from=b40 to=b30 newQuat=b50 newRotation=b20a8 rate=8e,0.7.s17
+local 002CF7F4 railPosition=b58 railRotation=b4c railScale=b34 angleX=18,0.17.r6 angleY=18,0.23.r8 angleZ=18,0.28.r7
+local 002CE75C start=b84 groundEnd=b78 groundQuery=bb0 groundCorrection=bbc wallEnd=b1078 wallQuery=b60 wallCorrection=b6c correctionX=62,0.0.s0 correctionZ=62,0.1.s1 wallDistance=62,0.6.s1 leanAngle=6f,0.1.r0
+local 002CEBCC yuga=19,0.1000.r0
+local 002CECA0 params=bc0 moveFrames=10,0.0.r0 isEnd=2a,1.0.r0
+local 002D0558 startY=0,0.18.s16 randomX=0,0.32.s0 startX=0,0.17.s18 startZ=0,0.19.s17
+local 002D1BB8 jointMatrix=b70 rotation=b40

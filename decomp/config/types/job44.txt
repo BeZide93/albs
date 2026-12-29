@@ -1,0 +1,587 @@
+class 006DE148 EnemyMediumGanon
+class 006E83C0 EnemyMediumGanonJointCallback
+class S_C_006DE148_D30_0 EnemyMediumGanonShadow
+class S_00359454 EnemyMediumGanonShake
+class 006F7CA4 EnemyMediumGanonCameraDelegate
+class S_004FAFA0_ PulseColor
+class S_0068B190__C MediumGanonSummon
+class S_0068B190_ MediumGanonSummonArray
+same S_002E74DC_ EnemyMediumGanon
+same S_002E8AA4 EnemyMediumGanon
+same S_002E92E0 EnemyMediumGanon
+same S_002E9358 EnemyMediumGanon
+same S_002E941C EnemyMediumGanon
+same S_002E94F8 EnemyMediumGanon
+same S_002E9730 EnemyMediumGanon
+same S_002EA64C EnemyMediumGanon
+same S_002ECA9C EnemyMediumGanon
+same S_002EDDB0 EnemyMediumGanon
+same S_002EE65C EnemyMediumGanon
+same S_002EEFAC EnemyMediumGanon
+same S_002EF08C EnemyMediumGanon
+same S_002EF93C EnemyMediumGanon
+same S_002F155C EnemyMediumGanon
+same S_002F1574 EnemyMediumGanon
+same S_002F15B4 EnemyMediumGanon
+same S_002F176C EnemyMediumGanon
+same S_002F187C EnemyMediumGanon
+same S_002F2188 EnemyMediumGanon
+same S_002F21A0 EnemyMediumGanon
+same S_002F21B8 EnemyMediumGanon
+same S_002F21F8 EnemyMediumGanon
+same S_002F227C EnemyMediumGanon
+same S_002F2300 EnemyMediumGanon
+same S_002F2B20 EnemyMediumGanon
+same S_002F2BAC EnemyMediumGanon
+same S_002F2D44 EnemyMediumGanon
+same S_002F2F04 EnemyMediumGanon
+same S_002F3034 EnemyMediumGanon
+same S_002F3334 EnemyMediumGanon
+same S_002F36B4 EnemyMediumGanon
+same S_002F3FE8 EnemyMediumGanon
+same S_002F4594 EnemyMediumGanon
+same S_002F4C78 EnemyMediumGanon
+same S_002F4CEC EnemyMediumGanon
+same S_002F4FD0 EnemyMediumGanon
+same S_002F5090 EnemyMediumGanon
+same S_002F5110 EnemyMediumGanon
+same S_002F5304 EnemyMediumGanon
+same S_002F5CBC EnemyMediumGanon
+same S_002F653C EnemyMediumGanon
+same S_00548CB4 EnemyMediumGanon
+same S_002F6A38 ActorParam
+same S_002E9F1C ContactInfo
+same S_002EB04C ContactInfo
+same S_002F4FD0_ ContactInfo
+same S_0035EFF8 ObjMediumGanonBall
+same S_00360AD0 ObjMediumGanonBall
+same S_0039D434 ObjMediumGanonTrident
+same S_0039DDC4 ObjMediumGanonTrident
+same S_0033CF40 ObjFlatLightArrow
+same S_0028F7C0 PlayerStateMgr
+same S_002EB28C EnemyMediumGanon
+same S_002EBA30 EnemyMediumGanon
+same S_0068B190__8_0 MediumGanonSummon
+enum Actor/Boss/EnemyMediumGanonState s32 { cEnemyMediumGanonState_Appear1st = 0, cEnemyMediumGanonState_Appear2nd = 1, cEnemyMediumGanonState_Wait = 2, cEnemyMediumGanonState_Walk = 3, cEnemyMediumGanonState_Guard = 4, cEnemyMediumGanonState_AttackTsuki = 5, cEnemyMediumGanonState_AttackLongTsuki = 6, cEnemyMediumGanonState_AttackHarai = 7, cEnemyMediumGanonState_WarpToPlayer = 8, cEnemyMediumGanonState_WarpAway = 9, cEnemyMediumGanonState_WarpAway2nd = 10, cEnemyMediumGanonState_WarpAwayDark = 11, cEnemyMediumGanonState_ThrowTrident = 12, cEnemyMediumGanonState_RallyWait = 13, cEnemyMediumGanonState_ShootBall = 14, cEnemyMediumGanonState_PreHitBall = 15, cEnemyMediumGanonState_HitBall = 16, cEnemyMediumGanonState_ShootMBall = 17, cEnemyMediumGanonState_RallyMBall = 18, cEnemyMediumGanonState_ToWall = 19, cEnemyMediumGanonState_WallIn = 20, cEnemyMediumGanonState_WallWaitFirst = 21, cEnemyMediumGanonState_WallWait2 = 22, cEnemyMediumGanonState_WallWaitLast = 23, cEnemyMediumGanonState_WallSummons = 24, cEnemyMediumGanonState_WallAttack = 25, cEnemyMediumGanonState_WallJump = 26, cEnemyMediumGanonState_WallOut = 27, cEnemyMediumGanonState_WallOutLast = 28, cEnemyMediumGanonState_WallArrowEvent = 29, cEnemyMediumGanonState_Stun = 30, cEnemyMediumGanonState_StunLast = 31, cEnemyMediumGanonState_AttackMagic = 32, cEnemyMediumGanonState_Reaction = 33, cEnemyMediumGanonState_Die = 34 }
+enum Actor/Boss/EnemyMediumGanonAnim s32 { cEnemyMediumGanonAnim_AWait = 0, cEnemyMediumGanonAnim_AWalk = 1, cEnemyMediumGanonAnim_AOp = 2, cEnemyMediumGanonAnim_ATsukiStart = 3, cEnemyMediumGanonAnim_ATsukiStartLoop = 4, cEnemyMediumGanonAnim_ATsuki = 5, cEnemyMediumGanonAnim_ATsukiLoop = 6, cEnemyMediumGanonAnim_ATsukiEnd = 7, cEnemyMediumGanonAnim_ATsukiToHarai = 8, cEnemyMediumGanonAnim_AHaraiStart = 9, cEnemyMediumGanonAnim_AHaraiStartLoop = 10, cEnemyMediumGanonAnim_AHarai = 11, cEnemyMediumGanonAnim_AHaraiLoop = 12, cEnemyMediumGanonAnim_AHaraiEnd = 13, cEnemyMediumGanonAnim_AHarai2Start = 14, cEnemyMediumGanonAnim_AHarai2StartLoop = 15, cEnemyMediumGanonAnim_AHarai2 = 16, cEnemyMediumGanonAnim_AHarai2Loop = 17, cEnemyMediumGanonAnim_AHarai2End = 18, cEnemyMediumGanonAnim_AThrowTrident = 19, cEnemyMediumGanonAnim_ACatchTrident = 20, cEnemyMediumGanonAnim_AGuard = 21, cEnemyMediumGanonAnim_ADamage = 22, cEnemyMediumGanonAnim_AEnd = 23, cEnemyMediumGanonAnim_BWait = 24, cEnemyMediumGanonAnim_BWalk = 25, cEnemyMediumGanonAnim_BOp = 26, cEnemyMediumGanonAnim_BRallyShoot = 27, cEnemyMediumGanonAnim_BRallyKaeshiL = 28, cEnemyMediumGanonAnim_BRallyKaeshiR = 29, cEnemyMediumGanonAnim_BRallyShootMulti = 30, cEnemyMediumGanonAnim_BRallyHit = 31, cEnemyMediumGanonAnim_BLanding = 32, cEnemyMediumGanonAnim_BPaintIn = 33, cEnemyMediumGanonAnim_BPaintOutL = 34, cEnemyMediumGanonAnim_BPaintOutR = 35, cEnemyMediumGanonAnim_BChance = 36, cEnemyMediumGanonAnim_BChanceDamage = 37, cEnemyMediumGanonAnim_BPaintOutLastL = 38, cEnemyMediumGanonAnim_BPaintOutLastR = 39, cEnemyMediumGanonAnim_BChanceLast = 40, cEnemyMediumGanonAnim_BEnd = 41, cEnemyMediumGanonAnim_BEndLoop = 42 }
+enum Actor/Boss/EnemyMediumGanonFlatAnim s32 { cEnemyMediumGanonFlatAnim_Walk = 0, cEnemyMediumGanonFlatAnim_Run = 1, cEnemyMediumGanonFlatAnim_Damage = 2, cEnemyMediumGanonFlatAnim_WalkGuard = 3, cEnemyMediumGanonFlatAnim_WalkGuardMd = 4, cEnemyMediumGanonFlatAnim_WalkGuardEd = 5, cEnemyMediumGanonFlatAnim_Attack = 6, cEnemyMediumGanonFlatAnim_Guard1 = 7, cEnemyMediumGanonFlatAnim_Guard2 = 8, cEnemyMediumGanonFlatAnim_RunSt = 9, cEnemyMediumGanonFlatAnim_RunEnd = 10, cEnemyMediumGanonFlatAnim_WallIn = 11 }
+size EnemyMediumGanonJointCallback 44
+size EnemyMediumGanonShake 34
+size EnemyMediumGanonCameraDelegate 10
+file C_006DE148 Actor/Boss/EnemyMediumGanon
+file F_002EB28C Actor/Boss/EnemyMediumGanonStates1
+file F_002F155C Actor/Boss/EnemyMediumGanonStates2
+file F_002F3D4C Actor/Boss/EnemyMediumGanonStates3
+note EnemyMediumGanon Yuga merged with Ganon: mArgs[1] is 1 in the last battle, else it is the first one, with the trident.
+note PlayerStateMgr.mWallInSide How the player faces after going into a wall: 0 by the angle, 1 and 2 one side each.
+note sMediumGanonShadowParams Offset, direction and scale of the shadow under each of seven joints.
+note EnemyMediumGanon.mGuardHitAttr What is hit while only the ball that comes back can hurt.
+note EnemyMediumGanon.mStunStartLife The life when the stun began; one stun costs 0x60 at most.
+note EnemyMediumGanon.mPhase In the last battle: 0 above two thirds of the life, 1 above one third, then 2.
+note EnemyMediumGanon.mWarpsInDark Set when the life falls to half in the first battle: it warps away once more, and the arena gets dark.
+note EnemyMediumGanon.mIsDodging An attack that can't hurt was seen coming: the next state is a warp.
+note EnemyMediumGanon.mWarpAwayBase A point 2 from the player and at most 2.5 from the middle of the arena, from which the places to warp away to are found.
+note EnemyMediumGanon.mVisiblePosition The position when it was last fully visible.
+note EnemyMediumGanon.mEdgeDistance How far it is from the edge of the arena.
+note EnemyMediumGanon.mFireRound Six when all the fire is thrown.
+note EnemyMediumGanon.mWaitAngle Where it waits in the wall: opposite of the player, seen from the middle of the arena.
+note EnemyMediumGanon.mTargetAngle The angle it has after a warp.
+note EnemyMediumGanon.mIsBallHit Its own ball came back and hit it: it goes into the wall after the reaction.
+note EnemyMediumGanon.mCameraTagId The TagCameraVsGanon that keeps the view on the wall.
+note EnemyMediumGanonJointCallback Turns the head and the chest of Yuga Ganon to the target, and twists the arm with the trident.
+note EnemyMediumGanonJointCallback.mMode 0 looks ahead, 1 swings the head for two seconds, 2 looks at the target or the player.
+note EnemyMediumGanonJointCallback.mHeadRate How much of the angle the head gets; the chest gets the rest.
+note EnemyMediumGanonShake Makes the model tremble for half a second after a hit.
+note EnemyMediumGanonShadow A shadow under one joint of the model.
+note 002EC1B8 Floats at a distance from the player during the rally and moves toward where the ball will pass.
+note 002F4260 Picks the next state by chance; the weights change with the life that is left. 0x23 is none.
+note 002F061C Of four points around the player it takes the one farthest away that lies in the arena.
+note 002EAE8C Behind the warp base as seen from the player, nearer to it the farther the player is.
+note 002E74DC Of the two points 5.5 from itself and 3.75 from where the player will be in 40 frames, the one farther away.
+note 002F3468 Follows the player around the arena, slower near the middle.
+note 002F4E50 The same as updateWaitAngle for the last phase, with other limits.
+note 00548E78 Between two values by the life: the first with full life, the second with none.
+note 002F4A68 Puts Hilda behind it for the last scene.
+note 002EC700 Throws fire from one wall after the other around the arena; true when all is thrown.
+note 002EEDBC Lets soldiers come out of the walls, three or five of them, counted from the wall in front.
+note 004102BC Command 0x14 of the sound thread: sets a variable that all sequences share.
+note 004102B0 The sequences read from variable 5 how far the battle is.
+note MediumGanonSummon A soldier to call: how many walls from the one in front, and which kind.
+note ObjFlatLightArrow.mBalanceSpeed How fast the boss pushes it along the wall while guarding against it.
+note 0033CF40 Lets it go on during the event in which it hits Yuga Ganon in the wall.
+field EnemyMediumGanon 8BC ActorHeap mModelHeap
+field EnemyMediumGanon 8C0 ActorHeap mAnimHeap
+field EnemyMediumGanon 8C4 ActorHeap mMaterialAnimHeap
+field EnemyMediumGanon 8EC EnemyMediumGanonJointCallback mJointCallback
+field EnemyMediumGanon 930 EnemyMediumGanonShake mShake
+field EnemyMediumGanon AEC HitAttr* mGuardHitAttr
+field EnemyMediumGanon AF4 CollisionShape* mFlatShape
+field EnemyMediumGanon B0C Timer mStateTimer
+field EnemyMediumGanon B18 Timer mArrowEventTimer
+field EnemyMediumGanon B24 Timer mAttackTimer
+field EnemyMediumGanon B30 Timer unkB30
+field EnemyMediumGanon B3C Timer mGuardCheckTimer
+field EnemyMediumGanon B48 Timer mArrowGuardTimer
+field EnemyMediumGanon B54 Timer mVsCameraTimer
+field EnemyMediumGanon B60 Timer unkB60
+field EnemyMediumGanon B6C Timer mLightChangeTimer
+field EnemyMediumGanon B78 s32 mLightSet
+field EnemyMediumGanon B7C s32 mStep
+field EnemyMediumGanon B80 s32 mTridentJoint
+field EnemyMediumGanon B84 s32 mHandJoint
+field EnemyMediumGanon B88 s32 mRootJoint
+field EnemyMediumGanon B8C f32 mWalkSpeed
+field EnemyMediumGanon B90 f32 mAlpha
+field EnemyMediumGanon B94 f32 mFlatShapeHalfHeight
+field EnemyMediumGanon B98 f32 mGravity
+field EnemyMediumGanon B9C Timer mMoveTimer
+field EnemyMediumGanon BA8 sead::Vector3f mMoveStart
+field EnemyMediumGanon BB4 sead::Vector3f mMoveTarget
+field EnemyMediumGanon BC0 sead::Vector3f mWarpAwayBase
+field EnemyMediumGanon BCC sead::Vector3f mVisiblePosition
+field EnemyMediumGanon BD8 sead::Vector3f mRecoilVelocity
+field EnemyMediumGanon BE4 sead::Vector3f mWallMoveStart
+field EnemyMediumGanon BF0 sead::Vector3f mWallMoveMiddle
+field EnemyMediumGanon BFC sead::Vector3f mCameraFocus
+field EnemyMediumGanon C08 f32 mCameraAddDistance
+field EnemyMediumGanon C18 f32 mEdgeDistance
+field EnemyMediumGanon C1C f32 mRecoilRate
+field EnemyMediumGanon C20 s32 mStunStartLife
+field EnemyMediumGanon C28 s32 mCameraStep
+field EnemyMediumGanon C2C s32 mCameraAngle
+field EnemyMediumGanon C30 s32 mTargetCameraAngle
+field EnemyMediumGanon C38 f32 mCameraDistance
+field EnemyMediumGanon C3C f32 mCameraStartDistance
+field EnemyMediumGanon C40 Timer mCameraTimer
+field EnemyMediumGanon C4C sead::Vector3f mCameraAt
+field EnemyMediumGanon C58 sead::Vector3f mQuakeOffset
+field EnemyMediumGanon C64 s32 mQuakeAngle
+field EnemyMediumGanon C68 s32 mQuakeSpeed
+field EnemyMediumGanon C6C f32 mQuakeHeight
+field EnemyMediumGanon C70 f32 mTargetQuakeHeight
+field EnemyMediumGanon C74 Timer mQuakeTimer
+field EnemyMediumGanon C88 s32 mTargetAngle
+field EnemyMediumGanon C8C s32 mFloatPhase
+field EnemyMediumGanon C90 s32 mTridentId
+field EnemyMediumGanon C94 s32 mBallIds[2]
+field EnemyMediumGanon CA0 s32 mGuardedArrowId
+field EnemyMediumGanon CA4 f32 mGuardedArrowSpeed
+field EnemyMediumGanon CA8 s32 mEventArrowId
+field EnemyMediumGanon CAC s32 mCameraTagId
+field EnemyMediumGanon CB0 xlink::HandleELink mRushEffect
+field EnemyMediumGanon D28 s32 mShadowNum
+field EnemyMediumGanon D2C s32 mShadowNumMax
+field EnemyMediumGanon D30 EnemyMediumGanonShadow** mShadows
+field EnemyMediumGanon D34 void* mFreeShadows
+field EnemyMediumGanon D38 void* mShadowBuffer
+field EnemyMediumGanon D3C bool mIsBallHit
+field EnemyMediumGanon D3D bool mIsDodging
+field EnemyMediumGanon D3F bool mWarpsInDark
+field EnemyMediumGanon D40 bool mHasBlockedSword
+field EnemyMediumGanon D43 bool mIsFloating
+field EnemyMediumGanon D44 bool mHasGuardedArrow
+field EnemyMediumGanon D45 bool mIsSecondBattle
+field EnemyMediumGanon D46 u8 mStageChangeStep
+field EnemyMediumGanon D47 bool mSwingsRight
+field EnemyMediumGanon D48 u8 mPhase
+field EnemyMediumGanon D4C f32 mFloatHeight
+field EnemyMediumGanon D50 f32 mFloatRate
+field EnemyMediumGanon D54 Timer mFireTimer
+field EnemyMediumGanon D60 s32 mFireStartWall
+field EnemyMediumGanon D64 s32 mFireWallOffset
+field EnemyMediumGanon D68 bool mIsFireForward
+field EnemyMediumGanon D6C s32 mFireRound
+field EnemyMediumGanon D70 s32 mFireNum
+field EnemyMediumGanon D74 ColorFade mFade
+field EnemyMediumGanon DAC ActorHeap mFlatHeap
+field EnemyMediumGanon DB0 ActorHeap mTracerHeap
+field EnemyMediumGanon DB4 Animator* mFlatAnimator
+field EnemyMediumGanon DB8 Animator* mFlatLineAnimator
+field EnemyMediumGanon DBC ActorModel* mFlatModel
+field EnemyMediumGanon DC0 ModelTexture* mFlatTexture
+field EnemyMediumGanon DC4 ActorModel* mWallModel
+field EnemyMediumGanon DC8 f32 mWallTextureOffset
+field EnemyMediumGanon DCC WallTracer* mWallTracer
+field EnemyMediumGanon DD0 sead::Vector3f mPrevWallPosition
+field EnemyMediumGanon DDC sead::Vector3f mWallPosition
+field EnemyMediumGanon DE8 sead::Vector3f mWallTarget
+field EnemyMediumGanon DF4 sead::Vector3f mPrevWallTarget
+field EnemyMediumGanon E00 sead::Vector3f mWallOutPosition
+field EnemyMediumGanon E0C bool mIsOnWall
+field EnemyMediumGanon E0D bool mIsFlatVisible
+field EnemyMediumGanon E0E bool mIsInWall
+field EnemyMediumGanon E10 f32 mWallJumpHeight
+field EnemyMediumGanon E14 f32 mWallJumpSpeed
+field EnemyMediumGanon E18 f32 mRunSpeed
+field EnemyMediumGanon E1C f32 mWallSpeed
+field EnemyMediumGanon E20 s32 mWalkPhase
+field EnemyMediumGanon E24 s32 mWaitAngle
+field EnemyMediumGanon E28 s32 mPlayerAngle
+field EnemyMediumGanon E2C bool mIsFlatMirrored
+field EnemyMediumGanon E2D bool mIsArrowInFront
+field EnemyMediumGanon E2E bool mIsArrowBehind
+field EnemyMediumGanon E30 WallRing mWallRing
+field EnemyMediumGanon 1254 s32 mWall
+field EnemyMediumGanon 1258 Timer mWallInTimer
+field EnemyMediumGanon 1264 Timer mWallOutTimer
+field EnemyMediumGanonJointCallback 4 EnemyMediumGanon* mOwner
+field EnemyMediumGanonJointCallback 8 ActorModel* mModel
+field EnemyMediumGanonJointCallback C s32 mHeadJoint
+field EnemyMediumGanonJointCallback 10 s32 mChestJoint
+field EnemyMediumGanonJointCallback 14 s32 mArmJoint
+field EnemyMediumGanonJointCallback 18 s32 mAngle
+field EnemyMediumGanonJointCallback 1C s32 mTargetAngle
+field EnemyMediumGanonJointCallback 20 Timer mSwingTimer
+field EnemyMediumGanonJointCallback 2C s32 mTargetActorId
+field EnemyMediumGanonJointCallback 30 s32 mMode
+field EnemyMediumGanonJointCallback 34 s32 mArmMode
+field EnemyMediumGanonJointCallback 38 s32 mArmAngle
+field EnemyMediumGanonJointCallback 3C f32 mTargetHeadRate
+field EnemyMediumGanonJointCallback 40 f32 mHeadRate
+field EnemyMediumGanonShake 0 sead::Vector3f mSpring
+field EnemyMediumGanonShake C sead::Vector3f mOffset
+field EnemyMediumGanonShake 18 sead::Vector3f mVelocity
+field EnemyMediumGanonShake 24 s32 mAngle
+field EnemyMediumGanonShake 28 Timer mTimer
+field EnemyMediumGanonShadow 0 Shadow* mShadow
+field EnemyMediumGanonShadow 4 s32 mJoint
+field EnemyMediumGanonShadow 8 sead::Vector3f mOffset
+field EnemyMediumGanonShadow 14 sead::Vector3f mDirection
+field EnemyMediumGanonShadow 20 sead::Vector3f mScale
+field PlayerStateMgr 161 u8 mWallInSide
+field EnemyMediumGanonCameraDelegate 4 EnemyMediumGanon* mOwner
+field EnemyMediumGanonCameraDelegate 8 s32 mFunction[2]
+field EnemyMediumGanon CE8 EnemyMediumGanonCameraDelegate mAppearCameraDelegate
+field EnemyMediumGanon CF8 EnemyMediumGanonCameraDelegate mWallCameraDelegate
+field EnemyMediumGanon D08 EnemyMediumGanonCameraDelegate mDieCameraDelegate
+field EnemyMediumGanon D18 EnemyMediumGanonCameraDelegate mArrowCameraDelegate
+field EnemyMediumGanon C9C bool mIsHitByBall[2]
+field MediumGanonSummon 0 s32 mWallOffset
+field MediumGanonSummon 4 u16 mKind
+field MediumGanonSummonArray 0 s32 mNum
+field MediumGanonSummonArray 4 s32 mNumMax
+field MediumGanonSummonArray 8 MediumGanonSummon** mPtrs
+field MediumGanonSummonArray C MediumGanonSummon* mFree
+field ObjFlatLightArrow 474 Timer mStateTimer
+field ObjFlatLightArrow 518 f32 mBalanceSpeed
+field ObjFlatLightArrow 520 Timer unk520
+field EnemyMediumGanon B00 Timer unkB00
+slot EnemyMediumGanonCameraDelegate 0 void invoke(CameraParam* param, sead::Vector3f* at)
+slot EnemyMediumGanonJointCallback 0 s32 updateJoint(s32 skeleton, s32 joint)
+func 002F15B4 void EnemyMediumGanon::enterAppear1st()
+func 002EA150 void EnemyMediumGanon::executeAppear1st()
+func 002F1688 void EnemyMediumGanon::enterAppear2nd()
+func 002EA2F8 void EnemyMediumGanon::executeAppear2nd()
+func 002E941C void EnemyMediumGanon::enterWait()
+func 002F65AC void EnemyMediumGanon::executeWait()
+func 002E94F8 void EnemyMediumGanon::enterWalk()
+func 002F6754 void EnemyMediumGanon::executeWalk()
+func 002EA64C void EnemyMediumGanon::enterGuard()
+func 002E7408 void EnemyMediumGanon::executeGuard()
+func 002F3034 void EnemyMediumGanon::enterAttackTsuki()
+func 002ED8E0 void EnemyMediumGanon::executeAttackTsuki()
+func 002F2BAC void EnemyMediumGanon::exitAttackTsuki(s32 next)
+func 002F4CEC void EnemyMediumGanon::enterAttackLongTsuki()
+func 002F25E0 void EnemyMediumGanon::executeAttackLongTsuki()
+func 002F4C78 void EnemyMediumGanon::exitAttackLongTsuki(s32 next)
+func 002F2D44 void EnemyMediumGanon::enterAttackHarai()
+func 002ECAFC void EnemyMediumGanon::executeAttackHarai()
+func 002F2B20 void EnemyMediumGanon::exitAttackHarai(s32 next)
+func 002F4124 void EnemyMediumGanon::enterWarpToPlayer()
+func 002F026C void EnemyMediumGanon::executeWarpToPlayer()
+func 002F3DCC void EnemyMediumGanon::exitWarpToPlayer(s32 next)
+func 002EF20C void EnemyMediumGanon::enterWarpAway()
+func 002E985C void EnemyMediumGanon::executeWarpAway()
+func 002EF060 void EnemyMediumGanon::exitWarpAway(s32 next)
+func 002F3334 void EnemyMediumGanon::enterWarpAway2nd()
+func 002EE7C8 void EnemyMediumGanon::executeWarpAway2nd()
+func 002F2D10 void EnemyMediumGanon::exitWarpAway2nd(s32 next)
+func 002F3FE8 void EnemyMediumGanon::enterWarpAwayDark()
+func 002EFEBC void EnemyMediumGanon::executeWarpAwayDark()
+func 002F3DA4 void EnemyMediumGanon::exitWarpAwayDark(s32 next)
+func 002F3DF4 void EnemyMediumGanon::enterThrowTrident()
+func 002EF340 void EnemyMediumGanon::executeThrowTrident()
+func 002F3D4C void EnemyMediumGanon::exitThrowTrident(s32 next)
+func 002F176C void EnemyMediumGanon::enterRallyWait()
+func 002EA76C void EnemyMediumGanon::executeRallyWait()
+func 002F155C void EnemyMediumGanon::exitRallyWait(s32 next)
+func 002F187C void EnemyMediumGanon::enterShootBall()
+func 002EA7E4 void EnemyMediumGanon::executeShootBall()
+func 002F1574 void EnemyMediumGanon::exitShootBall(s32 next)
+func 002F21F8 void EnemyMediumGanon::enterPreHitBall()
+func 002EB5A8 void EnemyMediumGanon::executePreHitBall()
+func 002F2188 void EnemyMediumGanon::exitPreHitBall(s32 next)
+func 002EDE88 void EnemyMediumGanon::enterHitBall()
+func 002E8AA4 void EnemyMediumGanon::executeHitBall()
+func 002EDDB0 void EnemyMediumGanon::exitHitBall(s32 next)
+func 002F2300 void EnemyMediumGanon::enterShootMBall()
+func 002EB8F4 void EnemyMediumGanon::executeShootMBall()
+func 002F21B8 void EnemyMediumGanon::exitShootMBall(s32 next)
+func 002F227C void EnemyMediumGanon::enterRallyMBall()
+func 002EB690 void EnemyMediumGanon::executeRallyMBall()
+func 002F21A0 void EnemyMediumGanon::exitRallyMBall(s32 next)
+func 002EB330 void EnemyMediumGanon::enterToWall()
+func 002E7AEC void EnemyMediumGanon::executeToWall()
+func 002EB28C void EnemyMediumGanon::exitToWall(s32 next)
+func 002EB4B8 void EnemyMediumGanon::enterWallIn()
+func 002E7F48 void EnemyMediumGanon::executeWallIn()
+func 002EB308 void EnemyMediumGanon::exitWallIn(s32 next)
+func 002F461C void EnemyMediumGanon::enterWallWaitFirst()
+func 002F1B2C void EnemyMediumGanon::executeWallWaitFirst()
+func 002F45F4 void EnemyMediumGanon::exitWallWaitFirst(s32 next)
+func 002F19C4 void EnemyMediumGanon::enterWallWait2()
+func 002EA8F8 void EnemyMediumGanon::executeWallWait2()
+func 002F158C void EnemyMediumGanon::exitWallWait2(s32 next)
+func 002F3F1C void EnemyMediumGanon::enterWallWaitLast()
+func 002EF93C void EnemyMediumGanon::executeWallWaitLast()
+func 002F3D7C void EnemyMediumGanon::exitWallWaitLast(s32 next)
+func 002F32D8 void EnemyMediumGanon::enterWallSummons()
+func 002EE65C void EnemyMediumGanon::executeWallSummons()
+func 002F2CD8 void EnemyMediumGanon::exitWallSummons(s32 next)
+func 002F2474 void EnemyMediumGanon::enterWallAttack()
+func 002EBA30 void EnemyMediumGanon::executeWallAttack()
+func 002F21D0 void EnemyMediumGanon::exitWallAttack(s32 next)
+func 002EF15C void EnemyMediumGanon::enterWallJump()
+func 002E9730 void EnemyMediumGanon::executeWallJump()
+func 002EF024 void EnemyMediumGanon::exitWallJump(s32 next)
+func 002EDF74 void EnemyMediumGanon::enterWallOut()
+func 002E8DF0 void EnemyMediumGanon::executeWallOut()
+func 002EDDC8 void EnemyMediumGanon::exitWallOut(s32 next)
+func 002F3120 void EnemyMediumGanon::enterWallOutLast()
+func 002EE164 void EnemyMediumGanon::executeWallOutLast()
+func 002F2C18 void EnemyMediumGanon::exitWallOutLast(s32 next)
+func 002F493C void EnemyMediumGanon::enterWallArrowEvent()
+func 002F24D0 void EnemyMediumGanon::executeWallArrowEvent()
+func 002F4904 void EnemyMediumGanon::exitWallArrowEvent(s32 next)
+func 002E9358 void EnemyMediumGanon::enterStun()
+func 002F653C void EnemyMediumGanon::executeStun()
+func 002E92E0 void EnemyMediumGanon::exitStun(s32 next)
+func 002EF08C void EnemyMediumGanon::enterStunLast()
+func 002E96F0 void EnemyMediumGanon::executeStunLast()
+func 002EEFAC void EnemyMediumGanon::exitStunLast(s32 next)
+func 002F2F04 void EnemyMediumGanon::enterAttackMagic()
+func 002F2B84 void EnemyMediumGanon::exitAttackMagic(s32 next)
+func 002EF088 void EnemyMediumGanon::enterReaction()
+func 002E958C void EnemyMediumGanon::executeReaction()
+func 002EEFA8 void EnemyMediumGanon::exitReaction(s32 next)
+func 002E8B04 void EnemyMediumGanon::enterDie()
+func 002F61E4 void EnemyMediumGanon::executeDie()
+func 002F6A38 EnemyMediumGanon::EnemyMediumGanon(ActorParam* param)
+func 002E7398 bool EnemyMediumGanon::onBodyHit(ContactInfo* contact)
+func 002E73DC void EnemyMediumGanon::onBallHit(s32 index)
+func 002E781C bool EnemyMediumGanon::filterBodyHit(ContactInfo* contact)
+func 002E8300 bool EnemyMediumGanon::guardArrow(ObjFlatLightArrow* arrow)
+func 002E8870 bool EnemyMediumGanon::reflectArrow(ObjFlatLightArrow* arrow)
+func 002E9BFC void EnemyMediumGanon::updateShadows()
+func 002E9F1C bool EnemyMediumGanon::onArrowHit(ContactInfo* contact)
+func 002EAF58 void EnemyMediumGanon::updateWarpAwayBase()
+func 002EB04C bool EnemyMediumGanon::filterArrow(ContactInfo* contact)
+func 002EBFB8 void EnemyMediumGanon::updateShapes()
+func 002EC1B8 void EnemyMediumGanon::updateRallyMove(bool avoidsPlayerX)
+func 002EC700 bool EnemyMediumGanon::updateFireAttack()
+func 002ECA34 s32 EnemyMediumGanon::chooseWarpState()
+func 002ECA9C void EnemyMediumGanon::onBallDelete()
+func 002EEB98 void EnemyMediumGanon::disableContact()
+func 002F3D28 void EnemyMediumGanon::enableContact()
+func 002EEBB8 void EnemyMediumGanon::updateRushEffect()
+func 002F08B0 void EnemyMediumGanon::updateInWall()
+func 002F14EC void EnemyMediumGanon::startQuake(s32 frames, f32 height, f32 degreesPerFrame)
+func 002F3468 s32 EnemyMediumGanon::updateWaitAngle(bool isImmediate)
+func 002F4E50 s32 EnemyMediumGanon::updateLastWaitAngle(bool isImmediate)
+func 002F36B4 void EnemyMediumGanon::createFlat()
+func 002F4260 s32 EnemyMediumGanon::chooseAction(s32 state)
+func 002F4FD0 bool EnemyMediumGanon::onFlatContact(ContactInfo* contact)
+func 002F4A68 void EnemyMediumGanon::placeHilda()
+func 002F5CBC void EnemyMediumGanon::startDie()
+func 002F5CD4 ObjMediumGanonBall* EnemyMediumGanon::getBall(s32 index)
+func 002F618C void EnemyMediumGanon::setAlpha(f32 alpha)
+func 00548CB4 f32 EnemyMediumGanon::getFloatHeight()
+func 00548E78 s32 EnemyMediumGanon::lerpByLife(s32 full, s32 empty)
+func 003A40E4 void EnemyMediumGanonJointCallback::update()
+func 003A42B0 void EnemyMediumGanonJointCallback::setMode(s32 mode)
+func 00359454 void EnemyMediumGanonShake::start(sead::Vector3f* direction)
+func 00359590 void EnemyMediumGanonShake::reset()
+func 003595D4 void EnemyMediumGanonShake::update()
+func 0033BA80 bool ObjFlatLightArrow::hit()
+func 0033C188 bool ObjFlatLightArrow::startBalance()
+func 0033C1B4 bool ObjFlatLightArrow::reflect()
+func 0033CF78 bool ObjFlatLightArrow::endEvent()
+func 0033CF40 bool ObjFlatLightArrow::startEvent()
+func 0039D398 void spawnMediumGanonTrident(sead::Vector3f* position, s32* parentId)
+func 0039D434 void ObjMediumGanonTrident::setAlpha(f32 alpha)
+func 0039DDC4 void ObjMediumGanonTrident::checkSwordContact()
+func 0058F8F0 bool isMediumGanonFireObj(void* arg, Actor* actor)
+func 0058F918 static bool EnemyMediumGanon::isSummonedSoldier(void* arg, ActorBase* actor)
+func 0028F7B8 void PlayerMgr::setWallInSide(u8 side)
+func 0028F7C0 void PlayerStateMgr::setWallInSide(u8 side)
+func 0035EFF8 bool ObjMediumGanonBall::hitBack()
+func 00360AD0 bool ObjMediumGanonBall::shoot()
+func 00556764 f32 ObjMediumGanonBall::getRallyRate()
+func 0035E958 void spawnMediumGanonBall(sead::Vector3f* position, s32* parentId, s16 level, s16 index)
+func 0035EE90 void spawnMediumGanonMultiBall(sead::Vector3f* position, s32* parentId, s16 level, s16 index)
+func 00552C88 f32 ObjFlatLightArrow::getWallSpeed()
+func 00687EA0 ObjFlatLightArrow* castToFlatLightArrow(ActorBase* actor)
+func 002E74DC bool EnemyMediumGanon::getWarpToPlayerPosition(sead::Vector3f* out)
+func 002EAE8C bool EnemyMediumGanon::getWarpAwayPosition(sead::Vector3f* out)
+func 002EEDBC void EnemyMediumGanon::summonSoldiers(sead::Vector3f* position)
+func 002F061C bool EnemyMediumGanon::getFarWarpPosition(sead::Vector3f* out)
+func 002F4594 void EnemyMediumGanon::updateWallCamera(CameraParam* param, sead::Vector3f* at)
+func 002F46E8 void EnemyMediumGanon::updateDie2ndCamera(CameraParam* param, sead::Vector3f* at)
+func 002F4C24 void EnemyMediumGanon::updateDie1stCamera(CameraParam* param, sead::Vector3f* at)
+func 002F5090 void EnemyMediumGanon::updateAppear1stCamera(CameraParam* param, sead::Vector3f* at)
+func 002F5110 void EnemyMediumGanon::updateAppear2ndCamera(CameraParam* param, sead::Vector3f* at)
+func 002F5304 void EnemyMediumGanon::updateArrowCamera(CameraParam* param, sead::Vector3f* at)
+func 00548B78 bool EnemyMediumGanon::isInFront(sead::Vector3f* position, f32 range)
+func 00548CC8 void EnemyMediumGanon::getRushEffectPosition(sead::Vector3f* position, sead::Vector3f* normal, sead::Vector3f* direction)
+func 00548E40 bool EnemyMediumGanon::getHandPosition(sead::Vector3f* out)
+func 0024C3A8 bool isAnyMediumFireActive(s32 a0, s32 a1, s32 a2, s32 a3)
+func 002ED420 void EnemyMediumGanon::executeAttackMagic(s32 a1, s32 a2, s32 a3)
+func 0068A560 void lerp(sead::Vector3f* out, sead::Vector3f* from, sead::Vector3f* to, f32 rate)
+func 003E19E8 f32 hermite(f32 from, f32 fromSlope, f32 to, f32 toSlope, f32 rate)
+func 00527934 ModelResource* ActorProfile::findModelResource(const sead::SafeString& name)
+func 004FBFBC bool EnemyBase::changeMaterialAnim(s32 anim, bool isForced)
+func 0058F64C bool isMediumFire(void* arg, ActorBase* actor)
+func 0029208C bool PlayerStateMgr::forceOutOfWall(s32 damage)
+func 00292084 bool PlayerMgr::forceOutOfWall(s32 damage)
+func 0058F808 bool isMediumSummons(void* arg, ActorBase* actor)
+func 004102BC static void nw::snd::SequenceSoundHandle::writeGlobalVariable(s32 index, s32 value)
+func 004102B0 void setMediumGanonBgm1st()
+func 004EAA5C void setMediumGanonBgm2nd()
+func 004EAA68 void setMediumGanonBgmInWall()
+func 004FAB30 void EnemyBase::setPulseFrames(u8 rise, u8 fall, u8 pause)
+func 004FAF94 PulseColor* getDefaultPulseColor()
+func 00437874 bool clampToCircle(sead::Vector3f* position, sead::Vector3f* center, f32 radius)
+func 0068B190 MediumGanonSummon* MediumGanonSummonArray::add(s32 wallOffset, u16 kind)
+func 00607568 void createEnemyMediumGanon(ActorParam* param)
+var 0070AD2C f32 sMediumGanonWallJumpRunSpeed
+var 0070AD30 f32 sMediumGanonWallJumpSpeed
+var 0070AD34 f32 sMediumGanonWallJumpGravity
+var 0070AD38 f32 sMediumGanonWallJumpAnimSpeed
+var 0070AD3C s32 sMediumGanonMaxLookAngle
+var 0070AD40 s32 sMediumGanonLookTurnSpeed
+var 0070AD44 s32 sMediumGanonFrontAngle
+var 0070AD48 s32 sMediumGanonWarpTurnSpeed
+var 0070AD4C s32 sMediumGanonFloatPhaseSpeed
+var 0070AD54 s32 sMediumGanonWallWalkPhaseSpeed
+var 0070AD58 s32 sMediumGanonFirstWallAttackRange
+var 0070AD5C s32 sMediumGanonPlayerAngleSpeed
+var 0070AD60 s32 sMediumGanonWaitAngleRange
+var 0070AD64 s32 sMediumGanonLastPlayerAngleSpeed
+var 0070AD68 s32 sMediumGanonLastWaitAngleRange
+var 0070AD6C s32 sMediumGanonLastWallAttackRange
+var 0070AD70 s32 sMediumGanonWallAttackRange
+var 0070AD74 s32 sMediumGanonWallAttackPhaseSpeed
+var 0070AD7C s32 sMediumGanonArmTwist
+var 0070AD80 s32 sMediumGanonShakeTurnSpeed
+var 0070AD84 s32 sMediumGanonRushEffectAngle
+var 0070AD88 s32 sMediumGanonAppear2ndCameraAngle
+var 0070AD8C s32 sMediumGanonDie2ndCameraAngle
+var 0070ADA0 s32 sMediumGanonFlatTextureWidth
+var 0070ADA4 s32 sMediumGanonFlatTextureHeight
+var 00742670 sead::Vector3f sMediumGanonCameraFocusOffset
+var 0074267C sead::Vector3f sMediumGanonBallOffset
+var 00742688 sead::Vector3f sMediumGanonBodyStart
+var 00742694 sead::Vector3f sMediumGanonBodyEnd
+var 007426A0 sead::Vector3f sMediumGanonExtraSphereOffset
+var 007426AC sead::Vector3f sMediumGanonShadowParams[21]
+var 007427A8 sead::Vector3f sMediumGanonDie1stCameraOffset
+var 007427B4 sead::Vector3f sMediumGanonAppear2ndCameraOffset
+var 007427C0 sead::Vector3f sMediumGanonDie2ndCameraOffset
+var 007427CC EnemyParam sEnemyMediumGanonParam
+var 00742230 ActorProfile sEnemyMediumGanonProfile
+var 006981FC s32 sMediumGanonAttackWeights[3]
+var 00698208 s32 sMediumGanonWarpToPlayerWeights[3]
+var 00698214 s32 sMediumGanonWarpAwayWeights[3]
+var 00698220 s32 sMediumGanonWarpAwayDarkWeights[3]
+var 0069822C s32 sMediumGanonGuardChances[3]
+var 00698238 f32 sMediumGanonWarpCorners[8]
+var 0070A5AC PulseColor sDefaultPulseColor
+local 002E7408 target=b20 nextState=1c,0.2.r0
+local 002E74DC distance=1c,0.35.s0 alongDistance=40,0.14.s17 sideSquare=40,0.17.s18 outX=bf,1.0.r0 outY=bf,1.0.r1 outZ=bf,1.0.r2
+local 002E781C lifeLevel=7b,1.0.r7 trident=4a,0.5.r0 random=80,0.6.r0 guardChances=b28 lifeRate=76,0.1.s0
+local 002E7AEC wallCenter=0,0.8.r6 wallNormal=0,0.12.r7 wallAngle=0,0.16.r8 target=b3c offset=b48 targetX=0,0.30.s17 targetZ=0,0.31.s18 framesLeft=51,0.0.r2 timeRate=53,1.0.s19 moveRate=5e,0.8.s0 startX=5e,0.9.s1 startZ=5e,0.13.s1 anim=b5,0.1.r0 framesLeft2=93,0.0.r2 timeRate2=94,1.0.s19 moveRate2=9f,0.8.s0 startX2=9f,0.9.s1 framesLeft3=cf,0.0.r2 timeRate3=d0,1.0.s19 moveRate3=db,0.8.s0 startX3=db,0.9.s1 isLanded=b0,0.1.r0
+local 002E7F48 isMoveEnd=2d,1.0.r8 fadeRate=53,1.0.s0 center=b34 offset=b98 direction=b40 wallAngle=84,0.23.r1 wall=b28 wallPoint=b4c effectMatrix=b88 effect=a6,0.2.r5 effectId=a6,0.2.r6 nextState=17,1.0.r1 effectUser=84,0.33.r1
+local 002E8300 arrowPosition=b2c offset=b20 isStarted=a,0.10.r0 guardedArrow=2b,0.6.r1 request=b88
+local 002E8400 ganonRate=0,0.4.s18 lightSet=a,0.3.r5 lightTime=4e,0.4.F0 lightDuration=4e,0.4.F1 playerPoint=b60 focus=b54 target=b48 trident=ed,0.5.r0 hasSoldier=64,0.13.r0 ganonAngle=87,0.6.r5 playerAngle=87,0.14.r0 isGameOver=9d,0.2.r5 cameraTag=ae,0.4.r0
+local 002E8870 arrowPosition=b9c effect=b90 offset=b84 isReflected=80,0.3.r0 arrowAngle=8,0.10.r0 effectAngle=8,0.12.r7 effectUser=8,0.11.r1
+local 002E8B04 trident=51,0.37.r0
+local 002E8DF0 isEventEnd=0,0.6.r12 moveRate=9c,1.0.s4 fadeRate=b5,1.0.s0 moveRate2=f3,1.0.s4 nextTime=d0,1.0.r0 effectUser=51,0.12.r1 effect=5f,0.2.r5 effectId=5f,0.2.r6
+local 002E941C frames=19,0.5.r0
+local 002E94F8 frames=10,0.5.r0
+local 002E9730 isLanded=0,0.5.r1 height=0,0.7.s0 request=b70
+local 002E985C rate=0,0.5.s16 moveRate=10,1.0.s4 playerPosition=19,0.13.r8 foundTrident=19,0.19.r0 trident=32,0.0.r7 toCenter=b3c toPlayer=b30 angle=ac,0.18.r0 centerAngle=57,0.6.r6 roll=d2,0.1.r5 attackChance=d2,0.5.r0 roll2=6d,0.2.r5 lifeRate=57,0.8.s0
+local 002E9BFC heightRate=0,0.26.s0 direction=bd8 position=bc0 rotation=bb4 scale=b74 rootPosition=b68 angle=74,1.0.r2 rootMatrix=0,0.11.r0 jointMatrix=2d,0.14.r8 shadowInfo=2d,0.0.r4 end=25,0.3.r7 spread=25,0.4.s17
+local 002E9F1C arrowAngle=2d,0.12.r0 effectAngle=2d,0.14.r6 effectUser=2d,0.13.r1 arrow=20,0.2.r5 guardedArrow=60,0.4.r0 effect=3f,0.2.r5 effectId=3f,0.2.r7
+local 002EA150 trident=0,0.6.r0 isEventEnd=26,0.3.r0
+local 002EA2F8 trident=0,0.7.r0 isEventEnd=18,0.3.r0 avoidsPlayer=18,0.9.r8 toPlayer=b40 timeRate=41,1.0.s0 framesLeft=77,0.5.s0 framesLeftNum=81,0.3.r0 frameMax=77,0.2.s19 it=a9,0.16.r0 tag=bf,1.0.r0
+local 002EA64C frames=18,0.5.r0 trident=28,0.5.r0
+local 002EA8F8 isPlayerInWall=b,1.0.r5 hasSoldier=e,0.7.r0 canAttack=18,0.0.r6 waitAngle=18,0.5.r5 ownAngle=18,0.12.r0 oppositeAngle=18,0.19.r1 runSpeed=80,1.0.s16 walkSpeed=c3,0.23.s0 isStepStart=46,0.27.r0 frames=11c,0.7.r0 angleToPlayer=13a,0.15.r1
+local 002EC700 wall=1f,0.2.r1 framesLeft=93,0.4.r0
+local 002ECA34 roll=0,0.6.r5 lifeRate=d,0.1.s0
+local 002ECAFC lifeLevel=d,1.0.r6 foundTrident=f,0.5.r0 trident=17,0.0.r5 isStartEnd=29,0.1.r0 chargeFrames=34,0.3.r0 holdFrames=c9,0.5.r0 roll=e9,0.5.r5 continueChance=e9,0.9.r0 roll2=f6,0.4.r5 warpChance=f6,0.8.r0 chargeFrames2=102,0.7.r0 roll3=145,0.5.r5 warpChance2=145,0.9.r0 isStartEnd2=15a,0.1.r0 chargeFrames3=15f,0.10.r0 roll4=200,0.5.r5 warpChance3=200,0.9.r0 roll5=221,0.5.r5 warpChance4=221,0.9.r0 timeRate=66,1.0.s0 timeRate2=186,1.0.s0 toPlayer=b28 turnSpeed=6c,0.24.r6 lifeRate=0,0.1.s0
+local 002ED420 playerPosition=0,0.3.k-68 rate=0,0.11.s16 toCenter=b58 wall=b5c toPlayer=b40 angle=b8,0.16.r0 newAlpha=f0,1.0.s0 moveRate=11a,1.0.s4 newTimerRate=80,0.2.s0
+local 002ED8E0 lifeLevel=0,0.4.r8 foundTrident=f,0.5.r0 trident=17,0.0.r5 chargeFrames=31,0.11.r0 holdFrames=be,0.3.r0 roll=fc,0.4.r5 swingChance=fc,0.8.r0 timeRate=55,1.0.s0 turnSpeed=5e,0.23.r6 toPlayer=b48 nextState=12b,0.1.r0 isStartEnd=2c,0.1.r0 effectUser=94,0.13.r1
+local 002EDDC8 trident=0,0.21.r0
+local 002EDE88 swingsRight=d,0.3.r0
+local 002EDF74 center=b4c toCenter=b40 start=b34 fromCenter=b28 request=bb0
+local 002EE164 isEventEnd=0,0.6.r12 moveRate=9c,1.0.s4 fadeRate=b5,1.0.s0 moveRate2=f3,1.0.s4 nextTime=d0,1.0.r0 effectUser=51,0.12.r1 effect=5f,0.2.r5 effectId=5f,0.2.r6
+local 002EE65C fromCenter=b20
+local 002EE7C8 childBallNum=0,0.20.r0 rate=0,0.5.s16 newAlpha=39,1.0.s0 moveRate=d1,1.0.s4 toPlayer=b38 angle=af,0.18.r0
+local 002EEBB8 effect=bb0 effectMatrix=ba8 effectPosition=b78 rotation=b60 direction=b30 normal=b24 effectUser=29,0.0.r1
+local 002EEDBC summons=ba0 buffer=b8c wall=b44 toCenter=b40 summonPosition=b34 angle=b24 parentId=b28 summonWall=57,0.3.r6 it=51,0.1.r4 end=51,0.3.r8 summon=5d,0.15.r1
+local 002EF15C request=b70
+local 002EF20C playerPosition=0,0.17.r5 toPlayer=b30
+local 002EF340 foundTrident=0,0.6.r0 trident=d,0.0.r6 target=b40 fromCenter=b34 playerPosition3=72,1.4.r6 turnRate=7c,1.0.s0 fadeRate=ab,1.0.s0 angle=e2,1.7.r0 newAlpha=116,1.0.s0 moveRate=165,1.0.s4 frame=23,0.1.s0
+local 002EF93C isPlayerInWall=b,1.0.r7 ownAngle=e,0.11.r5 angleToPlayer=e,0.20.r10 isPlayerNear=89,0.1.r9 newSpeed=d8,1.0.s16 isHitFrame=67,0.5.r0 vsCameraTimer=70,0.3.r0 frames=bc,0.9.r0 mirrorAngle=8c,1.0.r0 framePtr=67,0.2.r0 wallSpeed=d9,0.2.r0 it=11b,0.1.r0 arrow=12f,0.0.r5
+local 002EFEBC playerPosition=0,0.4.r11 rate=0,0.15.s16 toPlayer=b48 angle=87,0.18.r0 newAlpha=a9,1.0.s0 moveRate=ca,1.0.s4
+local 002F026C rate=0,0.5.s16 moveRate=10,1.0.s4 curveRate=19,0.5.s18 playerPosition=19,0.9.r7 playerPosition2=19,0.24.r6 target=b38 fromPlayer=b58 angle=ab,0.18.r0 toPlayer=b44 angle2=d9,0.5.r0
+local 002F061C playerPositionPtr=0,0.16.r0 playerPosition2=0,0.30.r5 maxDistance=0,0.17.s16 candidateNum=0,0.21.r8 corner=0,0.31.r4 bestX=0,0.22.s17 bestY=22,0.27.G0 bestZ=0,0.24.s18 cornerOffset=22,0.3.r0 distance=47,0.8.s21 candidateX=47,0.1.s0 candidateZ=47,0.3.s1 dx=47,0.4.s3 dz=47,0.5.s2 fromCenterX=22,0.22.s0 fromCenterZ=22,0.23.s1
+local 002F0830 location=b18
+local 002F08B0 cameraTag=f0,0.5.r0 cameraTag2=28b,0.5.r0 moveSpeed=38,1.0.s0 wasOnWall=40,0.35.r0 dx=159,0.5.s0 dz=159,0.7.s1 distance=159,0.12.s1 textureOffset=168,0.0.s0 textureOffsetU=13f,0.3.s0 j2=1bc,0.4.r1 playerDx=218,0.5.s0 playerDz=218,0.6.s1 isPlayerScaled=1e8,0.44.r0 isStepFrame=249,1.5.r0 isStepFrame2=257,0.6.r0 isStepFrame3=24c,1.5.r0 isStepFrame4=275,0.6.r0 isInView=2cf,0.4.r0 isPlayerInWall=295,0.0.r0 playerX=2d7,0.5.s0 playerZ=2d7,0.6.s1
+local 002F24D0 arrow=0,0.8.r5 nextStep=13,1.0.r0
+local 002F25E0 lifeLevel=0,0.4.r8 foundTrident=f,0.6.r0 trident=18,0.0.r6 isStartEnd=2c,0.1.r0 chargeFrames=31,0.12.r0 holdFrames=cb,0.3.r0 isThrustEnd=ba,0.1.r0 roll=101,0.5.r5 swingChance=101,0.9.r0 isReturnEnd=11d,0.1.r0 nextState=12b,0.1.r0 timeRate=56,1.0.s0 turnSpeed=5f,0.23.r5 toPlayer=b48 effectUser=9b,0.18.r1
+local 002F2B20 trident=2,0.10.r0
+local 002F2BAC trident=2,0.12.r0
+local 002F2C18 trident=0,0.21.r0
+local 002F2D44 chargeFrames=1d,0.15.r0 chargeFrames2=30,0.15.r0
+local 002F2F04 playerPosition=0,0.16.r1 toPlayer=b28
+local 002F3034 chargeFrames=c,0.27.r0
+local 002F3120 center=b4c toCenter=b40 start=b34 fromCenter=b28 request=bb0
+local 002F32D8 request=b68
+local 002F3334 playerPosition=0,0.16.r1 toPlayer=b28
+local 002F3468 playerFromCenter=b4c playerDistance=a,0.15.s17 speedRate=2a,0.3.s16 fromCenter=b40 targetAngle=3b,0.7.r0 targetDiff=3b,0.11.r0 currentDiff=3b,0.13.r1 targetDegrees=3b,0.19.s0 currentDegrees=53,1.1.s4 playerAngle=6c,0.11.r0 oppositeAngle=78,0.1.r1 angleDiff=78,0.4.r2 angleRange=78,0.3.r3 angleSpeed=60,0.1.r0
+local 002F36B4 flatHeap=0,0.6.r1 oldHeap=d,1.0.r10 texture=12,0.1.r0 center=17,0.25.r0 flatResource=3b,0.11.r8 modelNum=3b,0.20.F0 modelIndex=3b,0.20.F1 modelData=3b,0.17.r0 createArg=bd4 flatModel=55,0.19.r0 lightSet=55,0.26.r0 flatAnimatorMemory=55,0.35.r12 lineAnimator=92,0.15.r0 request=b90 frescoResource=ae,0.33.r0 frescoModelData=dd,0.0.r0 frescoModelNum=dd,0.3.F0 frescoModel=e8,0.17.r0 lightSet2=113,0.27.r0 tracerHeap=170,0.3.r1 oldHeap2=175,1.0.r5 wallTracer=17a,0.1.r0
+local 002F4260 playerPosition2=0,0.3.r6 lifeLevel=e,0.0.r8 weights=b40 attackWeight=3f,0.7.r7 warpToPlayerWeight=3f,0.13.r5 warpAwayWeight=65,0.0.r6 warpAwayDarkWeight=3f,0.26.r8 roll=66,0.6.r0 rollLeft=96,0.0.r0 nextState=7f,0.0.r0 warpToPlayerWeight2=19,1.0.r5 attackWeight2=20,0.4.r7 walkWeight=20,0.9.r9 roll2=20,0.15.r0 rollLeft2=9f,0.0.r5 dx=a2,0.4.s0 dy=a2,0.6.s1 dz=a2,0.8.s2 dx2=6f,0.6.s0 dy2=6f,0.7.s2 dz2=6f,0.8.s1 isNear=b1,0.3.r0 isInReach=b8,0.3.r0 isNear2=81,0.3.r0 isInReach2=8a,0.3.r0 lifeRate=15,0.1.s0
+local 002F4594 toCenter=b18
+local 002F461C frames=0,0.18.r0 request=b70
+local 002F46E8 toCenter=b34 target=b40 rate=3,0.23.s2
+local 002F493C arrow=0,0.52.r0
+local 002F4A68 placementId=c,0.3.r1 hilda=12,0.5.r6 position=b30
+local 002F4C24 target=b18
+local 002F4C78 trident=2,0.7.r5
+local 002F4CEC chargeFrames=d,0.27.r0 toPlayer=b30
+local 002F4E50 playerFromCenter=b38 playerDistance=a,0.12.s0 speedRate=23,0.0.s16 toPlayer=b2c targetAngle=32,0.7.r0 oppositeAngle=49,0.1.r1 angleDiff=49,0.4.r2 angleRange=49,0.3.r3
+local 002F4FD0 arrow=14,0.1.r0 arrowSpeed=18,0.0.s0 other=0,0.7.r0 otherActorId=b,0.0.r0
+local 002F5090 target=b28 toCenter=b1c
+local 002F5110 target=b38 rate=3,0.13.s2
+local 002F5304 arrow=3,0.11.r0 ganonAngle=21,0.6.r9 framesLeft=104,0.1.r0 framesLeft2=108,0.35.r0 arrowSpeed=32,0.6.s16 ganonAngle2=32,0.20.r10 playerAngle=32,0.30.r1 arrowAngle=32,0.32.r0 playerDegrees=32,0.41.s0 arrowDegrees=6f,1.0.s17 ganonDegrees=67,1.1.s18 arrowOffset=79,0.0.s1 progress=79,0.4.s16 rate=91,0.7.s17 rate2=b5,0.8.s16 nextStep=a8,1.1.r0
+local 002F5A30 result=2e,1.0.r0 isHitReaction=28,1.0.r1 ballId=1b,0.1.r0 ballId2=48,0.0.r0 playerMgr=21,0.2.r3
+local 002F5CD4 ballId=0,0.2.r1
+local 002F5D04 pulseKind=a8,0.1.r0 offsetY=ec,0.4.r1 offsetZ=ec,0.4.r3 offsetX=ec,0.5.r2 rate=1a,1.1.s1 minStep=1a,1.2.s2 maxStep=1a,1.3.s3 trident=3d,0.5.r0 dx=8e,0.5.s0 dz=8e,0.6.s1 edgeDistance=8e,0.11.s0 sinCos=24,0.12.r0
+local 002F618C trident=0,0.7.r0
+local 002F61E4 isEventEnd=b,0.0.r0 trident=4d,0.9.r0 frame=1b,0.3.s16 fadeArgs=b30
+local 002F65AC nextState=12,0.2.r0 isPlayerNear=29,0.4.r0 playerMgr=38,0.1.r0 lifeLevel=45,1.0.r4 roll=4b,0.6.r0 chances=b20 lifeRate=40,0.1.s0
+local 002F6754 target=b38 isStepFrame=0,0.24.r0 nextState=66,0.0.r0 frames=51,0.5.r0 isPlayerNear=6a,0.4.r0 playerMgr=79,0.1.r0 lifeLevel=86,1.0.r4 roll=8c,0.6.r0 chances=b2c lifeRate=81,0.1.s0
+local 002F6A38 modelHeap=0,0.437.r1 oldHeap=178,1.0.r5 guardHitAttr=19f,0.2.r0 battle=19f,0.5.F0 animHeap=1b8,0.8.r1 oldHeap2=1c2,1.0.r0 flatHalfHeight=1c7,0.10.s0 shadowBuffer=1c7,0.31.r0 shadow=200,1.0.r6 shadow2=238,0.0.r6 shadow3=25a,1.0.r6 shadow4=281,1.0.r6 shadow5=2ad,0.0.r6 shadow6=2cf,1.0.r6 shadow7=2f6,1.0.r6 joint=206,0.11.r1 joint2=238,0.9.r1 joint3=260,0.8.r1 joint4=287,0.8.r1 joint5=2ad,0.9.r1 joint6=2d5,0.8.r1 joint7=2fc,0.8.r1 chestShadow=31d,1.1.r0 chestShadow2=33c,1.1.r0 leftArmShadow=346,1.1.r0 leftArmShadow2=356,1.1.r0 leftForearmShadow=360,1.1.r0 leftForearmShadow2=370,1.1.r0 leftWristShadow=379,1.1.r0 leftWristShadow2=38b,1.1.r0 rightArmShadow=395,1.1.r0 rightArmShadow2=3a5,1.1.r0 rightForearmShadow=3b0,1.0.r1 rightForearmShadow2=3c0,1.1.r0 rightWristShadow=3ca,1.1.r0 rightWristShadow2=3da,1.1.r0 it=3dd,0.4.r6 end=3dd,0.5.r9 entry=3e4,0.0.r7 materialAnimHeap=409,0.5.r1 oldHeap3=410,1.0.r9 headJoint=42a,0.5.r0 chestJoint=43f,0.5.r0 armJoint=454,0.5.r0 tridentJoint=469,0.5.r0 handJoint=471,0.5.r0 rootJoint=479,0.5.r0 headTransform=433,0.4.r0 chestTransform=448,0.4.r0 armTransform=45d,0.4.r0 stateFunctions=482,0.25.r0 exitFunctions=4ad,0.2.r0 resource=17e,0.6.r2
+local 0033BA80 isHit=5,1.0.r0
+local 0033C188 isStarted=3,1.0.r0
+local 0033C1B4 isReflected=1a,0.4.r0
+local 00359454 shakeDirection=b28
+local 003595D4 pull=b18 offsetX=1e,1.0.s2 offsetY=24,0.1.s2 offsetZ=2e,0.1.s2
+local 0039D398 param=b2d8
+local 003A40E4 playerMgr=3b,0.1.r0 target=b18 angle=4b,0.6.r0 sinCos=14,0.7.r0 maxAngle=4b,0.11.r2 targetActor=2c,0.4.r0
+local 00548B78 toPosition=b34 direction=b40 lookAngle=0,0.16.r0 sinCos=0,0.21.r1 lookX=0,0.28.s16 lookZ=0,0.35.s19 frontSinCos=32,0.8.r0 frontAngle=32,0.5.r0 result=45,1.0.r0 dx=2a,0.0.s0 dz=2a,0.1.s1
+local 00548CC8 center=b50 fromCenter=b2c rayDirection=b40 rayAngle=28,0.1.r0 wall=b44 hitX=28,0.7.s0 hitY=28,0.7.s1 hitZ=28,0.7.s2 wallNormal=3a,0.2.r0 wallNormal2=45,0.2.r0
+local 00548E78 lostRate=0,0.6.s0
+local 0058F918 soldier=f,0.1000.r0
+local 0068B190 summon=3,1.0.r0

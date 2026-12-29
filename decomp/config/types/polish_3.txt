@@ -1,0 +1,98 @@
+func 004B948C void LayoutWindow::addWidget(Widget* widget)
+func 005465D0 bool PlayerState::isPathBlocked(PlayerPathCheck* check, s32* angle, f32 distance, f32 depth)
+func 0054668C bool PlayerState::hasLandingAhead(s32* angle, f32 distance, f32 depth)
+func 005464DC bool PlayerState::checkWallAhead(ContactDelegate* onContact, f32 distance)
+field PlayerMover 529 bool mIsFlowing
+struct VsGanonView 14
+note VsGanonView How the camera looks along the wall in the fight against Ganon, one for each value of PlayerCamera's mVsGanonIndex.
+field VsGanonView 0 s32 mAngleX
+field VsGanonView 4 f32 mDistance
+field VsGanonView 8 f32 mFovy
+field VsGanonView C s32 mTurnSpeed
+field VsGanonView 10 s32 mMaxAngle
+var 00708A18 VsGanonView sVsGanonViews[1]
+field TowerCameraParam 10 f32 mDistanceStep
+file VsGanonView Camera/VsGanonView
+file TowerCameraParam Camera/TowerCameraParam
+struct RenderFog 218
+note RenderFog A fog as the shaders get it.
+field RenderFog 0 bool mIsEnabled
+field RenderFog 1 bool mIsDepthFlipped
+field RenderFog 2 u8 mColor[3]
+field RenderFog 8 u32 mTableCommands[132]
+inside RenderFog RenderFog() : mIsEnabled(false), mIsDepthFlipped(false), mColor(), mTableCommands() {}
+struct RenderDefaults 4C
+note RenderDefaults What applies where a material says nothing, and the commands that set it.
+struct RenderDefaultSlot 8
+field RenderDefaultSlot 0 u8 unk0
+field RenderDefaultSlot 1 u8 unk1
+field RenderDefaultSlot 2 u8 unk2
+field RenderDefaultSlot 3 u8 unk3
+field RenderDefaultSlot 4 s32 unk4
+field RenderDefaults C u32* mCommands
+field RenderDefaults 10 s32 mCommandNum
+field RenderDefaults 14 RenderDefaultSlot mSlots[7]
+field RenderEnvironment 8 RenderFog* mFogs
+field RenderEnvironment 40 RenderEnvironmentCamera* mCameras
+field RenderEnvironment 60 RenderDefaults* mDefaults
+inside RenderDefaultSlot void reset(u8 a1) { unk0 = a1; unk1 = 2; unk2 = 0xFF; unk3 = 0xFF; unk4 = 0; }
+inside RenderDefaults RenderDefaults() : mCommands(NULL), mCommandNum(0) { for (s32 i = 0; i < 7; i++) mSlots[i].reset(i < 3 ? 0 : 1); }
+inside RenderLightSet RenderLightSet() : mFlags(0), mAmbientColor(0xFF000000), mAngleSamplers(), mDistanceSamplers() {}
+field RenderEnvironmentArg 6 u16 mExtraCommandSize
+note RenderEnvironmentArg.mExtraCommandSize Bytes for commands of lights on top of the 0xD0 that each set of lights gets.
+field RenderEnvironmentArg 8 bool mHasDefaults
+field RenderEnvironmentArg 9 bool mIsBlendEnabled
+field RenderEnvironmentArg B bool mIsRightEye
+size LightCommands 64
+field LightCommands 50 s32 mExtraCommandSize
+field LightCommands 54 s32 unk54
+field LightCommands 58 s32 unk58
+field LightCommands 5C s32 unk5C
+field LightCommands 60 s32 unk60
+inside LightCommands LightCommands() : mLights(NULL), mLightSetNum(0), mBufferIndex(0), mExtraCommandSize(0), unk54(0), unk58(0), unk5C(0), unk60(0) {}
+func 003FA4EC void LightCommands::initialize(void* buffer, s32 lightSetNum, s32 extraCommandSize, bool isRightEye)
+field RenderEnvironment 50 DepthRange mDepthRange
+file RenderFog Gfx/RenderFog
+file RenderDefaults Gfx/RenderDefaults
+file RenderDefaultSlot Gfx/RenderDefaultSlot
+file RenderEnvironment Gfx/RenderEnvironment
+file RenderEnvironmentArg Gfx/RenderEnvironmentArg
+file RenderEnvironmentCamera Gfx/RenderEnvironmentCamera
+note PlayerStateChange From which state to which the player goes, with what the new one was asked with.
+note PlayerStateChange.mArg What the new state was asked with. Each group of states has a structure of its own for it, for example PlayerDamageArg and PlayerDemoArg.
+field PlayerStateChange 8 s32 mArg[8]
+note PlayerState.mNextArg What the next state is asked with (PlayerStateChange's mArg); changeState() gives it to be filled in.
+field PlayerState 8 s32 mNextArg[8]
+struct PlayerDamageArg 14
+note PlayerDamageArg What the damage states are asked with (PlayerStateDamage).
+field PlayerDamageArg 0 s32 mAngle
+field PlayerDamageArg 4 f32 mSpeed
+field PlayerDamageArg 8 bool mIsBlinkOff
+field PlayerDamageArg 9 bool mCanFlutter
+field PlayerDamageArg A bool mIsHarmless
+field PlayerDamageArg C s32 mActorId
+field PlayerDamageArg 10 s32 mLikeLikeDamage
+struct PlayerDemoArg 20
+note PlayerDemoArg What the demo states are asked with (PlayerStateDemo); each takes what it needs of it.
+field PlayerDemoArg 0 PlayerAnimId mAnim
+field PlayerDemoArg 2 u8 mRail
+field PlayerDemoArg 3 bool mIsRailReversed
+field PlayerDemoArg 4 bool mHoldsSword
+field PlayerDemoArg 5 bool mWarpsInStage
+field PlayerDemoArg 8 s32 mActorId
+field PlayerDemoArg C StageEntrance* mDestination
+field PlayerDemoArg 10 sead::Vector3f mTargetPosition
+field PlayerDemoArg 1C s32 mTargetAngle
+file PlayerStateChange Actor/Player/PlayerStateChange
+file PlayerDamageArg Actor/Player/PlayerDamageArg
+file PlayerDemoArg Actor/Player/PlayerDemoArg
+struct sead::BitFlag32 4
+note sead::BitFlag32 32 flags.
+field sead::BitFlag32 0 u32 mBits
+func 0010BE38 sead::BitFlag32::BitFlag32()
+field SaveData 440C sead::BitFlag32 mFileFlags[3]
+func 0058FB00 void clearFileFlags(sead::BitFlag32* flags)
+field TaskRender 218 sead::BitFlag32 mDrawSkipFlags[3]
+field EnvSoundMgr 58 sead::BitFlag32 mKeptCourses[3]
+file sead::BitFlag32 System/BitFlag32
+func 003C7A70 ByamlIter::ByamlIter()

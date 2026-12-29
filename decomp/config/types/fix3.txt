@@ -1,0 +1,25 @@
+struct DampedSwings 6C
+file DampedSwings Math/DampedSwing
+note DampedSwings The swings of a joint around its three axes.
+field DampedSwings 0 DampedSwing mSwings[3]
+same S_003A55E8 GetItemParam
+func 003A55E8 GetItemParam::GetItemParam()
+field ShadowLinkSword B4 Collider mCollider
+field ShadowLinkHammer 94 Collider mCollider
+func 00110494 void _memset_w(void* to, u32 size, s32 value)
+func 00116428 void __aeabi_memmove4(void* to, const void* from, u32 size)
+func 00300E2C const u8** __rt_ctype_table()
+func 003010C4 s32* __aeabi_errno_addr()
+func 0019B5EC ActorProfile::~ActorProfile()
+note nn::gr::CombinerUnit One step that mixes textures and colors.
+size nw::lyt::ResAnimationShare 10
+file S_001B8EDC Gfx/ShadowMgr
+size ContactInfo 48
+size CollisionLine 1C
+size EnemyReaction 2C4
+size DynamicMeshDrawable B0
+size DefaultShaderMgr 37CA0
+note DefaultShaderMgr.mScreen Where on the screen it draws: x, y, width, height.
+parent C_006E911C SandDiver
+size RailMover 88
+field MojGuruGuruBar 580 f32 unk580

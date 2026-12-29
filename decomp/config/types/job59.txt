@@ -1,0 +1,584 @@
+class C_006DB170 EnemyHagureBoss
+class C_006F4938 EnemyHagureBossDelegate
+class C_006F7C80 EnemyHagureBossTouchDelegate
+class C_006E8B98 EnemyHagureBossJointCallback
+class C_006DB088 EnemyFallMaster
+class C_006F492C EnemyFallMasterDelegate
+class S_002974F0 SoundSourceMainSendSetter
+class S_002975CC SoundSourceFxSendSetter
+class C_006F7720 TagSwitchPauseDelegate
+class C_006EF6CC StaffCreditMgrDisposer
+class C_006EF6DC FileSelectShadowLinkListDisposer
+same S_002A22CC EnemyHagureBoss
+same S_002A41AC EnemyHagureBoss
+same S_002A6000 EnemyHagureBoss
+same S_002A6768 EnemyHagureBoss
+same S_002A354C EnemyHagureBoss
+same S_002A4DAC EnemyHagureBoss
+same S_002A52D8 EnemyHagureBoss
+same S_002A56D0 EnemyHagureBoss
+same S_002A57BC EnemyHagureBoss
+same S_002A6B90 EnemyHagureBoss
+same S_002A752C EnemyHagureBoss
+same S_00662128_ StateMachine<EnemyHagureBoss>
+same S_002A8EFC sead::Vector3f
+same S_00296434 BgmMgr
+same S_00296844 BgmMgr
+same S_002968E0 BgmMgr
+same S_0029699C BgmMgr
+same S_002973CC BgmMgr
+same S_005471B4 SndObjPool
+same S_0052EF94 SndObj
+same S_00199F84 SoundSource
+same S_0019A248 SoundSource
+same S_002974F0_0 SoundSourceMgr
+same S_002975CC_0 SoundSourceMgr
+same S_TagHolocaustChecker_32C ActiveActorNode
+same S_00299574 ActorParam
+same S_0029EEB8 ActorParam
+same S_0029F124 ActorParam
+same S_004D468C MassRock
+same S_004D468C_ sead::BoundBox3f
+enum Actor/Boss/EnemyHagureBossState s32 { cEnemyHagureBossState_DosunWait = 0, cEnemyHagureBossState_Move = 1, cEnemyHagureBossState_Seek = 2, cEnemyHagureBossState_Find = 3, cEnemyHagureBossState_BackStep = 4, cEnemyHagureBossState_Warp = 5, cEnemyHagureBossState_WarpS = 6, cEnemyHagureBossState_Attack = 7, cEnemyHagureBossState_Attack2 = 8, cEnemyHagureBossState_Attack3 = 9, cEnemyHagureBossState_Attack4 = 10, cEnemyHagureBossState_Attack5 = 11, cEnemyHagureBossState_Attack6 = 12, cEnemyHagureBossState_Blaze = 13, cEnemyHagureBossState_OffShieldDemo = 14, cEnemyHagureBossState_SeparationDemo = 15, cEnemyHagureBossState_Reaction = 16, cEnemyHagureBossState_ReactionWait = 17, cEnemyHagureBossState_Die = 18 }
+enum Actor/Boss/EnemyHagureBossHitSide u8 { cHagureBossHitSide_None = 0, cHagureBossHitSide_Back = 1, cHagureBossHitSide_Front = 2 }
+enum Sound/BgmEvent s32 { cBgmEvent_KinStaAbsorb = 0, cBgmEvent_MediumGanon2ndNextStep = 1, cBgmEvent_MediumGanon2ndEventChangeTrack = 2, cBgmEvent_MediumGanon2ndEventNextStep = 3 }
+enum Actor/TagCameraTrailStep u8 { cTagCameraTrailStep_Wait = 0, cTagCameraTrailStep_Move = 1, cTagCameraTrailStep_End = 2, cTagCameraTrailStep_RiddleWait = 3 }
+struct SharedWindowEntry 8
+struct SharedWindowTable 8
+struct FileSelectBackgroundSet C
+size C_006DB170 C08
+file C_006DB088 Actor/Enemy/EnemyFallMaster
+file F_0029FBDC Actor/Enemy/EnemyFallMasterAttack
+file F_002A0714 Actor/Enemy/EnemyFallMasterStates
+file F_002A22CC Actor/Boss/EnemyHagureBossStates1
+file C_006DB170 Actor/Boss/EnemyHagureBoss
+file F_002A2AE4 Actor/Boss/EnemyHagureBossStates2
+file F_002A4AAC Actor/Boss/EnemyHagureBossStates3
+file F_002A52D8 Actor/Boss/EnemyHagureBossStates4
+file F_00296434 Sound/BgmPlayerDownResurge
+file F_002964B8 Sound/BgmMgrEvents
+file F_00296AF0 Sound/BgmMgrInitialize
+file F_00296D28 Sound/BgmMgrStop
+file F_0029733C Sound/BgmMgrTalk
+file F_0029740C Sound/BgmMgrTalkRestore
+file F_002974F0 Sound/SoundSourceMainSendSetter
+file F_0029753C Sound/SoundSourceMgrEnable
+file F_0029757C Sound/SoundSourceMgrFree
+file F_00297950 Sound/SoundStartQueueAdd
+file TagHolocaustChecker Actor/TagHolocaustChecker
+file TagCameraTrail Actor/TagCameraTrail
+file TagCaveSparkle Actor/TagCaveSparkle
+file F_00299454 Actor/TagCaveSparkleStates
+file TagRupeeAppear Actor/TagRupeeAppear
+file TagSwitchPause Actor/TagSwitchPause
+file F_0029A780 Actor/TagSwitchPauseStates
+file TagSwitchTimer Actor/TagSwitchTimer
+file F_0029B15C Actor/TagSwitchTimerStates
+file C_006DAB00 Layout/SharedWindowSlot
+file F_0029BF74 Scene/FileSelectBackgroundStates
+file F_0029E208 Layout/StaffCreditMgr
+file F_0029E394 Layout/StaffCreditMgrStart
+file C_006EF6CC Layout/StaffCreditMgrDisposer
+file F_0029E40C Layout/StaffCreditMgrLoad
+file C_006DAB14 Layout/StaffCreditMgrDestructor
+file AreaDropBeeTree Actor/AreaDropBeeTree
+file AreaFixedCamera Actor/AreaFixedCamera
+file AreaGroundColor Actor/AreaGroundColor
+file AreaRockChecker Actor/AreaRockChecker
+file AreaSwitchCheck Actor/AreaSwitchCheck
+file C_006E5F14 Camera/CameraLimitBox
+file F_0029FAB4 Net/FileSelectShadowLinkListCreate
+file C_006EF6DC Net/FileSelectShadowLinkListDisposer
+file C_006DAFA0 Actor/Enemy/EnemyBubbleRope
+note EnemyHagureBoss Stalblind, the boss of Thieves' Hideout: a skeleton with a sword and a shield that is hard to see while it isn't attacking. mPhase goes up as it loses life: at 3 it throws its shield away, at 4 its head, which then flies on its own.
+note EnemyHagureBoss.mStateFlag In cState_Attack4 the spin has hit the player; in cState_Warp fire comes next.
+note EnemyHagureBoss.mTurnSpeed In cState_Attack5 the phase of the swaying.
+note EnemyHagureBoss.mHitCounter Counts hits, not frames.
+note EnemyHagureBoss.mHardFires While it can be seen; mSoftFires while it can't.
+note EnemyHagureBossJointCallback Shakes the shield's arm.
+note 002A40E8 0 with more than 95 percent of the life, then 1, 2 from 85, 3 from 75 and 4 from 32 percent.
+note 002A27C4 Returns whether the alpha has reached its goal. If not isAppearing, the goal depends on the phase.
+note 002A22CC Pushes it back from the edges of the room; returns whether it was near one.
+note 002A6B54 Until it can be seen again, its body can't be hit.
+note EnemyFallMaster A big hand that hides above the player, drops down on them and, if it gets them, carries them back to the entrance.
+note EnemyFallMaster.mFollowPosition Where its shadow is while it follows the player overhead.
+note EnemyFallMaster.mGroundHeight Of the highest ground below its four corners when it starts to fall.
+note 002A12C0 Light pots and skull pots don't stop it.
+note 0029678C Nothing is known that asks for the flag 0x100.
+note 00296A40 They also get the flag 0x200.
+note 00321794 this is the first of the 17.
+note 005406CC In a battle room the music for its end has to have played for two seconds.
+note SoundSourceMainSendSetter Passes the value of a Fader on to all sound sources.
+note SoundSourceFxSendSetter Passes the value of a Fader on to all sound sources: how much of them goes to the echo.
+note 00296434 When the fairy has given the player hearts, the volume comes back.
+note TagHolocaustChecker Sets its flag when all enemies it is linked to are gone, or all but a few. In a battle room the music for the end plays first.
+note TagHolocaustChecker.mEnemyNum Not a number of enemies: the frames it waits after the last one is gone.
+note TagCameraTrail Moves the camera along a rail, in an event of its own or as the trail that CameraMgr::startTrail begins.
+note TagCameraTrail.mIsTrail CameraMgr::startTrail has started it, so there is no event of its own.
+note TagRupeeAppear When its flag goes on, a rupee flies to where it stands; a smaller one if the second flag was on already.
+note TagSwitchPause Stops everything except the actors it is linked to for some time when its flag goes on, and again when it goes off.
+note TagSwitchTimer Sets its second flag some seconds after the first one.
+note SharedWindowEntry.mCreate The function that makes the window on the heap it is given.
+note 0029C0B8 The places depend on how far the chosen file has come; none is shown twice before all have been shown.
+note StaffCreditMgr The windows of the staff credits (kind 0) and of the play record after them (kind 1).
+note AreaDropBeeTree When something hits the tree, a bee comes out.
+note AreaFixedCamera While the player is inside, the camera stands at a fixed place, or at a fixed distance from one of the actors it is linked to.
+note AreaGroundColor Gives the actors inside it another material for the color of the ground.
+note AreaGroundColor.mTargetKind 1 is the player only.
+note AreaRockChecker Sets its flag when there is no rock left in the area.
+note AreaSwitchCheck Works only while its second flag is on, and can run a command for the sound when the player comes in.
+field EnemyHagureBossDelegate 4 EnemyHagureBoss* mOwner
+field EnemyHagureBossDelegate 8 s32 mFunction[2]
+field EnemyHagureBossTouchDelegate 4 EnemyHagureBoss* mOwner
+field EnemyHagureBossTouchDelegate 8 s32 mFunction[2]
+field EnemyHagureBossJointCallback 4 EnemyHagureBoss* mOwner
+field EnemyHagureBossJointCallback 8 f32 mOffset
+field EnemyHagureBoss 8BC EnemyHagureBossTouchDelegate mTouchDelegate
+field EnemyHagureBoss 8CC ActorHeap mAnimHeap
+field EnemyHagureBoss 8D0 ActorHeap mMaterialAnimHeap
+field EnemyHagureBoss 9DC GuardContact* mSwordContact
+field EnemyHagureBoss 9E0 StateMachine<EnemyHagureBoss> mStateMachine
+field EnemyHagureBoss A04 EnemyHagureBossJointCallback mJointCallback
+field EnemyHagureBoss A10 ActorModel* mShieldModel
+field EnemyHagureBoss A14 ActorModel* mSwordModel
+field EnemyHagureBoss A18 CollisionBody* mShieldBody
+field EnemyHagureBoss A1C Shadow* mShieldShadow
+field EnemyHagureBoss A20 Shadow* mSwordShadow
+field EnemyHagureBoss A24 CollisionShapeCapsule* mSwordHitShape
+field EnemyHagureBoss A28 CollisionShapeOrientedBox* mShieldHitShape
+field EnemyHagureBoss A3C EnemyHagureBossDelegate* mSwordHitDelegate
+field EnemyHagureBoss A40 EnemyHagureBossDelegate* mShieldHitDelegate
+field EnemyHagureBoss A54 sead::Vector3f mSwordTip
+field EnemyHagureBoss A60 sead::Vector3f mSwordBase
+field EnemyHagureBoss A6C sead::Vector3f mShieldPosition
+field EnemyHagureBoss A78 sead::Vector3f mFrontPosition
+field EnemyHagureBoss A84 sead::Vector3f mCameraTarget
+field EnemyHagureBoss A90 sead::Vector3f mWarpTarget
+field EnemyHagureBoss A9C sead::Vector3f mWarpPoints[5]
+field EnemyHagureBoss AE4 sead::Vector3f mSwordShadowPosition
+field EnemyHagureBoss AF0 CollisionShapeCapsule* mSwordShape
+field EnemyHagureBoss AF4 Collider* mSwordCollider
+field EnemyHagureBoss AF8 CollisionShapeOrientedBox* mShieldShape
+field EnemyHagureBoss AFC Collider* mShieldCollider
+field EnemyHagureBoss B00 sead::Vector3f mHeadPosition
+field EnemyHagureBoss B0C sead::Vector3f mShakeOffset
+field EnemyHagureBoss B18 sead::Vector3f mEntryCameraTarget
+field EnemyHagureBoss B24 f32 mSpeed
+field EnemyHagureBoss B28 f32 mAlpha
+field EnemyHagureBoss B2C f32 mTargetAlpha
+field EnemyHagureBoss B30 f32 mWeaponAlpha
+field EnemyHagureBoss B34 f32 mBodyShadowScale
+field EnemyHagureBoss B38 f32 mShakeAmplitude
+field EnemyHagureBoss B3C f32 mArmShakeAmplitude
+field EnemyHagureBoss B40 s32 mRightWristJoint
+field EnemyHagureBoss B44 s32 mLeftWristJoint
+field EnemyHagureBoss B48 s32 mStartLife
+field EnemyHagureBoss B4C s32 mWarpRail
+field EnemyHagureBoss B50 u16 mGuardFrames
+field EnemyHagureBoss B54 Timer mHitCounter
+field EnemyHagureBoss B60 Timer mStateTimer
+field EnemyHagureBoss B6C Timer mFireTimer
+field EnemyHagureBoss B78 u8 mSeekStep
+field EnemyHagureBoss B7C s32 mMoveAngle
+field EnemyHagureBoss B80 s32 mTurnSpeed
+field EnemyHagureBoss B84 s32 mSpinAngle
+field EnemyHagureBoss B88 s32 mShakePhase
+field EnemyHagureBoss B8C s32 mArmShakePhase
+field EnemyHagureBoss B90 EnemyHagureBossHitSide mHitSide
+field EnemyHagureBoss B91 u8 mStep
+field EnemyHagureBoss B92 u8 mPhase
+field EnemyHagureBoss B93 u8 mAttack3Count
+field EnemyHagureBoss B94 bool mStateFlag
+field EnemyHagureBoss B95 bool mIsTurning
+field EnemyHagureBoss B96 bool mHasLostShield
+field EnemyHagureBoss B98 bool mHasBlocked
+field EnemyHagureBoss B99 bool mWaitsForFlag
+field EnemyHagureBoss B9A bool mBreathesFire
+field EnemyHagureBoss B9B bool mIsDefeated
+field EnemyHagureBoss B9C bool mHasExploded
+field EnemyHagureBoss B9D bool mSpinsNext
+field EnemyHagureBoss BA0 C_006EB0BC* mShieldTracker
+field EnemyHagureBoss BA4 xlink::HandleELink mHardFires[5]
+field EnemyHagureBoss BCC xlink::HandleELink mSoftFires[5]
+field EnemyHagureBoss BF4 HitAttr* mSwordHitAttr
+field EnemyHagureBoss BF8 EnemyHagureBossDelegate mSwordContactDelegate
+field EnemyFallMasterDelegate 4 EnemyFallMaster* mOwner
+field EnemyFallMasterDelegate 8 s32 mFunction[2]
+field EnemyFallMaster 8BC Timer mLandAttackTimer
+field EnemyFallMaster 8C8 sead::Vector3f mLandAttackOffset
+field EnemyFallMaster 8D4 Collider* mLandAttack
+field EnemyFallMaster 8D8 CollisionShape* mLandAttackShape
+field EnemyFallMaster 8DC HitAttr* mLandAttackHitAttr
+field EnemyFallMaster 8E0 EnemyFallMasterDelegate mLandAttackDelegate
+field EnemyFallMaster 8F4 f32 mBaseHeight
+field EnemyFallMaster 8F8 f32 mFollowRate
+field EnemyFallMaster 8FC f32 mFollowMaxStep
+field EnemyFallMaster 900 f32 mGravity
+field EnemyFallMaster 904 f32 mGroundHeight
+field EnemyFallMaster 90A u16 mStep
+field EnemyFallMaster 90C s32 mCenterJoint
+field EnemyFallMaster 910 Timer mStateTimer
+field EnemyFallMaster 91C Timer mFadeInTimer
+field EnemyFallMaster 928 Timer mChaseTimer
+field EnemyFallMaster 934 s32 mTargetAngle
+field EnemyFallMaster 938 StateMachine<EnemyFallMaster> mStateMachine
+field EnemyFallMaster 95C Shadow* mFallShadow
+field EnemyFallMaster 960 sead::Vector3f mFollowPosition
+field EnemyFallMaster 96C sead::Vector3f mPlayerOffset
+field EnemyFallMaster 978 EnemyFallMasterDelegate mMoveContactDelegate
+field EnemyFallMaster 988 bool mLeavesAfterReaction
+field EnemyFallMaster 989 bool mHasGroundHeight
+field SoundSourceMainSendSetter 0 SoundSourceMgr* mMgr
+field SoundSourceFxSendSetter 0 SoundSourceMgr* mMgr
+field SoundSourceMgr 74 Fader mFxSendFader
+field SoundSource 40 f32 mMainSend
+field SoundSource 44 f32 mFxSend
+field BgmMgr E8 BgmMgrDelegate mEventDelegates[4]
+field TagHolocaustChecker 320 sead::ListImpl mEnemies
+field TagHolocaustChecker 32C ActiveActorNode* mFreeNode
+field TagHolocaustChecker 330 ActiveActorNode* mNodes
+field TagHolocaustChecker 334 s32 mNodeNum
+field TagHolocaustChecker 7B8 s16 mAllowedEnemyNum
+field TagHolocaustChecker 7BC s32 mEndFrames
+field TagHolocaustChecker 7C0 bool mHasListedEnemies
+field TagHolocaustChecker 7C1 bool mSkipsBgmEnd
+field TagHolocaustChecker 7C2 bool mHasEndedBgm
+field TagCameraTrail 34A bool mIsCameraPending
+field TagCameraTrail 34B bool mIsTrail
+field TagCameraTrail 34C s32 mEndFrames
+field TagCameraTrail 350 RailMover* mRailMover
+field TagCameraTrail 354 TagCameraTrailStep mStep
+field TagCameraTrail 358 CameraFocusEvent* mEvent
+field TagCameraTrail 35C u8 mCameraParamIndex
+field TagCameraTrail 35D bool mIsMovePending
+field TagCameraTrail 35E bool mIsReleasePending
+field TagCameraTrail 35F bool mIsEventStarting
+field TagCameraTrail 360 sead::Vector3f mCameraTarget
+field TagCameraTrail 36C CameraParam mCameraParam
+field TagCameraTrail 398 CameraRequest mCameraRequest
+field TagCaveSparkle 43C sead::Matrix34f mEffectMatrix
+field TagCaveSparkle 46C bool mHasSparkled
+field TagRupeeAppear 320 sead::Vector3f mRupeePosition
+field TagRupeeAppear 32C bool mHasAppeared
+field TagSwitchPauseDelegate 4 TagSwitchPause* mOwner
+field TagSwitchPauseDelegate 8 s32 mFunction[2]
+field TagSwitchPause 430 Timer mPauseTimer
+field TagSwitchPause 43C CameraEvent* mEvent
+field TagSwitchPause 440 TagSwitchPauseDelegate mEventStartDelegate
+field TagSwitchPause 450 TagSwitchPauseDelegate mEventEndDelegate
+field TagSwitchPause 460 bool mIsEventPending
+field TagSwitchPause 461 bool mIsEventRunning
+field TagSwitchTimer 430 Timer mTimer
+field SharedWindowEntry 0 s32 mLayer
+field SharedWindowEntry 4 s32 mCreate
+field SharedWindowTable 0 s32 mNum
+field SharedWindowTable 4 SharedWindowEntry* mEntries
+field SharedWindowSlot 4 SharedWindowTable* mTable
+field FileSelectBackgroundSet 0 StageLocation* mLocations
+field FileSelectBackgroundSet 4 s32 mLocationNum
+field FileSelectBackgroundSet 8 u32 mEventFlag
+field StaffCreditMgr 1C C_006F13E0* mRecordWindow
+field StaffCreditMgr 20 C_006F314C* mRecordCount
+field AreaFixedCamera 40C bool mHasCalculated
+field AreaFixedCamera 424 s32* mActorPlacementIds
+field AreaGroundColor 410 ContactListenerDelegate mListenerDelegate
+field AreaGroundColor 420 CollisionShape* mShape
+field AreaGroundColor 424 s32 mTargetKind
+field AreaRockChecker 430 sead::BoundBox3f mBox
+field AreaRockChecker 44C s32 mMassRockId
+field AreaSwitchCheck 424 s16 mSoundKind
+field AreaSwitchCheck 426 u16 mSoundParam
+field EnemyHagureBoss B97 bool mHasLostHead
+field StaffCredit 4BC bool mIsStartRequested
+slot EnemyHagureBossJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot TagCameraTrail 34 void executeWait()
+slot TagCameraTrail 38 void executeMove()
+slot TagCameraTrail 3C void executeEnd()
+slot TagCameraTrail 40 void executeRiddleWait()
+slot AreaGroundColor_40C 0 void onContact(ContactInfo* contact)
+slot CameraLimitBox 8 void start()
+slot CameraLimitBox C void limitCamera(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition)
+slot CameraLimitBox 10 void limitLookAround(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition, sead::Vector3f* baseCameraPosition)
+slot C_006E5F34 8 void start()
+slot C_006E5F34 C void limitCamera(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition)
+slot C_006E5F34 10 void limitLookAround(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition, sead::Vector3f* baseCameraPosition)
+slot C_006E820C 8 void start()
+slot C_006E820C C void limitCamera(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition)
+slot C_006E820C 10 void limitLookAround(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition, sead::Vector3f* baseCameraPosition)
+func 002A5350 void EnemyHagureBoss::enterDosunWait()
+func 002A41AC void EnemyHagureBoss::executeDosunWait()
+func 002A38B0 void EnemyHagureBoss::enterMove()
+func 002A6C6C void EnemyHagureBoss::executeMove()
+func 002A396C void EnemyHagureBoss::enterSeek()
+func 002A6F9C void EnemyHagureBoss::executeSeek()
+func 002A3860 void EnemyHagureBoss::enterFind()
+func 002A6B9C void EnemyHagureBoss::executeFind()
+func 002A4C7C void EnemyHagureBoss::enterBackStep()
+func 002A36C8 void EnemyHagureBoss::executeBackStep()
+func 002A39B4 void EnemyHagureBoss::enterWarp()
+func 002A725C void EnemyHagureBoss::executeWarp()
+func 002A45A8 void EnemyHagureBoss::enterWarpS()
+func 002A25E4 void EnemyHagureBoss::executeWarpS()
+func 002A49BC void EnemyHagureBoss::enterAttack()
+func 002A28F0 void EnemyHagureBoss::executeAttack()
+func 002A4AAC void EnemyHagureBoss::enterAttack2()
+func 002A2AE4 void EnemyHagureBoss::executeAttack2()
+func 002A4AE8 void EnemyHagureBoss::enterAttack3()
+func 002A2C64 void EnemyHagureBoss::executeAttack3()
+func 002A4B1C void EnemyHagureBoss::enterAttack4()
+func 002A2E6C void EnemyHagureBoss::executeAttack4()
+func 002A4B74 void EnemyHagureBoss::enterAttack5()
+func 002A3238 void EnemyHagureBoss::executeAttack5()
+func 002A4C00 void EnemyHagureBoss::enterAttack6()
+func 002A33FC void EnemyHagureBoss::executeAttack6()
+func 002A452C void EnemyHagureBoss::enterBlaze()
+func 002A23B0 void EnemyHagureBoss::executeBlaze()
+func 002A5A88 void EnemyHagureBoss::enterOffShieldDemo()
+func 002A53B0 void EnemyHagureBoss::executeOffShieldDemo()
+func 002A5B08 void EnemyHagureBoss::enterSeparationDemo()
+func 002A5870 void EnemyHagureBoss::executeSeparationDemo()
+func 002A4D64 void EnemyHagureBoss::enterReaction()
+func 002A3CD0 void EnemyHagureBoss::executeReaction()
+func 002A5A78 void EnemyHagureBoss::enterReactionWait()
+func 002A4DAC void EnemyHagureBoss::executeReactionWait()
+func 002A354C void EnemyHagureBoss::enterDie()
+func 002A6768 void EnemyHagureBoss::executeDie()
+func 002A6000 void EnemyHagureBoss::startDie()
+func 002A22CC bool EnemyHagureBoss::keepInArea()
+func 002A27C4 bool EnemyHagureBoss::updateAlpha(bool isAppearing)
+func 002A363C void EnemyHagureBoss::moveForward(s32 angle)
+func 002A3D8C void EnemyHagureBoss::updateWeapons()
+func 002A4DF4 void EnemyHagureBoss::updateShield()
+func 002A405C bool EnemyHagureBoss::canBlock()
+func 002A40E8 s32 EnemyHagureBoss::getPhaseForLife()
+func 002A45FC void EnemyHagureBoss::startState(bool keepsHitCount)
+func 002A49F8 bool EnemyHagureBoss::isFacingPlayer(s32 margin, bool ignoresDistance)
+func 002A5DB4 void EnemyHagureBoss::approachPlayer(bool onlyTurns)
+func 002A6014 void EnemyHagureBoss::enableContacts()
+func 002A604C void EnemyHagureBoss::disableContacts()
+func 002A6890 void EnemyHagureBoss::updateFires()
+func 002A6B54 void EnemyHagureBoss::endAttack()
+func 002A52D8 bool EnemyHagureBoss::onSwordHit(ContactInfo* contact)
+func 002A57BC bool EnemyHagureBoss::onShieldHit(ContactInfo* contact)
+func 002A56D0 bool EnemyHagureBoss::onBodyHit(ContactInfo* contact)
+func 002A57B8 void EnemyHagureBoss::onShieldTouch(s32* actorId)
+func 002A6B90 void EnemyHagureBoss::onSwordContact(ContactInfo* contact)
+func 002A6B98 void EnemyHagureBoss::onMoveContact(ContactInfo* contact)
+func 0058A4A8 bool EnemyBase::isShadowVisible()
+func 002A8EFC void spawnHagureHead(sead::Vector3f* position, s32 angle, s32* parentId)
+func 002A752C EnemyHagureBoss::EnemyHagureBoss(ActorParam* param)
+func 002A10C0 void EnemyFallMaster::carryPlayer()
+func 002A11DC void EnemyFallMaster::startLandAttack()
+func 002A12C0 bool EnemyFallMaster::onMoveContact(ContactInfo* contact)
+func 002A1864 bool EnemyFallMaster::onLandAttackContact(ContactInfo* contact)
+func 002A19B0 EnemyFallMaster::EnemyFallMaster(ActorParam* param)
+func 004F864C void EnemyBase::forceDie(s8 dropItem)
+func 00296434 void BgmMgr::executePlayerDownResurge()
+func 00296170 void BgmMgr::endBattleRoom()
+func 004EB194 void SoundMgr::endBattleRoom()
+func 005406CC bool BgmMgr::isBattleRoomEnded()
+func 005406C4 bool SoundMgr::isBattleRoomEnded()
+func 005471B4 bool SndObjPool::isPlayingAnyWith(const sead::SafeString& text)
+func 0052EF94 bool SndObj::isNameContaining(const sead::SafeString& text)
+func 0029678C void BgmMgr::addFlag100(const sead::SafeString& name)
+func 00296784 void SoundMgr::addBgmFlag100(const sead::SafeString& name)
+func 00296A40 void BgmMgr::keepVolumeInTalk()
+func 00296A38 void SoundMgr::keepBgmVolumeInTalk()
+func 0029699C void BgmMgr::startMediumGanon2ndNextStep()
+func 002968E0 void BgmMgr::changeMediumGanon2ndEventTrack()
+func 00296844 void BgmMgr::startMediumGanon2ndEventNextStep()
+func 002973CC void BgmMgr::runEvent(BgmEvent event)
+func 002973C4 void SoundMgr::runBgmEvent(BgmEvent event)
+func 002974F0 void SoundSourceMainSendSetter::set(f32 value)
+func 002975CC void SoundSourceFxSendSetter::set(f32 value)
+func 00199F84 void SoundSource::setMainSend(f32 send)
+func 0019A248 void SoundSource::setFxSend(f32 send)
+func 004EBA2C void SoundMgr::runCommand(s32 kind, s32 param)
+func 0037A860 TagHolocaustChecker::TagHolocaustChecker(ActorParam* param)
+func 0037A4D8 void TagHolocaustChecker::checkEnemies()
+func 0037A634 void TagHolocaustChecker::listEnemies()
+func 002992E0 TagCameraTrail::TagCameraTrail(ActorParam* param)
+func 00589030 bool CameraMgr::isTrail(s32 actorId)
+func 00299574 TagCaveSparkle::TagCaveSparkle(ActorParam* param)
+func 0029ABC0 TagSwitchPause::TagSwitchPause(ActorParam* param)
+func 0029A880 void TagSwitchPause::onEventStart()
+func 0029A7F4 void TagSwitchPause::onEventEnd()
+func 0029B290 TagSwitchTimer::TagSwitchTimer(ActorParam* param)
+func 0029E208 void StaffCreditMgr::fadeIn()
+func 0029E21C void StaffCreditMgr::closeFade()
+func 0029E230 void StaffCreditMgr::showStaffCredit()
+func 0029E394 void StaffCreditMgr::startStaffCredit()
+func 0029E3A8 void StaffCreditMgr::setFadeRate(f32 rate)
+func 0029E40C void StaffCreditMgr::unload()
+func 0029E454 void StaffCreditMgr::load(s32 kind)
+func 0029E528 bool StaffCreditMgr::isFadeShown()
+func 0029E550 bool StaffCreditMgr::isFadeHidden()
+func 0029E244 static StaffCreditMgr* StaffCreditMgr::createInstance(sead::Heap* heap)
+func 0029EEB8 AreaFixedCamera::AreaFixedCamera(ActorParam* param)
+func 0029F124 AreaGroundColor::AreaGroundColor(ActorParam* param)
+func 004D468C bool MassRock::hasRockIn(sead::BoundBox3f* box)
+func 0029F49C AreaRockChecker::AreaRockChecker(ActorParam* param)
+func 0029FAB4 static ShadowLinkList* FileSelectShadowLinkList::createInstance(sead::Heap* heap)
+template 00662128 StateMachine<EnemyHagureBoss>::change(EnemyHagureBossState state)
+var 006930B8 s32 cActorId_EnemyHagureHead
+var 006930BC s32 cActorId_EnemyHagureShield
+var 0073CFC0 sead::Vector3f sEnemyHagureBossAreaMin
+var 0073CFCC sead::Vector3f sEnemyHagureBossAreaMax
+var 0073CFD8 sead::Vector3f sEnemyHagureBossShieldShadowScale
+var 0073CFE4 sead::Vector3f sEnemyHagureBossSwordShadowScale
+var 0073CFF0 sead::Vector3f sEnemyHagureBossShieldFront
+var 0073CFFC sead::Vector3f sEnemyHagureBossShieldBack
+var 0073D008 sead::Vector3f sEnemyHagureBossShieldShapeOffset
+var 0073D014 sead::Vector3f sEnemyHagureBossShieldShapeSize
+var 0073D020 sead::Vector3f sEnemyHagureBossSwordTipOffset
+var 0073D02C sead::Vector3f sEnemyHagureBossSwordBaseOffset
+var 0073D038 sead::Vector3f sEnemyHagureBossFocusOffset
+var 0073D044 sead::Vector3f sEnemyHagureBossEntryCameraOffset
+var 0073D050 sead::Vector3f sEnemyHagureBossEntryEndCameraOffset
+var 0073D05C sead::Vector3f sEnemyHagureBossOffShieldCameraOffset
+var 0073D068 sead::Vector3f sEnemyHagureBossSeparationCameraOffset
+var 0073D074 sead::Vector3f sEnemyHagureBossDieCameraOffset
+var 0073D080 sead::Vector3f sEnemyHagureBossShieldOffset
+var 0073D08C EnemyParam sEnemyHagureBossParam
+var 0070A914 s32 sEnemyHagureBossWarpTurnMinStep
+var 0070A918 s32 sEnemyHagureBossWarpTurnMaxStep
+var 0070A920 s32 sEnemyHagureBossShakeRate
+var 0070A924 s32 sEnemyHagureBossShakeStep
+var 0070A928 s32 sEnemyHagureBossArmShakeRate
+var 0070A92C s32 sEnemyHagureBossArmShakeStep
+var 0070A930 s32 sEnemyHagureBossShieldShadowAngle
+var 0070A934 s32 sEnemyHagureBossFindTurnSpeed
+var 0070A938 s32 sEnemyHagureBossFindTurnEndSpeed
+var 0070A93C s32 sEnemyHagureBossFindTurnMinStep
+var 0070A940 s32 sEnemyHagureBossEntryTurnSpeed
+var 0070A944 s32 sEnemyHagureBossEntryTurnEndSpeed
+var 0070A948 s32 sEnemyHagureBossEntryTurnMinStep
+var 0070A94C s32 sEnemyHagureBossSpinTurnMinStep
+var 0070A950 s32 sEnemyHagureBossSpinTurnMaxStep
+var 0070A954 s32 sEnemyHagureBossSpinSpeed
+var 0070A95C s32 sEnemyHagureBossAttack6TurnMaxStep
+var 0070A960 s32 sEnemyHagureBossSwayRate
+var 0070A964 s32 sEnemyHagureBossSwayStep
+var 0070A968 s32 sEnemyHagureBossSlowTurnSpeed
+var 0070A96C s32 sEnemyHagureBossTurnSpeed
+var 0070A970 s32 sEnemyHagureBossTurnAcceleration
+var 0070A974 s32 sEnemyHagureBossTurnStartMargin
+var 0070A978 s32 sEnemyHagureBossSeekTurnSpeed
+var 0070A97C s32 sEnemyHagureBossSeekViewMargin
+var 0070A980 s32 sEnemyHagureBossBackHitAngle
+var 0070A984 s32 sEnemyHagureBossFacingAngle
+var 0070A988 s32 sEnemyHagureBossAttack3Margin
+var 0070A98C s32 sEnemyHagureBossFirePitch
+var 0070A990 s32 sEnemyHagureBossDemoTurnMaxStep
+var 0073B6BC EnemyParam sEnemyFallMasterParam
+var 00696584 sead::Vector2f sEnemyFallMasterGroundCheckOffsets[4]
+var 00711E70 const char* sBgmNameKinSta
+var 00711E74 const char* sBgmNameBattleRoom
+var 00711E78 const char* sBgmNameBattleRoomFin
+var 00711E7C const char* sBgmNameBossDark
+var 00711E80 const char* sBgmNameBossMediumGanon2nd
+var 00711E84 const char* sBgmNameBossMediumGanon2ndEvent
+var 00711E88 const char* sBgmNameGameOver
+var 00711E8C const char* sBgmNameEnemyAttack
+var 00711E90 const char* sBgmNameEscape
+var 00711E94 const char* sBgmNameBardLightItemGet
+var 00711E98 const char* sBgmNameBardDarkItemGetMini
+var 006A4A88 FileSelectBackgroundSet sFileSelectBackgroundSets[6]
+var 007143BC sead::IDisposer* sStaffCreditMgrDisposer
+var 00694474 s32 sAreaGroundColorMasks[2]
+var 00709EC4 sead::IDisposer* sFileSelectShadowLinksDisposer
+local 0037A4D8 node=36,0.2.r4 nextNode=36,0.4.r5
+local 0037A730 nextNode=a,0.0.r8
+local 0037A860 offset=10,0.1.r1
+local 002964B8 volume=0,0.9.s16 depth=0,0.5.s2 phase=12,0.0.r2 sinCos=12,0.4.r0 wave=12,0.9.s0 newPitch=26,0.1.s0 pitch=2f,0.1.s17 end=3e,0.3.r6 isAttached=45,0.1.r0 stoppingOffset=5a,0.0.r5 stoppingEnd=5a,0.2.r6 stoppingBgm=68,0.2.r4 isAttached2=60,0.1.r0
+local 0029669C soundId=12,1.0.r1 isInterrupting=14,0.1.r2 prepared=18,0.2.r1 preparedEnd=6,0.3.r14 preparedSound=f,0.0.r1 preparing=21,0.2.r1 preparingEnd=21,0.3.r14 preparingSound=2a,0.0.r1
+local 0029678C list=f,0.0.F0 offset=12,0.2.r5 end=16,0.2.r6
+local 00296844 end=2,1.7.r7
+local 002968E0 end=6,0.5.r7
+local 0029699C end=2,1.7.r7
+local 00296A40 list=9,0.0.F0 bgm=f,0.1.r1 end=f,0.3.r12
+local 00296BF0 end=5,0.5.r6
+local 00296C48 faderIndex=6,0.0.r0 nodeIndex=15,0.1.r0
+local 00296D70 preparingBgm=79,0.0.r4 preparingEnd=53,0.4.r9 nextPreparing=79,0.1.r5 isStarting=5b,0.1.r0 preparedBgm=81,0.2.r4 preparedEnd=81,0.4.r9 nextPrepared=81,0.5.r5 isPreparedStarting=89,0.1.r0
+local 00297140 result=a,0.1.r0 soundId2=e,0.2.r0
+local 002972C0 end=5,0.5.r6
+local 0029733C end=8,0.3.r3 bgm=12,0.2.r1
+local 0029740C wasPlaying=0,0.1.r0
+local 002974F0 end=0,0.4.r5
+local 002975CC end=0,0.4.r5
+local 0029753C end=0,0.2.r0 source=7,0.0.r2
+local 00298C74 isAtRest=d,0.3.r0 waitsForRiddle=18,1.0.r1 isEnded=39,0.4.r0
+local 00298DA0 isTrail=5,0.3.r0
+local 00298DF8 framesLeft=c,0.1.r0
+local 00298E64 target=b48 cameraParamCopy=b3c newDistance=29,0.2.s0 newLevelDistance=30,0.2.s0
+local 002990A4 nextNode=14,0.0.r7 railAngle=b30
+local 002992E0 railMover=3d,0.2.r0
+local 00299458 newTimer=10,0.3.r1
+local 00299574 arg=b50
+local 00299940 doneFlag=d,0.3.F0
+local 0029A900 nextNode=7,0.0.r6
+local 0029AA04 nextNode=7,0.0.r6
+local 0029AB48 newTimer=10,0.3.r1
+local 0029B19C quarterFrames=0,0.3.r0
+local 0029B1EC newTimer=10,0.3.r1
+local 0029BFC8 position=b10
+local 0029C0B8 indices=b78 setIndex=0,0.1.r8 setEntry=1f,0.6.r7 left=1f,0.8.k-124 shift=3d,0.3.r0 picked=3d,0.5.r12 course=7c,0.0.r8 location=60,0.4.r1 locationStage=60,0.6.r3 pickedCourse=6a,0.0.r9 usedIndex=71,0.1.r2 random=a8,0.3.r0 newLocation=a8,0.6.r0 newCourse=b8,0.1.r2 newStage=b8,0.1.r3 freeIndex=8e,0.3.r0
+local 0029EE64 position=b10
+local 0029EEB8 offsetX=34,0.6.s2 offsetY=34,0.10.s1 offsetZ=34,0.11.s3 hasRails=17,0.5.r0 rail=23,1.1.r0 points=27,0.0.r1 point=2b,1.0.r0
+local 0029F0D8 masks=b10
+local 0029F1F0 rockActorId=0,0.1.r6 rockEntry=c,0.6.r0 rock=15,0.0.r1 rockRoom=15,0.2.r3
+local 0029F288 newTimer=10,0.3.r1
+local 0029F304 rockActorId=10,0.0.r6 rockEntry=19,0.4.r0 rock=20,0.0.r1 rockRoom=20,0.2.r2
+local 0029F49C max=b58 min=b4c
+local 004D468C rockNum=0,0.2.r4 rockPosition=12,0.0.r12 rockX=12,0.1.s0 rockY=1a,0.1.s0 rockZ=23,0.1.s0
+local 0037DC1C correction=b30 localPosition=b24 localX=0,0.11.s0 localZ=1b,0.1.s0 limitX=0,0.12.s1 limitZ=1b,0.0.s1
+local 0029FAB4 crossMgr=17,0.6.r0
+local 0029FBDC appearRate=b,1.0.s16 isTimeUp=1b,1.0.r8 fallHeight=44,0.8.s18 isBelowGround=55,1.0.r5 isGrounded=80,0.1.r0 isInLava=8e,0.4.r0 isGrounded2=9f,0.1.r0 isPlayerSafe=65,0.1.r10 heightRate=59,0.3.s21 isChaseOver=6c,0.12.r0 riseLeft=6c,0.15.s19 newTargetAngle=13f,1.0.r0 corner=f5,0.13.r5 hasHit=105,0.36.r0 toTargetX=6c,0.4.s1 toTargetZ=6c,0.8.s0 distanceRate=18a,0.1.s0 minStep=1a0,0.0.s1 newMaxStep=1ce,0.0.s0 newChaseMaxStep=1ae,0.0.s0 shadowHeight=221,0.10.s0
+local 002A04B4 shadowPosition=b28 heightLeft=3e,0.3.s0 newVelocityY=c,0.6.s0 startY=17,0.2.s0 raisedHeight=17,0.5.s0 raisedRate=25,0.2.s16
+local 002A06C4 playerMgr=4,0.1.r0
+local 002A10C0 grabMatrix=b38 playerMgr=0,0.2.r0
+local 002A12C0 mass=18,0.4.r0
+local 002A13A0 attackPosition=b98 attackSize=b8c newVelocityY=31,0.5.s0 axis=b44 capsuleStart=b6c capsuleEnd=b38
+local 002A1754 dropOffset=b18
+local 002A17C0 dropOffset=b20 canKill=0,0.3.r0
+local 002A18C8 playerMgr=0,0.9.r0
+local 002A1934 shadowPosition=b18
+local 002A19B0 args=b48 ownerId=b3c
+local 002A0714 shadowPosition=b18
+local 002A07AC waitFrames=1a,0.0.r0
+local 002A0970 shadowPosition=b18 nextState=23,1.0.r1
+local 002A0A44 grabMatrix=b48 grabPosition=b18 playerMgr=0,0.1.r4
+local 002A0AA4 shadowPosition=b20 newVelocityY=0,0.4.s0 startY=c,0.2.s0 raisedHeight=c,0.5.s0 raisedRate=1b,0.2.s16 newAlpha=25,0.1.s0
+local 002A0BE8 playerMgr=0,0.20.r6 followOffset=b30
+local 002A0DF4 playerMgr=0,0.2.r0
+local 002A0EE0 shadowPosition=b10
+local 002A22CC isNearEdge=0,0.5.r1 minX=0,0.6.s2 maxX=e,0.2.s2 minZ=18,0.2.s2 newZ=22,0.0.s2 maxZ=22,0.2.s1
+local 002A23B0 toPlayer=b28 playerAngle=0,0.18.r0 isRaised=29,0.1.r0 isLowered=5b,0.5.r0 toPlayerX=39,1.7.s0 toPlayerZ=39,1.9.s1 fireTime=72,0.2.r0
+local 002A25E4 toPlayer=b28 newAlpha=21,0.5.s1 toPlayerX=30,0.13.s0 toPlayerZ=52,0.2.s16
+local 002A27C4 newAlpha=2c,0.0.s0 raisedAlpha=8,0.1.s2 step=1a,0.4.s0
+local 002A28F0 newFlags=46,1.1.r0
+local 002A2A34 focus=b20 playerMgr=c,0.1.r0 cameraMgr=13,0.1.r0
+local 002A3D8C length=b,0.15.s4 scale=1e,0.0.s0
+local 002A41AC toPlayer=b38 weaponAlpha=0,0.8.s0 playerAngle=91,0.24.r0 risingAlpha=6d,0.2.s0 turningAlpha=87,0.2.s0
+local 002A4678 fromHit=b38 difference=b2c hitAngle=4a,0.10.r0 absDifference=4a,0.16.r0
+local 002A49F8 toPlayer=b20 difference=b14 absDifference=13,0.13.r0 toPlayerX=6,0.5.s0 toPlayerZ=6,0.7.s1
+local 002A4DF4 shadowVector=b90 rotation=b84 shadowRotation=b60 shieldBack=b3c shieldFront=b30 isSameRotation=71,1.0.r0 shadowAngle=cb,0.18.r0
+local 002A5DB4 toPlayer=b28 targetSpeed=0,0.4.s16 toPlayerX=12,0.5.s0 toPlayerZ=12,0.7.s1 isTurning=68,1.0.r0 playerAngle=50,0.6.r0
+local 002A6084 pulseKind=12,0.1.r1 isActive=30,0.1.r0 newTimer=62,0.5.r0 newShakePhase=7e,0.9.r1 shakeAngle=7e,0.12.r0 sinCos=7e,0.16.r0 newArmShakePhase=a2,0.9.r1 armShakeAngle=a2,0.12.r0 armSinCos=a2,0.16.r0 isShadowShown=10a,0.5.r0 swordAngle=114,0.9.r0 headJoint=140,0.30.r0 mouthJoint=172,0.7.r0
+local 002A6768 isOver=21,0.6.r5 explosionTime=21,0.10.F0 explosionDuration=21,0.10.F1 newFlags=2d,1.0.r1
+local 002A6890 fireOwner=e,0.0.r8 newFire=b30 isHardFireOn=2d,1.0.r0 isSoftFireOn=77,0.0.r0 hardFireName=3d,0.7.r10 softFireName=7a,0.7.r10 oldFire=94,0.0.r0
+local 002A2AE4 newFlags=53,0.1.r0
+local 002A2C64 toPlayerX=40,0.5.s0 toPlayerZ=40,0.7.s1 endToPlayerX=63,0.5.s0 endToPlayerZ=63,0.7.s1
+local 002A2E6C toPlayer=b40 absSpin=7f,0.11.r0 toPlayerX=b7,0.5.s0 toPlayerZ=b7,0.7.s1 endToPlayerX=d6,0.7.s0 endToPlayerZ=d6,0.9.s1
+local 002A3238 offset=b28 newSpeed=0,0.34.s0 swaysBack=0,0.43.r0 swayAngle=35,0.5.r0 sinCos=35,0.9.r0 isNearEdge=35,0.27.r0
+local 002A33FC toPlayer=b18 playerAngle=16,0.12.r0 newFlags=30,0.6.r0 isSwingOver=38,0.5.F0 swingsLeft=41,0.2.r0
+local 002A363C front=b20
+local 002A36C8 toPlayer=b28
+local 002A38B0 blendFrames=17,1.0.r2 anim=17,1.1.r1
+local 002A39B4 offset=b34 toTarget=b40 candidate=b50 newAlpha=0,0.24.s2 firstX=63,0.8.s1 firstZ=63,0.10.s0 farthest=87,0.14.s16 pointX=76,0.9.s0 pointZ=76,0.10.s1 newX=87,0.5.s1 newZ=87,0.7.s0 fromStartX=29,0.5.s0 fromStartZ=29,0.7.s1 quarter=36,0.3.r0 offsetAngle=36,0.12.r6 candidateX=44,0.12.s1 candidateZ=44,0.13.s0
+local 002A4B74 frames=0,0.14.r0
+local 002A4C00 extraSwings=0,0.8.r0
+local 002A4C7C fromPlayer=b20 blendFrames=2c,1.0.r2 anim=2c,1.1.r1
+local 002A52D8 isHit=0,0.4.r0
+local 002A53B0 param=b328 wristMatrix=b60 toPlayer=b30 fromCameraX=34,0.7.s0 fromCameraZ=34,0.9.s1
+local 002A5870 toPlayer=b28 parentId=b1c fromCameraX=42,0.7.s0 fromCameraZ=42,0.9.s1

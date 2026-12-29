@@ -1,0 +1,31 @@
+func 0014EC00 void Actor::dropItem(sead::Vector3f* position, s32 a2, s32 table)
+func 00288224 void createMagicBottle(sead::Vector3f* position, s32 a2, s16 room)
+func 003167D4 void createEnemyShot(sead::Vector3f* position, s32 angle, s32* parentId, EnemyShotKind kind, s32 angleX)
+func 004E74E8 static void ObjFairy::spawn(sead::Vector3f* position, s32* angle, ObjFairyKind kind, s16 room)
+func 00467DC4 void DungeonMap::updateFloorIcons()
+func 004CBB0C static void EnemyBee::spawn(sead::Vector3f* position, s16 kind, s32 isGolden, s16 hasShadowLinkBadge)
+field EnemyLeever 8E0 EnemyLeeverSandDiver mSandDiver
+field EnemyDeviland 8E0 EnemyDevilandSandDiver mSandDiver
+field EnemyGueldMan 8E0 EnemyGueldManSandDiver mSandDiver
+field EnemyHockBock 8E0 EnemyHockBockSandDiver mSandDiver
+func 002FF4C0 void ModelTexture::clear(bool isByCpu)
+func 002FF5D0 void ModelTexture::draw(CommandWriter* writer)
+slot LayoutWidget 38 void init(const sead::SafeString& name, LayoutTextSearcher* textSearcher)
+slot MassYukaByun 6C sead::SafeString getMaterialAnimName()
+slot MassYukaPera 6C sead::SafeString getMaterialAnimName()
+func 00549C3C sead::SafeString MassYukaByun::getMaterialAnimName()
+func 00549E80 sead::SafeString MassYukaPera::getMaterialAnimName()
+field S_00215874 8E0 EnemyLeeverSandDiver unk8E0
+field S_00215E7C 8E0 EnemyLeeverSandDiver unk8E0
+field S_003C2668 8E0 EnemyLeeverSandDiver unk8E0
+field S_003C2698 8E0 EnemyLeeverSandDiver unk8E0
+field S_00716270_C 180 sead::ExpHeap unk180
+func 0051E964 s32 C_006F8080::sf00()
+field ArchiveResource E4 sead::ArchiveFileDevice mFileDevice
+field S_0058E5A8 D4 sead::ArchiveFileDevice unkD4
+field LayoutArchiveMgr 54 LoadedLayoutAccessor mLoadedAccessor
+func 003CE480 bool nn::pl::readGameCoinFile(nn::fs::IStream* file, nn::pl::GameCoinData* data)
+func 003CE5EC void nn::pl::writeGameCoinFile(nn::fs::IStream* file, nn::pl::GameCoinData* data)
+field DefaultShaderMgr 37C88 u8 mIsUsedInPass[18]
+note DefaultShaderMgr.mIsUsedInPass Six passes for each of the three lists.
+slot sead::GraphicsCtr 0C void setViewportImpl(f32 x, f32 y, f32 width, f32 height)

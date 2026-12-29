@@ -1,0 +1,460 @@
+class 006E4B68 BossEvent
+class 006E71DC EnemySandBossEvent
+class 006D35E4 EnemySandBoss
+class 006E35E0 EnemySandBossChild
+class 006F47AC EnemySandBossDelegate
+class 006D36DC EnemyTektight
+class 006F47B8 EnemyTektightDelegate
+class 006E812C EnemyTektightJointCallback
+class 006D37C4 EnemyTogegoma
+class 006F47C4 EnemyTogegomaDelegate
+class 006F7C5C EnemyTogegomaTouchDelegate
+class 006D36CC EnemySubModel
+class 006D7124 EnemyJointModel
+class 006D387C EnemyWirtBody
+same S_C_006D35E4_A00 Rail
+same S_C_006D35E4_A04 Rail
+same S_00220F08 EnemySandBoss
+same S_0021ED2C EnemySandBoss
+same S_0021FD20 EnemySandBoss
+same S_0021FD20_ ContactInfo
+same S_002239F8 ActorParam
+same S_002226D8 EnemySubModel
+same S_00224068 EnemyTogegoma
+same S_0022489C EnemyTogegoma
+same S_00225014 EnemyTogegoma
+same S_00227020 ContactInfo
+same S_002252F8 EnemyTogegoma
+same S_00225324 EnemyTogegoma
+same S_00225D18 EnemyTogegoma
+same S_00225DF4 EnemyTogegoma
+same S_0022699C EnemyTogegoma
+same S_002269A8 EnemyTogegoma
+same S_00226A6C EnemyTogegoma
+same S_00227310 EnemyTogegoma
+same S_0022731C EnemyTogegoma
+same S_00227590 EnemyTogegoma
+same S_0022787C EnemyTogegoma
+same S_00228238 EnemyTogegoma
+same S_00228238_ ContactInfo
+same S_00228AE4 EnemyTogegoma
+same S_00228B50 EnemyTogegoma
+same S_00228BBC EnemyTogegoma
+same S_00228CDC EnemyTogegoma
+same S_00228D18 ActorParam
+same S_00224BA4 EnemyTogegoma
+same S_00224BD8 EnemyTogegoma
+same S_00224BE4 EnemyTogegoma
+same S_00224BF0 EnemyTogegoma
+same S_00224C80 EnemyTogegoma
+same S_00224CC8 EnemyTogegoma
+same S_00224D08 EnemyTogegoma
+same S_00224D48 EnemyTogegoma
+same S_003583A0 EnemySandBossChild
+enum Actor/Boss/BossEventStep s32 { cBossEventStep_None = 0, cBossEventStep_Requested = 1, cBossEventStep_Running = 2, cBossEventStep_EndRequested = 3, cBossEventStep_Ending = 4, cBossEventStep_Done = 5 }
+enum Actor/Boss/BossDieStep s32 { cBossDieStep_None = 0, cBossDieStep_Requested = 1, cBossDieStep_LastDamage = 2, cBossDieStep_StartCamera = 3, cBossDieStep_Explosion = 4, cBossDieStep_Ending = 5, cBossDieStep_Done = 6 }
+enum Actor/Boss/SandBossPhase u8 { cSandBossPhase_Dive = 0, cSandBossPhase_CreateChild = 1, cSandBossPhase_Beam = 2 }
+enum Actor/Enemy/TektightTarget u8 { cTektightTarget_Player = 0, cTektightTarget_Home = 1, cTektightTarget_Wander = 2, cTektightTarget_FirePillar = 3 }
+enum Actor/Boss/EnemyTogegomaState s32 { cEnemyTogegomaState_Wait = 0, cEnemyTogegomaState_OpeningPre = 1, cEnemyTogegomaState_OpeningMain = 2, cEnemyTogegomaState_OpeningEnd = 3, cEnemyTogegomaState_Ready = 4, cEnemyTogegomaState_Move = 5, cEnemyTogegomaState_Tornado = 6, cEnemyTogegomaState_Stun = 7, cEnemyTogegomaState_Spin = 8, cEnemyTogegomaState_Ride = 9, cEnemyTogegomaState_JumpSt = 10, cEnemyTogegomaState_JumpEd = 11, cEnemyTogegomaState_Damage = 12, cEnemyTogegomaState_Freeze = 13, cEnemyTogegomaState_Knockdown = 14, cEnemyTogegomaState_Transform = 15, cEnemyTogegomaState_Transformdown = 16, cEnemyTogegomaState_Die = 17 }
+enum Actor/Boss/TogegomaPhase u8 { cTogegomaPhase_OneDisk = 0, cTogegomaPhase_ThreeDisks = 1, cTogegomaPhase_FiveDisks = 2 }
+file C_006D35E4 Actor/Boss/EnemySandBoss
+file F_0021F064 Actor/Boss/EnemySandBossStates1
+file F_0021F778 Actor/Boss/EnemySandBossStates2
+file C_006D36DC Actor/Enemy/EnemyTektight
+file C_006D7124 Actor/Enemy/EnemyJointModel
+file F_002228D0 Actor/Enemy/EnemyJointModelAnim
+file C_006D36CC Actor/Enemy/EnemySubModel
+file F_002226D8 Actor/Enemy/EnemySubModelHide
+file F_002299CC Actor/Boss/EnemyWirtBodyRound
+file C_006D37C4 Actor/Boss/EnemyTogegoma
+file F_00224BA4 Actor/Boss/EnemyTogegomaStates
+note BossEvent The event scenes of a boss: its entry, a change in the middle of the fight and its explosion when it dies.
+note 0036BFD0 Turns off the menus and the music until endEntry.
+note 0036BA20 The player takes the stance for fights and the boss's music starts.
+note EnemySandBoss Moves under the sand along the points of a rail and comes up near the player; from its second phase on it creates children, in the last one it shoots a beam.
+note EnemySandBoss.mRoundStartLife Its life when it last went under the sand: it can't lose more than 120 before it goes under again.
+note EnemySandBoss.mHurtTimer Runs from the first damage of a round on; when it is over, no more damage counts and it goes under.
+note EnemySandBoss.mRestoresLife It would have died while going under, and gets a little life back once it is there.
+note EnemySandBoss.mRoamRail Its way before flag 1 is on, when the fight hasn't begun.
+note 0021FD20 The beam ends a second after it has hit something else than its children.
+note 002201E4 A random point other than the present one and, in the fight, other than the one nearest to the player.
+note 0021ED2C Only a hit during the beam stuns it.
+note EnemyTektight A Tektite: jumps and walks at the player, or to the pillar of a Fire Rod if one is near.
+note EnemyTektight.mRepeatNum While it waits, how often the animation runs; then how many jumps are left before it walks.
+note EnemySubModel A further model of an enemy with animations of its own, such as a weapon, a shield or a mask.
+note EnemyJointModel A further model of an enemy that follows one of its joints.
+note EnemyTektightJointCallback Turns the eye toward the player.
+note EnemyTogegoma A spinning top whose eye is its weak point. When it has lost its life it lifts itself onto three disks, then onto five, that have to be knocked out from under it one by one.
+note 00224FB8 How far a disk turns this frame while the top gets ready: back for 50 frames, then at full speed, and the lower the disk, the later.
+note 00228238 Turns a wall that was hit into the direction the top bounces off to.
+note 002275F4 Fits the shapes to the number of disks below the top one.
+note 0022489C An arrow is used up and an icicle breaks on the eye.
+note EnemyTogegoma.mLowerDiskNum How many disks are left below the top one.
+note EnemyTogegoma.mDiskDamage At 20 the lowest disk flies out.
+note EnemyTogegoma.mSwaySize In degrees.
+note EnemyTogegoma.mRideFrames How long the player has been standing on it.
+note EnemyTogegoma.mKeepsArrows If not set, arrows vanish when they hit the disks.
+note EnemyTogegoma.mTopAttack Hurts the player on top of it while it jumps or shakes them off.
+field BossEvent 4 Actor* mOwner
+field BossEvent 8 EnemyBase* mEnemy
+field BossEvent C CameraEvent* mCameraEvent
+field BossEvent 10 WaitEvent* mWaitEvent
+field BossEvent 14 s32 mEventCameraParam
+field BossEvent 18 s32 mDieCameraParam
+field BossEvent 1C s32 mCameraParam
+field BossEvent 20 s32 mStartFrames
+field BossEvent 24 s32 mEndFrames
+field BossEvent C4 Timer mExplosionTimer
+field BossEvent D0 Timer mDieEndTimer
+field BossEvent DC Timer mCameraEndTimer
+field BossEvent EC BossDieStep mDieStep
+field BossEvent F0 BossEventStep mStep
+field BossEvent F8 bool mStopsEffects
+field EnemySandBossEvent 100 s32 mDieFunction[2]
+field EnemySandBossDelegate 4 EnemySandBoss* mOwner
+field EnemySandBossDelegate 8 s32 mFunction[2]
+field EnemyTektightDelegate 4 EnemyTektight* mOwner
+field EnemyTektightDelegate 8 s32 mFunction[2]
+field EnemyTogegomaDelegate 4 EnemyTogegoma* mOwner
+field EnemyTogegomaDelegate 8 s32 mFunction[2]
+field EnemyTogegomaTouchDelegate 4 EnemyTogegoma* mOwner
+field EnemyTogegomaTouchDelegate 8 s32 mFunction[2]
+field EnemyTektightJointCallback 4 EnemyTektight* mOwner
+field EnemyTektightJointCallback 8 s32 mJoint
+field EnemyTektightJointCallback C s32 mAngle
+field EnemySandBoss 8BC ActorHeap mAnimHeap
+field EnemySandBoss 8E4 SandBossPhase mPhase
+field EnemySandBoss 9F0 CollisionShape* mBeamShape
+field EnemySandBoss 9F4 Collider* mBeamAttack
+field EnemySandBoss 9F8 CollisionShape* mWallShape
+field EnemySandBoss 9FC CollisionBody* mWallBody
+field EnemySandBoss A00 Rail* mFightRail
+field EnemySandBoss A04 Rail* mRoamRail
+field EnemySandBoss A08 s32 mFightPointNum
+field EnemySandBoss A0C s32 mPoint
+field EnemySandBoss A10 s32 mNextPoint
+field EnemySandBoss A14 sead::Vector3f mTargetPosition
+field EnemySandBoss A20 sead::Vector3f mMoveDirection
+field EnemySandBoss A38 s32 mRotorJoint
+field EnemySandBoss A3C sead::Vector3f mRotorPosition
+field EnemySandBoss A48 s32 mBeamPitch
+field EnemySandBoss A4C f32 mBeamLength
+field EnemySandBoss A50 HitAttr* mBeamHitAttr
+field EnemySandBoss A54 f32 mUpperHeight
+field EnemySandBoss A58 f32 mLowerHeight
+field EnemySandBoss A5C sead::Vector3f mCameraTarget
+field EnemySandBoss A68 Timer mStateTimer
+field EnemySandBoss A74 Timer mHurtTimer
+field EnemySandBoss A80 Timer mBeamTimer
+field EnemySandBoss A8C sead::BoundBox3f mChildArea
+field EnemySandBoss AA4 sead::Vector3f mStartBodyOffset
+field EnemySandBoss AB0 s32 mRoundStartLife
+field EnemySandBoss AB4 s32 mCreatedChildNum
+field EnemySandBoss AB8 s32 mHandJoint
+field EnemySandBoss ABC EnemySandBossDelegate mBeamDelegate
+field EnemySandBoss ACC EnemySandBossDelegate mHurtDelegate
+field EnemySandBoss ADC EnemySandBossDelegate mCollideDelegate
+field EnemySandBoss AEC EnemySandBossDelegate mFilterDelegate
+field EnemySandBoss AFC bool mIsHurt
+field EnemySandBoss AFD bool mHasEndedRoaming
+field EnemySandBoss AFE bool mRestoresLife
+field EnemySandBoss AFF bool mChangesPhase
+field EnemySandBoss B00 bool mThrowsRight
+field EnemySandBoss B01 bool mTurnsBeamBack
+field EnemySandBoss B02 bool mDivesAfterReaction
+field EnemyTektight 8E0 EnemyTektightJointCallback mJointCallback
+field EnemyTektight 8F0 sead::Vector3f mTargetPosition
+field EnemyTektight 8FC TektightTarget mTarget
+field EnemyTektight 900 EnemyTektightDelegate mCollideDelegate
+field EnemyTektight 910 sead::Vector3f mWallNormalSum
+field EnemyTektight 91C s32 mJumpStep
+field EnemyTektight 920 s32 mRepeatNum
+field EnemyTektight 924 f32 mWalkSpeed
+field EnemyTektight 928 sead::Vector3f mMoveVelocity
+field EnemyTektight 934 s32 mEyeAngle
+field EnemyTektight 938 Actor* mFirePillar
+field EnemySubModel 14 ModelResource* mModelResource
+field EnemySubModel 25 bool mIsShown
+field EnemyTogegoma 40C xlink::HandleELink mStunEffect
+field EnemyTogegoma 414 EnemyTogegomaDelegate mCoreHitDelegate
+field EnemyTogegoma 424 EnemyTogegomaDelegate mBodyHitDelegate
+field EnemyTogegoma 434 HitInfo* mHit
+field EnemyTogegoma 438 EnemyTogegomaTouchDelegate mTouchDelegate
+field EnemyTogegoma 448 EnemyTogegomaDelegate mCollideDelegate
+field EnemyTogegoma 458 EnemyTogegomaDelegate mAttackDelegate
+field EnemyTogegoma 594 ActorModel* mModel
+field EnemyTogegoma 598 CollisionShape* mBodyShape
+field EnemyTogegoma 59C Collider mBodyAttack
+field EnemyTogegoma 600 f32 mBodyHalfHeight
+field EnemyTogegoma 604 CollisionBody* mRideBody
+field EnemyTogegoma 608 CollisionShape* mCoreShape
+field EnemyTogegoma 60C CollisionShape* mCoreWallShape
+field EnemyTogegoma 610 CollisionBody* mCoreWallBody
+field EnemyTogegoma 614 CollisionShape* mMoveWallShape
+field EnemyTogegoma 618 CollisionBody* mMoveWallBody
+field EnemyTogegoma 61C f32 mCoreHeight
+field EnemyTogegoma 620 CollisionShape* mTopShape
+field EnemyTogegoma 624 Collider mTopAttack
+field EnemyTogegoma 688 HitAttr* mTopHitAttr
+field EnemyTogegoma 68C Animator* mAnimator
+field EnemyTogegoma 690 Animator* mEyeAnimator
+field EnemyTogegoma 694 Animator* mMaterialAnimator
+field EnemyTogegoma 698 Shadow* mShadow
+field EnemyTogegoma 69C ActorModel* mShadowModel
+field EnemyTogegoma 6A0 f32 mShadowScale
+field EnemyTogegoma 6A4 s32 mMoveAngle
+field EnemyTogegoma 6A8 s32 mReflectAngle
+field EnemyTogegoma 6AC s32 mEyeAngle
+field EnemyTogegoma 6B0 s32 mDown01Angle
+field EnemyTogegoma 6B4 s32 mBody01Angle
+field EnemyTogegoma 6B8 s32 mDown02Angle
+field EnemyTogegoma 6BC s32 mBody02Angle
+field EnemyTogegoma 6C0 s32 mBody03Angle
+field EnemyTogegoma 6C4 s32 mBody04Angle
+field EnemyTogegoma 6C8 s32 mSwayAngle
+field EnemyTogegoma 6CC f32 mSwaySpeedRate
+field EnemyTogegoma 6D0 s32 mKnockAngle
+field EnemyTogegoma 6D4 s32 mLife
+field EnemyTogegoma 6D8 s32 mEyeJoint
+field EnemyTogegoma 6DC s32 mDown01Joint
+field EnemyTogegoma 6E0 s32 mBody01Joint
+field EnemyTogegoma 6E4 s32 mDown02Joint
+field EnemyTogegoma 6E8 s32 mBody02Joint
+field EnemyTogegoma 6EC s32 mBody03Joint
+field EnemyTogegoma 6F0 s32 mBody04Joint
+field EnemyTogegoma 6F4 EnemyTogegomaState mNextState
+field EnemyTogegoma 6F8 f32 mSwaySize
+field EnemyTogegoma 6FC f32 mMaxSpeed
+field EnemyTogegoma 700 f32 mSpeed
+field EnemyTogegoma 704 sead::Vector3f mCameraTarget
+field EnemyTogegoma 710 sead::Vector3f mJumpTarget
+field EnemyTogegoma 71C Timer mFreezeTimer
+field EnemyTogegoma 728 s32 mShakeAngle
+field EnemyTogegoma 72C f32 mShakeRate
+field EnemyTogegoma 730 sead::Vector3f mShakeOffset
+field EnemyTogegoma 73C u8 mLowerDiskNum
+field EnemyTogegoma 73D TogegomaPhase mPhase
+field EnemyTogegoma 73E u16 mRideFrames
+field EnemyTogegoma 740 u16 mDiskDamage
+field EnemyTogegoma 742 u16 mShakeDelay
+field EnemyTogegoma 744 u8 mKnockTimer
+field EnemyTogegoma 745 u8 mPlayerHitCooldown
+field EnemyTogegoma 746 u8 mBounceTimer
+field EnemyTogegoma 747 u8 mHitCooldown
+field EnemyTogegoma 748 u8 mPotionDamage
+field EnemyTogegoma 749 bool mIsReflecting
+field EnemyTogegoma 74A bool mIsRidden
+field EnemyTogegoma 74B bool mIsBright
+field EnemyTogegoma 74C bool mIsEyeShut
+field EnemyTogegoma 74D bool mIsEyeOpening
+field EnemyTogegoma 74E bool mIsSwaying
+field EnemyTogegoma 74F bool mSpinsSlowly
+field EnemyTogegoma 750 bool mWasBodyHit
+field EnemyTogegoma 751 bool mKeepsArrows
+field EnemyTogegoma 752 bool mIsHitByDalian
+field EnemyTogegoma 753 bool mPlaysMaterialAnim
+field EnemyTogegoma 754 bool mHasMoveWall
+field ShadowVolume A8 ActorModel* mModel
+slot EnemySandBossDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyTektightDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyTogegomaDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyTogegomaTouchDelegate 00 void invoke(s32* actorId)
+slot EnemyTektightJointCallback 00 s32 updateJoint(s32 a1, s32 joint)
+slot EnemySandBossEvent 08 void onDie()
+func 0036C42C void BossEvent::startDie()
+func 0036C45C bool BossEvent::updateDie()
+func 0036BFD0 void BossEvent::startEntry(s32 startFrames, s32 endFrames)
+func 0036BE48 bool BossEvent::updateEntry()
+func 0036B708 void BossEvent::endEntry()
+func 0036C09C void BossEvent::shakeCamera(s32 kind)
+func 0036BA20 static void BossEvent::startFight()
+func 0022141C EnemySandBoss::EnemySandBoss(ActorParam* param)
+func 0021F564 void EnemySandBoss::updateAngle()
+func 00220964 void EnemySandBoss::updateBeam()
+func 00220AE0 void EnemySandBoss::updateHittable(s32 state)
+func 00220BD0 void EnemySandBoss::updateKnockBackAnim(s32 state)
+func 002201E4 s32 EnemySandBoss::chooseNextPoint(bool isFighting)
+func 00220F08 void EnemySandBoss::startDie()
+func 0021ED2C bool EnemySandBoss::onHit(ContactInfo* contact)
+func 0021FD20 bool EnemySandBoss::onBeamHit(ContactInfo* contact)
+func 0021F20C bool EnemySandBoss::filterHit(ContactInfo* contact)
+func 00220F1C bool EnemySandBoss::onCollide(ContactInfo* contact)
+func 00604A5C void createEnemySandBoss(ActorParam* param)
+func 0058AC5C s32 EnemyBase::getAnimLoopNum()
+func 0058A870 s32 EnemyBase::getAnimBlend(s32 blendFrames)
+func 002239F8 EnemyTektight::EnemyTektight(ActorParam* param)
+func 002231FC void EnemyTektight::findFirePillar()
+func 00223394 bool EnemyTektight::onCollide(ContactInfo* contact)
+func 00604A88 void createEnemyTektight(ActorParam* param)
+func 002226D8 void EnemySubModel::hide()
+func 002228F8 void EnemySubModel::createModel(s32 resourceIndex, s32 modelIndex, s32 animNum, f32 alpha, s32 materialAnimNum, u8 partFlags)
+func 00222B44 EnemySubModel::EnemySubModel(EnemyBase* owner, s32 resourceIndex, const sead::SafeString& modelName, f32 alpha, s32 animNum, s32 materialAnimNum, u8 partFlags, bool followsOwnerScale)
+func 0026186C EnemyJointModel::EnemyJointModel(EnemyBase* owner, const sead::SafeString& jointName, s32 resourceIndex, const sead::SafeString& modelName, sead::SafeString* animNames, s32 animNum, sead::SafeString* materialAnimNames, s32 materialAnimNum, u8 partFlags)
+func 00261A8C EnemyJointModel::EnemyJointModel(EnemyBase* owner, const sead::SafeString& jointName, s32 resourceIndex, s32 modelIndex, sead::SafeString* animNames, s32 animNum, sead::SafeString* materialAnimNames, s32 materialAnimNum, u8 partFlags)
+func 002299CC bool EnemyWirtBody::onHit(ContactInfo* contact)
+func 002299D0 void EnemyWirtBody::executeRound()
+func 00228D18 EnemyTogegoma::EnemyTogegoma(ActorParam* param)
+func 00604AB4 void createEnemyTogegoma(ActorParam* param)
+func 00224D48 void EnemyTogegoma::enterWait()
+func 00228CDC void EnemyTogegoma::executeWait()
+func 0022731C void EnemyTogegoma::enterOpeningPre()
+func 00225DF4 void EnemyTogegoma::executeOpeningPre()
+func 00227590 void EnemyTogegoma::enterOpeningMain()
+func 00226A6C void EnemyTogegoma::executeOpeningMain()
+func 00227310 void EnemyTogegoma::enterOpeningEnd()
+func 00225D18 void EnemyTogegoma::executeOpeningEnd()
+func 00225324 void EnemyTogegoma::enterReady()
+func 00224068 void EnemyTogegoma::executeReady()
+func 002252F8 void EnemyTogegoma::exitReady(s32 next)
+func 00224BF0 void EnemyTogegoma::enterMove()
+func 002287E4 void EnemyTogegoma::executeMove()
+func 00224BA4 void EnemyTogegoma::exitMove(s32 next)
+func 002269A8 void EnemyTogegoma::enterTornado()
+func 002246EC void EnemyTogegoma::executeTornado()
+func 0022699C void EnemyTogegoma::exitTornado(s32 next)
+func 00224D08 void EnemyTogegoma::enterStun()
+func 00228BBC void EnemyTogegoma::executeStun()
+func 00224BE4 void EnemyTogegoma::exitStun(s32 next)
+func 00224CC8 void EnemyTogegoma::enterSpin()
+func 00228B50 void EnemyTogegoma::executeSpin()
+func 00224C80 void EnemyTogegoma::enterRide()
+func 00228AE4 void EnemyTogegoma::executeRide()
+func 00224BD8 void EnemyTogegoma::exitRide(s32 next)
+func 00225BAC void EnemyTogegoma::enterJumpSt()
+func 0022454C void EnemyTogegoma::executeJumpSt()
+func 00225B74 void EnemyTogegoma::enterJumpEd()
+func 002244C4 void EnemyTogegoma::executeJumpEd()
+func 00225818 void EnemyTogegoma::enterDamage()
+func 00224184 void EnemyTogegoma::executeDamage()
+func 00225A6C void EnemyTogegoma::enterFreeze()
+func 00225784 void EnemyTogegoma::exitFreeze(s32 next)
+func 002270E4 void EnemyTogegoma::enterKnockdown()
+func 00225380 void EnemyTogegoma::executeKnockdown()
+func 0022713C void EnemyTogegoma::enterTransform()
+func 002254CC void EnemyTogegoma::executeTransform()
+func 002276F4 void EnemyTogegoma::enterTransformdown()
+func 0022721C void EnemyTogegoma::executeTransformdown()
+func 0022469C void EnemyTogegoma::enterDie()
+func 00228098 void EnemyTogegoma::executeDie()
+func 0022787C void EnemyTogegoma::startDie()
+func 0022489C bool EnemyTogegoma::onCoreHit(ContactInfo* contact)
+func 00225014 bool EnemyTogegoma::onBodyHit(ContactInfo* contact)
+func 00228238 bool EnemyTogegoma::onContact(ContactInfo* contact)
+func 00227020 bool EnemyTogegoma::onAttackHit(ContactInfo* contact)
+func 00223FD0 bool EnemyTogegoma::damageDisk(s32 damage)
+func 002247BC void EnemyTogegoma::createShadowModel()
+func 002249B0 void EnemyTogegoma::updateEye()
+func 00224D78 void EnemyTogegoma::updateShadow()
+func 00224FB8 s32 EnemyTogegoma::getReadySpin(s32 delay, f32 speed)
+func 002251F4 void EnemyTogegoma::findJoints()
+func 002255D0 void EnemyTogegoma::setDiskMatrix(s32 angle, s32 joint, bool isBottom, f32 offsetX, f32 offsetZ)
+func 00225E24 void EnemyTogegoma::createAnimators()
+func 00225FDC void EnemyTogegoma::createCollision()
+func 0022671C bool EnemyTogegoma::checkCoreHit()
+func 00226880 bool EnemyTogegoma::takePotion()
+func 00226BBC void EnemyTogegoma::updateAnims()
+func 00226D70 void EnemyTogegoma::checkBodyHit()
+func 00227374 void EnemyTogegoma::updateShapes()
+func 00227500 void EnemyTogegoma::setBright(bool isBright)
+func 002275F4 void EnemyTogegoma::updateHeight()
+func 00227870 void EnemyTogegoma::takeDalian()
+func 00227894 void EnemyTogegoma::updateModelMatrix()
+func 00227CA4 void EnemyTogegoma::updateHits()
+func 00227EB0 void EnemyTogegoma::setDiskMatrices(f32 offsetX, f32 offsetZ)
+func 0022816C void EnemyTogegoma::moveForward()
+func 002283D4 void EnemyTogegoma::updateDisks()
+func 002B1740 void Actor::playDamageEffects(HitInfo* hit, sead::Vector3f* position)
+func 002B1760 void playDamageEffects(sead::Vector3f* position, Actor* actor, HitInfo* hit)
+func 004F9874 s32 playReflectSound(s32 attackKind, Actor* actor, s32 isThrown)
+func 00224304 void EnemyTogegoma::executeFreeze(f32 a1, f32 progress)
+func 003583A0 void EnemySandBossChild::startDie()
+func 003581DC void createEnemySandBossChild(sead::Vector3f* position, s32* angle, s32 parentId)
+func 004FA13C F3 getHitDirection(sead::Vector3f* position, HitInfo* hit)
+func 00248344 void ObjFirePillar::startFadeout()
+func 00387FEC void ShadowVolume::setModel(ActorModel* model)
+func 004FBF4C f32 getHitEffectHeight()
+template 0065E4DC StateMachine<EnemySandBoss>::changeTo(s32 state)
+template 0065E774 StateMachine<EnemyTogegoma>::change(EnemyTogegomaState state)
+var 007467F0 EnemyParam sEnemySandBossParam
+var 0070AF7C s32 sSandBossBeamTurnSpeed
+var 0074CDA4 EnemyParam sEnemyTektightParam
+var 0070B4E4 s32 sTektightEyeAngleMax
+var 0070B4E8 s32 sTektightEyeTurnSpeed
+var 0074D368 sead::Vector3f sTogegomaShadowScale
+var 0074D374 sead::Vector3f sTogegomaOpeningCameraOffset
+var 0074D380 sead::Vector3f sTogegomaTransformCameraOffset1
+var 0074D38C sead::Vector3f sTogegomaTransformCameraOffset2
+var 0074D398 sead::Vector3f sTogegomaDieCameraOffset
+var 0069AE14 f32 sTogegomaBounceScales[11]
+local 0021EE2C progress=19,1.0.s0 remainingFrames=28,0.3.r0 hasAnimEnded=a,0.1.r0
+local 0021EF14 animSpeed=0,0.1.s0 remainingFrames=0,0.6.r0
+local 0021EF8C focus=b18
+local 0021F564 toPlayer=b20 targetAngle=20,0.8.r0 time=3a,0.1.F0 angleToPlayer=65,0.8.r0 distanceRate=3e,0.14.s0 speedRate=53,0.0.s0 turn=58,0.6.r0
+local 00220964 matrix=b48 direction=b64 offset=b58 beamStart=b80 beamEnd=b70 remainingFrames=1e,1.0.r0 capsule=1f,0.44.r0
+local 00220AE0 newFlags=19,0.0.r1 progress=d,1.0.s0
+local 00220F20 newFlags=ad,0.1.r0
+local 002212B8 rotorMatrix=0,0.5.r1
+local 0022141C isErased=2b,0.118.r0 rotorJoint=149,0.29.r0 lastHeap=c9,1.0.r11 rotorMatrix=149,0.35.r0 fightRailIndex=e3,0.20.r5 roamRailIndex=10f,0.0.r5 mapRails=101,0.1.r0 mapRails2=118,0.1.r0 rail=105,1.1.r0 rail2=12f,1.1.r0 beamDelegate=180,0.3.r1 room=180,0.7.k-112 upperHeight=1a7,0.11.s1 beamShape=149,0.44.r0
+local 0021F088 entry=0,0.33.r4 child=3f,0.0.r0
+local 0021F358 toPlayer=b28 distanceRate=27,0.14.s0 waitFrames=3c,0.0.s0 duration=41,0.1.r0
+local 0021F88C progress=25,1.0.s0 remainingFrames=34,0.3.r0 hasAnimEnded=15,0.1.r0
+local 0021F9A8 remainingFrames=14,0.4.r0
+local 0021FAE8 diffX=0,0.6.s0 diffZ=0,0.8.s1
+local 0021FB9C handPosition=b1c childAngle=b20 randomAngle=d,0.17.r0 angle=d,0.20.r1 throwsRight=24,0.3.r0 handMatrix=d,0.5.r0 childNum=3a,0.1.r0
+local 0021FD20 isHit=e,1.0.r0
+local 0021FDFC centerY=0,0.10.s0 duration=1f,0.6.r0 wallPosition=0,0.12.r0
+local 00220104 target=b18 nextPoint=0,0.7.r0 point=1c,0.0.r0
+local 002201E4 nextPoint=0,0.2.r10 tries=0,0.3.r11 nearestPoint=13,0.1.r9 nearestDistanceSq=1c,0.13.s16 distanceSq=41,0.11.s0 toPlayer=b44 roamEnd=61,0.0.r4 fightEnd=30,1.0.r0
+local 0022041C remainingFrames=16,0.4.r0
+local 002204B8 diffX=d,0.10.s0 diffZ=d,0.12.s1
+local 0022066C duration=0,0.15.r0
+local 00220780 duration=16,0.6.r0
+local 00220848 duration=0,0.11.r0
+local 002208B4 target=b18
+local 00222718 request=b70
+local 002227F4 request=b70
+local 0026186C animName=3e,0.1.r2 materialAnimName=5d,0.1.r2
+local 00261A8C animName=33,0.1.r2 materialAnimName=52,0.1.r2
+local 002228F8 ownerModel=49,0.1.r1 animator=1e,0.2.r7 materialAnimator=32,0.2.r7
+local 00222CDC toHomeX=1b,0.4.s1 toHomeZ=1b,0.6.s0
+local 00222F44 toTarget=b28 toHomeX=19,0.4.s0 toHomeZ=19,0.6.s1
+local 002231FC nearestDistance=0,0.5.s16 distance=2c,0.9.s17 diffX=2c,0.4.s1 diffZ=2c,0.6.s0 entry=0,0.10.r4 actor=13,0.1.r5
+local 002233FC targetEyeAngle=87,0.0.r1 eyeAngle=6e,0.6.r4 fallSpeed=32,0.4.s0 absoluteAngle=6e,0.9.r0 limit=6e,0.11.r0
+local 00223648 toTarget=b38 wallSpeed=52,0.7.s0 repeatNum=16,0.1.r1 speedX=26,0.20.s0 speedZ=26,0.25.s1
+local 00223970 newSpeed=0,0.6.s0 animSpeed=0,0.4.s2
+local 002239F8 eyeJoint=30,0.32.r0 strength=60,0.1.r0 minHeightDiff=15e,1.0.s0 maxHeightDiff=15e,1.1.s1 eyeTransform=55,0.4.r0
+local 00223FD0 isKnocked=22,0.0.r0 diskDamage=a,0.14.r1
+local 00224068 effect=b10 elink=14,0.0.r1
+local 00224184 isBright=0,0.3.r5
+local 00224304 remainingFrames=40,0.4.r2 remainingFrames2=27,0.4.r2 shake=4e,0.19.s0 sinCos=4e,0.8.r2
+local 0022469C cameraTarget=b18
+local 002247BC arg=b48
+local 0022489C arrow=11,0.4.r0 ice=1f,0.5.r4
+local 002249B0 rotation=b88 matrix=b58 angleToPlayer=7,0.7.r6 eyeTransform=22,0.47.r0 directionX=22,0.14.s1 directionZ=22,0.4.s4 sinCos=22,0.5.r0 offset=b28
+local 00224D78 matrix=b68 up=b38 rotation=b8c offset=bc8 scaleX=28,0.70.s0 scaleZ=28,0.71.s2
+local 00224FB8 spin=a,1.1.r0 spinFrames=5,0.0.r0
+local 00225014 fire=1b,0.5.r6 arrow=42,0.4.r0 ice=6b,1.0.r4
+local 00225380 isBright=0,0.3.r6 diskPosition=b30 effect=b20 diskJoint=12,0.1.r0 diskMatrix=1f,0.6.r0 elink=1f,0.13.r1
+local 002255D0 rotation=b98 offset=b60 matrix=b50 scale=0,0.39.s0 transform=0,0.27.r0 transform2=56,0.4.r0
+local 00225784 effect=b10 elink=0,0.11.r1
+local 00225818 random=50,0.5.r0
+local 00225A6C effect=b18 elink=26,0.0.r1
+local 00225BAC playerX=0,0.15.s2 diffZ=0,0.17.s2 vector=b1c
+local 00225FDC tilt=bbc isSameRotation=b3,1.0.r0 modelFlags=da,0.3.r0 rideBody=0,0.65.r0 path=45,0.13.r1 coreWallBody=df,0.88.r0 moveWallBody=14f,0.90.r0
+local 0022671C life=3a,0.1.r1
+local 00226880 effectPosition=b20 isKnocked=c,0.51.r0 sinCos=c,0.21.r0
+local 002269A8 effect=b78 request=b70
+local 00226D70 causesRecoil=5a,0.1.r5
+local 00227020 isPlayer=0,0.1.r5 elink=f,0.9.r1 effect=b18
+local 0022731C cameraTarget=b18
+local 002275F4 height=0,0.8.s0 coreHeight=12,0.0.s1 flags=29,0.5.r1
+local 002276F4 diskNum=38,0.9.r0
+local 00227894 maxSwaySize=a,1.0.s0 swaySpeed=c,0.5.s4 growth=1b,0.1.s2 newSwaySize=21,0.0.s2 newSpeedRate=3c,0.6.s0 sinCos=4b,0.7.r2 swayX=4b,0.20.r1 position=b18
+local 00227AD4 push=b18
+local 00227CA4 isDamaged=17,0.0.r0
+local 0022816C sinCos=12,0.7.r1
+local 00228238 normalAngle=17,1.0.r0 angleDiff=54,0.2.r0
+local 002283D4 offsetX=0,0.6.s0 offsetZ=0,0.8.s1 phase=12,0.6.r0 slide=38,0.10.s2 shake=12,0.30.s3
+local 002287E4 isBright=d,0.2.r6
+local 002B1760 direction=b30 damage=b74 effect=b18 hitPosition=b24 damagePosition=0,0.24.r0
+local 002299D0 fromStart=b40 distance=48,0.9.s1 diff=48,0.11.s3 radius=48,0.10.s0 toTarget=b30 nextState=75,1.0.r1 angleDiff=b34

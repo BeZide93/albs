@@ -1,0 +1,1025 @@
+class 006F0788 nw::snd::internal::driver::WaveSoundPlayer
+class 006F0820 nw::snd::internal::driver::StreamSoundPlayer
+class 006F0880 nw::snd::internal::driver::SequenceSoundPlayer
+class 006F074C nw::snd::internal::driver::SequenceTrack
+class 006F080C nw::snd::internal::driver::MmlSequenceTrack
+class 006F0900 nw::snd::internal::driver::ChannelDisposer
+class S_00410704 nw::snd::internal::BankFileReader
+class S_00410790 nw::snd::internal::WaveFileReader
+class S_00413DF8_ nw::snd::internal::WaveInfo
+class S_0041C870 nw::snd::internal::driver::DisposeCallbackManager
+class S_0041B844__ nw::snd::internal::driver::SequenceSoundLoadInfo
+class S_00418B94__ nw::snd::internal::driver::WaveSoundLoadInfo
+class S_0041BE78_ nw::snd::internal::driver::SequenceSoundSetupArg
+class S_00419288__ nw::snd::internal::driver::WaveSoundFileSet
+class S_0041B018_ nw::snd::internal::driver::StreamSoundLoader
+class S_00417DC0 nw::snd::internal::driver::StreamChannel
+class S_0041A728 nw::snd::internal::driver::StreamTrack
+class S_004138A8 nw::snd::internal::PanInfo
+class S_004143B4_ nn::snd::AdpcmParam
+class S_0041BF50_ nw::snd::internal::driver::NoteOnInfo
+class S_0056A2BC nw::snd::internal::WaveSoundFileInfoBlock
+class S_0041C870_ nw::snd::internal::driver::DisposeCallback
+class S_0056C6A8 nw::snd::internal::WaveSoundPlayParam
+class S_0056A2F0 nw::snd::internal::WaveSoundDataRecord
+class S_0056A51C nw::snd::internal::WaveSoundParamRecord
+class S_00418488 nw::snd::internal::driver::HardwareEffectSlot
+class S_004183E8 nw::snd::FxBase
+class S_00413250_18 nw::snd::internal::driver::StreamDataInfoDetail
+class C_006F0B80 StaffCreditText
+class S_C_006F09A4_C nw::font::FontInformation
+class S_C_006F09A4_C_C nw::font::FontTextureGlyph
+class S_C_006F09A4_C_10 nw::font::FontWidthTable
+class S_C_006F09A4_C_14 nw::font::FontCodeMap
+class S_C_006F09A4_28 nw::font::FontKerningTable
+class S_0042128C nw::font::TextureObject
+class S_0042021C nw::font::OldFontInformation
+class S_004201B8_38 nw::font::OldFontTextureGlyph
+same S_00413394 nw::snd::internal::WaveArchiveFileReader
+same S_0041359C nw::snd::internal::WaveArchiveFileReader
+same S_004134C0 nw::snd::internal::WaveArchiveFileReader
+same S_00410768 nw::snd::internal::BankFileReader
+same S_004106E4 nw::snd::internal::BankFileReader
+same S_00410690 nw::snd::internal::BankFileReader
+same S_0056A888 nw::snd::internal::WaveInfo
+same S_0040FA70 nw::snd::internal::LoadItemInfo
+same S_00416EF0 nw::snd::internal::driver::SequenceTrack
+same S_00416F08 nw::snd::internal::driver::SequenceTrack
+same S_00416F9C nw::snd::internal::driver::SequenceTrack
+same S_00416FA4 nw::snd::internal::driver::SequenceTrack
+same S_00416FAC nw::snd::internal::driver::SequenceTrack
+same S_00416FB4 nw::snd::internal::driver::SequenceTrack
+same S_004170E4 nw::snd::internal::driver::SequenceTrack
+same S_00417118 nw::snd::internal::driver::SequenceTrack
+same S_0041712C nw::snd::internal::driver::SequenceTrack
+same S_00417134 nw::snd::internal::driver::SequenceTrack
+same S_00417188 nw::snd::internal::driver::SequenceTrack
+same S_00417194 nw::snd::internal::driver::SequenceTrack
+same S_004171A4 nw::snd::internal::driver::SequenceTrack
+same S_00416EF8 nw::snd::internal::driver::SequenceTrack
+same S_00417598_ nw::snd::internal::driver::SequenceTrack
+same S_00417710 nw::snd::internal::driver::SequenceTrack
+same S_00417A30 nw::snd::internal::driver::SequenceTrack
+same S_00417AFC nw::snd::internal::driver::SequenceTrack
+same S_00417B04 nw::snd::internal::driver::SequenceTrack
+same S_00417C7C nw::snd::internal::driver::SequenceTrack
+same S_0041BD84 nw::snd::internal::driver::SequenceTrack
+same S_0041C9D0 nw::snd::internal::driver::SequenceTrack
+same S_0056E5D0_ nw::snd::internal::driver::MmlSequenceTrack
+same S_00416F08_130 nw::snd::internal::driver::Channel
+same S_0041CA24 nw::snd::internal::driver::Channel
+same S_00417134_130 nw::snd::internal::driver::Channel
+same S_00417598 nw::snd::internal::driver::Channel
+same S_0041CAF0 nw::snd::internal::driver::Channel
+same S_0041B66C nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041B844 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041B898 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041B930 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041B9CC nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BE78 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041C320 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BF50 nw::snd::internal::driver::SequenceSoundPlayer
+same S_00417598__12C nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BA40 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BAC8 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BB00 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BB9C nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BC38 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BCC8 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BD78 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BDF4 nw::snd::internal::driver::SequenceSoundPlayer
+same S_0041BE78_84 nw::snd::internal::driver::MmlSequenceTrackAllocator
+same S_0041BF50_80 nw::snd::internal::SequenceNoteOnCallback
+same S_0041B844_ nw::snd::internal::driver::SequenceSoundStartInfo
+same S_0041C320_ nw::snd::internal::driver::SequenceSoundFileSet
+same S_0041B530 nw::snd::internal::driver::SequenceSoundLoader
+same S_0041B54C nw::snd::internal::driver::SequenceSoundLoader
+same S_00418AE4 nw::snd::internal::driver::WaveSoundLoader
+same S_00418B00 nw::snd::internal::driver::WaveSoundLoader
+same S_C_006F0788_A8 nw::snd::internal::driver::WaveSoundLoader
+same S_C_006F0788_A4 nw::snd::internal::driver::WaveSoundLoaderManager
+same S_00418B94 nw::snd::internal::driver::WaveSoundPlayer
+same S_00419288 nw::snd::internal::driver::WaveSoundPlayer
+same S_00418F60 nw::snd::internal::driver::WaveSoundPlayer
+same S_00418B94_ nw::snd::internal::driver::WaveSoundStartInfo
+same S_00419288_ nw::snd::internal::driver::WaveSoundStartInfo
+same S_00111EE4_ nw::snd::internal::driver::SoundThreadPlayerCallback
+same S_00415F4C_ nw::snd::internal::driver::StreamSoundLoader
+same S_0040F3F4 nw::snd::internal::driver::StreamSoundLoader
+same S_00419D34 nw::snd::internal::driver::StreamSoundPlayer
+same S_0041A294 nw::snd::internal::driver::StreamSoundPlayer
+same S_0041A2DC nw::snd::internal::driver::StreamSoundPlayer
+same S_0041A57C nw::snd::internal::driver::StreamSoundPlayer
+same S_0041A6E8 nw::snd::internal::driver::StreamSoundPlayer
+same S_0040FAD4 nw::snd::internal::driver::StreamSoundPlayer
+same S_0041AA48 nw::snd::internal::driver::StreamSoundPlayer
+same S_0041AB88 nw::snd::internal::driver::StreamSoundPlayer
+same S_0041B018 nw::snd::internal::driver::StreamSoundPlayer
+same S_004196AC nw::snd::internal::driver::StreamBufferPool
+same S_0041A9D0 nw::snd::internal::driver::StreamChannel
+same S_00417DA0 nw::snd::internal::driver::StreamChannel
+same S_004143B4 nw::snd::internal::driver::MultiVoice
+same S_0041C81C nw::snd::internal::driver::DisposeCallbackManager
+same S_0040B738 nw::snd::internal::driver::NoteOnInfo
+same S_004083F8 nw::snd::FxBase
+same S_0041E178 nw::snd::SoundHeap
+same S_0056A32C nw::snd::internal::WaveSoundDataRecord
+same S_00413250 nw::snd::internal::driver::StreamSoundLoader
+same S_004157F4 nw::snd::internal::driver::StreamSoundLoader
+same S_004169CC nw::snd::internal::driver::StreamSoundLoader
+same S_0056E5D0 nw::snd::internal::driver::MmlParser
+same S_0041DCAC nw::snd::internal::FrameHeap
+same S_004201B8 nw::font::ResFont
+same S_004201B8_3C nw::font::FontTextureGlyph
+same S_004210B4 nw::font::FontInformation
+same S_00420434 nw::font::CharStrmReader
+same S_0042046C nw::font::CharStrmReader
+same S_004204D8 nw::font::CharStrmReader
+same S_004204EC nw::font::CharStrmReader
+same S_00569310 nw::ut::Rect
+same S_0041522C nn::os::Tick
+same S_0056D49C_ nw::snd::internal::driver::MultiVoice
+same S_00564678 nn::snd::Voice
+same S_00564680 nn::snd::VoiceImpl
+same S_007A87DC nw::ut::internal::LinkListNode
+enum Library/FontMapMethod u16 { cFontMapMethod_Direct = 0, cFontMapMethod_Table = 1, cFontMapMethod_Scan = 2 }
+struct nw::snd::internal::MoveValueU8 6
+struct nw::snd::internal::MoveValueS8 6
+struct nw::snd::internal::driver::SequenceCallStackEntry 8
+struct nw::snd::internal::WaveChannelInfo 30
+struct nw::snd::internal::driver::StreamTrackParam D
+struct nw::snd::internal::CurveLfoParam 10
+struct nw::snd::internal::AdshrCurve 5
+struct nw::snd::internal::driver::StreamBlockInfo 8
+struct nw::font::CharWidths 3
+struct nw::snd::internal::driver::SoundThreadLoadRecord 8
+struct nw::snd::internal::WaveArchiveInfoEntry C
+struct nw::snd::internal::WaveArchiveInfoBlock 10
+struct nw::snd::internal::driver::SequenceTrackSetter 8
+size S_0041C870_ C
+size S_00111EE4_ C
+size nw::snd::internal::driver::DisposeCallbackManager C
+size C_006F0900 10
+size C_006F074C 134
+size C_006F080C 138
+size C_006F0788 C4
+size C_006F0880 1B0
+size C_006F0820 1C98
+size S_00410704 C
+size S_00410790 C
+size S_00413DF8_ 74
+size S_0041B844__ 34
+size S_00418B94__ 18
+size S_0041BE78_ C
+size S_00419288__ C
+size S_00417DC0 340
+size S_0041A728 24
+size S_004138A8 4
+size nw::snd::internal::driver::NoteOnInfo 20
+size nn::snd::AdpcmParam 20
+size S_0056C6A8 14
+size S_004183E8 C
+size S_00418488 8
+size S_00413250_18 68
+size nw::snd::internal::WaveSound 1E4
+size S_0042128C 14
+size nw::snd::internal::CurveLfo 20
+file F_00413394 Sound/WaveArchiveFileReader
+file C_006F0880 Sound/SequenceSoundPlayer
+file F_004134E4 Sound/SoundArchiveFileReader
+file C_006F0710 Sound/SoundTask
+file F_004137E4 Sound/SoundUtil
+file F_004143B4 Sound/MultiVoiceWaveBuffer
+file F_004145B8 Sound/MultiVoiceCallback
+file F_0041497C Sound/MultiVoice
+file F_00414E2C Sound/MultiVoiceMix
+file F_00415048 Sound/SoundThreadFrame
+file C_006F07CC Sound/WaveSoundPlayerCallbacks
+file F_0041522C Sound/SoundThreadProfile
+file C_006F0568 Sound/WaveSoundLoaderManager
+file F_00415624 Sound/SoundThreadCallbacks
+file F_004157F0 Sound/StreamSoundLoaderEmpty
+file F_00415F4C Sound/StreamSoundLoaderRequest
+file F_00416EF8 Sound/SequenceTrackData
+file C_006F074C Sound/SequenceTrack
+file F_00417598 Sound/SequenceTrackCallback
+file C_006F0914 Sound/MmlParser
+file F_00417AFC Sound/SequenceTrackPitch
+file C_006F080C Sound/MmlSequenceTrack
+file F_00417DA0 Sound/StreamChannel
+file F_0041810C Sound/HardwareManagerEffects
+file F_00418384 Sound/HardwareManagerSoftwareEffects
+file F_004188A4 Sound/HardwareManagerConstruct
+file C_006F0788 Sound/WaveSoundPlayer
+file F_0041900C Sound/WaveSoundPlayerUpdate
+file C_006F0820 Sound/StreamSoundPlayer
+file F_004197B8 Sound/MultiVoiceManagerAlloc
+file F_00419C50 Sound/MultiVoiceManagerFree
+file F_00419D34 Sound/StreamSoundPlayerHeader
+file C_006F0850 Sound/StreamSoundPlayerCallbacks
+file F_0041A2DC Sound/StreamSoundPlayerBuffer
+file F_0041AE74 Sound/StreamSoundPlayerUpdate
+file C_006F0580 Sound/SequenceSoundLoaderManager
+file F_0041BA28 Sound/SequenceSoundPlayerTracks
+file F_0041BD78 Sound/SequenceSoundPlayerUserProc
+file F_0041BDF4 Sound/SequenceSoundPlayerSkip
+file C_006F08C8 Sound/SequenceSoundPlayerCallbacks
+file F_0041BF88 Sound/SequenceSoundPlayerUpdate
+file F_0041C888 Sound/DisposeCallbackManager
+file C_006F08E4 Sound/MmlSequenceTrackAllocator
+file F_0041CA44 Sound/ChannelAlloc
+file F_0041CDB8 Sound/ChannelStart
+file C_006F0900 Sound/ChannelDisposer
+file F_0041D3F8 Sound/ChannelInitialize
+file F_0041D66C Sound/CurveLfo
+file F_0041D79C Sound/SoundPoolCreate
+file F_0041D7FC Sound/SoundPool
+file F_0041DBD0 Library/SoundFrameHeapState
+file C_006F092C Sound/WaveSound
+file F_0041E018 Library/SoundHeapDispose
+file F_0041E178 Library/SoundHeapState
+file F_0041E7C0 Library/FontStringDrawerEmpty
+file C_006F097C Library/FontStringDrawer
+file F_004201B8 Library/FontResFontBuffer
+file C_006F0AF8 Library/FontResFont
+file C_006F09A4 Library/FontResFontBase
+file F_00420434 Library/FontCharStrmReader
+file C_006F0A74 Library/Font
+file F_00420F0C Library/FontResFontResource
+file F_0042128C Library/FontTextureObject
+file F_00421450 Layout/StaffCreditTextEmpty
+file C_006F0B80 Layout/StaffCreditText
+file ItemPanel Menu/ItemPanel
+file F_004221A4 Menu/ItemPanelStates
+file F_00422274 Menu/ItemPanelPush
+file F_00422950 Menu/ItemDragStates
+file C_006F0C4C Hud/ItemShortCutPanel
+file F_004233C0 Menu/ItemButtonBarIn
+note StaffCreditText One text of the staff credits: a job, a name or the rights at the end. It goes up the screen, except for the rights, which stay in the middle.
+note 00413768 The saw is the phase itself: it comes back in the register it came in.
+note nw::snd::internal::driver::SoundThread.mLoadHistogram How many frames had each load from 0 to 100 percent.
+note nw::snd::internal::driver::SequenceTrack One of the up to 16 tracks of a sequence. It holds what the sequence commands set (volume, pitch, pan, envelope, LFOs) and the channels of the notes that still sound.
+note nw::snd::internal::driver::SequenceTrack::setMute 0 off, 1 mutes only new notes, 2 also releases the notes that sound, 3 stops them.
+note nw::snd::internal::driver::MmlParser Reads the byte commands of a sequence file for one track: notes, waits, jumps, calls, loops, variables and settings.
+note nw::snd::internal::driver::StreamSoundPlayer Plays a sound that is read from the file while it plays. The blocks go around in a ring of buffers that every channel has.
+note nw::snd::internal::driver::StreamSoundPlayer::setup 0 when it worked, 1 without enough buffers, 2 without enough tracks.
+note nw::snd::internal::driver::DisposeCallback Told before memory with sound data is given back, so that nothing goes on playing from it.
+note 0041BA24 Nothing to do for a player of sequences: a derived player could look at the channel.
+note nw::snd::internal::driver::SequenceTrackSetter A pointer to a member function of SequenceTrack, as the compiler stores it.
+note 00413ADC The table has a step for every 0.1 dB from -90.4 to 6 dB; its name is at 0 dB, so quieter volumes are before it.
+note 0041376C The sine stays in the register that nn::math::SinIdx returns it in.
+field nw::snd::internal::driver::DisposeCallback 4 nw::ut::internal::LinkListNode mDisposeLink
+field nw::snd::internal::driver::DisposeCallbackManager 0 nw::ut::internal::LinkListImpl mCallbackList
+field nw::snd::internal::MoveValueU8 0 u8 mOrigin
+field nw::snd::internal::MoveValueU8 1 u8 mTarget
+field nw::snd::internal::MoveValueU8 2 s16 mFrames
+field nw::snd::internal::MoveValueU8 4 s16 mCounter
+field nw::snd::internal::MoveValueS8 0 s8 mOrigin
+field nw::snd::internal::MoveValueS8 1 s8 mTarget
+field nw::snd::internal::MoveValueS8 2 s16 mFrames
+field nw::snd::internal::MoveValueS8 4 s16 mCounter
+field nw::snd::internal::driver::SequenceCallStackEntry 0 bool mIsLoop
+field nw::snd::internal::driver::SequenceCallStackEntry 1 u8 mLoopCount
+field nw::snd::internal::driver::SequenceCallStackEntry 4 const u8* mAddress
+field nw::snd::internal::driver::SequenceTrack 4 u8 mPlayerTrackNo
+field nw::snd::internal::driver::SequenceTrack 5 bool mIsOpen
+field nw::snd::internal::driver::SequenceTrack 8 f32 mExtVolume
+field nw::snd::internal::driver::SequenceTrack C f32 mExtPitch
+field nw::snd::internal::driver::SequenceTrack 10 f32 mExtPan
+field nw::snd::internal::driver::SequenceTrack 14 f32 mExtSurroundPan
+field nw::snd::internal::driver::SequenceTrack 18 f32 mPanRange
+field nw::snd::internal::driver::SequenceTrack 1C const u8* mBaseAddress
+field nw::snd::internal::driver::SequenceTrack 20 const u8* mCurrentAddress
+field nw::snd::internal::driver::SequenceTrack 24 bool mCompareFlag
+field nw::snd::internal::driver::SequenceTrack 25 bool mIsNoteWait
+field nw::snd::internal::driver::SequenceTrack 26 bool mIsTie
+field nw::snd::internal::driver::SequenceTrack 27 bool mIsMonophonic
+field nw::snd::internal::driver::SequenceTrack 28 nw::snd::internal::driver::SequenceCallStackEntry mCallStack[10]
+field nw::snd::internal::driver::SequenceTrack 78 u8 mCallStackDepth
+field nw::snd::internal::driver::SequenceTrack 79 bool mIsFrontBypass
+field nw::snd::internal::driver::SequenceTrack 7A bool mIsMuted
+field nw::snd::internal::driver::SequenceTrack 7B bool mIsSilent
+field nw::snd::internal::driver::SequenceTrack 7C s32 mWait
+field nw::snd::internal::driver::SequenceTrack 80 bool mIsNoteFinishWait
+field nw::snd::internal::driver::SequenceTrack 81 bool mIsPortamento
+field nw::snd::internal::driver::SequenceTrack 82 bool mIsDamper
+field nw::snd::internal::driver::SequenceTrack 83 u8 mBankIndex
+field nw::snd::internal::driver::SequenceTrack 84 s32 mProgramNo
+field nw::snd::internal::driver::SequenceTrack 88 f32 mSweepPitch
+field nw::snd::internal::driver::SequenceTrack 8C nw::snd::internal::MoveValueU8 mVolume
+field nw::snd::internal::driver::SequenceTrack 92 nw::snd::internal::MoveValueU8 mVolume2
+field nw::snd::internal::driver::SequenceTrack 98 nw::snd::internal::MoveValueS8 mPan
+field nw::snd::internal::driver::SequenceTrack 9E nw::snd::internal::MoveValueS8 mSurroundPan
+field nw::snd::internal::driver::SequenceTrack A4 nw::snd::internal::MoveValueS8 mPitchBend
+field nw::snd::internal::driver::SequenceTrack EC LfoTarget mLfoTargets[4]
+field nw::snd::internal::driver::SequenceTrack F0 u8 mVelocityRange
+field nw::snd::internal::driver::SequenceTrack F1 u8 mBendRange
+field nw::snd::internal::driver::SequenceTrack F2 s8 mInitPan
+field nw::snd::internal::driver::SequenceTrack F4 s8 mTranspose
+field nw::snd::internal::driver::SequenceTrack F5 u8 mPriority
+field nw::snd::internal::driver::SequenceTrack F6 u8 mPortamentoKey
+field nw::snd::internal::driver::SequenceTrack F7 u8 mPortamentoTime
+field nw::snd::internal::driver::SequenceTrack F8 u8 mAttack
+field nw::snd::internal::driver::SequenceTrack F9 u8 mDecay
+field nw::snd::internal::driver::SequenceTrack FA u8 mSustain
+field nw::snd::internal::driver::SequenceTrack FB u8 mRelease
+field nw::snd::internal::driver::SequenceTrack FC s16 mHold
+field nw::snd::internal::driver::SequenceTrack FE s8 mBiquadFilterType
+field nw::snd::internal::driver::SequenceTrack FF u8 mMainSend
+field nw::snd::internal::driver::SequenceTrack 100 u8 mFxSends[2]
+field nw::snd::internal::driver::SequenceTrack 104 f32 mLowPassFreq
+field nw::snd::internal::driver::SequenceTrack 108 f32 mBiquadFilterValue
+field nw::snd::internal::driver::SequenceTrack 10C s16 mTrackVariables[16]
+field nw::snd::internal::driver::SequenceTrack 12C nw::snd::internal::driver::SequenceSoundPlayer* mPlayer
+field nw::snd::internal::driver::SequenceTrack 130 nw::snd::internal::driver::Channel* mChannelList
+field nw::snd::internal::driver::MmlSequenceTrack 134 nw::snd::internal::driver::MmlParser* mParser
+field nw::snd::internal::driver::BasicSoundPlayer C bool mIsActive
+field nw::snd::internal::driver::BasicSoundPlayer D bool mIsStarted
+field nw::snd::internal::driver::BasicSoundPlayer E bool mIsPaused
+field nw::snd::internal::driver::BasicSoundPlayer 1C f32 mPan
+field nw::snd::internal::driver::BasicSoundPlayer 20 f32 mSurroundPan
+field nw::snd::internal::driver::BasicSoundPlayer 24 f32 mLowPassFreq
+field nw::snd::internal::driver::BasicSoundPlayer 2E bool mIsFrontBypass
+field nw::snd::internal::driver::BasicSoundPlayer 30 f32 mMainSend
+field nw::snd::internal::driver::BasicSoundPlayer 34 u8 mPanMode
+field nw::snd::internal::driver::BasicSoundPlayer 35 u8 mPanCurve
+field nw::snd::internal::driver::SequenceSoundPlayer 5C bool mIsReleasePriorityFix
+field nw::snd::internal::driver::SequenceSoundPlayer 60 f32 mPanRange
+field nw::snd::internal::driver::SequenceSoundPlayer 64 f32 mTempoRatio
+field nw::snd::internal::driver::SequenceSoundPlayer 68 f32 mTickFraction
+field nw::snd::internal::driver::SequenceSoundPlayer 6C s32 mSkipTickCounter
+field nw::snd::internal::driver::SequenceSoundPlayer 70 f32 mSkipTimeCounter
+field nw::snd::internal::driver::SequenceSoundPlayer 74 u8 mPriority
+field nw::snd::internal::driver::SequenceSoundPlayer 75 u8 mTimebase
+field nw::snd::internal::driver::SequenceSoundPlayer 76 u16 mTempo
+field nw::snd::internal::driver::SequenceSoundPlayer 78 nw::snd::internal::MoveValueU8 mSequenceVolume
+field nw::snd::internal::driver::SequenceSoundPlayer 80 nw::snd::internal::SequenceNoteOnCallback* mNoteOnCallback
+field nw::snd::internal::driver::SequenceSoundPlayer 84 nw::snd::internal::driver::MmlSequenceTrackAllocator* mTrackAllocator
+field nw::snd::internal::driver::SequenceSoundPlayer 88 void* mUserProcCallback
+field nw::snd::internal::driver::SequenceSoundPlayer 8C void* mUserProcCallbackArg
+field nw::snd::internal::driver::SequenceSoundPlayer 90 nw::snd::internal::driver::SequenceTrack* mTracks[16]
+field nw::snd::internal::driver::SequenceSoundPlayer D0 s16 mLocalVariables[16]
+field nw::snd::internal::driver::SequenceSoundPlayer F0 u32 mTickCounter
+field nw::snd::internal::driver::SequenceSoundPlayer F4 nw::snd::internal::WaveArchiveFileReader mWaveArchiveReaders[4]
+field nw::snd::internal::driver::SequenceSoundPlayer 134 nw::snd::internal::BankFileReader mBankReaders[4]
+field nw::snd::internal::driver::SequenceSoundPlayer 164 u8 mPrepareState
+field nw::snd::internal::driver::SequenceSoundPlayer 165 bool mIsInitialized
+field nw::snd::internal::driver::SequenceSoundPlayer 166 bool mIsCallbackRegistered
+field nw::snd::internal::driver::SequenceSoundPlayer 168 nw::snd::internal::driver::SequenceSoundStartInfo mStartInfo
+field nw::snd::internal::driver::SequenceSoundPlayer 174 nw::snd::internal::driver::SequenceSoundLoaderManager* mLoaderManager
+field nw::snd::internal::driver::SequenceSoundPlayer 178 nw::snd::internal::driver::SequenceSoundLoader* mLoader
+field nw::snd::internal::driver::SequenceSoundPlayer 17C nw::snd::internal::driver::SequenceSoundLoadInfo mLoadInfo
+field nw::snd::internal::driver::SequenceSoundLoadInfo 0 nw::snd::SoundArchive* mSoundArchive
+field nw::snd::internal::driver::SequenceSoundLoadInfo 4 nw::snd::SoundDataManager* mSoundDataManager
+field nw::snd::internal::driver::SequenceSoundLoadInfo 8 nw::snd::SoundPlayer* mSoundPlayer
+field nw::snd::internal::driver::SequenceSoundLoadInfo C nw::snd::internal::LoadItemInfo mSequenceFile
+field nw::snd::internal::driver::SequenceSoundLoadInfo 14 nw::snd::internal::LoadItemInfo mBankFiles[4]
+field nw::snd::internal::driver::WaveSoundLoadInfo 0 nw::snd::SoundArchive* mSoundArchive
+field nw::snd::internal::driver::WaveSoundLoadInfo 4 nw::snd::SoundDataManager* mSoundDataManager
+field nw::snd::internal::driver::WaveSoundLoadInfo 8 nw::snd::SoundPlayer* mSoundPlayer
+field nw::snd::internal::driver::WaveSoundLoadInfo C nw::snd::internal::LoadItemInfo mWaveSoundFile
+field nw::snd::internal::driver::WaveSoundLoadInfo 14 s32 mIndex
+field nw::snd::internal::driver::SequenceSoundSetupArg 0 nw::snd::internal::driver::MmlSequenceTrackAllocator* mTrackAllocator
+field nw::snd::internal::driver::SequenceSoundSetupArg 4 u32 mAllocTracks
+field nw::snd::internal::driver::SequenceSoundSetupArg 8 nw::snd::internal::SequenceNoteOnCallback* mNoteOnCallback
+field nw::snd::internal::driver::WaveSoundFileSet 0 void* mWaveSoundFile
+field nw::snd::internal::driver::WaveSoundFileSet 4 void* mWaveFile
+field nw::snd::internal::driver::WaveSoundFileSet 8 s8 mWaveType
+field nw::snd::internal::driver::NoteOnInfo 0 s32 mProgramNo
+field nw::snd::internal::driver::NoteOnInfo 4 s32 mKey
+field nw::snd::internal::driver::NoteOnInfo 8 s32 mVelocity
+field nw::snd::internal::driver::NoteOnInfo C s32 mLength
+field nw::snd::internal::driver::NoteOnInfo 10 s32 mInitPan
+field nw::snd::internal::driver::NoteOnInfo 14 s32 mPriority
+field nw::snd::internal::driver::NoteOnInfo 18 s32 mCallback
+field nw::snd::internal::driver::NoteOnInfo 1C void* mCallbackArg
+field nw::snd::internal::WaveArchiveFileReader 8 void** mLoadTable
+field nw::snd::internal::BankFileReader 0 nw::ut::BinaryFileHeader* mFile
+field nw::snd::internal::BankFileReader 4 void* mInfoBlock
+field nw::snd::internal::BankFileReader 8 bool mIsInitialized
+field nw::snd::internal::WaveFileReader 0 nw::ut::BinaryFileHeader* mFile
+field nw::snd::internal::WaveFileReader 8 u8 mWaveType
+field nw::snd::internal::WaveChannelInfo 0 void* mData
+field nw::snd::internal::WaveChannelInfo 4 nn::snd::AdpcmParam mAdpcmParam
+field nw::snd::internal::WaveChannelInfo 28 s16 mHistory2
+field nw::snd::internal::WaveChannelInfo 2A u16 mLoopPredictorScale
+field nw::snd::internal::WaveChannelInfo 2C s16 mLoopHistory1
+field nw::snd::internal::WaveChannelInfo 2E s16 mLoopHistory2
+field nn::snd::AdpcmParam 0 s16 mCoefs[16]
+field nw::snd::internal::WaveInfo 0 u8 mSampleFormat
+field nw::snd::internal::WaveInfo 1 bool mIsLoop
+field nw::snd::internal::WaveInfo 4 s32 mChannelCount
+field nw::snd::internal::WaveInfo 8 s32 mSampleRate
+field nw::snd::internal::WaveInfo C s32 mLoopStartFrame
+field nw::snd::internal::WaveInfo 10 s32 mLoopEndFrame
+field nw::snd::internal::WaveInfo 14 nw::snd::internal::WaveChannelInfo mChannels[2]
+field nw::snd::internal::PanInfo 0 u8 mCurve
+field nw::snd::internal::PanInfo 1 bool mIsCenterZero
+field nw::snd::internal::PanInfo 2 bool mIsZeroClamp
+field nw::snd::internal::PanInfo 3 bool mIsFrontBypass
+field nw::snd::internal::WaveChannelInfo 24 u16 mPredictorScale
+field nw::snd::internal::WaveChannelInfo 26 s16 mHistory1
+field nw::snd::FxBase 4 nw::ut::internal::LinkListNode mLink
+field nw::snd::internal::CurveLfoParam 0 f32 mDepth
+field nw::snd::internal::CurveLfoParam 4 f32 mSpeed
+field nw::snd::internal::CurveLfoParam 8 u32 mDelay
+field nw::snd::internal::CurveLfoParam C u8 mRange
+field nw::snd::internal::CurveLfoParam D LfoCurve mCurve
+field nw::snd::internal::CurveLfoParam E u8 mPhase
+field nw::snd::internal::AdshrCurve 0 u8 mAttack
+field nw::snd::internal::AdshrCurve 1 u8 mDecay
+field nw::snd::internal::AdshrCurve 2 u8 mSustain
+field nw::snd::internal::AdshrCurve 3 u8 mHold
+field nw::snd::internal::AdshrCurve 4 u8 mRelease
+field nw::snd::internal::WaveSoundPlayParam 0 f32 mPitch
+field nw::snd::internal::WaveSoundPlayParam 4 nw::snd::internal::AdshrCurve mAdshrCurve
+field nw::snd::internal::WaveSoundPlayParam 9 u8 mPan
+field nw::snd::internal::WaveSoundPlayParam A u8 mSurroundPan
+field nw::snd::internal::WaveSoundPlayParam B u8 mMainSend
+field nw::snd::internal::WaveSoundPlayParam C u8 mFxSends[2]
+field nw::snd::internal::WaveSoundPlayParam E u8 mLowPassFreq
+field nw::snd::internal::WaveSoundPlayParam F u8 mBiquadFilterType
+field nw::snd::internal::WaveSoundPlayParam 10 u8 mBiquadFilterValue
+field nw::snd::internal::WaveSoundDataRecord 4 s32 mParamOffset
+field nw::snd::internal::WaveSoundDataRecord 14 s32 mNoteTableOffset
+field nw::snd::internal::WaveSoundParamRecord 0 nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::WaveSoundFileInfoBlock C s32 mWaveSoundTableOffset
+field nw::snd::internal::driver::Channel 0 nn::snd::WaveBuffer mWaveBuffers[4]
+field nw::snd::internal::driver::Channel 60 nn::snd::AdpcmContext mAdpcmContexts[2]
+field nw::snd::internal::driver::Channel 6C nn::snd::AdpcmContext mLoopAdpcmContexts[2]
+field nw::snd::internal::driver::Channel 78 s32 mLoopStartFrame
+field nw::snd::internal::driver::Channel 7C bool mIsLoop
+field nw::snd::internal::driver::Channel 80 nw::snd::internal::driver::ChannelDisposer mDisposer
+field nw::snd::internal::driver::Channel 134 bool mIsReleasePriorityFix
+field nw::snd::internal::driver::Channel 135 bool mIgnoresNoteOff
+field nw::snd::internal::driver::Channel 18C s32 mLength
+field nw::snd::internal::driver::Channel 190 u8 mPanMode
+field nw::snd::internal::driver::Channel 191 u8 mPanCurve
+field nw::snd::internal::driver::ChannelDisposer 4 nw::ut::internal::LinkListNode mDisposeLink
+field nw::snd::internal::driver::ChannelDisposer C nw::snd::internal::driver::Channel* mChannel
+field nw::snd::internal::driver::WaveSoundPlayer 54 nw::ut::internal::LinkListNode mPlayerCallbackLink
+field nw::snd::internal::driver::WaveSoundPlayer 5C bool mIsChannelStarted
+field nw::snd::internal::driver::WaveSoundPlayer 5D bool mIsReleasePriorityFix
+field nw::snd::internal::driver::WaveSoundPlayer 5E u8 mPriority
+field nw::snd::internal::driver::WaveSoundPlayer 5F s8 mWaveType
+field nw::snd::internal::driver::WaveSoundPlayer 60 f32 mPanRange
+field nw::snd::internal::driver::WaveSoundPlayer 64 void* mWaveSoundFile
+field nw::snd::internal::driver::WaveSoundPlayer 68 void* mWaveFile
+field nw::snd::internal::driver::WaveSoundPlayer 6C nw::snd::internal::driver::WaveSoundStartInfo mStartInfo
+field nw::snd::internal::driver::WaveSoundPlayer 88 nw::snd::internal::WaveSoundPlayParam mParam
+field nw::snd::internal::driver::WaveSoundPlayer 9C nw::snd::internal::driver::Channel* mChannel
+field nw::snd::internal::driver::WaveSoundPlayer A0 u8 mPrepareState
+field nw::snd::internal::driver::WaveSoundPlayer A1 bool mIsInitialized
+field nw::snd::internal::driver::WaveSoundPlayer A2 bool mIsCallbackRegistered
+field nw::snd::internal::driver::WaveSoundPlayer A4 nw::snd::internal::driver::WaveSoundLoaderManager* mLoaderManager
+field nw::snd::internal::driver::WaveSoundPlayer A8 nw::snd::internal::driver::WaveSoundLoader* mLoader
+field nw::snd::internal::driver::WaveSoundPlayer AC nw::snd::internal::driver::WaveSoundLoadInfo mLoadInfo
+field nw::snd::internal::driver::SequenceSoundPlayer 54 nw::ut::internal::LinkListNode mPlayerCallbackLink
+field nw::snd::internal::driver::StreamBlockInfo 0 s32 mStartSample
+field nw::snd::internal::driver::StreamBlockInfo 4 s32 mLoopCount
+field nw::snd::internal::driver::StreamTrackParam 0 u8 mVolume
+field nw::snd::internal::driver::StreamTrackParam 1 u8 mPan
+field nw::snd::internal::driver::StreamTrackParam 2 u8 mSurroundPan
+field nw::snd::internal::driver::StreamTrackParam 3 u8 mSurroundMode
+field nw::snd::internal::driver::StreamTrackParam 4 u8 mMainSend
+field nw::snd::internal::driver::StreamTrackParam 5 u8 mFxSends[2]
+field nw::snd::internal::driver::StreamTrackParam 7 u8 mLowPassFreq
+field nw::snd::internal::driver::StreamTrackParam 8 s8 mBiquadFilterType
+field nw::snd::internal::driver::StreamTrackParam 9 u8 mBiquadFilterValue
+field nw::snd::internal::driver::StreamTrackParam A u8 mChannelCount
+field nw::snd::internal::driver::StreamTrackParam B u8 mChannelIndices[2]
+field nw::snd::internal::driver::StreamTrack 0 bool mIsActive
+field nw::snd::internal::driver::StreamTrack 4 nw::snd::internal::driver::StreamChannel* mChannels[2]
+field nw::snd::internal::driver::StreamTrack C u8 mChannelCount
+field nw::snd::internal::driver::StreamTrack D u8 mInitialVolume
+field nw::snd::internal::driver::StreamTrack E u8 mInitialPan
+field nw::snd::internal::driver::StreamTrack F u8 mInitialSurroundPan
+field nw::snd::internal::driver::StreamTrack 10 u8 mMainSend
+field nw::snd::internal::driver::StreamTrack 11 u8 mFxSends[2]
+field nw::snd::internal::driver::StreamTrack 13 u8 mLowPassFreq
+field nw::snd::internal::driver::StreamTrack 14 s8 mBiquadFilterType
+field nw::snd::internal::driver::StreamTrack 15 u8 mBiquadFilterValue
+field nw::snd::internal::driver::StreamTrack 16 u8 mSurroundMode
+field nw::snd::internal::driver::StreamTrack 18 f32 mVolume
+field nw::snd::internal::driver::StreamTrack 1C f32 mPan
+field nw::snd::internal::driver::StreamTrack 20 f32 mSurroundPan
+field nw::snd::internal::driver::StreamChannel 0 void* mBuffer
+field nw::snd::internal::driver::StreamChannel 30 nw::snd::internal::driver::MultiVoice* mVoice
+field nw::snd::internal::driver::StreamChannel 34 nn::snd::WaveBuffer mWaveBuffers[32]
+field nw::snd::internal::driver::StreamDataInfoDetail 0 u8 mSampleFormat
+field nw::snd::internal::driver::StreamDataInfoDetail 4 s32 mSampleRate
+field nw::snd::internal::driver::StreamDataInfoDetail 8 bool mIsLoop
+field nw::snd::internal::driver::StreamDataInfoDetail C s32 mLoopStart
+field nw::snd::internal::driver::StreamDataInfoDetail 18 s32 mSampleCount
+field nw::snd::internal::driver::StreamDataInfoDetail 1C s32 mBlockSampleCount
+field nw::snd::internal::driver::StreamDataInfoDetail 20 s32 mBlockSize
+field nw::snd::internal::driver::StreamDataInfoDetail 24 s32 mLastBlockSize
+field nw::snd::internal::driver::StreamDataInfoDetail 28 s32 mLastBlockSampleCount
+field nw::snd::internal::driver::StreamSoundPlayer 48 nw::ut::internal::LinkListNode mPlayerCallbackLink
+field nw::snd::internal::driver::StreamSoundPlayer 50 bool mIsSetUp
+field nw::snd::internal::driver::StreamSoundPlayer 51 bool mIsPrepared
+field nw::snd::internal::driver::StreamSoundPlayer 52 bool mIsFinalizing
+field nw::snd::internal::driver::StreamSoundPlayer 53 bool mAreVoicesPaused
+field nw::snd::internal::driver::StreamSoundPlayer 54 bool mIsWaitingForLoad
+field nw::snd::internal::driver::StreamSoundPlayer 55 bool mIsLoadFinished
+field nw::snd::internal::driver::StreamSoundPlayer 56 bool mIsLoadDelayed
+field nw::snd::internal::driver::StreamSoundPlayer 58 s32 mLoopCounter
+field nw::snd::internal::driver::StreamSoundPlayer 5C s32 mPrepareCounter
+field nw::snd::internal::driver::StreamSoundPlayer 60 nw::snd::internal::driver::StreamSoundLoader* mLoader
+field nw::snd::internal::driver::StreamSoundPlayer 64 nw::snd::internal::driver::StreamBufferPool* mBufferPool
+field nw::snd::internal::driver::StreamSoundPlayer 68 u32 mBufferBlockCount
+field nw::snd::internal::driver::StreamSoundPlayer 6C u32 mLoadingBlockIndex
+field nw::snd::internal::driver::StreamSoundPlayer 70 u32 mPlayingBlockIndex
+field nw::snd::internal::driver::StreamSoundPlayer 74 s32 mPlaySamplePosition
+field nw::snd::internal::driver::StreamSoundPlayer 78 u8 mStartOffsetType
+field nw::snd::internal::driver::StreamSoundPlayer 7C s32 mStartOffset
+field nw::snd::internal::driver::StreamSoundPlayer 80 nw::snd::internal::driver::StreamDataInfoDetail mDataInfo
+field nw::snd::internal::driver::StreamSoundPlayer E8 u8 mStreamType
+field nw::snd::internal::driver::StreamSoundPlayer E9 bool mIsLoop
+field nw::snd::internal::driver::StreamSoundPlayer EC s32 mLoopStart
+field nw::snd::internal::driver::StreamSoundPlayer F0 s32 mLoopEnd
+field nw::snd::internal::driver::StreamSoundPlayer F4 f32 mInitialPitch
+field nw::snd::internal::driver::StreamSoundPlayer F8 u8 mInitialMainSend
+field nw::snd::internal::driver::StreamSoundPlayer F9 u8 mInitialFxSends[2]
+field nw::snd::internal::driver::StreamSoundPlayer FC u32 mChannelCount
+field nw::snd::internal::driver::StreamSoundPlayer 100 u32 mTrackCount
+field nw::snd::internal::driver::StreamSoundPlayer 104 nw::snd::internal::driver::StreamChannel mChannels[8]
+field nw::snd::internal::driver::StreamSoundPlayer 1B04 nw::snd::internal::driver::StreamTrack mTracks[4]
+field nw::snd::internal::driver::StreamSoundPlayer 1B94 nw::snd::internal::driver::StreamBlockInfo mBlockInfos[32]
+field nw::snd::internal::driver::StreamSoundPlayer 1C94 u16 mAssignNumber
+field nw::snd::internal::driver::StreamSoundLoader 10 nw::snd::internal::driver::StreamSoundPlayer* mPlayer
+field nw::snd::internal::driver::StreamSoundLoader 18 nw::snd::internal::driver::StreamDataInfoDetail* mDataInfo
+field nw::snd::internal::driver::StreamSoundLoader 1C u8 mStreamType
+field nw::snd::internal::driver::StreamSoundLoader 20 u32 mChannelCount
+field nw::snd::internal::driver::StreamSoundLoader 24 bool mIsLoop
+field nw::snd::internal::driver::StreamSoundLoader 28 s32 mLoopStart
+field nw::snd::internal::driver::StreamSoundLoader 2C s32 mLoopEnd
+field nw::snd::internal::driver::StreamSoundLoader 30 f32 mPitch
+field nw::snd::internal::driver::StreamSoundLoader 34 u8 mMainSend
+field nw::snd::internal::driver::StreamSoundLoader 35 u8 mFxSends[2]
+field nw::snd::internal::driver::StreamSoundLoader 38 u16 mAssignNumber
+field nw::snd::internal::driver::StreamSoundLoader 55 bool mIsLoadFinished
+field nw::snd::internal::driver::StreamSoundLoader 88 nw::ut::internal::LinkListImpl mLoadTasks
+field nw::snd::internal::driver::StreamSoundLoader 94 nw::snd::internal::PoolImpl mLoadTaskPool
+field nw::snd::internal::driver::HardwareEffectSlot 0 void* mEffect
+field nw::snd::internal::driver::HardwareEffectSlot 4 bool mIsUsed
+field nw::snd::internal::driver::HardwareManager 290 nw::snd::internal::driver::HardwareEffectSlot mHardwareEffects[4]
+field nw::snd::internal::WaveSound 114 nw::snd::SoundHandle* mTempSpecialHandle
+field nw::snd::internal::WaveSound 118 nw::snd::internal::WaveSoundInstanceManager* mInstanceManager
+field nw::snd::internal::WaveSound 11C bool mIsInitialized
+field nw::snd::internal::WaveSound 11D bool mIsPrepared
+field nw::snd::internal::WaveSound 120 nw::snd::internal::driver::WaveSoundPlayer mPlayer
+field nw::font::CharWidths 0 s8 mLeft
+field nw::font::CharWidths 1 u8 mGlyphWidth
+field nw::font::CharWidths 2 u8 mCharWidth
+field nw::font::TextureObject 0 s32 mName
+field nw::font::TextureObject 4 u32 mImageAddress
+field nw::font::TextureObject 8 u16 mHeight
+field nw::font::TextureObject A u16 mWidth
+field nw::font::TextureObject C u16 mSheetCount
+field nw::font::TextureObject E u8 mFormat
+field nw::font::TextureObject 10 u32 mSheetSize
+field nw::font::FontInformation 0 u8 mType
+field nw::font::FontInformation 1 u8 mHeight
+field nw::font::FontInformation 2 u8 mWidth
+field nw::font::FontInformation 3 u8 mAscent
+field nw::font::FontInformation 4 s16 mLineFeed
+field nw::font::FontInformation 6 u16 mAlternateGlyphIndex
+field nw::font::FontInformation 8 nw::font::CharWidths mDefaultWidths
+field nw::font::FontInformation B u8 mEncoding
+field nw::font::FontInformation C nw::font::FontTextureGlyph* mGlyph
+field nw::font::FontInformation 10 nw::font::FontWidthTable* mWidths
+field nw::font::FontInformation 14 nw::font::FontCodeMap* mCodeMap
+field nw::font::FontTextureGlyph 0 u8 mCellWidth
+field nw::font::FontTextureGlyph 1 u8 mCellHeight
+field nw::font::FontTextureGlyph 2 u8 mSheetCount
+field nw::font::FontTextureGlyph 3 u8 mMaxCharWidth
+field nw::font::FontTextureGlyph 4 u32 mSheetSize
+field nw::font::FontTextureGlyph 8 s16 mBaseline
+field nw::font::FontTextureGlyph A u16 mSheetFormat
+field nw::font::FontTextureGlyph C u16 mSheetRow
+field nw::font::FontTextureGlyph E u16 mSheetLine
+field nw::font::FontTextureGlyph 10 u16 mSheetWidth
+field nw::font::FontTextureGlyph 12 u16 mSheetHeight
+field nw::font::FontTextureGlyph 14 u8* mSheetImage
+field nw::font::FontWidthTable 0 u16 mFirstIndex
+field nw::font::FontWidthTable 2 u16 mLastIndex
+field nw::font::FontWidthTable 4 nw::font::FontWidthTable* mNext
+field nw::font::FontCodeMap 0 u16 mFirstCode
+field nw::font::FontCodeMap 2 u16 mLastCode
+field nw::font::FontCodeMap 4 FontMapMethod mMethod
+field nw::font::FontCodeMap 8 nw::font::FontCodeMap* mNext
+field nw::font::FontCodeMap C u16 mInfo
+field nw::font::FontKerningTable 0 u16 mFirstCodeCount
+field nw::font::OldFontInformation 0 u8 mType
+field nw::font::OldFontInformation 1 s8 mLineFeed
+field nw::font::OldFontInformation 2 u16 mAlternateGlyphIndex
+field nw::font::OldFontInformation 4 nw::font::CharWidths mDefaultWidths
+field nw::font::OldFontInformation 7 u8 mEncoding
+field nw::font::OldFontInformation 8 nw::font::OldFontTextureGlyph* mGlyph
+field nw::font::OldFontInformation C nw::font::FontWidthTable* mWidths
+field nw::font::OldFontInformation 10 nw::font::FontCodeMap* mCodeMap
+field nw::font::OldFontInformation 14 u8 mHeight
+field nw::font::OldFontInformation 15 u8 mWidth
+field nw::font::OldFontInformation 16 u8 mAscent
+field nw::font::OldFontTextureGlyph 2 s8 mBaseline
+field nw::font::OldFontTextureGlyph 8 u16 mSheetCount
+field nw::font::Font 4 bool mIsKerningEnabled
+field nw::font::ResFontBase 8 void* mResource
+field nw::font::ResFontBase C nw::font::FontInformation* mFontInfo
+field nw::font::ResFontBase 10 nw::font::TextureObject mTexture
+field nw::font::ResFontBase 28 const nw::font::FontKerningTable* mKerningTable
+field nw::font::ResFont 2C nw::font::FontInformation mConvertedFontInfo
+field nw::font::ResFont 44 u16 mSheetCount
+field nw::font::ResFont 46 s16 mBaseline
+field nw::font::Glyph 14 nw::font::TextureObject* mTextureObject
+field StaffCreditText 38 nw::lyt::TextBox* mJobTextBox
+field StaffCreditText 3C nw::lyt::TextBox* mNameTextBox
+field StaffCreditText 40 nw::lyt::TextBox* mRightsTextBox
+field StaffCreditText 44 nw::lyt::TextBox* mShownTextBox
+field StaffCreditText 48 f32 mHalfTextHeight
+field StaffCreditText 4C f32 mAlphaRate
+field StaffCreditText 50 u8 mAlpha
+field ItemPanel 5C sead::FixedSafeString<16> mPartName
+field ItemPanel 78 ItemIcon mIcon
+field ItemPanel C8 LayoutAnim mEmptyAnim
+field ItemPanel D4 LayoutAnim mStateAnim
+field ItemPanel E2 bool mSkipsInOutAnim
+field ItemButton F0 f32 mTouchStartY
+field nw::snd::internal::driver::SoundThread 0 s64 mTotalTicks
+field nw::snd::internal::driver::SoundThread 8 s32 mProfiledFrameCount
+field nw::snd::internal::driver::SoundThread C s32 mTotalDspCycles
+field nw::snd::internal::driver::SoundThread 10 f32 mMaxLoad
+field nw::snd::internal::driver::SoundThread 14 f32 mTotalLoad
+field nw::snd::internal::driver::SoundThread 18 s32 mLoadHistogram[101]
+field nw::snd::internal::driver::SoundThread 1AC s32 mLoadSampleCount
+field nw::snd::internal::driver::SoundThread 1B0 s32 mInvalidLoadCount
+field nw::snd::internal::driver::SoundThread 1B4 bool mIsLoadMeasured
+field nw::snd::internal::driver::SoundThreadLoadRecord 0 f32 mLoad
+field nw::snd::internal::driver::SoundThreadLoadRecord 4 u8 mVoiceCount
+field nw::snd::internal::driver::SoundThread 1F8 nw::snd::internal::driver::SoundThreadLoadRecord* mLoadRecords
+field nw::snd::internal::driver::SoundThread 200 s32 mLoadRecordCapacity
+field nw::snd::internal::driver::SoundThread 204 s32 mLoadRecordCount
+field nw::snd::internal::WaveArchiveInfoEntry 0 u16 mType
+field nw::snd::internal::WaveArchiveInfoEntry 4 s32 mOffset
+field nw::snd::internal::WaveArchiveInfoEntry 8 u32 mSize
+field nw::snd::internal::WaveArchiveInfoBlock 0 u32 mWaveCount
+field nw::snd::internal::WaveArchiveInfoBlock 4 nw::snd::internal::WaveArchiveInfoEntry mEntries[1]
+field nw::snd::internal::WaveArchiveFileReader 4 nw::snd::internal::WaveArchiveInfoBlock* mInfoBlock
+field nw::snd::internal::driver::SequenceSoundFileSet 28 s32 mSequenceOffset
+field nw::snd::internal::driver::SequenceTrackSetter 0 s32 mFunction
+field nw::snd::internal::driver::SequenceTrackSetter 4 s32 mThisAdjustment
+field nw::snd::internal::driver::SequenceTrack AC nw::snd::internal::CurveLfoParam mLfoParams[4]
+field nw::snd::internal::driver::WaveSoundPlayer 78 nw::snd::internal::CurveLfoParam mLfoParam
+slot nw::snd::internal::driver::MmlParser 08 void commandProc(nw::snd::internal::driver::MmlSequenceTrack* track, u32 command, s32 arg1, s32 arg2)
+slot nw::snd::internal::driver::MmlParser 0C void noteOnCommandProc(nw::snd::internal::driver::MmlSequenceTrack* track, u8 key, s32 velocity, s32 length, bool isTie)
+slot nw::snd::internal::driver::MmlSequenceTrackAllocator 08 nw::snd::internal::driver::SequenceTrack* allocTrack(nw::snd::internal::driver::SequenceSoundPlayer* player)
+slot nw::snd::internal::driver::MmlSequenceTrackAllocator 0C void freeTrack(nw::snd::internal::driver::SequenceTrack* track)
+slot nw::snd::internal::driver::MmlSequenceTrackAllocator 10 s32 getAllocatableTrackCount()
+slot nw::snd::internal::driver::ChannelDisposer 08 void invalidateData(const void* start, const void* end)
+slot nw::snd::internal::driver::MmlSequenceTrack 08 s32 parse(bool doesNoteOn)
+slot nw::snd::internal::driver::SequenceSoundPlayer 10 void start()
+slot nw::snd::internal::driver::SequenceSoundPlayer 14 void stop()
+slot nw::snd::internal::driver::SequenceSoundPlayer 18 void pause(bool isPaused)
+slot nw::snd::internal::driver::WaveSoundPlayer 10 void start()
+slot nw::snd::internal::driver::WaveSoundPlayer 14 void stop()
+slot nw::snd::internal::driver::WaveSoundPlayer 18 void pause(bool isPaused)
+slot nw::snd::internal::driver::StreamSoundPlayer 10 void start()
+slot nw::snd::internal::driver::StreamSoundPlayer 14 void stop()
+slot nw::snd::internal::driver::StreamSoundPlayer 18 void pause(bool isPaused)
+slot nw::snd::internal::driver::WaveSoundLoaderManager 08 void onBeginFrame()
+slot nw::snd::internal::driver::WaveSoundLoaderManager 0C void onEndFrame()
+slot nw::snd::internal::driver::SequenceSoundLoaderManager 08 void onBeginFrame()
+slot nw::snd::internal::driver::SequenceSoundLoaderManager 0C void onEndFrame()
+slot nw::font::ResFontBase 2C s32 getDefaultCharWidths()
+slot nw::font::ResFontBase 40 s32 getCharWidths(u16 code)
+slot nw::font::ResFontBase 7C s32 getSheetCount()
+func 0041C81C static nw::snd::internal::driver::DisposeCallbackManager* nw::snd::internal::driver::DisposeCallbackManager::getInstance()
+func 0041C870 void nw::snd::internal::driver::DisposeCallbackManager::registerDisposeCallback(nw::snd::internal::driver::DisposeCallback* callback)
+func 0041C880 void nw::snd::internal::driver::DisposeCallbackManager::unregisterDisposeCallback(nw::snd::internal::driver::DisposeCallback* callback)
+func 0041C888 void nw::snd::internal::driver::DisposeCallbackManager::dispose(void* start, u32 size)
+func 0056D544 f32 nw::snd::internal::driver::BasicSoundPlayer::getFxSend(s32 bus)
+func 00416EF0 void nw::snd::internal::driver::SequenceTrack::setLowPassFreq(f32 freq)
+func 00416EF8 void nw::snd::internal::driver::SequenceTrack::setSequenceData(const void* baseAddress, s32 offset)
+func 00416F08 void nw::snd::internal::driver::SequenceTrack::setSilence(bool isSilent, s32 fadeTime)
+func 00416F9C void nw::snd::internal::driver::SequenceTrack::setPanRange(f32 range)
+func 00416FA4 void nw::snd::internal::driver::SequenceTrack::setBankIndex(u8 bankIndex)
+func 00416FAC void nw::snd::internal::driver::SequenceTrack::setTranspose(s8 transpose)
+func 00416FB4 s32 nw::snd::internal::driver::SequenceTrack::parseNextTick(bool doesNoteOn)
+func 004170E4 void nw::snd::internal::driver::SequenceTrack::freeAllChannels()
+func 00417118 s16* nw::snd::internal::driver::SequenceTrack::getVariable(s32 index)
+func 0041712C void nw::snd::internal::driver::SequenceTrack::setSurroundPan(f32 pan)
+func 00417134 void nw::snd::internal::driver::SequenceTrack::pauseAllChannels(bool isPaused)
+func 00417188 void nw::snd::internal::driver::SequenceTrack::setBiquadFilter(s8 type, f32 value)
+func 00417194 void nw::snd::internal::driver::SequenceTrack::setTrackVariable(s32 index, s16 value)
+func 004171A4 void nw::snd::internal::driver::SequenceTrack::setVelocityRange(u8 range)
+func 004171AC void nw::snd::internal::driver::SequenceTrack::releaseAllChannels(s32 release)
+func 00417200 void nw::snd::internal::driver::SequenceTrack::updateChannelParam()
+func 00417598 static void nw::snd::internal::driver::SequenceTrack::channelCallback(nw::snd::internal::driver::Channel* dropChannel, s32 status, nw::snd::internal::driver::SequenceTrack* track)
+func 00417614 void nw::snd::internal::driver::SequenceTrack::updateChannelLength()
+func 00417690 void nw::snd::internal::driver::SequenceTrack::open()
+func 004176AC void nw::snd::internal::driver::SequenceTrack::close()
+func 00417710 nw::snd::internal::driver::Channel* nw::snd::internal::driver::SequenceTrack::noteOn(u8 key, s32 velocity, s32 length, bool isTie)
+func 00417A30 void nw::snd::internal::driver::SequenceTrack::setPan(f32 pan)
+func 00417A38 void nw::snd::internal::driver::SequenceTrack::setMute(s32 mute)
+func 00417AFC void nw::snd::internal::driver::SequenceTrack::setPitch(f32 pitch)
+func 00417B04 void nw::snd::internal::driver::SequenceTrack::initParam()
+func 00417C7C void nw::snd::internal::driver::SequenceTrack::setVolume(f32 volume)
+func 0041B66C void nw::snd::internal::driver::SequenceSoundPlayer::updateTick()
+func 0041B844 void nw::snd::internal::driver::SequenceSoundPlayer::requestLoad(const nw::snd::internal::driver::SequenceSoundStartInfo* startInfo, const nw::snd::internal::driver::SequenceSoundLoadInfo* loadInfo)
+func 0041B898 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackPan(u32 trackFlags, f32 pan)
+func 0041B8B4 void nw::snd::internal::driver::SequenceSoundPlayer::finishPlayer()
+func 0041B930 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackMute(u32 trackFlags, s32 mute)
+func 0041B9B4 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackPitch(u32 trackFlags, f32 pitch)
+func 0041B9CC nw::snd::internal::driver::SequenceTrack* nw::snd::internal::driver::SequenceSoundPlayer::getPlayerTrack(s32 trackNo)
+func 0041B9E0 s16* nw::snd::internal::driver::SequenceSoundPlayer::getVariable(s32 index)
+func 0041BA0C void nw::snd::internal::driver::SequenceSoundPlayer::setTrackVolume(u32 trackFlags, f32 volume)
+func 0041BA28 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackLowPassFreq(u32 trackFlags, f32 freq)
+func 0041BA40 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackSilence(u32 trackFlags, bool isSilent, s32 fadeTime)
+func 0041BAC8 void nw::snd::internal::driver::SequenceSoundPlayer::setLocalVariable(s32 index, s16 value)
+func 0041BAD4 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackPanRange(u32 trackFlags, f32 range)
+func 0041BB00 bool nw::snd::internal::driver::SequenceSoundPlayer::setTrackBankIndex(u32 trackFlags, s32 bankIndex)
+func 0041BB9C void nw::snd::internal::driver::SequenceSoundPlayer::setTrackTranspose(u32 trackFlags, s8 transpose)
+func 0041BC20 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackSurroundPan(u32 trackFlags, f32 pan)
+func 0041BC38 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackBiquadFilter(u32 trackFlags, s32 type, f32 value)
+func 0041BCC8 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackVelocityRange(u32 trackFlags, u8 range)
+func 0041BD78 void nw::snd::internal::driver::SequenceSoundPlayer::setUserProcCallback(void* callback, void* arg)
+func 0041BD84 void nw::snd::internal::driver::SequenceSoundPlayer::callUserProc(u16 procId, nw::snd::internal::driver::SequenceTrack* track)
+func 0041BDF4 void nw::snd::internal::driver::SequenceSoundPlayer::skip(s32 offsetType, s32 offset)
+func 0041BE78 void nw::snd::internal::driver::SequenceSoundPlayer::setup(const nw::snd::internal::driver::SequenceSoundSetupArg* arg)
+func 0041BF50 nw::snd::internal::driver::Channel* nw::snd::internal::driver::SequenceSoundPlayer::noteOn(s32 bankIndex, const nw::snd::internal::driver::NoteOnInfo* info)
+func 0041BF88 void nw::snd::internal::driver::SequenceSoundPlayer::update()
+func 0041C320 void nw::snd::internal::driver::SequenceSoundPlayer::prepare(const nw::snd::internal::driver::SequenceSoundFileSet* fileSet)
+func 0041C4F8 void nw::snd::internal::driver::SequenceSoundPlayer::skipTick()
+func 0041BF80 void nw::snd::internal::driver::SequenceSoundPlayer::onUpdateFrame()
+func 0041BA24 void nw::snd::internal::driver::SequenceSoundPlayer::channelCallback(nw::snd::internal::driver::Channel* channel)
+func 0058F408 void nw::snd::internal::driver::SequenceSoundPlayer::onShutdown()
+func 00419004 void nw::snd::internal::driver::WaveSoundPlayer::onUpdateFrame()
+func 0058F3FC void nw::snd::internal::driver::WaveSoundPlayer::onShutdown()
+func 0041A2D4 void nw::snd::internal::driver::StreamSoundPlayer::onBeginFrame()
+func 0041AE6C void nw::snd::internal::driver::StreamSoundPlayer::onUpdateFrame()
+func 0058F168 void nw::snd::internal::driver::StreamSoundPlayer::onShutdown()
+func 00418B94 void nw::snd::internal::driver::WaveSoundPlayer::requestLoad(const nw::snd::internal::driver::WaveSoundStartInfo* startInfo, const nw::snd::internal::driver::WaveSoundLoadInfo* loadInfo)
+func 00418BDC bool nw::snd::internal::driver::WaveSoundPlayer::startChannel()
+func 00418D38 void nw::snd::internal::driver::WaveSoundPlayer::updateChannel()
+func 00418F60 static void nw::snd::internal::driver::WaveSoundPlayer::channelCallback(nw::snd::internal::driver::Channel* dropChannel, s32 status, nw::snd::internal::driver::WaveSoundPlayer* player)
+func 0041900C void nw::snd::internal::driver::WaveSoundPlayer::update()
+func 00419288 void nw::snd::internal::driver::WaveSoundPlayer::prepare(const nw::snd::internal::driver::WaveSoundStartInfo* startInfo, const nw::snd::internal::driver::WaveSoundFileSet* fileSet)
+func 0056A2BC nw::snd::internal::WaveSoundDataRecord* nw::snd::internal::WaveSoundFileInfoBlock::getWaveSoundData(s32 index)
+func 0056A32C nw::snd::internal::WaveSoundParamRecord* nw::snd::internal::WaveSoundDataRecord::getParam()
+func 0056A338 u8 nw::snd::internal::WaveSoundParamRecord::getLowPassFreq()
+func 0056A35C void nw::snd::internal::WaveSoundParamRecord::getSends(u8* mainSend, u8* fxSends, s32 count)
+func 0056A448 nw::snd::internal::AdshrCurve* nw::snd::internal::WaveSoundParamRecord::getAdshrCurve()
+func 0056A480 u8 nw::snd::internal::WaveSoundParamRecord::getBiquadFilterType()
+func 0056A4A8 u8 nw::snd::internal::WaveSoundParamRecord::getBiquadFilterValue()
+func 0056A4D0 s8 nw::snd::internal::WaveSoundParamRecord::getSurroundPan()
+func 0056A4F8 u8 nw::snd::internal::WaveSoundParamRecord::getPan()
+func 0056A51C f32 nw::snd::internal::WaveSoundParamRecord::getPitch()
+func 0056C6A8 bool nw::snd::internal::WaveSoundFileReader::readPlayParam(nw::snd::internal::WaveSoundPlayParam* outParam, s32 index)
+func 00418AE4 bool nw::snd::internal::driver::WaveSoundLoader::isInUse()
+func 00418B00 void nw::snd::internal::driver::WaveSoundLoader::freePlayerHeap()
+func 0041B530 bool nw::snd::internal::driver::SequenceSoundLoader::isInUse()
+func 0041B54C void nw::snd::internal::driver::SequenceSoundLoader::freePlayerHeap()
+func 00419D34 bool nw::snd::internal::driver::StreamSoundPlayer::loadHeader(bool isSucceeded, nn::snd::AdpcmParam** adpcmParams, u16 assignNumber)
+func 0041A294 void nw::snd::internal::driver::StreamSoundPlayer::setTrackPan(u32 trackFlags, f32 pan)
+func 0041A2DC void nw::snd::internal::driver::StreamSoundPlayer::updateBuffer()
+func 0041A57C bool nw::snd::internal::driver::StreamSoundPlayer::loadStreamData(bool isSucceeded, s32 blockIndex, s32 sampleCount, s32 startSample, s32 startOffset, nn::snd::AdpcmContext** adpcmContexts, s32 loopCount, bool isLastBlock)
+func 0041A6E8 void nw::snd::internal::driver::StreamSoundPlayer::setTrackVolume(u32 trackFlags, f32 volume)
+func 0041A728 void nw::snd::internal::driver::StreamSoundPlayer::updateVoiceParams(nw::snd::internal::driver::StreamTrack* track)
+func 0041A9D0 static void nw::snd::internal::driver::StreamSoundPlayer::voiceCallback(nw::snd::internal::driver::MultiVoice* voice, s32 status, nw::snd::internal::driver::StreamChannel* channel)
+func 0041AA08 void nw::snd::internal::driver::StreamSoundPlayer::setTrackSurroundPan(u32 trackFlags, f32 pan)
+func 0041AA48 void nw::snd::internal::driver::StreamSoundPlayer::setTrackInitialVolume(u32 trackFlags, u8 volume)
+func 0041AE74 void nw::snd::internal::driver::StreamSoundPlayer::update()
+func 0041B018 bool nw::snd::internal::driver::StreamSoundPlayer::prepare(nw::snd::internal::driver::StreamSoundLoader* loader, u8 startOffsetType, s32 startOffset)
+func 00417DA0 void nw::snd::internal::driver::StreamChannel::appendWaveBuffer(nn::snd::WaveBuffer* waveBuffer, bool isLast)
+func 00415F4C void nw::snd::internal::driver::StreamSoundLoader::requestLoadData(void** bufferAddresses, u32 blockIndex, s32 startOffset, s32 priority)
+func 004143B4 void nw::snd::internal::driver::MultiVoice::setAdpcmParam(s32 channel, const nn::snd::AdpcmParam* param)
+func 00414490 void nw::snd::internal::driver::MultiVoice::appendWaveBuffer(s32 channel, nn::snd::WaveBuffer* waveBuffer, bool isLast)
+func 004144B8 static void nw::snd::internal::driver::MultiVoice::calcOffsetAdpcmContext(nn::snd::AdpcmContext* context, const nn::snd::AdpcmParam* param, s32 offsetSamples, s32 dataAddress)
+func 004145B8 void nw::snd::internal::driver::MultiVoice::setSurroundPreprocessed(bool isPreprocessed)
+func 00413F10 static s32 nw::snd::internal::driver::MultiVoice::frameToByte(s32 frame, s32 format)
+func 0056D4BC s32 nw::snd::internal::driver::MultiVoice::getFormat()
+func 0041CAE4 void nw::snd::internal::driver::Channel::setUserBiquadFilter(s32 type, f32 value)
+func 0041CA24 void nw::snd::internal::driver::Channel::updateSweep(s32 count)
+func 0041D1FC void nw::snd::internal::driver::Channel::noteOff()
+func 0041CAF0 void nw::snd::internal::driver::Channel::appendWaveBuffer(const nw::snd::internal::WaveInfo* waveInfo, s32 startOffset)
+func 00413394 void nw::snd::internal::WaveArchiveFileReader::initialize(void* file, bool isLoadIndividual)
+func 004134C0 void nw::snd::internal::WaveArchiveFileReader::finalize()
+func 00413470 void nw::snd::internal::WaveArchiveFileReader::clearLoadTable()
+func 004137E4 static s32 nw::snd::internal::Util::calcRandom()
+func 00413810 static s32 nw::snd::internal::Util::calcLowPassFreq(f32 scale)
+func 004138A8 static f32 nw::snd::internal::Util::calcPanRatio(f32 pan, const nw::snd::internal::PanInfo* panInfo)
+func 004139B0 static f32 nw::snd::internal::Util::calcPitchRatio(s32 pitch)
+func 00413ADC static f32 nw::snd::internal::Util::calcVolumeRatio(f32 decibels)
+func 00413B34 static s32 nw::snd::internal::Util::getByteBySample(s32 sampleCount, s32 format)
+func 00413BA4 static f32 nw::snd::internal::Util::calcSurroundPanRatio(f32 surroundPan, const nw::snd::internal::PanInfo* panInfo)
+func 0041D79C s32 nw::snd::internal::PoolImpl::createImpl(void* buffer, u32 size, u32 objectSize)
+func 0041D7FC void nw::snd::internal::PoolImpl::destroyImpl(void* buffer, u32 size)
+func 0041D830 void nw::snd::internal::PoolImpl::freeImpl(void* object)
+func 0041D840 void* nw::snd::internal::PoolImpl::allocImpl()
+func 0056F134 s32 nw::snd::internal::PoolImpl::countImpl()
+func 0041DBD0 void nw::snd::internal::FrameHeap::loadState(s32 level)
+func 0041DCAC s32 nw::snd::internal::FrameHeap::saveState()
+func 0041E178 void nw::snd::SoundHeap::loadState(s32 level)
+func 0041E018 static void nw::snd::SoundHeap::disposeCallback(void* start, u32 size)
+func 0056F600 s32 nw::font::ResFontBase::findGlyphIndex(u16 code)
+func 0056F744 void nw::font::ResFontBase::getGlyphByIndex(nw::font::Glyph* glyph, u32 index)
+func 004201B8 void nw::font::ResFont::initializeTexture()
+func 0042021C void nw::font::ResFont::setResourceBuffer(nw::ut::BinaryFileHeader* resource, nw::font::OldFontInformation* fontInfo, const nw::font::FontKerningTable* kerningTable)
+func 004202DC void* nw::font::ResFont::removeResource()
+func 00420F0C bool nw::font::ResFont::setResource(void* resource)
+func 004210B4 static nw::font::FontInformation* nw::font::ResFont::rebuild(nw::ut::BinaryFileHeader* file)
+func 0042128C void nw::font::TextureObject::set(s32 name, const void* image, s32 format, u16 width, u16 height, u16 sheetCount, u32 sheetSize, bool isInterpolated)
+func 00420434 u16 nw::font::CharStrmReader::readNextCharSjis()
+func 0042046C u16 nw::font::CharStrmReader::readNextCharUtf8()
+func 004204D8 u16 nw::font::CharStrmReader::readNextCharUtf16()
+func 004204EC u16 nw::font::CharStrmReader::readNextCharCp1252()
+func 00420EFC nw::font::Font::~Font()
+func 00421638 void StaffCreditText::showRights(MessageWriter* writer)
+func 00422298 ItemPanel::ItemPanel(AnimLayout* parent, const sead::SafeString& partName)
+func 00569310 static nw::ut::Rect getTextDrawRect(nw::lyt::TextBox* textBox)
+func 00415228 void nw::snd::internal::driver::SoundThreadPlayerCallback::onBeginFrame()
+func 00415644 void nw::snd::internal::driver::SoundThread::registerUpdateCallback(nw::snd::internal::driver::SoundThreadPlayerCallback* callback)
+func 0041AB88 s32 nw::snd::internal::driver::StreamSoundPlayer::setup(nw::snd::internal::driver::StreamBufferPool* bufferPool, u32 channelCount, u32 trackFlags, f32 pitch, const nw::snd::internal::driver::StreamTrackParam* trackParams, u8 streamType, bool isLoop, s32 loopStart, s32 loopEnd, u8 mainSend, const u8* fxSends)
+func 004188A4 nw::snd::internal::driver::HardwareManager::HardwareManager()
+func 0041376C void nw::snd::internal::driver::getSineLfo(f32 phase)
+func 00413708 f32 nw::snd::internal::driver::getTriangleLfo(f32 phase)
+func 00413768 void nw::snd::internal::driver::getSawLfo(f32 phase)
+func 004136EC f32 nw::snd::internal::driver::getSquareLfo(f32 phase)
+func 004136CC f32 nw::snd::internal::driver::getRandomLfo(f32 phase)
+func 0041522C void nw::snd::internal::driver::SoundThread::recordProfile(const nn::os::Tick* ticks)
+func 0067F858 void nw::snd::internal::driver::SequenceSoundPlayer::setTrackParam(u32 trackFlags, s32 setterFunction, s32 setterThisAdjustment, f32 value)
+func 0056D49C bool nw::snd::internal::driver::MultiVoice::isPlaying()
+func 0056D488 s32 nw::snd::internal::driver::MultiVoice::getPlayPosition()
+func 00564678 s32 nn::snd::Voice::getPlayPosition()
+func 00564680 s32 nn::snd::VoiceImpl::getPlayPosition()
+func 0041DFB4 nw::snd::internal::WaveSound::WaveSound(nw::snd::internal::WaveSoundInstanceManager* instanceManager)
+template 0066BE5C StateMachine<ItemPanel>::change(s32 state)
+var 007A3DC4 s16 sGlobalSequenceVariables[16]
+var 007164C0 s32 sMaxSkipTickPerFrame
+var 007164B8 bool sIsMmlDebugPrintEnabled
+var 007A87D8 nw::snd::internal::driver::DisposeCallbackManager sDisposeCallbackManager
+var 007164C8 u16 sNextStreamAssignNumber
+var 007164D8 u32 sRandomSeed
+var 007A3578 void* sLfoCurves[128]
+var 006BB410 u16 sLowPassFreqs[24]
+var 006BB440 f32 sSemitonePitchRatios[12]
+var 006BB470 f32 sFinePitchRatios[256]
+var 0072579C nw::snd::internal::AdshrCurve sDefaultAdshrCurve
+var 00725798 s32 sDisposeCallbackManagerGuard
+var 006BB358 nw::snd::internal::driver::SequenceTrackSetter sTrackMuteSetter
+var 006BB360 nw::snd::internal::driver::SequenceTrackSetter sTrackSilenceSetter
+var 006BB368 nw::snd::internal::driver::SequenceTrackSetter sTrackVolumeSetter
+var 006BB370 nw::snd::internal::driver::SequenceTrackSetter sTrackPitchSetter
+var 006BB378 nw::snd::internal::driver::SequenceTrackSetter sTrackPanSetter
+var 006BB380 nw::snd::internal::driver::SequenceTrackSetter sTrackSurroundPanSetter
+var 006BB388 nw::snd::internal::driver::SequenceTrackSetter sTrackLowPassFreqSetter
+var 006BB390 nw::snd::internal::driver::SequenceTrackSetter sTrackBiquadFilterSetter
+var 006BB398 nw::snd::internal::driver::SequenceTrackSetter sTrackPanRangeSetter
+var 006BB3A0 nw::snd::internal::driver::SequenceTrackSetter sTrackBankIndexSetter
+var 006BB3A8 nw::snd::internal::driver::SequenceTrackSetter sTrackTransposeSetter
+var 006BB3B0 nw::snd::internal::driver::SequenceTrackSetter sTrackVelocityRangeSetter
+var 006BB3B8 nw::snd::internal::driver::NoteOnInfo sDefaultNoteOnInfo
+var 006BB330 f32 sTriangleLfoSlopes[5]
+var 006BB344 f32 sTriangleLfoOffsets[5]
+var 006BC690 f32 sVolumeRatios[61]
+var 007164DC f32* sPanTables[3]
+var 007164E8 f32* sSurroundOutputPanTables[3]
+var 007164F4 s32 sWaveSoundTypeInfo
+local 0041343C oldWaveFile=b,0.0.r0
+local 00416F08 silenceVolume=b,0.0.r4 counter=b,0.2.r0 frames=b,0.3.r1 volumeNow=13,1.0.r0 volumeFrom=15,0.1.r10 channel=0,0.2.r5
+local 004170E4 channel=0,0.1.r4
+local 00417134 channel=0,0.1.r4 isChannelPaused=a,1.0.r0
+local 004171AC channel=0,0.3.r4
+local 00417614 currentChannel=1b,0.0.r4 sweepChannel=0,0.1.r0
+local 0041B590 variableIndex=0,0.28.r1 variableSlots=20,0.0.r3 trackIndex=26,0.0.r2 trackCount=26,0.1.r1 trackSlots=28,0.3.r12
+local 0041B66C ticksPerMs=0,0.10.s19 restTimeLow=11,0.2.r9 restTimeHigh=11,0.3.r10 tickTimeLow=11,0.7.r0 tickTimeHigh=11,0.7.r1 oldRestTimeLow=1d,0.0.F0 isAnyTrackOpen=1d,0.7.r8 trackNo=1d,0.9.r4 trackSlot=2b,0.0.r7 track=2b,0.1.r6 finishedTrack=37,0.0.r0
+local 0041B844 startOffsetType=0,0.1.r3
+local 0041B8B4 track=a,0.0.r0 trackSlot=10,0.0.r6
+local 0041B930 restFlags=0,0.1.r4 track=e,0.1.r0 adjustedTrack=12,0.0.r2
+local 0041BE38 track=7,0.1.r0
+local 0041BE78 trackCount=0,0.3.r4 countFlags=0,0.5.r0 restFlags=18,0.0.r4 trackNo=18,0.1.r5 playerTrackNo=1e,0.7.r1 track=1e,0.6.r7
+local 0041C4F8 skippedTickNum=67,0.1.r10 releasedTrack=7,0.1.r5 isAnyTrackOpen=3c,0.5.r8 trackNo=3c,0.7.r4 trackSlot=48,0.0.r7 track=48,0.1.r5 finishedTrack=54,0.0.r0
+local 0041C6E8 trackIndex=0,0.53.r2 trackCount=0,0.55.r1 trackSlots=2f,0.3.r12
+local 0041CA24 sweepCounter=0,0.2.r1
+local 004135B4 signature=0,0.1.r2 version=4,0.0.r3
+local 00413708 quarter=0,0.14.r0 slopes=b28 offsets=b14
+local 004137E4 newSeed=0,0.4.r2
+local 00413810 freq=e,0.0.r0
+local 004138A8 limit=0,0.0.s1 panTable=16,0.3.r1 ratio=16,0.9.s0
+local 004139B0 octave=0,0.2.r1 semitone=19,0.4.r2 fraction=19,0.6.r3 ratio=19,0.0.s0 upCount=24,0.0.r0 downOctave=2b,0.0.r0 downCount=31,0.0.r0
+local 00413B34 byteCount=0,0.1.r2 adpcmFrameCount=9,0.9.r1
+local 00413BA4 ratio=a,0.10.s0
+local 00413C2C archiveInfo=b50 bankReader=b30 archiveReader=b40 result=14,1.0.r0 waveIdTable=0,0.14.r6 waveCount=12,0.1.F0 archiveFile=19,0.3.r8
+local 00413D54 noteInfo=b50 archiveInfo=b38 waveSoundReader=b18 archiveReader=b28 archiveFile=0,0.20.r4
+local 00413DF8 voice=a,0.0.r5 sampleFormat=d,0.4.r1 voiceInterpolation=1c,0.6.r1
+local 00413F10 byteCount=0,0.1.r2 adpcmFrameCount=9,0.7.r1 nibbleCount=15,1.1.r0
+local 00413F7C newMainSend=0,0.2.s1
+local 00413FE0 voice=d,0.0.r0
+local 00414038 panInfo=b40 mainVolume=0,0.5.s20 fxSendA=10,0.0.s21 fxSendB=18,0.0.s22 rightRatio=0,0.3.s16 leftRatio=a2,0.6.s5 frontRatio=a2,0.5.s4 rearRatio=8c,0.8.s19 monoRatio=55,0.2.s0
+local 004143C0 voice=7,0.0.r0
+local 00414428 isTypeChanged=e,1.0.r2 oldType=9,0.2.F0
+local 004144B8 samples=b3c address=0,0.3.r5 decodedCount=0,0.4.r4
+local 0041450C voice=7,0.0.r0 voiceInterpolation=a,0.1.r1
+local 004145B8 voice=7,0.0.r0
+local 00414648 otherVoice=1a,0.0.r6
+local 0041497C i=f,0.1.r4 voice=a,0.0.r0
+local 004149E4 voice=a,0.0.r0
+local 00414A40 newVoice=16,0.4.r5 isDropped=27,0.2.r0 allocatedVoice=3e,0.0.r0
+local 00414E2C mix=b40 voice=21,0.0.r6
+local 00415048 tick=b18 currentTick=b10
+local 0041522C load=17,0.55.s16 dspCycles=8,0.9.r0 histogramSlot=65,0.0.r1 record=77,0.0.r5
+local 0067F790 usedNode=5,0.0.r6
+local 00415F4C memory=0,0.6.r0 newTask=a,1.0.r0 task=15,0.0.r4 channel=1c,0.2.r1 channelCounter=1c,0.0.r0
+local 00417200 fxSends=b48 volume=c,1.0.r6 volume2=18,1.0.r0 sequenceVolume=26,1.0.r0 pitchBend=3c,1.0.r0 pan=54,1.0.r0 surroundPan=74,1.0.r0 volumeProduct=21,0.1.r7 volumeRatio=2f,0.10.s0 userVolume=2f,0.12.s17 userPitchRatio=45,0.7.s19 userPitch=45,0.14.s18 panRatio=65,1.0.s22 userPan=6a,0.9.s16 surroundPanRatio=7d,0.4.s0 extSurroundPan=89,0.4.s1 biquadFilterValue=90,0.4.s23 lowPassFreq=96,0.0.s21 userSurroundPan=96,0.1.s20 userMainSend=96,0.8.s22 fxSendSlot=9f,0.4.r1 channel=ac,0.0.r4
+local 00417B04 targetSlot=1c,0.3.r0 variableIndex=24,0.45.r0 variableSlots=53,0.1.r2
+local 00417D28 channel=0,0.5.r4 attachedChannel=10,0.0.r4
+local 004176AC channel=0,0.2.r4 attachedChannel=d,0.0.r4
+local 00417598 channel=d,0.0.r0
+local 00417710 noteInfo=b1048 defaultFields=b44 scaledVelocity=0,0.7.r2 noteVelocity=14,0.0.r4 velocityRatio=16,0.3.s0 velocityRatio2=25,0.4.s0 noteChannel=0,0.10.r5 newChannel=b1,0.16.r0 tiedChannel=0,0.12.F0 otherChannel=54,1.0.r4 priorityAddress=0,0.13.r10 playerPriority=44,0.3.r0 silenceVolume=9e,0.1.r4 silenceCounter=9e,0.4.r0 silenceFrames=9e,0.5.r1 silenceVolumeNow=a8,1.0.r0 silenceVolumeFrom=aa,0.1.r9 sweepLength=8f,0.4.r0
+local 00417A38 channel=1a,0.1.r4 attachedChannel=26,0.0.r4 stoppedChannel=e,0.0.r4 track=0,0.2.r5
+local 0041BD84 procParam=b20
+local 0041CAF0 adpcmParam=b50 startSample=0,0.1.r10 channelInfo=1f,0.2.r11 channelData=1f,0.3.r8 startAddress=1f,0.4.k-88 adpcmContexts=2a,0.1.r1
+local 0056D830 scratch=0,0.12.r0 variable=213,0.0.r7 extCommand=215,0.1.F0 extCommand2=250,0.0.F0 extCommand3=261,0.0.F0 extCommand4=264,0.0.F0 lfoDelay=0,0.5.r10 result=28f,0.1.r0 isNegative=2aa,0.1.r4 compareResult=2cf,0.0.r0 callEntry=1ea,0.1.r0 newCallStackDepth=1ea,0.7.r0 movedValue=a7,0.0.r4 moveFrames=a7,0.1.r6 moveTarget=a7,0.4.r9 currentValue=cb,0.0.r0 loopEntry=1fb,0.0.r1 loopCount=1ff,0.0.r0 loopDepth=1f8,0.0.r2 signedValue=16,0.1.r1 callEntry2=1c9,0.1.r0 newAddress=1c0,0.1.r0 openedTrack=1ae,0.3.r5
+local 0041810C busSlot=0,0.1.r4
+local 00418180 busSlot=0,0.2.r5 isOk=a,1.0.r0
+local 00418250 busSlot=0,0.2.r5 isOk=a,1.0.r0
+local 00418384 busSlot=0,0.2.r5
+local 004183E8 busSlot=0,0.2.r6 effectListSlot=d,0.10.r5
+local 004188A4 busSlot=2c,0.0.r1 busTimes=2c,0.9.r5 effectTicks=2c,0.14.r6
+local 00418BDC waveSoundReader=b1018 waveInfo=b90 waveReader=b1c priority=0,0.3.r5 isOk=0,0.9.r0
+local 00418D38 fxSendBytes=b58 userFxSends=b50 firstFxSend=37,0.15.r0 pitch=7,0.4.s20 userPan=29,0.1.s2 lowPassOffset=2e,0.4.s2 mainSendByte=37,0.12.s0 fxSendSlot=4e,0.0.r6 playerSurroundPan=2e,0.1.s7
+local 00418F7C isCallbackRegistered=0,0.4.F0
+local 00418FBC isChannelPaused=6,0.0.r2
+local 0056A2BC table=0,0.1.r0 entry=5,0.0.r1 record=b,0.0.r0
+local 0056A338 value=b8 lowPassFreq=5,1.1.r0
+local 0056A35C value=b18 sendRecord=a,0.1.r12 fxSendNum=a,0.4.r3
+local 0056A448 value=b10 reference=8,0.1.r0
+local 0056A480 filterBits=b8
+local 0056A4A8 filterBits=b8
+local 0056A4D0 panBits=b8
+local 0056A4F8 panBits=b8 pan=5,1.1.r0
+local 0056A51C hasPitch=0,0.0.r5 wordIndex=0,0.3.r1 bit=0,0.4.r2
+local 0041900C loadedFiles=38,0.3.r0 waveSoundFile=38,0.4.s16 waveFile=38,0.4.s17 loaderLink=11,0.0.r1
+local 004196AC blockIndex=0,0.4.r0 usedFlagSlot=0,0.6.r1
+local 004196EC flagCount=5,0.1.r1 flagByteCount=5,0.5.r4 usedFlags=d,0.1.r3 freeFlag=10,1.0.r1 byteIndex=1a,0.0.r12 bitIndex=10,1.1.r2
+local 00419C7C trackIndex=0,0.16.r2 trackSlot=14,0.4.r0 channelIndex=22,0.0.r0 channelSlot=23,0.3.r2
+local 0041AB08 shouldPause=c,1.0.r6
+local 0041AB88 result=2c,1.0.r0 buffer=33,0.1.r0 channelIndex=2e,0.2.r6 freedIndex=53,0.2.r5 channelSlot=57,0.2.r7 trackIndex=40,0.0.r0 paramOffset=41,0.1.r1 trackParam=41,0.8.r1
+local 0041AD20 waveInfo=b90 track=a,0.3.r5 channel=1b,0.1.r0 shouldPause=30,0.1.r5
+local 0041B0F4 bufferIndex=15,0.1.r4 bufferSlot=c,0.2.r6 buffer=c,0.3.r1 voiceSlot=1d,0.2.r0 voice=1d,0.4.r0
+local 0041B208 bufferIndex=a,0.4.r4 bufferSlot=11,0.2.r6 buffer=11,0.3.r1 voiceSlot=22,0.2.r0 voice=22,0.4.r0
+local 004197B8 lowestNode=11,0.0.r0 oldVoiceNum=16,0.1.r8 oldCallback=16,0.2.r6 oldCallbackArg=16,0.2.r9 voice=25,0.3.r5 result=25,0.7.r0
+local 00419D34 bufferAddresses=b48 paramRecord=12,0.3.r2 trackRecord=12,0.7.r1 channelNo=12,0.39.r0 blockCount=71,0.0.r0 bufferSize=6b,0.3.r0 channel=cf,0.3.r4 voice=cf,0.9.r0 voiceSlot=ff,0.2.r0 allocatedVoice=ff,0.4.r0 freedIndex=10b,0.1.r4 bufferSlot=10f,0.2.r6 buffer=10f,0.3.r1 trackNo=e1,0.1.r10 trackSlot=e5,0.2.r6 trackChannel=e5,0.1.r4 trackVoice=ef,0.6.r9 channelIndex=13f,0.1.r4 adpcmParam=143,0.0.r2
+local 0041A2DC bufferAddresses=b40 waveBufferSlot=12,0.2.r0 nextLoadingIndex=5c,0.6.r0 nextPlayingIndex=66,0.2.r0
+local 0041A57C channelSlot=18,0.3.r7 restSamples=18,0.6.r9 dataAddress=18,0.7.r8 blockInfo=38,0.3.r0 prepareCounter=4e,0.1.r0
+local 0041A728 fxSends=b50 pitch=8,0.8.s22 volume=15,0.8.s18 pan=15,0.15.s16 trackLowPassFreq=2e,0.9.s5 biquadFilterValue=3b,0.8.s17 userMainSend=8,0.2.s6 trackFilterValue=2e,0.10.s1 fxSendSlot=4e,0.0.r6 voicePan=93,0.0.s0
+local 0041AE74 taskState=7,0.0.r0 task=7,0.1.r5 shouldPause=4d,0.2.r6
+local 0041B018 assignNumber=5,0.8.r2
+local 0067F7F4 usedNode=5,0.0.r6
+local 0041BA40 restFlags=0,0.1.r4 track=f,0.1.r0 adjustedTrack=13,0.0.r0
+local 0041BB00 restFlags=0,0.0.r4 track=14,0.1.r0 adjustedTrack=18,0.0.r0 isSet=24,0.0.r0
+local 0041BB9C restFlags=0,0.1.r4 track=e,0.1.r0 adjustedTrack=12,0.0.r2
+local 0041BC38 restFlags=0,0.1.r4 track=10,0.1.r0 adjustedTrack=14,0.0.r0
+local 0041BCC8 restFlags=0,0.1.r4 track=e,0.1.r0 adjustedTrack=12,0.0.r2
+local 0041BF88 fileSet=b50 sequenceReader=b24 firstTrack=7f,0.0.r4 bankSlot=90,0.1.r7 loaderLink=1a,0.0.r1 scratch=a,0.0.r0 finishedLoader=4c,0.0.r0
+local 0041C320 sequenceReader=b20 firstTrack=8,0.0.r4 fileSlot=17,0.1.r7
+local 0041C888 node=13,0.1.r4 callbackNode=26,0.1.r0 callbackTable=26,0.2.r1 nextNode=26,0.9.r5
+local 0041C998 track=0,0.3.r0
+local 0041CA44 newChannel=0,0.6.r4 voice=9,0.7.r0
+local 0041D290 voiceIndex=2d,0.0.r8 isUsed=27,0.1.k-56 voiceOffset=e,0.2.r6 waveBuffer=11,0.3.r5 status=11,0.4.r1 dataAddress=19,0.0.r9 usedChannel=33,0.0.r0 stoppedChannel=3d,0.0.r4
+local 0041D3F8 lfoTargetSlot=32,0.3.r0 interpolation=3a,0.5.r0
+local 0041D698 delayCounter=0,0.1.r3 newDelayCounter=4,0.0.r12 counter=1b,0.5.s0
+local 0041D79C object=0,0.2.r4 alignedSize=0,0.4.r6 objectCount=0,0.8.r0
+local 0041D7FC object=0,0.0.r3
+local 0041DBD0 isDisposed=4,0.1.r8 sectionNode=a,0.0.r5 callbackNode=f,1.0.r4 disposeFunction=14,0.1.r3
+local 0041DCAC level=a,1.1.r0
+local 0041DE44 priority=0,0.5.r6 otherPriority=f,0.4.r2
+local 0041E1C4 level=0,0.6.r4
+local 0041FFDC end=0,0.1.r0
+local 0042125C resource=0,0.3.F0
+local 0056F490 high=25,1.0.r3 low=21,1.0.r12 middle=9,0.1.r0 middleCode=9,0.4.F0 secondTable=f,0.3.r3 secondLow=f,0.1.r12 secondHigh=f,0.4.r1 secondMiddle=14,0.1.r0 secondCode=14,0.4.F0
+local 0056F588 glyphIndex=0,0.1.r0 widthIndex=10,0.1.r0
+local 0056F600 glyphIndex=0,0.1.r0 first=12,0.2.r3 last=12,0.4.r12 middle=18,0.4.r2 middleCode=18,0.6.F0
+local 0056F70C glyphIndex=0,0.3.r0
+local 0056F744 glyphInfo=0,0.4.r4 sheet=0,0.13.r2 widthIndex=19,0.1.r1 cellIndex=23,0.13.r0
+local 00420434 code=0,0.1.r1 nextText=6,1.0.r2
+local 0042046C code=0,0.1.r2 nextText=15,0.2.r1
+local 004204D8 code=0,0.1.r2
+local 004204EC code=0,0.1.r2
+local 00420F0C signature=6,0.0.r1 blockCount=2a,0.1.r3 block=c,0.3.r1 blockCount2=c,0.1.r3 blockCount3=48,0.1.r7 block2=48,0.5.r0 fontInfo=33,0.0.r2 kerningTable=6,0.3.r6 isValid=1e,0.4.r0
+local 004210B4 fontInfo=0,0.0.r3 blockIndex=0,0.1.r2 block=0,0.5.r1 blockKind=f,0.0.r12 nextCodeMap=48,0.0.r4 codeMap=48,0.1.r12 nextWidths=42,0.0.r4 widths=42,0.1.r12 widthsOffset=32,0.3.r12 codeMapOffset=39,0.0.r12 oldWidthsOffset=26,0.3.r12 oldCodeMapOffset=2d,0.0.r12
+local 0042128C imageAddress=7,1.0.r0
+local 00421494 isDone=0,0.2.r1 newAlpha=c,1.0.r0
+local 004215C8 isDone=0,0.2.r1 newAlpha=a,1.0.r0
+local 00421510 startY=a,1.0.s0 textHeight=0,0.1.s3
+local 00421638 textRect=b38 message=b28 textHeight=24,0.7.s0
+local 004217C0 layoutName=b28 jobPane=0,0.40.r5 namePane=33,0.8.r5 rightsPane=47,0.8.r5 typeInfo=29,0.3.r0 typeInfo2=3d,0.3.r0 typeInfo3=51,0.3.r0
+local 00421D88 timer=f,0.3.r0
+local 00422298 memory=0,0.50.r0 layout=31,1.0.r5 length=35,0.14.r7 newTouchArea=51,0.77.r0 touchFlags=a3,0.10.r1
+local 004229B8 position=b18
+local 00422A48 position=b18 touchPosition=8,0.4.r0 touchY=8,0.5.s1
+local 00422AB4 positionX=b30 positionY=b2c position=b28 isArrivedX=0,0.19.r5 isArrived=0,0.24.r5 newY=0,0.25.r2
+local 00422B8C positionX=b30 positionY=b2c position=b28 touchPosition=a,0.14.r5 newY=a,0.27.r3 track=2c,0.3.r0
+local 00423158 memory=0,0.24.r0 layout=19,1.0.r6
+local 004233C0 isTouched=0,0.3.r0 maxDistance=f,0.1.s1 distance=f,0.4.s0

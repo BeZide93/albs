@@ -1,0 +1,330 @@
+class 006EF7EC NpcGameTreasureEmptyEvent
+class 006E5868 ArrowButton
+class 006E5AC4 TaskCircleWipe
+class 006E5BB4 KinStaCounter
+class 006E5C48 NumberCounterWidget
+class 006E8178 GameCoinCounter
+class 006E5CD0 ActorIdFilter
+class 006E5F34 CameraLimitRail
+class 006F7780 TagCameraFocusEnemyDelegate
+class 006F4B78 AreaPlayerStateCheckDelegate
+class S_TagCameraFocusEnemy_418 TagCameraFocusEnemyNode
+class S_0049EEDC_ Segment2f
+same S_00370A9C ShadowLinkEntry
+same S_00371554 MapAnim
+same S_003717C4 ActorParam
+same S_0037332C NpcGameTreasureBase
+same S_00373364 NpcGameTreasureBase
+same S_00373468 NpcGameTreasureBase
+same S_0048C3DC sead::PtrArrayImpl
+same S_0037654C ArrowButton
+same S_00376774 ArrowButton
+same S_00559010 ArrowButton
+same S_00558FC8 ArrowButton
+same S_0068C58C sead::Vector2f
+same S_0049EEDC sead::Vector2f
+same S_0037A9E8 FaderDrawInfo
+same S_0037DBD8 AreaPlayerStateCheck
+same S_0037DCFC RailPoint
+same S_0037E190 MapRoom
+struct RandomSelectorEntry 8
+struct CameraLimitRailSegment 4C sead::TreeNode
+size TagCameraFocusEnemyDelegate 10
+size AreaPlayerStateCheckDelegate 10
+size ActorIdFilter 8
+size TagCameraFocusEnemyNode 4
+size Segment2f 10
+size sead::TreeNode 14
+file F_0036CE40 Math/RandomSelector
+file ActorTalker Actor/ActorTalker
+file AreaDropRandom1Tree Actor/Object/AreaDropRandom1Tree
+file AreaDropRandom2Tree Actor/Object/AreaDropRandom2Tree
+file AreaDropRandom3Tree Actor/Object/AreaDropRandom3Tree
+file C_006E4F14 Actor/Object/MojBeamosJointCallback
+file F_0036DEC8 Actor/Boss/BlackShueyesBallFormation
+file C_006E4F20 Actor/Enemy/EnemyClioneJointCallback
+file F_003705A0 Net/ShadowLinkEntry
+file F_00370A58 Net/ShadowLinkEntryConstruct
+file F_00370B28 Actor/Enemy/EnemyHockBockBulletReaction
+file C_006E4F5C Actor/Enemy/EnemyHockBockBullet
+file F_00370CA8 Actor/Enemy/EnemyHockBockBulletDie
+file C_006F553C Gfx/MaterialHookList
+file F_00371554 Field/MapAnim
+file MojCandleWallDokuro Actor/Object/MojCandleWallDokuro
+file F_0037158C Actor/Object/MojColiseumAudienceKill
+file MojColiseumAudience Actor/Object/MojColiseumAudience
+file MojFloorBreakDokuro Actor/Object/MojFloorBreakDokuro
+file C_006EF7EC Event/NpcGameTreasureEmptyEvent
+file C_006E5394 Actor/Npc/NpcGameTreasureBase
+file NpcMilkBarMasterUra Actor/Npc/NpcMilkBarMasterUra
+file NpcShopManGoldenBee Actor/Npc/NpcShopManGoldenBee
+file F_00374AC4 Actor/Npc/NpcShopManItemStateBaseInit
+file F_00375C40 Actor/Object/ObjEventStoneBeautyStates
+file ObjEventStoneBeauty Actor/Object/ObjEventStoneBeauty
+file F_0037654C Layout/ArrowButtonSetButtons
+file C_006E5868 Layout/ArrowButton
+file C_006E58AC Actor/Player/PlayerPathCheck
+file C_006E58B8 Actor/Player/PlayerBell
+file C_006E5910 Actor/Player/PlayerStatePushPull
+file F_00379B54 Sound/SoundGroupMgrCreate
+file TagCameraFocusEnemy Actor/TagCameraFocusEnemy
+file TagCaveBombEntrance Actor/TagCaveBombEntrance
+file TagOverwriteRestart Actor/TagOverwriteRestart
+file C_006E5AC4 Scene/TaskCircleWipe
+file F_0037B0AC Scene/TaskFileFormatCheckStates
+file C_006E5BB4 Hud/KinStaCounter
+file C_006E5C48 Hud/NumberCounterWidget
+file F_0037C06C Actor/Object/ThrowGuideUpdate
+file F_0037C358 Actor/Object/ThrowGuideStart
+file C_006E5CD0 Actor/ActorIdFilter
+file F_0037D414 Actor/Item/PickupItemRise
+file ObjHeart Actor/Item/ObjHeart
+file AreaFixedAngleCamera Camera/AreaFixedAngleCamera
+file AreaPlayerStateCheck Actor/AreaPlayerStateCheck
+file C_006E5F34 Camera/CameraLimitRail
+file F_0037E4D0 Actor/Boss/EnemyDeguRockTilt
+file C_006E5F54 Actor/Boss/EnemyDeguRockJointCallback
+note NpcGameTreasureEmptyEvent Keeps the game going for one more second after the last chest was opened, so that the prize can be seen; only the owner of the game moves meanwhile.
+note NpcGameTreasureBase Owner of the game in which treasure chests are opened. Puts the chests at the points of the room's first rail and shuffles what is in them.
+note NpcGameTreasureBase.mGameStateMachine Runs beside the state machine of the character itself.
+note ArrowButton Arrow that can be touched or pressed as a button; held, it repeats after 20 frames.
+note ArrowButton.mHeldFrames How many frames in a row it has been held.
+note ArrowButton::isTriggered True in the first frame and in every frame from the twentieth on.
+note TaskCircleWipe Fade to black in which a circle closes around the player.
+note NumberCounterWidget Counter that appears, counts to the new number and goes away again.
+note KinStaCounter Shows how many of Mother Maiamai's children the player has.
+note GameCoinCounter Shows the number of Play Coins.
+note ActorIdFilter Picks the actors of one kind.
+note CameraLimitRail Keeps the camera near the rails of a room. The first number of each rail point says how far away from it the camera may be.
+note CameraLimitRail.mSegments All lines between two neighboring points of the rails.
+note CameraLimitRail.mRootSegments The segments that no other segment leads to. Nothing reads them.
+note CameraLimitRail.mSegment The segment nearest to the player.
+note CameraLimitRail.mSegmentRate How far along mSegment the camera is, from 0 to 1.
+note CameraLimitRailSegment.mSide At a right angle to mDirection.
+note TagCameraFocusEnemy Points the camera at a place when its flag 0 comes on or its flag 1 goes off, and lets the enemies it is linked to move meanwhile. Ends when none of them holds the camera any longer.
+note TagCameraFocusEnemy.mCameraParam The camera as it is, or, with mArgs[0] set, one of the game's camera settings.
+note TagCameraFocusEnemy.mFocusFrames The shortest time the camera stays, from mArgs[1].
+note AreaPlayerStateCheck Turns on its flag when the player dashes through it.
+note MojColiseumAudience The audience of an arena; its animation gets faster once all enemies are gone.
+note MojColiseumAudience.mHasSeenEnemies Set as soon as there are enemies, so that it doesn't change before they appear.
+note ObjEventStoneBeauty Stone statue thrown in a scene: flies from the player to its place in a second.
+note ObjHeart.mIsDropped Not placed in the map, but dropped by something.
+note TagOverwriteRestart Once its flag 0 is on, the player restarts at entrance mArgs[0] of this stage. Goes away without doing so when flag 1 is on.
+note PlayerStatePushPull.mIsGrave The player leans against a gravestone in another way.
+note RandomSelector.mFreeEntry Entries that are not used yet, as a list.
+note 0048C3DC Puts the elements in a random order.
+note 0049EEDC outRate is how far along the segment its closest point is, from 0 to 1.
+note 0068C58C 0 is along x, a quarter turn along y.
+field RandomSelectorEntry 0 s32 mValue
+field RandomSelectorEntry 4 f32 mWeight
+field Segment2f 0 sead::Vector2f mStart
+field Segment2f 8 sead::Vector2f mEnd
+field CameraLimitRailSegment 14 RailPoint* mStartPoint
+field CameraLimitRailSegment 18 RailPoint* mEndPoint
+field CameraLimitRailSegment 1C Segment2f mLine
+field CameraLimitRailSegment 2C sead::Vector3f mDirection
+field CameraLimitRailSegment 38 sead::Vector3f mSide
+field CameraLimitRailSegment 44 f32 mLength
+field CameraLimitRailSegment 48 f32 mInvLength
+field CameraLimitRail 4 s32 mType
+field CameraLimitRail 8 s32 mAreaId
+field CameraLimitRail C MapRoom* mRoom
+field CameraLimitRail 10 sead::PtrArrayImpl mSegments
+field CameraLimitRail 1C CameraLimitRailSegment* mSegment
+field CameraLimitRail 20 f32 mSegmentRate
+field CameraLimitRail 28 sead::Vector3f mCameraPosition
+field CameraLimitRail 38 sead::PtrArrayImpl mRootSegments
+field TagCameraFocusEnemyDelegate 4 TagCameraFocusEnemy* mOwner
+field TagCameraFocusEnemyDelegate 8 s32 mFunction[2]
+field AreaPlayerStateCheckDelegate 4 AreaPlayerStateCheck* mOwner
+field AreaPlayerStateCheckDelegate 8 s32 mFunction[2]
+field ActorIdFilter 4 s32 mActorId
+field TagCameraFocusEnemyNode 0 TagCameraFocusEnemyNode* mNext
+field TagCameraFocusEnemy 40C sead::PtrArray<TagCameraFocusEnemyNode> mEnemyIds
+field TagCameraFocusEnemy 418 TagCameraFocusEnemyNode* mFreeNode
+field TagCameraFocusEnemy 41C TagCameraFocusEnemyNode* mNodes
+field TagCameraFocusEnemy 420 TagCameraFocusEnemyNode mNodeBuffer[16]
+field TagCameraFocusEnemy 460 void* mEnemyIdBuffer[16]
+field TagCameraFocusEnemy 4A0 bool mIsPrepared
+field TagCameraFocusEnemy 4A1 bool mNeedsRequest
+field TagCameraFocusEnemy 4A2 bool mHasFlag0TurnedOn
+field TagCameraFocusEnemy 4A3 bool mHasFlag1TurnedOff
+field TagCameraFocusEnemy 4A4 bool mHasEnded
+field TagCameraFocusEnemy 4A8 CameraFocusEvent* mEvent
+field TagCameraFocusEnemy 4AC TagCameraFocusEnemyDelegate mEndDelegate
+field TagCameraFocusEnemy 4BC s32 mFocusFrames
+field TagCameraFocusEnemy 4C0 CameraParam mCameraParam
+field TagCameraFocusEnemy 4EC bool mIsFlag0On
+field TagCameraFocusEnemy 4ED bool mIsFlag1On
+field AreaPlayerStateCheck 40C CollisionShape* mShape
+field AreaPlayerStateCheck 410 AreaPlayerStateCheckDelegate mTouchDelegate
+field AreaPlayerStateCheck 420 s32 mIsDone
+field MojColiseumAudience 430 ActorModel* mModel
+field MojColiseumAudience 434 Animator* mAnimator
+field MojColiseumAudience 438 bool mHasSeenEnemies
+field ObjEventStoneBeauty 430 ActorModel* mModel
+field ObjEventStoneBeauty 434 Shadow* mShadow
+field ObjEventStoneBeauty 438 f32 mThrowHeight
+field ObjHeart 4D4 ActorModel* mHeartModel
+field ObjHeart 4D8 Shadow* mHeartShadow
+field ObjHeart 500 Timer mTimer
+field ObjHeart 50C s32 mSwayPhase
+field ObjHeart 510 s32 mSwaySpeed
+field ObjHeart 514 bool mIsDropped
+field ActorBase 5A s16 mSerial
+field ActorBase 56 s16 mPlacedRoom
+field ArrowButton 5C LayoutAnim mButtonAnim
+field ArrowButton 68 bool mIsEnabled
+field ArrowButton 6A u16 mHeldFrames
+field PlayerPathCheck 4 ContactListenerDelegate mContactDelegate
+field PlayerStatePushPull 70 s32 mActorId
+field PlayerStatePushPull 84 bool mIsGrave
+field NpcGameTreasureEmptyEvent 30 s32 mTimer
+field NpcGameTreasureBase 98C StateMachine<NpcGameTreasureBase> mGameStateMachine
+field NpcGameTreasureBase 9BC NpcGameTreasureEmptyEvent mEvent
+field NpcGameTreasureBase 9F0 Timer mCountTimer
+field MapMgr 773C MapAnim mAnimBuffer[32]
+field RandomSelector 10 RandomSelectorEntry* mFreeEntry
+field RandomSelector 14 RandomSelectorEntry* mEntryBuffer
+field SRCRecordListWindow 110 ArrowButton* mArrowT
+field SRCRecordListWindow 114 ArrowButton* mArrowB
+field SRCRecordListWindow 118 ArrowButton* mPressedArrow
+slot NpcGameTreasureEmptyEvent 10 void start()
+slot TaskCircleWipe 68 void startFade()
+slot TaskCircleWipe 6C void drawFade(FaderDrawInfo* info)
+slot NumberCounterWidget 50 sead::SafeString* getWindowPaneName()
+slot ActorIdFilter 0 bool matches(Actor* actor)
+slot TagCameraFocusEnemyDelegate 0 void invoke()
+func 0037654C void ArrowButton::setButtons(s32 buttons, u8 priority)
+func 00376774 void ArrowButton::setEnabled(bool isEnabled)
+func 0037685C ArrowButton::ArrowButton(AnimLayout* parent, const sead::SafeString& name)
+func 00558FC8 bool ArrowButton::isRepeatPending()
+func 00558FDC bool ArrowButton::isHeld()
+func 00559010 bool ArrowButton::isTriggered()
+func 0068C58C static s32 calcAngle(sead::Vector2f* direction)
+func 00379068 PlayerStatePushPull::PlayerStatePushPull(PlayerStateArg* arg)
+func 0036D6F4 ActorTalker::ActorTalker(Actor* actor)
+func 0036CF6C RandomSelector::RandomSelector(s32 numMax)
+func 00370A9C ShadowLinkEntry::ShadowLinkEntry()
+func 00371554 MapAnim::MapAnim()
+func 003717C4 MojColiseumAudience::MojColiseumAudience(ActorParam* param)
+func 0060918C void createMojColiseumAudience(ActorParam* param)
+func 00376068 ObjEventStoneBeauty::ObjEventStoneBeauty(ActorParam* param)
+func 006092E8 void createObjEventStoneBeauty(ActorParam* param)
+func 0037A358 TagCameraFocusEnemy::TagCameraFocusEnemy(ActorParam* param)
+func 00609314 void createTagCameraFocusEnemy(ActorParam* param)
+func 00379BC4 void TagCameraFocusEnemy::onEventEnd()
+func 00379DF0 bool TagCameraFocusEnemy::listEnemies()
+func 0037A228 bool TagCameraFocusEnemy::isFocusOver()
+func 004E8B98 ObjHeart::ObjHeart(ActorParam* param)
+func 0060AE60 void createObjHeart(ActorParam* param)
+func 0037DBD8 bool AreaPlayerStateCheck::onTouch(ContactInfo* contact)
+func 006094D0 AreaPlayerStateCheck* createAreaPlayerStateCheck(ActorParam* param)
+func 0037AD48 TaskCircleWipe::TaskCircleWipe(sead::TaskConstructArg* arg)
+func 00688420 void createTaskCircleWipe(sead::TaskConstructArg* arg)
+func 00494FFC void sead::PrimitiveRenderer::drawSphere8x16(sead::Color4f* color0, sead::Color4f* color1)
+func 0037B818 KinStaCounter::KinStaCounter()
+func 003A1098 GameCoinCounter::GameCoinCounter()
+func 0037BAD4 NumberCounterWidget::NumberCounterWidget(s32 digitNum, s32 maxNumber, s32 stepFrames, s32 holdFrames)
+func 0037DCFC void CameraLimitRail::addSegment(RailPoint* start, RailPoint* end)
+func 0037E190 CameraLimitRail::CameraLimitRail(MapRoom* room, sead::PtrArrayImpl* rails)
+func 0043781C static void countNextPoints(s32* count, RailPoint* point)
+func 0049EEDC static f32 calcSegmentDistanceSq(sead::Vector2f* point, Segment2f* segment, f32* outRate)
+func 0049FB60 void sead::TreeNode::detachSubTree()
+func 0049FBC4 void sead::TreeNode::pushBackChild(sead::TreeNode* node)
+func 0049FC24 void sead::TreeNode::pushFrontChild(sead::TreeNode* node)
+func 0049FC64 void sead::TreeNode::pushBackSibling(sead::TreeNode* node)
+func 004C170C void NpcGameTreasureBase::returnToStart()
+func 003734F4 void NpcGameTreasureBase::executeIdle()
+func 00373468 void NpcGameTreasureBase::enterWaitCounting()
+func 00373364 void NpcGameTreasureBase::executeWaitCounting()
+func 00373328 void NpcGameTreasureBase::executeCountFinish()
+func 00373324 void NpcGameTreasureBase::executeEmptyEvent()
+func 00373464 void NpcGameTreasureBase::enterFinishEvent()
+func 0037332C void NpcGameTreasureBase::executeFinishEvent()
+func 00373454 void NpcGameTreasureBase::exitFinishEvent(s32 next)
+func 00374AC4 void NpcShopManItemStateBase::initStates()
+func 0036CF20 void RandomSelector::clear()
+func 0048C3DC static void shufflePtrArray(sead::PtrArrayImpl* array, sead::Random* random)
+template 0066739C StateMachine<NpcGameTreasureStateBase>::initialize(NpcGameTreasureStateBase* owner, const u8& stateNum)
+var 00713430 sead::SafeString sKinStaCounterPaneName
+var 00713438 sead::SafeString sKinStaCounterSoundName
+var 0070A650 s32 sBlackShueyesSubAttackAngle
+local 0036CE40 weightSum=0,0.4.s16 rate=14,0.9.s0 rest=14,0.10.s0 value=14,0.5.r3 index=14,0.6.r0 entry=c,1.1.r2
+local 0036CF6C buffer=13,0.2.r0 word=1c,1.0.r1 left=1c,1.1.r3 slot=4a,0.1.r2
+local 0036D71C choice=0,0.6.r0
+local 0036D790 position=b18
+local 0036D864 beePosition=b1020 fairyPosition=b20 angle=b14
+local 0036DE54 matrix=b70 rotation=b40 row=0,0.8.r5
+local 0036DEC8 line=1d,0.1.r0 lineX=1d,0.4.r1 lineY=1d,0.4.r2
+local 0036DF60 step=2c,0.6.r8 oldAngle=38,0.0.F0 isAtTarget=29,1.0.r1
+local 0036E0EC sound1=b30 sound2=b1030 sound3=b20 handle=b18 effectPosition=b2030 elinkUser=4b,0.4.r1 effectName=50,1.0.r2
+local 0036E2F4 difference=0,0.5.s3 height=35,1.0.s0 newTurnSpeed=20,0.2.r1
+local 0036E490 newInfo=9,0.4.r5 oldInfo=9,0.5.r0 oldAdjust=12,0.0.r1 oldState=9,0.0.r1
+local 0036E560 isAtHeight=65,1.0.r8 newAngle=1d,0.4.r0 isAtSpeed=27,1.0.r5 isAligned=2f,0.4.r3 angleLeft=35,0.0.r2 step=35,0.6.r1 isAtRadius=50,0.7.r0 isTurnDone=50,0.11.r0 height=64,1.0.s0
+local 0036E740 framesLeft=a,0.4.F0 frames=a,0.5.r2
+local 0036E824 timer=0,0.3.r0
+local 0036EB28 ringPosition=b38 isDone=0,0.12.r6 notReached=0,0.18.r9 reached=0,0.19.r8 line=18,0.12.r0 targetX=18,0.11.s1 lineX=18,0.14.s3 stepX=18,0.17.s0 newX=37,0.0.s0 isAtX=3f,1.0.r2 lineZ=4d,0.2.s2 isDoneX=4d,0.6.r1 stepZ=4d,0.7.s0 newZ=6c,0.0.s0 isAtZ=6a,1.0.r2
+local 0036ED40 offsets=b90 sideOffset=b6c lineCenter=b50 isDone=9f,0.2.r6 word=3f,0.0.r8 line=3f,0.9.r1 offset=36,0.2.r0 target=3f,0.2.r7 targetX=3f,0.10.s2 lineX=3f,0.11.s3 stepX=3f,0.15.s0 newX=68,0.0.s0 isAtX=66,1.0.r3 lineZ=74,0.2.s3 isDoneX=74,0.4.r0 stepZ=74,0.6.s0 newZ=89,0.0.s0 isAtZ=91,1.0.r2
+local 0036F070 toTarget=b30 toPlayer=b24 targetX=43,1.0.r1 targetY=43,1.0.r2 targetZ=43,1.0.r3 target=43,1.1.r0 radius=6e,0.9.s0 toPlayerX=5c,0.2.s0 toPlayerZ=5c,0.6.s0 playerX=10,0.3.r2 playerY=10,0.3.r3 playerZ=10,0.4.r1
+local 0036F2A0 position=11,0.2.r5
+local 003705A0 newItem=e,1.0.r0
+local 00370608 string=b20 length=0,0.14.r4
+local 003706B0 string=b20 length=0,0.13.r4
+local 00370E98 velocity=b70 scale=b3c parentProfile=0,0.67.r0
+local 004FC1CC partFlags=b8
+local 0037166C isOver=0,0.0.r6 it=0,0.9.r4 checker=15,0.0.r5 enemiesLeft=2f,0.5.r0
+local 003717C4 matrix=b58 modelNum=0,0.33.F0 newAnimator=27,0.55.r0
+local 003715BC timer=11,0.3.r0
+local 00372FB4 timer=0,0.1.r2
+local 0037307C param=b2e0 item=36,0.1.r2 rail=41,0.1.r5 itemNum=45,0.0.r6 pointNum=4a,0.0.r1 points=4d,0.0.r2 point=51,0.0.r0 pointX=54,0.2.r1 pointY=54,0.2.r2
+local 00373228 timer=10,0.3.r0
+local 00373468 item=1c,0.1.r2
+local 0048C3DC other=6,0.2.r0 last=6,0.7.r2
+local 003734F8 modelInfo=b50 animTable=b70
+local 00375C40 rate=d,0.6.s0 height=d,0.9.s16 angle=d,0.17.r7 framesLeft=d,0.18.r0 sinCos=21,0.35.r0
+local 00375E3C rotation=b30
+local 00375EA4 position=b20
+local 00375FBC timer=11,0.3.r0
+local 00376568 function=d,0.7.r1 self=d,0.9.r0 adjust=d,0.6.r0 adjust2=d,0.6.r0 adjust3=d,0.6.r0 timer=1b,0.4.r0
+local 00376634 isPlaying=0,0.2.r0
+local 00376774 wasEnabled=a,1.0.r3
+local 0037685C newLayout=0,0.26.r0 layout=1c,0.0.r6 touchArea=31,0.12.r0
+local 0037709C direction=b20
+local 00376DF8 sweep=be0 scale=3b,0.2.s0 moveX=6e,0.2.s2 moveY=77,0.3.s1 moveZ=52,0.2.s19
+local 00377220 attribute=b10
+local 00377288 attribute=b8
+local 00377364 arg=b48
+local 003783F4 targetId=16,0.0.r1 switchId=77,0.0.r1 wasPushPull=71,1.0.r9
+local 003786B8 work=b74 isFalling=10,0.1.r0 isReleased=20,0.2.r0 pushes=7e,0.0.r7 pulls=85,0.0.r8 stick=5b,0.4.r6 angle=7e,0.3.r5 along=5b,0.31.s16 canPull=ca,0.4.r0 canPush=8f,0.4.r0 blend=b5,0.8.r0 lowerAnim=b5,0.9.r1 blendFrames=fa,0.0.k-120 waitAnim=104,1.0.r6 anim=106,0.6.r1 frames=106,0.7.r0 isFalling2=10f,0.1.r0 isReleased2=11f,0.2.r0 isAtTarget2=12a,0.3.r0 isFalling3=146,0.1.r0 isReleased3=156,0.2.r0 isAtTarget3=161,0.3.r0 moveZ=177,0.9.r0 isFalling4=182,0.1.r0 stick2=1bc,0.15.r0 isFalling5=226,0.1.r0 nextState=2a,0.0.r1
+local 0068C58C angle=16,0.2.r0
+local 00379AB0 result=5,1.0.r0
+local 00379B54 result=0,0.2.r0 group=c,1.1.r5
+local 00379BC4 end=0,0.3.r6 it=0,0.1.r4 enemy=26,0.0.r0
+local 00379CB4 target=b20 cameraNum=6,0.4.r0 focusEvent=40,0.0.r0
+local 00379DF0 hasEnemies=21,0.3.r10 link=21,0.6.r5 end=58,0.3.r6 it=80,0.0.r5 enemy=74,0.4.r0 placementId=2c,0.2.r1
+local 0037A01C wasFlag0On=3c,0.0.r4 wasFlag1On=3c,0.5.r7 flag1=3c,0.8.r0 placementId=12,0.2.r1
+local 0037A228 isFree=a,0.2.r8 result=43,1.0.r0 end=a,0.3.r6 it=a,0.1.r4
+local 0037A358 index=11,0.1.r3 newEvent=21,0.25.r0
+local 0037A970 entrance=d,0.7.r1
+local 0037A9E8 fillColor=b3188 quadPosition=b2180 sphereColor=b180 black=b98 camera=b88 doubleRate=a,0.4.s0 closeRate=a,0.5.s18 playerX=19,0.34.s19 playerY=19,0.26.s0 playerZ=19,0.28.s21
+local 0037B860 shownNumber=e,0.0.r1
+local 0037B8C0 shareName=b40
+local 0037B9B4 timer=f,0.3.r0
+local 0037BA40 shownNumber=f,1.0.r1 isNewNumber=11,1.0.r1
+local 0037C06C isDone=0,0.2.r5 result=a4,0.0.r0 rate=0,0.4.s17 one=0,0.5.s16 velocityX=48,0.3.s2 newSpeed=48,0.6.s1 velocityX2=70,0.2.s5 speed=70,0.2.s6 scale=70,0.0.s0 newY=70,0.3.s1 newZ=70,0.4.s2 sideOffset=a,0.13.s18 step=7a,0.0.s0 speed2=85,0.8.s0 sinCos=85,0.10.r0 sinCos2=85,0.22.r0
+local 0037C358 side=b30 sinCos=0,0.15.r0 sinBase=0,0.22.s3 sinSlope=0,0.22.s4 distance=0,0.47.s0 velocityX=40,0.0.s0 velocityZ=40,0.1.s1 speed=40,0.5.s19
+local 0037D414 height=0,0.1.s1
+local 0037D474 timer=11,0.3.r0
+local 004E85A0 nextState=a,1.0.r1
+local 004E8900 newPhase=0,0.8.r2 newSinCos=0,0.14.r2 oldSinCos=0,0.19.r1
+local 004E89CC newPhase=0,0.12.r1 newSinCos=0,0.17.r1 oldSinCos=0,0.22.r0 speedY=2b,0.3.G0 inWater=38,0.1.r0 onGround=45,0.1.r0
+local 004E87A0 isShown=0,0.2.r5
+local 004E8860 isTaken=0,0.5.r0
+local 004E8B98 swaySpeed=26,1.0.r0
+local 0037DCFC other=b,1.0.r1 memory=14,0.1.r0 segment=17,1.0.r4 length=28,0.10.s0 endZ=28,0.18.r3 startZ=28,0.19.r1 endX=28,0.20.r12 index=28,0.31.r0 nextNum=4d,0.0.r0
+local 0037DE88 cameraXZ=b1058 toRail=b78 cameraRate=b5c cameraPoint=b58 playerXZ=b50 rateBuffer=b48 nearestDistance=0,0.15.s16 nearest=0,0.3.r6 index=0,0.4.r5 distance=1f,0.2.s0 nearestEdge=2f,1.1.s2 edge=32,0.0.s1 rate=44,0.4.s0 startX=44,0.7.s16 startZ=44,0.9.s17 railX=44,0.12.s16 railZ=44,0.16.s17 segmentRate=44,0.23.s20 start=44,0.5.r0 end=44,0.5.r1 isFirst=44,0.24.r5 startDistance=66,0.2.s19 maxDistance=66,0.8.s19 excess=66,0.14.s21 directionX=66,0.17.s0 moveX=79,0.1.s0 moveZ=79,0.4.s1 cameraX=79,0.6.s5 stepX=81,0.5.s1 stepZ=81,0.6.s0 stepSq=89,0.12.s2 scale=99,0.2.s2 newX=9e,0.3.s1
+local 0037E190 count=b38 railIndex=1c,0.2.r0 rail=21,1.0.r0 firstPoint=2b,1.0.r7 nextNum=2d,0.0.r0 next=34,1.0.r5 nextNum2=36,0.0.r0 rootBuffer=5b,0.1.r0 railIndex2=68,0.2.r0 rail2=6d,1.0.r0 points=72,0.1.r1 index=8c,0.1.r6 segment=94,1.1.r5 otherIndex=90,0.2.r4 other=9d,1.1.r1 start=99,0.2.r2 otherStart=a0,0.0.r0 otherEnd=a8,0.0.r3 end=aa,1.0.r2
+local 0049EEDC nearestX=0,0.0.s0 startY=0,0.12.G0 endX=0,0.6.s2 endY=0,0.3.s5 segmentX=0,0.4.s3 rate=0,0.9.s2 dot=0,0.11.s1 lengthSq=10,0.2.s7 nearestY=e,1.0.s1 dx=21,0.1.s0 dy=21,0.2.s1
+local 0037E580 name=bb8 nameBuffer=bac slot=24,0.13.r1
+local 0037E6F0 work=b100 sinEntry=f,0.14.r1 sinSlope=f,0.16.s4 sinBase=f,0.23.s2 stretchRate=e8,0.3.s1 faceAngle=63,0.31.r6 targetYaw=9b,0.6.r1 faceSin=b2,0.4.s0 faceCos=b2,0.5.r0 headSin=49,0.4.s0 headCos=49,0.5.r0 row=fd,0.1.r5

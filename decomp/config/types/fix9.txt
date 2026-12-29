@@ -1,0 +1,10 @@
+func 0034E038 void PlayerCamera::calcWallEntry(CameraView* view, PlayerCameraInfo* player, bool isModeChanged, f32 distance, f32 rate, f32 minStep, f32 maxStep, bool isAtOnce)
+size MessageWriter 78
+func 00293C24 SaveData::SaveData()
+field SaveMgr 18 CourseFlagsSaveData mMapFlags[32]
+field SaveMgr 9CC SaveData mSaveData
+field SaveData 4214 bool mIsHardModeUnlocked
+func 0034DF14 void PlayerCamera::calcPosition(CameraView* view, PlayerCameraInfo* player, bool isModeChanged, f32 distance, bool isAtOnce)
+func 0066FA50 bool PlayerCamera::calcWallPosition(CameraView* view, PlayerCameraInfo* player, bool isTest, f32 distance)
+func 00670D14 bool PlayerCamera::calcWallPositionAtOnce(CameraView* view, PlayerCameraInfo* player, bool isTest, f32 distance)
+note 0034DF14 Puts the camera where it belongs for what it looks at.

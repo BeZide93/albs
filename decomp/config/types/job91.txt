@@ -1,0 +1,404 @@
+class C_006F4C50 EnemyBeeDelegate
+class C_006F4DA0 MassRockContactDelegate
+class C_006F7D1C MassRockTouchDelegate
+class S_00688B2C MassRockCandidates
+class C_006EBD10 EnemyGoo
+class S_001300D4 VisibleModel
+class S_005688C0 PartBounds
+class C_006EC888 FlowFade
+same S_004CC35C ActorParam
+same S_0058A744 EnemyBase
+same S_004D5F10 MassRockUnit
+same S_004D55BC MassRockUnit
+same S_004D55FC MassRockUnit
+same S_004D5EE8 MassRockUnit
+same S_004D5EE8_ ContactInfo
+same S_004D55FC_94 CollisionShape
+same S_004D5810_14 CollisionShape
+same S_004D5810_C ActorModel
+same S_004D5810_C4 xlink::EventELink
+same S_004D5810_C4_20 nw::eft::EmitterSet
+same S_004D4AC0 MassRock
+same S_004D4AC0_480_0 MassBlock
+same S_004CEAC0 MapField
+same S_004CEAC0_534 CollisionBody
+same S_004D1BE0 MapField
+same S_004D1BE0_530 ActorModel
+same S_004D1BE0_530_20 H3dMaterialStates
+same S_00567198__ PartBounds
+same S_NpcHinox_9C0 xlink::EventELink
+same S_NpcHinox_9C0_20 nw::eft::EmitterSet
+same S_004DD20C sead::Vector3f
+same S_004DD410 ActorParam
+enum Actor/Enemy/EnemyBeeKind u8 { cEnemyBeeKind_Drop = 0, cEnemyBeeKind_Tree = 1, cEnemyBeeKind_Bottle = 2, cEnemyBeeKind_LetGo = 3, cEnemyBeeKind_ShadowLink = 4 }
+enum Actor/Object/MassRockState u8 { cMassRockState_Idle = 0, cMassRockState_Shake = 1, cMassRockState_Break = 2, cMassRockState_Lift = 3, cMassRockState_Gone = 4 }
+enum Actor/Object/MassRockRupeeState u8 { cMassRockRupeeState_None = 0, cMassRockRupeeState_Start = 1, cMassRockRupeeState_Wait = 2, cMassRockRupeeState_Give = 3 }
+struct MassRockRupeeRate 8
+size EnemyBeeDelegate 10
+size MassRockContactDelegate 10
+size MassRockTouchDelegate 10
+size MassRockUnit 118
+size MassRockCandidates D4
+size VisibleModel 8
+size PartBounds 8
+size FlowFade 3C
+file C_006F4C50 Actor/Enemy/EnemyBeeDelegate
+file C_006EBC20 Actor/Enemy/EnemyBee
+file C_006F4DA0 Actor/Object/MassRockContactDelegate
+file C_006F7D1C Actor/Object/MassRockTouchDelegate
+file MassRock Actor/Object/MassRock
+file MassRockUnit Actor/Object/MassRockUnit
+file MassRockCandidates Actor/Object/MassRockCandidates
+file MapVRSky Field/MapVRSky
+file F_004D1884 Field/MapFieldSetVisible
+file F_004D1BE0 Field/MapFieldExtra
+file F_004D2D24 Actor/Object/MapFixedSetVisible
+file F_004CF478 Gfx/ActorModelSetVisible
+file F_004CFA28 Gfx/ActorModelCullParts
+file F_004D0134 Gfx/ActorModelSetMeshLayer
+file F_004D02E8 Gfx/ActorModelSetGlowFlag
+file F_004D08B8 Gfx/ActorModelSetScale
+file MojCloud Actor/Object/MojCloud
+file MojWindL Actor/Object/MojWindL
+file MojWindS Actor/Object/MojWindS
+file C_006EBD10 Actor/Enemy/EnemyGoo
+file F_004D8A88 Math/MakeMatrixY
+file F_004D7E0C Math/VectorMath
+file F_004D8548 Math/InterpolateHermite
+file C_006EC888 Event/FlowFade
+file NpcDwarf Actor/Npc/NpcDwarf
+file NpcHilda Actor/Npc/NpcHilda
+file NpcHinox Actor/Npc/NpcHinox
+file F_004DB770 Actor/Npc/NpcMapleEvent
+file F_004DCD98 Actor/Npc/NpcThiefEscape
+file F_004E00A4 Actor/Object/ObjAppleStates
+file F_004E16E4 Actor/Object/ObjArrowStick
+file F_004D3AA0 Actor/Object/MassFireContact
+file F_004D44F4 Actor/Object/MassLawnUnits
+file F_004CD094 Actor/Enemy/EnemyMgrHitAll
+file C_006F80B8 Actor/Enemy/EnemyMgrDisposer
+file C_006EBDF8 Actor/Enemy/EnemyHyu
+file C_006EBEE0 Actor/Enemy/EnemyMgr
+file F_004CD4D4 Event/EventMgrClear
+file F_004CD878 Event/EventMgrRemoveReceiver
+file F_004CD960 Event/EventMgrStartNext
+file F_004CDB2C Event/EventMgrCancel
+file F_004CDDEC Event/EventMgrRequest
+note EnemyBee A bee. The golden one stings harder. Out of the player's bottle, or as long as the player wears the bee badge, it stings enemies instead of the player.
+note 0058A744 True if it fell into a hole, water, lava or quicksand and not because it was beaten.
+note EnemyBee.mAttackDelayTimer A bee that was just dropped doesn't sting until this is over.
+note EnemyBee.mGoalPosition Where it flies out of the tree, later the point it circles around.
+note EnemyBee.mWanderCounter How many times it has gone from one Link to the other; then it flies away.
+note EnemyBee.mHitCounter Stings so far; after nine it flies away.
+note EnemyBee.mAge Frames; the oldest bee flies away when there are more than eight.
+note 004CA164 Stings the nearest enemy, or stays with the player if there is none.
+note 004CA6F0 The actor's head is above the bee, or a floor lies between them.
+note 004CB500 For a StreetPass battle: the player or an enemy, whoever is closer.
+note 004CBC30 Shields, bosses and parts of enemies.
+note 004D4AC0 Picks at most one rock of a group to hide rupees under.
+note MassRockRupeeRate.mRate In percent, added up from the first entry.
+note 004D5A48 Gives a rupee each time the player bumps into the rock, ten at most, for three seconds after the first one. a3 is a leftover register and isn't used.
+note MassRockCandidates The rocks of one group that may hide rupees, each with its chance; sixteen at most.
+note MapField.mIsVisibilitySet Once set, the field no longer decides by itself if it is shown.
+note MapVRSky A backdrop that slowly turns.
+note MojCloud A cloud that clears away once its flag is on.
+note VisibleModel An entry of the renderer's list of visible models.
+note VisibleModel.mIsRemoved The entry leaves the list with the next frame.
+note PartBounds The bounds of one part of a model, as they are in the frame: a box for each node of the part's tree.
+note 004CFA28 Moves the bounds of each part to where the model is, then finds the runs of its indices that are in view.
+note 004D7E0C Turns around X, then around Y.
+note 004D7EB0 Turns around X, then around Y, and moves to the position.
+note 004D838C Goes a share of the way that is left, at least min and at most max. True once it is there.
+note 004D82C4 Bounces off a surface: the speed stays the same.
+note 004D7FBC Where a camera stands that looks at the point from that direction and distance.
+note 004D80EC The angle around Y from one point to the other; defaultAngle if both are above each other.
+note FlowFade The fade that a flowchart starts and waits for.
+note NpcHilda Hilda. args[3]: 0 or 2 with her staff in her hand, 1 without it.
+note NpcHinox The Hinox in the cave who pays to be left alone. When he has enough of it he jumps to the EnemyHinoxCharge's place, which then takes over for the fight.
+note 004DD20C True if the position is out of the square around the point the camera looks at.
+note NpcThief.mIsChaseOn Set once its flag 0 is on.
+note 004CD094 Hits every enemy within 40. The user is null if the player used it.
+note 004CD1D8 Hits every enemy within 40.
+note 004CD960 False if an event is running.
+note 004CDB2C False if the event was neither waiting nor suspended.
+note 004D1C40 Starts the first animation that has another name than this one.
+note 004DCD98 Shows up again once his place has been out of the camera's view for long enough.
+note 004DA834 Jumps to where the Hinox of the fight stands.
+note 004DA6E8 Tells the Hinox of the fight to get ready.
+note 004DBC28 Comes to the NpcAttention2 that is nearest to the player.
+note 004DBE54 Flies past the first linked place, or past a NpcAttention1 if the player is closer to it.
+field EnemyBeeDelegate 4 EnemyBee* mOwner
+field EnemyBeeDelegate 8 s32 mFunction[2]
+field EnemyBee 8E0 f32 mStartHeight
+field EnemyBee 8E4 u8 mIsGolden
+field EnemyBee 8E5 EnemyBeeKind mKind
+field EnemyBee 8E8 sead::Vector3f mTargetPosition
+field EnemyBee 8F8 EnemyBeeDelegate mOwnCollisionDelegate
+field EnemyBee 908 bool mNeedsTwinkle
+field EnemyBee 90C Timer mAttackDelayTimer
+field EnemyBee 918 Timer mChargeWaitTimer
+field EnemyBee 924 bool mIsAttackDelayOver
+field EnemyBee 925 bool mIsCaught
+field EnemyBee 928 s32 mTargetEnemyId
+field EnemyBee 92C s32 mFirePillarId
+field EnemyBee 930 s32 mWanderTargetId
+field EnemyBee 934 s32 mStateBeforeFirePillar
+field EnemyBee 939 u8 mTurnStep
+field EnemyBee 93C sead::Vector3f mHoverOffset
+field EnemyBee 948 Timer mHoverTimer
+field EnemyBee 954 s32 mStep
+field EnemyBee 958 Timer mCircleTimer
+field EnemyBee 964 f32 mCircleSpeed
+field EnemyBee 968 s32 mCircleAngle
+field EnemyBee 96C sead::Vector3f mGoalPosition
+field EnemyBee 978 bool mIsCrossBattle
+field EnemyBee 97C s32 mWanderActorKind
+field EnemyBee 980 Timer mWanderCounter
+field EnemyBee 98E bool mHasPlayerBadge
+field EnemyBee 98F bool mHasShadowLinkBadge
+field EnemyBee 990 bool mIsWanderTargetInHeight
+field EnemyBee 991 u8 mHitCooldown
+field EnemyBee 994 Timer mHitCounter
+field EnemyBee 9A0 u32 mAge
+field EnemyBee 9A4 HitAttr* mCurrentHitAttr
+field EnemyBee 9A8 EnemyBeeDelegate mAttackDelegate
+field EnemyBee 9B8 EnemyBeeDelegate mOwnHitFilterDelegate
+field EnemyBee 9C8 Timer mMoveTimer
+field MassRockContactDelegate 4 MassRockUnit* mOwner
+field MassRockContactDelegate 8 s32 mFunction[2]
+field MassRockTouchDelegate 4 MassRockUnit* mOwner
+field MassRockTouchDelegate 8 s32 mFunction[2]
+field MassRockUnit 0 MassRockState mState
+field MassRockUnit 8 ActorModel* mModel
+field MassRockUnit C ActorModel* mHoleModel
+field MassRockUnit 10 ConstantColorHook* mColorHook
+field MassRockUnit 14 CollisionShape* mShape
+field MassRockUnit C4 xlink::HandleELink mTwinkleEffect
+field MassRockUnit CC MassRockContactDelegate mFloorDelegate
+field MassRockUnit DC MassRockContactDelegate mHitDelegate
+field MassRockUnit EC MassRockTouchDelegate mTouchDelegate
+field MassRockUnit FC HitInfo* mHitInfo
+field MassRockUnit 100 f32 mShakeRate
+field MassRockUnit 104 s32 mShakeDirection
+field MassRockUnit 108 s32 mShakeAngle
+field MassRockUnit 10C MassRockRupeeState mRupeeState
+field MassRockUnit 10D u8 mRupeeNum
+field MassRockUnit 10E u8 mRupeeWaitFrames
+field MassRockUnit 10F bool mIsColliderAdded
+field MassRockUnit 110 bool mIsBombed
+field MassRockUnit 111 bool mIsOnGrass
+field MassRockUnit 112 bool mIsOnSnow
+field MassRockUnit 114 u16 mRupeeFrames
+field MassRock 61C f32 mShapeOffsetY
+field MassRock 628 sead::PtrArrayImpl mHoleModels
+field MassRockRupeeRate 0 s32 mKind
+field MassRockRupeeRate 4 f32 mRate
+field MassRockCandidates 0 sead::PtrArrayImpl mArray
+field MassRockCandidates C void* mFree
+field MassRockCandidates 10 void* mEntries
+field MassRockCandidates 14 u8 mEntryBuffer[128]
+field MassRockCandidates 94 void* mPtrBuffer[16]
+field MapField 566 bool mIsVisibilitySet
+field MapVRSky 410 ActorModel* mModel
+field MapVRSky 414 s32 mRotation
+field MojCloud 430 ActorModel* mModel
+field MojCloud 438 Animator* mMaterialAnimator
+field MojCloud 43C Animator* mAnimator
+field VisibleModel 0 ActorModel* mModel
+field VisibleModel 4 bool mIsRemoved
+field ActorModel 4C VisibleModel* mVisibleModel
+field PartBounds 0 sead::BoundBox3f* mBoxes
+field PartCullingEntry 8 ModelBounds mBounds
+field PartCullingEntry 0 ModelVisibleRuns mVisibleRuns
+field FlowFade 38 bool mIsDone
+field NpcHinox 98C s32 mTalkAction
+field NpcHinox 990 s32 mTalkActionFrame
+field NpcHinox 994 sead::Vector3f mJumpStart
+field NpcHinox 9A0 s32 mJumpStartAngle
+field NpcHinox 9A4 sead::Vector3f mJumpEnd
+field NpcHinox 9B0 s32 mJumpEndAngle
+field NpcHinox 9B4 bool mStartsBattle
+field NpcHinox 9B5 bool mIsScared
+field NpcHinox 9B6 bool mIsAngry
+field NpcHinox 9B7 bool mShowsAnger
+field NpcHinox 9B8 u16 mAngerFrame
+field NpcHinox 9BC Animator* mColorAnimator
+field NpcHinox 9C0 xlink::HandleELink mAngryEffect
+field NpcThief 98C Rail* mEscapeRail
+field NpcThief 9BA u16 mHideFrames
+field NpcThief 9C4 s16 mEscapeRails[3]
+field NpcThief 9C3 bool mIsChaseOn
+slot EnemyBeeDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyBee 7C bool onAttackContact(ContactInfo* contact)
+slot EnemyBee 80 bool filterOwnHit(ContactInfo* contact)
+slot MassRockContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MassRockTouchDelegate 00 void invoke(s32* actorId, bool isTouching)
+func 0058A744 bool EnemyBase::hasFallenAlive()
+func 00556A5C bool PlayerMgr::isDiving()
+func 004C90E8 void EnemyBee::updateFlySound()
+func 004C91C8 void EnemyBee::startFirstState(EnemyBeeKind kind)
+func 004C9684 void EnemyBee::findWanderTarget(s32 actorKind)
+func 004C9AFC bool EnemyBee::turnTo(sead::Vector3f* position)
+func 004C9B74 s32 EnemyBee::findTargetEnemy()
+func 004CA164 void EnemyBee::startHelping()
+func 004CA48C void EnemyBee::escapeIfTooMany()
+func 004CA6F0 bool EnemyBee::isOutOfReach(s32 actorId, f32 height)
+func 004CA984 s32 EnemyBee::findFirePillar()
+func 004CABC0 void EnemyBee::followPlayer()
+func 004CADD8 Actor* EnemyBee::findActor(s32 actorId)
+func 004CB500 void EnemyBee::attackNearest()
+func 004CBC0C bool EnemyBee::onCollision(ContactInfo* contact)
+func 004CBC30 static bool EnemyBee::isEnemyIgnored(s32 actorId)
+func 004CC35C EnemyBee::EnemyBee(ActorParam* param)
+func 0060A67C void createEnemyBee(ActorParam* param)
+func 002925A0 bool PlayerMgr::startCatchInsect(BottleContent content, s32 insectId)
+func 002925A8 bool PlayerStateMgr::startCatchInsect(BottleContent content, s32 insectId)
+func 004C6940 bool ShadowLinkMgr::fillBottle(s32 actorId, ShadowLinkItem item)
+func 004D4AC0 void MassRock::chooseRupeeRocks()
+func 004D4CDC void MassRock::createUnits()
+func 004D548C void MassRock::createHoleModels()
+func 004D55BC bool MassRockUnit::onHit(ContactInfo* contact)
+func 004D55FC void MassRockUnit::onTouch(s32* actorId, bool isTouching)
+func 004D5810 void MassRockUnit::remove(Actor* actor, MassBlock* block)
+func 004D5EE8 bool MassRockUnit::onFloorContact(ContactInfo* contact)
+func 004D5F10 MassRockUnit::MassRockUnit()
+func 0060AA40 MassRock* createMassRock(ActorParam* param)
+func 004D5A48 void MassRockUnit::updateRupees(Actor* actor, MassBlock* block, s32 a3)
+func 00688B2C MassRockCandidates::MassRockCandidates()
+func 004D1884 void MapField::setVisible(bool isVisible)
+func 004D1BE0 void MapField::resetMaterialAlphas()
+func 004D2D24 void MapFixed::setVisible(bool isVisible)
+func 0060AB24 void createMojCloud(ActorParam* param)
+func 004D8D50 MojCloud::MojCloud(ActorParam* param)
+func 0060A6A8 void createEnemyGoo(ActorParam* param)
+func 00609340 TagCaveBombEntrance* createTagCaveBombEntrance(ActorParam* param)
+func 001300D4 VisibleModel* WorldRenderer::addVisibleModel(ActorModel* model)
+func 005688C0 void H3dMesh::findVisibleRuns(VisibleRuns* runs, PartBounds* bounds, PartCuller* culler)
+func 00567198 bool H3dMeshCulling::findNext(CullingIterator* iterator, PartBounds* bounds, PartCuller* culler)
+func 004CFA28 void ActorModel::cullParts(ModelBounds* bounds, ModelVisibleRuns* runs, sead::Matrix34f* matrix, PartCuller* culler)
+func 004D8A88 void makeRotationY(sead::Matrix33f* out, s32 angleY)
+func 004D7EB0 void makeMatrix(sead::Matrix34f* matrix, s32 angleX, s32 angleY, sead::Vector3f* position)
+func 004D8AEC void makeMatrixY(sead::Matrix34f* matrix, s32 angleY, sead::Vector3f* position)
+func 004D9DF8 NpcHilda::NpcHilda(ActorParam* param)
+func 004DAC4C NpcHinox::NpcHinox(ActorParam* param)
+func 004DA6E8 bool NpcHinox::updateBattleStart()
+func 004DA834 bool NpcHinox::updateJump()
+func 004DD20C bool NpcThief::isFarFromCamera(sead::Vector3f* position, bool isNearer)
+func 004DD410 NpcThief::NpcThief(ActorParam* param)
+func 0060ACA4 void createNpcHilda(ActorParam* param)
+func 0060ACD0 void createNpcHinox(ActorParam* param)
+template 0066A284 StateMachine<EnemyBee>::change(s32 state)
+var 0070A5C4 s32 sEnemyBeeCircleTurnMin
+var 0070A5C8 s32 sEnemyBeeCircleTurnMax
+var 0070A5CC s32 sEnemyBeeSwarmTurnSpeed
+var 0070A5D0 s32 sEnemyBeeCircleStartAngle
+var 0070A5D4 s32 sEnemyBeeTurnSpeed
+var 0070A5D8 s32 sEnemyBeeFirePillarTurnSpeed
+var 00736D24 EnemyParam sEnemyBeeParam
+var 0069E814 MassRockRupeeRate sMassRockRupeeRates[3]
+var 0070D510 s32 sMassRockShakeAngle
+var 0070D514 s32 sMassRockShakeDirectionSpeed
+var 0070D518 s32 sMassRockShakeSpeed
+var 0070D288 s32 sMapVRSkyTurnSpeed
+var 00774F6C NpcParam sNpcHildaParam
+var 0070E0F0 sead::SafeString sNpcHildaSubModelJointName
+var 0070E188 s32 sEnemyHinoxChargeActorId
+var 0077521C NpcParam sNpcHinoxParam
+var 0070E360 const char* sNpcMapleBgmName
+local 004C90E8 sound=b78 velocityX=12,0.0.s0 speed=12,0.10.s2 volume=12,0.12.s0 pitch=12,0.13.s16
+local 004C92F0 hoverPosition=b38 toPlayer=b2c playerAngle=41,0.13.r7 circleFrames=59,0.20.r0 nextStep=ab,1.0.r0 toCenter=b1038 centerAngle=7e,1.15.r0 velocityY=7e,1.5.r7 velocityX=b4,0.4.s1 velocityZ=b4,0.5.s0 isDiving=0,0.4.r0 firePillarId=12,0.1.r0 isLeft=41,0.16.r0
+local 004C9684 actor=12,0.0.r5
+local 004C97C0 enemyId=0,0.3.r0 target=e,0.5.r6 moveFrames=4d,0.12.r5 frameNum=4d,0.10.s0 move=b40 nextStep=7a,0.1.r0 nextTime=87,1.0.r0 velocityZ=93,0.5.s0 nextActorKind=af,1.1.r0 nextTarget=b2,0.6.r0 randomX=2a,0.10.s0 randomZ=2a,0.21.s0 moveY=62,0.0.s18
+local 004C9AFC direction=b18 angle=0,0.9.r0 targetAngle=0,0.14.r1 state=0,0.13.F0 maxTurn=0,0.15.r3 rate=0,0.12.s0
+local 004C9B74 nearestDistanceSq=0,0.5.s16 enemy=16,0.1.r5 diffX=ba,0.5.s2 diffZ=ba,0.6.s0 distanceSq=ba,0.8.s1
+local 004C9F08 randomX=0,0.34.s0 randomZ=0,0.44.s0
+local 004CA298 direction=b28 length=29,0.5.s3 scale=33,0.0.s2
+local 004CA3D0 actorKind=6,0.0.r0 target=6,0.7.r0
+local 004CA48C oldestId=0,0.0.r9 oldestAge=0,0.4.r8 beeNum=0,0.5.r7 age=2d,0.0.r0 bee=11,0.0.r6
+local 004CA5A4 velocityZ=31,0.5.s0
+local 004CA6F0 result=0,0.0.r6 target=1a,0.1000.r0 enemy=70,0.0.r4 top=71,0.2.s16 position=b34 beeHeight=78,0.8.s0 floorHeight=b3c
+local 004CA984 nearestDistance=0,0.5.s16 actor=13,0.1.r5 diffX=2c,0.5.s2 diffZ=2c,0.7.s0 distance=2c,0.10.s17
+local 004CABC0 hoverPosition=b30
+local 004CAD84 content=a,1.0.r1
+local 004CAE74 firePillar=0,0.15.r0 prevFirePillarId=0,0.9.r5 velocityX=4b,0.4.s1 velocityZ=4b,0.5.s2 nextStep=6a,1.0.r0
+local 004CB050 enemy=0,0.19.r6 move=b28 frameNum=38,0.18.s1 moveFrames=38,0.20.r5 moveY=55,0.0.s17
+local 004CB248 firePillar=0,0.13.r0
+local 004CB360 move=b28 frameNum=0,0.44.s0 moveFrames=0,0.46.r5 moveY=3d,0.0.s17
+local 004CB500 diffX=0,0.6.s1 diffZ=0,0.8.s0 enemy=0,0.14.r0 enemyDistanceSq=0,0.15.s0 enemyDiffX=14,0.4.s0 enemyDiffZ=14,0.5.s1
+local 004CB598 velocityZ=31,0.5.s0
+local 004CB6E4 firePillar=0,0.13.r0
+local 004CB768 firePillar=0,0.2.r0
+local 004CB7E4 move=b28 frameNum=2a,0.21.s0 moveFrames=2a,0.23.r5 moveY=4d,0.0.s17
+local 004CB9E8 result=32,0.0.r0 isSafe=8,0.3.r0 isFilled=19,0.1.r0
+local 004CBB0C param=b2e0 golden=3,0.5.r4
+local 004CBC30 isIgnored=28,0.0.r0
+local 004CBD6C effect=b20 isActive=84,0.8.r0 execution=69,0.5.r0 owner=69,0.8.r2 timer=76,0.5.r0
+local 004CC1C4 attacker=17,0.4.r0 parent=24,0.4.r0
+local 004CC35C shadowLink=ec,0.0.r6 golden=97,0.32.r0
+local 004D4764 param=b2f8 index=0,0.3.r5 finder=b30 found=a4,0.21.r0 kinSta=bb,1.0.r0 liftedRock=6d,0.17.r7 liftedActor=91,0.1000.r0 block=9d,0.1.r0
+local 004D4AC0 candidates=b398 chanceSums=b48 index=41,0.2.r4 blocksEnd=9,0.15.r2 block=1c,0.0.r1 group=1c,0.2.r1 chance=1c,0.4.s0 groupCandidates=24,0.2.r12 candidate=2a,0.0.r3 candidateNum=31,0.0.r5 chanceSum=4e,0.1.s16 draw=64,0.2.s0 randomRate=57,0.9.s0 groupCandidates2=57,0.5.r1 candidates2=78,0.0.r0 candidatesEnd=57,0.8.r1 candidate2=64,0.0.r2 unitIndex=6a,0.1.r0 unit=6d,1.0.r0
+local 004D4CDC units=a,0.3.r0 blocksEnd=1b,0.3.r0 shape=67,0.6.r5 largeShape=8c,0.3.r0 darkShape=67,0.2.r0 smallShape=39,0.3.r0 attribute=8c,0.38.r1 unit=b6,1.0.r4 hitInfo=f5,0.2.r0 holeModel2=100,0.1.r0 colorHook=108,0.1.r0 color=181,0.1.r0
+local 004D548C blocksEnd=6,0.9.r8 model=1c,0.7.r5 block=26,0.1.r0
+local 004D55FC enemy=3b,0.4.r0 statue=64,0.1000.r0 statueHeight=6c,0.3.s0 enemyHeight=44,0.4.s0 playerHeight=17,0.5.s0
+local 004D5810 query=bc0 blankQuery=b84 start=b54 end=b3c showsHole=0,0.73.F0
+local 004D5A48 framesLeft=18,0.1.r1 query=b6c rupeePosition=b78 awayFromPlayer=b84 length=3c,0.32.s4 speed=3c,0.29.s1 scale=5f,0.0.s3 rupeeVelocity=b1084 forward=b48 randomRate=66,0.64.s0 percent=66,0.65.s0 rupeeKind=66,0.56.r1 rupeesLeft=bd,0.1.r0
+local 004D5EE8 material=0,0.2.r1
+local 004D5FD4 blockIndex=0,0.1.r7 unit=1a,0.2.r0 state=1a,0.5.F0 block=24,1.1.r10 blockEvent=32,1.1.r0 twinkleEffect=35,0.8.r4 pushedOrOffset=ee,0.0.r4 isHit=6c,0.19.F0 hitKind=6c,0.32.r1 query=b104 blankQuery=bc8 start=b11c dropPosition=b90 dropOffset=b12c sound=b58 unitOffset=6c,0.23.r2 hitInfo=6c,0.31.r0 newState=9b,0.1.r1 brokenUnit=9b,0.3.r0 step=b3,0.9.s2 newShakeRate=1ac,0.9.s16 shakeStep=f2,0.4.s2 newShakeRate2=1ac,0.10.s18 unitOffset2=11b,0.9.r0 shakeAngle=11b,0.23.r3 block2=1eb,1.1.r0 found=263,0.24.r0 kinSta=27c,1.0.r0 blockEvent2=238,1.1.r0 endPosition=b9c finder=b80 shakeDirection=164,0.8.r1 blockX=1ee,0.1.r2 blockZ=1ee,0.2.r0 blockY=1ee,0.3.k-280 swordDirection=92,0.1.r0
+local 00585588 liftLevel=0,0.2.r9 neededLevel=0,0.4.r8 action=0,0.5.r7 playerHeight=25,0.5.s0 maxHeight=2b,1.0.s1 result=2f,1.0.r0
+local 004CFA28 node=a4,0.8.r4 left=ae,0.1.r2 nodeData=ae,0.2.r0 right=f4,0.0.r1 center=b98 halfX=b2,0.45.s0 halfY=b2,0.46.s2 halfZ=b2,0.47.s1 boxOffset=b2,0.0.r2 box=b2,0.3.r9 nodeBounds=b2,0.4.r7 node2=99,0.0.r4 left2=27,0.1.r2 nodeData2=27,0.2.r0 right2=6d,0.0.r1 center2=b8c halfX2=2b,0.45.s1 halfY2=2b,0.46.s2 halfZ2=2b,0.47.s0 boxOffset2=2b,0.0.r2 box2=2b,0.3.r9 nodeBounds2=2b,0.4.r7 boneMatrix=15,0.16.r5 leftBox=f4,0.5.r1 rightBox=f4,0.6.r2 nodeBox=f4,0.9.r0 leftBox2=6d,0.5.r1 rightBox2=6d,0.6.r2 nodeBox2=6d,0.9.r0 culling=a4,0.4.r8 culling2=15,0.9.r8
+local 004CF478 isRemoved=10,1.0.r1
+local 001300D4 entry=4,1.0.r0
+local 004D3A24 rotation=b38 angle=0,0.6.r2 model=0,0.12.r0
+local 004D8B6C request=b78
+local 004D8C70 timer=11,0.3.r0 model=1e,0.0.r0
+local 004D8D50 request=b90 materialAnimator=0,0.34.r0 animatorMemory=27,0.42.r0 newAnimator=52,1.0.r12 model=130,0.26.r0
+local 004D2D24 isEnabled=7,1.0.r0
+local 004D7E0C sinY=b20 cosY=b18 sinX=b1c cosX=b14
+local 004D7EB0 sinY=b20 cosY=b18 sinX=b1c cosX=b14
+local 004D7F70 sin=b10 cos=bc
+local 004D7FBC sinX=b24 cosX=b20 sinY=b2c cosY=b28 horizontal=0,0.10.s17 height=0,0.13.s16
+local 004D8054 sin=b18 cos=b14
+local 004D80A4 sin=b18 cos=b14
+local 004D80EC difference=b18 angle=d,1.0.r0
+local 004D8240 sinY=b28 cosY=b24 sinX=b20 cosX2=b1c cosX=0,0.10.s0
+local 004D82C4 direction=b20 speed=0,0.15.s16 dot=0,0.25.s3
+local 004D838C diffX=0,0.4.s3 diffY=0,0.6.s5 diffZ=0,0.8.s4 step=0,0.13.s0 way=b20 distance=18,0.12.s3 direction=b1020
+local 004D8490 length=0,0.6.s1 isLimited=d,1.0.r0
+local 004D8548 rateX=7,0.2.s6 rateY=1c,0.2.s6 rateZ=31,0.2.s0
+local 004D8A88 sin=b10 cos=bc cosBits=0,0.10.r0
+local 004D8AEC sin=b18 cos=b14 cosBits=0,0.17.r0
+local 004CD094 actor=0,0.16.r5 diffX=37,0.6.s1 diffZ=37,0.7.s0 diffX2=2d,0.4.s1 diffZ2=2d,0.5.s0 distance=2d,0.8.s0
+local 004CD1D8 swordLevel=12,1.0.s0 level=13,0.2.s0 swordDamage=19,0.4.r0 damage=24,0.0.r0 actor=25,0.14.r5 diffX=59,0.6.s1 diffZ=59,0.7.s0 diffX2=4f,0.4.s1 diffZ2=4f,0.5.s0 distance=4f,0.8.s0 playerDiffX=6e,0.5.s1 playerDiffZ=6e,0.6.s0
+local 004CD4D4 waitingEnd=0,0.4.r7 waiting=0,0.6.r0 nextWaiting=0,0.9.r4 suspendedEnd=1a,0.2.r8 suspended=1a,0.5.r4 nextSuspended=1a,0.8.r6 next=44,0.2.r0 function=4a,0.2.r1
+local 004CD960 next=d,1.1.r0 function=f,0.2.r1 isFree=4,1.0.r0
+local 004CDDEC waiting=38,0.2.r0
+local 004CDF40 index=0,0.3.r0 bit=7,0.6.r0
+local 004CDF88 index=0,0.4.r5 lastIndex=0,0.6.r0 swapped=a,0.0.r1 end=d,0.0.r0
+local 004D0134 drawable=a,1.1.r3
+local 004D02E8 state=5,0.6.r2 flags=5,0.7.r12 offset=5,0.1.r12
+local 004D44F4 prevHeap=a,1.0.r5 units=14,0.3.r0 blocksEnd=2a,0.3.r8 position=31,0.3.r9 shape=31,0.9.r7 attribute=b28
+local 004D9D6C timer=10,0.3.r0
+local 004D9DF8 kind=0,0.17.r7
+local 004DA39C isScared=1c,1.0.r0 request=b78
+local 004DA5AC shownAnim=0,0.2.r5 effect=b28 locator=b20
+local 004DA6E8 found=6,0.6.r0 fighter=24,1.0.r5 isSamePlace=35,1.0.r0 frame=45,0.1.r0 isDone=49,1.0.r0
+local 004DA834 found=c,0.27.r0 fighter=c,0.29.r0 jumpFrame=64,0.1.r0 rate=68,0.9.s16 startSlope=b88 down=b6c endSlope=b44 position=b58 velocity=b1084 time=68,0.35.s2
+local 004DABAC found=a,0.6.r0 fighter=a,0.7.r0
+local 004DAC4C animator=0,0.56.r0 animatorMemory=0,0.58.r7
+local 004DB79C bobAngle=0,0.11.r1 sine=0,0.17.r0 bob=0,0.24.s0
+local 004DB864 bobAngle=0,0.18.r1 sine=0,0.24.r0 bob=0,0.33.s0 height=0,0.36.s0
+local 004DB994 toTarget=b2c direction=b38 targetAngle=0,0.18.r0 angleDiff=b102c turnLeft=0,0.45.s0 speedRate=0,0.49.s0
+local 004DBB20 toTarget=b2c direction=b38 targetAngle=0,0.18.r0 angleDiff=b102c turnLeft=0,0.45.s0 speedRate=0,0.49.s0
+local 004DBC28 isFound=0,0.1.r7 place=15,0.4.r0 playerX=23,0.10.s2 playerZ=23,0.3.s4 diffX=23,0.5.s2 diffZ=23,0.8.s1 toTarget=b60 direction=b54
+local 004DBE54 place=c,0.4.r0 attention=19,0.4.r0 attentionX=26,0.11.s2 attentionY=26,0.1.s21 attentionZ=3b,0.12.s4 playerX=3b,0.15.s5 playerZ=26,0.5.s3 toTarget=b48 direction=b34
+local 004DCD98 isFar=0,0.3.r0 frames=18,0.1.r1 nextFrames=a,1.0.r1 newFrames=a,1.0.r1
+local 004DD038 fromPlayer=b40 direction=b34 side=20,0.2.r1 rails=20,0.6.r0 railIndex=2f,0.1.r6 hasRails=35,0.1.r0 allRails=3a,0.2.r1 escapeRail=3f,1.1.r0 firstPoint=4e,0.0.r0 toRail=b28 railDirection=b1040
+local 004DD20C diffX=5,0.6.s0 diffZ=5,0.7.s1
+local 004E16E4 hitActor=15,0.5.r0 moved=b18
+local 0058A168 material=6,0.2.r1 isTarget=1f,1.0.r0
+local 0058AB90 isTouching=1c,1.0.r0
+local 00632C84 framesLeft=68,0.1.r0
+local 00632FD8 walkWait=e,1.0.r0
+local 00633B60 framesLeft=68,0.1.r0
+local 00633EB4 walkWait=e,1.0.r0
+local 004D3AA0 isPlayer=b,0.0.r0

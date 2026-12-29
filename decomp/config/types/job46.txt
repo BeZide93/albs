@@ -1,0 +1,596 @@
+class 006D284C EnemyDeguRock
+class 006D2934 EnemyDeviland
+class 006D2A1C EnemyGigabari
+class 006E5F54 EnemyDeguRockJointCallback
+class C_006F4764 EnemyDeguRockDelegate
+class C_006F76B0 EnemyDeguRockModelDelegate
+class C_006F7C50 EnemyDeguRockCameraDelegate
+class C_006F4770 EnemyDevilandDelegate
+class C_006E90E0 EnemyDevilandSandDiver
+class 006F8108 AttackCollider
+class S_004F8738 LineHit
+class S_00490CD0 sead::PrintFormatter
+class S_00490EB0 sead::PrintOutput
+class C_006F6A20 sead::StringPrintOutput
+class 006F4DB8 AttackColliderDelegate
+same S_00207944 EnemyDeguRock
+same S_00207A14 EnemyDeguRock
+same S_00208AA8 EnemyDeguRock
+same S_00208B50 EnemyDeguRock
+same S_00208C50 EnemyDeguRock
+same S_0020DD3C EnemyDeguRock
+same S_0020DD58 EnemyDeguRock
+same S_0020DDAC EnemyDeguRock
+same S_0020DE08 EnemyDeguRock
+same S_00208EB4 EnemyDeguRock
+same S_0020E3AC EnemyDeguRock
+same S_0020E7D0 EnemyDeguRock
+same S_0020E970 EnemyDeguRock
+same S_0020EBA0 EnemyDeguRock
+same S_0020EC8C EnemyDeguRock
+same S_00530E38 EnemyDeguRock
+same S_00207D20 EnemyDeguRock
+same S_00207DC8 EnemyDeguRock
+same S_00207E14 EnemyDeguRock
+same S_00207E30 EnemyDeguRock
+same S_00207E54 EnemyDeguRock
+same S_00207EAC EnemyDeguRock
+same S_00207F20 EnemyDeguRock
+same S_00208174 EnemyDeguRock
+same S_00208300 EnemyDeguRock
+same S_00208E4C EnemyDeguRock
+same S_00209174 EnemyDeguRock
+same S_00209298 EnemyDeguRock
+same S_002092E0 EnemyDeguRock
+same S_002098D0 EnemyDeguRock
+same S_002099A8 EnemyDeguRock
+same S_00209AD4 EnemyDeguRock
+same S_00209B14 EnemyDeguRock
+same S_00209B48 EnemyDeguRock
+same S_00209B84 EnemyDeguRock
+same S_00209C50 EnemyDeguRock
+same S_00209CFC EnemyDeguRock
+same S_00209E24 EnemyDeguRock
+same S_0020A0F0 EnemyDeguRock
+same S_0020A204 EnemyDeguRock
+same S_0020A2A4 EnemyDeguRock
+same S_0020A310 EnemyDeguRock
+same S_0020AA0C EnemyDeguRock
+same S_0020AB50 EnemyDeguRock
+same S_0020B114 EnemyDeguRock
+same S_0020B140 EnemyDeguRock
+same S_0020B260 EnemyDeguRock
+same S_0020B2A0 EnemyDeguRock
+same S_0020B430 EnemyDeguRock
+same S_0020B47C EnemyDeguRock
+same S_0020B4B8 EnemyDeguRock
+same S_0020B568 EnemyDeguRock
+same S_0020B5E0 EnemyDeguRock
+same S_0020B614 EnemyDeguRock
+same S_0020B728 EnemyDeguRock
+same S_0020B8C8 EnemyDeguRock
+same S_0020B8FC EnemyDeguRock
+same S_0020B930 EnemyDeguRock
+same S_0020B978 EnemyDeguRock
+same S_0020BA40 EnemyDeguRock
+same S_0020BADC EnemyDeguRock
+same S_0020BB1C EnemyDeguRock
+same S_0020BBE4 EnemyDeguRock
+same S_0020BD7C EnemyDeguRock
+same S_0020BD8C EnemyDeguRock
+same S_0020BDF4 EnemyDeguRock
+same S_0020BE2C EnemyDeguRock
+same S_0020C500 EnemyDeguRock
+same S_0020C67C EnemyDeguRock
+same S_0020C6AC EnemyDeguRock
+same S_0020C6C8 EnemyDeguRock
+same S_0020C704 EnemyDeguRock
+same S_0020C888 EnemyDeguRock
+same S_0020C93C EnemyDeguRock
+same S_0020C970 EnemyDeguRock
+same S_0020C9A0 EnemyDeguRock
+same S_0020CAA8 EnemyDeguRock
+same S_0020CACC EnemyDeguRock
+same S_0020CAD8 EnemyDeguRock
+same S_0020CBE8 EnemyDeguRock
+same S_0020CC0C EnemyDeguRock
+same S_0020CD44 EnemyDeguRock
+same S_0020CF84 EnemyDeguRock
+same S_0020D004 EnemyDeguRock
+same S_0020D01C EnemyDeguRock
+same S_0020D144 EnemyDeguRock
+same S_0020D1AC EnemyDeguRock
+same S_0020D3BC EnemyDeguRock
+same S_0020D588 EnemyDeguRock
+same S_0020D648 EnemyDeguRock
+same S_0020D698 EnemyDeguRock
+same S_0020DB78 EnemyDeguRock
+same S_0020DB90 EnemyDeguRock
+same S_002078D0 EnemyDeguRock
+same S_004F6D98 EnemyDeguRock
+same S_00211B00 EnemyDeviland
+same S_004FA614 AttackCollider
+same S_004F6DA0 AttackCollider
+same S_004F6DB4 AttackCollider
+same S_004F6DA0_2C Collider
+same S_004F6DA0_30 CollisionShape
+same S_004F6DA0_34 GuardContact
+same S_004F6F14 sead::Vector3f
+same S_004FA614_ EnemyBase
+same S_0037E580 EnemyDeguRockJointCallback
+same S_0037E4D0 EnemyDeguRockJointCallback
+same S_00498130 sead::BufferedSafeString
+enum Actor/Boss/EnemyDeguRockState s32 { cEnemyDeguRockState_OpeningStart = 0, cEnemyDeguRockState_OpeningLookMaguma = 1, cEnemyDeguRockState_OpeningFloat = 2, cEnemyDeguRockState_OpeningFloating = 3, cEnemyDeguRockState_OpeningVibe = 4, cEnemyDeguRockState_OpeningErupt = 5, cEnemyDeguRockState_OpeningEruptFinish = 6, cEnemyDeguRockState_OpeningEndWait = 7, cEnemyDeguRockState_LowerWait = 8, cEnemyDeguRockState_LowerNoFireMoveToTarget = 9, cEnemyDeguRockState_LowerMoveToTarget = 10, cEnemyDeguRockState_ToDive = 11, cEnemyDeguRockState_DiveToCenter = 12, cEnemyDeguRockState_Vibe = 13, cEnemyDeguRockState_JumpToUpper = 14, cEnemyDeguRockState_JumpToUpperEndWait = 15, cEnemyDeguRockState_Wait = 16, cEnemyDeguRockState_WalkToPlayer = 17, cEnemyDeguRockState_PrepareSideStep = 18, cEnemyDeguRockState_SideStep = 19, cEnemyDeguRockState_SideStepAfter = 20, cEnemyDeguRockState_PrepareCarapaceAttack = 21, cEnemyDeguRockState_CarapaceAttack = 22, cEnemyDeguRockState_CarapaceAttackAfter = 23, cEnemyDeguRockState_PrepareHeadAttack = 24, cEnemyDeguRockState_HeadAttack = 25, cEnemyDeguRockState_HeadAttackAfter = 26, cEnemyDeguRockState_PrepareBackStep = 27, cEnemyDeguRockState_BackStep = 28, cEnemyDeguRockState_BackStepAfter = 29, cEnemyDeguRockState_PrepareStraightStep = 30, cEnemyDeguRockState_StraightStep = 31, cEnemyDeguRockState_StraightStepAfter = 32, cEnemyDeguRockState_PrepareTurnStep = 33, cEnemyDeguRockState_TurnStep = 34, cEnemyDeguRockState_TurnStepAfter = 35, cEnemyDeguRockState_PrepareHotBlast = 36, cEnemyDeguRockState_HotBlast = 37, cEnemyDeguRockState_HotBlastAttack = 38, cEnemyDeguRockState_HotBlastAttackAfter = 39, cEnemyDeguRockState_PrepareFaint = 40, cEnemyDeguRockState_Faint = 41, cEnemyDeguRockState_FaintAfter = 42, cEnemyDeguRockState_Reaction = 43, cEnemyDeguRockState_Die = 44, cEnemyDeguRockState_DieAfter = 45 }
+enum Actor/Boss/EnemyDeguRockAnim s32 { cEnemyDeguRockAnim_SwimWait = 0, cEnemyDeguRockAnim_Swim = 1, cEnemyDeguRockAnim_SwimEruption = 2, cEnemyDeguRockAnim_OpeningSwimUp = 3, cEnemyDeguRockAnim_OpeningSwimExplosionStart = 4, cEnemyDeguRockAnim_OpeningSwimExplosionMiddle = 5, cEnemyDeguRockAnim_OpeningSwimExplosionEnd = 6, cEnemyDeguRockAnim_TransformSwimDown = 7, cEnemyDeguRockAnim_TransformFly = 8, cEnemyDeguRockAnim_TransformTouchdown = 9, cEnemyDeguRockAnim_Wait = 10, cEnemyDeguRockAnim_Walk = 11, cEnemyDeguRockAnim_SwimDamage = 12, cEnemyDeguRockAnim_JumpStart = 13, cEnemyDeguRockAnim_JumpMiddle = 14, cEnemyDeguRockAnim_JumpEnd = 15, cEnemyDeguRockAnim_AttackShellStart = 16, cEnemyDeguRockAnim_AttackShellMiddle = 17, cEnemyDeguRockAnim_AttackShellEnd = 18, cEnemyDeguRockAnim_AttackStart = 19, cEnemyDeguRockAnim_AttackMiddle = 20, cEnemyDeguRockAnim_AttackEnd = 21, cEnemyDeguRockAnim_ExplosionStart = 22, cEnemyDeguRockAnim_ExplosionLoop = 23, cEnemyDeguRockAnim_ExplosionMiddle = 24, cEnemyDeguRockAnim_ExplosionEnd = 25, cEnemyDeguRockAnim_PiyopiyoStart = 26, cEnemyDeguRockAnim_PiyopiyoMiddle = 27, cEnemyDeguRockAnim_PiyopiyoEnd = 28, cEnemyDeguRockAnim_Turn45L = 29, cEnemyDeguRockAnim_Turn45R = 30, cEnemyDeguRockAnim_EndStart = 31, cEnemyDeguRockAnim_EndEnd = 32 }
+enum Actor/Enemy/EnemyDevilandAnim s32 { cEnemyDevilandAnim_Wait = 1, cEnemyDevilandAnim_WaitDown = 2, cEnemyDevilandAnim_Fire = 3, cEnemyDevilandAnim_Damage = 4, cEnemyDevilandAnim_Struggle = 5, cEnemyDevilandAnim_StruggleDown = 6, cEnemyDevilandAnim_Panic = 7, cEnemyDevilandAnim_Jitabata = 8, cEnemyDevilandAnim_Dead = 9 }
+size LineHit 20
+file C_006D284C Actor/Boss/EnemyDeguRock
+file F_00207CA8 Actor/Boss/EnemyDeguRockStates1
+file F_00208E4C Actor/Boss/EnemyDeguRockStates2
+file F_0020BA40 Actor/Boss/EnemyDeguRockStates3
+file F_0020BD7C Actor/Boss/EnemyDeguRockStates4
+file F_0020CF84 Actor/Boss/EnemyDeguRockStates5
+file F_0020D588 Actor/Boss/EnemyDeguRockStates6
+file C_006D2934 Actor/Enemy/EnemyDeviland
+file C_006D2A1C Actor/Enemy/EnemyGigabari
+note EnemyDeguRock Grinexx, the boss of Turtle Rock: first it swims in the lava (Lower), then it fights on the upper floor (Upper).
+note 0020DBB8 Swims after the player while it spouts lava, otherwise to another point of its rail that is at least 5 away and not behind it.
+note 0020E30C Hot blast if the player is near, otherwise the spinning attack in its shell.
+note 0020DE84 On the upper floor cRT_DalianFaint makes it faint; other hits on the head shake it or start an attack.
+note 00208CD0 In the lava it takes no hits while it spouts; every second hit makes it spout.
+note 0053114C Two lines, 0.7 to the left and right of the neck.
+note 00530E38 Whether the player stands at one of the corners (the rail's points but the first).
+note 00531080 0 to 1 until topFrame, back to 0 at endFrame.
+note 0020D698 The capsules of the second body and the second attack: around the head on the upper floor, nearly nothing in the lava.
+note 0020B768 Free function: ends a lava pillar.
+note EnemyDeviland Devalant: it hides in the sand; the ones with mArgs[1] 1 shoot, the ones with mArgs[2] 0 are the big ones.
+note AttackCollider One more attack of an enemy, made from the shape table of its profile; it notices when something guards it.
+note EnemyDeguRockJointCallback Turns and stretches the neck and head and tilts the body.
+note LineHit What a line from castLine hit.
+note EnemyDeguRock.mLowerHitNum Hits taken in the lava; every second one makes it spout.
+note EnemyDeguRock.mHeadHitNum Hits on the head since its last attack.
+note EnemyDeguRock.mTargetPoints The points of its rail; the first is the center.
+note EnemyDeguRock.mIsUpper Set when its life falls to 0xA0.
+note EnemyDeguRock.mIsHotBlastDue Set when its life falls to 0x50 and to 0x18.
+note EnemyDeguRockJointCallback.mTiltCurve 0 linear, 1 smooth.
+note EnemyGigabari Only its type and its destructor are its own, the rest is EnemyBiri's.
+note EnemyDeguRockJointCallback.mIsIceKnockBack While its reaction is cRT_IceKnockBack: the head stops turning and swinging.
+field EnemyDeguRockDelegate 4 EnemyDeguRock* mOwner
+field EnemyDeguRockDelegate 8 s32 mFunction[2]
+field EnemyDeguRockModelDelegate 4 EnemyDeguRock* mOwner
+field EnemyDeguRockModelDelegate 8 s32 mFunction[2]
+field EnemyDeguRockCameraDelegate 4 EnemyDeguRock* mOwner
+field EnemyDeguRockCameraDelegate 8 s32 mFunction[2]
+field EnemyDevilandDelegate 4 EnemyDeviland* mOwner
+field EnemyDevilandDelegate 8 s32 mFunction[2]
+field EnemyDeguRockJointCallback 4 EnemyDeguRock* mOwner
+field EnemyDeguRockJointCallback 8 sead::Vector3f mHeadPosition
+field EnemyDeguRockJointCallback 14 sead::Vector3f mFacePosition
+field EnemyDeguRockJointCallback 20 s32 mFaceJoint
+field EnemyDeguRockJointCallback 28 s32 mFaceYaw
+field EnemyDeguRockJointCallback 2C bool mLooksAtPlayer
+field EnemyDeguRockJointCallback 30 s32 mHeadJoint
+field EnemyDeguRockJointCallback 34 s32 mHeadYaw
+field EnemyDeguRockJointCallback 38 s32 mSwingAngle
+field EnemyDeguRockJointCallback 3C s32 mWaveSize
+field EnemyDeguRockJointCallback 40 s32 mWavePhase
+field EnemyDeguRockJointCallback 44 bool mIsSwinging
+field EnemyDeguRockJointCallback 45 bool mIsIceKnockBack
+field EnemyDeguRockJointCallback 48 ActorModel* mModel
+field EnemyDeguRockJointCallback 4C s32 mForeheadJoint
+field EnemyDeguRockJointCallback 50 s32 mNeckJoints[6]
+field EnemyDeguRockJointCallback 68 f32 mNeckStretch
+field EnemyDeguRockJointCallback 6C s32 mTilt
+field EnemyDeguRockJointCallback 70 s32 mStartTilt
+field EnemyDeguRockJointCallback 74 s32 mTargetTilt
+field EnemyDeguRockJointCallback 78 Timer mTiltTimer
+field EnemyDeguRockJointCallback 84 s32 mTiltDirection
+field EnemyDeguRockJointCallback 88 s32 mTiltCurve
+field EnemyDeguRockJointCallback 8C s32 mRootJoint
+field EnemyDeguRock 8BC StateMachine<EnemyDeguRock> mStateMachine
+field EnemyDeguRock 8E0 Animator* mLavaFlowAnimator
+field EnemyDeguRock 8E4 Animator* mLavaMaterialAnimator
+field EnemyDeguRock 8E8 AttackCollider* mEruptionAttack
+field EnemyDeguRock 8EC HitChecker* mEruptionHitChecker
+field EnemyDeguRock 8F0 AttackCollider* mHotBlastAttack
+field EnemyDeguRock 8F4 sead::Vector3f mEruptionScale
+field EnemyDeguRock 900 sead::Vector3f mTargetPoints[8]
+field EnemyDeguRock 960 s32 mTargetPointNum
+field EnemyDeguRock 964 EnemyDeguRockDelegate mCollideDelegate
+field EnemyDeguRock 974 EnemyDeguRockDelegate mFilterPushDelegate
+field EnemyDeguRock 984 sead::Vector3f mTouchedNormal
+field EnemyDeguRock 990 bool mTouchesWall
+field EnemyDeguRock 994 Timer mLowerWaitTimer
+field EnemyDeguRock 9A0 Timer mWaitTimer
+field EnemyDeguRock 9AC EnemyDeguRockJointCallback mJointCallback
+field EnemyDeguRock A3C EnemyDeguRockDelegate mLavaContactDelegate
+field EnemyDeguRock A4C EnemyDeguRockModelDelegate mBody2ShapeDelegate
+field EnemyDeguRock A6C u8 mStep
+field EnemyDeguRock A70 Timer mNoDamageTimer
+field EnemyDeguRock B84 sead::Vector3f mCameraAt
+field EnemyDeguRock B90 s32 mHeadHitNum
+field EnemyDeguRock B94 s8 mTargetPoint
+field EnemyDeguRock B98 sead::Vector3f mTargetPosition
+field EnemyDeguRock BA4 bool mIsUpper
+field EnemyDeguRock BA5 bool mIsOnUpperFloor
+field EnemyDeguRock BA8 f32 mSwimSpeed
+field EnemyDeguRock BAC s32 mLowerHitNum
+field EnemyDeguRock BB0 Timer mFireTimer
+field EnemyDeguRock BBC Timer mSpinStartTimer
+field EnemyDeguRock BCC s32 mSpinMoveAngle
+field EnemyDeguRock BD0 Timer mSpinMoveTimer
+field EnemyDeguRock BDC f32 mTargetSpinMoveRate
+field EnemyDeguRock BE0 f32 mSpinMoveRate
+field EnemyDeguRock BE4 f32 mSpinRate
+field EnemyDeguRock BE8 Timer mSpinEndTimer
+field EnemyDeguRock BF8 sead::Vector3f mSpinTargetPosition
+field EnemyDeguRock C04 Timer mWalkTimer
+field EnemyDeguRock C10 f32 mWalkSpeed
+field EnemyDeguRock C14 u16 mPlayerFrontFrames
+field EnemyDeguRock C16 u16 mPlayerBehindFrames
+field EnemyDeguRock C18 u16 mPlayerNearFrames
+field EnemyDeguRock C1A u16 mPlayerBesideFrames
+field EnemyDeguRock C1C u16 mPlayerFrontSideFrames
+field EnemyDeguRock C20 bool mIsHeadWallChecked
+field EnemyDeguRock C24 sead::Vector3f mHeadAttackTarget
+field EnemyDeguRock C30 s32 mHeadAttackTurnSpeed
+field EnemyDeguRock C38 u8 mHeadAttackNum
+field EnemyDeguRock C3C s32 mHeadAttackAngle
+field EnemyDeguRock C40 s32 mHeadAttackTargetAngle
+field EnemyDeguRock C44 s32 mHeadAttacksLeft
+field EnemyDeguRock C54 bool mWavesNeck
+field EnemyDeguRock C58 f32 mHeadAttackReach
+field EnemyDeguRock C60 Timer mRiseTimer
+field EnemyDeguRock C6C Timer mFaintTimer
+field EnemyDeguRock C7C sead::Vector3f mSideStepTarget
+field EnemyDeguRock C88 sead::Vector3f mStepLookPosition
+field EnemyDeguRock C94 f32 mNeckStretch
+field EnemyDeguRock C98 f32 mTargetNeckStretch
+field EnemyDeguRock C9C s32 mTargetSwingAngle
+field EnemyDeguRock CA0 s32 mTargetWaveSize
+field EnemyDeguRock CA4 s32 mTargetWavePhase
+field EnemyDeguRock CAC Timer mAirTimer
+field EnemyDeguRock CC8 xlink::HandleELink mStunEffect
+field EnemyDeguRock CD0 sead::Vector3f mHeadSphereOffset
+field EnemyDeguRock CDC EnemyDeguRockModelDelegate mAfterAnimDelegate
+field EnemyDeguRock CEC sead::Vector3f mSpinHitNormal
+field EnemyDeguRock CF8 sead::Vector3f mSpinHitPosition
+field EnemyDeguRock D04 bool mHasSpinHitLava
+field EnemyDeguRock D08 s32 mStepTiltPhase
+field EnemyDeguRock D0C sead::Vector3f mDefaultBodySize
+field EnemyDeguRock D18 bool mTurnsInPlace
+field EnemyDeguRock D19 bool mIsHotBlastDue
+field EnemyDeguRock D1A bool mAttacksAfterBackStep
+field EnemyDeguRock D1C s32 mCameraShakePhase
+field EnemyDeguRock D20 f32 mCameraShakeSize
+field EnemyDeguRock D24 sead::Vector3f mShakenCameraAt
+field EnemyDeguRock D30 sead::Vector3f mCameraStartAt
+field EnemyDeguRock D3C xlink::HandleELink mEruptionEffect
+field EnemyDeguRock D44 Animator* mEndAnimator
+field EnemyDeguRock D48 ActorHeap mAnimHeap
+field EnemyDeguRock D4C Timer mDiveTimer
+field EnemyDeguRock D58 ActorModel* mShadowModel
+field EnemyDeguRock D5C EnemyDeguRockCameraDelegate mCameraDelegate
+field EnemyDeguRock D6C s32 mCameraStartAngle
+field EnemyDeguRock D70 s32 mCameraAngleOffset
+field EnemyDeguRock D74 ActorHeap mShadowHeap
+field EnemyDeguRock D78 Shadow* mNeckShadows[6]
+field EnemyDeguRock D90 Shadow* mFaceShadow
+field EnemyDeguRock D94 Timer mLandTimer
+field EnemyDeguRock DA0 u16 mEruptAnimFrames
+field EnemyDeguRock DA4 Timer mFireOutTimer
+field EnemyDeguRock DB0 bool mIsFireOut
+field EnemyDeviland 8BC StateMachine<EnemyDeviland> mStateMachine
+field EnemyDeviland 95C bool mIsShooter
+field EnemyDeviland 960 s32 mSandPillarId
+field EnemyDeviland 964 s32 mShadowLinkId
+field EnemyDeviland 968 s32 mMouthJoint
+field EnemyDeviland 96C s32 mShotNum
+field EnemyDeviland 970 Timer mWaitTimer
+field EnemyDeviland 97C EnemyDevilandDelegate mCollideDelegate
+field EnemyDeviland 98C xlink::HandleELink mEffect
+field EnemyDeviland 994 bool mIsCrossBattle
+field AttackCollider 10 sead::Vector3f mOffset
+field AttackCollider 1C sead::Vector3f mSize
+field AttackCollider 28 EnemyBase* mOwner
+field AttackCollider 2C Collider* mCollider
+field AttackCollider 30 CollisionShape* mShape
+field AttackCollider 34 GuardContact* mGuardContact
+field AttackCollider 48 ContactDelegate* mContactDelegate
+field AttackCollider 4C bool mIsGuarded
+field LineHit 0 sead::Vector3f mPosition
+field LineHit C sead::Vector3f mNormal
+field LineHit 18 f32 mRate
+field LineHit 1C s32 mActorId
+field sead::PrintFormatter 0 const char* mFormat
+field sead::PrintFormatter 4 sead::PrintOutput* mOutput
+field sead::PrintFormatter 8 s32 mPosition
+field sead::PrintFormatter C s32 mLength
+field sead::PrintFormatter 10 bool mRepeatsMark
+field sead::PrintFormatter 14 sead::StringPrintOutput mStringOutput
+field sead::StringPrintOutput 4 sead::BufferedSafeString* mString
+field sead::StringPrintOutput 8 s32 mLength
+field AttackColliderDelegate 4 AttackCollider* mOwner
+field AttackColliderDelegate 8 s32 mFunction[2]
+field AttackCollider 38 AttackColliderDelegate mDelegate
+slot EnemyDeguRockJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot sead::StringPrintOutput 8 void print(const char* string, s32 length)
+func 0020BA40 void EnemyDeguRock::enterOpeningStart()
+func 0020A2A4 void EnemyDeguRock::executeOpeningStart()
+func 0020B8F4 void EnemyDeguRock::exitOpeningStart(s32 next)
+func 0020D144 void EnemyDeguRock::enterOpeningLookMaguma()
+func 0020C500 void EnemyDeguRock::executeOpeningLookMaguma()
+func 0020D000 void EnemyDeguRock::exitOpeningLookMaguma(s32 next)
+func 0020BA08 void EnemyDeguRock::enterOpeningFloat()
+func 0020A204 void EnemyDeguRock::executeOpeningFloat()
+func 0020B8F0 void EnemyDeguRock::exitOpeningFloat(s32 next)
+func 0020CBAC void EnemyDeguRock::enterOpeningFloating()
+func 0020B614 void EnemyDeguRock::executeOpeningFloating()
+func 0020CABC void EnemyDeguRock::exitOpeningFloating(s32 next)
+func 0020B5E0 void EnemyDeguRock::enterOpeningVibe()
+func 002098D0 void EnemyDeguRock::executeOpeningVibe()
+func 0020B4B4 void EnemyDeguRock::exitOpeningVibe(s32 next)
+func 0020B9DC void EnemyDeguRock::enterOpeningErupt()
+func 0020A0F0 void EnemyDeguRock::executeOpeningErupt()
+func 0020B8EC void EnemyDeguRock::exitOpeningErupt(s32 next)
+func 0020D648 void EnemyDeguRock::enterOpeningEruptFinish()
+func 0020C9A0 void EnemyDeguRock::executeOpeningEruptFinish()
+func 0020D618 void EnemyDeguRock::exitOpeningEruptFinish(s32 next)
+func 0020C93C void EnemyDeguRock::enterOpeningEndWait()
+func 0020B430 void EnemyDeguRock::executeOpeningEndWait()
+func 0020C6C8 void EnemyDeguRock::exitOpeningEndWait(s32 next)
+func 0020AAB4 void EnemyDeguRock::enterLowerWait()
+func 00208C50 void EnemyDeguRock::executeLowerWait()
+func 0020AAB0 void EnemyDeguRock::exitLowerWait(s32 next)
+func 0020D01C void EnemyDeguRock::enterLowerNoFireMoveToTarget()
+func 0020BE2C void EnemyDeguRock::executeLowerNoFireMoveToTarget()
+func 0020DE08 void EnemyDeguRock::exitLowerNoFireMoveToTarget(s32 next)
+func 0020D020 void EnemyDeguRock::enterLowerMoveToTarget()
+func 0020BE30 void EnemyDeguRock::executeLowerMoveToTarget()
+func 0020CF84 void EnemyDeguRock::exitLowerMoveToTarget(s32 next)
+func 00209174 void EnemyDeguRock::enterToDive()
+func 00207944 void EnemyDeguRock::executeToDive()
+func 00208E4C void EnemyDeguRock::exitToDive(s32 next)
+func 0020B978 void EnemyDeguRock::enterDiveToCenter()
+func 002099A8 void EnemyDeguRock::executeDiveToCenter()
+func 0020B8C8 void EnemyDeguRock::exitDiveToCenter(s32 next)
+func 00207E54 void EnemyDeguRock::enterVibe()
+func 0020EBA0 void EnemyDeguRock::executeVibe()
+func 00207E14 void EnemyDeguRock::exitVibe(s32 next)
+func 0020B568 void EnemyDeguRock::enterJumpToUpper()
+func 002092E0 void EnemyDeguRock::executeJumpToUpper()
+func 0020B47C void EnemyDeguRock::exitJumpToUpper(s32 next)
+func 0020D61C void EnemyDeguRock::enterJumpToUpperEndWait()
+func 0020C970 void EnemyDeguRock::executeJumpToUpperEndWait()
+func 0020D588 void EnemyDeguRock::exitJumpToUpperEndWait(s32 next)
+func 00207EAC void EnemyDeguRock::enterWait()
+func 0020EC8C void EnemyDeguRock::executeWait()
+func 00207E2C void EnemyDeguRock::exitWait(s32 next)
+func 0020BBE4 void EnemyDeguRock::enterWalkToPlayer()
+func 0020A3B8 void EnemyDeguRock::executeWalkToPlayer()
+func 0020B930 void EnemyDeguRock::exitWalkToPlayer(s32 next)
+func 0020CC0C void EnemyDeguRock::enterPrepareSideStep()
+func 0020B700 void EnemyDeguRock::executePrepareSideStep()
+func 0020CAC8 void EnemyDeguRock::exitPrepareSideStep(s32 next)
+func 00209CFC void EnemyDeguRock::enterSideStep()
+func 00208174 void EnemyDeguRock::executeSideStep()
+func 00209B14 void EnemyDeguRock::exitSideStep(s32 next)
+func 0020BDC4 void EnemyDeguRock::enterSideStepAfter()
+func 0020AAEC void EnemyDeguRock::executeSideStepAfter()
+func 0020BD88 void EnemyDeguRock::exitSideStepAfter(s32 next)
+func 0020DD58 void EnemyDeguRock::enterPrepareCarapaceAttack()
+func 0020D3BC void EnemyDeguRock::executePrepareCarapaceAttack()
+func 0020DD3C void EnemyDeguRock::exitPrepareCarapaceAttack(s32 next)
+func 0020C704 void EnemyDeguRock::enterCarapaceAttack()
+func 0020AB50 void EnemyDeguRock::executeCarapaceAttack()
+func 0020C6AC void EnemyDeguRock::exitCarapaceAttack(s32 next)
+func 0020DB78 void EnemyDeguRock::enterCarapaceAttackAfter()
+func 0020CA80 void EnemyDeguRock::executeCarapaceAttackAfter()
+func 0020DB6C void EnemyDeguRock::exitCarapaceAttackAfter(s32 next)
+func 0020D1AC void EnemyDeguRock::enterPrepareHeadAttack()
+func 0020C59C void EnemyDeguRock::executePrepareHeadAttack()
+func 0020D004 void EnemyDeguRock::exitPrepareHeadAttack(s32 next)
+func 0020B2A0 void EnemyDeguRock::enterHeadAttack()
+func 00208EB4 void EnemyDeguRock::executeHeadAttack()
+func 0020B114 void EnemyDeguRock::exitHeadAttack(s32 next)
+func 0020CB9C void EnemyDeguRock::enterHeadAttackAfter()
+func 0020B4B8 void EnemyDeguRock::executeHeadAttackAfter()
+func 0020CAA8 void EnemyDeguRock::exitHeadAttackAfter(s32 next)
+func 0020CBD8 void EnemyDeguRock::enterPrepareBackStep()
+func 0020B6B0 void EnemyDeguRock::executePrepareBackStep()
+func 0020CAC0 void EnemyDeguRock::exitPrepareBackStep(s32 next)
+func 00209B84 void EnemyDeguRock::enterBackStep()
+func 00207D20 void EnemyDeguRock::executeBackStep()
+func 00209AD4 void EnemyDeguRock::exitBackStep(s32 next)
+func 0020BD98 void EnemyDeguRock::enterBackStepAfter()
+func 0020AA0C void EnemyDeguRock::executeBackStepAfter()
+func 0020BD7C void EnemyDeguRock::exitBackStepAfter(s32 next)
+func 0020DBA8 void EnemyDeguRock::enterPrepareStraightStep()
+func 0020CDF8 void EnemyDeguRock::executePrepareStraightStep()
+func 0020DB74 void EnemyDeguRock::exitPrepareStraightStep(s32 next)
+func 0020BB1C void EnemyDeguRock::enterStraightStep()
+func 0020A310 void EnemyDeguRock::executeStraightStep()
+func 0020B8FC void EnemyDeguRock::exitStraightStep(s32 next)
+func 0020D390 void EnemyDeguRock::enterStraightStepAfter()
+func 0020C67C void EnemyDeguRock::executeStraightStepAfter()
+func 0020D018 void EnemyDeguRock::exitStraightStepAfter(s32 next)
+func 0020CD44 void EnemyDeguRock::enterPrepareTurnStep()
+func 0020B728 void EnemyDeguRock::executePrepareTurnStep()
+func 0020CACC void EnemyDeguRock::exitPrepareTurnStep(s32 next)
+func 00209E24 void EnemyDeguRock::enterTurnStep()
+func 00208300 void EnemyDeguRock::executeTurnStep()
+func 00209B48 void EnemyDeguRock::exitTurnStep(s32 next)
+func 0020BDF4 void EnemyDeguRock::enterTurnStepAfter()
+func 0020AB28 void EnemyDeguRock::executeTurnStepAfter()
+func 0020BD8C void EnemyDeguRock::exitTurnStepAfter(s32 next)
+func 0020CBE8 void EnemyDeguRock::enterPrepareHotBlast()
+func 0020B6D8 void EnemyDeguRock::executePrepareHotBlast()
+func 0020CAC4 void EnemyDeguRock::exitPrepareHotBlast(s32 next)
+func 00209CC4 void EnemyDeguRock::enterHotBlast()
+func 00207E30 void EnemyDeguRock::executeHotBlast()
+func 00209B0C void EnemyDeguRock::exitHotBlast(s32 next)
+func 0020C888 void EnemyDeguRock::enterHotBlastAttack()
+func 0020B140 void EnemyDeguRock::executeHotBlastAttack()
+func 004F6D98 void EnemyDeguRock::exitHotBlastAttack(s32 next)
+func 0020DB90 void EnemyDeguRock::enterHotBlastAttackAfter()
+func 0020CAD8 void EnemyDeguRock::executeHotBlastAttackAfter()
+func 0020DB70 void EnemyDeguRock::exitHotBlastAttackAfter(s32 next)
+func 0020BADC void EnemyDeguRock::enterPrepareFaint()
+func 0020A2E8 void EnemyDeguRock::executePrepareFaint()
+func 0020B8F8 void EnemyDeguRock::exitPrepareFaint(s32 next)
+func 00208B50 void EnemyDeguRock::enterFaint()
+func 002078D0 void EnemyDeguRock::executeFaint()
+func 00208AA8 void EnemyDeguRock::exitFaint(s32 next)
+func 0020B260 void EnemyDeguRock::enterFaintAfter()
+func 00208E8C void EnemyDeguRock::executeFaintAfter()
+func 0020B110 void EnemyDeguRock::exitFaintAfter(s32 next)
+func 00209CF8 void EnemyDeguRock::enterReaction()
+func 00207F20 void EnemyDeguRock::executeReaction()
+func 00209B10 void EnemyDeguRock::exitReaction(s32 next)
+func 00207A14 void EnemyDeguRock::enterDie()
+func 0020E7D0 void EnemyDeguRock::executeDie()
+func 00207A10 void EnemyDeguRock::exitDie(s32 next)
+func 00209C50 void EnemyDeguRock::enterDieAfter()
+func 00207DC8 void EnemyDeguRock::executeDieAfter()
+func 00209B08 void EnemyDeguRock::exitDieAfter(s32 next)
+func 0020ECD0 EnemyDeguRock::EnemyDeguRock(ActorParam* param)
+func 006047E4 void createEnemyDeguRock(ActorParam* param)
+func 00604810 void createEnemyDeviland(ActorParam* param)
+func 0060483C void createEnemyGigabari(ActorParam* param)
+func 0021219C EnemyDeviland::EnemyDeviland(ActorParam* param)
+func 00207AD8 void EnemyDeguRock::createShadows()
+func 002084C4 void EnemyDeguRock::updateShadows()
+func 0020BC84 void EnemyDeguRock::updateHeadSwing()
+func 0020CE20 void EnemyDeguRock::addCameraFocus()
+func 0020DBB8 void EnemyDeguRock::startMoveToTarget()
+func 0020DDAC void EnemyDeguRock::updateLavaAnims()
+func 0020E30C void EnemyDeguRock::startCounterattack()
+func 0020E3AC void EnemyDeguRock::startDie()
+func 0020E970 bool EnemyDeguRock::onCollide(ContactInfo* contact)
+func 0020EB24 bool EnemyDeguRock::filterPush(ContactInfo* contact)
+func 00207CA8 bool EnemyDeguRock::onLavaContact(ContactInfo* contact)
+func 0020B768 bool meltLavaUp(s32 actorId)
+func 0020B820 void EnemyDeguRock::startLowerWait(s32 frames)
+func 0020D698 void EnemyDeguRock::updateBody2Shape()
+func 00530D08 bool EnemyDeguRock::isAtFrontSide(sead::Vector3f* position)
+func 00530E38 bool EnemyDeguRock::isPlayerInCorner()
+func 00209298 void EnemyDeguRock::updateEventCamera(CameraParam* param, sead::Vector3f* at)
+func 00531080 f32 EnemyDeguRock::calcNeckStretch(s32 frame, s32 topFrame, s32 endFrame, bool* outIsStretching)
+func 0053114C bool EnemyDeguRock::checkWall(s32 angle, LineHit* hit, f32* distance)
+func 0037E580 void EnemyDeguRockJointCallback::findJoints()
+func 0037E4D0 void EnemyDeguRockJointCallback::updateTilt(s32 direction)
+func 004F8738 LineHit::LineHit()
+func 004FAB0C void EnemyBase::setCollisionRadius(f32 radius)
+func 004FA614 AttackCollider* EnemyBase::createAttackCollider(EnemyBase* owner, s32 shapeIndex, HitAttr* hitAttr, sead::Vector3f* position, bool isAdded)
+func 004F6DA0 void AttackCollider::disable()
+func 004F6DB4 bool AttackCollider::onContact(ContactInfo* contact)
+func 004F6DE8 void AttackCollider::enableCapsule(sead::Vector3f* start, sead::Vector3f* end, f32 radius)
+func 004F6F14 void AttackCollider::setTransform(sead::Vector3f* position, sead::Vector3f* scale, s32 angleY, s32 angleX)
+func 004F707C void AttackCollider::enable(sead::Vector3f* position, sead::Vector3f* scale, s32 angleY, s32 angleX)
+func 004FD238 void EnemyParts::enableBodies(u8 isEnabled)
+func 004F7784 bool HitChecker::onContact(ContactInfo* contact)
+func 00509F0C void MojLavaUp::melt()
+func 00490CD0 bool sead::PrintFormatter::proceedToFormatMark(char* format)
+func 00490F34 void sead::PrintFormatter::flush()
+func 00490F84 sead::PrintFormatter* sead::PrintFormatter::print(const char* string)
+func 00498130 sead::PrintFormatter::PrintFormatter(sead::BufferedSafeString* string)
+func 00490EB0 void printInt(s32* value, const char* format, sead::PrintOutput* output)
+func 00211328 void EnemyDeviland::pushShadowLink()
+func 00211574 void EnemyDeviland::turnToPlayer()
+func 00211B00 bool EnemyDeviland::onCollide(ContactInfo* contact)
+func 0058A4BC bool castLine(EnemyBase* enemy, sead::Vector3f* start, sead::Vector3f* end, LineHit* hit, u8 a4, s32 a5, s32 a6)
+var 0073A838 EnemyParam sEnemyDeguRockParam
+var 0073AC38 EnemyParam sEnemyDevilandParam
+var 0070A7B0 s32 sEnemyDeguRockSideAngles[2]
+var 0070A7B8 s32 sEnemyDeguRockFrontSideAngles[2]
+var 0070A7C0 s32 sEnemyDeguRockNeckSideAngles[2]
+var 0070A798 s32 sEnemyDeguRockJumpTilt
+var 0070A79C s32 sEnemyDeguRockLandTilt
+var 0070A7A0 s32 sEnemyDeguRockSwingMinSpeed
+var 0070A7A4 s32 sEnemyDeguRockSwingMaxSpeed
+var 0070A7A8 s32 sEnemyDeguRockSwingAngle
+var 0070A7AC s32 sEnemyDeguRockSwingEndAngle
+var 0070A7E4 s32 sEnemyDevilandTurnSpeed
+var 0073A6D8 sead::Vector3f sEnemyDeguRockShadowScale
+var 0073A6E4 sead::Vector3f sEnemyDeguRockNeckShadowScale
+var 0073A6FC sead::Vector3f sEnemyDeguRockOpeningCameraOffset
+var 0073A708 sead::Vector3f sEnemyDeguRockEruptCameraOffset
+var 0073A714 sead::Vector3f sEnemyDeguRockJumpCameraOffset
+local 00207944 cameraTarget=b20 isCameraThere=0,0.17.r6
+local 00207AD8 modelArg=b88 shadows=b4c shadow=4b,0.0.r5 newShadow=4b,0.2.r0 shadowOffset=54,0.8.r0 prevHeap=64,0.1.r1
+local 002084C4 modelY=19,0.14.s16 shadowY=19,0.45.s0 faceMatrix=12e,0.5.r0
+local 00208C50 width=0,0.4.s1 height=0,0.6.s2 offsetY=0,0.13.s0
+local 00208CD0 hitNum=4e,0.1.r1
+local 0020BC84 nextSwing=13,0.5.s0 nextSwingAngle=13,0.7.r0
+local 0020CE20 sum=b28 direction=b4c offset=b5c bossPoint=b40 focus=b34 focusX=a,0.39.s2 focusZ=a,0.40.s0
+local 0020D4F4 request=b68
+local 0020DBB8 candidates=11,0.1.r7 candidateNum=11,0.2.r9 index=11,0.4.r4 pointAngle=1a,0.12.r1 choice=42,0.2.r2 pointIndex=42,0.5.r0 candidate=42,0.3.r1 toPoint=b44 angleDiff=b38 offset=b34
+local 0020DE84 toPlayer=b7c playerAngle=38,0.10.r0 playerAngle2=f0,0.10.r0 attacks=105,0.2.r0 isSpin=10b,0.2.r0 isSpin2=ce,0.2.r0
+local 0020E30C dx=0,0.6.s0 dz=0,0.8.s1
+local 0020E3E8 isActive=24,0.4.r0 newNeckStretch=b0,1.0.s0 headY=c0,0.20.s16 headZ=c0,0.21.r2 faceZ=c0,0.35.r0
+local 0020E7D0 forward=b28 cameraTarget=b1c cameraY=1c,0.13.s2 cameraZ=1c,0.15.s1
+local 0020E970 isLavaUp=11,0.2.r6 normal=b28
+local 0020EBA0 cameraTarget=b18 sinCos=0,0.23.r2
+local 0020ECD0 railIndex=212,0.3.r8 railList=21f,0.1.r0 rail=224,0.1.r2 pointNum=228,0.0.r0 point=22d,0.0.r1 pointIndex=228,0.3.r0 startY=212,0.1.s16 headJoint=25e,0.50.r0 faceJoint=25e,0.70.r0 hasRails=218,0.3.r0 newEndAnimator=17c,0.18.r0 newLavaFlowAnimator=195,0.35.r0 newLavaMaterialAnimator=1c1,0.30.r0 prevHeap=177,1.0.r0 args=bd8
+local 0037E580 formatter=b50 number=b2c mark=b70 hasMark=8,0.18.r0 jointName=24,0.6.r0 joint=24,0.12.r0 rootJoint=40,0.5.r0
+local 00490CD0 text=10,0.0.r5 length=10,0.1.r4 nextPosition=3d,1.0.r0 character=46,0.0.r0 index=70,1.1.r1 mark=3a,0.1.r0
+local 00490EB0 buffer=b40 length=b,0.3.r4 text=14,0.3.r0
+local 00490F84 mark=b38 buffer=b68 text=11,0.15.r1 textLength=11,0.16.r2 writtenLength=11,0.9.r7 printFunction=11,0.17.r3
+local 004F6DE8 sum=b24 center=b30 endY=24,0.31.s1 endZ=24,0.31.s2 startX=24,0.32.s3 startY=24,0.32.s4 startZ=24,0.32.s5
+local 004F6F14 size=b34 center=b40 sum=b28 rotation=b70 halfHeight=2a,0.8.s1 height=2a,0.29.s1 depth=2a,0.30.s0
+local 004FA614 attackCollider=9,0.1.r0 newCollider=d,0.38.r0 collider=2e,1.0.r7 guardContact=32,0.21.r0 halfHeight=32,0.5.s0 result=91,0.0.r0 ownerId=b44
+local 00530D08 dx=25,0.15.s0 dz=25,0.16.s1
+local 00530E38 corner=b40 fromCenter=b58 direction=b4c cornerPoint=b34 cornerX=8,0.1.s16 cornerZ=b,0.30.s19 dx=8,0.2.s17 dz=b,0.35.s1
+local 00530F44 dx=8,0.4.s1 dz=8,0.6.s0 isNearCenter=14,1.0.r0 outward=b34 push=b40 sum=b18 direction=b24
+local 00531080 backFrames=27,0.0.s3 backFrame=27,0.1.s1 phase=9,0.9.r0 sinCos=9,0.13.r0
+local 0053114C length=22,1.0.s17 dx=24,0.12.s1 dz=24,0.13.s0
+local 00207D20 offset=b24 toLook=b30 lookAngle=0,0.16.r5 endFrame=0,0.19.s16
+local 00207EAC waitFrames=0,0.8.r0
+local 00207F20 request=b78
+local 00208174 offset=b30 toLook=b20 lookAngle=0,0.16.r5 endFrame=0,0.19.s17 tiltFrames=2d,0.5.s0 moveAngle=56,0.1.r0
+local 00208300 offset=b38 toLook=b28 lookAngle=0,0.16.r5 endFrame=0,0.19.s17 tiltFrames=3c,0.5.s0 moveAngle=64,0.1.r0
+local 00208EB4 effectUser=2f,0.0.r1 effectId=33,1.0.r2 endFrame=59,0.5.r6 frame=59,0.7.s0 stretch=59,0.14.s0 endFrame2=76,0.3.r6 frame2=76,0.5.s0 stretchRate=76,0.11.s0 stretch2=76,0.14.s0
+local 00209174 placementId=1b,0.2.r1
+local 00209C50 placementId=7,0.2.r1
+local 0020D588 placementId=d,0.2.r1
+local 002092E0 dx=74,0.27.s0 dz=74,0.29.s1 isLanding=111,1.0.r6 isLandFrame=ce,0.6.r0 isEnd=db,0.4.r0 sinCos=140,0.7.r2 newX=99,0.26.s0 newZ=99,0.27.s2
+local 002098D0 cameraX=0,0.11.s0 cameraY=0,0.17.s2 cameraZ=0,0.21.s3 sinCos=0,0.27.r1
+local 002099A8 cameraTarget=b28 center=b1c offsetY=8,0.2.s0
+local 00209B84 step=b28 offset=b1c
+local 00209CFC step=b28 offset=b1c tiltFrames=0,0.43.s0
+local 00209E24 toLook=b48 offset=b3c angleDiff=b30 lookPosition=b2c lookAngle=22,0.16.r7 lookAngle2=9,0.9.r0 dx=5f,0.5.s1 dz=5f,0.7.s0 tiltFrames=87,0.7.s0
+local 0020A0F0 cameraTarget=b20 cameraY=15,0.13.s1 cameraZ=15,0.14.s0
+local 0020A204 cameraX=0,0.11.s0 cameraY=0,0.17.s1 cameraZ=0,0.21.s2
+local 0020A310 offset=b24 toLook=b30 lookAngle=0,0.16.r5 endFrame=0,0.19.s16
+local 0020AAEC nextState=b,1.0.r1
+local 0020AB50 normalX=e4,0.0.s5 normalZ=26,0.0.s0 velocityX=13,0.6.s0 velocityZ=13,0.7.s1 isReflected=13,0.8.r0 effectUser=4b,0.0.r1 effectUser2=38,0.0.r1 moveAngle=a6,0.2.r7 newMoveAngle=a6,0.13.r6 spinRateDiff=da,0.5.s3 newSpinRate=e2,1.0.s0 playerAngle=104,0.10.r0 moveRate=129,0.0.r1 oldMoveRate=129,0.2.s2 moveRateStep=129,0.1.s0 newMoveRate=130,0.0.s0 sinCos=147,0.7.r1
+local 0020B140 offset=b1c direction=b34 scale=b28 diameter=12,0.36.s0
+local 0020B2A0 target=0,0.8.r6 offset=b1c toTarget=b28 targetAngle=23,0.12.r6 angleDiff=b34 absAngleDiff=23,0.16.r0
+local 0020B4B8 frame=0,0.2.s16 backMove=b20 isEnd=1a,0.1.r0
+local 0020B614 cameraX=0,0.11.s1 cameraY=0,0.15.s2 cameraZ=0,0.19.s0
+local 0020B820 randomFrames=c,0.5.r0
+local 0020BB1C step=b28 offset=b1c
+local 0020BE30 distance=17,0.28.s16 isErupting=66,0.0.r7 targetX=14,0.2.r1 targetY=14,0.0.r0 targetZ=14,0.1.r2 dx=17,0.18.s0 dz=17,0.20.s1 offsetY=17,0.29.s0 fireOutTime=a9,0.2.r0 fireOutFrames=a9,0.2.r1 playerDx=122,0.5.s1 playerDz=122,0.7.s0 effectUser=94,0.2.r1 scaleDistance=173,0.14.s3 speedStep=bc,0.4.s0 newSpeed=ce,0.0.s0 newSwimSpeed=131,0.2.s0 sinCos=15b,0.6.r1 sinCos2=fe,0.5.r1 scaleY=17,0.37.s1
+local 0020C500 cameraX=0,0.11.s1 cameraY=0,0.15.s2 cameraZ=0,0.19.s0
+local 0020C59C toTarget=b48 targetAngle=6,0.14.r5 hit=b38 distance=b3c offset=b18
+local 0020C704 offset=b1c toTarget=b28 targetAngle=0,0.16.r6 sinCos=0,0.49.r1
+local 0020C888 diameter=0,0.10.s0 scale=b1c flags=0,0.26.r1
+local 0020C9A0 shakeSize=0,0.19.s0
+local 0020CAD8 offset=b14 toPlayer=b20 playerAngle=6,0.10.r0 backAngleDiff=b2c
+local 0020CC0C offset=b20 offset1=b38 offset2=b2c target1=b4c target2=b58 isFirstFarther=39,1.0.r0 sideStepTarget=3c,1.0.r1 dx1=0,0.43.s0 dz1=0,0.44.s1
+local 0020CD44 offset=b18 toPlayer=b28 playerAngle=0,0.19.r0 angleDiff=b1c turnsInPlace=1e,1.0.r0
+local 0020D020 handle=b28 point=0,0.9.r0
+local 0020D1AC toTarget=b44 direction=b38 targetAngle=0,0.35.r7 angleDiff=b2c dx=50,0.8.s1 dz=50,0.10.s0 step=b28
+local 0020D3BC spinRateDiff=1c,0.3.s2 newSpinRate=22,1.0.s0
+local 0020D698 bossX=e7,0.3.s18 bossY=48,0.2.G0 bossZ=e7,0.5.s19 bottomY=e7,0.12.s16
+local 00210D08 shadowLink=0,0.9.r0 foundActor=0,0.8.r0
+local 00210D54 nextState=c,1.0.r1
+local 00211050 effectPosition=b24 handle=b30 radius=32,1.0.s0 scale=38,0.3.s0 effectY=27,0.8.s1
+local 00211328 radius=a,1.0.s16 offset=b2c push=b38 isInSameHeight=4e,0.3.r0 dx=27,0.4.s0 dy=27,0.7.s0 dz=27,0.7.s1
+local 00211574 toPlayer=b18 dx=e,0.8.s1 dz=e,0.7.s2 playerAngle=1c,1.0.r0
+local 00211714 effectPosition=b1c handle=b28 hiddenY=0,0.9.s0 startY=0,0.5.s0 startZ=0,0.5.s1
+local 00211890 newReaction=68,1.0.r0
+local 00211CF4 isPlayerNear=9,0.1.r0 push=b20 isActive=2a,0.3.r0 isAbove=62,1.0.r0
+local 00211F44 shotPosition=b2c ownerId=b20 mouthMatrix=36,0.6.r0
+local 0021219C isDead=1dc,0.2.r0
+local 0020A3B8 target=0,0.4.r5 toPlayer=b5c headToPlayer=b68 angleDiff=b48 playerAngle=f,0.12.k-80 headPlayerAngle=f,0.22.r0 absAngleDiff=f,0.29.r8 isInCorner=32,0.1.r0 dx=69,0.4.s1 dz=69,0.6.s0 headDistance=69,0.10.s16 nearFrames=89,0.2.r0 besideFrames=bf,0.2.r0 isFrontSide=de,0.2.r0 frontSideFrames=e4,0.2.r0 isScaled=14f,0.0.r0 frontFrames=15f,0.2.r0 attackNum=172,1.0.r0 behindFrames=f4,0.2.r0 newWalkSpeed=127,0.2.s0 sinCos=127,0.10.r1

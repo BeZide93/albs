@@ -1,0 +1,472 @@
+class 006D387C EnemyWirtBody
+class 006DB7C8 EnemyWirtShield
+class 006D3964 EnemyZoraBase
+class 006EE240 EnemyZora
+class 006EB244 EnemyKu
+class 006F47D0 EnemyWirtBodyDelegate
+class 006E32C0 EnemyWirtBodyJointCallback
+class 006E594C EnemyWirtShieldJointCallback
+class 006F4974 EnemyWirtShieldDelegate
+class 006E6D48 PlayerStateItem
+class 006F4BB4 PlayerStateItemDelegate
+class 006DE740 CatchInsectEvent
+class 006F4DF4 CatchInsectEventBranchDelegate
+class 006F4A04 CatchInsectEventActionDelegate
+class 006DE798 TriForceBraveGetEvent
+class 006F10E4 StaffCreditFade
+class 006E0A24 CaptureFader
+class 006EBC20 EnemyBee
+class 006F4A10 TriForceBraveGetEventActionDelegate
+class S_00230610 ActiveActorNode
+same S_0022CC80 ActorParam
+same S_0022F198 ActorParam
+same S_0038C2E8 PlayerStateItem
+same S_0038C0F4 ContactInfo
+same S_0022FA24 BellEvent
+same S_00290288 PlayerStateMgr
+same S_002FD074 TriForceBraveGetEvent
+same S_00231994 LayoutAnim
+same S_0043879C StaffCreditFade
+same S_00323A80 FaderDrawInfo
+enum Actor/Boss/EnemyWirtBodyState s32 { cEnemyWirtBodyState_Hide = 0, cEnemyWirtBodyState_AppearPre = 1, cEnemyWirtBodyState_AppearMain = 2, cEnemyWirtBodyState_AppearPost = 3, cEnemyWirtBodyState_EventStop = 4, cEnemyWirtBodyState_Wait = 5, cEnemyWirtBodyState_Round = 6, cEnemyWirtBodyState_ToSecond = 7, cEnemyWirtBodyState_AttackReady = 8, cEnemyWirtBodyState_AttackShot = 9, cEnemyWirtBodyState_AttackRecovery = 10, cEnemyWirtBodyState_AttackWait = 11, cEnemyWirtBodyState_ToJump = 12, cEnemyWirtBodyState_Tame = 13, cEnemyWirtBodyState_Jump = 14, cEnemyWirtBodyState_Ground = 15, cEnemyWirtBodyState_ToLaser = 16, cEnemyWirtBodyState_LaserReady = 17, cEnemyWirtBodyState_LaserShot = 18, cEnemyWirtBodyState_Reaction = 19, cEnemyWirtBodyState_Die = 20 }
+file C_006D387C Actor/Boss/EnemyWirtBody
+file C_006DB7C8 Actor/Boss/EnemyWirtShield
+file F_002299CC Actor/Boss/EnemyWirtBodyRound
+file C_006F47D0 Actor/Boss/EnemyWirtBodyDelegate
+file C_006E32C0 Actor/Boss/EnemyWirtBodyJointCallback
+file C_006E594C Actor/Boss/EnemyWirtShieldJointCallback
+file C_006F4974 Actor/Boss/EnemyWirtShieldDelegate
+file C_006D3964 Actor/Enemy/EnemyZoraBase
+file C_006EE240 Actor/Enemy/EnemyZora
+file C_006EB244 Actor/Enemy/EnemyKu
+file F_0022E14C Actor/Enemy/EnemyZoraStates1
+file F_0022E954 Actor/Enemy/EnemyZoraStates2
+file F_0022FA14 Event/BellEventUI
+file C_006E6D48 Actor/Player/PlayerStateItem
+file C_006F4BB4 Actor/Player/PlayerStateItemDelegate
+file F_0022FA4C Event/BellEventStates
+file F_00230610 Event/ActorEventList
+file F_002307DC Event/FlowEventStates
+file C_006DE798 Event/TriForceBraveGetEvent
+file C_006DE740 Event/CatchInsectEvent
+file C_006F4DF4 Event/CatchInsectEventBranchDelegate
+file C_006F4A04 Event/CatchInsectEventActionDelegate
+file C_006F10E4 Layout/StaffCreditFade
+file F_002314C0 Hud/MainSystemBaseStage
+file C_006D3B20 Gfx/WorldCapture
+file C_006E0A24 Scene/CaptureFader
+file C_006F4A10 Event/TriForceBraveGetEventActionDelegate
+file F_0023194C Layout/LayoutAnimFrame
+file F_0023131C Field/FieldAreaInfo
+file F_00231ED0 Gfx/WorldCaptureSleep
+note EnemyWirtBody Arrghus (Wart in Japanese), the boss of the Swamp Palace, and its counterpart in Lorule Castle (Ura): first ten shields swim around it that have to be pulled away, then it comes out of the water, jumps at the player and shoots laser beams.
+note EnemyWirtShield One of the small ones that protect Arrghus: a hookshot pulls it away from the body, and then it can be hurt.
+note EnemyZoraBase What spits fire out of the water: the Zora in Hyrule and the Ku in Lorule differ in nothing but model and sounds. It comes up at the point of its rail nearest to the player.
+note EnemyZora The one in Hyrule.
+note EnemyKu The one in Lorule.
+note PlayerStateItem The player uses an item that takes only a moment: lantern, net, bottle, bell, bomb, fruit, hint glasses, an apple, and the bow of light in the wall (states 0x9C to 0xAC).
+note CatchInsectEvent Asks what to do with something that the player caught in the net: into a bottle, or let it go.
+note TriForceBraveGetEvent The player gets the Triforce of Courage.
+note StaffCreditFade The black over the staff credits.
+note CaptureFader Lets a picture of the old scene stand, and fades it out.
+note EnemyWirtBody.mAttackCounter Counts the jumps in a row, later the laser beams in a row.
+note EnemyWirtBody.mLaserRoundCounter How often it swam around and shot before it jumps again.
+note EnemyWirtBody.mShieldSlots The place in mShieldPositions for each shield, -1 for one that is gone: those that are left move up.
+note EnemyWirtBody.mShieldIds The actors of the shields by their number; 0 for one that is gone.
+note EnemyWirtBody.mShieldOffsets Small random offsets that let the shields drift.
+note EnemyWirtBody.mIsRaised From the change to the second half: the model no longer lies deep in the water, and it falls without a limit.
+note EnemyWirtBody.mSecondHitAttr How it hits and can be hit in the second half.
+note EnemyWirtBody.mWobbleTimer Frames for which the body still wobbles after a hit.
+note EnemyWirtBody.mRoundAngle Where it is on the circle around the place where it started.
+note 0022AA1C Lets one of the shields that are left attack, counted from the first.
+note 0022A698 Three rings above each other: six places below, three in the middle, the rest on top. With few shields left the lower ring's places move on, unless keepsPlaces.
+note EnemyWirtShield.mTargetPosition Its place around the body, or where the player was when it was shot.
+note EnemyWirtShield.mEffectState The state that the effect was started for.
+note EnemyWirtShield.mWobbleTimer Frames for which the effect still wobbles after something bounced off.
+note 002BC580 Only one that waits at its place can start.
+note 002BC6B0 Looks straight ahead while the body doesn't look at the player.
+note EnemyZoraBase.mEase Runs for the angle while it turns, and for the size of the shadow while it comes up or goes down.
+note EnemyZoraBase.mTargetPoint Fires at this place (the last point of its second rail) when the player is too far from every point of the first.
+note PlayerStateItem.mHasCaught Something went into the net: it no longer hits anything during this swing.
+note PlayerStateItem.mIsFirstContact Of the things that the net can hurt, a swing hits only the first one.
+note PlayerStateItem.mIsWaitEventWanted The purple potion stops everything else while the player drinks it.
+note PlayerStateItem.mEscapePosition Where the camera stays while the escape fruit takes the player away.
+note PlayerStateItem.mIsMessageEventWanted For the bottles that only show a message: the letter and the matured milk.
+note PlayerStateMgr.mHasStartedBell From the start of the bell's event with the map until the player's state for it ends.
+note PlayerBottle.mContentAnimator Colors the content: frame 0 nothing, milk, fairy and bee, 1 red and heart, 2 blue, 3 yellow, 4 purple.
+note PlayerKandelaar.mIsSwinging In the right hand, otherwise it hangs from the belt.
+note CatchInsectEvent.mItemId The actor that was caught, for things that lay on the ground: it appears again when it is let go.
+note 002FCDE0 1 puts it into a bottle, 2 lets it go.
+note ActiveActorNode.mActorId While the node is free: the next free one.
+note FlowEvent.mCameraActorId The actor that the camera moves to in state CameraMove.
+note 0023131C Nothing to do: the table's texts are never copied.
+note 00231CBC Both eyes: turns the captured lines into the picture in blocks that is drawn.
+note CaptureFader.mTiming As in CaptureRequest: 0 without the layouts, 1 with them.
+note CaptureFader::loadResources Called while the capture's heap is the current one.
+field EnemyWirtBody 8FC StateMachine<EnemyWirtBody> mStateMachine
+field EnemyWirtBodyDelegate 4 EnemyWirtBody* mOwner
+field EnemyWirtBodyDelegate 8 s32 mFunction[2]
+field EnemyWirtBodyJointCallback 4 EnemyWirtBody* mOwner
+field EnemyWirtBodyJointCallback 8 s32 mRootJoint
+field EnemyWirtBodyJointCallback C s32 mEyeJoint
+field EnemyWirtBodyJointCallback 10 s32 mUpperEyelidJoint
+field EnemyWirtBodyJointCallback 14 s32 mLowerEyelidJoint
+field EnemyWirtBodyJointCallback 18 s32 mUpperEyelidAngle
+field EnemyWirtBodyJointCallback 1C s32 mLowerEyelidAngle
+field EnemyWirtBodyJointCallback 20 sead::Vector3f mRootPosition
+field EnemyWirtBodyJointCallback 2C sead::Vector3f mEyePosition
+field EnemyWirtShieldDelegate 4 EnemyWirtShield* mOwner
+field EnemyWirtShieldDelegate 8 s32 mFunction[2]
+field EnemyWirtShieldJointCallback 4 EnemyWirtShield* mOwner
+field EnemyWirtShieldJointCallback 8 s32 mRootJoint
+field EnemyWirtShieldJointCallback C sead::Matrix34f mRootMatrix
+field EnemyWirtBody 8BC ActorHeap mAnimHeap
+field EnemyWirtBody 8C0 s32 mShieldIds[15]
+field EnemyWirtBody 920 EnemyWirtBodyDelegate mOwnHitDelegate
+field EnemyWirtBody 930 EnemyWirtBodyJointCallback mJointCallback
+field EnemyWirtBody A70 Timer mTimer
+field EnemyWirtBody A7C Timer mAttackCounter
+field EnemyWirtBody A88 Timer mLaserRoundCounter
+field EnemyWirtBody A94 Timer unkA94
+field EnemyWirtBody AA0 HitAttr* mSecondHitAttr
+field EnemyWirtBody AA4 Animator* mTransformAnimator
+field EnemyWirtBody AA8 Animator* mDieAnimator
+field EnemyWirtBody AAC Animator* mWaterAnimator
+field EnemyWirtBody AB0 Shadow* mRootShadow
+field EnemyWirtBody AB4 s32 mTargetRoundAngle
+field EnemyWirtBody AB8 s32 mRoundAngle
+field EnemyWirtBody ABC s32 mRoundSpeed
+field EnemyWirtBody AC0 s32 mTurnSpeed
+field EnemyWirtBody AC8 s32 mShieldAngle
+field EnemyWirtBody ACC s32 mLowerRingAngle
+field EnemyWirtBody AD0 s32 mMiddleRingAngle
+field EnemyWirtBody AD4 s32 mUpperRingAngle
+field EnemyWirtBody ADC s32 mEyeAngle
+field EnemyWirtBody AE0 s32 mUpperEyelidAngle
+field EnemyWirtBody AE4 s32 mLowerEyelidAngle
+field EnemyWirtBody AE8 f32 mEyelidRate
+field EnemyWirtBody AEC sead::Vector3f mKnockBackVelocity
+field EnemyWirtBody AF8 sead::Vector3f mTargetPosition
+field EnemyWirtBody B04 sead::Vector3f mShieldPositions[15]
+field EnemyWirtBody BB8 sead::Vector3f mShieldOffsets[15]
+field EnemyWirtBody C6C sead::Vector3f mLaserTarget
+field EnemyWirtBody C78 s32 mShieldSlots[15]
+field EnemyWirtBody CB4 s32 mShieldNum
+field EnemyWirtBody CB8 sead::Vector3f mCurrentModelOffset
+field EnemyWirtBody CC4 sead::Vector3f mStartAttackOffset
+field EnemyWirtBody CD0 sead::Vector3f mAppearCameraTarget
+field EnemyWirtBody CDC sead::Vector3f mToSecondCameraTarget
+field EnemyWirtBody CE8 sead::Vector3f mDieCameraTarget
+field EnemyWirtBody CF4 f32 mLandVelocityY
+field EnemyWirtBody CF8 xlink::HandleELink mLaserEffect
+field EnemyWirtBody D00 s32 mWobbleTimer
+field EnemyWirtBody D04 bool mIncreasesRoundAngle
+field EnemyWirtBody D05 bool mIsGravityOff
+field EnemyWirtBody D06 bool mIsRaised
+field EnemyWirtBody D08 bool mLooksAtPlayer
+field EnemyWirtBody D09 bool mIsVulnerable
+field EnemyWirtBody D0A bool mIsSecondHalf
+field EnemyWirtBody D0B bool mAreEyelidsTurned
+field EnemyWirtShield 8E0 EnemyWirtShieldJointCallback mJointCallback
+field EnemyWirtShield 91C HitAttr* mPulledHitAttr
+field EnemyWirtShield 920 sead::Vector3f mTargetPosition
+field EnemyWirtShield 92C EnemyWirtShieldDelegate mOwnContactDelegate
+field EnemyWirtShield 93C Timer mTimer
+field EnemyWirtShield 948 s32 mWobbleTimer
+field EnemyWirtShield 94C xlink::HandleELink mEffect
+field EnemyWirtShield 954 f32 mEffectScale
+field EnemyWirtShield 958 s32 mEffectState
+field EnemyWirtShield 95C bool mIsVulnerable
+field EnemyZoraBase 8BC Rail* mRail
+field EnemyZoraBase 8C0 s32 mPointIndex
+field EnemyZoraBase 8C4 s32 mPointNum
+field EnemyZoraBase 8C8 sead::Vector3f mPoints[32]
+field EnemyZoraBase A48 s32 mTargetAngle
+field EnemyZoraBase A4C s32 mMouthJoint
+field EnemyZoraBase A50 f32 mShadowSize
+field EnemyZoraBase A54 s32 mFirstWaitFrames
+field EnemyZoraBase A58 bool mIsFirstWait
+field EnemyZoraBase A5C Timer mWaitTimer
+field EnemyZoraBase A68 EaseOutAngle* mEase
+field EnemyZoraBase A6C bool mHasTargetPoint
+field EnemyZoraBase A6D bool mTargetsPlayer
+field EnemyZoraBase A70 sead::Vector3f mTargetPoint
+field PlayerStateItemDelegate 4 PlayerStateItem* mOwner
+field PlayerStateItemDelegate 8 s32 mFunction[2]
+field PlayerStateItem 70 CollisionShapeSphere mShape
+field PlayerStateItem CC Collider mCollider
+field PlayerStateItem 130 PlayerStateItemDelegate mContactDelegate
+field PlayerStateItem 140 bool mIsColliderActive
+field PlayerStateItem 141 bool mHasCaught
+field PlayerStateItem 142 bool mIsEscapeWanted
+field PlayerStateItem 143 bool mIsFirstContact
+field PlayerStateItem 144 bool mIsMessageEventWanted
+field PlayerStateItem 145 bool mIsWaitEventWanted
+field PlayerStateItem 146 bool mIsBellEventWanted
+field PlayerStateItem 147 bool mHasRequestedEvent
+field PlayerStateItem 148 bool mIsEventStarted
+field PlayerStateItem 149 bool mIsEscapeEventWanted
+field PlayerStateItem 14C PlayerPart* mKandelaar
+field PlayerStateItem 150 PlayerPart* mNet
+field PlayerStateItem 154 PlayerPart* mBottle
+field PlayerStateItem 158 PlayerPart* mFruitEscape
+field PlayerStateItem 15C PlayerPart* mFruitStop
+field PlayerStateItem 160 s32 mNetHitJoint
+field PlayerStateItem 164 s32 mBottleIndex
+field PlayerStateItem 168 BottleContent mBottleContent
+field PlayerStateItem 16C s32 mKinStaId
+field PlayerStateItem 170 s32 mNetRecoilFrames
+field PlayerStateItem 174 bool mHasNetRecoiled
+field PlayerStateItem 178 f32 mNetRecoilY
+field PlayerStateItem 17C f32 mStartY
+field PlayerStateItem 180 sead::Vector3f mEscapePosition
+field PlayerStateMgr BF bool mHasStartedBell
+field PlayerStateMgr 60 CameraEvent* mStateCameraEvent
+field PlayerStateMgr 64 WaitEvent* mWaitEvent
+field PlayerStateMgr 78 CatchInsectEvent* mCatchInsectEvent
+field PlayerBottle 1C Animator* mContentAnimator
+field PlayerKandelaar 28 Animator* mAnimator
+field PlayerKandelaar 2C bool mIsSwinging
+field PlayerKandelaar 30 s32 mJoint
+field PlayerFruitEscape 1C bool mIsUsed
+field PlayerFruitStop 1C bool mIsUsed
+field CatchInsectEvent 2CC BottleContent mContent
+field CatchInsectEvent 2D0 s32 mItemId
+field CatchInsectEvent 2D8 CatchInsectEventBranchDelegate mBranchDelegate
+field CatchInsectEvent 2E8 CatchInsectEventActionDelegate mActionDelegate
+field CatchInsectEventBranchDelegate 4 CatchInsectEvent* mOwner
+field CatchInsectEventBranchDelegate 8 s32 mFunction[2]
+field CatchInsectEventActionDelegate 4 CatchInsectEvent* mOwner
+field CatchInsectEventActionDelegate 8 s32 mFunction[2]
+field TriForceBraveGetEvent 2CC TriForceBraveGetEventActionDelegate mActionDelegate
+field TriForceBraveGetEvent 2DC s32 mTriForceId
+field TriForceBraveGetEventActionDelegate 4 TriForceBraveGetEvent* mOwner
+field TriForceBraveGetEventActionDelegate 8 s32 mFunction[2]
+field ActiveActorNode 0 s32 mActorId
+field ActorEvent 40 ActiveActorNode* mFreeNode
+field ActorEvent 44 ActiveActorNode* mNodeBuffer
+field ActorEvent 48 s32 mNodeNumMax
+field FlowEvent 134 s32 mCameraActorId
+field StaffCreditFade 74 f32 mRate
+field CaptureFader 1EC WorldCapture* mCapture
+field CaptureFader 1F0 s8 mTiming
+field CaptureFader 1F1 u8 mCaptureKind
+field CaptureFader 1F2 bool mAllocatesTextures
+slot EnemyWirtBodyDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyWirtBodyJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot EnemyWirtShieldDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyWirtShieldJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot PlayerStateItemDelegate 0 bool invoke(ContactInfo* contact)
+slot CaptureFader 74 void loadResources(sead::Heap* heap)
+slot CaptureFader 78 void convertCapture()
+slot WorldCapture 0 sead::ExpHeap* start(s32 timing, u8 kind, bool allocates)
+func 0022A0E4 void EnemyWirtBody::enterHide()
+func 0022CA24 void EnemyWirtBody::executeHide()
+func 0022A0D4 void EnemyWirtBody::exitHide(s32 next)
+func 0022B6A4 void EnemyWirtBody::enterAppearPre()
+func 0022AAF0 void EnemyWirtBody::executeAppearPre()
+func 0022B624 void EnemyWirtBody::exitAppearPre(s32 next)
+func 0022BC68 void EnemyWirtBody::enterAppearMain()
+func 0022AEEC void EnemyWirtBody::executeAppearMain()
+func 0022BC60 void EnemyWirtBody::exitAppearMain(s32 next)
+func 0022BCB8 void EnemyWirtBody::enterAppearPost()
+func 0022AF70 void EnemyWirtBody::executeAppearPost()
+func 0022BC64 void EnemyWirtBody::exitAppearPost(s32 next)
+func 0022B740 void EnemyWirtBody::enterEventStop()
+func 0022AB20 void EnemyWirtBody::executeEventStop()
+func 0022B628 void EnemyWirtBody::exitEventStop(s32 next)
+func 0022A278 void EnemyWirtBody::enterWait()
+func 0022CC08 void EnemyWirtBody::executeWait()
+func 0022AB50 void EnemyWirtBody::enterRound()
+func 002299D0 void EnemyWirtBody::executeRound()
+func 0022B4FC void EnemyWirtBody::enterToSecond()
+func 0022A300 void EnemyWirtBody::executeToSecond()
+func 0022B4B8 void EnemyWirtBody::exitToSecond(s32 next)
+func 0022BFC8 void EnemyWirtBody::enterAttackReady()
+func 0022B428 void EnemyWirtBody::executeAttackReady()
+func 0022BD54 void EnemyWirtBody::enterAttackShot()
+func 0022AFB0 void EnemyWirtBody::executeAttackShot()
+func 0022C018 void EnemyWirtBody::enterAttackRecovery()
+func 0022BB78 void EnemyWirtBody::executeAttackRecovery()
+func 0022BDD8 void EnemyWirtBody::enterAttackWait()
+func 0022B038 void EnemyWirtBody::executeAttackWait()
+func 0022B17C void EnemyWirtBody::enterToJump()
+func 00229DBC void EnemyWirtBody::executeToJump()
+func 0022A1D4 void EnemyWirtBody::enterTame()
+func 0022CB74 void EnemyWirtBody::executeTame()
+func 0022A14C void EnemyWirtBody::enterJump()
+func 0022CA60 void EnemyWirtBody::executeJump()
+func 0022A0D8 void EnemyWirtBody::exitJump(s32 next)
+func 0022B0C0 void EnemyWirtBody::enterGround()
+func 00229BE0 void EnemyWirtBody::executeGround()
+func 0022B080 void EnemyWirtBody::exitGround(s32 next)
+func 0022B464 void EnemyWirtBody::enterToLaser()
+func 0022A0BC void EnemyWirtBody::executeToLaser()
+func 0022BE28 void EnemyWirtBody::enterLaserReady()
+func 0022B1EC void EnemyWirtBody::executeLaserReady()
+func 0022B768 void EnemyWirtBody::enterLaserShot()
+func 0022ACF0 void EnemyWirtBody::executeLaserShot()
+func 0022B4F8 void EnemyWirtBody::enterReaction()
+func 0022A2C8 void EnemyWirtBody::executeReaction()
+func 0022A03C void EnemyWirtBody::enterDie()
+func 0022C950 void EnemyWirtBody::executeDie()
+func 002299CC bool EnemyWirtBody::onHit(ContactInfo* contact)
+func 0022C160 void EnemyWirtBody::startDie()
+func 0022CC80 EnemyWirtBody::EnemyWirtBody(ActorParam* param)
+func 00229E24 void EnemyWirtBody::turnToPlayer()
+func 00229DEC void EnemyWirtBody::addShield(s32 shield, s32 actorId)
+func 00229F58 void EnemyWirtBody::removeShield(s32 shield)
+func 0022A698 void EnemyWirtBody::updateShieldPositions(bool keepsPlaces)
+func 0022AA1C void EnemyWirtBody::shootShield(s32 order)
+func 0022AE40 void EnemyWirtBody::updateWobble()
+func 0022C748 void EnemyWirtBody::updateEye()
+func 00532554 sead::Vector3f* EnemyWirtBody::getShieldPosition(s32 shield)
+func 00604AE0 void createEnemyWirtBody(ActorParam* param)
+func 00606984 void createEnemyWirtShield(ActorParam* param)
+func 0060A470 void createEnemyKu(ActorParam* param)
+func 0060B14C void createEnemyZora(ActorParam* param)
+func 002BE030 EnemyWirtShield::EnemyWirtShield(ActorParam* param)
+func 002BDDA4 EnemyWirtBody* EnemyWirtShield::getBody()
+func 002BC6B0 void EnemyWirtShield::turnToPlayer()
+func 002BC580 bool EnemyWirtShield::shoot()
+func 002BDE2C bool EnemyWirtShield::onContact(ContactInfo* contact)
+func 0022F198 EnemyZoraBase::EnemyZoraBase(ActorParam* param)
+func 0038DF24 PlayerStateItem::PlayerStateItem(PlayerStateArg* arg)
+func 0038C0F4 bool PlayerStateItem::onContact(ContactInfo* contact)
+func 0038C284 void PlayerStateItem::setColliderActive(bool isActive)
+func 0038BF34 void PlayerStateItem::placeBomb(s32 angle)
+func 0038C2E8 bool PlayerStateItem::startNetRecoil(sead::Vector3f* position, f32 power)
+func 0022FA24 bool BellEvent::endMiss()
+func 0033CFB0 static void ObjFlatLightArrow::spawn(sead::Vector3f* position, sead::Vector3f* direction)
+func 00290288 void PlayerStateMgr::clearBellStarted()
+func 00513D68 F3 ObjKinSta::getBackPosition()
+func 0054CF24 bool PlayerInput::isBowLightReleased()
+func 0039F0F0 void PlayerBottle::hideContent()
+func 0039F100 void PlayerBottle::startReleaseBee()
+func 0039F640 void PlayerBottle::startReleaseFairy()
+func 0039F5B0 void PlayerBottle::startEmpty()
+func 0039F190 void PlayerBottle::startDrinkRed()
+func 0039F3B0 void PlayerBottle::startDrinkBlue()
+func 0039F7A0 void PlayerBottle::startDrinkPurple()
+func 0039F870 void PlayerBottle::startDrinkYellow()
+func 0039F480 void PlayerBottle::startDrinkMilk()
+func 0039F6D0 void PlayerBottle::startDrinkHeart()
+func 003B5D38 void PlayerKandelaar::startSwing()
+func 003B59C8 void PlayerKandelaar::endSwing()
+func 002FCDE0 bool CatchInsectEvent::onFlowEvent(s32 kind)
+func 002FCF0C s32 CatchInsectEvent::evaluateBranch(s32 branchNum, s32 branch)
+func 00361598 void PlayerMgr::setWaitingItem(u8 item)
+func 0037D1DC static void PickupItem::letGo(s32* id)
+func 002FD074 bool TriForceBraveGetEvent::onFlowEvent(s32 kind)
+func 00231994 LayoutAnim::LayoutAnim()
+func 0023131C void destroyFieldAreaInfo(FieldAreaInfo* info)
+func 002319B8 void WorldCapture::adjustHeap()
+func 00231CBC void WorldCapture::convertAll()
+func 00231ED0 void WorldCapture::sleep()
+func 00231E58 void WorldCapture::update()
+func 0043879C void StaffCreditFade::setRate(f32 rate)
+func 00291598 void PlayerMgr::startRingBell()
+func 002915A0 bool PlayerStateMgr::startRingBell()
+func 00318F9C bool ObjTriForceBrave::onFlowEvent(s32 kind)
+func 00231CE4 void WorldCapture::request(s32 timing, u8 kind)
+template 0065E8B8 StateMachine<EnemyWirtBody>::change(EnemyWirtBodyState state)
+var 0069395C s32 cActorId_EnemyWirtShield
+var 00693964 s32 cActorId_EnemyUraWirtShield
+var 0070B550 s32 sLowerRingAngleOffset
+var 0070B554 s32 sLowerRingAngleStep
+var 0070B558 s32 sMiddleRingAngleOffset
+var 0070B55C s32 sMiddleRingAngleStep
+var 0070B560 s32 sUpperRingAngleOffset
+var 0070B564 s32 sUpperRingAngleStep
+var 0070B568 s32 sUpperEyelidAngle
+var 0070B56C s32 sLowerEyelidAngle
+var 0070B570 s32 sEyeAngleMax
+var 0070B574 s32 sEyeTurnSpeed
+var 0070B578 s32 sEyeTurnSpeedSecond
+var 0070B57C s32 sWirtTurnSpeed
+var 0070B580 s32 sWirtFullTurnAngle
+var 0070B590 s32 sWirtTurnSpeedSecond
+var 0070B594 s32 sWirtFullTurnAngleSecond
+var 0070B584 s32 sRoundAcceleration
+var 0070B588 s32 sRoundDeceleration
+var 0070B58C s32 sRoundSpeedMax
+var 0070B598 s32 sLaserRoundAcceleration
+var 0070B59C s32 sLaserRoundDeceleration
+var 0070B5A0 s32 sLaserRoundSpeedMax
+var 0074D98C sead::Vector3f sWirtAppearCameraOffset
+var 0074D998 sead::Vector3f sWirtToSecondCameraOffset
+var 0074D9A4 sead::Vector3f sWirtDieCameraOffset
+var 0074D9B0 sead::Vector3f sWirtHitOffset
+var 0074D9BC sead::Vector3f sWirtHitOffsetSecond
+var 0074D9C8 sead::Vector3f sWirtRootShadowOffset
+var 0074D9D4 sead::Vector3f sWirtExtraSphereOffset
+var 0074D9E0 sead::Vector3f sLowerRingOffset
+var 0074D9EC sead::Vector3f sMiddleRingOffset
+var 0074D9F8 sead::Vector3f sUpperRingOffset
+var 0074DA04 sead::Vector3f sWirtSunkenModelOffset
+var 0074DA10 sead::Vector3f sWirtRaisedModelOffset
+var 0074DA1C EnemyParam sEnemyWirtBodyParam
+var 0070B5D0 s32 sWirtShieldTurnSpeed
+var 0070B5D4 s32 sWirtShieldFullTurnAngle
+var 0074DFAC sead::Vector3f sEnemyWirtShieldAttackSize
+var 0074DFB8 sead::Vector3f sEnemyWirtShieldBodySize
+var 0074DFC4 EnemyParam sEnemyWirtShieldParam
+var 0070B648 sead::SafeString sEnemyZoraMouthJointName
+var 0074F01C EnemyParam sEnemyZoraParam
+local 00229BE0 frame=2b,0.4.s18 rate=2b,0.9.s16 wave=2b,0.11.s0 rest=2b,0.15.s3
+local 00229E24 angleLeft=b3c toPlayer=b38 delta=b2c targetAngle=8,0.10.r5 turnSpeed=26,0.4.r0 isVulnerable=8,0.14.F0 absAngleLeft=35,0.0.r0 absAngleLeft2=1b,0.0.r0 rate=35,0.6.s16 rate2=1b,0.6.s17
+local 00229F58 removed=0,0.1.r2 slot=16,0.1.r12
+local 00229FE0 focus=b18
+local 0022A14C toTarget=b18
+local 0022A1D4 toTarget=b20 delta=b14
+local 0022A300 raisedOffset=b40 toRaised=b34 framesLeft=53,0.7.s16 offsetFramesLeft=8a,0.31.r0
+local 0022A698 shieldPosition=15,0.2.r0 place=6c,0.1.r0 offsetDistance=43,0.9.s3 randomX=1a,0.10.s17 randomY=1a,0.16.s18
+local 0022AA1C livingNum=0,0.1.r7 shield=0,0.3.r4
+local 0022AB50 fromStart=b40 toPlayer=b34 cross=b28 increasesAngle=34,1.0.r0 randomStep=44,0.3.r0 randomStep2=3a,0.3.r0 roundedStep=50,0.8.r0
+local 0022ACF0 speed=0,0.8.s2 newSpeed=0,0.9.s0 finalSpeed=15,0.2.s16
+local 0022AE40 phase=c,0.7.r1 sine=c,0.11.r1 scale=c,0.20.s0
+local 0022AFB0 order=e,0.2.r1
+local 0022B038 nextState=d,1.0.r1
+local 0022B1EC fromStart=b40 angleLeft=b34 toTarget=b30 distance=57,0.9.s1 newDistance=65,1.0.s0 distanceLeft=57,0.11.s3 randomStep=43,0.3.r0 randomStep2=38,0.3.r0
+local 0022B4FC legMesh=0,0.20.r0
+local 0022BCB8 legMesh=0,0.24.r0
+local 0022B768 isScaled=0,0.13.r0 up=b294 cross=b288 upDot=ab,0.9.s0 effectUser=8d,0.0.r1
+local 0022BB78 shieldState=27,0.1.r0
+local 0022BD54 order=0,0.21.r1
+local 0022BE28 fromStart=b40 toPlayer=b34 cross=b28 increasesAngle=36,1.0.r0 randomStep=45,0.3.r0 randomStep2=3c,0.3.r0 newRoundAngle=3c,0.7.r0
+local 0022C03C fromHit=b34 delta=b28 kind=1e,0.0.r1
+local 0022C178 knockBackSpeed=aa,0.7.s1 newSpeed=b5,0.2.s0 finalSpeed=c0,0.1.s17 pulseKind=15e,0.1.r0 hitsSword=28,0.7.r0 hitsHammer=39,0.6.r0
+local 0022C748 eyeAngle=b18 newRate=6c,1.0.s0 rateLeft=3d,0.3.s2 upperAngle=4c,0.8.r0 lowerAngle=4c,0.15.r1
+local 0022CC80 rootJoint=9d,0.12.r0 eyeJoint=b5,0.5.r0 upperEyelidJoint=c6,0.5.r0 lowerEyelidJoint=d7,0.5.r0 shield=49d,0.19.r6
+local 002BD4C0 effectUser=2f,0.0.r1 effectName=2f,0.1.r2 result=1d,0.0.r0 effect=b28 swordRecoil=98,0.3.r0 hasRecoiled=a0,0.2.r0
+local 002BD860 effectName=81,0.1.r7 phase=fd,0.8.r1 sine=fd,0.13.r1 scale=f6,0.0.s1
+local 002BDEBC toTarget=b18
+local 002BE030 rootJoint=0,0.61.r0
+local 0022E14C point=0,0.17.r0
+local 0022E87C point=17,0.2.r0
+local 0022E220 firePosition=b60 mouthMatrix=b50 target=15,1.0.r0 targetY=17,0.0.s16 randomAngle=25,0.3.r0
+local 0022E3B4 toTarget=b28 delta=b1c target=18,1.0.r0
+local 0022E458 rupeeTag=16,0.0.r5 actorsEnd=a,0.7.r6
+local 0022E54C minDistanceSq=0,0.6.s2 nearest=0,0.8.r3 distanceSq=15,0.5.s2 point=11,0.1.r1 point2=3a,0.1.r2 distanceSq2=3e,0.5.s1 minTargetDistanceSq=0,0.2.s0 playerDistanceSqMin=0,0.5.s1
+local 0022EA84 toTarget=b20 delta=b14 targetAngle=c,0.9.r0 target=a,1.0.r0
+local 0022EB6C toTarget=b20 delta=b14 targetAngle=c,0.9.r0 target=a,1.0.r0
+local 0022F014 shadowScale=b18
+local 0022F198 ease=0,0.45.r0 rail=58,1.1.r0 targetRail=1da,1.1.r1 points=65,0.3.r1 pointsEnd=5b,0.4.r2 railPoint=65,0.0.r3 targetPoints=1dd,0.0.r0 targetPointsEnd=1dd,0.2.r1 targetRailPoint=1e2,0.0.r12
+local 0038B670 bottleIndex=a7,0.0.r1 bottleIndex2=1ba,0.0.r0 bottleIndex3=1c9,0.5.r0 handPosition=b30 ownerId=b24 isRed=1ba,0.6.r1 hasRequested=146,0.9.r0
+local 0038BF34 query=bd0 bombPosition=b68 ahead=b5c aheadPosition=b50 sum=b44 hasLanding=0,0.33.r0
+local 0038C0F4 result=12,1.0.r0
+local 0038C150 cameraParam=b48
+local 0038C2E8 knockBack=b38 delta=b2c toShape=b20 upperSpeed=d,0.25.s0 lowerSpeed=d,0.33.s0
+local 0038C3F8 isFalling=18,0.1.r0 isFalling2=c6,0.1.r0 damage=a5,1.0.r1 netDamage=160,1.0.r1 fallenHeight=132,0.4.s0 bottleItem=202,0.4.r6 medalCondition=22a,1.0.r1 bottleItem2=2ca,0.3.r6 bottleItem3=4ea,0.3.r5 targetAngle=5f0,1.0.r0 speed=666,0.6.s0 nextState=2bb,0.0.r1 nextState2=114,0.0.r1 isSwingDone=57,0.2.r0 isNetSwingDone=f4,0.2.r0 lowerEndFrame=27,0.4.s17 lowerEndFrame2=d5,0.4.s17 lowerEndFrame3=39f,0.4.s17 lowerEndFrame4=488,0.4.s17 isDone=47e,0.3.r5 upperFrame=372,0.10.r5 menuFlags=2fb,0.12.r0 netMatrix=143,0.7.r0 isReleased=67a,0.1.r0
+local 0033CFB0 param=b2d8
+local 00513D68 offset=b20 backPosition=b14
+local 0022FAE8 actors=7,0.6.r0 telephone=26,0.0.r7 candidate=2d,0.1.r5 nextActors=7,0.9.r4
+local 00230610 isAdded=15,1.0.r0
+local 002307E0 target=b20 hasArrived=25,0.3.r5 isDone=23,1.0.r0
+local 002FCDE0 angle=b10
+local 00231A04 width=25,0.1.r6 height=25,0.2.r7 previousHeap=1f,1.0.k-72 texture=2d,0.3.r0 pixels=3e,0.5.r0 blockTexture=56,0.1.r9 blockPixels=5c,0.5.r0
+local 00231CE4 size=c,0.5.r14 flags=c,0.13.r4 address=1a,1.0.s1 address2=37,1.1.s1 index=22,0.4.r3 index2=3f,0.4.r2
+local 00231CBC textures=b10
+local 003239D4 previousHeap=10,1.0.r5
+local 00323A80 color=b18 doubleRate=0,0.4.s2 alpha=0,0.5.s0
+local 004387A4 layoutName=b28

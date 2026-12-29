@@ -1,0 +1,160 @@
+class C_006F0E90 CollisionShapePoint
+class C_006F0E74 CollisionShapePlane
+class C_006F0F90 CollisionShapeOrientedBox
+parent C_006E71B4 BossEvent
+parent C_006E71DC BossEvent
+parent C_006E71F0 BossEvent
+parent C_006F0D6C NumberCounter
+parent C_006EE450 C_006F0044
+parent C_006F53F0 C_006F7140
+parent C_006D3C48 TalkEvent
+parent C_006E6300 SceneEnv
+parent C_006ED8BC DemoActorBase
+parent C_006EBB94 DemoActorBase
+parent C_006D2478 DemoActorBase
+parent C_006E9E38 CaptureFader
+parent C_006E9EC4 CapFaderUraOmote
+parent C_006EAA90 MosaicFader
+parent C_006EAD94 MosaicFader
+parent C_006EB0CC StageMosaicFader
+parent C_006EAB8C SimpleFader
+parent 006EFDE4 nw::eft::EmitterCalc
+parent 006EFE0C nw::eft::EmitterCalc
+parent C_006EFBA4 C_006EFAAC
+same S_0029E208 C_006DAB14
+same S_0012C738 FileSelectLayoutMgr
+same S_003524B0 EventPlayer
+same S_004B144C DemoMgr
+same S_004B1580 DemoMgr
+same S_004B1700 DemoMgr
+same S_004B18A0 DemoMgr
+same S_004B1B28 DemoMgr
+same S_004B1C34 DemoMgr
+same S_004B1E7C DemoMgr
+same S_004B2034 DemoMgr
+same S_004B21F8 DemoMgr
+same S_004B2304 DemoMgr
+same S_004B23A4 DemoMgr
+same S_004B28BC DemoMgr
+same S_004B29B4 DemoMgr
+same S_004B2BD8 DemoMgr
+same S_004B32FC DemoMgr
+same S_004B3428 DemoMgr
+same S_004B35D4 DemoMgr
+same S_004B37A8 DemoMgr
+same S_004B3B70 DemoMgr
+same S_004B3D38 DemoMgr
+same S_004B3EF8 DemoMgr
+same S_004B4210 DemoMgr
+same S_004B44B0 DemoMgr
+same S_004B4650 DemoMgr
+same S_004B47FC DemoMgr
+same S_004B4914 DemoMgr
+same S_004B49B4 DemoMgr
+same S_004B4A54 DemoMgr
+same S_004B4C08 DemoMgr
+same S_004B4DE8 DemoMgr
+same S_004B4EDC DemoMgr
+same S_004B58C8 DemoMgr
+same S_004B5A7C DemoMgr
+same S_004B5BF4 DemoMgr
+same S_004B632C DemoMgr
+same S_004B64B0 DemoMgr
+same S_004B6674 DemoMgr
+same S_004B67A8 DemoMgr
+same S_004B68DC DemoMgr
+same S_004B6B68 DemoMgr
+same S_004B7024 DemoMgr
+same S_004B71D0 DemoMgr
+same S_004B7324 DemoMgr
+same S_004B1C20 DemoMgr
+same S_004B449C DemoMgr
+enum Actor/Enemy/EnemyReactionKind s32 { cRT_None = 0, cRT_SandPillarLiftUp = 1, cRT_Comeback = 2, cRT_AttackBack = 3, cRT_Boyoyon = 4, cRT_HammerShockFreeze = 5, cRT_TornadoFreeze = 6, cRT_BoomerangHookshotFreeze = 7, cRT_SandRodFaint = 8, cRT_ShadowLinkFaint = 9, cRT_DalianFaint = 10, cRT_Launch = 11, cRT_LaunchLava = 12, cRT_SinkingSand = 13, cRT_ZeroKnockBack = 14, cRT_SmallKnockBack = 15, cRT_KnockBack = 16, cRT_BigKnockBack = 17, cRT_IceKnockBack = 18, cRT_IceFreeze = 19, cRT_HammerFlatDie = 20, cRT_Fall = 21, cRT_FallNoStruggle = 22, cRT_FallToWater = 23, cRT_FallToWaterNoStruggle = 24, cRT_FallToLava = 25, cRT_FallToLavaNoStruggle = 26, cRT_FallToSinkingSand = 27, cRT_FallToSinkingSandNoStruggle = 28, cRT_DrinkPurple = 29, cRT_SpecialDieKnockBack = 30, cRT_IceBreak = 31, cRT_HammerBreak = 32 }
+struct SphereSweepQuery 3C SweepQuery
+struct AnimRequestTrack 18
+size CollisionShape 58
+size CollisionShapeSphere 5C
+size CollisionShapeCylinder 6C
+size CollisionShapeCapsule 74
+size CollisionShapePlane 68
+size C_00727188 58
+size CollisionShapePoint 58
+size SweepQuery 2C
+size ByamlIter 8
+plain AnimRequest
+plain PlayerPathCheck
+plain ModelCreateArg
+file C_006F0E90 Collision/CollisionShapePoint
+file C_006F0E74 Collision/CollisionShapePlane
+file C_006F0F90 Collision/CollisionShapeOrientedBox
+file SphereSweepQuery Collision/SphereSweepQuery
+file AnimRequestTrack Actor/AnimRequestTrack
+note SphereSweepQuery What a moving sphere is checked with.
+note AnimRequestTrack One of the animations that an AnimRequest asks for.
+note AnimRequestTrack.mEndFrame Below 0: the animation's own length.
+note AnimRequestTrack.mLoops 0 or 1; -1: as the animation itself says.
+note EnemyReactionKind The names are the game's own: EnemyReaction gives them to its states.
+field CollisionShapeSphere 58 f32 mRadius
+field CollisionShapePlane 58 sead::Vector3f mNormal
+field CollisionShapeCylinder 58 sead::Vector3f mSize
+field CollisionShapeCapsule 58 sead::Vector3f mStart
+field CollisionShapeCapsule 64 sead::Vector3f mEnd
+field CollisionShapeCapsule 70 f32 mRadius
+field CollisionShapeOrientedBox 58 sead::Vector3f mSize
+field CollisionShapeOrientedBox 64 sead::Matrix33f mRotation
+field SphereSweepQuery 2C f32 mRadius
+field SphereSweepQuery 30 sead::Vector3f mOrigin
+field AnimRequestTrack 0 s32 mAnim
+field AnimRequestTrack 4 f32 mStartFrame
+field AnimRequestTrack 8 f32 mSpeed
+field AnimRequestTrack C f32 mEndFrame
+field AnimRequestTrack 10 f32 mWeight
+field AnimRequestTrack 14 s8 mLoops
+field AnimRequest 8 AnimRequestTrack* mTracks
+field AnimRequest C AnimRequestTrack mTrackBuffer[3]
+field ShadowVolume 88 sead::Vector3f mPosition
+field ShadowLinkList 4 ShadowLinkEntry mEntries[20]
+slot EnemyBase 5C EnemyReactionKind selectReaction(EnemyReactionKind reaction, EnemyDamage* damage)
+slot EnemyBase 60 void onReactionStart(EnemyReactionKind reaction, EnemyDamage* damage)
+slot EnemyBase 68 f32 getKnockBackRate(EnemyReactionKind reaction, EnemyDamage* damage, s32* frames)
+slot EnemyBase 58 f32 getKnockBackDirection(EnemyReactionKind reaction, EnemyDamage* damage)
+slot EnemyBase 64 void onReactionEnd(EnemyReactionKind reaction, EnemyDamage* damage)
+func 002D55D0 s32* PlayerState::changeState(PlayerStateId state)
+func 002AF644 void EnemyReaction::exitSandPillarLiftUp(EnemyReactionKind next)
+func 002ADF54 void EnemyReaction::exitAttackBack(EnemyReactionKind next)
+func 002AD6C0 void EnemyReaction::exitIceFreeze(EnemyReactionKind next)
+func 002AF84C void EnemyReaction::exitHammerShockFreeze(EnemyReactionKind next)
+func 002AEDC0 void EnemyReaction::exitTornadoFreeze(EnemyReactionKind next)
+func 002AEE8C void EnemyReaction::exitZeroKnockBack(EnemyReactionKind next)
+func 002AF570 void EnemyReaction::exitSmallKnockBack(EnemyReactionKind next)
+func 002AD730 void EnemyReaction::exitKnockBack(EnemyReactionKind next)
+func 002AE9B8 void EnemyReaction::exitBigKnockBack(EnemyReactionKind next)
+func 002AE9E0 void EnemyReaction::exitIceKnockBack(EnemyReactionKind next)
+func 002AC420 void EnemyReaction::exitLaunch(EnemyReactionKind next)
+func 002AE14C void EnemyReaction::exitSinkingSand(EnemyReactionKind next)
+func 002AB828 void EnemyReaction::exitFall(EnemyReactionKind next)
+func 002ACE74 void EnemyReaction::exitComeback(EnemyReactionKind next)
+func 002AE0B0 void EnemyReaction::exitDalianFaint(EnemyReactionKind next)
+func 002AE0BC void EnemyReaction::exitDrinkPurple(EnemyReactionKind next)
+func 002AE9EC void EnemyReaction::exitSandRodFaint(EnemyReactionKind next)
+func 002AF618 void EnemyReaction::exitShadowLinkFaint(EnemyReactionKind next)
+func 002ACEE4 void EnemyReaction::exitIceBreak(EnemyReactionKind next)
+func 002AE0E8 void EnemyReaction::exitHammerBreak(EnemyReactionKind next)
+func 002AED7C void EnemyReaction::exitHammerFlatDie(EnemyReactionKind next)
+func 002ADE0C void EnemyReaction::end(EnemyReactionKind next)
+func 002ADFE4 void EnemyReaction::notifyStart(EnemyReactionKind reaction, s8 kind, s32 element, s32 a4)
+func 002AD658 void EnemyReaction::notifyEnd(EnemyReactionKind reaction, EnemyReactionKind next, s8 kind, u8 element, s32 clearColor)
+func 002ABDE8 bool EnemyReaction::start(EnemyReactionKind reaction, HitInfo* hit, sead::Vector3f* direction, u8 damage, s32 angle, s32 force)
+func 002AB1CC EnemyReactionKind shiftKnockBack(EnemyReactionKind reaction, s32 steps, s32 allowsZero)
+func 004F8DF4 bool EnemyBase::startReaction(EnemyReactionKind reaction)
+func 004F8EA8 bool EnemyBase::startReaction(EnemyReactionKind reaction, sead::Vector3f* hitPosition)
+func 004FB4FC EnemyReactionKind EnemyBase::chooseReaction(HitInfo* hit)
+func 004964F8 void sead::copyToDisplayBuffer(s32 displayBuffer, sead::RenderBuffer* renderBuffer, s32 x, s32 y, s32 transferMode, bool isFlipped)
+func 002B0D7C void EnemyReaction::startKnockBack(EnemyReactionKind reaction, s32 frames, bool wasStunned, f32 speed)
+func 002917A4 bool PlayerMgr::startSwordRecoil(sead::Vector3f* position, bool spins, f32 speed)
+func 00291FE0 bool PlayerMgr::startNetRecoil(sead::Vector3f* position, f32 power)
+func 00291FE8 bool PlayerStateMgr::startNetRecoil(sead::Vector3f* position, f32 power)
+func 00291A04 bool PlayerMgr::startHammerRecoil(f32 speed)
+func 00291A0C bool PlayerStateMgr::startHammerRecoil(f32 speed)
+func 00291A38 bool PlayerMgr::startHammerRecoil(sead::Vector3f* position, f32 speed)
+func 00291A40 bool PlayerStateMgr::startHammerRecoil(sead::Vector3f* position, f32 speed)

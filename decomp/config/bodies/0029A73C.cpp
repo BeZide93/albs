@@ -1,0 +1,3 @@
+TagSoundPlayer::~TagSoundPlayer()
+{
+}

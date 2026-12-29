@@ -1,0 +1,602 @@
+class C_006EFF40 nw::lyt::Pane
+class C_006EFFAC nw::lyt::Parts
+class C_006F01C0 nw::lyt::Bounding
+class C_006F00EC nw::lyt::Picture
+class C_006F0090 nw::lyt::Window
+class C_006F014C nw::lyt::TextBox
+class C_006F0044 nw::lyt::Layout
+class C_006F0008 nw::lyt::Drawer
+class C_006EE410 GameDrawer
+class C_006F097C nw::font::StringDrawer
+class C_006F0A74 nw::font::Font
+class C_006F09A4 nw::font::ResFontBase
+class C_006F0AF8 nw::font::ResFont
+class S_0041E6F0 nw::font::DispStringBuffer
+class S_0041E2D8 nw::font::Glyph
+class S_0056F89C nw::font::CharStrmReader
+class S_0041F970 nw::font::StringDrawParam
+class S_0041F270_ nw::font::ShadowParameter
+class S_0040659C nw::lyt::TexSrt
+class S_004073FC nw::lyt::TexCoordAry
+class S_004066B4 nw::lyt::ResMaterial
+class S_003FFE90 nw::lyt::PaneVisitor
+class S_003FF5D8 nw::lyt::DrawVisitor
+class S_0067F3A8_ GameDrawTraversal
+class S_0067F490_ nw::lyt::DrawTraversal
+parent C_006EE410 C_006F0008
+parent C_006C6380 C_006F014C
+same S_003FF2A8 sead::Vector4f
+same S_003FF2A8_ nw::lyt::Material
+same S_00401160 nw::lyt::Material
+same S_00568BD8 nw::lyt::Material
+same S_004066B4__ nw::lyt::Material
+same S_004060E0 nw::lyt::Material
+same S_003FF2A8__ nw::lyt::DrawInfo
+same S_00400748__ nw::lyt::DrawInfo
+same S_00403F7C nw::lyt::DrawInfo
+same S_00503634_ nw::lyt::DrawInfo
+same S_00400748 nngx::Command
+same S_00401E14 nngx::Command
+same S_0041F54C nngx::Command
+same S_00400748_ C_006EFF40
+same S_00568A68 C_006EFF40
+same S_0067F3A8 C_006EFF40
+same S_003FF5B8 C_006EFF40
+same S_003FF700 C_006EFF40
+same S_003FF6E0 C_006EFF40
+same S_C_006EFF40_C C_006EFF40
+same S_004008C8_ C_006F0090
+same S_003FF5D8_ C_006F0090
+same S_00400C80 C_006F014C
+same S_003FF688_ C_006F014C
+same S_00405910 C_006F014C
+same S_003FF630_ C_006F00EC
+same S_00400A64 C_006F0008
+same S_00402470_ C_006F0008
+same S_00403BEC C_006F0008
+same S_00402F68 C_006F0008
+same S_00403848 C_006F0008
+same S_00403EA0 C_006F0008
+same S_00403F40_ C_006F0008
+same S_003FF5D8_C C_006F0008
+same S_003FF630_C C_006F0008
+same S_003FF688_C C_006F0008
+same S_00401498 sead::Color4u8
+same S_0041E840 sead::Color4u8
+same S_0041F3C0 sead::Vector4f
+same S_00420CB8 sead::Color4f
+same S_00420DE8 sead::Color4f
+same S_00403F40 sead::Vector2f
+same S_0040052C sead::Vector2f
+same S_0041F734 sead::Matrix44f
+same S_0041F970_4 sead::Matrix44f
+same S_0041E948 nw::font::DispStringBuffer
+same S_00400C80_FC nw::font::DispStringBuffer
+same S_0012F4D4___FC nw::font::DispStringBuffer
+same S_0041E2D8__28 nw::font::DispStringBuffer
+same S_0041F270 nw::font::TextWriterBase
+same S_0041E2D8_ nw::font::TextWriterBase
+same S_0041E61C nw::font::TextWriterBase
+same S_0067FB90_ nw::font::TextWriterBase
+same S_0067FB90 nw::ut::Rect
+same S_0067FFC8 nw::ut::Rect
+same S_00568AA4 nw::ut::Rect
+same S_0056F70C nw::font::Glyph
+same S_0056F89C_ C_006F0A74
+same S_0041E2D8__24 C_006F0A74
+same S_0041E61C_24 C_006F0A74
+same S_0041E2D8__44 nw::font::TagProcessorBase
+same S_0067FB90__44 nw::font::TagProcessorBase
+same S_00401160_7C nw::lyt::TexMap
+same S_00404FBC nw::lyt::TexMap
+same S_004066B4_ nw::lyt::BuildResSet
+same S_003FF630 nw::lyt::DrawVisitor
+same S_003FF688 nw::lyt::DrawVisitor
+same S_0040566C nw::lyt::PaneVisitor
+same S_00404360 C_006F0044
+same S_00503634 C_006F0044
+same S_004054E4 nw::lyt::ResPicture
+enum Library/WindowKind u8 { cWindowKind_Around = 0, cWindowKind_Horizontal = 1, cWindowKind_HorizontalNoContent = 2 }
+enum Library/TexEnvKind u8 { cTexEnvKind_NoTexture = 0, cTexEnvKind_OneTexture = 1, cTexEnvKind_OneAlphaTexture = 2, cTexEnvKind_TwoTextures = 3, cTexEnvKind_ThreeTextures = 4, cTexEnvKind_Text = 5, cTexEnvKind_Unknown = 7 }
+struct nw::lyt::ResPane 54
+struct nw::lyt::ResWindow 70 nw::lyt::ResPane
+struct nw::lyt::ResPartsPaneBasicInfo 34
+struct nw::lyt::WindowFrame 8
+struct nw::lyt::TexCoordQuad 20
+struct nw::lyt::WindowFrameSize 10
+struct nw::lyt::DrawTraversal 14
+struct nw::font::CommandCallState 14
+struct nw::lyt::TexMtx 18
+struct nw::font::DispCharacter 20
+size nw::font::DispStringBuffer 44
+size nw::lyt::TexCoordAry 8
+size nw::font::StringDrawParam 58
+size nw::font::TextWriterBase 48
+size nw::lyt::Material A0
+size nw::lyt::DrawInfo C8
+size nngx::Command 8
+size sead::Vector4f 10
+size sead::Color4u8 4
+size sead::Matrix44f 40
+size C_006EFF40 A4
+size C_006F00EC C0
+size C_006F0090 D8
+size C_006F097C 61C
+size C_006F0008 694
+size C_006EE410 694
+size GameDrawTraversal 14
+size nw::font::Glyph 18
+size nw::lyt::ResPicture 88
+file C_006EE410 Layout/GameDrawer
+file F_003FF5B8 Library/LayoutDrawVisitor
+file C_006EFF40 Library/LayoutPane
+file F_0040052C Library/Vector2fConstruct
+file C_006EFFAC Library/LayoutParts
+file C_006F0008 Library/LayoutDrawer
+file F_00403EA0 Library/LayoutDrawerRect
+file C_006F0044 Library/LayoutLayout
+file F_0040449C Layout/GameLayoutFindPartsPane
+file F_00404550 Layout/GameLayoutBuild
+file F_00404CC8 Library/LayoutTexMap
+file C_006F0090 Library/LayoutWindow
+file C_006F00EC Library/LayoutPicture
+note C_006EFF40 One part of a layout; everything on it is a pane or made from one.
+note C_006EFFAC A pane that holds another layout, a part shared by several layouts.
+note C_006F00EC A pane that shows one picture.
+note C_006F0090 A pane with a frame around its content, made from one, four or eight frame textures.
+note C_006F0044 A tree of panes with the groups and animations that belong to it.
+note C_006F0008 Writes the drawing commands of panes.
+note C_006EE410 The layout drawer with the game's own way through a layout, which can draw panes in batches.
+note C_006F097C Writes the drawing commands of rectangles and text; keeps the values of up to 23 rectangles before they are drawn.
+note nw::font::DispStringBuffer The characters of one text, ready to be drawn, with the command list made from them.
+note nw::font::Glyph Where a character is in the font's texture, and its size.
+note nw::lyt::PaneVisitor Called for each pane with the pane's kind; the answer tells whether to go on to its children.
+note nw::lyt::DrawVisitor Draws each pane it is called for.
+note C_006EFF40.mFlags 1 visible, 2 the alpha counts for the children, 4 scaled to the screen, 8 allocated by the user, 16 matrix to be calculated, 32 user matrix, 64 global matrix set by the user.
+note C_006EFF40.mBasePosition Bits 0-1 and 2-3 the base point across and down, 4-5 and 6-7 the point of the parent it is placed from.
+note nw::lyt::ResPane.mPartsFlags 1 not scaled with the part, 2 sized with the part.
+note C_006F0090.mInflation How far the content reaches under the frame at the left, right, top and bottom, in 16ths.
+note C_006F0090.mFrameSize Left, right, top and bottom.
+note C_006F0090.mWindowFlags 1 corner colors for the frame, too, 2 one material for all of the frame, 4 no content, 8 has inflation.
+note C_006F097C.mRectIndices For each rectangle the numbers of the registers with its matrix, its place and size, its texture coordinates and its colors.
+note C_006F097C.mSharedUniforms Matrices, colors and texture coordinates that several rectangles can use.
+note C_006F097C.mRectUniforms Places, sizes and texture coordinates of single rectangles.
+note C_006F097C.mColorIndex Up to 1 it is an alpha for the whole rectangle, not a number of a register.
+note C_006F097C.mSharedUniformStart The first one that is not yet in the commands.
+note C_006F097C.mRectUniformStart The first one that is not yet in the commands.
+note C_006F0008.mTextureCommands The last commands of each of the three textures, so that the same ones are not written again.
+note 00403A38 A window without content: the frame's two parts fill all of it.
+note 00403BEC A window without content: the frame's two parts fill all of it.
+note 003FF2A8 The texture is projected onto the pane; source 3 places it in the layout, 4 at the pane.
+note nw::lyt::DrawInfo.mIsModelViewMtxLoaded Set to false whenever mModelViewMtx changes.
+note nw::lyt::DrawInfo.mCalculateFlags 1 scale to the screen, 2 matrices of hidden panes, too, 4 of transparent panes, too.
+note GameDrawTraversal Goes through the visible panes below a pane with a visitor that draws them.
+note nw::lyt::DrawTraversal Goes through the visible panes below a pane with a visitor that draws them.
+note nw::font::DispStringBuffer.mCallFlags 2 the commands are called where they are instead of copied, 4 at the second address.
+note nw::font::DispStringBuffer.mDrawnBits One bit per character; characters on the same sheet of the font are drawn together.
+note nw::font::DispStringBuffer.mShadowFlags 1 has a shadow.
+note nw::font::DispStringBuffer.mBorderFlags 1 the border is invisible, 2 text and border in one pass.
+note nw::font::TextWriterBase.mDrawFlags Bits 0-1 the lines: 1 centered, 2 at the right; 4-5 the place given is: 1 the center, 2 the right edge; 8-9: 1 the middle, 2 the bottom, 3 the base line.
+note 0067FB90 True if the line had to be broken because of mWidthLimit.
+note nw::font::CharStrmReader Reads a text character by character in the font's encoding; the last two are a pointer to the member function that does it.
+note nw::lyt::PaneVisitor.unk0 The functions for a pane, bounding, picture, text box, window and parts, in this order.
+note 0040415C The kind is the block's name in the file: pan1, pic1, txt1, wnd1, bnd1 or prt1.
+note nw::lyt::ResPartsPaneBasicInfo What a layout sets differently for a pane of a part it uses.
+note C_006F097C.mCurrentPart The commands after the last call of another command list; how many there are is written at mPartSizeWord with the next call.
+note nw::lyt::Material.mTexCoordMode Two bits per texture: how many of mTexCoordUniforms it uses and for what.
+note nw::lyt::Material.mProjectionStarts For each texture where its projection starts in mTexCoordUniforms; 128 if it isn't projected.
+note nw::lyt::TexMtx A texture coordinate matrix of two rows.
+note 006806AC The constructor; named as a function because it answers with its own object.
+note 0041E750 The base part of the constructor (the character writer).
+note nw::font::DispCharacter A printed character, kept in a string buffer until the drawing commands are made.
+note nw::font::DispCharacter.mWidth In sixteenths, like the height; the position is in quarters and the texture coordinates in units of 1/16384.
+note nw::font::DispCharacter.mSheet The texture sheet; bit 15 says the font has a border.
+field C_006EFF40 4 nw::ut::internal::LinkListNode mLink
+field C_006EFF40 C C_006EFF40* mParent
+field C_006EFF40 10 nw::ut::internal::LinkListImpl mChildren
+field C_006EFF40 1C sead::Vector3f mTranslate
+field C_006EFF40 28 sead::Vector3f mRotate
+field C_006EFF40 34 sead::Vector2f mScale
+field C_006EFF40 3C sead::Vector2f mSize
+field C_006EFF40 44 u8 mFlags
+field C_006EFF40 45 u8 mAlpha
+field C_006EFF40 46 u8 mGlobalAlpha
+field C_006EFF40 47 u8 mBasePosition
+field C_006EFF40 48 sead::Matrix34f mGlobalMtx
+field C_006EFF40 78 sead::Matrix34f* mUserMtx
+field C_006EFF40 7C nw::lyt::ResBlock* mExtUserData
+field C_006EFF40 80 char mName[25]
+field C_006EFF40 99 char mUserData[9]
+field nw::lyt::ResPane 0 u32 mSignature
+field nw::lyt::ResPane 4 u32 mSize
+field nw::lyt::ResPane 8 u8 mFlags
+field nw::lyt::ResPane 9 u8 mBasePosition
+field nw::lyt::ResPane A u8 mAlpha
+field nw::lyt::ResPane B u8 mPartsFlags
+field nw::lyt::ResPane C char mName[24]
+field nw::lyt::ResPane 24 char mUserData[8]
+field nw::lyt::ResPane 2C sead::Vector3f mTranslate
+field nw::lyt::ResPane 38 sead::Vector3f mRotate
+field nw::lyt::ResPane 44 sead::Vector2f mScale
+field nw::lyt::ResPane 4C sead::Vector2f mPaneSize
+field nw::lyt::ResWindow 54 s16 mInflation[4]
+field nw::lyt::ResWindow 5C u16 mFrameSize[4]
+field nw::lyt::ResWindow 64 u8 mFrameNum
+field nw::lyt::ResWindow 65 u8 mWindowFlags
+field nw::lyt::ResWindow 68 s32 mContentOffset
+field nw::lyt::ResWindow 6C s32 mFrameTableOffset
+field C_006EFFAC A4 nw::ut::internal::LinkListNode mPartsLink
+field C_006EFFAC AC GameLayout* mLayout
+field C_006F00EC A4 nw::lyt::Material* mMaterial
+field C_006F00EC A8 sead::Color4u8 mVtxColors[4]
+field C_006F00EC B8 nw::lyt::TexCoordAry mTexCoords
+field nw::lyt::WindowFrame 0 u8 mTextureFlip
+field nw::lyt::WindowFrame 4 nw::lyt::Material* mMaterial
+field C_006F0090 A4 s16 mInflation[4]
+field C_006F0090 AC u16 mFrameSize[4]
+field C_006F0090 B4 sead::Color4u8 mVtxColors[4]
+field C_006F0090 C4 nw::lyt::TexCoordAry mTexCoords
+field C_006F0090 CC WindowKind mKind
+field C_006F0090 CD u8 mFrameNum
+field C_006F0090 CE u8 mWindowFlags
+field C_006F0090 D0 nw::lyt::WindowFrame* mFrames
+field C_006F0090 D4 nw::lyt::Material* mContentMaterial
+field nw::lyt::TexCoordQuad 0 sead::Vector2f mVtx[4]
+field C_006F097C 4 void* mBuffer
+field C_006F097C 8 nw::font::CommandBuffer mSetupCommands
+field C_006F097C 18 nw::font::CommandBuffer mFinishCommands
+field C_006F097C 28 void* mIndices
+field C_006F097C 2C bool mIsInitialized
+field C_006F097C 2D bool mIsBufferOwned
+field C_006F097C 30 u8 mRectNum
+field C_006F097C 31 u8 mSharedUniformNum
+field C_006F097C 32 u8 mSharedUniformStart
+field C_006F097C 33 u8 mRectUniformNum
+field C_006F097C 34 u8 mRectUniformStart
+field C_006F097C 35 bool mIsDrawing
+field C_006F097C 38 sead::Matrix44f mProjectionMtx
+field C_006F097C 88 sead::Vector4f mRectIndices[23]
+field C_006F097C 1F8 sead::Vector4f mSharedUniforms[32]
+field C_006F097C 3F8 sead::Vector4f mRectUniforms[32]
+field C_006F097C 5F8 u8 mRectFlags
+field C_006F097C 5F9 u8 mVtxColorFlags
+field C_006F097C 5FA u8 mTexCoordMode
+field C_006F097C 5FC f32 mMatrixIndex
+field C_006F097C 600 f32 mRectIndex
+field C_006F097C 604 f32 mTexCoordIndex
+field C_006F097C 608 f32 mColorIndex
+field C_006F0008 624 s32 mTexCoordNum
+field C_006F0008 628 bool mIsDefaultBlend
+field C_006F0008 629 bool mIsAlphaTestOff
+field C_006F0008 62A TexEnvKind mTexEnvKind
+field C_006F0008 62C u32 mWhiteColor
+field C_006F0008 630 u32 mBlackColor
+field C_006F0008 634 nngx::Command mTextureCommands[12]
+field nw::lyt::WindowFrameSize 0 f32 mLeft
+field nw::lyt::WindowFrameSize 4 f32 mRight
+field nw::lyt::WindowFrameSize 8 f32 mTop
+field nw::lyt::WindowFrameSize C f32 mBottom
+field nw::lyt::TexSrt 0 sead::Vector2f mTranslate
+field nw::lyt::TexSrt 8 f32 mRotate
+field nw::lyt::TexSrt C sead::Vector2f mScale
+field nw::lyt::DrawInfo BA bool mIsModelViewMtxLoaded
+field nw::lyt::DrawInfo C0 nw::lyt::Drawer* mDrawer
+field nw::lyt::DrawInfo C4 s32 mCalculateFlags
+field nw::lyt::DrawVisitor 0 void* mVTable
+field nw::lyt::DrawVisitor 4 nngx::Command* mCommand
+field nw::lyt::DrawVisitor 8 nw::lyt::DrawInfo* mDrawInfo
+field nw::lyt::DrawVisitor C nw::lyt::Drawer* mDrawer
+field GameDrawTraversal 0 nw::lyt::PaneVisitor* mVisitor
+field GameDrawTraversal 4 nw::lyt::DrawVisitor mDrawVisitor
+field nw::lyt::DrawTraversal 0 nw::lyt::PaneVisitor* mVisitor
+field nw::lyt::DrawTraversal 4 nw::lyt::DrawVisitor mDrawVisitor
+field nw::font::StringDrawParam 0 nw::font::DispStringBuffer* mString
+field nw::font::StringDrawParam 4 sead::Matrix44f* mProjectionMtx
+field nw::font::StringDrawParam 8 sead::Matrix34f* mViewMtx
+field nw::font::StringDrawParam C sead::Matrix34f* mModelMtx
+field nw::font::StringDrawParam 10 sead::Color4f mBlackColor
+field nw::font::StringDrawParam 20 sead::Color4f mWhiteColor
+field nw::font::StringDrawParam 30 sead::Color4f mShadowBlackColor
+field nw::font::StringDrawParam 40 sead::Color4f mShadowWhiteColor
+field nw::font::StringDrawParam 50 const sead::Color4u8* mTextColors
+field nw::font::StringDrawParam 54 s32 mFlags
+field nw::font::ShadowParameter 0 sead::Color4u8 mTopColor
+field nw::font::ShadowParameter 4 sead::Color4u8 mBottomColor
+field nw::font::ShadowParameter 8 sead::Vector2f mOffset
+field nw::font::ShadowParameter 10 sead::Vector2f mScale
+field nw::font::ShadowParameter 18 f32 mItalicOffset
+field nw::font::DispStringBuffer 0 s32 mCharNumMax
+field nw::font::DispStringBuffer 4 u16 mCharNum
+field nw::font::DispStringBuffer 6 bool mAreCommandsMade
+field nw::font::DispStringBuffer 7 u8 mCallFlags
+field nw::font::DispStringBuffer 8 u8* mDrawnBits
+field nw::font::DispStringBuffer C s32 mCommandWords
+field nw::font::DispStringBuffer 10 void* mCommandBuffer
+field nw::font::DispStringBuffer 14 void* mSecondCommandBuffer
+field nw::font::DispStringBuffer 18 s32 mCommandWordsMax
+field nw::font::DispStringBuffer 1C sead::Color4u8 mTextColors[2]
+field nw::font::DispStringBuffer 24 sead::Color4u8 mShadowColors[2]
+field nw::font::DispStringBuffer 2C sead::Vector2f mShadowOffset
+field nw::font::DispStringBuffer 34 sead::Vector2f mShadowScale
+field nw::font::DispStringBuffer 3C s16 mItalicOffset
+field nw::font::DispStringBuffer 3E s16 mShadowItalicOffset
+field nw::font::DispStringBuffer 40 u8 mShadowFlags
+field nw::font::DispStringBuffer 41 u8 mBorderFlags
+field nw::font::TextWriterBase 0 sead::Color4u8 mTextColors[2]
+field nw::font::TextWriterBase 20 f32 mItalicRatio
+field nw::font::TextWriterBase 24 nw::font::ResFontBase* mFont
+field nw::font::TextWriterBase 28 nw::font::DispStringBuffer* mString
+field nw::font::TextWriterBase 2C bool mIsPrinting
+field nw::font::TextWriterBase 40 s32 mDrawFlags
+field nw::font::Glyph 0 const void* mTexture
+field nw::font::Glyph 4 s8 mLeft
+field nw::font::Glyph 5 u8 mGlyphWidth
+field nw::font::Glyph 6 u8 mCharWidth
+field nw::font::Glyph 7 u8 mHeight
+field nw::font::Glyph 8 u16 mTextureWidth
+field nw::font::Glyph A u16 mTextureHeight
+field nw::font::Glyph C u16 mCellX
+field nw::font::Glyph E u16 mCellY
+field nw::font::Glyph 10 u8 mTextureFormat
+field nw::font::Glyph 12 u16 mSheet
+field nw::font::CharStrmReader 0 const char16* mText
+field nw::font::CharStrmReader 4 s32 mReadFunction
+field nw::font::CharStrmReader 8 s32 mReadAdjustment
+field nw::font::PrintContext 8 const char16* mTextEnd
+field nw::lyt::ResPicture 54 sead::Color4u8 mVtxColors[4]
+field nw::lyt::ResPicture 64 u16 mMaterialIndex
+field nw::lyt::ResPicture 66 u8 mTexCoordNum
+field nw::lyt::ResPicture 68 nw::lyt::TexCoordQuad mTexCoords[1]
+field nw::lyt::BuildArgSet 28 nw::lyt::ResPartsPaneBasicInfo* mPaneBasicInfo
+field nw::lyt::ResPartsPaneBasicInfo 0 char mUserData[8]
+field nw::lyt::ResPartsPaneBasicInfo 8 sead::Vector3f mTranslate
+field nw::lyt::ResPartsPaneBasicInfo 14 sead::Vector3f mRotate
+field nw::lyt::ResPartsPaneBasicInfo 20 sead::Vector2f mScale
+field nw::lyt::ResPartsPaneBasicInfo 28 sead::Vector2f mSize
+field nw::lyt::ResPartsPaneBasicInfo 30 u8 mAlpha
+field nw::font::CommandCallState 0 u32* mCommand
+field nw::font::CommandCallState 4 u32* mBuffer
+field nw::font::CommandCallState 8 u32* mCurrentPart
+field nw::font::CommandCallState C u32* mPartSizeWord
+field nw::font::CommandCallState 10 s32 mFirstPartSize
+field C_006F097C 60C u32* mFirstPart
+field C_006F097C 610 u32* mCurrentPart
+field C_006F097C 614 u32* mPartSizeWord
+field C_006F097C 618 nw::font::CommandCallState* mExternalCallState
+field nw::lyt::Material 4 sead::Vector4f mTexCoordUniforms[6]
+field nw::lyt::Material 64 u8 mTexCoordUniformNum
+field nw::lyt::Material 65 u8 mTexCoordMode
+field nw::lyt::Material 66 bool mUsesProjection
+field nw::lyt::Material 67 u8 mProjectionStarts[3]
+field nw::lyt::Material 6A u16 mTextureOrientations
+field nw::lyt::TexMtx 0 f32 mRow0[3]
+field nw::lyt::TexMtx C f32 mRow1[3]
+field nw::font::DispCharacter 0 s16 mWidth
+field nw::font::DispCharacter 2 s16 mHeight
+field nw::font::DispCharacter 4 s16 mX
+field nw::font::DispCharacter 6 s16 mY
+field nw::font::DispCharacter 10 s16 mTexLeft
+field nw::font::DispCharacter 12 s16 mTexTop
+field nw::font::DispCharacter 14 s16 mTexRight
+field nw::font::DispCharacter 16 s16 mTexBottom
+field nw::font::DispCharacter 1C s16 mItalicOffset
+field nw::font::DispCharacter 1E u16 mSheet
+field nw::font::DispStringBuffer 44 nw::font::DispCharacter mCharacters[1]
+field nw::font::DispCharacter 18 nw::font::TextureObject* mTextureObject
+slot C_006EFF40 18 void setColorElement(s32 index, u8 value)
+slot C_006EFF40 20 void setVtxColorElement(s32 index, u8 value)
+slot C_006EFF40 24 u8 getMaterialNum()
+slot C_006EFF40 28 nw::lyt::Material* getMaterial(s32 index)
+slot C_006EFF40 2C C_006EFF40* findPaneByName(const char* name, bool isRecursive)
+slot C_006EFF40 30 nw::lyt::Material* findMaterialByName(const char* name, bool isRecursive)
+slot C_006EFF40 44 bool accept(nw::lyt::PaneVisitor* visitor)
+slot C_006EFF40 4C C_006EFF40* findPaneByNameRecursive(const char* name)
+slot C_006EFF40 50 nw::lyt::Material* findMaterialByNameRecursive(const char* name)
+slot C_006F097C 0C nngx::Command* drawBegin(nngx::Command* command, s32 flags)
+slot C_006F097C 10 nngx::Command* drawEnd(nngx::Command* command, s32 flags)
+slot C_006F097C 14 nngx::Command* drawString(nngx::Command* command, const nw::font::StringDrawParam* param, nngx::Command* externalCommands)
+slot C_006F097C 18 void buildTextCommands(nw::font::TextWriterBase* writer, const nw::font::ShadowParameter* shadow, u8 flags)
+slot C_006F097C 1C nngx::Command* buildStringCommands(nngx::Command* command, nngx::Command* end, nw::font::DispStringBuffer* string)
+slot C_006F0008 20 nngx::Command* drawBegin(nngx::Command* command, nw::lyt::DrawInfo* drawInfo, s32 flags)
+slot C_006F0008 28 nngx::Command* drawTextBox(nngx::Command* command, nw::lyt::TextBox* textBox, nw::lyt::DrawInfo* drawInfo)
+slot C_006F0008 2C nngx::Command* drawPicture(nngx::Command* command, nw::lyt::Picture* picture, nw::lyt::DrawInfo* drawInfo)
+slot C_006F0008 30 nngx::Command* drawWindow(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo)
+slot nw::font::TagProcessorBase 14 void beginPrint(nw::font::PrintContext* context)
+slot nw::font::TagProcessorBase 18 void endPrint(nw::font::PrintContext* context)
+slot nw::font::ResFontBase 0C s32 getWidth()
+slot nw::font::ResFontBase 10 s32 getHeight()
+slot nw::font::ResFontBase 14 s32 getAscent()
+slot nw::font::ResFontBase 28 s32 getLineFeed()
+slot nw::font::ResFontBase 3C s32 getCharWidth(u16 code)
+slot nw::font::ResFontBase 44 void getGlyph(nw::font::Glyph* glyph, u16 code)
+slot nw::font::ResFontBase 4C s32 getKerning(u16 first, u16 second)
+slot nw::font::ResFontBase 50 s32 getEncoding()
+slot nw::font::ResFontBase 54 s32 getBaselineOffset()
+slot nw::font::ResFontBase 78 bool hasBorder()
+func 004001B4 void C_006EFF40::initialize()
+func 00568A68 nw::lyt::Material* C_006EFF40::getMaterial()
+func 00568B68 F2 C_006EFF40::getVtxPos()
+func 00405790 void C_006F014C::freeStringBuffer()
+func 004057DC void C_006F014C::setVtxColorElement(s32 index, u8 value)
+func 0040566C bool C_006F014C::accept(nw::lyt::PaneVisitor* visitor)
+func 00569254 nw::lyt::Material* C_006F014C::getMaterial(s32 index)
+func 00569300 u8 C_006F014C::getMaterialNum()
+func 00404CC8 void nw::lyt::TexMap::setWrapMode(s32 wrapS, s32 wrapT)
+func 00404F88 void nw::lyt::TexMap::setFilter(s32 minFilter, s32 magFilter)
+func 00404FBC nw::lyt::TexMap::TexMap()
+func 00400A64 void C_006F0008::initialize(nw::font::RectDrawer* rectDrawer)
+func 00403F18 nngx::Command* C_006F0008::drawEnd(nngx::Command* command, nw::lyt::DrawInfo* drawInfo, s32 flags)
+func 004010C8 nngx::Command* C_006F0008::flushRectsIfAny(nngx::Command* command)
+func 00401D90 nngx::Command* C_006F0008::flushRects(nngx::Command* command)
+func 00401160 nngx::Command* C_006F0008::setUpTexEnv(nngx::Command* command, nw::lyt::Material* material)
+func 00401434 void C_006F0008::setRectFlags(s32 flags)
+func 00401498 void C_006F0008::setVtxColors(const sead::Color4u8* colors, u8 alpha)
+func 004016FC nngx::Command* C_006F0008::setUpBlend(nngx::Command* command, nw::lyt::Material* material)
+func 00401A98 nngx::Command* C_006F0008::writeBlendMode(nngx::Command* command, nw::lyt::Material* material)
+func 004018A8 nngx::Command* C_006F0008::setUpTextures(nngx::Command* command, nw::lyt::Material* material)
+func 00401C98 nngx::Command* C_006F0008::setUpTexCoords(nngx::Command* command, nw::lyt::DrawInfo* drawInfo, nw::lyt::Pane* pane, nw::lyt::Material* material, const nw::lyt::TexCoordQuad* texCoords)
+func 00401E14 nngx::Command* C_006F0008::resetTextures(nngx::Command* command, bool clearsCache)
+func 00401E44 nngx::Command* C_006F0008::setUpTexEnvTwoTextures(nngx::Command* command, nw::lyt::Material* material)
+func 00402110 nngx::Command* C_006F0008::setUpTexEnvThreeTextures(nngx::Command* command, nw::lyt::Material* material)
+func 004030E4 nngx::Command* C_006F0008::reserveRects(nngx::Command* command, s32 rectNum, s32 sharedUniformNum, s32 rectUniformNum, bool resetsShared)
+func 004032F0 nngx::Command* C_006F0008::setTexEnvColors(nngx::Command* command, u32 white, u32 black, bool isForced)
+func 00568BD8 void C_006F0008::calculateTexCoords(nw::lyt::DrawInfo* drawInfo, nw::lyt::Pane* pane, nw::lyt::Material* material, const nw::lyt::TexCoordQuad* texCoords)
+func 00403EA0 void C_006F0008::setModelViewMtx(const sead::Matrix34f* mtx)
+func 0041E840 void C_006F097C::setTextColors(const sead::Color4u8* colors)
+func 0041F3C0 nngx::Command* C_006F097C::writeUniforms(nngx::Command* command, const sead::Vector4f* values, s32 index, s32 num)
+func 0041F43C nngx::Command* C_006F097C::flushTextRects(nngx::Command* command)
+func 0041F5A8 nngx::Command* C_006F097C::flushSharedUniforms(nngx::Command* command, u8 nextStart)
+func 0041F5E4 void C_006F097C::addRect()
+func 0041F6CC nngx::Command* C_006F097C::flushRectIndices(nngx::Command* command)
+func 0041F6F8 nngx::Command* C_006F097C::flushRectUniforms(nngx::Command* command, u8 nextStart)
+func 0041F734 nngx::Command* C_006F097C::setProjectionMtx(nngx::Command* command, const sead::Matrix44f* mtx)
+func 00420CB8 u32 nw::font::packColor(const sead::Color4f* color)
+func 00400254 nw::lyt::Pane::Pane(const nw::lyt::ResPane* block, const nw::lyt::BuildArgSet* args)
+func 0040071C nw::lyt::Parts::Parts(const nw::lyt::ResPane* block, const nw::lyt::ResPane* overrideBlock, const nw::lyt::BuildArgSet* args)
+func 004054E4 nw::lyt::Picture::Picture(const nw::lyt::ResPicture* block, const nw::lyt::ResPicture* overrideBlock, const nw::lyt::BuildArgSet* args)
+func 00405138 nw::lyt::Window::Window(const nw::lyt::ResWindow* block, const nw::lyt::ResWindow* overrideBlock, const nw::lyt::BuildArgSet* args)
+func 0041E7C4 void C_006F097C::initialize(nw::font::RectDrawer* rectDrawer, s32 a2, s32 a3)
+func 0041F54C nngx::Command* C_006F097C::writeIndexArray(nngx::Command* command, s32 rectNum)
+func 0056F468 nngx::Command* C_006F097C::writeDrawCommands(nngx::Command* command)
+func 0041F83C nngx::Command* C_006F097C::callCommands(nngx::Command* command, const void* commands, s32 size)
+func 0041F33C static s32 nw::font::RectDrawer::getBufferSize(const void* shader)
+func 0041F7EC nngx::Command* nw::font::writeTexturesOff(nngx::Command* command)
+func 00420DE8 u32 nw::font::packColorWithAlpha(const sead::Color4f* color, u8 alpha)
+func 00402470 nngx::Command* C_006F0008::drawFrameOneTexture(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 0040279C nngx::Command* C_006F0008::drawFrameFourTextures(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 00402B98 nngx::Command* C_006F0008::drawFrameEightTextures(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 00402F68 nngx::Command* C_006F0008::drawWindowContent(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 00403154 nngx::Command* C_006F0008::drawAroundWindow(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition)
+func 00403360 nngx::Command* C_006F0008::setUpFrameTextures(nngx::Command* command, nw::lyt::Material* material)
+func 00403444 nngx::Command* C_006F0008::setUpFrameTexCoords(nngx::Command* command, nw::lyt::DrawInfo* drawInfo, nw::lyt::Window* window, nw::lyt::Material* material)
+func 00403534 nngx::Command* C_006F0008::drawHorizontalWindow(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition)
+func 00403694 nngx::Command* C_006F0008::drawHorizontalFrameOneTexture(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 00403848 nngx::Command* C_006F0008::drawHorizontalFrameTwoTextures(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 00403A38 nngx::Command* C_006F0008::drawFilledFrameOneTexture(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 00403BEC nngx::Command* C_006F0008::drawFilledFrameTwoTextures(nngx::Command* command, nw::lyt::Window* window, nw::lyt::DrawInfo* drawInfo, const sead::Vector2f* basePosition, const nw::lyt::WindowFrameSize* frameSize)
+func 00403F40 void C_006F0008::setRect(const sead::Vector2f* size, const sead::Vector2f* position)
+func 003FF2A8 void nw::lyt::calculateProjectionMtx(sead::Vector4f* out, nw::lyt::DrawInfo* drawInfo, nw::lyt::Material* material, s32 textureIndex, s32 source, s32 projectionIndex)
+func 0040659C void nw::lyt::makeTexMtx(nw::lyt::TexMtx* out, nw::lyt::TexSrt* srt)
+func 0067F3A8 void GameDrawTraversal::visitPanes(nw::lyt::Pane* root)
+func 0067F490 void nw::lyt::DrawTraversal::visitPanes(nw::lyt::Pane* root)
+func 005694A0 void nw::lyt::TextBox::calculateTextMtx(sead::Matrix34f* out)
+func 00569264 F2 nw::lyt::TextBox::getTextOffset(const sead::Vector2f* size, bool isRounded)
+func 0041E6F0 static nw::font::DispStringBuffer* nw::font::DispStringBuffer::create(void* memory, void* commandBuffer, s32 commandBufferSize, s32 charNum)
+func 00420500 nw::font::DispStringBuffer::DispStringBuffer(s32 charNum, void* commandBuffer, s32 commandBufferSize)
+func 0041E710 static s32 nw::font::DispStringBuffer::getCommandBufferSize(s32 charNum)
+func 0041E728 static s32 nw::font::DispStringBuffer::getMemorySize(s32 charNum)
+func 006806AC nw::font::TextWriterBase* nw::font::TextWriterBase::construct()
+func 0041E750 nw::font::TextWriterBase* nw::font::TextWriterBase::initialize()
+func 0041E7BC nw::font::TextWriterBase::~TextWriterBase()
+func 0041E694 void nw::font::TextWriterBase::setFontSize(f32 width, f32 height)
+func 0041E61C void nw::font::TextWriterBase::startPrint()
+func 0041E744 void nw::font::TextWriterBase::endPrint()
+func 0041E2D8 f32 nw::font::TextWriterBase::printGlyph(const nw::font::Glyph* glyph)
+func 0041E368 void nw::font::TextWriterBase::printGlyphAt(const nw::font::Glyph* glyph, f32 x)
+func 0056F410 f32 nw::font::TextWriterBase::getFontAscent()
+func 006800B0 void nw::font::TextWriterBase::print(const char16* text, s32 length)
+func 0068010C f32 nw::font::TextWriterBase::printImpl(const char16* text, s32 length)
+func 0067F944 f32 nw::font::TextWriterBase::adjustCursor(f32* x, f32* y, const char16* text, s32 length)
+func 0067FB90 bool nw::font::TextWriterBase::calculateLineRect(nw::ut::Rect* rect, const char16** text, s32 length)
+func 0067FFC8 void nw::font::TextWriterBase::calculateStringRect(nw::ut::Rect* rect, const char16* text, s32 length)
+func 00420F00 nw::font::Glyph::Glyph()
+func 0056F89C nw::font::CharStrmReader nw::font::ResFontBase::getCharStrmReader()
+func 0059090C f32 ceilf(f32 x)
+func 003FF700 bool nw::lyt::DrawVisitor::visitPane(nw::lyt::Pane* pane)
+func 003FF6E0 bool nw::lyt::DrawVisitor::visitBounding(nw::lyt::Bounding* bounding)
+func 003FF630 bool nw::lyt::DrawVisitor::visitPicture(nw::lyt::Picture* picture)
+func 003FF688 bool nw::lyt::DrawVisitor::visitTextBox(nw::lyt::TextBox* textBox)
+func 003FF5D8 bool nw::lyt::DrawVisitor::visitWindow(nw::lyt::Window* window)
+func 003FF5B8 bool nw::lyt::DrawVisitor::visitParts(nw::lyt::Parts* parts)
+func 0040052C void constructVector2f(sead::Vector2f* vector)
+var 006F8198 s32 sAroundTextureFlips[6]
+var 006F81B0 s32 sFourFrameFlips[4]
+var 006F81C0 s32 sEightFrameTextureFlips[6]
+var 006F81D8 s32 sEightFrameFlips[8]
+var 006F81F8 s32 sHorizontalTextureFlips[6]
+var 006F8210 s32 sHorizontalFrameFlips[2]
+var 006F8218 s32 sFilledTextureFlips[6]
+var 006F8230 s32 sFilledFrameFlips[2]
+var 006A8164 nngx::Command sDrawRectsCommands[8]
+var 006A858C nngx::Command sInitialTextureCommands[12]
+var 006A860C nngx::Command sNoTextureTexEnv[3]
+var 006A872C nngx::Command sDefaultBlendCommands[2]
+var 00714C8C s32 sPaneTypeInfo
+var 00714C90 s32 sPartsTypeInfo
+var 00714C94 s32 sPictureTypeInfo
+var 00714C9C s32 sTextBoxTypeInfo
+var 00714CA0 s32 sWindowTypeInfo
+var 00714C88 s32 sLayoutTypeInfo
+local 003FF2A8 mtx=bd0 width=29,0.2.s4 height=29,0.3.s3 texMap=0,0.5.r5 texSrtOffset=0,0.9.r7 texSrtNum=0,0.11.r9 indirectNum=0,0.25.r7 projection=0,0.33.r0 halfWidth=34,0.5.s2 halfHeight=34,0.6.s1 scaleX=94,0.4.s10 scaleY=94,0.7.s9 texScaleX=94,0.15.s4 texScaleY=94,0.17.s3 inverseWidth=94,0.24.s8 inverseHeight=94,0.23.s2 translateX=94,0.28.s6 translateY=94,0.30.s0 scaleX2=3c,0.1.s7 scaleY2=3c,0.3.s6 texScaleX2=3c,0.11.s3 texScaleY2=3c,0.13.s4 inverseWidth2=3c,0.17.s0 inverseHeight2=3c,0.20.s1 translateX2=3c,0.21.s6 translateY2=3c,0.26.s7
+local 00400748 positionX=0,0.43.s0 positionY=0,0.43.s1 sizeUniform=2f,0.3.r3 uniformNum=2f,0.12.r1 matrixUniforms=2f,0.15.r1
+local 00400AB4 material=0,0.13.r7 matrixUniforms=0,0.64.r0 positionX=0,0.96.s0 positionY=0,0.96.s1 rect=0,0.103.r0 width=0,0.107.r2 height=0,0.107.r3
+local 00400C80 param=bc0 textMtx=b68 material=2e,0.2.r6 blackColor=53,0.0.r1 whiteColor=53,0.24.r1 alpha=ce,0.2.s0 texSrtNum=88,0.2.r7 indirectNum=88,0.17.r12 projectionNum=88,0.26.r1 shadowColors=88,0.30.r1 shadowBlackG=88,0.42.s2 shadowBlackB=88,0.43.s3 shadowWhiteR=88,0.61.s2 shadowWhiteG=88,0.62.s3 shadowWhiteA=88,0.66.s1 shadowA=dd,0.5.s21 shadowR=dd,0.6.s16 shadowG=dd,0.6.s17 shadowB=dd,0.6.s18
+local 00401160 whiteColor=10,0.4.r7 blackColor=10,0.5.r8 currentKind=10,0.6.F0 textureNum=21,0.3.r1 format=7f,0.5.r1 format2=60,0.20.r1
+local 00401434 rectFlags=0,0.0.r2 vtxColorFlags=0,0.2.r3
+local 00401498 cornerColors=b58 areAllWhite=0,0.3.r12 globalAlpha=0,0.6.s1 color=d,0.0.r3 corner=40,0.0.r3 corner2=18,0.1.r4 previousCorner=30,0.0.r7 vtxColor=18,0.2.r3
+local 004016FC compareFunctions=b48 isFlushWritten=0,0.8.r5 texSrtNum=d,0.13.r12 alphaCompare=d,0.19.r1 reference=d,0.24.s0
+local 004018A8 textureNumValue=b30 textureNumMax=b2c isFirstRect=a,1.0.r9 textureNum=10,0.2.r4 orientations=16,0.1.r2 textureIndex=16,0.2.r0 shift=1b,0.1.r5 texMapFlags=1b,0.2.r12 isChanged=27,0.0.r8 textureMask=27,0.2.r5 commandIndex=27,0.3.r0 texMap=2c,0.3.r3 textureCommand=2c,0.4.r2 needsReset=47,0.0.r11 enableValue=53,0.1.r2 enableCommand=56,0.2.r0
+local 00401A98 tables=b88 texSrtNum=0,0.9.r12 blendOffset=0,0.17.r2 alphaBlend=27,0.3.r0 sourceFactor=66,0.9.r0 equation=66,0.10.r3 destFactor=66,0.11.r1
+local 00401E44 mode=0,0.5.r1 isAlphaMultiplied=0,0.8.r8 texSrtNum=b,0.4.r2 indirectNum=b,0.17.r0 texEnvStage=b,0.20.r0 secondStage=64,0.4.r5 combineValue=64,0.6.r4 end=64,0.17.r1 format=8b,0.3.r0 format2=96,0.3.r0 combine=a1,0.0.r0
+local 00402110 mode=0,0.5.r12 isAlphaMultiplied=0,0.11.r9 mode2=0,0.12.r10 isAlphaMultiplied2=0,0.13.r11 texSrtNum=f,0.4.r5 indirectNum=f,0.15.r0 texEnvStage=f,0.18.r0 texSrtNum2=34,0.4.r5 indirectNum2=34,0.12.r0 texEnvStage2=34,0.18.r0 resMode2=34,0.19.r1 secondStage=69,0.4.r6 combineValue=69,0.7.r5 thirdStage=69,0.10.r7 format=81,0.3.r0 format2=8c,0.3.r0 combine=97,0.0.r0 combineValue2=9e,0.1.r5 lastStage=a1,0.4.r0 format3=b5,0.3.r1 combine2=c0,0.0.r1
+local 00402470 usesVtxColors=12,0.18.r8 rectFlags=12,0.22.r1 rect=29,0.14.r0 width=29,0.8.s3 positionX=29,0.10.s0 positionY=29,0.10.s1 rectFlags2=29,0.41.r1 rect2=52,0.13.r0 positionX2=52,0.16.s0 height2=52,0.18.s2 positionY2=52,0.11.s1 rectFlags3=7d,1.0.r1 rect3=7e,0.15.r0 positionX3=7e,0.9.s0 positionY3=7e,0.16.s1 width3=7e,0.18.s2 rectFlags4=7e,0.46.r1 rect4=ab,0.16.r0 positionY4=ab,0.8.s0 positionX4=ab,0.11.s1 height4=ab,0.14.s2
+local 0040279C sizes=b78 positions=b58 leftBottomY=0,0.39.s0 rightBottomY=0,0.56.s0 frameIndex=a3,0.1.r0 frameIndex2=c0,0.17.F0 rectFlags=d6,0.5.r1 size=dd,0.3.r1 position=dd,0.5.r0 positionX=dd,0.7.s0 positionY=dd,0.8.s2 width=dd,0.12.s3 height=dd,0.12.s4 rect=dd,0.14.r0 isFirst=45,1.0.r10 frameIndex3=48,0.1.r0 rectFlags2=84,0.3.r1 size2=89,0.3.r1 position2=89,0.6.r0 width2=89,0.7.s1 height2=89,0.7.s2 positionX2=89,0.9.s3 positionY2=89,0.9.s4 rect2=89,0.13.r0
+local 00402B98 rects=bb8 width=0,0.6.s9 height=0,0.7.s8 baseX=0,0.8.s5 baseY=0,0.9.s0 rightX=0,0.21.s2 bottomY=0,0.22.s7 middleHeight=0,0.27.s11 middleWidth=0,0.28.s10 frameIndex=9d,0.1.r0 rectFlags=d3,0.3.r1 rectData=d8,0.2.r1 positionX=d8,0.5.s3 positionY=d8,0.5.s4 rectWidth=d8,0.7.s1 rectHeight=d8,0.7.s2 rect=d8,0.11.r0 isFirst=40,1.0.r10 frameIndex2=43,0.1.r0 frameIndex3=76,0.1.F0 frameIndex4=76,0.2.r3 rectFlags2=7d,0.5.r1 rectData2=84,0.4.r0 positionX2=84,0.6.s3 positionY2=84,0.6.s4 rectWidth2=84,0.10.s1 rectHeight2=84,0.10.s2 rect2=84,0.12.r0
+local 00402F68 positionX=15,0.30.s0 positionY=15,0.31.s1 height=15,0.36.s3 width=15,0.37.s2 inflationLeft=15,0.23.s5 inflationTop=15,0.28.s6 rect=3b,0.6.r0
+local 00403154 frameSize=b38
+local 00403360 textureNumValue=b54 textureSizes=b50 textureNumMax=b20 textureNumPtr=0,0.5.r2 usedTextureNum=0,0.7.r0 textureNum=d,0.2.r12 textureSize=15,0.1.r3 texMap=15,0.2.r2 width=15,0.7.s0 height=15,0.11.s1 physicalWidth=15,0.15.s7 physicalHeight=15,0.16.s8
+local 00403534 frameSize=b38
+local 00403694 usesVtxColors=12,0.18.r6 rectFlags=12,0.22.r1 positionX=29,0.4.s0 positionY=29,0.4.s1 height=29,0.9.s2 rect=29,0.11.r0 rectFlags2=29,0.37.r1 height2=4e,0.10.r2 positionY2=4e,0.11.s1 positionX2=4e,0.12.s0 rect2=4e,0.15.r0
+local 00403848 rectFlags=e,0.23.r1 positionX=27,0.4.r2 positionY=27,0.9.s0 height=27,0.10.s1 rect=27,0.11.r0 rectFlags2=45,0.20.r1 positionY2=5a,0.10.r0 height2=5a,0.11.r3 positionX2=5a,0.12.s0 rect2=5a,0.15.r1
+local 00403A38 usesVtxColors=12,0.18.r6 rectFlags=12,0.22.r1 positionX=29,0.4.s0 positionY=29,0.4.s1 height=29,0.9.s2 rect=29,0.11.r0 rectFlags2=29,0.37.r1 height2=4e,0.10.r2 positionY2=4e,0.11.s1 positionX2=4e,0.12.s0 rect2=4e,0.15.r0
+local 00403BEC rectFlags=e,0.23.r1 positionX=27,0.4.r2 positionY=27,0.9.s0 height=27,0.10.s1 rect=27,0.11.r0 rectFlags2=45,0.20.r1 positionY2=5a,0.10.r0 height2=5a,0.11.r3 positionX2=5a,0.12.s0 rect2=5a,0.15.r1
+local 0040659C sinValue=b20 cosValue=b1c sine=0,0.14.s5 cosine=0,0.12.s2 skewX=0,0.13.s1 scaleX=0,0.15.s0 skewY=0,0.25.s1 scaleY=0,0.26.s0 translateY=0,0.32.s2
+local 0041E840 uniform=0,0.4.r2 bottomA=0,0.32.s8 topG=0,0.33.s1 topB=0,0.34.s4 bottomR=0,0.35.s5 topA=0,0.36.s2 bottomG=0,0.37.s6 bottomB=0,0.38.s7
+local 0041E948 state=bc0 colorState=b78 drawnBits=8,0.26.r7 roundedCharNum=8,0.32.r1 lastByte=8,0.35.r1 bytePtr=2f,0.2.r1 pairNum=33,0.0.r2 stringAddress=39,0.0.r0 textColors=39,0.7.r1 textureAddress=6f,0.0.r11 borderFlags=39,0.11.r1 border=87,0.0.k-204 texEnvState=c6,0.0.k-200 charIndex=20b,0.0.r4 character=63,0.1.r8 glyphTexture=63,0.4.r0 sheetAddress=63,0.9.r0 format=7d,0.2.r1 hasBorder=7d,0.3.r0 texEnvIndex=90,0.1.r0 texEnv=95,1.1.r5 size=af,0.0.r2 blendSize=bd,0.0.r2 size2=9e,0.0.r2 texEnvCommands=a8,0.3.r1 dest=af,0.1.r9 blendCommands=b8,0.1.r1 blendDest=bd,0.1.r9 texEnvCommands2=99,0.1.r1 dest2=9e,0.1.r9 resetCommands=ca,0.0.r1 formatCommand=d6,0.0.r1 newFormat=d6,0.1.r0 textureCommands=dd,0.0.r12 textureSize=dd,0.13.r0 sizeCommand=eb,0.1.r1 textureParam=101,0.2.r0 paramCommand=106,0.0.r1 drawnByte=111,0.3.r8 drawnBit=111,0.4.r9 otherCharacter=11a,0.1.r1 otherTexture=11a,0.2.r0 character2=124,0.2.r5 currentTopColor=124,0.4.r0 topColor=124,0.13.r0 topColorValue=124,0.21.r12 currentBottomColor=13c,0.1.r0 bottomColor=13c,0.10.r0 lastTopColor=155,0.0.r0 lastBottomColor=160,0.0.r0 bottomColor2=160,0.1.r3 rectUniformIndex=182,0.7.r14 texCoordRect=182,0.8.r0 texLeft=182,0.27.s1 texTop=54,0.0.s22 texBottom=182,0.30.s3 rect=182,0.40.r0 positionY=182,0.56.s0 height=182,0.57.s3 width=182,0.58.s2 rectIndices=182,0.78.r0 rectNum=1f4,0.2.r0 callFlags=218,0.1.r1 commandEnd=221,0.1.r3 commandSize=221,0.7.r1 paddingNum=22b,0.2.r12 padding=230,0.0.r1 paddingPairNum=233,0.0.r2 commands=23a,0.5.r2
+local 0041F33C program=0,0.3.r1 executable=0,0.4.r0 codeSize=0,0.5.r3 codeWords=0,0.9.r2 operandNum=f,0.0.r1 operandWords=f,0.4.r3 constantNum=19,0.0.r0
+local 0041F3C0 firstValue=0,0.11.r12 remainingSize=0,0.20.r5 end=0,0.26.r1
+local 0041F43C indexNum=27,0.2.r2 offset=2b,1.1.r1
+local 0041F54C indexNum=0,0.2.r2 offset=4,1.1.r3
+local 0041F5E4 rectIndices=0,0.6.r1
+local 0041F83C sizeWordValue2=b1018 sizeWordValue=b18 end=34,0.6.r0 firstPart=46,0.2.F0 padded=a,0.4.r0 partEnd=14,0.4.r0 callEnd=14,0.9.r0 sizeWord=46,0.1.r1 sizeWord2=26,0.2.r2 firstPartSize=26,0.3.F0
+local 0041F970 modelViewMtx=b60 bufferUpdate=14,1.0.r2 shadowScaleY=5f,0.10.r1 shadowOffsetX=5f,0.12.r3 shadowScaleX=5f,0.15.s0 shadowOffsetY=5f,0.16.s1 shadowWhite=5f,0.46.r7 shadowBlack=5f,0.51.r2 size=10c,0.4.r8 white=139,0.16.r7 black=139,0.21.r2 size2=16d,0.4.r4
+local 00420CB8 clampedR=0,0.3.s1 clampedG=b,0.8.s1 clampedA=0,0.1.s0 red=b,0.9.r2 green=1b,0.6.r3 blue=2a,0.5.r12
+local 00420DE8 clampedB=0,0.2.s0 red=b,0.8.r3 green=1c,0.5.r12
+local 00503634 traversal=b1c
+local 00568BD8 cosValue=b70 sinValue=b6c texCoordNumValue=b68 texCoordNumMax=b64 cosValue2=b60 sinValue2=b5c texCoordNumPtr=0,0.3.r1 usedTexCoordNum=0,0.8.r0 texCoordNum=e,0.1.r10 isCalculated=e,0.2.r0 index=159,0.2.r5 texSrtNum=15d,0.5.r1 projectionStart=15d,0.8.r0 source=15d,0.13.r1 source2=21,0.10.r2 mode=17,0.0.r8 uniformNum=17,0.1.r7 projectionIndex=17,0.2.r11 index2=17,0.3.r6 usesProjection=17,0.4.k-88 texSrtNum2=21,0.4.r1 modeBits=115,0.2.r0 uniforms=38,0.5.r5 texSrt=100,0.5.r0 rotate=100,0.6.s0 scaleX=100,0.7.s17 scaleY=100,0.8.s16 translateX=100,0.10.s18 translateY=100,0.10.s19 cosine=11b,0.4.s3 sine=11b,0.4.s4 texMap=51,0.1.r0 texSrt2=51,0.18.r9 widthRate=51,0.20.s16 rotate2=51,0.21.s0 heightRate=51,0.23.s17 scaleX2=51,0.25.s18 scaleY2=51,0.25.s19 translateX2=bd,0.3.s0 translateY2=bd,0.3.s1 quad=bd,0.4.r0 quad2=70,0.11.r2 cosine2=70,0.4.s1 sine2=70,0.5.s0 centerX=70,0.14.s6 centerY=70,0.14.s7 m00=70,0.17.s0 m10=70,0.19.s2 leftTopX=70,0.20.s13 leftTopY=70,0.23.s8 m01=70,0.24.s1 rightBottomX=70,0.25.s6 m11=70,0.26.s3 rightBottomY=70,0.28.s7 offsetX=70,0.31.s4 offsetY=70,0.34.s5 centerY2=70,0.52.s10 centerX2=70,0.52.s9 leftBottomX=70,0.54.s11 leftBottomY=70,0.55.s6 rightTopX=70,0.56.s7 rightTopY=70,0.63.s6
+local 005694A0 positionX=0,0.6.s0 positionY=0,0.6.s1 offsetX=0,0.13.s0 offsetY=0,0.13.s1 translateX=0,0.29.s5 translateY=0,0.30.s6 translateZ=0,0.31.s0
+local 0067F3A8 pane=f,0.1.r4 nextPane=1e,0.1.r0 listEnd=23,0.2.r1 nextNode=28,0.0.r0 listEnd2=2f,0.2.r1 nextNode2=34,0.0.r0
+local 003FF964 localMtx=b1088 localMtx2=b88 sinXValue=b1058 cosXValue=b1054 sinZValue=b58 cosZValue=b54 sinYValue=b50 cosYValue=b4c sinZValue2=b48 cosZValue2=b44 ownAlpha=17,0.2.F0 isMatrixDirty=26,0.0.r1 updatesTransparentPanes=23,0.1.F0 isDirty=28,0.1.r7 isLocationAdjusted=45,0.3.F0 scaleX=4b,0.0.s16 scaleY=4b,0.0.s17 translateX=51,0.4.s18 translateY=69,0.2.s19 translateZ=51,0.4.s20 parentHorizontal=51,0.5.r1 rotateX=70,0.0.s0 rotateZ=b3,0.0.s0 cosZ=b7,0.4.s2 sinZ=b7,0.5.s0 cosX=79,0.14.s7 cosZ2=79,0.15.s4 sinX=79,0.16.s2 sinY=79,0.17.s3 cosY=79,0.19.s0 sinZ2=79,0.19.s1 parentMtx=37,1.0.r6
+local 003FFEA8 paneName=0,0.2.r12 character=5,0.0.r5 end=b,0.1.r5
+local 00400074 paneName=0,0.1.r3 character=4,0.0.r12 end=8,0.1.r5
+local 00400254 basicInfo=0,0.18.r2 translate=0,0.19.r12 rotate=0,0.20.r11 scale=0,0.22.r9 size=0,0.23.r8 alpha=0,0.24.r10 userData=0,0.25.r0 basicInfoFlags=1c,0.0.r1 nameDest=29,0.2.r3 nameSource=29,0.4.r1 nameChar=2f,0.4.r5 userDataIndex=37,0.4.r2 userDataDest=37,0.3.r1 userDataChar=3c,0.4.r14 partsScaleX=52,0.0.r1 height=6e,0.6.s0 partsHeight=84,0.4.s1 parentScaleX=7e,0.3.s16 growRateY=69,1.0.s18 growRateX=66,1.0.s19 parentScaleY=6a,0.0.s17 parentScale=7e,0.0.r0 partsWidth=84,0.4.s0 addedHeight=84,0.12.s0 alphaValue=9a,0.0.r0 basicInfoFlags2=a2,0.0.r0 isVisible=a5,0.0.r0
+local 00403FE4 memorySize=9,0.6.r7 commandBufferSize=12,1.0.r9 allocated=17,0.2.r0 textBuffer=17,0.4.r6 character=20,0.0.r2 offset=20,0.0.F1 memory=26,0.3.r7 commandBuffer=2c,1.0.r0 commandBuffer2=49,0.0.r0
+local 00405790 commandBuffer=5,0.2.r0
+local 004057DC color=0,0.3.r1
+local 00405810 writer=b78 shadow=b30 borderFlags=0,0.20.r5
+local 0041E2D8 charWidth=0,0.6.s0 offset=a,0.8.s0 width=a,0.0.s16
+local 0041E368 scaledWidth=14,0.29.s5 scaledHeight=14,0.31.s7 texTop=14,0.32.s4 texBottom=14,0.33.s1 texLeft=14,0.28.s3 texRight=14,0.34.s6 character=57,0.11.r5 fontWidth=57,0.48.r0 border=a0,1.0.r7 hasBorder=57,0.70.r0
+local 0041E694 fontWidth=0,0.6.r0 scaleX=0,0.12.s18 fontHeight=0,0.14.s0
+local 00568AA4 left=0,0.0.s0 top=0,0.5.s1 verticalPosition=10,0.1.r2
+local 00569264 halfWidth=d,0.2.s0 offsetX=a,1.0.s16 halfHeight=1b,0.2.s0 offsetY=18,1.0.s1 verticalPosition=14,0.1.r0
+local 0056F89C readFunction=0,0.4.r4 readAdjustment=0,0.5.r5
+local 0059090C value=0,0.0.r0 exponent=0,0.3.r1 oldValue=e,0.0.F0
+local 0067F944 writer=b88 rect=b40 width=0,0.5.s16 height=0,0.8.s17 alignFlags=0,0.9.r0 horizontalAlign=24,0.2.r0 halfWidth=2e,0.1.s0 newX=2a,1.1.s0 verticalAlign=33,0.1.r0 halfHeight=3c,0.1.s0 newY=38,1.1.s0 lineAlign=41,0.1.r0 halfLineWidth=58,0.5.s17 roundedHalf=58,0.8.s18 roundedHalfLine=58,0.10.s0 lineWidth=68,0.3.s0 fontAscent=4f,0.1.s0
+local 0067FB14 rect=b78 writer=b68 textPtr=b10
+local 0067FB90 writer=b118 reader=bc8 triedContext=bb8 context=b94 lastCharacter=b74 triedRect=b70 tagRect=b60 start=0,0.6.r6 widthLimit=0,0.8.F0 lineStart=0,0.11.s19 end=0,0.12.r9 isCharSpaceAdded=0,0.16.r8 previousText=0,0.19.r10 isLimitReached=0,0.20.k-296 hasWidthLimit=1b,1.0.r7 zero=26,0.3.s18 lineBottom=26,0.10.s0 lineTop=33,1.0.s1 readObject=36,0.6.r0 character=7b,0.3.r6 charX=be,0.0.s17 charEnd=c4,1.1.s17 kerning=d0,0.6.s0 newCursorX=da,0.1.s17 tagText=4a,0.4.r1 operation=88,0.6.r0 tagLeft=88,0.10.s2 tagTop=97,0.1.s3 tagRight=9d,0.1.s1 tagBottom=a3,0.1.s0 isLineEnd=b5,0.4.r0 readObject2=fb,0.3.r0
+local 0067FFC8 textPtr=b30 lineRect=b28 end=0,0.9.r5 lineLeft=e,0.9.s1 lineTop=1f,0.2.s0 lineRight=26,0.2.s0 lineBottom=2d,0.2.s0
+local 006800B0 writer=b60
+local 0068010C writer=b140 restRect=bf8 reader=be0 restText=bd4 context=bd0 lastCharacter=bb0 startX=ba8 triedContext=b98 startY=b70 triedRect=b60 previousText=0,0.3.r10 lineStart=0,0.5.r11 isCharSpaceAdded=0,0.6.r5 lineWidth=0,0.10.s16 hasWidthLimit=15,1.0.r6 stringWidth=a7,0.0.s19 cursorOffsetY=17,0.5.s23 adjustedX=17,0.7.s3 readObject=17,0.27.r3 character=7b,0.2.r8 zero=45,1.0.s24 charX=f1,0.2.s17 kerningWidth=f1,0.13.s18 charEnd=10b,1.1.s17 tagText=4a,0.0.r1 operation=86,0.5.r0 lineAlign=9b,0.1.r0 restLength=ac,0.4.r5 restLength2=d3,0.4.r5 halfLineWidth=ac,0.24.s17 roundedHalf=ac,0.26.s18 roundedHalfLine=ac,0.28.s0 writtenWidth=a1,0.2.s0 readObject2=140,0.3.r0 writtenWidth2=150,0.3.s0 verticalAlign=150,0.4.r0
+local 0040064C paneName=0,0.0.r3 character=3,0.0.r12
+local 00403E34 traversal=b1c
+local 00403EA0 uniforms=0,0.4.r2
+local 00403F40 rect=0,0.8.r1 width=0,0.2.s1 height=0,0.2.s2 positionX=0,0.4.s3 positionY=0,0.4.s4
+local 00404360 path=b60 resource=0,0.16.r7 allocator=0,0.20.r0 memory=0,0.23.r0 layout=1b,1.0.r5
+local 00404600 partsLayout=11,0.0.r0
+local 0040449C partsName=5,0.0.r2 character=7,0.0.r3
+local 004045A8 args=b3c
+local 00404CF0 wrapModes=b20 filters=b10 hardwareFormat=1c,0.0.r1 size=38,0.13.r12 minFilter=65,0.6.r3 param=77,0.1.r4 wrapS=77,0.5.r1 wrapT=77,0.6.r12 paramValue=7f,0.1.r1 minFilter2=47,0.5.r3 param2=58,0.1.r4 wrapS2=58,0.4.r12 mipFilter=82,0.0.r2
+local 00405024 character=8,0.0.r3 materialName=19,0.2.r2 character2=1d,0.0.r3
+local 00405138 source=0,0.0.r6 override=0,0.18.F0 content=2a,0.1.r5 texCoordNum=2a,0.2.r9 materialOffsets=53,0.1.r8 resColor=56,0.1.r1 colorValue=56,0.10.r2 colorByte=0,0.17.r12 color=56,0.17.r2 contentMaterial=74,0.6.r0 frame=90,0.0.r2 offset=90,0.0.F1 frames=87,0.2.r0 frameTable=99,0.2.r9 resFrame=a0,0.2.r0 frameMaterial=a0,0.11.r0 frameOffset=b2,0.1.r2
+local 005691D4 frameIndex=3,0.2.r1 material=1,1.0.r0
+local 004054E4 source=0,0.0.r4 resColor=1a,0.1.r1 color=1a,0.17.r1 colorDest=0,0.14.r2 material=39,0.7.r0
