@@ -1,0 +1,17 @@
+# What the game's compiler brought along, found by what it does (build/find_helpers.py): ADDRESS WHAT. The checker does these itself.
+0010E3C4 copy
+0010E74C copy
+00110D44 copy
+001163A0 copy
+00116428 copy
+00110490 clear          # __aeabi_memclr4
+001164F4 clear          # __aeabi_memclr
+001164C4 set_eabi       # __aeabi_memset
+001164A8 set            # memset
+001104E4 idivmod
+00110710 udivmod
+0011624C ldivmod
+00115F34 uldivmod
+00114608 f2lz
+00691F30 l2f
+00691F28 ul2f

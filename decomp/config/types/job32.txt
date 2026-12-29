@@ -1,0 +1,497 @@
+class 006CCE88 NpcThiefStateBase
+class 006CCFA4 NpcZeldaStateBase
+class 006CD0C0 NpcDanpeiStateBase
+class 006CD1DC NpcKinStaStateBase
+class 006CD2F8 NpcMediumStateBase
+class 006CD414 NpcMobmanStateBase
+class 006CD64C ObjBombBase
+class 006F453C ObjBombContactDelegate
+class S_C_006CD64C_6A8 EasedValue
+class 006D74D4 EnemyJewelRock
+class S_0053A554 EnemyJewelRockPart
+class S_003C3230 DampedSwing
+class 006E75A0 EnemyJewelRockJointCallback
+same S_003367F0 MojSagesPlaceStep
+same S_003368D4 MojSagesPlaceStep
+same S_001881C0 ObjBombBase
+same S_001882B0 ObjBombBase
+same S_00188190 ContactInfo
+same S_00189FC8 ActorParam
+same S_00267B50 EnemyJewelRock
+same S_00267AEC EnemyJewelRock
+same S_0026A814 EnemyJewelRock
+same S_00266E64 EnemyJewelRock
+same S_00266C68 EnemyJewelRock
+same S_002678CC EnemyJewelRock
+same S_002679BC EnemyJewelRock
+same S_0026A284 EnemyJewelRock
+same S_002678DC EnemyJewelRock
+same S_00266D70 EnemyJewelRock
+same S_00268110 EnemyJewelRock
+same S_0026807C EnemyJewelRock
+same S_002676F8 EnemyJewelRock
+same S_0026816C EnemyJewelRock
+same S_00268970 EnemyJewelRock
+same S_002688B8 EnemyJewelRock
+same S_00266F10 EnemyJewelRock
+same S_002685C4 EnemyJewelRock
+same S_00267A24 EnemyJewelRock
+same S_0026A4D8 EnemyJewelRock
+same S_00267B88 EnemyJewelRock
+same S_00267914 EnemyJewelRock
+same S_00267BAC EnemyJewelRock
+same S_00269E40 EnemyJewelRock
+same S_002677A0 EnemyJewelRock
+same S_002699B4 EnemyJewelRock
+same S_0026AB80 ActorParam
+same S_003C3390 DampedSwing
+same S_00222A80 C_006D36CC
+same S_00222898 C_006D36CC
+same S_00269938 EnemyJewelRock
+same S_004FCFC8 EnemyJewelRock
+same S_005445F8 MojBeltConveyor
+same S_00261694 C_006D36CC
+enum Actor/Object/BombKind u8 { cBombKind_Player = 0, cBombKind_ShadowLink = 1, cBombKind_ShortFuse = 2, cBombKind_Ice = 5 }
+enum Actor/Object/BombJump u8 { cBombJump_Big = 0, cBombJump_Small = 1, cBombJump_Rebound = 2 }
+enum Actor/Boss/EnemyJewelRockState s32 { cEnemyJewelRockState_Wait = 0, cEnemyJewelRockState_Turn = 1, cEnemyJewelRockState_Run = 2, cEnemyJewelRockState_Sight = 3, cEnemyJewelRockState_TailSt = 4, cEnemyJewelRockState_Tail = 5, cEnemyJewelRockState_PreBark = 6, cEnemyJewelRockState_Bark = 7, cEnemyJewelRockState_Bite = 8, cEnemyJewelRockState_Suffer = 9, cEnemyJewelRockState_Break = 0xA, cEnemyJewelRockState_ShiftSt = 0xB, cEnemyJewelRockState_Shift = 0xC, cEnemyJewelRockState_ShiftEd = 0xD, cEnemyJewelRockState_Weaken = 0xE, cEnemyJewelRockState_Hide = 0xF, cEnemyJewelRockState_Interval = 0x10, cEnemyJewelRockState_Fall = 0x11, cEnemyJewelRockState_Land = 0x12, cEnemyJewelRockState_Reaction = 0x13, cEnemyJewelRockState_Die = 0x14 }
+size EnemyJewelRockPart 14
+size DampedSwing 24
+size EnemyJewelRockJointCallback 20
+file C_006CCE88 Actor/Npc/NpcThiefStateBase
+file C_006CCFA4 Actor/Npc/NpcZeldaStateBase
+file C_006CD0C0 Actor/Npc/NpcDanpeiStateBase
+file C_006CD1DC Actor/Npc/NpcKinStaStateBase
+file C_006CD2F8 Actor/Npc/NpcMediumStateBase
+file C_006CD414 Actor/Npc/NpcMobmanStateBase
+file NpcWoodGirl Actor/Npc/NpcWoodGirl
+file C_006CD64C Actor/Object/ObjBombBase
+file C_006F453C Actor/Object/ObjBombContactDelegate
+file C_006D74D4 Actor/Boss/EnemyJewelRock
+file C_006E75A0 Actor/Boss/EnemyJewelRockJointCallback
+file F_0018745C Actor/Object/ObjBombBaseStates
+note NpcThiefStateBase The same template as NpcStateBase, made for NpcThief: a state machine that speaking and events switch.
+note NpcZeldaStateBase The same template as NpcStateBase, made for NpcZelda: a state machine that speaking and events switch.
+note NpcDanpeiStateBase The same template as NpcStateBase, made for NpcDanpei: a state machine that speaking and events switch.
+note NpcKinStaStateBase The same template as NpcStateBase, made for NpcKinSta: a state machine that speaking and events switch.
+note NpcMediumStateBase The same template as NpcStateBase, made for NpcMedium: a state machine that speaking and events switch.
+note NpcMobmanStateBase The same template as NpcStateBase, made for NpcMobman: a state machine that speaking and events switch.
+note NpcWoodGirl The kind (the actor's fourth argument) decides which part she plays: 1 the opening behind the glass filter, 2 sitting, 10 one of the sages.
+note 001868F8 Actions 4 to 7: finds the Triforce of Courage, finds the step and the camera, strikes the sages' poses, lets the step appear.
+note 00186A6C Holds the camera on the player behind the glass filter, then takes both away.
+note ObjBombBase A bomb with a burning fuse that can be carried, thrown and thrown back; ObjBombS and ObjBombIce only differ in their actor id.
+note 00187F18 Fire and lava light it, and so does an attack that burns or explodes.
+note 00188190 Only surfaces that face straight down.
+note 001881C0 Looks from half a unit below the bomb to three above it.
+note 001891A0 In shallow water it only sinks a little, in deep water it goes out.
+note 00188CCC The explosion is a capsule from the bomb down to the ground.
+note 001882B0 Only a bomb that was thrown bounces back; the power goes from 0 to 3.
+note 00188BE4 A throw distance below 0 throws as the player does.
+note 00189494 The bomb grows to its size within the given frames.
+note 00189580 The bombs that the player and Shadow Link put down, with their sound; the level 3 is the big bomb.
+note EnemyJewelRock A dark beast in jeweled armor that only the light of the candles makes vulnerable: first its limbs, then its mask, then the bare head.
+note 00330238 Takes the four corners from a rail; the middles of the four edges and the center follow from them.
+note DampedSwing An angle that swings from one side to the other, a little less far each time.
+note 00268E70 In the dark the beast is wrapped in four effects of darkness, which end when it is lit.
+note 0053A900 Two burning candles are enough; without its mask, one that still burns is.
+note 002694A4 One: the nearest that burns.
+note 0053A440 For bombs the place of the bomb counts, for a stab the part next to the hit.
+note 0053A7AC Prefers a part that still has its jewels if one is within two units.
+note 00268830 Turns first if the place isn't ahead.
+note 00267BD4 Runs along the square of a rail, now and then past a corner in the light; in the dark it goes on running.
+note 002677A0 One bullet ahead and more to both sides: three with the mask, five without.
+note 00269938 The bones of the bare head stay tiny until the mask breaks.
+note 00269108 Lets attacks glance off where the armor is whole or the beast is in the dark.
+note 00267250 Ten when the part breaks, else three.
+field NpcThiefStateBase 984 s32 mFirstState
+field NpcThiefStateBase 988 u8 mTalkPhase
+field NpcZeldaStateBase 984 s32 mFirstState
+field NpcZeldaStateBase 988 u8 mTalkPhase
+field NpcDanpeiStateBase 984 s32 mFirstState
+field NpcDanpeiStateBase 988 u8 mTalkPhase
+field NpcKinStaStateBase 984 s32 mFirstState
+field NpcKinStaStateBase 988 u8 mTalkPhase
+field NpcMediumStateBase 984 s32 mFirstState
+field NpcMediumStateBase 988 u8 mTalkPhase
+field NpcMobmanStateBase 984 s32 mFirstState
+field NpcMobmanStateBase 988 u8 mTalkPhase
+field NpcWoodGirl 98C ColorFade mFade
+field NpcWoodGirl 9C4 u16 mOpeningTimer
+field NpcWoodGirl 9C6 u8 mKind
+field NpcWoodGirl 9C8 CameraRequest mCameraRequest
+field NpcWoodGirl 9D0 sead::Vector3f mCameraTarget
+field NpcWoodGirl 9DC CameraParam mCameraParam
+field NpcWoodGirl A0C f32 mCameraDistance
+field ObjBombContactDelegate 4 ObjBombBase* mOwner
+field ObjBombContactDelegate 8 s32 mFunction[2]
+field ObjBombBase 4F4 ActorModel* mBombModel
+field ObjBombBase 4F8 Animator* mAnimator
+field ObjBombBase 520 Timer mThrowTimer
+field ObjBombBase 52C Shadow* mShadow
+field ObjBombBase 534 sead::Vector3f mSafePosition
+field ObjBombBase 540 sead::Vector3f mBaseScale
+field ObjBombBase 54C sead::Vector3f mContactNormal
+field ObjBombBase 558 sead::Vector3f mFloorMove
+field ObjBombBase 564 f32 mCarrierY
+field ObjBombBase 568 f32 mScaleRate
+field ObjBombBase 56C CollisionShape* mBodyShape
+field ObjBombBase 570 CollisionShape* mExplosionShape
+field ObjBombBase 574 Collider mCollider
+field ObjBombBase 5D8 Collider mExplosionCollider
+field ObjBombBase 63C ObjBombContactDelegate mMoveDelegate
+field ObjBombBase 64C ObjBombContactDelegate mColliderDelegate
+field ObjBombBase 65C ObjBombContactDelegate mExplosionDelegate
+field ObjBombBase 66C ObjBombContactDelegate mBodyDelegate
+field ObjBombBase 67D bool mHasLanded
+field ObjBombBase 680 sead::Vector3f mWallNormal
+field ObjBombBase 68C sead::Vector3f mDeceleration
+field ObjBombBase 698 Timer mFuseTimer
+field EasedValue 0 f32 mFrom
+field EasedValue 4 f32 mTo
+field EasedValue 8 f32 mStep
+field EasedValue C f32 mProgress
+field EasedValue 10 f32 mValue
+field ObjBombBase 6A8 EasedValue* mDecelerationRate
+field ObjBombBase 6AC f32 mThrowBaseY
+field ObjBombBase 6B0 f32 mSinkOffset
+field ObjBombBase 6B4 BombKind mKind
+field ObjBombBase 6B5 BombKind mThrowerKind
+field ObjBombBase 6B6 bool mIsJumpRequested
+field ObjBombBase 6B8 HitInfo* mHit
+field ObjBombBase 6BC sead::Vector3f mRoomChangePosition
+field ObjBombBase 6C8 s32 mCurrentRoom
+field ObjBombBase 6CC s32 mRoomCheckFrames
+field ObjBombBase 6D0 bool mIsCheckingRoom
+field ObjBombBase 6D4 s32 mStillFrames
+field ObjBombBase 6D8 f32 mThrowDistance
+field ObjBombBase 6DC f32 mReboundPower
+field ObjBombBase 6E0 BombJump mJumpKind
+field ObjBombBase 6E4 f32 mExplosionScale
+field ObjBombBase 6E8 s32 mLevel
+field ObjBombBase 6EC s32 mScaleUpFrames
+field ObjBombBase 6F0 ObjBombContactDelegate mCeilingFilter
+field ObjBombBase 700 bool mIsUnderCeiling
+field ObjBombBase 701 bool mIsOnMovingFloor
+field ObjBombBase 702 bool mIsInWaterfall
+field EnemyJewelRockPart 0 sead::Vector3f mOffset
+field EnemyJewelRockPart C s32 mJoint
+field EnemyJewelRockPart 10 s32 mLife
+field DampedSwing 0 s32 mAngle
+field DampedSwing 4 s32 mTarget
+field DampedSwing 8 s32 mAmplitude
+field DampedSwing C s32 mMinStep
+field DampedSwing 10 s32 mMaxStep
+field DampedSwing 14 s32 mStopAmplitude
+field DampedSwing 18 f32 mRate
+field DampedSwing 1C f32 mDamping
+field DampedSwing 20 bool mIsOn
+field EnemyJewelRockJointCallback 4 EnemyJewelRock* mOwner
+field EnemyJewelRockJointCallback 8 s32 mHeadJoint
+field EnemyJewelRockJointCallback C s32 mChestJoint
+field EnemyJewelRockJointCallback 10 s32 mTailJoint
+field EnemyJewelRockJointCallback 14 s32 mHeadYaw
+field EnemyJewelRockJointCallback 18 s32 mChestYaw
+field EnemyJewelRockJointCallback 1C s32 mTailYaw
+field EnemyJewelRock 8BC ActorHeap mAnimHeap
+field EnemyJewelRock 8C0 ActorHeap mMaskHeap
+field EnemyJewelRock 8C4 ActorHeap mStateHeap
+field EnemyJewelRock 8F4 C_006D36CC* mBreakMask
+field EnemyJewelRock 8F8 Timer mLitTimer
+field EnemyJewelRock 904 bool mHasBarkedAtHalfLife
+field EnemyJewelRock 908 sead::Vector3f mCorners[4]
+field EnemyJewelRock 938 sead::Vector3f mEdges[4]
+field EnemyJewelRock 968 sead::Vector3f mCenter
+field EnemyJewelRock 974 s32 mTargetAngle
+field EnemyJewelRock 978 sead::Vector3f mRunStartPosition
+field EnemyJewelRock 984 sead::Vector3f mTargetPosition
+field EnemyJewelRock 990 f32 mMoveSpeed
+field EnemyJewelRock 994 s32 mRunCount
+field EnemyJewelRock 998 s32 mCornerIndex
+field EnemyJewelRock 99C bool mRunsForward
+field EnemyJewelRock 99E bool mHasSkippedCorner
+field EnemyJewelRock 9A0 CollisionShape* mBiteShape
+field EnemyJewelRock 9A4 Collider* mBiteAttack
+field EnemyJewelRock 9A8 s32 mHitCount
+field EnemyJewelRock AB4 sead::Vector3f mCameraTarget
+field EnemyJewelRock AC0 Timer mAppearTimer
+field EnemyJewelRock ACC s32 mShakeCount
+field EnemyJewelRock AD0 bool mHasAppearStarted
+field EnemyJewelRock AD4 Timer mBreakTimer
+field EnemyJewelRock AE0 Timer mBreakEndTimer
+field EnemyJewelRock AED bool mIsMaskBroken
+field EnemyJewelRock AF0 Timer mCandleTimer
+field EnemyJewelRock AFC Timer mShiftTimer
+field EnemyJewelRock B08 Timer mShiftEndTimer
+field EnemyJewelRock B14 bool mHasDarkEffects
+field EnemyJewelRock B18 EnemyJewelRockPart mJewelParts[5]
+field EnemyJewelRock B7C sead::Vector3f mChestOffset
+field EnemyJewelRock B88 sead::Vector3f mRestShadowOffset
+field EnemyJewelRock B94 s32 mLitCandleNum
+field EnemyJewelRock B98 s32 mPrevLitCandleNum
+field EnemyJewelRock B9C EnemyJewelRockState mNextState
+field EnemyJewelRock BA0 s32 mHeadDamage
+field EnemyJewelRock BA5 bool mIsHurt
+field EnemyJewelRock BA6 bool mIsMaskBreakStarted
+field EnemyJewelRock BA7 bool mHasShifted
+field EnemyJewelRock BA8 bool mIsLit
+field EnemyJewelRock BA9 bool mWasLit
+field EnemyJewelRock BAB bool mHasWeakened
+field EnemyJewelRock BAC bool mHasShownWeaken
+field EnemyJewelRock BB0 xlink::HandleELink mDarkEffects[4]
+field EnemyJewelRock BD0 EnemyJewelRockJointCallback mJointCallback
+field EnemyJewelRock BF0 DampedSwings mSwings
+field EnemyJewelRock 99D bool mTurnsBack
+field EnemyJewelRock AEC bool mIsSufferLooping
+field EnemyJewelRock BA4 bool mIsHitEffective
+field EnemyJewelRock BAA bool mCanWeaken
+field C_006E4B68 28 sead::Vector3f* mCameraTarget
+field C_006E4B68 F4 u8 mCameraMode
+field ObjBombBase 6A4 s32 mModelAngleX
+slot EnemyJewelRockJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+func 006356F4 void NpcThiefStateBase::changeState(s32 state, u8 talkPhase)
+func 00636588 void NpcZeldaStateBase::changeState(s32 state, u8 talkPhase)
+func 0063741C void NpcDanpeiStateBase::changeState(s32 state, u8 talkPhase)
+func 006383A4 void NpcKinStaStateBase::changeState(s32 state, u8 talkPhase)
+func 00639238 void NpcMediumStateBase::changeState(s32 state, u8 talkPhase)
+func 0063A0CC void NpcMobmanStateBase::changeState(s32 state, u8 talkPhase)
+func 00636378 NpcThiefStateBase::NpcThiefStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0063720C NpcZeldaStateBase::NpcZeldaStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00638194 NpcDanpeiStateBase::NpcDanpeiStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00639028 NpcKinStaStateBase::NpcKinStaStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00639EBC NpcMediumStateBase::NpcMediumStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0063AD50 NpcMobmanStateBase::NpcMobmanStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00186CB4 NpcWoodGirl::NpcWoodGirl(ActorParam* param)
+func 001868F8 bool NpcWoodGirl::updateSageAction(s32 action)
+func 00186A6C bool NpcWoodGirl::updateOpeningAction(s32 action)
+func 004BD6EC void NpcBase::findSagesPlaceStep()
+func 004BDC4C void NpcBase::findSageCamera()
+func 004C0BD0 void NpcBase::findTriForce(bool linksBack)
+func 004C012C static void NpcBase::endAllSagePoses()
+func 003367F0 void MojSagesPlaceStep::appear()
+func 003368D4 bool MojSagesPlaceStep::isAppearEnd()
+func 00189FC8 ObjBombBase::ObjBombBase(ActorParam* param)
+func 00187490 void ObjBombBase::updateShapes()
+func 00187C38 s32 ObjBombBase::resolveCollision()
+func 00187F18 bool ObjBombBase::tryExplode(ContactInfo* contact)
+func 00188190 bool ObjBombBase::isCeiling(ContactInfo* contact)
+func 001881C0 bool ObjBombBase::isUnderCeiling()
+func 00188CCC void ObjBombBase::setExplosionRadius(f32 radius)
+func 00188F3C void ObjBombBase::updateScale()
+func 00189040 void ObjBombBase::updateModel()
+func 001891A0 void ObjBombBase::fallInWater()
+func 001896BC bool ObjBombBase::onMoveContact(ContactInfo* contact)
+func 00189C40 bool ObjBombBase::onColliderHit(ContactInfo* contact)
+func 0018745C bool ObjBombBase::onBodyHit(ContactInfo* contact)
+func 001882B0 bool ObjBombBase::startRebound(s32 angle, f32 power)
+func 001880A4 void spawnEnemyBomb(sead::Vector3f* position, s32 angle, s32 parentId)
+func 00189494 void spawnGrowingBomb(sead::Vector3f* position, s32 angle, s16 frames, s32 parentId)
+func 00189580 Actor* setBomb(sead::Vector3f* position, s32 angle, s16 kind, s32* ownerId, s16 level)
+func 00188BE4 void spawnBomb(sead::Vector3f* position, s32 angle, s16 kind, s32 parentId, f32 throwDistance)
+func 00556A80 sead::Vector3f* PlayerMgr::getPrevCarryMove()
+func 00542C88 void EnemyShadowLink::getHandsPosition(sead::Vector3f* position)
+func 00267B50 void EnemyJewelRock::enterWait()
+func 0026A8CC void EnemyJewelRock::executeWait()
+func 00267AEC void EnemyJewelRock::enterTurn()
+func 0026A814 void EnemyJewelRock::executeTurn()
+func 002675C8 void EnemyJewelRock::enterRun()
+func 00269F0C void EnemyJewelRock::executeRun()
+func 00267498 void EnemyJewelRock::exitRun(s32 next)
+func 002681DC void EnemyJewelRock::enterSight()
+func 00266D28 void EnemyJewelRock::executeSight()
+func 00268730 void EnemyJewelRock::enterTailSt()
+func 00266E64 void EnemyJewelRock::executeTailSt()
+func 002685C0 void EnemyJewelRock::exitTailSt(s32 next)
+func 00267ADC void EnemyJewelRock::enterTail()
+func 0026A7BC void EnemyJewelRock::executeTail()
+func 00268960 void EnemyJewelRock::enterPreBark()
+func 00267608 void EnemyJewelRock::executePreBark()
+func 00267968 void EnemyJewelRock::enterBark()
+func 0026A1F8 void EnemyJewelRock::executeBark()
+func 002678CC void EnemyJewelRock::exitBark(s32 next)
+func 002679BC void EnemyJewelRock::enterBite()
+func 0026A284 void EnemyJewelRock::executeBite()
+func 002678DC void EnemyJewelRock::exitBite(s32 next)
+func 0026861C void EnemyJewelRock::enterSuffer()
+func 00266D70 void EnemyJewelRock::executeSuffer()
+func 002685BC void EnemyJewelRock::exitSuffer(s32 next)
+func 00268110 void EnemyJewelRock::enterBreak()
+func 00266858 void EnemyJewelRock::executeBreak()
+func 0026807C void EnemyJewelRock::exitBreak(s32 next)
+func 002689D4 void EnemyJewelRock::enterShiftSt()
+func 002676F8 void EnemyJewelRock::executeShiftSt()
+func 0026895C void EnemyJewelRock::exitShiftSt(s32 next)
+func 0026816C void EnemyJewelRock::enterShift()
+func 00266C68 void EnemyJewelRock::executeShift()
+func 0026810C void EnemyJewelRock::exitShift(s32 next)
+func 00268970 void EnemyJewelRock::enterShiftEd()
+func 00267644 void EnemyJewelRock::executeShiftEd()
+func 002688B8 void EnemyJewelRock::exitShiftEd(s32 next)
+func 00268740 void EnemyJewelRock::enterWeaken()
+func 00266F10 void EnemyJewelRock::executeWeaken()
+func 002685C4 void EnemyJewelRock::exitWeaken(s32 next)
+func 00267A24 void EnemyJewelRock::enterHide()
+func 0026A4D8 void EnemyJewelRock::executeHide()
+func 00267910 void EnemyJewelRock::exitHide(s32 next)
+func 00269008 void EnemyJewelRock::enterInterval()
+func 00267B88 void EnemyJewelRock::executeInterval()
+func 002679E4 void EnemyJewelRock::enterFall()
+func 0026A468 void EnemyJewelRock::executeFall()
+func 002678FC void EnemyJewelRock::exitFall(s32 next)
+func 00267AB4 void EnemyJewelRock::enterLand()
+func 0026A780 void EnemyJewelRock::executeLand()
+func 00267914 void EnemyJewelRock::exitLand(s32 next)
+func 0026900C void EnemyJewelRock::enterReaction()
+func 00267BAC void EnemyJewelRock::executeReaction()
+func 002674B4 void EnemyJewelRock::enterDie()
+func 00269E40 void EnemyJewelRock::executeDie()
+func 0026AB80 EnemyJewelRock::EnemyJewelRock(ActorParam* param)
+func 00266FF8 void EnemyJewelRock::updateJointAngles()
+func 00267250 void EnemyJewelRock::dropRupees(sead::Vector3f* position, s32 part, bool dropsFew)
+func 00267F94 s32 EnemyJewelRock::reflect(s32 attackKind, bool isThrown)
+func 00268AE4 void EnemyJewelRock::updateShapeSizes()
+func 00268E70 void EnemyJewelRock::updateDarkEffects()
+func 00269288 void EnemyJewelRock::damagePart(s32 part, s32 damage, s32 attackKind, bool dropsFew)
+func 0053A440 void EnemyJewelRock::getHitPosition(sead::Vector3f* out, s32* attackerId, s32 attackKind, sead::Vector3f* hitPosition)
+func 0053A4CC sead::Vector3f* EnemyJewelRock::getPartPosition(sead::Vector3f* out, s32 part)
+func 0053A554 sead::Vector3f* EnemyJewelRock::rotateOffset(sead::Vector3f* out, sead::Vector3f* offset)
+func 0053A720 bool EnemyJewelRock::isNearHead(sead::Vector3f* position)
+func 0053A7AC s32 EnemyJewelRock::findNearestPart(sead::Vector3f* position)
+func 0053A900 bool EnemyJewelRock::isLit()
+func 002694A4 void EnemyJewelRock::putOutCandles(bool all)
+func 002699B4 void EnemyJewelRock::startDie()
+func 00268F94 bool EnemyJewelRock::onMoveContact(ContactInfo* contact)
+func 00269010 void EnemyJewelRock::onHitContact(ContactInfo* contact)
+func 00269108 void EnemyJewelRock::filterHitContact(ContactInfo* contact)
+func 00269938 void EnemyJewelRock::shrinkHeadJoints()
+func 00268830 void EnemyJewelRock::startMove(sead::Vector3f* position, EnemyJewelRockState state)
+func 00267BD4 void EnemyJewelRock::chooseRunTarget(bool isStart)
+func 002677A0 void EnemyJewelRock::shootBullets()
+func 003C3230 void DampedSwings::update()
+func 003C33B0 bool DampedSwings::isStopped(s32 axis)
+func 003C33F0 void DampedSwings::start()
+func 003C3428 void DampedSwings::init(s32 axis, s32* amplitude, s32* minStep, f32 rate, f32 damping, s32* maxStep, s32* stopAmplitude)
+func 003C3390 DampedSwing::DampedSwing()
+func 004F81F0 s32 getShapeCode(CollisionShape* shape)
+func 00222898 void C_006D36CC::loadAnim(s32 index, const sead::SafeString& name)
+func 00222A80 void C_006D36CC::update()
+func 004FCFC8 void EnemyJewelRock::exitInterval(s32 next)
+func 0051D50C bool CameraMgr::isShaking()
+func 0035E240 void spawnJewelRockBullet(sead::Vector3f* position, s32* angle, s32* parentId)
+func 002C9104 void MojSwitchCandle::putOut()
+func 0026779C EnemyJewelRockPart::EnemyJewelRockPart()
+func 00330238 void loadSquareRoute(sead::Vector3f* points, s32 rail)
+func 005445F8 F3 MojBeltConveyor::getMove()
+func 00261694 sead::Vector3f* C_006D36CC::getOwnerPosition()
+var 00770BF8 s32 sSageActorIds[7]
+var 0073FFA8 sead::Vector3f sEnemyJewelRockFrontSize
+var 0073FFB4 sead::Vector3f sEnemyJewelRockHipSize
+var 0073FFC0 sead::Vector3f sEnemyJewelRockBareFrontSize
+var 0073FFCC sead::Vector3f sEnemyJewelRockBareHipSize
+var 0073FFD8 sead::Vector3f sEnemyJewelRockFrontSphereOffset
+var 0073FFE4 sead::Vector3f sEnemyJewelRockHipSphereOffset
+var 0073FFF0 sead::Vector3f sEnemyJewelRockBareFrontSphereOffset
+var 0073FFFC sead::Vector3f sEnemyJewelRockBareHipSphereOffset
+var 00740044 sead::Vector3f sEnemyJewelRockAppearCameraOffset
+var 00740050 sead::Vector3f sEnemyJewelRockFallOffset
+var 0074005C sead::Vector3f sEnemyJewelRockSufferCameraOffset
+var 00740068 sead::Vector3f sEnemyJewelRockShiftCameraOffset
+var 00740074 sead::Vector3f sEnemyJewelRockDieCameraOffset
+var 00740080 sead::Vector3f sEnemyJewelRockRunOffset
+var 00740098 sead::Vector3f sEnemyJewelRockPartOffsets[5]
+var 007400D4 EnemyParam sEnemyJewelRockParam
+var 0070AB2C s32 sEnemyJewelRockSwingMinStep
+var 0070AB30 s32 sEnemyJewelRockSwingMaxStep
+var 0070AB34 s32 sEnemyJewelRockSwingAmplitude
+var 0070AB38 s32 sEnemyJewelRockSwingStopAmplitude
+var 0070AB3C s32 sEnemyJewelRockHeadMinStep
+var 0070AB40 s32 sEnemyJewelRockHeadMaxStep
+var 0070AB44 s32 sEnemyJewelRockHeadMaxYaw
+var 0070AB48 s32 sEnemyJewelRockHeadReturnMinStep
+var 0070AB4C s32 sEnemyJewelRockHeadReturnMaxStep
+var 0070AB50 s32 sEnemyJewelRockChestMinStep
+var 0070AB54 s32 sEnemyJewelRockChestMaxStep
+var 0070AB58 s32 sEnemyJewelRockChestMaxYaw
+var 0070AB5C s32 sEnemyJewelRockTailMinStep
+var 0070AB60 s32 sEnemyJewelRockTailMaxStep
+var 0070AB64 s32 sEnemyJewelRockTailMaxYaw
+var 0070AB68 s32 sEnemyJewelRockMoveMaxAngle
+var 0070AB6C s32 sEnemyJewelRockTailMaxAngle
+var 0070AB70 s32 sEnemyJewelRockBareTailMaxAngle
+var 0070AB74 s32 sEnemyJewelRockTurnMinStep
+var 0070AB78 s32 sEnemyJewelRockTurnMaxStep
+var 0070AB7C s32 sEnemyJewelRockBulletSpread
+var 0070AB80 s32 sEnemyJewelRockRunMaxStep
+var 0070AB84 s32 sEnemyJewelRockFastRunMaxStep
+var 0070AB88 s32 sEnemyJewelRockRunMinStep
+var 0070AB8C s32 sEnemyJewelRockBiteMaxAngle
+local 006356F4 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00635AA8 animName=b18
+local 00635D70 toTarget=b18
+local 00635E30 playerCenter=b30 toPlayer=b24 turn=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00636588 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0063693C animName=b18
+local 00636C04 toTarget=b18
+local 00636CC4 playerCenter=b30 toPlayer=b24 turn=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 0063741C oldState=7,0.2.r3 newState=1b,0.5.r3
+local 006378B8 animName=b18
+local 00637B80 toTarget=b18
+local 00637C40 playerCenter=b30 toPlayer=b24 turn=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 006383A4 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00638758 animName=b18
+local 00638A20 toTarget=b18
+local 00638AE0 playerCenter=b30 toPlayer=b24 turn=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00639238 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 006395EC animName=b18
+local 006398B4 toTarget=b18
+local 00639974 playerCenter=b30 toPlayer=b24 turn=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 0063A0CC oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0063A480 animName=b18
+local 0063A748 toTarget=b18
+local 0063A808 playerCenter=b30 toPlayer=b24 turn=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00187714 isThrowOver=c,1.0.r7 isColliding=80,0.1.r0 pushDirection=b38 fallSpeed=e,0.0.s1
+local 00187C38 offset=b28 radius=0,0.7.s0 oldY=2a,0.11.s17 isColliding=40,0.1.r7 rise=40,0.3.s0
+local 00187F18 surface=4,0.4.r2
+local 001880A4 param=b2d8
+local 00189494 param=b2d8
+local 00189580 param=b2f0
+local 00187FC0 sound=b70
+local 00188324 sound=b78 scale=1c,0.6.s16
+local 00188534 distance=52,0.2.s16 upSpeed=6a,1.0.s0
+local 00188824 isThrowOver=b,1.0.r5 pushDirection=b28 fallSpeed=0,0.2.s0
+local 00188CCC bottom=b38 top=b2c center=b20 sum=b48 height=0,0.2.s1 length=d,0.5.s1
+local 00188F3C maxScale=b,0.1.s2 scale=13,0.1.s0
+local 00189040 position=b30 shadowScale=b24 offset=17,1.0.s0 targetScale=22,0.21.s1 scale=22,0.28.s16
+local 001881C0 query=b48 start=b1c end=b10 isHit=0,0.49.r0
+local 001896BC surface=0,0.4.r0 effect=b20
+local 00186A6C direction=b34
+local 004BD6EC actor=14,0.0.r1
+local 004BDC4C actor=14,0.0.r1
+local 004C0BD0 actor=15,0.0.r1
+local 004C012C actorId=11,0.1.r9 actor=1a,0.0.r0
+local 00266FF8 difference=b34 toPlayer=b40 turn=19,0.2.r1 playerAngle=6b,0.10.r0 headYaw=6b,0.12.r1 chestYaw=19,0.5.r0 tailYaw=29,0.2.r5 maxHeadYaw=6b,0.15.r0
+local 00267250 sine=b6c cosine=b68 velocity=b60 life=a,0.3.F0 dropsMany=11,0.0.r7 count=15,1.0.r8 direction=18,0.0.r4 spread=24,0.2.r0 speed=24,0.17.s18 rupeeKind=55,1.1.r1
+local 00269288 effect=b30 isBomb=7,1.0.r10 loss=d,0.0.r12 isHead=1c,1.0.r11 isBroken=22,1.0.r9 mesh=58,0.4.r0 shownMask=2f,0.1.r5 isHeadBombed=62,0.2.F0
+local 00267BD4 corner=b2,1.1.r0 nextCorner=d4,1.1.r0 runsForward=67,1.0.r0 cornerDistance=b28 edgeDistance=b24 nearestCorner=1a,0.9.r2 nearestEdge=79,1.1.r1 distance=29,0.5.s2 distance2=41,0.5.s1 runCount=e2,0.1.r0
+local 00266858 effects=b98 effect=b88 matrix=b80 position=b50 angles=b3c partPosition=ba0 isOver=40,0.1.k-68 progress=64,1.0.s17 joint=92,0.4.r0
+local 0053A7AC partPosition=b48 offset=b3c distance=22,0.14.s0 minDistance=0,0.6.s16 minLifeDistance=0,0.9.s17 nearest=0,0.2.r9 nearestWithLife=0,0.5.r10
+local 0053A4CC offset=b18
+local 0053A720 joint=0,0.8.r0 distanceX=0,0.19.s0 distanceZ=0,0.20.s1
+local 00269F0C front=b58 toTarget=b40 difference=b34 isShaking=0,0.7.r0 isFast=18,1.0.r5 isLastRun=1f,1.0.r8 targetAngle=21,0.9.r0 maxSpeed=39,1.0.s0 acceleration=39,1.1.s1 newSpeed=49,0.0.s1 reach=82,1.0.s16
+local 00269108 hitPosition=b24 part=28,0.8.r0
+local 00269010 difference=b1c toPlayer=b34 hitPosition=b28
+local 002694A4 minDistance=0,0.8.s16 distance=21,0.7.s0 candle=15,0.0.r0 nearest=0,0.2.r6
+local 00268830 difference=b24 toTarget=b30 turn=b18 targetAngle=0,0.19.r0 nextState=1c,1.0.r1
+local 002677A0 position=b30 angle=b24 id=b1c sideAngle=b20 pairNum=19,0.3.r6 step=19,0.13.r7 offset=31,0.2.r5
+local 0026A8CC waitFrames=14,1.0.r1 playerPosition=81,0.1.r6
+local 0026A284 frame=0,0.11.r0 framesLeft=15,0.0.r0 speed=10,1.0.s0 joint=30,0.11.r0
+local 002681EC hitPosition=b44 part=85,0.8.r0
+local 00269640 difference=b34 toPlayer=b40 turn=b28 playerAngle=71,0.11.r0
+local 002699E0 litCandleNum=0,0.20.r5 candle=1f,0.0.r1 pulseKind=73,0.0.r0 isHeadBare=ac,1.1.r5 isHipBare=bc,1.0.r0 sphereOffset=b28 shadowOffset=b40
+local 00269E40 isOver=a,0.16.r5
+local 00266D70 isCameraThere=0,0.14.r6
+local 002676F8 isCameraThere=0,0.14.r6
+local 00266F10 isCameraThere=13,0.9.r5
+local 0026A4D8 isCameraThere=40,0.6.r6
+local 00267AEC difference=b14 toTarget=b20 targetAngle=0,0.11.r0
+local 00266E64 difference=b24 toPlayer=b30
+local 00267404 middle=b20
+local 0039AF40 rotation=b70 matrix=b40

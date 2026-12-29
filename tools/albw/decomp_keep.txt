@@ -1,0 +1,4 @@
+# Functions that stay recompiled (decomp.py) because the port looks into them: any address in one, then why.
+# A hook inside a function, a caller that a hook knows by its return address, or one whose registers a hook reads.
+0028EDF4  # coop_share.cpp: the pickup, told from other gives by its return address
+00490BD8  # screen.cpp: the walk over the scene; its r5 is the node when it calls the world's update

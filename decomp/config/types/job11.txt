@@ -1,0 +1,462 @@
+class C_006D70D8 CameraController
+class C_006E3450 PlayerCamera
+class C_006F4AF4 PlayerCameraDelegate
+class S_0029F948 PlayerCameraZoom
+class S_002E11A0_ CameraFocus
+class S_002E12C0_ PlayerCameraOffset
+class S_001214F4 PlayerCameraInfo
+class S_001E45E0 PlayerWallInfo
+class S_00553EC4 sead::BoundBox3f
+class S_0042E7F4_ SweepQuery
+class C_006D79E4 MapRooms
+class C_006C8914 MapRoom
+class S_002E12A0 PlayerCameraLookAroundRate
+same S_0034D780 PlayerCameraInfo
+same S_0052E954 PlayerCameraInfo
+same S_005581D4 PlayerCameraOffset
+same S_0055497C PlayerCamera
+same S_0034D718 PlayerCamera
+same S_0034D74C PlayerCamera
+same S_C_006E3450_94 SceneCameraParam
+same S_00541190 TagTowerCamera
+same S_00541C38 AreaFixedCamera
+same S_00559C64 AreaFixedAngleCamera
+same S_00547D48 AreaCameraOffset
+same S_00554A2C AreaChangeScene
+same S_0034F760 ContactInfo
+same S_003516F4 ContactInfo
+same S_003517A4 sead::Vector3f
+same S_003517A4_ sead::Vector3f
+same S_00589050 sead::Vector3f
+same S_0034DC88 sead::Vector3f
+same S_00547D48_ sead::Vector3f
+same S_00547D48__ sead::Vector3f
+same S_00541C38_ sead::Vector3f
+same S_002E11A0 sead::Vector3f
+same S_00588CFC sead::Vector3f
+same S_002E12C0 sead::Vector3f
+same S_001214F4_20 PlayerWallInfo
+same S_001DBD54_28 PlayerWallInfo
+same S_004AACA0 SweepQuery
+same S_004A9178 CollisionBody
+same S_00581DF8 MapMgr
+same S_005820C8 MapMgr
+same S_00581DF8_38 MapRooms
+same S_005820C8_38 MapRooms
+same S_0053B588 MapRooms
+same S_005230E0 MapRoom
+same S_00581C5C MapRoom
+same S_001E8448 CameraStack
+same S_001E8508 CameraStack
+same S_001E85D8 CameraStack
+same S_001E8620 CameraStack
+same S_001E8A78 CameraStack
+same S_001E8B28 CameraStack
+same S_001E8C34 CameraStack
+same S_001E8C4C CameraStack
+same S_001E8C64 CameraStack
+same S_001E8C7C CameraStack
+same S_0051D530 sead::Vector3f
+same S_0048C028 sead::Vector3f
+same S_0048C028_ sead::Vector3f
+enum Camera/FissureSide u8 { cFissureSide_None = 0, cFissureSide_Near = 1, cFissureSide_Front = 2, cFissureSide_Back = 3 }
+enum Camera/FissureView u8 { cFissureView_Off = 0, cFissureView_Search = 1, cFissureView_On = 2 }
+size PlayerCameraOffset 4C
+size sead::BoundBox3f 18
+size MapRoom 50C
+file C_006E3450 Camera/PlayerCamera
+note PlayerCamera The camera of normal play. It looks at the player from a fixed slope, looks ahead where the player goes, and swings behind the wall's front while the player is a painting.
+note CameraController Base of the cameras on the camera stack: calc fills in the view, and it can turn it into a blend from the view before.
+note PlayerCameraZoom Distance, field of view and height of the looked-at point, for normal play and for the wall, with the blend between the two.
+note CameraFocus A box around the points that should be in the picture this frame; the camera moves toward its middle and backs off when the box is wide.
+note PlayerCameraOffset How far the camera looks ahead of the player, plus the offsets of the area and of the tag in the room.
+note PlayerCameraInfo What the camera needs to know about the player, collected once a frame by PlayerMgr.
+note PlayerWallInfo The wall the player is in as a painting; mScale is 1 while the player is not in a wall.
+note SceneCameraParam Camera settings of a scene; mAngleX is in degrees.
+note SweepQuery What a line or a moving sphere is checked with; the collision fills in mCorrection and calls the delegates.
+note MapRooms All rooms of the loaded map, 64 at most, and the one the player is in.
+note 0034F96C While no focus is set the loop runs once; with one it runs again if the player would leave the picture.
+note 0034CE10 Three cases: around a tower, in a wall (toward the wall's normal, halfway to the neighbor wall's) and otherwise back to 0.
+note 0034D780 Returns whether the camera jumps to its new place instead of moving there.
+note 0066FA50 Tests the line of sight from the middle and then from both sides, and raises the slope until nothing is in the way; the last steps halve the difference. As a test it only returns whether the view is free.
+note 0034E4B0 In field courses the camera shifts sideways so that the area that leads to the next room stays out of the picture.
+note 00553EC4 Returns the side the offset goes to, 0 or 1, or 2 if there is none.
+note 00589170 Returns 0 for none, 1 for one nearby, 2 for one in front and 3 for one behind.
+note 00588CFC outRate says by how much the position has to be scaled to be back within the limits.
+note 004A9F98 A move between minRate and maxRate radii long is checked in steps of the radius, so that nothing is jumped over.
+field CameraController 4 s32 mId
+field CameraController 8 s32 mAngleX
+field CameraController C s32 mAngleY
+field CameraController 10 sead::Vector3f mBlendAt
+field CameraController 1C f32 mBlendRate
+field PlayerCamera 20 bool mIsWallMode
+field PlayerCamera 21 bool mIsModeChanged
+field PlayerCamera 22 bool mIsJustStarted
+field PlayerCamera 24 f32 mAtHeight
+field PlayerCamera 28 s32 mStartAngleY
+field PlayerCamera 2C s32 mCurrentAngleX
+field PlayerCamera 30 s32 mTargetAngleX
+field PlayerCamera 34 s32 mCurrentAngleY
+field PlayerCamera 38 s32 mTargetAngleY
+field PlayerCamera 40 s32 mWallAngleOffsetY
+field PlayerCamera 44 PlayerCameraOffset mOffset
+field PlayerCamera 90 SceneCameraParam* mParam
+field PlayerCamera 94 SceneCameraParam* mWallParam
+field PlayerCamera 98 PlayerCameraZoom mZoom
+field PlayerCamera B8 CameraFocus mFocus
+field PlayerCamera DC CameraFocus mLookAroundFocus
+field PlayerCamera 104 f32 mFloorHeight
+field PlayerCamera 108 f32 mFollowRate
+field PlayerCamera 10C f32 mResumeFollowRate
+field PlayerCamera 110 s32 mAddDistanceFrames
+field PlayerCamera 114 f32 mStartAddDistance
+field PlayerCamera 118 f32 mAddDistance
+field PlayerCamera 11C f32 mCurrentAddDistance
+field PlayerCamera 120 f32 mAddDistanceDuration
+field PlayerCamera 124 s32 mStartAddAngleX
+field PlayerCamera 128 s32 mAddAngleX
+field PlayerCamera 12C s32 mCurrentAddAngleX
+field PlayerCamera 133 bool mUsesAddedDistance
+field PlayerCamera 135 bool mTurnsSlowly
+field PlayerCamera 137 bool mHasFixedPosition
+field PlayerCamera 138 bool mHasReachedFixedDistance
+field PlayerCamera 139 bool mHasFixedAngle
+field PlayerCamera 13C s32 mFixedAngleX
+field PlayerCamera 140 f32 mFixedDistance
+field PlayerCamera 144 s32 mFixedCameraId
+field PlayerCamera 148 bool mIsFixedCameraOnActor
+field PlayerCamera 14C sead::Vector3f mFixedCameraActorPosition
+field PlayerCamera 158 sead::Vector3f mFixedPosition
+field PlayerCamera 164 bool mIsEnteringWall
+field PlayerCamera 174 s32 mWallAngleX
+field PlayerCamera 180 s32 mAngleXStart
+field PlayerCamera 184 f32 mAngleXStartFrame
+field PlayerCamera 188 f32 mAngleXEndFrame
+field PlayerCamera 18C s32 mAngleXStartSpeed
+field PlayerCamera 190 s32 mAngleXSpeed
+field PlayerCamera 194 f32 mAngleXFrame
+field PlayerCamera 198 sead::Vector3f mRoomLimitOffset
+field PlayerCamera 1A4 sead::Vector3f mWallEntryPosition
+field PlayerCamera 1B0 sead::Vector3f mScreenEdgeOffset
+field PlayerCamera 1BC f32 mDistance
+field PlayerCamera 1C0 f32 mWallDistance
+field PlayerCamera 1C4 f32 mWallAtHeight
+field PlayerCamera 1C8 f32 mWallFovy
+field PlayerCamera 1CC sead::Vector3f mCollisionPush
+field PlayerCameraDelegate 4 PlayerCamera* mObject
+field PlayerCameraDelegate 8 s32 mFunction
+field PlayerCameraDelegate C s32 mAdjust
+field PlayerCamera 1D8 PlayerCameraDelegate mViewContactDelegate
+field PlayerCamera 1E8 PlayerCameraDelegate mPushFilterDelegate
+field PlayerCamera 1F8 sead::Vector3f mViewDirection
+field PlayerCamera 204 sead::Vector3f mViewLineStart
+field PlayerCamera 210 sead::Vector3f mNearestContact
+field PlayerCamera 21C f32 mNearestContactDistanceSq
+field PlayerCamera 22C bool mIsHeld
+field PlayerCamera 22D bool mIsHoldRequested
+field PlayerCamera 230 sead::Vector3f mHeldPosition
+field PlayerCamera 23C sead::Vector3f mTowerPosition
+field PlayerCamera 248 bool mHasTowerPosition
+field PlayerCamera 24C f32 mTowerDistance
+field PlayerCamera 250 bool mTurnsAroundTower
+field PlayerCamera 254 f32 mTowerRadiusRate
+field PlayerCamera 258 s32 mTowerAngle
+field PlayerCamera 25C f32 mTowerTurnRate
+field PlayerCamera 264 TagTowerCamera* mTowerCamera
+field PlayerCamera 26A u8 mEdgeSide
+field PlayerCamera 278 sead::Vector3f mEdgeAt
+field PlayerCamera 284 sead::Vector3f mEdgeNormal
+field PlayerCamera 290 sead::Vector3f mLookAroundOffset
+field PlayerCamera 29E s16 mVsGanonIndex
+field PlayerCamera 2A4 sead::Vector3f mVsGanonCenter
+field PlayerCamera 2B0 s32 mVsGanonTargetAngleY
+field PlayerCamera 2B4 s32 mVsGanonAngleY
+field PlayerCamera 2B8 bool mHasGanonPosition
+field PlayerCamera 2BC sead::Vector3f mGanonPosition
+field PlayerCamera 2C8 f32 mVsGanonAddDistance
+field PlayerCamera 2CC f32 mLookAroundLength
+field PlayerCameraZoom 0 bool mIsWallMode
+field PlayerCameraZoom 4 f32 mTargetDistance
+field PlayerCameraZoom 8 f32 mDistance
+field PlayerCameraZoom C f32 mTargetFovy
+field PlayerCameraZoom 10 f32 mFovy
+field PlayerCameraZoom 14 s32 mFrames
+field PlayerCameraZoom 18 s32 mDelay
+field PlayerCameraZoom 1C PlayerCamera* mCamera
+field CameraFocus 0 sead::Vector3f mMin
+field CameraFocus C sead::Vector3f mMax
+field CameraFocus 18 f32 mRate
+field CameraFocus 1C s32 mPriority
+field CameraFocus 20 f32 mMaxDistance
+field PlayerCameraOffset 0 sead::Vector3f mOffset
+field PlayerCameraOffset C f32 mRate
+field PlayerCameraOffset 10 u8 mPlayerKind
+field PlayerCameraOffset 18 s16 mRoom
+field PlayerCameraOffset 1C sead::Vector3f mTagOffset
+field PlayerCameraOffset 28 sead::Vector3f mCurrentTagOffset
+field PlayerCameraOffset 34 sead::Vector3f mAreaOffset
+field PlayerCameraOffset 40 sead::Vector3f mLimit
+field PlayerCameraInfo 0 u8 mKind
+field PlayerCameraInfo 4 sead::Vector3f* mPosition
+field PlayerCameraInfo 8 f32 mSpeed
+field PlayerCameraInfo C s32 mAngle
+field PlayerCameraInfo 1C u16 mFlags
+field PlayerCameraInfo 1E u16 mRoom
+field PlayerCameraInfo 28 f32 mFloorHeight
+field SceneCameraParam 0 f32 mAngleX
+field SceneCameraParam 18 f32 mDistance
+field SceneCameraParam 20 s32 mFovy
+field PlayerWallInfo 4 f32 mScale
+field PlayerWallInfo 8 sead::Vector3f mNormal
+field PlayerWallInfo 14 s32 mActorId
+field PlayerMgr 28 PlayerWallInfo* mWallInfo
+field PlayerCameraInfo 20 PlayerWallInfo* mWallInfo
+field PlayerCameraInfo 24 s32 mWallAngle
+field PlayerCameraInfo 2C bool mIsPreWallIn
+field PlayerCamera 130 bool mStopsAtFirstContact
+field PlayerCamera 131 bool mIsFirstWallCalc
+field PlayerCamera 132 bool mIsHeightFixed
+field PlayerCamera 134 bool mIsFirstCalcDone
+field PlayerCamera 136 bool mIsFixedCameraChanged
+field PlayerCamera 167 bool mFollowsEdgeAtOnce
+field PlayerCamera 178 bool mIsFirstEntryFrame
+field PlayerCamera 179 bool mIsEntryTurnPositive
+field PlayerCamera 17A bool mIsEntryTurnDone
+field PlayerCamera 17B s8 mEdgeFrames
+field PlayerCamera 17C s8 mKeepInViewFrames
+field PlayerCamera 220 bool mIsCheckingSides
+field PlayerCamera 228 s16 mUraOmoteOutFrames
+field PlayerCamera 22A FissureView mFissureView
+field PlayerCamera 22B u8 mFissureFrames
+field PlayerCamera 22E u8 mReleaseFrames
+field PlayerCamera 24A bool mIsAtFixedHeight
+field PlayerCamera 26C sead::Vector3f mEdgePosition
+field PlayerCamera 29C FissureSide mFissureSide
+field PlayerCamera 29D FissureSide mLastFissureSide
+field PlayerCamera 2A0 bool mKeepsWallView
+field PlayerCamera 2A1 bool mIsWallViewKept
+field PlayerCameraOffset 11 bool mIsJustResumed
+field PlayerCameraOffset 12 bool mLooksFar
+field PlayerCameraOffset 13 bool mIsKind5
+field PlayerCameraOffset 14 bool mFollowsAt
+field PlayerCameraOffset 15 bool mIsJustReleased
+field PlayerCameraOffset 17 u8 mTagSearchNum
+field PlayerCameraOffset 1A s16 mTagFrames
+field SceneCameraParam 24 bool mIsHeightFixed
+field SceneCameraParam 25 bool mIsAngleFixed
+field CameraMgr 10 SceneCameraParam* mSceneParam
+field CameraMgr 80 f32 mAddDistance
+field CameraMgr 84 f32 mLastAddDistance
+field CameraMgr 88 bool mIsAddDistanceChanged
+field CameraMgr 8C s32 mAddAngleX
+field CameraMgr 90 s32 mLastAddAngleX
+field CameraMgr 94 bool mIsAddAngleXChanged
+field CameraMgr 95 bool mIgnoresFixedHeight
+field CameraMgr 98 bool mIsZoomResetRequested
+field CameraMgr 99 bool mHasResumeAngleY
+field CameraMgr 9C s32 mResumeAngleY
+field CameraMgr A0 s32 mFissureIds[8]
+field CameraMgr C0 s32 mOffsetAreaIds[8]
+field TagTowerCamera 40C s16 mParamIndex
+field TagCameraOffset 40C bool mIsActive
+field TagCameraOffset 410 sead::Vector3f mOffset
+field AreaFixedCamera 410 CollisionShape* mShape
+field AreaFixedCamera 414 sead::Vector3f mCameraPosition
+field AreaFixedCamera 420 s32 mActorNum
+field AreaFixedAngleCamera 410 CollisionShape* mShape
+field AreaFixedAngleCamera 414 s32 mAngleX
+field AreaFixedAngleCamera 418 f32 mDistance
+field AreaCameraOffset 410 CollisionShape* mShape
+field AreaCameraOffset 414 sead::Vector3f mOffset
+field sead::BoundBox3f 0 sead::Vector3f mMin
+field sead::BoundBox3f C sead::Vector3f mMax
+field SweepQuery 0 sead::Vector3f* mCorrection
+field SweepQuery 4 ContactDelegate* mContactDelegate
+field SweepQuery 8 ContactDelegate* mFilterDelegate
+field SweepQuery C s32 mOwnerId
+field SweepQuery 10 s16 mRoom
+field SweepQuery 14 s32 mCodeMask
+field SweepQuery 18 HitAttr* mHitAttr
+field SweepQuery 1C sead::Vector3f* mEnd
+field SweepQuery 20 sead::Vector3f* mStart
+field SweepQuery 24 f32 mLength
+field SweepQuery 28 bool mUsesCachedPolygons
+field CollisionMgr BF4C s32 mIsCheckStopped
+field MapRoom 8 f32 mFloorHeight
+field MapRooms 15B3C s32 mRoomNum
+field MapRooms 15B40 s16 mCurrentRoom
+field MapMgr 38 MapRooms* mRooms
+field MapMgr 7ABC bool mIsCameraLimited
+field PlayerCameraLookAroundRate 0 f32 mRate
+field PlayerCameraLookAroundRate 4 f32 mMinSpeed
+field PlayerCameraLookAroundRate 8 f32 mMaxSpeed
+field CameraStack 10 s32 mNextId
+field CameraStack E28 s32 mNumMax
+field CameraStack E2C s32 mFirst
+field CameraStack E30 s32 mNum
+field CameraStack E34 CameraController* mTop
+field PlayerCameraOffset 16 bool mHadNoFocus
+field MapRooms 183C MapRoom mRooms[64]
+field PlayerCamera 165 bool mIsEdgeResetNeeded
+field PlayerCamera 166 bool mHadNoEdgeSide
+field PlayerCamera 224 s32 mUraOmoteOutAngleY
+slot CameraController 08 void end()
+slot CameraController 10 void calc(CameraView* view, PlayerCameraInfo* player)
+slot CameraController 14 void resume()
+slot CameraController 18 void hold()
+slot CameraController 1C void release()
+slot CameraController 20 void startRoomScroll(sead::Vector3f* outAt, s32* outAngleY)
+slot CameraController 24 f32 getDistance()
+slot CameraController 28 void setVsGanon(s16 index, sead::Vector3f* center, bool keepsWallView)
+slot CameraController 2C void setGanonPosition(sead::Vector3f* position)
+slot CameraController 30 void setVsGanonAddDistance(f32 distance)
+slot CameraController 34 void setTowerCamera(TagTowerCamera* towerCamera)
+slot PlayerCamera 38 bool onViewContact(ContactInfo* contact)
+slot PlayerCamera 3C bool isPushedBy(ContactInfo* contact)
+slot PlayerCameraDelegate 0 void invoke()
+func 00261574 CameraController::CameraController(s32* id)
+func 00351964 PlayerCamera::PlayerCamera(s32* id, bool usesAddedDistance)
+func 0034CC9C void PlayerCamera::reset(s32 angleY)
+func 0034CE10 void PlayerCamera::calcAngleY(PlayerCameraInfo* player, sead::Vector3f* at)
+func 0034D718 void PlayerCamera::addFocus(sead::Vector3f* position, s32 priority)
+func 0034D74C void PlayerCamera::addFocusInDistance(sead::Vector3f* position, s32 priority, f32 maxDistance)
+func 0034D780 bool PlayerCamera::startMode(CameraView* view, PlayerCameraInfo* player)
+func 0034DC88 void PlayerCamera::findFixedCamera(sead::Vector3f* playerPosition, s32 wallAngle)
+func 0034E344 void PlayerCamera::toggleWallMode()
+func 0034E4B0 void PlayerCamera::keepInsideRoomEdge(CameraView* view, PlayerCameraInfo* player)
+func 0034EE0C f32 PlayerCamera::calcCircumcircle(sead::Vector3f* outCenter, sead::Vector3f* a, sead::Vector3f* b, sead::Vector3f* c)
+func 0034EFB0 s32 PlayerCamera::calcWallAngleX()
+func 0034F5B8 void PlayerCamera::start(CameraView* view, s32 angleY, PlayerCameraInfo* player)
+func 003517A4 void PlayerCamera::applyRoomLimit(sead::Vector3f* at, sead::Vector3f* playerPosition, sead::Vector3f* base, f32 distance)
+func 00553E4C s32 PlayerCamera::getAddAngleX(bool isBlended)
+func 00554804 f32 PlayerCamera::calcWallViewAngle(bool turnsToWall, PlayerCameraInfo* player, f32 rate)
+func 005548EC f32 PlayerCamera::getAddDistance(bool isBlended)
+func 0055497C f32 PlayerCamera::getWallFovy()
+func 00554D80 f32 PlayerCamera::getWallDistance()
+func 005549BC s32 PlayerCamera::getWallAngle(PlayerCameraInfo* player)
+func 00554A2C AreaChangeScene* PlayerCamera::findAreaChange(sead::Vector3f* position, bool leadsHere)
+func 0029F948 void PlayerCameraZoom::setMode(bool isWallMode, bool isAtOnce)
+func 0029F9D0 void PlayerCameraZoom::reset()
+func 0029FA1C void PlayerCameraZoom::calc()
+func 00542330 f32 PlayerCameraZoom::getAtHeight(PlayerCameraInfo* player)
+func 00542350 f32 PlayerCameraZoom::getModeAtHeight(bool isWallMode)
+func 00554D78 f32 PlayerCameraZoom::getWallDistance()
+func 002E11A0 void CameraFocus::add(sead::Vector3f* position, s32 priority)
+func 002E11AC void CameraFocus::addInDistance(sead::Vector3f* position, s32 priority, f32 maxDistance)
+func 002E12C0 bool CameraFocus::keepPlayerInView(sead::Vector3f* outOffset, sead::Vector3f* at, sead::Vector3f* position, f32 height, PlayerCameraOffset* offset)
+func 002E1424 bool CameraFocus::lookAround(sead::Vector3f* at)
+func 002E1588 void CameraFocus::clear()
+func 002E15CC void CameraFocus::apply(sead::Vector3f* at, f32* distance, bool isRateUpdated, bool isCleared, bool isLookAround)
+func 003704C8 PlayerCameraOffset::PlayerCameraOffset()
+func 0036FA1C void PlayerCameraOffset::reset(bool isJustReleased)
+func 0036FA58 void PlayerCameraOffset::calc(PlayerCameraInfo* player, sead::Vector3f* at, bool hasNoFocus)
+func 0036F590 void PlayerCameraOffset::applyLimit()
+func 0036F6C8 void PlayerCameraOffset::stopAtWalls(sead::Vector3f* at, sead::Vector3f* playerPosition)
+func 0036F874 bool PlayerCameraOffset::keepPlayerInView(sead::Vector3f* at, sead::Vector3f* position, f32 height)
+func 005581D4 void PlayerCameraOffset::get(sead::Vector3f* outOffset, bool isLimited, u8* limitFlags)
+func 005582E8 sead::Vector3f* PlayerCameraOffset::getTagOffset()
+func 00558370 F2 PlayerCameraOffset::getViewLimit(f32* outSpeedFactor)
+func 002E0458 static f32 PlayerCameraOffset::getAreaOffsetSpeed()
+func 0012159C void MainCamera::startShortBlend()
+func 0012217C void MainCamera::requestSceneParam(bool isWallMode)
+func 00541190 s32 TagTowerCamera::getParam()
+func 00541C38 bool AreaFixedCamera::getCamera(sead::Vector3f* outPosition, bool* outIsOnActor, sead::Vector3f* outActorPosition, sead::Vector3f* playerPosition, s32 wallAngle)
+func 00559C64 bool AreaFixedAngleCamera::getCamera(s32* outAngleX, f32* outDistance, sead::Vector3f* playerPosition, s32 wallAngle)
+func 0054729C s32 TagCameraOffset::getRoom()
+func 00547D48 bool AreaCameraOffset::getOffset(sead::Vector3f* outOffset, sead::Vector3f* position)
+func 00588CFC bool CameraMgr::isInViewFrom(sead::Vector2f* outRate, sead::Vector3f* at, sead::Vector3f* position, f32 limitX, f32 limitY, f32 speedFactor, sead::Vector3f* target, sead::Vector3f* velocity)
+func 00588EEC bool CameraMgr::isInScreen(sead::Vector3f* position, f32 limit)
+func 00588F08 sead::Vector3f* CameraMgr::getAt()
+func 00588F14 sead::Vector3f* CameraMgr::getPosition()
+func 00588F20 s32 CameraMgr::getOutsideFlags(sead::Vector3f* position, f32 limit)
+func 00588F28 s32 CameraMgr::getOutsideFlagsXY(sead::Vector3f* position, f32 limitX, f32 limitY)
+func 00589050 bool CameraMgr::getAreaOffset(sead::Vector3f* outOffset, sead::Vector3f* position)
+func 00589170 s32 CameraMgr::findFissure(sead::Vector3f* position, s32 angle, s32* wallAngle, f32 maxDistanceSq, bool isReversed)
+func 004A9F98 bool CollisionMgr::checkSphereInSteps(SphereSweepQuery* query, s32 layerMask, f32 minRate, f32 maxRate)
+func 0052E440 sead::Vector3f* PlayerMgr::getWallPosition()
+func 0031E300 void PlayerMgr::lockStick()
+func 0053F400 s32 PlayerMgr::getStateAngle()
+func 00553EC4 s32 PlayerCamera::calcEdgeOffset(sead::Vector3f* outOffset, sead::BoundBox3f* area, sead::Vector3f* position, sead::Vector3f* sideDirection, sead::Vector3f* direction, CollisionShape* plane, s32 side)
+func 004AACA0 void CollisionMgr::cachePolygonsNear(SphereSweepQuery* query, s32 layerMask, s32 a3)
+func 004AA9FC void CollisionMgr::cachePolygons(SweepQuery* queries, s32 queryNum, void* sphere, s32 layerMask, s32 a5)
+func 0053B588 s32 MapRooms::getRoomAt(sead::Vector3f* position)
+func 00581C5C MapRoom* MapMgr::getCurrentMapRoom()
+func 00581DAC bool MapMgr::isCameraLimitSmooth()
+func 00581DF8 bool MapMgr::limitCamera(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition)
+func 005820C8 bool MapMgr::limitLookAround(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition, sead::Vector3f* baseCameraPosition)
+func 005230BC bool MapRoom::limitCamera(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition)
+func 005230E0 bool MapRoom::limitLookAround(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition, sead::Vector3f* baseCameraPosition)
+func 00581F68 f32 MapMgr::getFloorHeight()
+func 0052E94C void PlayerMgr::getCameraInfo(PlayerCameraInfo* outInfo)
+func 00556A90 s32 PlayerMgr::getGroundActorId()
+func 005569A4 void PlayerMgr::getMove(sead::Vector3f* outMove)
+func 0051D0B0 void lerpAngle(s32* out, s32 from, s32 to, f32 rate)
+func 004D7FBC void calcViewPosition(sead::Vector3f* outPosition, sead::Vector3f* at, s32 angleX, s32 angleY, f32 distance)
+func 004ED868 bool isInField()
+func 002E12A0 PlayerCameraLookAroundRate::PlayerCameraLookAroundRate()
+func 001E81A8 void CameraStack::start(CameraView* view, s32 angleY, PlayerCameraInfo* player)
+func 001E8440 void MainCamera::addFocus(sead::Vector3f* position, s32 priority)
+func 001E8448 void CameraStack::addFocus(sead::Vector3f* position, s32 priority)
+func 001E8500 void MainCamera::addFocusInDistance(sead::Vector3f* position, s32 priority, f32 maxDistance)
+func 001E8508 void CameraStack::addFocusInDistance(sead::Vector3f* position, s32 priority, f32 maxDistance)
+func 001E85D0 void MainCamera::hold()
+func 001E85D8 void CameraStack::hold()
+func 001E8618 void MainCamera::release()
+func 001E8620 void CameraStack::release()
+func 001E8A70 void MainCamera::toggleWallMode()
+func 001E8A78 void CameraStack::toggleWallMode()
+func 001E8C2C void MainCamera::setVsGanon(s16 index, sead::Vector3f* center, bool keepsWallView)
+func 001E8C34 void CameraStack::setVsGanon(s16 index, sead::Vector3f* center, bool keepsWallView)
+func 001E8C44 void MainCamera::startRoomScroll(sead::Vector3f* outAt, s32* outAngleY)
+func 001E8C4C void CameraStack::startRoomScroll(sead::Vector3f* outAt, s32* outAngleY)
+func 001E8C5C void MainCamera::setVsGanonAddDistance(f32 distance)
+func 001E8C64 void CameraStack::setVsGanonAddDistance(f32 distance)
+func 001E8C74 void MainCamera::setGanonPosition(sead::Vector3f* position)
+func 001E8C7C void CameraStack::setGanonPosition(sead::Vector3f* position)
+func 001E8BDC void MainCamera::setTowerCamera(TagTowerCamera* towerCamera)
+func 004ED474 void CameraMgr::setTowerCamera(TagTowerCamera* towerCamera)
+func 004ED4D4 void CameraMgr::setVsGanon(s16 index, sead::Vector3f* center, bool keepsWallView)
+func 004ED4DC void CameraMgr::addOffsetArea(s32 actorId)
+func 004ED550 bool CameraMgr::removeOffsetArea(s32 actorId)
+func 004ED534 void CameraMgr::setAddAngleX(s32 angleX)
+func 004ED600 void CameraMgr::setAddDistance(f32 distance)
+func 004ED5E4 void CameraMgr::ignoreFixedHeight()
+func 004ED620 void CameraMgr::addFissure(s32 actorId)
+func 004ED680 bool CameraMgr::removeFissure(s32 actorId)
+func 004ED678 void CameraMgr::setVsGanonAddDistance(f32 distance)
+func 004ED714 void CameraMgr::setGanonPosition(sead::Vector3f* position)
+func 0057D2C4 void sead::DirectProjection::project(sead::Vector3f* outPosition, sead::Vector3f* position)
+func 0051E5D8 sead::DirectProjection* WorldRenderer::getMainProjection()
+func 004D8490 bool limitLength(sead::Vector3f* vector, f32 maxLength)
+func 00589A64 bool CollisionBody::hasModel()
+var 00709D30 CollisionBody* sCheckedBody
+var 007089E4 s32 sModeCutAngle
+var 007089E8 f32 sAtHeightRate
+var 007089EC s32 sMaxWallStartAngle
+var 007089F0 s32 sMaxWallAngleX
+var 007089F4 s32 sMaxFieldWallAngleX
+var 007089F8 s32 sWallAngleXStep
+var 007089FC s32 sWallAngleXSpeed
+var 00708A00 s32 sFissureAngleX
+var 00708924 f32 sOffsetStartRate
+var 00708928 f32 sOffsetRate
+var 0070892C f32 sWallOffsetRate
+var 00708930 f32 sOffsetRateChange
+var 00710CD0 f32 sFollowParams[27]
+var 00730690 sead::Vector3f sNoTagOffset
+var 00725994 sead::Vector2f sVector2Ones
+var 0072599C sead::Vector2f sVector2Zero
+local 0034F96C prevAddDistance=e,0.0.s6 prevAddAngleX=e,0.12.s5 wasHeightFixed=58d,0.0.s4 isHeightFixed=31,0.0.r1 isWall=78,0.3.F0 newFissureSide=a0,0.8.r0 wallFissureSide=8e,0.13.r0 prevFissureSide=78,0.1.r9 wasFixedCameraOnActor=e9,0.3.k-196 prevFovy=f1,0.1.s19 floorStep=112,0.1.s4 newFloorHeight=121,0.0.s2 usesWallAngleX=154,0.5.r9 prevTargetAngleX=154,0.1.r10 angleXDiff=1ea,0.4.r0 endFrame=1ea,0.20.s0 hasNoFocus=236,0.7.r9 isFollowing=28e,0.1.r9 moveLengthSq=28e,0.11.s16 groundActorId=2b6,0.3.r1 outsideFlags=2e0,0.6.r10 moveAngle=2e9,0.4.r9 rateStep=31c,0.2.s0 newFollowRate=323,0.0.s0 targetAt=b154 distance=b158 isFirstPass=4b1,1.1.k-96 towerParam=35d,0.1.r9 towerRadius=35d,0.15.s0 towerRotation=bc0 fixedHeightDistance=406,0.9.s0 blend=427,0.3.s5 newTowerDistance=46e,0.0.s2 firstTowerDistance=451,0.1.s2 isPlayerInView=4a3,0.12.r0 lookAroundMove=564,0.13.s1 lookAroundRate=58d,0.13.s3 followKind=531,1.0.r0 followParams=533,0.2.r9 rate=533,0.8.s16 prevAtX=555,0.1.s18 prevAtY=555,0.4.s20 prevAtZ=555,0.4.s21 isLimited=663,0.9.r0 towerViewParam=61b,0.1.r9 viewLength=61b,0.12.s0 playerFromCenter=bf8 ganonFromCenter=bec fromCenter=be0 playerAngle=68f,0.14.r9 angleDiff=68f,0.18.r0 absAngleDiff=68f,0.24.r1 maxAngle=68f,0.29.r0 addAngle=6ae,1.0.r0 newFovy=6e1,0.0.r0
+local 0034CE10 towerParam=17e,0.3.r6 playerSpeed=1a2,0.15.s1 speedRate=1a2,0.16.s0 turn=1d0,0.6.F0 turnBefore=1ef,0.0.r0 angleToTarget=200,0.6.r0 angleToOpposite=220,0.7.r0 isUraOmoteOut=1d,0.4.r0 playerAngle=2e,0.4.r8 neighborWall=7f,1.0.r0 sideAngle=68,1.0.r0 wallAngle=89,0.3.r7 angleToWall=a7,0.4.r8 normalAngle=bc,0.7.r0 offsetFactor=c4,1.0.s0 targetOffset=c6,0.8.r7 turnRate=ec,1.0.s18
+local 0034D780 wallPosition=11,1.0.r7 viewAngle=76,0.12.r0 savedAngleX=b6,0.2.s19 savedAngleY=b6,0.2.s20 atX=b6,0.8.s21 atY=d1,0.8.G0 atZ=b6,0.10.s22 isFree=b6,0.23.F0 mirroredAngle=d1,0.5.r0 isMirroredFree=e8,0.17.r0 isCut=122,0.3.r0
+local 0034E4B0 isField=2,0.3.r0 areaBox=18,0.28.r0 wallAngle=18,0.25.r8 edgeAngle=3e,1.0.r6 angleToEdge=40,0.2.r0 halfFovy=4f,0.37.r0 halfAngleX=4f,0.59.r6 prevSide=4f,0.128.F0 side=d8,0.9.r0 offsetLength=129,0.6.s1 rate=165,0.0.s0
+local 0066FA50 startAngleX=0,0.25.k-224 fixedRate=0,0.29.s17 isField=0,0.31.r0 maxAngleX=15,1.0.r8 fissureView=17,0.4.k-216 paramAngleX=1d,0.5.r0 bestAngleX=50,0.4.k-356 bestDistance=50,0.21.s30 isFirstSide=50,0.59.k-212 sideDistance=229,0.14.s7 cacheRadius=21b,0.6.s16 lastAngleY=160,0.10.k-352 bisectCount=f4,0.9.k-308 contactOffset=f4,0.6.s26 checkedDistance=293,0.0.s17 isHit=2b9,0.3.r0 hitRate=2ce,0.0.s24 freeDistance=2e1,0.0.s0 isFree=4af,0.0.r0 push=b250 lineStart=b174 lineEnd=bec minDistance=390,1.0.s3 distanceRate=38b,1.0.s16 newDistance=3b9,0.2.s0 fixedDistance=9f,0.12.s3 isPushed=440,0.15.r0 sideRate=10c,0.4.s27
+local 0036FA58 maxLength=e0,0.11.s16 hadNoFocus=48,0.0.r6 hasAreaOffset=48,0.7.r0 isKind5=99,1.0.r1 lengthLimit=161,0.0.s1 stepLength=17b,0.17.s20 cosine=18f,0.19.s0 farLength=10b,1.0.s20 length=114,0.3.s22 areaOffsetSpeed=225,0.7.s16 areaOffsetLength=225,0.18.s3 tagFrame=275,0.2.r0 tagAngle=275,0.13.r0
+local 002E15CC targetRate=12,1.0.s2 rateFactor=16,0.1.s0 rateStep=1e,0.2.s0 newRate=2f,0.0.s0 length=85,0.10.s17 moveLength=94,1.0.s1 overLength=a5,0.2.s0 addDistance=b6,0.0.s0
+local 00589170 angleToFissure=ae,1.0.r0 angleDiff=f5,0.4.r0 fissure=17,0.4.r5 distanceX=73,0.2.s1 distanceZ=53,0.0.s0
+local 00588CFC usedLimitY=0,0.4.s16 camera=b98 screenX=3c,0.6.s0 screenY=22,0.0.s0 screenY2=49,0.1.s3 rateX=57,0.0.s2 rateY=64,0.0.s0
+local 003517A4 offset=b64 position=b4c isSmooth=18,1.0.r7 lookAround=b58 basePosition=b34
+local 00554A2C nearestDistance=0,0.6.s16 nearestArea=0,0.7.k-64 area=19,0.1.r7 distance=a3,0.0.s0 areaLoad=4e,0.6.r4 hasLocation=6c,0.6.r0 isHere=7f,1.0.r0 areaBox=88,0.4.r0 isAlongX=95,1.0.r0 location=b4c
+local 004A9F98 roomBodies=2a,0.7.r0 isHit=0,0.17.r10 isStepHit=120,1.0.r9 length=34,0.12.s0 stepLength=93,1.0.s17 movedLength=c3,0.0.s16 layer=de,0.21.r11
+same S_005230BC MapRoom
+same S_00276664 MapRooms

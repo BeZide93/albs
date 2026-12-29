@@ -1,0 +1,612 @@
+class 006EFCB0 nn::fnd::ExpHeapAllocator
+class S_003D3658 nn::fnd::DateTime
+class S_003D3690_ nn::fnd::TimeSpan
+class S_003D4978 nn::hid::AnalogStickClamper
+class S_003D3800 nn::hid::PadReader
+class 006F43E4 sead::Controller
+class 006F53C4 sead::CtrController
+class S_003E0C30_ nn::snd::MixParam
+class S_0058FAEC nn::snd::BiquadFilterCoefs
+class S_003E161C_ nn::snd::LowPassFilterCoefs
+class S_003E1068 nn::snd::DspVoiceStatus
+class S_003DCDC4 nn::snd::OutputCapture
+class S_003DFDD8_ nn::snd::AuxBusData
+class S_003E180C nn::srv::NotificationHandlerList
+class 006F5AD0 sead::AudioFxDspDelay
+class 006F5AF8 sead::AudioFxDspReverb
+class 006F5A30 sead::AudioFxSoftwareDelay
+class 006F5A58 sead::AudioFxSoftwareReverb
+class S_003DD4A4 nn::os::Tick
+class S_00716180 nn::fnd::IntrusiveLinkedListNode
+same S_003D35F8 S_003D3658
+same S_003D3690 S_003D3658
+same S_00564398 S_003D3658
+same S_003D374C nn::hid::HidDevices
+same S_003D49C4 S_003D4978
+same S_003D566C S_003D3800
+same S_0048F6C4 sead::Vector2f
+same S_0057E178 C_006F5360
+same S_0057E178_ C_006F50AC
+same S_00564538 nn::fnd::TimeSpan
+same S_003DF50C nn::snd::WaveBuffer
+same S_003E1084_30 nn::snd::WaveBuffer
+same S_003E0B28_30 nn::snd::WaveBuffer
+same S_003DF50C_8 nn::snd::AdpcmContext
+same S_003DE900 S_003E0C30_
+same S_003E1634 S_0058FAEC
+same S_003E0C9C nn::snd::VoiceImpl
+same S_003E0D84 nn::snd::VoiceImpl
+same S_003E125C nn::snd::VoiceImpl
+same S_003E1210 nn::snd::VoiceImpl
+same S_003E161C nn::snd::VoiceImpl
+same S_003E1084 nn::snd::VoiceImpl
+same S_003E14A8 nn::snd::VoiceImpl
+same S_003E1778 nn::snd::VoiceImpl
+same S_003E178C nn::snd::VoiceImpl
+same S_003E11D0 nn::snd::Voice
+same S_003E14A0 nn::snd::Voice
+same S_003DE504 nn::snd::Voice
+same S_003E180C_0 S_00716180
+same S_003DB6FC nn::snd::FxDelay
+same S_003DB7C4 nn::snd::FxDelayParam
+same S_003DBC50 nn::snd::FxReverb
+same S_003DBD18 nn::snd::FxReverbParam
+same S_003DD060 nn::os::Tick
+enum Library/SndWaveBufferStatus u8 { cSndWaveBufferStatus_Free = 0, cSndWaveBufferStatus_Wait = 1, cSndWaveBufferStatus_Play = 2, cSndWaveBufferStatus_Done = 3, cSndWaveBufferStatus_Cancel = 4 }
+struct nn::snd::DspWaveBuffer 14
+struct nn::snd::DspVoiceConfig C0
+struct nn::snd::DspConfig C4
+struct nn::snd::DspStatus 20
+struct nn::snd::DspDebugInfo 260
+struct nn::snd::DspSavedStatus 1080
+struct nn::snd::DspBusMix 10
+struct nn::snd::AuxEffects 8
+size nn::snd::WaveBuffer 18
+size nn::snd::MixParam 30
+size nn::snd::BiquadFilterCoefs A
+size nn::snd::LowPassFilterCoefs 4
+size nn::snd::VoiceImpl 7C
+size nn::snd::SoftwareDelay 58
+size nn::snd::SoftwareReverb 108
+file F_003D25A4 Library/ConfigRegion
+file F_003D2FAC Library/DspSession
+file C_006EFCB0 Library/ExpHeapAllocator
+file F_003D3258 Library/DateTime
+file F_003DB398 Library/SystemClock
+file C_006F53C4 Input/CtrController
+file F_003DA0A0 Library/RegexNfaStateCopier
+file F_003DBC34 Library/SndWaveBuffer
+file F_003DB6DC Library/SndVoiceAlloc
+file F_003DC9D0 Library/SndMasterSettings
+file F_003DCB3C Library/SndMasterSettingsAuxCallback
+file F_003DCB78 Library/SndMasterSettingsClearAuxCallback
+file F_003DCBA8 Library/SndMasterSettingsAuxReturnVolume
+file F_003DCC18 Library/SndMasterSettingsDroppedFrames
+file F_003DCC78 Library/SndMasterSettingsAuxEffects
+file F_003DD060 Library/SndSoundThreadTick
+file F_003DDB58 Library/SndFxManagerFinalize
+file F_003DDE0C Library/SndDspMasterSettingsMasterVolume
+file F_003DDE84 Library/SndDspMasterSettings
+file F_003DE088 Library/SndDspMasterSettingsAuxEnabled
+file F_003DE10C Library/SndDspMasterSettingsDestructor
+file F_003DE188 Library/SndAuxReturnVolume
+file F_003DE294 Library/SndSleepCallbacks
+file F_003DE2E0 Library/SndDspInterface
+file F_003DF4BC Library/SndDspInterfaceVoice
+file F_003DB7C4 Library/SndFxDelay
+file F_003DB9EC Library/SndFxDelayParam
+file F_003DBD18 Library/SndFxReverb
+file F_003DBF3C Library/SndVoiceManager
+file F_003DFF78 Library/SndSoftwareDelay
+file F_003E01C4 Library/SndSoftwareReverb
+file F_003E0828 Library/SndSoftwareReverbParam
+file F_003E0AF0 Library/SndVoiceImpl
+file C_006F5AD0 Sound/AudioFxDspDelay
+file C_006F5AF8 Sound/AudioFxDspReverb
+file C_006F5A30 Sound/AudioFxSoftwareDelay
+file C_006F5A58 Sound/AudioFxSoftwareReverb
+file C_006EFD80 Library/SndSoftwareReverbConstructor
+note 003D25A4 The console's region: 0 Japan, 1 America, 2 Europe and so on.
+note nn::fnd::ExpHeapAllocator Lets the library's parts take their memory from an ExpHeap without knowing what it is.
+note 003D30B8 Joins the block with the free blocks right before and behind it.
+note 003D3258 Takes the heap out of the list of the heap that it lies in, or of the list of all heaps.
+note nn::fnd::DateTime A point in time, in milliseconds since January 1, 2000.
+note nn::fnd::TimeSpan How much time lies between two points.
+note 003D32CC Days since January 1, 2000. The years begin in March, so that the leap day is the last one.
+note 003D33C4 The other way around: what date it is so many days after January 1, 2000.
+note 003DB398 The console's clock, from the page of memory that the system shares with all programs; it reads again if the system wrote to the page in the meantime.
+note nn::hid::AnalogStickClamper Cuts the dead zone and the edge off what the Circle Pad says. The mode decides on the shape: 0 circle, 1 cross, 2 the smallest dead zone.
+note 003D49C4 From raw to -1 to 1. Beyond the threshold, the stick has to stay or go on for a while before the value gets there (mScale).
+note sead::CtrController The console's own buttons, Circle Pad and touch screen as a sead controller.
+note nn::snd::MixParam How loud a voice is on each of the four channels (front left, front right, rear left, rear right) of the three buses.
+note nn::snd::VoiceImpl.mFormat Bits 0-1: channels, 2-3: sample format, 4: front bypass, 6: surround preprocessed.
+note nn::snd::VoiceImpl.mDirtyFlags What has to be sent: 1 mix, 2 rate, 4 filters in use, 8 low-pass, 10 biquad, 20 interpolation, 8000 sync count.
+note nn::snd::VoiceImpl.mRate How many samples of the wave go by per sample of the output (32728 Hz).
+note nn::snd::VoiceImpl.mSyncCount Goes up with every stop, so that what the DSP says about the sound before is not taken for the new one's.
+note nn::snd::VoiceManager.mSubtractsOverrun When a frame took the DSP too long, the next one gets less time for the voices.
+note nn::snd::DspWaveBuffer A waiting piece of a wave, as the DSP reads it. The DSP has 16-bit words: 32-bit integers have their halves the other way around.
+note nn::snd::DspVoiceConfig What the program tells the DSP about a voice. The DSP only looks at what mDirtyFlags names.
+note nn::snd::DspVoiceConfig.mBufferFlags 1: has an ADPCM context, 2: loops.
+note nn::snd::DspVoiceConfig.mBiquadCoefs A2, A1, B2, B1, B0.
+note nn::snd::DspVoiceStatus What the DSP says about a voice. The low byte of mFlags is whether it plays, the high byte whether it went on to another buffer.
+note nn::snd::DspConfig What the program tells the DSP about the whole output. The DSP only looks at what mDirtyFlags names.
+note nn::snd::OutputCapture Records what comes out of the speakers into a ring buffer.
+note nn::snd::DspInterface.mCallsAuxCallbacks The auxiliary buses' callbacks run right before the parameters go to the DSP and not on a thread of their own.
+note nn::snd::DspInterface.mSavedStatus What lay in the DSP's memory from mStatuses on when the console went to sleep.
+note nn::snd::AuxBusData The 160 samples of a frame for each of an auxiliary bus's four channels.
+note 003DCAB0 Runs the bus's software delay, or its reverb, over the samples.
+note 003DCA30 How much of the DSP's time the final mix takes, by the output mode and the way of clipping.
+note 003DC2F0 10000 for each delay that is on, 40000 for each reverb.
+note 003DC364 The DSP has one delay (kind 0) and one reverb (kind 1) for each bus. Returns whether it was free.
+note 003DC67C From the most important voice on: starts those that the DSP still has the time for and takes the others away from their owners.
+note 003DE2E0 Called when the console goes to sleep: from now on the sound thread waits for sSndWakeUpEvent.
+note 003DE294 Called instead of the waking up when the program is about to end.
+note 003E0DCC Sends what has changed, and estimates how much of the DSP's time the voice takes.
+note 003E125C Gives the DSP the next waves: the first one to play, up to four more to wait.
+note 003E1084 Everything in front of the wave that the DSP is at now has been played.
+note 003E1544 All waves that are waiting count as played.
+note 003E1600 The wave has the surround effect already and must not get it again.
+note 003E14A8 Adds a piece of a wave to the end of what the voice plays.
+note 003DEA2C Takes over what the DSP wrote for the frame it just finished.
+note 003DF6CC Only while the DSP is still at this wave: its length and whether it loops may change.
+note 003DFAC8 Refuses waves that do not lie entirely in the memory that the DSP can read.
+note 003DF02C Asks the DSP where its shared memory lies and points everything there.
+note 003DB770 The DSP may go on using the work buffer for two more frames after the effect was turned off.
+note 003DBCC4 The DSP may go on using the work buffer for two more frames after the effect was turned off.
+note nn::snd::SoftwareDelay An echo that the CPU works out, a frame of 160 samples at a time.
+note nn::snd::SoftwareDelay.mFeedbackCoef 128 is all of it, as with the other coefficients.
+note nn::snd::SoftwareDelay.mMaxDelayTime What the work buffer was laid out for: setParam refuses longer ones from then on.
+note 003E0500 Works out the lengths of the lines and the gains from mParam, and starts with silence.
+note 003E01C4 Lays out the lines in the work buffer: one half of it for each of the two channels.
+note nn::snd::SoftwareReverb An echoing room that the CPU works out: early reflections, two comb filters side by side, an all-pass filter and a damping filter.
+note nn::snd::SoundThread.mTick How long the last frame took, without the waiting for the DSP.
+note 003DF9E0 Returns false after the time given, a 64-bit number of nanoseconds; the first argument only fills the register in front of it.
+note nn::snd::DspMasterSettings.mMasterVolumeScale Multiplied with mMasterVolume; nothing sets it to anything but 1.
+note 003E0C9C The voice's own volume goes into the three buses' volumes here.
+note 003DC3A8 With all 24 voices taken, the least important one is taken away from its owner, if it is less important than the new one.
+note 003E16D4 Stopping also counts all waves that are waiting as played.
+note nn::snd::DspInterface.mCompressorTables Where the DSP has the table for the soft clipping; nothing here writes it.
+field C_006EFCB0 4 nn::fnd::ExpHeap* mHeap
+field C_006EFCB0 8 u8 mGroupId
+field C_006EFCB0 9 u8 mAllocMode
+field C_006EFCB0 A bool mUsesMarginOfAlignment
+field S_003D3658 0 s64 mMilliSeconds
+field S_003D3690_ 0 s64 mNanoSeconds
+field S_003D3800 C nn::hid::AnalogStickClamper mStickClamper
+field S_003D4978 0 s16 mMinOfCircle
+field S_003D4978 2 s16 mMinOfCross
+field S_003D4978 4 s16 mMinOfMinimum
+field S_003D4978 6 s16 mMaxOfCircle
+field S_003D4978 8 s16 mMaxOfCross
+field S_003D4978 A s16 mMaxOfMinimum
+field S_003D4978 C u8 mClampMode
+field S_003D4978 E s16 mThreshold
+field S_003D4978 10 f32 mScale
+field S_003D4978 14 f32 mLength
+field S_003D4978 18 f32 mLengthSpeed
+field S_003D4978 1C f32 mRawLength
+field S_003D4978 20 f32 mRawLengthSpeed
+field sead::ControllerBase C u32 mPointerFlag
+field sead::ControllerBase E8 f32 mLeftStickCrossThresholdHold
+field sead::ControllerBase EC f32 mRightStickCrossThresholdHold
+field sead::ControllerBase F0 f32 mLeftStickCrossThresholdRelease
+field sead::ControllerBase F4 f32 mRightStickCrossThresholdRelease
+field sead::ControllerBase FC s32 mLeftStickCrossStartBit
+field sead::ControllerBase 100 s32 mRightStickCrossStartBit
+field sead::ControllerBase 104 s32 mTouchKeyBit
+field sead::ControllerBase 108 s32 mIdleFrame
+field sead::ControllerBase 110 sead::Vector2f mPointer
+field sead::ControllerBase 118 sead::Vector2f mLeftStick
+field sead::ControllerBase 120 sead::Vector2f mRightStick
+field sead::ControllerBase 128 f32 mLeftAnalogTrigger
+field sead::ControllerBase 12C f32 mRightAnalogTrigger
+field sead::Controller 134 u8 mId
+field sead::Controller 138 sead::ControllerMgr* mMgr
+field sead::Controller 4 sead::ControllerBase mBase
+field nn::snd::WaveBuffer 11 SndWaveBufferStatus mStatus
+field nn::snd::MixParam 0 f32 mMainBus[4]
+field nn::snd::MixParam 10 f32 mAuxBusA[4]
+field nn::snd::MixParam 20 f32 mAuxBusB[4]
+field nn::snd::BiquadFilterCoefs 0 s16 mB0
+field nn::snd::BiquadFilterCoefs 2 s16 mB1
+field nn::snd::BiquadFilterCoefs 4 s16 mB2
+field nn::snd::BiquadFilterCoefs 6 s16 mA1
+field nn::snd::BiquadFilterCoefs 8 s16 mA2
+field nn::snd::LowPassFilterCoefs 0 s16 mB0
+field nn::snd::LowPassFilterCoefs 2 s16 mA1
+field nn::snd::VoiceImpl 0 s32 mId
+field nn::snd::VoiceImpl 4 s16 mSyncCount
+field nn::snd::VoiceImpl 6 u16 mNextBufferId
+field nn::snd::VoiceImpl 8 s32 mPlayPosition
+field nn::snd::VoiceImpl C bool mIsPlaying
+field nn::snd::VoiceImpl D SndVoiceState mState
+field nn::snd::VoiceImpl E u8 mInterpolationType
+field nn::snd::VoiceImpl F u8 mFilterFlags
+field nn::snd::VoiceImpl 10 nn::snd::LowPassFilterCoefs mLowPassCoefs
+field nn::snd::VoiceImpl 14 nn::snd::BiquadFilterCoefs mBiquadCoefs
+field nn::snd::VoiceImpl 1E u16 mFormat
+field nn::snd::VoiceImpl 20 s32 mSampleRate
+field nn::snd::VoiceImpl 24 f32 mPitch
+field nn::snd::VoiceImpl 28 f32 mRate
+field nn::snd::VoiceImpl 2C s32 mDspCycles
+field nn::snd::VoiceImpl 30 nn::snd::WaveBuffer* mFirstBuffer
+field nn::snd::VoiceImpl 34 s16 mQueuedNum
+field nn::snd::VoiceImpl 36 s16 mQueueIndex
+field nn::snd::VoiceImpl 38 nn::snd::MixParam mMix
+field nn::snd::VoiceImpl 68 f32 mVolume
+field nn::snd::VoiceImpl 6C u16 mDirtyFlags
+field nn::snd::VoiceImpl 6E bool mUsesAdpcmContext
+field nn::snd::VoiceImpl 6F bool mIsBufferCanceled
+field nn::snd::VoiceImpl 70 nn::os::CriticalSection mLock
+field nn::snd::Voice 7 u8 mFilterFlags
+field nn::snd::Voice 8 nn::snd::LowPassFilterCoefs mLowPassCoefs
+field nn::snd::Voice C nn::snd::BiquadFilterCoefs mBiquadCoefs
+field nn::snd::Voice 34 nn::snd::MixParam mMix
+field nn::snd::VoiceManager 1C nn::snd::Voice mVoiceObjects[24]
+field nn::snd::VoiceManager A3C nn::snd::VoiceImpl mVoiceImpls[24]
+field nn::snd::VoiceManager E bool mSubtractsOverrun
+field nn::snd::DspWaveBuffer 0 s32 mAddress
+field nn::snd::DspWaveBuffer 4 s32 mSampleNum
+field nn::snd::DspWaveBuffer 8 nn::snd::AdpcmContext mAdpcmContext
+field nn::snd::DspWaveBuffer E bool mHasAdpcmContext
+field nn::snd::DspWaveBuffer F bool mIsLoop
+field nn::snd::DspWaveBuffer 10 u16 mId
+field nn::snd::DspVoiceConfig 0 u32 mDirtyFlags
+field nn::snd::DspVoiceConfig 4 nn::snd::DspBusMix mMix[3]
+field nn::snd::DspVoiceConfig 34 f32 mRate
+field nn::snd::DspVoiceConfig 38 u8 mInterpolationType
+field nn::snd::DspVoiceConfig 39 u8 mPolyphaseFilter
+field nn::snd::DspVoiceConfig 3A u16 mFilterFlags
+field nn::snd::DspVoiceConfig 3C u16 mLowPassCoefs[2]
+field nn::snd::DspVoiceConfig 40 u16 mBiquadCoefs[5]
+field nn::snd::DspVoiceConfig 4A u16 mQueueDirtyFlags
+field nn::snd::DspVoiceConfig 4C nn::snd::DspWaveBuffer mQueue[4]
+field nn::snd::DspVoiceConfig A0 u8 mIsPlaying
+field nn::snd::DspVoiceConfig A2 u16 mSyncCount
+field nn::snd::DspVoiceConfig A4 s32 mPlayPosition
+field nn::snd::DspVoiceConfig AC s32 mAddress
+field nn::snd::DspVoiceConfig B0 s32 mSampleNum
+field nn::snd::DspVoiceConfig B4 u16 mFormat
+field nn::snd::DspVoiceConfig B6 nn::snd::AdpcmContext mAdpcmContext
+field nn::snd::DspVoiceConfig BC u16 mBufferFlags
+field nn::snd::DspVoiceConfig BE u16 mBufferId
+field nn::snd::DspVoiceStatus 0 u16 mFlags
+field nn::snd::DspVoiceStatus 2 s16 mSyncCount
+field nn::snd::DspVoiceStatus 4 s32 mPlayPosition
+field nn::snd::DspVoiceStatus 8 u16 mCurrentBufferId
+field nn::snd::DspVoiceStatus A u16 mLastBufferId
+field nn::snd::DspConfig 0 u32 mDirtyFlags
+field nn::snd::DspConfig 4 f32 mMasterVolume
+field nn::snd::DspConfig 8 f32 mAuxReturnVolumes[2]
+field nn::snd::DspConfig 10 u16 mOutputBufferNum
+field nn::snd::DspConfig 16 u16 mOutputMode
+field nn::snd::DspConfig 18 u16 mClippingMode
+field nn::snd::DspConfig 1A u16 mIsHeadphoneConnected
+field nn::snd::DspConfig 1C u16 mSurroundDepth
+field nn::snd::DspConfig 1E u16 mSpeakerPosition
+field nn::snd::DspConfig 22 u16 mRearRatio
+field nn::snd::DspConfig 24 u16 mIsAuxFrontBypass[2]
+field nn::snd::DspConfig 28 u16 mIsAuxEnabled[2]
+field nn::snd::DspConfig 2C nn::snd::FxDelayConfig mDelays[2]
+field nn::snd::DspConfig 54 nn::snd::FxReverbConfig mReverbs[2]
+field nn::snd::DspConfig BC u16 mSyncMode
+field nn::snd::DspConfig C0 u32 mDirtyFlags2
+field nn::snd::DspStatus 2 u16 mDroppedFrameNum
+field nn::snd::DspDebugInfo 0 s32 mFrameCycles
+field nn::snd::DspDebugInfo 8 s32 mDspCycles
+field nn::snd::OutputCapture 0 s32 mBuffer
+field nn::snd::OutputCapture 4 s32 mCapacity
+field nn::snd::OutputCapture C s32 mPosition
+field nn::snd::OutputCapture 10 bool mIsCapturing
+field nn::snd::DspInterface 14 nn::snd::OutputCapture* mOutputCapture
+field nn::snd::DspInterface 18 nn::snd::DspSavedStatus mSavedStatus
+field nn::snd::DspInterface 10A0 nn::snd::DspConfig* mConfigs[2]
+field nn::snd::DspInterface 10A8 nn::snd::DspStatus* mStatuses[2]
+field nn::snd::DspInterface 10B0 nn::snd::DspVoiceConfig* mVoiceConfigs[2][24]
+field nn::snd::DspInterface 1170 nn::snd::DspVoiceStatus* mVoiceStatuses[2][24]
+field nn::snd::DspInterface 1230 s16* mAdpcmCoefs[2][24]
+field nn::snd::DspInterface 1310 nn::snd::DspDebugInfo* mDebugInfos[2]
+field nn::snd::DspInterface 1324 nn::snd::DspDebugInfo mDebugInfo
+field nn::snd::DspInterface 15AC bool mCallsAuxCallbacks
+field nn::snd::WaveBuffer 0 s32 mData
+field nn::snd::DspBusMix 0 f32 mFrontLeft
+field nn::snd::DspBusMix 4 f32 mFrontRight
+field nn::snd::DspBusMix 8 f32 mRearLeft
+field nn::snd::DspBusMix C f32 mRearRight
+field nn::snd::DspInterface 12F0 s32* mMixBuffers[4]
+field nn::snd::AuxBusData 0 s32* mFrontLeft
+field nn::snd::AuxBusData 4 s32* mFrontRight
+field nn::snd::AuxBusData 8 s32* mRearLeft
+field nn::snd::AuxBusData C s32* mRearRight
+field nn::snd::AuxEffects 0 nn::snd::SoftwareDelay* mDelay
+field nn::snd::AuxEffects 4 nn::snd::SoftwareReverb* mReverb
+field nn::snd::MasterSettings 34 nn::snd::AuxEffects mAuxEffects[2]
+field nn::snd::MasterSettings 8 f32 mMasterVolumeScale
+field nn::snd::DspMasterSettings 8 f32 mMasterVolumeScale
+field nn::snd::DspMasterSettings 3 u8 mSyncMode
+field nn::srv::NotificationHandlerList 0 S_00716180* mFirst
+field nn::snd::FxDelay 10 nn::snd::FxDelayParam* mParam
+field nn::snd::FxReverb 10 nn::snd::FxReverbParam* mParam
+field sead::AudioFxDspDelay 4 nn::snd::FxDelay* mEffect
+field sead::AudioFxDspDelay 8 nn::snd::FxDelayParam* mParam
+field sead::AudioFxDspReverb 4 nn::snd::FxReverb* mEffect
+field sead::AudioFxDspReverb 8 nn::snd::FxReverbParam* mParam
+field sead::AudioFxSoftwareDelay 4 nn::snd::SoftwareDelay* mEffect
+field sead::AudioFxSoftwareDelay 8 nn::snd::DelayParam* mParam
+field sead::AudioFxSoftwareReverb 4 nn::snd::SoftwareReverb* mEffect
+field sead::AudioFxSoftwareReverb 8 nn::snd::ReverbParam* mParam
+field nn::snd::SoftwareDelay 4 nn::snd::DelayParam mParam
+field nn::snd::SoftwareDelay 14 s32 mWorkBuffer
+field nn::snd::SoftwareDelay 18 s32 mWorkBufferSize
+field nn::snd::SoftwareDelay 1C s32* mLines[4]
+field nn::snd::SoftwareDelay 2C s32 mFilterStates[4]
+field nn::snd::SoftwareDelay 3C s32 mDelayFrames
+field nn::snd::SoftwareDelay 40 s32 mCurrentFrame
+field nn::snd::SoftwareDelay 44 s32 mFeedbackCoef
+field nn::snd::SoftwareDelay 48 s32 mInputCoef
+field nn::snd::SoftwareDelay 4C s32 mDampingCoef
+field nn::snd::SoftwareDelay 50 s32 mMaxDelayTime
+field nn::snd::SoftwareDelay 54 bool mIsMaxSurround
+field nn::snd::SoftwareDelay 55 u8 mChannelNum
+field nn::snd::SoftwareDelay 56 bool mIsInitialized
+field nn::snd::ReverbFilterSize 0 s32 mCombLengths[2]
+field nn::snd::ReverbFilterSize 8 s32 mAllPassLength
+field nn::snd::FxReverbFilterSize 0 s32 mCombLengths[2]
+field nn::snd::FxReverbFilterSize 8 s32 mAllPassLength
+field nn::snd::SoftwareReverb 4 nn::snd::ReverbParam mParam
+field nn::snd::SoftwareReverb 28 s32 mWorkBuffer
+field nn::snd::SoftwareReverb 2C s32 mWorkBufferSize
+field nn::snd::SoftwareReverb 30 nn::snd::ReverbFilterSize mFilterSize
+field nn::snd::SoftwareReverb 3C s32* mEarlyLines[4]
+field nn::snd::SoftwareReverb 4C s32* mPreDelayLines[4]
+field nn::snd::SoftwareReverb 5C s32* mCombLines[4][2]
+field nn::snd::SoftwareReverb 7C s32* mAllPassLines[4]
+field nn::snd::SoftwareReverb 9C s32 mEarlyLength
+field nn::snd::SoftwareReverb A0 s32 mEarlyPosition
+field nn::snd::SoftwareReverb A4 s32 mPreDelayLength
+field nn::snd::SoftwareReverb A8 s32 mPreDelayPosition
+field nn::snd::SoftwareReverb AC s32 mCombLengths[2]
+field nn::snd::SoftwareReverb B4 s32 mCombPositions[2]
+field nn::snd::SoftwareReverb BC s32 mCombGains[2]
+field nn::snd::SoftwareReverb C4 s32 mAllPassLength
+field nn::snd::SoftwareReverb C8 s32 mAllPassPosition
+field nn::snd::SoftwareReverb CC s32 mAllPassGain
+field nn::snd::SoftwareReverb D0 s32 mFilterStates[4]
+field nn::snd::SoftwareReverb E0 s32 mEarlyGain
+field nn::snd::SoftwareReverb E4 s32 mFusedGain
+field nn::snd::SoftwareReverb E8 s32 mInputCoef
+field nn::snd::SoftwareReverb EC s32 mDampingCoef
+field nn::snd::SoftwareReverb F0 s32 mMaxEarlyReflectionTime
+field nn::snd::SoftwareReverb F4 s32 mMaxPreDelayTime
+field nn::snd::SoftwareReverb F8 nn::snd::ReverbFilterSize mMaxFilterSize
+field nn::snd::SoftwareReverb 104 bool mIsInitialized
+field nn::os::Tick 0 s64 mTick
+field nn::snd::SoundThread 0 nn::os::Tick mTick
+field nn::snd::DspInterface 1308 s32 mCompressorTables[2]
+slot C_006EFCB0 0 void* allocate(s32 size, s32 alignment)
+slot C_006EFCB0 4 void free(void* memory)
+slot sead::Controller 18 void calcImpl()
+slot sead::Controller 1C bool isIdle()
+slot sead::Controller 14 bool isConnected()
+slot sead::AudioFxDspDelay 08 void setParam(nn::snd::FxDelayParam* param)
+slot sead::AudioFxDspDelay 0C s32 getWorkBufferSize()
+slot sead::AudioFxDspDelay 10 bool assignWorkBuffer(s32 buffer, s32 size)
+slot sead::AudioFxDspDelay 14 void releaseWorkBuffer()
+slot sead::AudioFxDspDelay 18 nn::snd::FxDelay* getEffect()
+slot sead::AudioFxDspDelay 1C nn::snd::FxDelayParam* getParam()
+slot sead::AudioFxDspReverb 08 void setParam(nn::snd::FxReverbParam* param)
+slot sead::AudioFxDspReverb 0C s32 getWorkBufferSize()
+slot sead::AudioFxDspReverb 10 bool assignWorkBuffer(s32 buffer, s32 size)
+slot sead::AudioFxDspReverb 14 void releaseWorkBuffer()
+slot sead::AudioFxDspReverb 18 nn::snd::FxReverb* getEffect()
+slot sead::AudioFxDspReverb 1C nn::snd::FxReverbParam* getParam()
+slot sead::AudioFxSoftwareDelay 08 void setParam(nn::snd::DelayParam* param)
+slot sead::AudioFxSoftwareDelay 0C s32 getWorkBufferSize()
+slot sead::AudioFxSoftwareDelay 10 bool assignWorkBuffer(s32 buffer, s32 size)
+slot sead::AudioFxSoftwareDelay 14 void releaseWorkBuffer()
+slot sead::AudioFxSoftwareDelay 18 nn::snd::SoftwareDelay* getEffect()
+slot sead::AudioFxSoftwareDelay 1C nn::snd::DelayParam* getParam()
+slot sead::AudioFxSoftwareReverb 08 void setParam(nn::snd::ReverbParam* param)
+slot sead::AudioFxSoftwareReverb 0C s32 getWorkBufferSize()
+slot sead::AudioFxSoftwareReverb 10 bool assignWorkBuffer(s32 buffer, s32 size)
+slot sead::AudioFxSoftwareReverb 14 void releaseWorkBuffer()
+slot sead::AudioFxSoftwareReverb 18 nn::snd::SoftwareReverb* getEffect()
+slot sead::AudioFxSoftwareReverb 1C nn::snd::ReverbParam* getParam()
+func 003D25A4 s32 nn::cfg::getRegion()
+func 003D2FAC void nn::dsp::finalize()
+func 003D2FF8 s32 nn::dsp::recvData(u16 index, u16* data)
+func 003D306C void nn::fnd::ExpHeap::free(void* memory)
+func 003D30B8 void nn::fnd::freeToExpHeap(nn::fnd::ExpHeapHead* heap, void* memory)
+func 003D31F4 void nn::fnd::List::remove(void* item)
+func 003D3254 void nn::fnd::destroyExpHeap(nn::fnd::ExpHeapHead* heap)
+func 003D3258 void nn::fnd::ExpHeapHead::finalize()
+func 003D32CC static s32 nn::fnd::DateTime::dateToDays(s32 year, s32 month, s32 day)
+func 003D33C4 static void nn::fnd::DateTime::daysToDate(s32* outYear, s32* outMonth, s32* outDay, s32 days)
+func 003D35F8 static void nn::fnd::DateTime::getNow(nn::fnd::DateTime* out)
+func 003D3658 static void nn::fnd::DateTime::fromParameters(nn::fnd::DateTime* out, s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second, s32 milliSecond)
+func 003D3690 void nn::fnd::DateTime::add(nn::fnd::TimeSpan* span)
+func 003DB398 s64 nn::fnd::getMilliSecondsSince1900()
+func 003D374C nn::hid::HidDevices* nn::hid::HidDevices::destruct()
+func 003D49C4 void nn::hid::AnalogStickClamper::normalizeStickWithScale(f32* outX, f32* outY, s16 x, s16 y)
+func 003D566C void nn::hid::PadReader::normalizeStickWithScale(f32* outX, f32* outY, s16 x, s16 y)
+func 0048D77C sead::CtrController::CtrController(sead::ControllerMgr* mgr)
+func 0048F6C4 void sead::ControllerBase::setPointerWithBound(bool isOn, bool isTouchKeyHold, const sead::Vector2f& position)
+func 0057E178 C_006F50AC* sead::ControllerMgr::getControlDevice(s32 id)
+func 003DBC34 nn::snd::WaveBuffer::WaveBuffer()
+func 003DCDC4 void nn::snd::OutputCapture::append(s32 samples, s32 sampleNum)
+func 003DDBD0 void nn::snd::DspMasterSettings::callAuxCallback(s32 bus, s32* samples)
+func 003DCB3C void nn::snd::MasterSettings::callAuxCallback(s32 bus, s32* samples)
+func 003DCAB0 void nn::snd::MasterSettings::processAuxEffect(s32 bus, s32* samples)
+func 003DFDD8 void nn::snd::SoftwareDelay::process(nn::snd::AuxBusData* samples)
+func 003E02D0 void nn::snd::SoftwareReverb::process(nn::snd::AuxBusData* samples)
+func 003DCA30 s32 nn::snd::MasterSettings::getRequiredDspCycles()
+func 003DCC18 void nn::snd::MasterSettings::updateDroppedFrameCount()
+func 003DCDC0 nn::snd::MasterSettings::~MasterSettings()
+func 003DC2F0 s32 nn::snd::FxManager::getRequiredDspCycles()
+func 003DC364 bool nn::snd::FxManager::acquire(s32 kind, s32 bus)
+func 003DC384 bool nn::snd::FxManager::release(s32 kind, s32 bus)
+func 003DC398 s32 nn::snd::getDspCycles()
+func 003DC614 void nn::snd::VoiceManager::sendParameter()
+func 003DC648 void nn::snd::VoiceManager::resendParameter()
+func 003DC67C void nn::snd::VoiceManager::distributeCycles(s32 cycleLimit, s32 frameCycles)
+func 003DC7F4 void nn::snd::VoiceManager::sendWaveBuffers()
+func 003E1068 void nn::snd::VoiceManager::updateStatus(s32 index, nn::snd::DspVoiceStatus* status)
+func 003DDB58 void nn::snd::FxManager::finalize()
+func 003DDE84 void nn::snd::DspMasterSettings::resendParameter()
+func 003DE10C nn::snd::DspMasterSettings::~DspMasterSettings()
+func 003DE294 void nn::snd::orderToWaitForFinalize()
+func 003DE2E0 void nn::snd::sleep()
+func 003DFCC8 void nn::snd::wakeUp()
+func 003DE328 void nn::snd::Voice::initialize()
+func 003DE504 nn::snd::Voice::Voice(s32 id)
+func 003E11D0 void nn::snd::Voice::setAdpcmCoefs(s16* coefs)
+func 003E14A0 void nn::snd::Voice::appendWaveBuffer(nn::snd::WaveBuffer* buffer)
+func 003E1600 void nn::snd::Voice::setSurroundPreprocessed(bool isPreprocessed)
+func 003E178C nn::snd::VoiceImpl::VoiceImpl(s32 id)
+func 003E0B28 void nn::snd::VoiceImpl::initialize()
+func 003E0C5C void nn::snd::VoiceImpl::setMix(nn::snd::MixParam* mix)
+func 003E0C9C void nn::snd::VoiceImpl::sendMix()
+func 003E0D84 void nn::snd::VoiceImpl::sendSyncCount()
+func 003E0DC0 void nn::snd::VoiceImpl::resendParameter()
+func 003E0DCC void nn::snd::VoiceImpl::sendParameter()
+func 003E1084 void nn::snd::VoiceImpl::updateStatus(nn::snd::DspVoiceStatus* status)
+func 003E11D8 void nn::snd::VoiceImpl::setAdpcmCoefs(s16* coefs)
+func 003E1210 void nn::snd::VoiceImpl::setFilterFlags(u8 flags)
+func 003E125C void nn::snd::VoiceImpl::sendWaveBuffers()
+func 003E14A8 void nn::snd::VoiceImpl::appendWaveBuffer(nn::snd::WaveBuffer* buffer)
+func 003E1544 void nn::snd::VoiceImpl::clearWaveBuffers()
+func 003E15EC void nn::snd::VoiceImpl::sendWaveBuffersIfPlaying()
+func 003E1608 void nn::snd::VoiceImpl::setSurroundPreprocessed(bool isPreprocessed)
+func 003E161C void nn::snd::VoiceImpl::setLowPassCoefs(nn::snd::LowPassFilterCoefs* coefs)
+func 003E1684 void nn::snd::VoiceImpl::start()
+func 003E1700 void nn::snd::VoiceImpl::setState(SndVoiceState state)
+func 003E1778 void nn::snd::VoiceImpl::setVolume(f32 volume)
+func 003E145C void nn::snd::Voice::setChannelNum(s32 num)
+func 003E147C void nn::snd::Voice::setSampleFormat(s32 format)
+func 003E15B0 void nn::snd::Voice::setFrontBypass(bool isBypassed)
+func 003E15CC void nn::snd::Voice::setInterpolationType(u8 type)
+func 003E0B00 void nn::snd::setAuxDelay(s32 bus, nn::snd::SoftwareDelay* delay)
+func 003E0B14 void nn::snd::setAuxReverb(s32 bus, nn::snd::SoftwareReverb* reverb)
+func 003E180C void nn::srv::NotificationHandlerList::clear()
+func 003DE900 bool nn::snd::DspInterface::setVoiceMix(s32 voice, nn::snd::MixParam* mix)
+func 003DE9C4 bool nn::snd::DspInterface::setVoiceInterpolation(s32 voice, u8 type, u8 polyphaseFilter)
+func 003DEA2C void nn::snd::DspInterface::updateStatus()
+func 003DEB34 bool nn::snd::DspInterface::setVoiceRate(s32 voice, f32 rate)
+func 003DEE3C void nn::snd::DspInterface::stopVoice(s32 voice)
+func 003DF02C void nn::snd::DspInterface::setUpSharedMemory(bool isWakeUp)
+func 003DF2D8 void nn::snd::DspInterface::startVoice(s32 voice)
+func 003DF32C bool nn::snd::DspInterface::setVoiceSyncCount(s32 voice, s32 count)
+func 003DF384 s32 nn::snd::DspInterface::getDroppedFrameNum()
+func 003DF3BC bool nn::snd::DspInterface::setVoiceAdpcmCoefs(s32 voice, s16* coefs)
+func 003DF4BC bool nn::snd::DspInterface::clearVoiceQueue(s32 voice)
+func 003DF50C bool nn::snd::DspInterface::queueVoiceBuffer(s32 voice, nn::snd::WaveBuffer* buffer, s32 slot)
+func 003DF674 bool nn::snd::DspInterface::setVoiceFilterFlags(s32 voice, u16 flags)
+func 003DF6CC bool nn::snd::DspInterface::updateVoiceBuffer(s32 voice, nn::snd::WaveBuffer* buffer)
+func 003DF844 bool nn::snd::DspInterface::setSurroundSpeakerPosition(u16 position)
+func 003DF89C void nn::snd::DspInterface::resetVoice(s32 voice)
+func 003DF8EC void nn::snd::DspInterface::finalize(bool isSleep)
+func 003DFAC8 bool nn::snd::DspInterface::setVoiceBuffer(s32 voice, nn::snd::WaveBuffer* buffer, u16 format)
+func 003DFC88 nn::snd::DspInterface::~DspInterface()
+func 003DB6FC bool nn::snd::FxDelay::assignWorkBuffer(s32 buffer, s32 size)
+func 003DB770 bool nn::snd::FxDelay::isInUse()
+func 003DB7C4 s32 nn::snd::FxDelayParam::getWorkBufferSize()
+func 003DBC50 bool nn::snd::FxReverb::assignWorkBuffer(s32 buffer, s32 size)
+func 003DBCC4 bool nn::snd::FxReverb::isInUse()
+func 003DBD18 s32 nn::snd::FxReverbParam::getWorkBufferSize()
+func 003E099C nn::snd::SoftwareReverb::SoftwareReverb()
+func 003DF770 bool nn::snd::DspInterface::setVoiceLowPass(s32 voice, u16 b0, u16 a1)
+func 003DF7D0 bool nn::snd::DspInterface::setVoiceBiquad(s32 voice, s32 b0, u16 b1, u16 b2, u16 a1, u16 a2)
+func 003DFED0 bool nn::snd::SoftwareDelay::assignWorkBuffer(s32 buffer, s32 size)
+func 003DFEF0 void nn::snd::SoftwareDelay::releaseWorkBuffer()
+func 003DFF04 s32 nn::snd::SoftwareDelay::getWorkBufferSize()
+func 003E01C4 void nn::snd::SoftwareReverb::reset()
+func 003E0500 void nn::snd::SoftwareReverb::updateCoefs()
+func 003E06FC bool nn::snd::SoftwareReverb::assignWorkBuffer(s32 buffer, s32 size)
+func 003E071C void nn::snd::SoftwareReverb::releaseWorkBuffer()
+func 003E0730 s32 nn::snd::SoftwareReverb::getWorkBufferSize()
+func 003DD060 nn::os::Tick nn::snd::getSoundThreadTick()
+func 003DD07C nn::os::Tick nn::snd::SoundThread::getTick()
+func 003DF9E0 bool nn::snd::DspInterface::waitForSync(s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 003DE544 s32 nn::snd::DspInterface::initialize(bool isWakeUp)
+func 0058FAEC void nn::snd::BiquadFilterCoefs::clear()
+var 007158FC s32 sDspServiceHandle
+var 007A882C nn::fnd::List sRootHeaps
+var 00714978 nn::fnd::DateTime sDateTime1900
+var 006BE028 s32 sSndCyclesPerRate[6]
+var 006BE040 s32 sSndInterpolationCycles[6]
+var 006BE058 s32 sSndFilterCycles[8]
+var 00716150 nn::snd::FxReverbFilterSize sDefaultFxReverbFilterSize
+var 007A0694 nn::snd::ReverbFilterSize sDefaultReverbFilterSize
+local 003D25A4 region=b8
+local 003D2FAC closeResult=5,0.4.r0
+local 003D30B8 blockEnd=0,0.6.r4 block=0,0.7.r2 prevUsed=0,0.8.r0 nextUsed=0,0.8.r1 freeBlock=10,0.0.r1 prevFree=10,0.1.r0 nextFree=44,1.0.r1 blockSize=39,0.0.r12
+local 003D31F4 prevItem=0,0.3.r12 nextItem=0,0.4.r1
+local 003D3258 rootHeap=0,0.1.r4 parentHeap=12,0.2.r0
+local 003D32CC yearsSince2000=0,0.3.r0 monthsSinceMarch=4,1.0.r3 yearCorrection=12,0.4.r1 centuries=1b,0.7.r3
+local 003D33C4 cyclesOf400Years=0,0.4.r4 dayOf400Years=0,0.6.r12 centuries=d,0.9.r5 dayOfCentury=d,0.18.r12 cyclesOf4Years=d,0.22.r6 dayOf4Years=d,0.24.r12 yearOf4Years=d,0.28.r7 dayOfYear=2e,0.3.r8 monthsSinceMarch=2e,0.9.r3 year=2e,0.22.r12 day=2e,0.26.r4 month=4b,1.0.r3
+local 003D3588 days=0,0.8.r9
+local 003D35F8 timeSince1900=b20 dateTime=b18
+local 003D3658 dateTime=b18
+local 003D49C4 directionX=0,0.0.s2 directionY=24,1.0.s4 curSpeed=1d,0.2.s3 curLength=1d,0.4.s3 maxLength=51,1.0.s6 length=7a,0.2.s5 lengthRate=87,0.0.s1 stickX=87,0.1.s2 stickY=87,0.2.s1 squaredLength=87,0.4.s4
+local 0048D4B4 touchPosition=b18
+local 003DB398 tickLow=49,0.0.r0 tickHigh=49,0.0.r1 updateCount=49,0.1.r3 dateTimeInfo=49,0.4.r10 updateTickLow=49,0.5.r12 updateTickHigh=49,0.9.r10 baseTimeLow=49,0.5.r7 baseTimeHigh=49,0.5.r8 ticksPerSecond=49,0.6.r2 start2000=b30
+local 003DA0FC copiedState=12,0.1.r7 transition=7e,0.0.r6 stateMapNode=35,0.0.r4 targetState=b3c newTransition=66,0.4.r4 newTransition2=40,0.4.r10
+local 003DB6FC isAssigned=13,0.0.r1
+local 003DBC50 isAssigned=13,0.0.r1
+local 003DB7C4 delayFrames=0,0.6.r1 bufferFrames=b,0.0.r0
+local 003DB804 config=b20 isSent=17,0.8.r0
+local 003DB894 config=b28 isSent=d,0.7.r0
+local 003DB9EC config=b20 delayFrames=1b,0.6.r0 channelNum=24,1.0.r2
+local 003DBD18 earlyFrames=0,0.8.r2 preDelayFrames=c,0.1.r1
+local 003DBDE4 config=b48 isSent=d,0.7.r0
+local 003DBD8C isAcquired=e,0.3.r0
+local 003DBF3C config=b68 earlyFrames=2f,0.12.r10 preDelayFrames=3f,0.3.r9 fusedTime=45,0.5.s0 preDelayOffset=89,0.3.r1 combOffset=9d,0.7.r1 combOffset2=a7,0.7.r1 allPassOffset=a7,0.16.r1 dampingCoef=6b,0.22.s0 inputCoef=87,1.0.s1
+local 003DC2F0 cycles=0,0.0.r2 bus=0,0.1.r1
+local 003DC364 isAcquired=3,1.2.r0 isBusUsed=0,0.0.r0
+local 003DC3A8 index=24,0.5.r0 voice=24,0.1.r4 leastImportant=e,0.0.r1 other=3a,0.1.r0
+local 003DC538 other=1a,0.0.r1
+local 003DC67C cyclesLeft=0,0.1.r7 voice=a,0.3.r4
+local 003DCA30 cycles=0,0.2.r0
+local 003DCAB0 busData=b28
+local 003DCDC4 position=0,0.9.r0 capacity=0,0.10.F1
+local 003DCEAC threadPriority=0,0.2.r10 threadResult=12,0.20.r0
+local 003DE458 cosTerm=2,0.9.s0 pole=2,0.13.s0
+local 003DE544 interruptHandle=b28 semaphoreHandle=b20 interruptResult=11,1.0.r0 registerResult=1c,0.3.r0 semaphoreResult=2b,0.2.r0
+local 003DE900 isLoaded=0,0.3.r0 side=7,0.3.r0 config=7,0.8.r12
+local 003DE9C4 isLoaded=0,0.4.r0 side=8,0.3.r0 config=8,0.8.r0
+local 003DEB34 isLoaded=0,0.3.r0 side=8,0.2.r0 config=8,0.7.r0
+local 003DEE3C isLoaded=0,0.2.r0 side=6,0.2.r0 config=6,0.7.r1
+local 003DEA2C frameCounter=9,0.6.r0 voice=12,0.1.r6
+local 003DF02C targets=bc0 mixBuffers=b78 pipeWords=b6c dspAddresses=b60 voiceStatuses=b40 adpcmCoefs=b38 voiceConfigs=b30 readSize=b28 voice=70,0.10.r0 waitResult=13,0.12.r0 clearResult=24,0.1.r0 signalResult=93,0.11.r0 side=a2,0.2.r0
+local 003DF2D8 side=6,0.2.r0 config=6,0.7.r1
+local 003DF32C isLoaded=0,0.3.r0 side=7,0.2.r0 config=7,0.7.r0
+local 003DF3BC isLoaded=0,0.3.r0 side=7,0.4.r1 config=7,0.13.r6
+local 003DF430 config=6,0.4.r0
+local 003DF4BC isLoaded=0,0.2.r0 side=6,0.2.r0 config=6,0.7.r0
+local 003DF50C isLoaded=0,0.4.r0 dataEnd=d,0.1.r12 side=d,0.3.r0 format=d,0.10.r0 queueEntry=38,0.4.r4 config=d,0.8.r6
+local 003DF674 isLoaded=0,0.3.r0 side=7,0.2.r0 config=7,0.7.r0
+local 003DF6CC isLoaded=0,0.3.r0 side=7,0.4.r0 config=7,0.15.r0
+local 003DF770 isLoaded=0,0.4.r0 side=8,0.2.r0 config=8,0.7.r0
+local 003DF7D0 isLoaded=0,0.5.r0 side=a,0.2.r0 config=a,0.7.r1
+local 003DF844 isDone=0,0.2.r0 config=a,0.4.r0
+local 003DF89C isLoaded=0,0.2.r0 side=6,0.2.r0 config=6,0.7.r0
+local 003DF8EC message=b20 interruptResult=2c,0.0.r0 semaphoreResult=2e,0.5.r0
+local 003DF9E0 waitResult=0,0.9.r0 isSignaled=10,1.0.r4 clearResult=10,1.2.r0
+local 003DFA68 waitResult=0,0.7.r0 clearResult=b,0.1.r0
+local 003DFAC8 formatBits=b24 isLoaded=0,0.4.r0 dataEnd=d,0.1.r3 formatValue=d,0.2.r12 side=31,0.4.r3 bufferFlags=5c,1.1.r1 config=31,0.9.r5
+local 003DFCC8 isHeadphoneConnected=6,0.4.r1
+local 003DFD30 isReset=27,0.0.r0 linesStart=6,0.8.r3
+local 003DFDD8 channels=b38 channel=3,0.0.r6 sample=15,0.1.r2 line=15,0.4.r3 filterState=15,0.5.r1 delayed=1b,0.0.r12 input=1b,0.2.r14 feedback=21,0.3.r5 nextFrame=33,0.2.r1
+local 003DFED0 isAssigned=1,1.3.r0
+local 003DFF04 lineFrames=0,0.2.r0
+local 003E01C4 earlyFrames=14,0.2.r0 earlySize=14,0.5.r0 buffer=14,0.12.r12 preDelayFrames=23,0.5.r1 preDelaySize=23,0.7.r1
+local 003E02D0 channels=b48 filterState=f,0.19.r1 sample=f,0.20.r6 earlyLine=f,0.21.r2 preDelayLine=f,0.23.r3 allPassLine=f,0.10.r5 combLine=f,0.24.r12 combLine2=f,0.14.r4 input=27,0.0.r8 delayed=27,0.1.r11 comb=27,0.5.r9 comb2=34,0.3.r9 allPass=3e,0.6.r10 early=51,0.3.r11
+local 003E0500 earlyFrames=14,0.2.r0 preDelayFrames=24,0.2.r0 inputCoef=68,0.7.r0 dampingCoef=68,0.6.r1 comb=0,0.5.r5
+local 003E06FC isAssigned=1,1.3.r0
+local 003E0730 earlyFrames=c,0.2.r1 preDelayFrames=1b,0.2.r1
+local 003E0C9C mix=b48
+local 003E0DCC hasNewCost=0,0.2.r5 type=42,0.1.r2 polyphaseFilter=42,0.2.r3 busNum=8a,0.0.r0
+local 003E1084 finishedBuffers=b30 finishedNum=16,0.4.r1 buffersLeft=27,0.3.r9 isLast=2f,0.0.r3 buffer=e,0.5.r2 isPlaying=4c,0.1.r0
+local 003E125C format=b28 buffer=1d,0.1.r0 canceledBuffer=27,0.1.r1 nextBuffer=39,0.1.r5 sentNum=39,0.2.r6 nextIndex=49,0.8.r0
+local 003E14A8 lastBuffer=16,0.0.r0
+local 003E1544 buffer=0,0.4.r0 finishedBuffer=9,0.0.r2

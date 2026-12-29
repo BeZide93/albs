@@ -1,0 +1,411 @@
+class 006F2124 GetWindow
+class 006F1148 GetWindowBronze
+class 006F1204 GetWindowGold
+class 006F12C0 GetWindowSilver
+class 006F2244 KMap
+class 006F28B8 KMapLight
+class 006F22A8 KMapDark
+class 006F23C8 MessageWindowKenja
+class 006F2484 WarpButton
+class 006F291C MessageWindowYousei
+class 006F2EB4 ItemSlideTutorial
+class 006F2FD4 MessageWindowShadowLink
+class 006F3090 MessageWindowSystem
+class 006F314C PlayRecord
+class 006F32C0 ItemSelectText
+class 006F3368 MessageWindowMedium
+class 006F3A64 ItemSelectFrame
+class S_00460FE8 KMapArea
+parent S_0012F4D4__ nw::lyt::TextBox
+same S_00462C50 Wipe
+same S_C_006F25B4_B0 LayoutAnim
+same S_C_006F3594_CC LayoutAnim
+same S_C_006F3668_88 LayoutAnim
+same S_00583678 nw::font::Font
+enum Message/KenjaKind s32 { cKenjaKind_Inpa = 0, cKenjaKind_Maple = 1, cKenjaKind_PriestGirl = 2, cKenjaKind_WoodGirl = 3, cKenjaKind_SahasGirl = 4, cKenjaKind_ZoraQueen = 5, cKenjaKind_Mountaineer = 6, cKenjaKind_ShopManRental = 7 }
+enum Message/SaveIconState u8 { cSaveIconState_None = 0, cSaveIconState_In = 1, cSaveIconState_Loop = 2, cSaveIconState_LoopEnd = 3, cSaveIconState_Out = 4 }
+size KMapArea 18
+file C_006F2124 Message/GetWindow
+file F_0045FE0C Hud/ItemShortCutUp
+file F_00460FE8 Menu/KMapArea
+file C_006F2244 Menu/KMap
+file F_00461310 Menu/KMapDark
+file C_006F23C8 Message/MessageWindowKenja
+file F_00461640 Menu/WarpButtonKeyOn
+file C_006F2484 Menu/WarpButton
+file F_0046175C Menu/WarpButtonCancel
+file F_004618B0 Menu/WarpButtonSelected
+file C_006F24C8 Layout/Wipe
+file C_006F2570 Menu/CollectIcon
+file C_006F25B4 Menu/SRCMainSystemBase
+file C_006F265C Menu/DungeonMapIcon
+file C_006F26A0 Menu/MapSwitchButton
+file F_0046A140 Menu/MapSwitchButtonPop
+file F_0046A2D4 Menu/MapSwitchButtonPush
+file F_0046A7AC Menu/GameOverButtonText
+file C_006F26E4 Menu/GameOverButton
+file F_0046AA40 Menu/GameOverBtnIn
+file F_0046ADCC Menu/GameOverExecute
+file F_0046B55C Menu/GameOverStates
+file C_006F278C Minigame/StadiumBottom
+file F_0046E814 Menu/KMapLight
+file C_006F291C Message/MessageWindowYousei
+file C_006F2C0C Menu/MapArrowButton
+file C_006F2D18 Layout/DemoAButton
+file F_00471760 Menu/PinMenuWindowSetPin
+file C_006F2D7C Menu/PinMenuWindow
+file C_006F2E50 Menu/ItemSelectBalloon
+file F_00472E60 Menu/ItemSlideTutorialClose
+file C_006F2EB4 Menu/ItemSlideTutorial
+file C_006F2FD4 Message/MessageWindowShadowLink
+file C_006F3090 Message/MessageWindowSystem
+file C_006F314C Layout/PlayRecord
+file F_00473964 Layout/PlayRecordStates
+file C_006F31B0 Hud/FloorNumber
+file C_006F3214 Menu/MapMarker
+file F_00474818 Menu/FileSelectBtnKeyOn
+file F_00474898 Menu/FileSelectBtnCancel
+file F_00474908 Menu/FileSelectBtnSelected
+file F_00474A7C Menu/FileSelectBtnStates
+file F_00474D58 Menu/FileSelectBtnDelete
+file C_006F32C0 Menu/ItemSelectText
+file C_006F3304 Menu/KeyBoardGuide
+file C_006F3368 Message/MessageWindowMedium
+file C_006F3424 Menu/DungeonMapFloorButton
+file F_00475FD8 Menu/DungeonMapFloorButtonCheckOn
+file F_004761F8 Menu/DungeonMapFloorButtonCheck
+file F_00476BA0 Menu/MainSystemBaseCancelSelection
+file F_00477554 Menu/ItemMenuDropXY
+file F_0047A84C Menu/ItemMenuGuideToSlider
+file C_006F3594 Menu/SRCStart
+file C_006F35F8 Menu/MapKinStaButton
+file C_006F3668 Menu/SRCShadowLinkInfo
+file C_006F36CC Menu/SRCTimeUp
+file C_006F379C Menu/FileStateOne
+file C_006F37E0 Menu/AnalogTimer
+file C_006F399C Menu/AreaMapArrow
+file C_006F3A64 Menu/ItemSelectFrame
+file C_006F3AA8 Menu/DestinationIcon
+file C_006F3B10 Menu/FileSelectBBackButton
+file C_006F3B54 Menu/FileSelectBButton
+file C_006F3B98 Menu/FileSelectBStartButton
+file C_006F3BDC Menu/DungeonMapFloorLight
+file F_00482BF0 Minigame/GiriGiriResultCount
+note GetWindow Base of the windows that say which item the player has got: a gold, a silver and a bronze one.
+note KMap Numbers on the area map: how many Maiamais each area still has.
+note KMapArea One area on a KMap.
+note MessageWindowKenja Message window for the seven sages and Ravio, with a picture of who speaks.
+note WarpButton A bird statue on the map of the lower screen that the player can warp to.
+note MessageWindowYousei Message window of the great fairy.
+note MessageWindowMedium Message window of Yuga in Ganon's body.
+note MessageWindowShadowLink Message window of a shadow Link.
+note MessageWindowSystem Message window for what the system says; it can show that the game is being saved.
+note ItemSlideTutorial Tells how to open the shortcut list of the items with the slider.
+note PlayRecord The numbers after the credits: rupees that were collected and how often the game was over.
+note ItemSelectFrame The frame around the chosen item on the lower screen, with a balloon that names the buttons to put it on.
+note ItemSelectText The text on an ItemSelectBalloon.
+note MapMgr::getKinStaRestNum How many Maiamais an area still has; -1 if the course has none.
+note WarpButton.mMapPosition X and Z in the world.
+note WarpButton.mIsTouchCanceled The pen left the button; then the balloon goes back to the button that is selected.
+note WarpButton.mScroll A WarpPointScroll: where the name on the upper screen comes from.
+note Wipe Black picture with a hole that closes and opens again; the hole can be where the player is.
+note Wipe.mCenter Where the hole is on the screen, -1 to 1; 0 is the middle.
+note Wipe.mInFrames How long it takes; below 0 as long as the layout's animation.
+note Wipe.mUsesPlayerPosition The player's place instead of the middle of the model.
+note SRCMainSystemBase The lower screen while the player fights a shadow Link: what the opponent has, and the player's own items and rupees.
+note MapSwitchButton The button that shows the other world on the map.
+note StadiumBottom The lower screen in the battle tower; its animation Valid runs forward when an event starts and backward when it ends.
+note DemoAButton Says that A leaves; closes when the player presses it.
+note PinMenuWindow The balloon at a pin on the map: take the pin away or give it another color.
+note PinMenuWindow.mChoices 1: take the pin away; 2, 4, 8: red, blue, yellow.
+note PinMenuWindow.mBalloonAnim One frame for each place of the balloon next to the pin, so that it stays on the screen.
+note ItemSelectBalloon Balloon at the button that an item was just put on.
+note MessageWindowSystem.mSaveIconLoopNum How often the icon turns before it goes; 0: until endSaveIcon.
+note FloorNumber Shows the floor for two seconds when the player comes to another one. Basements are below 0; there is no floor 0.
+note MapMarker A mark that keeps its place on the map of the lower screen while the map moves and grows.
+note MapMarker.mPosition In the coordinates of the map, not of the screen.
+note DestinationIcon A place to go to on the map of the lower screen.
+note DungeonMapFloorButton A floor in the list next to the map of a dungeon.
+note DungeonMapFloorLight The light behind the button of the floor that is shown.
+note 00477584 The dragged item has reached X or Y: the button takes it, and what was on that button goes to the other one or back to its panel.
+note SRCStart The upper screen before a fight with a shadow Link: who it is and what they have.
+note MapKinStaButton The button that shows on the map how many Maiamais each area still has (KMap).
+note SRCShadowLinkInfo The lower screen in front of a shadow Link: name, medals and reward.
+note AnalogTimer The clock in the race of the minigame: a meter that empties, and a warning in the last quarter.
+note AreaMapArrow Arrow at the edge of the map on the lower screen: 0 top, 1 bottom, 2 left, 3 right.
+note ItemSelectFrame.mPattern What the balloon says: 0 X and Y, 2 only Y, 3 no balloon.
+note SaveMgr.mEndingPlayer What the player had at the end of the story, for the credits.
+note 00461834 The button stays lit until the player warps or chooses another one.
+note 0045F1F0 0: at the bottom of the screen, 2: at the top.
+note 0047E8C4 Touchable only after event flag 3B6 is set, or if isForced.
+note 004745E0 A place outside the frame of the map isn't drawn.
+note 00474220 Shows itself when the room's floor isn't the one it knows; the first floor in a course only in the battle tower.
+field GetWindow E4 LayoutAnim mLoopAnim
+field KMap 74 s32 mAreaNum
+field KMap 78 s32 mShownTotal
+field KMap 7C KMapArea mAreas[10]
+field KMapArea 0 s32 mArea
+field KMapArea 4 s32 mShownNum
+field KMapArea 8 GameTextBox* mText
+field KMapArea C LayoutAnim mFullAnim
+field MessageWindowKenja 154 LayoutAnim mColorAnim
+field WarpButton 38 LayoutAnim mAnim
+field WarpButton 44 LayoutAnim mShineAnim
+field WarpButton 74 sead::Vector2f mMapPosition
+field WarpButton 7C sead::Vector2f mPosition
+field WarpButton 84 s32 mIndex
+field WarpButton 88 StageLocation mLocation
+field WarpButton 94 nw::lyt::Pane* mTouchPane
+field WarpButton 98 bool mIsSelected
+field WarpButton 99 bool mIsTouched
+field WarpButton 9A bool mIsTouchCanceled
+field WarpButton 9C s32 mFrames
+field WarpButton A0 sead::FixedSafeString<64> mMessageFile
+field WarpButton EC sead::FixedSafeString<64> mMessageLabel
+field WarpButton 138 WarpBalloon* mBalloon
+field WarpButton 13C u8 mScroll
+field Wipe 74 sead::Vector3f mCenter
+field Wipe 80 bool mHasCenter
+field Wipe 81 bool mFollowsPlayer
+field Wipe 82 bool mUsesPlayerPosition
+field Wipe 90 s32 mFrames
+field Wipe 94 nw::lyt::Pane* mPicturePane
+field SRCMainSystemBase 74 ShadowLinkPanel* mPanel
+field SRCMainSystemBase 78 MessageWriter* mMessageWriter
+field SRCMainSystemBase 7C MessageInfo* mRupeeMessage
+field SRCMainSystemBase 80 GameTextBox* mRupeeText
+field SRCMainSystemBase 84 nw::lyt::Pane* mPowerUpSwordPane
+field SRCMainSystemBase 88 LayoutAnim mLoopAnim
+field SRCMainSystemBase 94 LayoutAnim mHeartOneLineAnim
+field SRCMainSystemBase A0 LayoutAnim mHeartTwoLinesAnim
+field SRCMainSystemBase AC s32 mLevelAnimNum
+field SRCMainSystemBase B0 LayoutAnim* mLevelAnims
+field SRCMainSystemBase B4 s32 mShownRupeeNum
+field MapSwitchButton 44 LayoutAnim unk44
+field StadiumBottom 74 LayoutAnim mValidAnim
+field StadiumBottom 80 s8 mIsInvalid
+field DemoAButton 74 LayoutAnim mWaitAnim
+field PinMenuWindow 74 LayoutAnim mDeleteAnim
+field PinMenuWindow 80 LayoutAnim mRedAnim
+field PinMenuWindow 8C LayoutAnim mBlueAnim
+field PinMenuWindow 98 LayoutAnim mYellowAnim
+field PinMenuWindow A4 LayoutAnim mRedCheckOutAnim
+field PinMenuWindow B0 LayoutAnim mBlueCheckOutAnim
+field PinMenuWindow BC LayoutAnim mYellowCheckOutAnim
+field PinMenuWindow C8 LayoutAnim mDecideAnim
+field PinMenuWindow D4 LayoutAnim mBalloonAnim
+field PinMenuWindow E0 sead::Vector2f mPosition
+field PinMenuWindow E9 bool mIsPinLow
+field PinMenuWindow EC nw::lyt::Pane* mDeletePane
+field PinMenuWindow F0 nw::lyt::Pane* mRedPane
+field PinMenuWindow F4 nw::lyt::Pane* mBluePane
+field PinMenuWindow F8 nw::lyt::Pane* mYellowPane
+field PinMenuWindow FC TouchArea* mRedTouchArea
+field PinMenuWindow 100 TouchArea* mBlueTouchArea
+field PinMenuWindow 104 TouchArea* mYellowTouchArea
+field ItemSelectText 38 LayoutAnim mLoopAnim
+field ItemSelectBalloon 74 ItemSelectText mText
+field ItemSelectBalloon B8 LayoutAnim mDecideAnim
+field ItemSelectBalloon C4 LayoutAnim mButtonAnim
+field ItemSelectBalloon D0 nw::lyt::Pane* mDecidePane
+field ItemSlideTutorial 74 MessageWriter* mMessageWriter
+field ItemSlideTutorial 78 GameTextBox* mText
+field MessageWindowSystem 154 LayoutAnim mSaveIconAnim
+field MessageWindowSystem 160 SaveIconState mSaveIconState
+field MessageWindowSystem 161 u8 mSaveIconLoopNum
+field PlayRecord 98 NumberWidget* mRupeeNumber
+field PlayRecord 9C NumberWidget* mGameOverNumber
+field PlayRecord A0 ArrowIcon* mArrowIcon
+field PlayRecord A4 MessageWriter* mMessageWriter
+field PlayRecord A8 GameTextBox* mNameText
+field FloorNumber 74 LayoutAnim mWaitAnim
+field FloorNumber 80 nw::lyt::TextBox* mText
+field FloorNumber 84 s32 mShowFrames
+field FloorNumber 88 s32 mTimer
+field FloorNumber 8C s16 mFloor
+field MapMarker 74 LayoutAnim mWaitAnim
+field DungeonMapFloorButton A4 GameTextBox* mFloorText
+field SRCStart 98 LayoutAnim mLoopAnim
+field SRCStart A4 LayoutAnim mInfoAnim
+field SRCStart B0 LayoutAnim mHeartOneLineAnim
+field SRCStart BC LayoutAnim mHeartTwoLinesAnim
+field SRCStart C8 s32 mLevelAnimNum
+field SRCStart CC LayoutAnim* mLevelAnims
+field SRCStart D0 ShadowLinkPanel* mPanel
+field SRCStart D4 nw::lyt::Pane* mPowerUpSwordPane
+field MapKinStaButton 60 LayoutAnim mTouchAnim
+field MapKinStaButton 6C LayoutAnim mOnAnim
+field MapKinStaButton 78 LayoutAnim mOffAnim
+field MapKinStaButton 84 nw::lyt::Pane* mTouchPane
+field SRCShadowLinkInfo 74 ShadowLinkPanel* mPanel
+field SRCShadowLinkInfo 78 LayoutAnim mLoopAnim
+field SRCShadowLinkInfo 84 s32 mLevelAnimNum
+field SRCShadowLinkInfo 88 LayoutAnim* mLevelAnims
+field AnalogTimer 9C LayoutAnim mAttentionAnim
+field AnalogTimer A8 LayoutAnim mMeterAnim
+field AnalogTimer B4 EventPlayer* mEventPlayer
+field AnalogTimer B8 sead::Vector3f mEffectPosition
+field AnalogTimer C4 xlink::HandleELink mDisappearEffect
+field AnalogTimer CC nw::lyt::Pane* mAllPane
+field AnalogTimer D0 f32 mMeterFrames
+field ItemSelectFrame 38 LayoutAnim mBalloonAnim
+field ItemSelectFrame 44 LayoutAnim mPatternAnim
+field ItemSelectFrame 50 LayoutAnim mLoopAnim
+field ItemSelectFrame 5C LayoutAnim mLoopButtonYAnim
+field ItemSelectFrame 68 LayoutAnim mDecideAnim
+field ItemSelectFrame 74 nw::lyt::Pane* mAttentionPane
+field ItemSelectFrame 78 u8 mPattern
+field ItemSelectFrame 79 bool mShowsAttention
+field ItemMenu 21C ItemSelectFrame mSelectFrame
+field SaveMgr 818 PlayerSaveData mEndingPlayer
+field GameTextBox 10C sead::Vector2f mOriginalFontSize
+field GiriGiriResult C4 nw::lyt::TextBox* mResultText
+field GiriGiriResult C8 NumberWidget* mRupeeNumber
+field GiriGiriResult CC f32 mShownDigits[4]
+field GiriGiriResult C0 nw::lyt::TextBox* mTimeText
+slot MessageWindow 50 void setKenja(KenjaKind kenja)
+func 004610A0 void KMap::updateNumbers(bool isAnimated)
+func 00460FE8 KMapArea::KMapArea()
+func 00461310 KMapDark::KMapDark()
+func 0046E814 KMapLight::KMapLight()
+func 00582130 s32 MapMgr::getKinStaRestNum(s32 area)
+func 0045F2F8 GetWindow::GetWindow(s32 kind)
+func 00462760 void Wipe::resetCenter()
+func 00462924 void Wipe::updateCenter()
+func 00462C50 void Wipe::start(bool followsPlayer, bool usesPlayerPosition, f32 inFrames, f32 waitFrames, f32 outFrames)
+func 00462C48 Wipe* MenuMgr::startWipeOut(bool followsPlayer, bool usesPlayerPosition, f32 inFrames, f32 waitFrames, f32 outFrames)
+func 0055693C void PlayerMgr::getCenterPosition(sead::Vector3f* out)
+func 004644D4 void SRCMainSystemBase::showOpponent()
+func 0046A304 MapSwitchButton::MapSwitchButton(AnimLayout* parent, const sead::SafeString& name)
+func 0046A1D4 void MapSwitchButton::setTouchable(bool isTouchable)
+func 00472BE4 void ItemSelectBalloon::setPlace(sead::Vector2f* position, bool isButtonY)
+func 0051B2AC void MenuMgr::showItemSelectBalloon(sead::Vector2f* position, bool isButtonY)
+func 00472E60 void ItemSlideTutorial::close()
+func 00474138 void FloorNumber::updateText()
+func 00474728 void MapMarker::show(sead::Vector2f* position, s32 index, bool isAnimated)
+func 00474780 void MapMarker::hide(bool isAnimated)
+func 00477554 void ItemMenu::executeStepConfig()
+func 00477584 void ItemMenu::executeStepDropXY()
+func 0047DD44 void SRCStart::showOpponent()
+func 0047E8C4 void MapKinStaButton::setTouchable(bool isTouchable, bool isForced)
+func 0047EA88 MapKinStaButton::MapKinStaButton(AnimLayout* layout)
+func 0048155C AreaMapArrow::AreaMapArrow(s32 direction)
+func 00487F34 void TalkWindow::setName(MessageInfo* message)
+func 00483084 bool GiriGiriResult::updateCount()
+var 00713C60 const char* sGetWindowLayoutNames[3]
+var 00713DE0 const char* sKenjaNameLabels[8]
+var 0070B880 s32 sGameTextBoxTypeInfo
+var 00713D18 sead::SafeString sKMapLightLayoutName
+var 00713D20 sead::SafeString sKMapDarkLayoutName
+var 007141D8 sead::SafeString sWarpButtonLightLayoutName
+var 007141E0 sead::SafeString sWarpButtonDarkLayoutName
+var 00714208 sead::SafeString sWipeLayoutName
+var 007136B0 sead::SafeString sSRCMainSystemBaseBLayoutName
+var 007134D8 sead::SafeString sDungeonIconBLayoutName
+var 00713B70 sead::SafeString sStadiumBLayoutName
+var 00713810 sead::SafeString sDemoAButtonLayoutName
+var 00713818 sead::SafeString sDemoAButtonActionPaneName
+var 00713938 sead::SafeString sPinMenuWindowLayoutName
+var 00713CC0 const char* sItemSlideTutorialLayoutName
+var 00713CC4 const char* sItemSlideTutorialTextPaneName
+var 00713E40 const char* sHardModeFanfareName
+var 00713E58 sead::SafeString sPlayRecordTLayoutName
+var 00713850 sead::SafeString sFloorNumberTLayoutName
+var 00713858 sead::SafeString sFloorNumberTextPaneName
+var 00713838 const char16* sFloorNumberMissingText
+var 00713520 sead::SafeString sFloorButtonTextPaneName
+var 007134E0 const char16* sFloorButtonMissingText
+var 00713500 sead::SafeString sFloorButtonBrightLayoutName
+var 007135C0 sead::SafeString sWarpBalloonLayoutName
+var 007135C8 sead::SafeString sWarpBalloonTextPaneName
+var 00713728 sead::SafeString sSRCStartTLayoutName
+var 00714048 sead::SafeString sSRCShadowLinkInfoBLayoutName
+var 00713AB0 sead::SafeString sAnalogTimerTLayoutName
+var 00713AE8 sead::SafeString sGiriGiriResultTLayoutName
+var 007138F0 sead::SafeString sAreaMapArrowLayoutName
+local 0045F134 flags=0,0.4.r0
+local 0045F178 message=b20
+local 0045FE0C cursor=1e,0.2.r0
+local 0046100C total=0,0.5.r5
+local 004610A0 number=b58 string=44,0.4.r0 i=0,0.12.r4 num=1e,0.5.r6 length=32,0.6.r0
+local 00461274 index=12,0.0.F0
+local 00582130 num=e,0.1.r0
+local 00461310 paneName=b4c groupName=b68
+local 0046E814 paneName=b4c groupName=b68
+local 00461574 label=b18
+local 00461668 timer=f,0.3.r0
+local 0046A084 timer=f,0.3.r0
+local 00473724 timer=f,0.3.r0
+local 00475F00 timer=f,0.3.r0
+local 0047DC48 timer=f,0.3.r0
+local 00480298 timer=f,0.3.r0
+local 00461C1C targetX=6,0.2.s0 targetY=6,0.2.s1
+local 00461E18 newLayout=0,0.55.r0 touchArea=4a,0.97.r0 isTouchable=b0,0.12.r1
+local 00461B40 frames=0,0.1.r1
+local 00462590 isDone=0,0.2.r5
+local 00462800 isDone=0,0.2.r5
+local 004626DC trackNum=8,0.3.F0 index=8,0.3.F1 offset=c,1.1.r2
+local 004628B0 trackNum=8,0.3.F0 index=8,0.3.F1 offset=c,1.1.r2
+local 00462924 position=b30 cameraPosition=b24 centerX=12,0.18.s0 centerY=31,0.1.s0
+local 00462B00 widget=48,0.1.r4
+local 00463FE8 memory=0,0.29.r0 layout=22,1.0.r5 touchArea=26,0.63.r0
+local 0046420C levelX=3e,0.7.r7 levelY=3e,0.23.r5
+local 00464398 widget=0,0.4.r0
+local 004644D4 name=b28 hasPowerUpSword=59,0.3.F0 isShown=5d,1.0.r0 wasShown=5f,0.0.r12 swordIndex=6f,0.5.r8 isCurrent=7e,1.0.r1 wasCurrent=80,0.0.r3 levelX=8f,0.7.r7 levelY=8f,0.23.r6
+local 004647C8 panel=0,0.10.r0 messageWriter=f,0.2.r0 message=19,0.2.r0 levelAnims=a3,0.44.r0 rankAnim=ea,1.0.r1
+local 00469774 screenX=a,0.4.s0 screenY=a,0.13.s3
+local 00469B14 i=0,0.11.r0 panes=d,0.1.r1 pane=10,0.0.r1
+local 0046A304 memory=0,0.27.r0 layout=1f,1.0.r5 touchArea=23,0.52.r0
+local 0046A86C memory=0,0.25.r0
+local 0046ADCC pushed=12,0.10.r0
+local 0046B100 pushed=10,0.9.r0
+local 0046B2C0 pushed=f,0.9.r0
+local 0046B3E0 pushed=11,0.9.r0
+local 0046B9C8 pushed=f,0.9.r0
+local 0046BCF4 pushed=10,0.9.r0
+local 0046B6E0 message=b38
+local 0046EA7C message=b28
+local 0046EB54 arrows=0,0.5.r2
+local 0046EB80 arrows=0,0.5.r1 arrow=8,0.0.r4
+local 0047152C message=b48 text=b98 string=5d,0.15.r0 length=5d,0.12.r6
+local 00471760 y=0,0.22.F0 frame=1c,1.0.s16 offset=1f,1.0.s1
+local 00471948 touchPosition=b4028 blueSound=b1028 redSound=b2028 yellowSound=b28 deleteSound=b3028 closeSound=b20 cancelSound=b5028 rate=b6,0.0.s0
+local 00471FB8 isDone=0,0.2.r5
+local 00472B78 isDone=0,0.1.r0
+local 00472090 touchArea=0,0.269.r0 redArea=148,0.2.r0 blueArea=15b,0.2.r0 yellowArea=16e,0.2.r0
+local 00472BE4 translate=b18
+local 00472C94 layoutName=b20
+local 00475B28 layoutName=b20
+local 00481A18 layoutName=b28
+local 00472E68 layoutName=b40 message=b38 newWriter=0,0.10.r0
+local 00473070 message=b28
+local 00473148 nextState=42,0.2.r0 isPlaying=91,0.1.r0
+local 0047379C message=b30
+local 00473AD4 rupeeNumber=0,0.18.r0 gameOverNumber=16,0.2.r0 newWriter=1d,0.4.r0 memory=f7,0.28.r0 arrowIcon=f7,0.29.r3
+local 0047409C timer=0,0.1.r1
+local 00474138 message=b20 label=b40
+local 00474334 newLayout=0,0.22.r0
+local 00474510 widget=1d,0.1.r4
+local 004745E0 screenX=1a,0.3.s0 screenY=23,0.3.s1 mapY=1a,0.2.s3
+local 00475C24 message=b20
+local 00475CC4 newWriter=0,0.12.r0
+local 00475E24 message=b20
+local 004762C4 info=b38 label=b60 isFound=1d,0.13.r0 fontWidth=31,0.8.s16 fontHeight=4a,0.3.G0 isSameSize=52,1.0.r1 widthRate=31,0.13.s0
+local 004764BC memory=0,0.57.r0 layout=3e,1.0.r5 touchArea=b7,0.13.r0
+local 004761F8 rate=d,0.2.s0
+local 00477584 isYSet=6,0.1.r8 isXSet=30,0.0.r7 oldItemPanel=1f,0.1.r5 panels=64,1.0.r1
+local 0047A84C position=b10
+local 0047D480 textRect=b40 message=b30 name=b90 string=2a,0.16.r0 length=2a,0.12.r6 frame=15,1.0.s19 textY=15,1.1.s18 width=2a,0.32.s1 textX=5d,1.0.s17
+local 0047DD44 name=b18 hasPowerUpSword=5a,0.3.F0 isShown=5e,1.0.r1 wasShown=60,0.0.r12
+local 0047DF20 panel=0,0.41.r0 levelAnims=173,0.44.r0 rankAnim=1ba,1.0.r1
+local 0047E8C4 hasPane=1a,0.3.r1 flags=10,0.1.r0 newFlags=13,0.1.r1
+local 0047EA88 hasPane=0,0.53.r1
+local 0047EC1C name=b18 flags=1d,0.3.r0
+local 0047ECD8 panel=0,0.10.r0 levelAnims=30,0.47.r0 rankAnim=7c,1.0.r1
+local 0047FE9C groupName=b68 newLayout=0,0.43.r0 layout=2e,0.0.r5 index=8e,0.0.r1
+local 0048039C position=b1028 effect=b28
+local 00480498 arg=b50 eventPlayer=0,0.34.r0
+local 00481F98 memory=0,0.21.r0 layout=18,1.0.r4
+local 00482800 memory=0,0.21.r0 layout=18,1.0.r4
+local 00482360 newLayout=0,0.23.r0 layout=1b,0.0.r4 isOtherButton=1b,0.54.r1
+local 00482BF0 message=b20

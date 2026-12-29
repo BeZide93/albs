@@ -1,0 +1,474 @@
+class 006E5F84 EnemyIronSoldierBase
+class C_00726E1C EnemyIronSoldierType
+class 006E61D0 EnemySoldierStateBase
+class 006E606C ShadowLinkBow
+class 006E74DC ShadowLinkIceRod
+class 006E6828 NpcMilkBarMasterBase
+class 006E7160 SRCResultGauge
+class 006E8274 EnemyIronSoldierSilver
+class 006E96C4 EnemyIronSoldierJointCallback
+class 006F4B84 EnemyIronSoldierDelegate
+class 006F4BA8 EnemySoldierStateBaseDelegate
+class 006F77A0 EnemySoldierStateBaseModelDelegate
+class C_006E6E20 Pad
+class C_006E747C EnemyMediumStick
+class S_0038793C ConstantColor
+struct EnemyIronSoldierChainLink 20
+size EnemyIronSoldierJointCallback 14
+size EnemyIronSoldierDelegate 10
+size EnemySoldierStateBaseDelegate 10
+size EnemySoldierStateBaseModelDelegate 10
+size ConstantColor 5
+size ConstantColorHook 58
+size PlayerApple 2C
+size PlayerSword 2C
+file C_006E5F84 Actor/Enemy/EnemyIronSoldierBase
+file C_006E606C Actor/Enemy/ShadowLinkBow
+file C_006E61D0 Actor/Enemy/EnemySoldierStateBase
+file C_006E62BC Actor/Enemy/EnemyEyegoreJointCallback
+file C_006E62C8 Gfx/ConstantColorHook
+file C_006E6300 Scene/StageSceneEnv
+file C_006E6310 Gfx/ShadowModelVolume
+file MojCandleFloorHyrule Actor/Object/MojCandleFloorHyrule
+file MojDoorWallHideWater Actor/Object/MojDoorWallHideWater
+file MojLiftJumpStandCave Actor/Object/MojLiftJumpStandCave
+file C_006E6590 Actor/Object/MojTombJointCallback
+file MojWallBreakBigGanon Actor/Object/MojWallBreakBigGanon
+file MojWallBreakGateDark Actor/Object/MojWallBreakGateDark
+file NpcBlacksmithWifeUra Actor/Npc/NpcBlacksmithWifeUra
+file C_006E6828 Actor/Npc/NpcMilkBarMasterBase
+file NpcShopManFortuneUra Actor/Npc/NpcShopManFortuneUra
+file ObjGtEvBottleMessage Actor/Object/ObjGtEvBottleMessage
+file F_003893E4 Actor/Object/ObjPictureSahasPupilFloat
+file ObjPictureSahasPupil Actor/Object/ObjPictureSahasPupil
+file C_006E6C78 Actor/Player/PlayerApple
+file C_006E6CA0 Actor/Player/PlayerArrow
+file C_006E6CC8 Actor/Player/PlayerPaper
+file C_006E6CF0 Actor/Player/PlayerSword
+file C_006E6E08 Actor/Enemy/EnemySoldierJointCallback
+file C_006E6E14 Actor/Enemy/EnemyStalfosJointCallback
+file TagCameraAddDistance Camera/TagCameraAddDistance
+file TagMiniGameTowerGoal Minigame/TagMiniGameTowerGoal
+file TagSageRoomCameraMgr Camera/TagSageRoomCameraMgr
+file C_006F3CF8 Menu/SRCResultTimeUp
+file C_006E7160 Menu/SRCResultGauge
+file C_006E727C Actor/Enemy/EnemyZazakkuJointCallback
+file AreaCameraAddDistance Camera/AreaCameraAddDistance
+file C_006EF828 Camera/CameraLimitAreaMgrDisposer
+file C_006E74DC Actor/Enemy/ShadowLinkIceRod
+file C_006E8274 Actor/Enemy/EnemyIronSoldierSilver
+file C_006E96C4 Actor/Enemy/EnemyIronSoldierJointCallback
+file C_006E6E20 Input/Pad
+file C_006E747C Actor/Enemy/EnemyMediumStick
+file F_0038793C Gfx/ConstantColor
+file F_00394FA0 Camera/CameraShakeWave
+file F_00394E3C Camera/CameraShakeWaveStart
+file F_0038F6DC Minigame/TagMiniGameTowerGoalRupee
+file F_00390098 Camera/TagSageRoomCameraMgrFollow
+file F_003904CC Camera/TagSageRoomCameraMgrTriForce
+file F_00390E74 Camera/TagSageRoomCameraMgrRise
+file F_00393508 Resource/ActorGeneralParam
+file F_00394834 Camera/CameraLimitAreaMgrCreateArea
+file F_00394BC4 Camera/CameraLimitAreaMgrCreateMeshArea
+note EnemyIronSoldierJointCallback Turns the head and the chest while the soldier looks around.
+note EnemyIronSoldierBase The soldiers with a ball and chain (normal, silver and with fire): they swing the ball around them, throw it and pull it back.
+note EnemyIronSoldierType Only the type that sead::DynamicCast knows EnemyIronSoldierBase by.
+note EnemySoldierStateBase The states that all soldiers have, as the template makes them for EnemySoldier. The same as EnemyShooterStateBase.
+note ShadowLinkBow The bow of the shadow Link, which shoots three arrows from level 2 on.
+note ShadowLinkBow.mHasArrow Whether an arrow lies on the bow.
+note 00382C20 Puts the bow into the right hand and the arrow in front of the shadow Link, and shoots it when asked to.
+note ShadowLinkIceRod The ice rod of the shadow Link. The icicles are those of an ObjIceRod.
+note Pad The buttons of one kind of user, as PadMgr hands them out.
+note EnemyMediumStick The stick in the hand of EnemyMedium.
+note ConstantColor A color that replaces one of a material's constant colors, if it is used.
+note StageSceneEnv.mDarkLight The lights of the characters while the stage is dark.
+note NpcBlacksmithWifeUra The blacksmith's wife in Lorule. She wakes the player up at the start of that part of the story, and speaks up after a game over when rented items were taken back.
+note NpcBlacksmithWifeUra.mTalksAfterGameOver Whether rented items were taken back, so that she starts to talk by herself.
+note NpcMilkBarMasterBase The master of the milk bar, in either world.
+note 00388CA4 The talk asks whether the player has a bottle (branch 0) or an empty one (branch 1).
+note NpcShopManFortuneUra The fortune teller of Lorule.
+note ObjGtEvBottleMessage The message in a bottle, which the player picks up.
+note ObjPictureSahasPupil The painting of Sahasrahla's pupil. It floats up, moves to the NpcMedium and is put away.
+note PlayerApple The apple in Link's hand while he eats it. It shrinks with each bite.
+note PlayerSword The sword in Link's hand: a model for each kind of sword, of which only that of his sword is shown.
+note PlayerArrow The arrow on Link's bow.
+note PlayerPaper The paper in Link's hand.
+note TagCameraAddDistance Moves the camera farther away as long as its flags allow it, in all rooms or only in its own.
+note AreaCameraAddDistance Moves the camera farther away while the player is in the area, more so toward one side of it if asked to.
+note TagMiniGameTowerGoal Ends the tower minigame when its flag is set and lets rupees rain down on the player.
+note TagMiniGameTowerGoal.mRupeesLeft How much the rupees are still worth that will fall: 300, 1000 or 5000 at the start.
+note TagSageRoomCameraMgr The camera in the room of the sages: from the player's arrival by the rescued sage to the Triforce of Courage.
+note TagSageRoomCameraMgr.mTurnFrames How long it turns, or -1 as long as the resumed camera hasn't been set after the Triforce has appeared.
+note TagSageRoomCameraMgr.mRiseFrames How long the step rises. While the Triforce appears, how long the camera goes around it.
+note TagSageRoomCameraMgr.mFollowTurnAngle What is left to turn when it starts to follow the Triforce of Courage, so that it ends at the angle of the room.
+note 00391558 Goes on to the next part of the scene. After a sage has appeared this is either the hole of the warp or, with all seven, the Triforce.
+note 00390098 Moves along with the rising Triforce of Courage and turns once it has gone on for some time.
+note 004BFC24 Looks for the sage who has just been rescued: the one who appears and whose flag 0 isn't set.
+note SRCResultTimeUp The screen after a fight with a shadow Link that ran out of time: a gauge each for the damage that both have taken, and the reward.
+note SRCResultTimeUp.mJiisanIcon Shown when the opponent is the old man, for practice.
+note SRCResultGauge A gauge on SRCResultTimeUp that counts up to the damage somebody has taken.
+note 00392850 Both gauges count at the same speed, which depends on the larger of the two values.
+note ActorGeneralParam What the table of the actors says about one of them as a whole: whether it is clipped, how it is lit and turned, and how much memory a mass of it needs.
+note EnemyIronSoldierBase.mHitCounter Hits since it last attacked. After four it guards and can't be hurt until its next attack.
+note EnemyIronSoldierBase.mSwingFireEndFrames Frames until the light of the fire of the swinging ball is taken away, after the idle fire has started.
+note EnemyIronSoldierBase.mIdleFireEndFrames Frames until the light of the fire of the lying ball is taken away, after the swing fire has started.
+note EnemyIronSoldierBase.mAttackStep 0 gets ready, 1 throws, 2 the ball flies, 3 it has hit something, 4 it is pulled back.
+note 00380B64 While the ball is thrown the chain is a straight line; while it swings, the links nearer to the ball lag behind.
+field EnemyIronSoldierBase A48 StateMachine<EnemyIronSoldierBase> mStateMachine
+field EnemyIronSoldierDelegate 4 EnemyIronSoldierBase* mOwner
+field EnemyIronSoldierDelegate 8 s32 mFunction[2]
+field EnemySoldierStateBaseDelegate 4 EnemySoldierStateBase* mOwner
+field EnemySoldierStateBaseDelegate 8 s32 mFunction[2]
+field EnemySoldierStateBaseModelDelegate 4 EnemySoldierStateBase* mOwner
+field EnemySoldierStateBaseModelDelegate 8 s32 mFunction[2]
+field EnemyIronSoldierJointCallback 4 EnemyIronSoldierBase* mOwner
+field EnemyIronSoldierJointCallback 8 s32 mHeadJoint
+field EnemyIronSoldierJointCallback C s32 mChestJoint
+field EnemyIronSoldierJointCallback 10 s32 mAngle
+field EnemyIronSoldierChainLink 0 sead::Vector3f mPosition
+field EnemyIronSoldierChainLink C ActorModel* mModel
+field EnemyIronSoldierChainLink 14 sead::Vector3f mScale
+field EnemyIronSoldierBase 8BC ActorHeap mAnimHeap
+field EnemyIronSoldierBase 8C0 ActorHeap mBallHeap
+field EnemyIronSoldierBase 8C4 ActorHeap mChainHeap
+field EnemyIronSoldierBase 8C8 EnemyIronSoldierChainLink mChain[10]
+field EnemyIronSoldierBase A08 EnemyIronSoldierJointCallback mJointCallback
+field EnemyIronSoldierBase A1C Collider* mBallCollider
+field EnemyIronSoldierBase A20 CollisionShape* mBallShape
+field EnemyIronSoldierBase A24 CollisionShape* mBallShape2
+field EnemyIronSoldierBase A28 EnemyIronSoldierDelegate* mBallContactDelegate
+field EnemyIronSoldierBase A2C EnemyIronSoldierDelegate* mBallHitDelegate
+field EnemyIronSoldierBase A6C ActorModel* mHandleModel
+field EnemyIronSoldierBase A70 ActorModel* mBallModel
+field EnemyIronSoldierBase A78 sead::Vector3f mLeftArmPosition
+field EnemyIronSoldierBase A84 sead::Vector3f mHandlePosition
+field EnemyIronSoldierBase A90 sead::Vector3f mBallPosition
+field EnemyIronSoldierBase A9C EnemyIronSoldierDelegate mMoveContactDelegate
+field EnemyIronSoldierBase AAC EnemyIronSoldierDelegate mBodyFilterDelegate
+field EnemyIronSoldierBase ABC sead::Vector3f mBallVelocity
+field EnemyIronSoldierBase AC8 s32 mSwingAngle
+field EnemyIronSoldierBase ACC s32 mSwingSpeed
+field EnemyIronSoldierBase AD0 s32 mBallAngle
+field EnemyIronSoldierBase AD4 s32 mBallRoll
+field EnemyIronSoldierBase AD8 s32 mTargetAngle
+field EnemyIronSoldierBase ADC Timer mLookTimer
+field EnemyIronSoldierBase AE8 Timer mStateTimer
+field EnemyIronSoldierBase AF4 Timer mHitCounter
+field EnemyIronSoldierBase B00 u8 mLookPhase
+field EnemyIronSoldierBase B04 f32 mWalkSpeed
+field EnemyIronSoldierBase B08 f32 mChainLength
+field EnemyIronSoldierBase B0C f32 mChainLengthRate
+field EnemyIronSoldierBase B10 f32 mBallDistance
+field EnemyIronSoldierBase B14 f32 mBallScale
+field EnemyIronSoldierBase B18 f32 mSwingRate
+field EnemyIronSoldierBase B1C s32 mLeftHandJoint
+field EnemyIronSoldierBase B20 s32 mChainJoint
+field EnemyIronSoldierBase B24 u8 mAttackStep
+field EnemyIronSoldierBase B26 u16 mSwingFireEndFrames
+field EnemyIronSoldierBase B28 u16 mIdleFireEndFrames
+field EnemyIronSoldierBase B2A u16 mDemoFrames
+field EnemyIronSoldierBase B2C bool mIsSwinging
+field EnemyIronSoldierBase B2D bool mIsBallThrown
+field EnemyIronSoldierBase B2E bool mHasNoticedPlayer
+field EnemyIronSoldierBase B2F bool mIsReturning
+field EnemyIronSoldierBase B30 bool mIsBallPlaced
+field EnemyIronSoldierBase B31 bool mHasMaterialAnim
+field EnemyIronSoldierBase B32 bool mWasFocused
+field EnemyIronSoldierBase B33 bool mIsInDemo
+field EnemyIronSoldierBase B34 bool mIsVulnerable
+field EnemyIronSoldierBase B38 HitAttr* mBallHitAttr
+field EnemyIronSoldierBase B3C xlink::HandleELink mBallFire
+field EnemyIronSoldierBase B44 xlink::HandleELink mBallFireLight
+field EnemyIronSoldierBase B4C xlink::HandleELink mBallIdleFire
+field EnemyIronSoldierBase B54 xlink::HandleELink mBallIdleFireLight
+field EnemySoldierStateBase 930 EnemySoldierStateBaseDelegate mGuardContactDelegate
+field EnemySoldierStateBase 940 EnemySoldierStateBaseDelegate mCollideDelegate
+field EnemySoldierStateBase 950 EnemySoldierStateBaseModelDelegate mUpdateModelDelegate
+field EnemySoldierStateBase 96C s32 mOnFound[2]
+field EnemySoldierStateBase 974 s32 mOnReactionEnd[2]
+field EnemySoldierStateBase 97C s32 mWaitFrames
+field EnemySoldierStateBase 980 s32 mAttackWaitFrames
+field EnemySoldierStateBase 984 s32 mAppearAnim
+field EnemySoldierStateBase 988 s32 mStuckFrames
+field EnemySoldierStateBase 98C bool mIsUpdated
+field EnemySoldierStateBase 98D bool mIsBlocked
+field EnemySoldierStateBase 98E bool mIsAppearing
+field EnemySoldierStateBase 98F bool mTurnsFast
+field EnemySoldierStateBase 990 bool mIsStuck
+field ShadowLinkBow 34 ActorModel* mBowModel
+field ShadowLinkBow 38 ActorModel* mArrowModel
+field ShadowLinkBow 3C bool mIsShooting
+field ShadowLinkBow 3D bool mHasArrow
+field ShadowLinkIceRod 34 ActorModel* mModel
+field ShadowLinkIceRod 38 s32 mIceRodId
+field ShadowLinkIceRod 3C bool mIsWaiting
+field ShadowLinkIceRod 3D bool mHasIceRod
+field ConstantColor 0 sead::Color4u8 mColor
+field ConstantColor 4 bool mIsUsed
+field ConstantColorHook 39 ConstantColor mColors[6]
+field StageSceneEnv 57C bool mIsDark
+field StageSceneEnv 57D bool mIsUsed
+field StageSceneEnv 57F u8 mDarkBackgroundKind
+field StageSceneEnv 588 sead::FixedSafeString<64> mDarkLight
+field NpcBlacksmithWifeUra 98C ColorFade mColorFade
+field NpcBlacksmithWifeUra 9C4 CameraRequest mCameraRequest
+field NpcBlacksmithWifeUra 9CC sead::Vector3f mCameraAt
+field NpcBlacksmithWifeUra 9D8 CameraParam mCameraParam
+field NpcBlacksmithWifeUra A04 u16 mWakeUpFrames
+field NpcBlacksmithWifeUra A06 bool mTalksAfterGameOver
+field ObjGtEvBottleMessage 478 ActorModel* mModel
+field ObjGtEvBottleMessage 47C Shadow* mShadow
+field ObjGtEvBottleMessage 480 CollisionShape* mShape
+field ObjGtEvBottleMessage 484 CollisionBody mBody
+field ObjPictureSahasPupil 430 sead::Matrix34f mMatrix
+field ObjPictureSahasPupil 460 ActorModel* mModel
+field ObjPictureSahasPupil 468 Animator* mMaterialAnimator
+field ObjPictureSahasPupil 470 sead::Vector3f mTargetPosition
+field ObjPictureSahasPupil 47C s32 mTargetAngle
+field ObjPictureSahasPupil 480 bool mIsMaterialAnimPlaying
+field PlayerApple 1C bool mIsRed
+field PlayerApple 20 Spring mScale
+field PlayerApple 28 s32 mFrames
+field PlayerSword 1C ActorModel* mModels[4]
+field TagCameraAddDistance 40C bool mIsOwnRoomOnly
+field AreaCameraAddDistance 40C CollisionShape* mShape
+field TagMiniGameTowerGoal 430 s32 mFrames
+field TagMiniGameTowerGoal 434 s32 mRupeesLeft
+field TagSageRoomCameraMgr 40C CameraRequest mRequest
+field TagSageRoomCameraMgr 414 CameraRequest mEndRequest
+field TagSageRoomCameraMgr 41C bool mIsStarted
+field TagSageRoomCameraMgr 41D bool mHasArrived
+field TagSageRoomCameraMgr 41E bool mIsEventCameraRequested
+field TagSageRoomCameraMgr 444 sead::Vector3f mTarget
+field TagSageRoomCameraMgr 450 sead::Vector3f mAt
+field TagSageRoomCameraMgr 45C CameraParam mParam
+field TagSageRoomCameraMgr 488 CameraParam mResumeParam
+field TagSageRoomCameraMgr 4B4 s32 mFrames
+field TagSageRoomCameraMgr 4B8 s32 mTurnFrames
+field TagSageRoomCameraMgr 4BC s32 mRiseFrames
+field TagSageRoomCameraMgr 4C0 s32 mFollowFrames
+field TagSageRoomCameraMgr 4C4 s32 mFollowTurnFrames
+field TagSageRoomCameraMgr 4C8 s32 mFollowTurnAngle
+field TagSageRoomCameraMgr 4CC s32 mReleaseFrames
+field TagSageRoomCameraMgr 4D4 s32 mSageId
+field TagSageRoomCameraMgr 4D8 s32 mTriForceId
+field TagSageRoomCameraMgr 4E0 CameraEvent* mCameraEvent
+field SRCResultTimeUp 98 LayoutAnim mRewardAnim
+field SRCResultTimeUp A4 LayoutAnim mLevelAnim
+field SRCResultTimeUp B0 MessageWriter* mMessageWriter
+field SRCResultTimeUp B4 LayoutAnim mGaugeAnims[4]
+field SRCResultTimeUp E4 SRCResultGauge* mPlayerGauge
+field SRCResultTimeUp E8 SRCResultGauge* mShadowLinkGauge
+field SRCResultTimeUp EC nw::lyt::Pane* mJiisanIcon
+field SRCResultTimeUp F0 nw::lyt::Pane* mShadowLinkIcon
+field SRCResultGauge 1C sead::PtrArrayImpl mAnims
+field SRCResultGauge 28 LayoutAnim* mAnimBuffer[2]
+field SRCResultGauge 30 MessageWriter* mMessageWriter
+field SRCResultGauge 34 nw::lyt::Pane* mTextPane
+field SRCResultGauge 38 MessageInfo* mMessageInfo
+field SRCResultGauge 3C f32 mValue
+field SRCResultGauge 40 u32 mTargetValue
+slot EnemySoldierBase 7C void playWeaponAnim(s32 anim, s32 blendFrames)
+slot EnemyIronSoldierJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot StageSceneEnv 0 void reset()
+slot StageSceneEnv 4 void load(ByamlIter* iter)
+slot EnemyEyegoreJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot MojTombJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot EnemySoldierStateBase 7C void playWeaponAnim(s32 anim, s32 blendFrames)
+func 00674F4C EnemySoldierStateBase::EnemySoldierStateBase(ActorParam* param, s32 stateNum, EnemySoldier* owner)
+func 00381E94 EnemyIronSoldierBase::EnemyIronSoldierBase(ActorParam* param)
+func 0037EB40 bool EnemyIronSoldierBase::isBallBlocked()
+func 0037EC6C void EnemyIronSoldierBase::executeGuard()
+func 0037EC94 void EnemyIronSoldierBase::startSwingFire()
+func 0037EE4C void EnemyIronSoldierBase::executeOpDemo()
+func 0037EEE8 void EnemyIronSoldierBase::startIdleFire()
+func 0037F0A8 bool EnemyIronSoldierBase::onBallContact(ContactInfo* contact)
+func 0037F1C0 void EnemyIronSoldierBase::enterDie()
+func 0037F268 void EnemyIronSoldierBase::createBall()
+func 0037F7E4 bool EnemyIronSoldierBase::onBallHit(ContactInfo* contact)
+func 0037F7E8 void EnemyIronSoldierBase::enterFind()
+func 0037F880 void EnemyIronSoldierBase::enterMove()
+func 0037F988 void EnemyIronSoldierBase::enterWait()
+func 0037FA3C void EnemyIronSoldierBase::executeReaction()
+func 0037FAE0 void EnemyIronSoldierBase::updateLookAround()
+func 0037FC58 void EnemyIronSoldierBase::updateBall()
+func 003801C8 void EnemyIronSoldierBase::executeFightMove()
+func 0038035C void EnemyIronSoldierBase::enterGuard()
+func 00380544 void EnemyIronSoldierBase::enterOpDemo()
+func 003805A4 void EnemyIronSoldierBase::executeMenaceWait()
+func 00380600 void EnemyIronSoldierBase::executeOpDemoWait()
+func 0038063C bool EnemyIronSoldierBase::noticesPlayer()
+func 003807B0 void EnemyIronSoldierBase::executeFightAttack()
+func 00380B64 void EnemyIronSoldierBase::updateChain()
+func 0038128C void EnemyIronSoldierBase::enterReaction()
+func 003812BC void EnemyIronSoldierBase::enterFightMove()
+func 003813A4 bool EnemyIronSoldierBase::filterBodyHit(ContactInfo* contact)
+func 003813E8 void EnemyIronSoldierBase::enterMenaceWait()
+func 0038148C void EnemyIronSoldierBase::enterOpDemoWait()
+func 00381528 void EnemyIronSoldierBase::enterFightAttack()
+func 003818A4 void EnemyIronSoldierBase::approachPlayer()
+func 003819D0 EnemyIronSoldierChainLink::EnemyIronSoldierChainLink()
+func 00381C30 void EnemyIronSoldierBase::executeDie()
+func 00381C40 bool EnemyIronSoldierBase::onMoveContact(ContactInfo* contact)
+func 00381C44 void EnemyIronSoldierBase::executeFind()
+func 00381C98 void EnemyIronSoldierBase::executeMove()
+func 00381E34 void EnemyIronSoldierBase::executeWait()
+func 00542A94 bool EnemyBase::isStunned()
+func 00673CFC void EnemySoldierStateBase::enterWait()
+func 00674D84 void EnemySoldierStateBase::executeWait()
+func 00673D20 void EnemySoldierStateBase::enterWalk()
+func 00674E08 void EnemySoldierStateBase::executeWalk()
+func 00673C08 void EnemySoldierStateBase::exitWalk(s32 next)
+func 0067409C void EnemySoldierStateBase::enterSearch()
+func 00673BA8 void EnemySoldierStateBase::executeSearch()
+func 00673C3C void EnemySoldierStateBase::enterFind()
+func 00674C5C void EnemySoldierStateBase::executeFind()
+func 00673C00 void EnemySoldierStateBase::exitFind(s32 next)
+func 00674304 void EnemySoldierStateBase::enterReaction()
+func 00673E0C void EnemySoldierStateBase::executeReaction()
+func 00673BEC void EnemySoldierStateBase::enterDie()
+func 00674C4C void EnemySoldierStateBase::executeDie()
+func 00673F8C void EnemySoldierStateBase::enterAppear()
+func 00673A84 void EnemySoldierStateBase::executeAppear()
+func 00673F54 void EnemySoldierStateBase::exitAppear(s32 next)
+func 006743D8 void EnemySoldierStateBase::enterGrassAppear()
+func 00674210 void EnemySoldierStateBase::executeGrassAppear()
+func 006743A8 void EnemySoldierStateBase::exitGrassAppear(s32 next)
+func 006743C0 void EnemySoldierStateBase::enterAppearAfter()
+func 00674110 void EnemySoldierStateBase::executeAppearAfter()
+func 00674364 void EnemySoldierStateBase::exitAppearAfter(s32 next)
+func 00674A78 bool EnemySoldierStateBase::onBodyContact(ContactInfo* contact)
+func 006745B0 bool EnemySoldierStateBase::onWallContact(ContactInfo* contact)
+func 00674308 void EnemySoldierStateBase::updateModelAndShadow()
+func 00382EE0 ShadowLinkBow::ShadowLinkBow(EnemyShadowLink* owner)
+func 00382C20 void ShadowLinkBow::updateBow()
+func 00398E6C ShadowLinkIceRod::ShadowLinkIceRod(EnemyShadowLink* owner)
+func 0038793C ConstantColor::ConstantColor()
+func 00388008 ShadowModelVolume::ShadowModelVolume(u8 kind)
+func 00388654 NpcBlacksmithWifeUra::NpcBlacksmithWifeUra(ActorParam* param)
+func 00388D78 NpcMilkBarMasterBase::NpcMilkBarMasterBase(ActorParam* param)
+func 0038923C ObjGtEvBottleMessage::ObjGtEvBottleMessage(ActorParam* param)
+func 003899B8 ObjPictureSahasPupil::ObjPictureSahasPupil(ActorParam* param)
+func 0038F454 void TagCameraAddDistance::apply()
+func 00393648 void AreaCameraAddDistance::apply()
+func 0038FC20 TagMiniGameTowerGoal::TagMiniGameTowerGoal(ActorParam* param)
+func 00391618 TagSageRoomCameraMgr::TagSageRoomCameraMgr(ActorParam* param)
+func 004BFC24 static bool NpcBase::findNewSage(s32* outId)
+func 00484738 void SRCResultTimeUp::executeCountWait()
+func 00484438 void SRCResultTimeUp::executeCount()
+func 004846E0 void SRCResultTimeUp::executeFinish()
+func 00584788 s32 ShadowLinkMgr::getShadowLinkDamage()
+func 00392480 void SRCResultGauge::setUp(AnimLayout* layout, sead::PtrArrayImpl* anims, nw::lyt::Pane* textPane, MessageWriter* writer)
+func 00392850 void SRCResultGauge::start(u32 value)
+func 0055BF20 bool SRCResultGauge::isDone()
+func 00511220 static s32 ObjIceRod::create(s32 ownerId, sead::Vector3f* position, s32 angle, bool isLv2)
+template 006678C0 StateMachine<EnemyIronSoldierBase>::change(s32 state)
+var 0073F820 EnemyParam sEnemyIronSoldierParam
+var 0073F868 EnemyParam sEnemyIronSoldierGreatParam
+var 0070AAE4 s32 sIronSoldierSightAngle
+var 0070AAE8 s32 sIronSoldierSwingAccelMin
+var 0070AAEC s32 sIronSoldierSwingAccelMax
+var 0070AAF0 s32 sIronSoldierSwingSpeed
+var 0070AAF4 s32 sIronSoldierBallRollSpeed
+var 0070AAF8 s32 sIronSoldierSwingHitAngle
+var 007470C4 sead::Vector3f sShadowLinkBowArrowOffset
+var 007470D0 sead::Vector3f sShadowLinkBowArrowShift
+var 0070AFD8 s32 sShadowLinkBowSpreadAngle
+var 0070D9F4 sead::Color4u8 sNpcBlacksmithWifeUraFilterColor
+var 0070DA08 sead::SafeString sNpcBlacksmithWifeUraAfterGameOverTalk
+var 00712718 const char* sTagMiniGameTowerGoalClearBgm
+var 00712780 s32 sSageRoomTriForceTurnSpeed
+var 00712784 s32 sSageRoomFollowTurnSpeed
+var 00712788 s32 sSageRoomEndAngle
+var 0071278C s32 sSageRoomRiseTurnSpeed
+var 00712790 s32 sSageRoomGetEndTurnSpeed
+var 0079AC40 sead::Vector3f sSageRoomExitCameraAt
+var 0079AC4C sead::Vector3f sSageRoomGetEndCameraAt
+var 00713598 f32 sSRCResultGaugeSpeed
+var 007136C8 sead::SafeString sSRCResultTimeUpLayoutName
+var 0069C6CC const s32 sConstantColorRegisters[6]
+local 0037EB40 query=b60 start=b34 end=b28 correction=b1c isBlocked=0,0.54.r4
+local 0037EC94 effect=b20
+local 0037EEE8 effect=b20
+local 0037F268 handleScale=b40 handleModelIndex=19,0.3.r0 greatHandleModelIndex=c,0.3.r0 ballHeap=26,0.25.r1 prevHeap=40,1.0.r7 chainHeap=ed,0.8.r1 prevHeap2=f7,1.0.k-52 chainModelIndex=11e,0.4.k-56 ownerId=b34 linkModel=135,0.4.r0 link=126,0.1.r4
+local 0037F7E8 toPlayer=b1020 playerAngle=0,0.13.r0 headAngle=b14
+local 0037F880 frames=0,0.26.r0
+local 0037F988 lookNum=9,0.9.r0
+local 0037FAE0 lookTime=1a,0.3.r0 nextLookPhase=2e,0.2.r0
+local 0037FC58 rollMatrix=b2080 handleMatrix=b10b0 linkScale=b1070 armMatrix=bb0 ballModelScale=b80 handleScale=b60 shapeSize=b4c rollAngles=b40 armJoint=0,0.28.r0 dx=7b,0.7.s1 dz=7b,0.9.s0 link=73,0.1.r0 shownLink=8d,0.0.r6 nextBallScale=ea,0.35.s0 modelScale=ea,0.51.r5 attackDirection=152,0.1.r4
+local 003801C8 fightDistance=33,1.0.s0 farDistance=35,0.0.s16 nearDistance=35,0.1.s17 dx=35,0.9.s1 dz=35,0.10.s0 farDx=48,0.5.s0 farDz=48,0.6.s1 walkSpeed=46,1.0.s0
+local 0038035C toPlayer=b1020
+local 003803F4 rate=3a,0.0.s0
+local 00380544 toPlayer=b1018
+local 00380600 framesShifted=4,0.1.r2
+local 0038063C toPlayer=b28 angleDifference=b1c headAngle=32,0.8.r6 absDifference=32,0.15.r0 dx=47,0.5.s0 dz=47,0.7.s1 lostDx=22,0.5.s0 lostDz=22,0.7.s1
+local 003807B0 sin=b48 cos=b44 toArm=b106c returnSin=b1048 returnCos=b1044 velocityX=6c,0.0.s0 velocityZ=6c,0.1.s1 returnAngle=8a,0.6.r0 nextState=ce,1.0.r1
+local 00380B64 laggingOffsets=b160 leadingOffsets=be8 leadingStep=b70 laggingStep=b1070 fromPlayer=b1064 throwStep=b1058 linkPosition=b4c targetLength=0,0.13.s16 playerDx=5d,0.6.s0 playerDz=5d,0.8.s1 stepLength=101,0.22.s0 lagRate=17b,0.0.s16 leadRate=189,0.0.s1 dx=17,0.6.s1 dz=17,0.8.s0 throwStepLength=17,0.28.s16 risingSwingRate=57,0.1.s0 fallingSwingRate=85,0.2.s0 shorterLength=f9,0.2.s0
+local 003812BC frames=0,0.16.r0
+local 003813A4 attribute=b,1.0.r2
+local 003813E8 frames=0,0.19.r0
+local 0038148C eventArg=b38 variation=0,0.23.F0
+local 003818A4 toPlayer=b2c playerAngle=0,0.16.r0 turnedAngle=b40 velocityY=0,0.28.s16 minVelocityY=0,0.30.s0 nextWalkSpeed=2a,0.3.s0 headTurnRate=35,0.4.r0
+local 00381C98 toStart=b28 direction=20,0.8.r0 velocityY=2c,0.3.s16 minVelocityY=2c,0.5.s0 nextWalkSpeed=3a,0.3.s0
+local 006745B0 toMass=b1028 angleDifference=b28 isBlocked=0,0.3.r7 absDifference=2d,0.7.r0
+local 00674A78 toActor=b1038 angleDifference=b20 layer=34,0.1.r0
+local 00673F8C behind=b18
+local 00673A84 soldier=29,0.4.r0 object=32,0.2.r0
+local 00674210 soldier=1b,0.4.r0 object=24,0.2.r0 isEnd=0,0.1.r0
+local 00674110 soldier=1d,0.4.r0 object=26,0.2.r0
+local 00673E0C soldier=28,0.4.r0 object=31,0.2.r0
+local 00674C5C soldier=25,0.4.r0 object=2e,0.2.r0
+local 00673D20 toTarget=b20
+local 00674308 shadowPosition=b18
+local 00674364 flags=0,0.6.r2
+local 006747C0 shadowPosition=b20 dx=97,0.4.s2 dz=97,0.6.s0 velocityX=8f,0.0.s1 velocityZ=97,0.10.s0 isStuck=a6,1.0.r0
+local 00674E08 toTarget=b20 stuckFrames=24,0.1.r3 fromStartX=2a,0.4.s0 fromStartZ=2a,0.5.s1
+local 00382C20 arrowOffset=b64 shotPosition=b58 arrowMatrix=b48
+local 00382A00 arg=b68 modelHeap=0,0.3.r1 prevHeap=a,0.2.r6 bowModel=d,0.18.r0 arrowModel=d,0.36.r0
+local 00398A48 arg=b58 modelHeap=0,0.1.r1 prevHeap=a,0.2.r5
+local 0038B15C arrowPosition=b48 arrowMatrix=b38 jointMatrix=0,0.8.r0
+local 0038AF80 arg=b48
+local 0038B0D0 arg=b50
+local 0038B204 arg=b48
+local 0038B298 arg=b50
+local 0038AFEC scale=0,0.2.s2 targetScale=c,1.0.s0 handMatrix=20,0.9.r1
+local 0038F6DC velocity=b54 target=b48 rupeePosition=b3c toTarget=b30 angle=13,0.4.r5 maxKind=78,1.0.r0 minKind=7e,1.0.r5 rupeeKind=7f,0.7.r6
+local 0038FC20 rupees=14,1.0.r0
+local 00389690 request=b68
+local 003893E4 request=b78
+local 0038989C framesLeft=0,0.4.r5 toTarget=b28 target=b34 step=b1028
+local 003899B8 request=bb0
+local 0038923C ownerId=b14 attribute=b20
+local 0038839C limit=b2c
+local 00393648 minX=17,0.5.s2 boxMin=17,0.6.r1 minZ=21,0.1.s3 maxX=27,0.1.s5 boxMax=27,0.2.r1 maxZ=2d,0.1.s6 side=3d,0.2.r0 rate=3d,0.3.s16
+local 003911F8 turn=0,0.5.r0 negatedTurn=b,0.3.s0
+local 003912B4 rampDegrees=0,0.14.s1 degreeStep=16,0.3.r0 degreesPerFrame=36,0.3.s0 evenRise=3f,0.3.s2 oddRise=3f,0.6.s0 evenStep=4a,0.6.s2 oddStep=4a,0.10.r1
+local 00390F6C limit=b1c
+local 0039088C limit=b1c
+local 003909C8 limit=b1c
+local 00390B70 limit=b3c cameraAt=b30 sageAngle=68,0.1.r0 sageX=56,0.2.s1 sageZ=56,0.0.s2
+local 003907F4 frames=0,0.2.r2 rampProduct=7,0.2.r2
+local 00390098 param=b60 target=b34 rampAngle=12,0.1.s16 rampStep=1d,0.5.r0 stepAngle=1d,0.18.s3 turnSpeed=34,0.0.s1 turnFrames=3a,0.3.r0 turn=6f,0.9.r5 speed=6c,0.1.r0 turnFrame=46,0.4.s1 fullSpeed=59,0.0.s2
+local 003904CC cameraAt=b90 rotation=b78 quat=b40 frame=28,1.0.r0 rampDegrees=78,0.5.s2 rampStep=5b,0.3.r0 degreesPerFrame=78,0.4.s3 fullTurnFrames=7f,0.3.r0 rampTurn=73,0.4.s0 turnPerFrame=78,0.1.s1
+local 00391078 rise=b18 frame=0,0.4.r1 isTurning=0,0.10.r3 rampFrame=e,0.1.F0 rampFrames=e,0.1.F1 riseSpeed=2d,0.1.s1
+local 004BFC24 sage=1a,0.0.r5
+local 004847A0 anims=b80 gauges=b6c groupName=136,0.0.r5 textPaneName=185,0.3.r9 gaugesEnd=185,0.4.r0 rank=14c,0.16.r4 typeInfo=1b4,0.3.r0
+local 00484564 rewardAnim=0,0.8.r1 child=0,0.19.r0
+local 0055BF20 isAnimPlaying=c,0.0.r0 isDone=e,1.0.r0
+local 00392480 buffer0=14,0.0.r0 buffer1=14,0.0.r1 firstAnim=31,0.0.r0
+local 00392578 nextValue=10,0.1.s3 remaining=26,0.7.s0 frame=67,0.3.s0 firstAnim=67,0.0.r0
+local 00392850 speed=5,0.4.s1
+local 00392778 frame=2b,0.2.s0 firstAnim=2b,0.1.r0
+local 0038789C offset=5,0.1.r12 color=12,0.2.r8 registerBits=12,0.7.r9
+local 0038F1D4 matrix=b78 rotation=b48
+local 0038F2E4 cosValue=a,0.12.s1 sinValue=a,0.15.s2
+local 00393410 matrix=b78 rotation=b48 jointAngle=e,0.11.r4
+local 003877BC rotation=b70 matrix=b40 isUpdated=26,0.15.r0 row=26,0.1.r5
+local 00388348 jointMatrix=7,0.3.r1
+local 00387D10 darkLight=b28
+local 00388654 modelInfo=b40
+local 00388D78 modelInfo=b38
+local 00511220 direction=b4c tilt=b40 param=b310 flags=1c,0.5.r0 rod=1c,0.24.r0
+local 00393508 value=b18 extraName=b14
+local 00394834 stageIter=b1040 roomIter=b1038 boxIter=b1030 roomId=b60 type=b5c box=b58 rootIter=b28 stageName=b,0.13.r4 area=5c,0.1.r0 endlessArea=9f,0.1.r0 x0=62,0.12.s2 x1=62,0.7.s5 y0=62,0.12.s3 y1=62,0.9.s4 z0=62,0.8.s0 z1=62,0.10.s1 node=84,1.0.r1 endlessNode=b9,1.0.r1
+local 00394BC4 node=a,1.0.r12 area=41,0.1.r0 ownNode=10,0.1.r5 hasRail=2b,0.1.r2 hasPolygon=2b,0.2.r3 index=2b,0.4.r0 mesh=36,1.1.r1 modelIndex=32,0.1.r1

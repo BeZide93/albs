@@ -1,0 +1,21 @@
+func 0056B720 bool nw::snd::internal::SequenceSoundInfoRecord::isReleasePriorityFix()
+func 0056B7D8 bool nw::snd::internal::OldStreamSoundInfoRecord::isLoop()
+func 0040F6FC void nw::snd::internal::ArchiveFileStream::close()
+func 0041D908 void nw::snd::internal::FrameHeap::clearSections()
+func 0041D9A0 bool nw::snd::internal::FrameHeap::disposeSectionsAtOnce(s32 sectionIndex)
+struct nw::snd::internal::driver::StreamTrackInfo D
+field nw::snd::internal::driver::StreamTrackInfo 0 u8 mVolume
+field nw::snd::internal::driver::StreamTrackInfo 1 u8 mPan
+field nw::snd::internal::driver::StreamTrackInfo 2 u8 mSurroundPan
+field nw::snd::internal::driver::StreamTrackInfo 3 u8 mSurroundMode
+field nw::snd::internal::driver::StreamTrackInfo 4 u8 mMainSend
+field nw::snd::internal::driver::StreamTrackInfo 5 u8 mFxSends[2]
+field nw::snd::internal::driver::StreamTrackInfo 7 u8 mLowPassFreq
+field nw::snd::internal::driver::StreamTrackInfo 8 s8 mBiquadFilterType
+field nw::snd::internal::driver::StreamTrackInfo 9 u8 mBiquadFilterValue
+field nw::snd::internal::driver::StreamTrackInfo A u8 mChannelCount
+field nw::snd::internal::driver::StreamTrackInfo B u8 mChannelIndices[2]
+field nw::snd::internal::driver::StreamDataInfoDetail 34 nw::snd::internal::driver::StreamTrackInfo mTrackInfos[4]
+field nw::snd::internal::VelocityRegionInfo C nw::snd::internal::AdshrCurve mAdshrCurve
+slot nw::snd::internal::ArchiveFileStream 38 void close()
+inside nw::snd::internal::BasicSound ~BasicSound() { mInitState = 3; }

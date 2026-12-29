@@ -1,0 +1,229 @@
+class S_00688AB0 WallCandidateArray
+class 006E71A0 EnemyMediumBossEvent
+class 006E71B4 EnemyDegTailBossEvent
+class 006E71C8 EnemyDeguRockBossEvent
+class 006E7218 EnemyJewelRockBossEvent
+class 006E722C EnemyHagureBossEvent
+class 006E7240 EnemyMediumGanonBossEvent
+class 006E7268 EnemyKnuckleMasterBossEvent
+class 006EFC8C nn::fnd::NonLockingExpHeap
+class 006EFCC8 nn::fnd::ThreadSafeExpHeap
+class 006EFD90 nn::os::EventSignaler
+parent 006E71A0 BossEvent
+parent 006E71C8 BossEvent
+parent 006E7204 BossEvent
+parent 006E7218 BossEvent
+parent 006E722C BossEvent
+parent 006E7240 BossEvent
+parent 006E7254 BossEvent
+parent 006E7268 BossEvent
+parent C_006E90CC SandDiver
+parent C_006E90E0 SandDiver
+parent C_006E90F4 SandDiver
+parent C_006E9108 SandDiver
+same S_00676B64 nw::ut::internal::LinkListImpl
+same S_00676B7C nw::ut::internal::LinkListImpl
+same S_00676B94 nw::ut::internal::LinkListImpl
+same S_00676BAC nw::ut::internal::LinkListImpl
+same S_00676BC4 nw::ut::internal::LinkListImpl
+same S_00676BDC nw::ut::internal::LinkListImpl
+enum Actor/Enemy/LikeLikeBaseState s32 { cLikeLikeBaseState_Walk = 0, cLikeLikeBaseState_GoHome = 1, cLikeLikeBaseState_ChasePlayer = 2, cLikeLikeBaseState_AttackPlayer = 3, cLikeLikeBaseState_EatStart = 4, cLikeLikeBaseState_Eat = 5, cLikeLikeBaseState_Spit = 6, cLikeLikeBaseState_Run = 7, cLikeLikeBaseState_Reaction = 8, cLikeLikeBaseState_Die = 9 }
+enum Actor/Enemy/SoldierBaseState s32 { cSoldierBaseState_Wait = 0, cSoldierBaseState_Walk = 1, cSoldierBaseState_Search = 2, cSoldierBaseState_Find = 3, cSoldierBaseState_Reaction = 4, cSoldierBaseState_Die = 5, cSoldierBaseState_Appear = 6, cSoldierBaseState_GrassAppear = 7, cSoldierBaseState_AppearAfter = 8 }
+struct nn::ngc::RegexNfaTransitionList C
+size WallCandidateArray 214
+size nn::os::EventSignaler 14
+file F_0064E9F4 Collision/WallTracerStepLeft
+file F_00650A24 Collision/WallTracerStepUp
+file C_006E71A0 Actor/Boss/EnemyMediumBossEvent
+file C_006E71B4 Actor/Boss/EnemyDegTailBossEvent
+file C_006E71C8 Actor/Boss/EnemyDeguRockBossEvent
+file C_006E71DC Actor/Boss/EnemySandBossEvent
+file C_006E7218 Actor/Boss/EnemyJewelRockBossEvent
+file C_006E722C Actor/Boss/EnemyHagureBossEvent
+file C_006E7240 Actor/Boss/EnemyMediumGanonBossEvent
+file C_006E7254 Actor/Boss/EnemyBlackShueyesBossEvent
+file C_006E7268 Actor/Boss/EnemyKnuckleMasterBossEvent
+file C_006E90CC Actor/Enemy/EnemyLeeverSandDiver
+file C_006E90E0 Actor/Enemy/EnemyDevilandSandDiver
+file C_006E90F4 Actor/Enemy/EnemyGueldManSandDiver
+file C_006E9108 Actor/Enemy/EnemyHockBockSandDiver
+file F_00654460 Actor/Enemy/EnemyLikeLikeStateBaseStates
+file F_00655414 Actor/Enemy/EnemyRupeeLikeStateBaseStates
+file F_00673A84 Actor/Enemy/EnemySoldierStateBaseStates
+file F_00657BD4 System/StateMachineEnemyBubble
+file F_0065A840 System/StateMachineEnemyKodongo
+file F_0065AF54 System/StateMachineEnemySoldier
+file F_0065CD54 System/StateMachineCounterDisplay
+file F_0065DC84 System/StateMachineEnemyKyameron
+file F_0065E8B8 System/StateMachineEnemyWirtBody
+file F_0065EDC8 System/StateMachineWorldCapture
+file F_0065F92C System/StateMachineObjMeganeLava
+file F_00660AE4 System/StateMachineEnemyRupeeLike
+file F_00661FE4 System/StateMachineEnemyFallMaster
+file F_006628D0 System/StateMachineEnemyTainonBase
+file F_00663810 System/StateMachineMojSwitchTongue
+file F_00663E64 System/StateMachineEnemyBigIceGimos
+file F_00665160 System/StateMachineObjTriForceBrave
+file F_00666318 System/StateMachineEnemyKnuckleMaster
+file F_006666E4 System/StateMachineMojJewelRockCandle
+file F_0066777C System/StateMachineTaskFileFormatCheck
+file F_0066BD18 System/StateMachineFileSelectBackground
+file F_0066CB14 System/StateMachineStaffCredit
+file F_0066E448 System/StateMachinePlayRecord
+file F_0066EEEC System/StateMachineGiriGiriResult
+file C_006EFC8C Library/NonLockingExpHeap
+file C_006EFCC8 Library/ThreadSafeExpHeap
+file C_006EFD90 Library/EventSignaler
+file F_006766F4 Sound/DriverCommandManagerDestruct
+file F_00676A08 Library/RegexNfaTransition
+file F_00676AF0 Library/GrElementConstructors
+file F_00676B64 Library/LinkListConstructors
+file F_006761A0 Library/ThreadParam
+file F_00688AB0 Collision/WallCandidateArray
+note 0064E9F4 Goes on from polygon to polygon until the length is used up or something stops it; wherever it ends, the wall must also reach up to the height of the painting, or be only a little too short at a slanted edge.
+note 00650A24 For moving up and down, and to find the upper edge of the painting above a point.
+note WallCandidateArray The polygons that touch the point where a step along the wall leaves the last one.
+note nn::fnd::NonLockingExpHeap The table of an ExpHeap without a lock; only one unused heap has it.
+note nn::fnd::ThreadSafeExpHeap The table of an ExpHeap with a lock, as the program's own heap and that of StreetPass have; their struct is ExpHeap.
+note nn::os::EventSignaler Wakes who waits for an event when it is called. Six are made at the start; no use of them was found.
+note 00676AA0 The list stands as a node in its own ring; the new node is the last one, or NULL if there is no memory left.
+note 0067626C Puts what a new thread's function will be called with on that thread's stack.
+note 0067627C The same for a function that gets a pointer.
+note EnemyLeeverSandDiver The owner is an EnemyLeever.
+note EnemyDevilandSandDiver The owner is an EnemyDeviland; its mEffect stops when a sand pillar comes up below it.
+note EnemyGueldManSandDiver The owner is an EnemyGueldMan.
+note EnemyHockBockSandDiver The owner is an EnemyHockBock, which gets its normal body back when a sand pillar comes up below it.
+note EnemyMediumBossEvent What follows when an EnemyMedium has lost all its life; it tells its owner by calling a function of it.
+note 00654770 The enemy jumps onto the player and starts eating as soon as it is close enough.
+note 006545D8 The closer the enemy still is to where it began to eat, the longer it waits before it chases again.
+note 006549D4 Only one of all Like Likes may eat the player at a time; the others give up and go home.
+note 00673D20 The soldier turns to its next target first and only walks when it looks at it.
+note 00673F54 When Appear goes on to AppearAfter, the soldier doesn't watch for the player yet.
+note 0065B098 An exit function also gets the state that follows.
+note 0065DF0C An exit function also gets the state that follows.
+note 00660AE4 An exit function also gets the state that follows.
+field WallCandidateArray C WallCandidate* mFreeCandidates
+field WallCandidateArray 10 WallCandidate* mWork
+field WallCandidateArray 14 WallCandidate mCandidates[32]
+field WallCandidateArray 194 void* mPtrWork[32]
+field EnemyMediumBossEvent 100 s32 mDieFunction[2]
+field EnemyDegTailBossEvent 100 s32 mDieFunction[2]
+field EnemyDeguRockBossEvent 100 s32 mDieFunction[2]
+field EnemyJewelRockBossEvent 100 s32 mDieFunction[2]
+field EnemyHagureBossEvent 100 s32 mDieFunction[2]
+field EnemyMediumGanonBossEvent 100 s32 mDieFunction[2]
+field EnemyKnuckleMasterBossEvent 100 s32 mDieFunction[2]
+field nn::os::EventSignaler 10 nn::os::LightEvent* mEvent
+field nn::ngc::RegexNfaTransitionList 0 nn::ngc::RegexNfaTransitionNode* mLast
+field nn::ngc::RegexNfaTransitionList 4 nn::ngc::RegexNfaTransitionNode* mFirst
+field nn::ngc::RegexNfaTransitionList 8 nn::ngc::RegexPool* mPool
+slot EnemyMediumBossEvent 08 void onDie()
+slot EnemyDegTailBossEvent 08 void onDie()
+slot EnemyDeguRockBossEvent 08 void onDie()
+slot EnemyJewelRockBossEvent 08 void onDie()
+slot EnemyHagureBossEvent 08 void onDie()
+slot EnemyMediumGanonBossEvent 08 void onDie()
+slot EnemyKnuckleMasterBossEvent 08 void onDie()
+slot nn::os::EventSignaler 0 void signal()
+func 0064E9F4 WallStepState WallTracer::stepLeft(WallStepResult* result, WallStep* step)
+func 00688AB0 WallCandidateArray::WallCandidateArray()
+func 0065DF0C static void exitState(StateMachine<EnemyLikeLikeStateBase>* machine, s32 next)
+func 00660AE4 static void exitState(StateMachine<EnemyRupeeLikeStateBase>* machine, s32 next)
+func 00676730 nn::fnd::NonLockingExpHeap::~NonLockingExpHeap()
+func 006767E4 nn::fnd::ThreadSafeExpHeap::~ThreadSafeExpHeap()
+func 00676724 void sead::BlockingQueue::destruct()
+func 006766F4 nw::snd::internal::DriverCommandManager* nw::snd::internal::DriverCommandManager::destruct()
+func 00676AA0 void nn::ngc::addRegexNfaTransition(nn::ngc::RegexNfaTransitionNode** node, nn::ngc::RegexNfaTransitionList* transitions)
+func 00676AF0 void nn::gr::constructCombinerSource(u8* source)
+func 00676AF4 void nn::gr::constructCombinerOperand(u8* operand)
+func 00676AF8 void nn::gr::constructVertexDataType(u8* dataType)
+func 00676B64 void nw::snd::internal::driver::constructFxList(nw::ut::internal::LinkListImpl* list)
+func 00676B7C void nw::snd::constructSoundList(nw::ut::internal::LinkListImpl* list)
+func 00676B94 void nw::snd::constructStreamSoundList(nw::ut::internal::LinkListImpl* list)
+func 00676BAC void nw::snd::constructSequenceSoundList(nw::ut::internal::LinkListImpl* list)
+func 00676BC4 void nw::snd::internal::constructTaskList(nw::ut::internal::LinkListImpl* list)
+func 00676BDC void nw::snd::constructWaveSoundList(nw::ut::internal::LinkListImpl* list)
+func 0067626C void nn::os::copyThreadParam(const s32* param, s32* copy)
+func 0067627C void nn::os::copyThreadParamPointer(void* const* param, void** copy)
+func 0067628C void nn::os::callThreadFunction(s32 function, s32* param)
+func 00676298 void nn::os::destroyThreadParam(void* param)
+func 00654550 void EnemyLikeLikeStateBase::exitEat(LikeLikeBaseState next)
+func 006545D8 void EnemyLikeLikeStateBase::exitRun(LikeLikeBaseState next)
+func 00654C3C void EnemyLikeLikeStateBase::exitEatStart(LikeLikeBaseState next)
+func 00655504 void EnemyRupeeLikeStateBase::exitEat(LikeLikeBaseState next)
+func 0065558C void EnemyRupeeLikeStateBase::exitRun(LikeLikeBaseState next)
+func 00673C00 void EnemySoldierStateBase::exitFind(SoldierBaseState next)
+func 00673C08 void EnemySoldierStateBase::exitWalk(SoldierBaseState next)
+func 00673F54 void EnemySoldierStateBase::exitAppear(SoldierBaseState next)
+func 00674364 void EnemySoldierStateBase::exitAppearAfter(SoldierBaseState next)
+func 006743A8 void EnemySoldierStateBase::exitGrassAppear(SoldierBaseState next)
+func 00655BF0 void EnemyRupeeLikeStateBase::exitEatStart(LikeLikeBaseState next)
+template 006584B0 StateMachine<EnemyMedium>::changeTo(s32 state)
+template 006666E4 StateMachine<MojJewelRockCandle>::changeTo(s32 state)
+var 00725B8C s32 sEnemyMediumTypeInfoGuard
+var 00725B90 s32 sEnemyMediumTypeInfo
+var 00725E94 s32 sEnemyDegTailTypeInfoGuard
+var 00725E98 s32 sEnemyDegTailTypeInfo
+var 00726134 s32 sEnemyDeguRockTypeInfoGuard
+var 00726138 s32 sEnemyDeguRockTypeInfo
+var 007261AC s32 sEnemySandBossTypeInfoGuard
+var 007261B0 s32 sEnemySandBossTypeInfo
+var 007261BC s32 sEnemyTogegomaTypeInfoGuard
+var 007261C0 s32 sEnemyTogegomaTypeInfo
+var 007261C4 s32 sEnemyWirtBodyTypeInfoGuard
+var 007261C8 s32 sEnemyWirtBodyTypeInfo
+var 0072643C s32 sEnemyJewelRockTypeInfoGuard
+var 00726440 s32 sEnemyJewelRockTypeInfo
+var 00726698 s32 sEnemyHagureTypeInfoGuard
+var 0072669C s32 sEnemyHagureTypeInfo
+var 007268B0 s32 sEnemyMediumGanonTypeInfoGuard
+var 007268B4 s32 sEnemyMediumGanonTypeInfo
+var 00726AA8 s32 sEnemyBlackShueyesTypeInfoGuard
+var 00726AAC s32 sEnemyBlackShueyesTypeInfo
+var 00726C30 s32 sEnemyKnuckleMasterTypeInfoGuard
+var 00726C34 s32 sEnemyKnuckleMasterTypeInfo
+local 00654550 playerMgr=c,0.1.r0
+local 00654770 playerMgr=0,0.2.r0
+local 00654884 playerMgr=0,0.12.r0
+local 00655504 playerMgr=c,0.1.r0
+local 00655724 playerMgr=0,0.2.r0
+local 00655838 playerMgr=0,0.12.r0
+local 006545D8 fromEatStartX=10,0.6.s2 fromEatStartZ=10,0.8.s1 closeness=10,0.14.s1
+local 0065558C fromEatStartX=10,0.6.s2 fromEatStartZ=10,0.8.s1 closeness=10,0.14.s1
+local 006548DC turn=0,0.14.r0
+local 00655890 turn=0,0.14.r0
+local 006549D4 toPlayer=b28 playerMgr=22,0.1.r0 playerMgr2=29,0.0.r0 range=32,0.4.s5
+local 00655988 toPlayer=b28 playerMgr=22,0.1.r0 playerMgr2=29,0.0.r0 range=32,0.4.s5
+local 00654B58 phase=0,0.6.r0 sinCos=0,0.13.r0
+local 00655B0C phase=0,0.6.r0 sinCos=0,0.13.r0
+local 00654D74 toPlayer=b18
+local 00655D28 toPlayer=b18
+local 0065B098 adjust=9,0.1.r5
+local 0065DF0C adjust=9,0.1.r5
+local 00660AE4 adjust=9,0.1.r5
+local 0065B104 function=0,0.4.r2 adjust=0,0.5.r1 object=c,0.2.r0
+local 0065DF78 function=0,0.4.r2 adjust=0,0.5.r1 object=c,0.2.r0
+local 00660B50 function=0,0.4.r2 adjust=0,0.5.r1 object=c,0.2.r0
+local 00673A84 adjust=32,0.0.r1
+local 00674110 adjust=26,0.0.r1
+local 00674210 adjust=24,0.0.r1
+local 00673C3C toPlayer=b14 turn=b18
+local 00673D20 targetAngle=13,0.6.r0 currentAngle=13,0.8.r1
+local 00673E0C adjust=31,0.0.r1
+local 00673F54 flags=0,0.3.r2
+local 006755BC check=0,0.3.r0
+local 0067567C check=0,0.3.r0
+local 0067573C check=0,0.3.r0
+local 006757FC check=0,0.3.r0
+local 006758BC check=0,0.3.r0
+local 0067597C check=0,0.3.r0
+local 00675A3C check=0,0.3.r0
+local 00675AFC check=0,0.3.r0
+local 00675BBC check=0,0.3.r0
+local 00675C7C check=0,0.3.r0
+local 00675D3C check=0,0.3.r0
+local 00675E2C effect=0,0.2.r1 emitterSet=b,0.0.r2
+local 006761A0 found=1e,0.0.r0 character=4,0.1.r12 nameLow=0,0.0.r1 nameHigh=0,0.1.r2 length=0,0.2.r3 shiftedHigh=8,0.4.r2 isNamed=13,0.1.F0 entry=14,1.1.r0 difference=17,0.6.F0
+local 00676AA0 newNode=0,0.4.r0
+local 0064E9F4 stack=b464 outcome=3f1,0.0.r0 rest=3fe,0.3.s24 reached=17b,0.1.s29 blockDistance=1de,0.13.s17 facing=9,0.131.s0 hitPolygon=173,1.0.r0 hitDistance=182,1.0.s0 isOnPolygon=17b,0.0.r1 otherTriangle=1c1,0.0.r0 other=1af,0.2.r4 reachedBefore=1af,0.4.s16 isBlocked=24e,0.18.r1 isAtEnd=264,1.0.r0 node=3fe,0.11.r8 triangle=40c,0.8.r4 planeDistance=440,0.5.s26 turnBits=467,0.1.r0 candidate=578,1.0.r2 wallNormalFlat=45d,0.5.r5 triangle2=4f0,0.1.r10 nextPolygon=5da,0.0.r4 nextState=662,0.3.r0 isRight=63a,0.8.r3 newSegment=646,1.0.r0 segmentNum=63a,0.0.r0 turn=5a5,1.0.r1 candidateIndex=5c6,0.4.r5 reachedPolygon=689,0.38.r9 polygonIndex=689,0.41.r4 upState=6e6,0.2.r0 topPosition=78e,0.0.r0 topPosition2=799,0.0.r0 lastPolygon=6ec,0.0.r0 missingHeight=6ef,0.1.s16 smallest=6ef,0.18.s6 nearestEdge=6ef,0.25.r9 edge=6ef,0.26.r4 slantCosine=72c,0.20.s0 slantLength=745,0.0.s1 backLength=745,0.6.s16 polygonIndex2=785,0.5.r4 reachedPolygon2=274,0.34.r9 polygonIndex3=274,0.37.r4 upState2=2cd,0.2.r0 topPosition3=371,0.0.r0 topPosition4=37c,0.0.r0 lastPolygon2=2d3,0.0.r0 missingHeight2=2d6,0.1.s16 smallest2=2d6,0.18.s6 nearestEdge2=2d6,0.25.r9 edge2=2d6,0.26.r4 slantCosine2=313,0.20.s0 slantLength2=32c,0.0.s1 backLength2=32c,0.6.s16 polygonIndex4=368,0.5.r4 listOfPolygon=802,0.2.r4 polygonNode=802,0.4.r0 reachedLength=a3,0.0.s22
+local 00650A24 stack=b42c hitPolygon=e4,0.1.r10 reached=9,0.82.s25 otherPolygon=67,1.1.r1 otherTriangle=74,0.1.r0 other=1b9,0.1.r4 outcome=612,0.0.r0 facing=114,0.42.s0 hitDistance=22e,1.0.s0 other2=23e,0.3.r4 otherPolygon2=24a,1.1.r1 blockDistance=277,0.13.s17 reachedBefore=23e,0.5.s16 lengthDifference=f8,0.3.s0 isBlocked=f8,0.4.r1 isAtEnd=101,1.0.r0 rest=308,0.11.s23 node=4a8,0.2.r6 triangle=31e,0.8.r4 planeDistance=4a3,1.0.s27 turn=363,0.9.s29 wallNormalFlat=36e,0.5.r5 triangle2=3ff,0.1.r10 candidate=48a,1.0.r2 wallTurnEntry=4c5,1.0.r0 candidateIndex=4d2,0.4.r10 candidateNum=4d2,0.9.r0 nextPolygon=4e7,0.1.r8 nextNode=4e7,0.2.r0 normalCosine=518,0.10.s0 hasRotation=529,0.5.r0 smallest=558,1.0.s3 edge=55a,0.6.r4 nearestEdge=57d,0.1.r11 nextStep=586,0.2.r4 nextState=60a,0.1.r0 nextListNode=614,0.2.r0 polygonNode=625,0.4.r0 listOfPolygon=625,0.2.r4 reachedLength=93,0.14.s22

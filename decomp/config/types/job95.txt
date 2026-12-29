@@ -1,0 +1,385 @@
+class 006F0D94 LiverBlueCounter
+class 006F0DBC LiverPurpleCounter
+class 006F0DE4 LiverYellowCounter
+parent 006F0D94 LiverNumberCounter
+parent 006F0DBC LiverNumberCounter
+parent 006F0DE4 LiverNumberCounter
+same S_005704A4 NewSoundList
+same S_00570D00_ DynamicMesh
+same S_007AF31C ClipCrossing
+same S_007AF370 ClipCrossing
+same S_007AF31C_4 sead::Vector3f
+same S_007AF370_4 sead::Vector3f
+same S_0057D87C sead::TaskClassId
+same S_0057D87C_ sead::TaskConstructArg
+same S_005808BC sead::TickSpan
+same S_00582A60 sead::Vector3f
+enum Sound/MmlArgType s32 { cMmlArgType_None = 0, cMmlArgType_U8 = 1, cMmlArgType_S16 = 2, cMmlArgType_VariableLength = 3, cMmlArgType_Random = 4, cMmlArgType_Variable = 5 }
+struct ClipPolygon 78
+struct ClipPolygonPoints 54
+struct ClipCrossing 8
+struct ClipCrossingList 54
+struct sead::TickSpan 8
+size LiverBlueCounter 64
+size LiverPurpleCounter 64
+size LiverYellowCounter 64
+file F_0056E5D0 Sound/MmlParserParse
+file F_0056F090 Sound/CurveLfoValue
+file F_0056F134 Sound/WaveFileReaderBlocks
+file F_0056F268 Sound/GroupFileReaderBlocks
+file F_0056F3E4 Library/FontTextWriterWidth
+file F_0056F43C Library/FontTextWriterHeight
+file C_006F0D94 Hud/LiverBlueCounter
+file C_006F0DBC Hud/LiverPurpleCounter
+file C_006F0DE4 Hud/LiverYellowCounter
+file F_005704A4 Sound/NewSoundListIsPlaying
+file F_005706B0 Collision/KclShapeSphereRadius
+file F_00570D00 Collision/ClipTriangle
+file F_005720B8 Library/FallbackFont
+file F_00573A00 Menu/MainSystemBaseSelectionDone
+file F_00575EB4 Menu/LinkCheckerIsPlayerOnMap
+file F_00576160 Menu/FileSelectBDecidedFile
+file F_00578DAC Menu/ItemSelectBalloonTouched
+file F_00579CEC Menu/ItemMenuGuideOnButton
+file F_00579EF8 Menu/ItemMenuIsClosed
+file F_0057D258 Gfx/ProjectionMatrix
+file C_006F4F20 Gfx/Projection
+file F_0057D740 Gfx/FrameBufferBind
+file F_0057D86C System/TaskClassId
+file C_006F50DC Camera/DirectCamera
+file F_0057E178 Input/ControllerMgrGetDevice
+file F_0057E254 Resource/FileDeviceMgrFind
+file F_0057E9F4 Message/MessageSetTextSize
+file F_0057EA74 System/MethodTreeNodeCriticalSection
+file F_0057EAC0 Gfx/GraphicsContextApply
+file F_0057F260 Sound/AudioDataMgrGetArchive
+file F_00580160 Camera/CameraVectors
+file F_005801EC Camera/CameraWorldToCamera
+file C_006F5488 Menu/TextMenuListPage
+file F_005807BC Library/ListFind
+file F_005808BC System/TickTimeDiffToNow
+file F_00580A88 Gfx/ViewportScissor
+file F_00581010 Effect/ResourceBufferSearchUser
+file F_005817C0 Sound/SoundLinkSearch
+file F_00581B9C Field/MapMgrHasRails
+file F_00581C5C Field/MapMgrCurrentRoom
+file F_00581F68 Field/MapMgrFloorHeight
+file F_005821B4 Field/MapMgrGetRoom
+file F_00582250 Field/MapMgrFlags
+file C_006E825C Cutscene/DemoSetLightPosCommand
+file F_00582A60 Cutscene/DemoMgrLightPosition
+file C_006EAC28 Cutscene/DemoSetLightDirectionCommand
+file F_00582CD0 Cutscene/DemoMgrLightDirection
+file F_00583678 Message/MessageInfoText
+file F_00584084 Save/SaveMgrPlayerName
+file F_005841A8 Actor/ActorMgrFind
+file F_00584740 Net/ShadowLinkMgrSaveProgress
+file F_005847C0 Net/ShadowLinkMgrOpponent
+file F_00584A38 Event/EventMgrIsUnused
+file F_00584BC4 Actor/ActorModelFind
+file F_00584D14 Actor/ActorModelExcludeBones
+file F_00584E00 Actor/ActorModelTiltFront
+file F_00584E64 Actor/ActorModelGround
+file F_0058791C Sound/SoundMgrIsPlaying
+file F_00587A78 Sound/SoundMgrPlayAtPane
+file F_00587DDC Sound/SoundMgrPlayIdAtPane
+file F_00587F74 Sound/SoundMgrPlaySE
+file F_00588004 Sound/SoundMgrPanePan
+file F_00588090 Sound/SoundMgrEnvSoundKind
+file F_00588258 Sound/SoundMgrRiddle
+file F_005883B0 Sound/SoundMgrDarkWorldIntro
+file F_00588A88 Sound/SoundMgrPlaySystemSound
+file F_00588FD4 Camera/CameraMgrCurrentParam
+file F_0058959C Camera/CameraMgrDistance
+file F_00589F28 Actor/Enemy/EnemyAmosRange
+file F_0058A4BC Actor/Enemy/CastLine
+file F_0058AC78 Actor/Enemy/EnemyBaseAnimSpeed
+file F_0058D59C Save/PlayerObjectMgrSave
+file F_0058D6D0 Menu/MenuMgrItemTutorial
+file F_0058D7CC Menu/MenuMgrCollectMenu
+file F_0058D888 Menu/MenuMgrPinMenu
+file F_0058D9B4 Menu/MenuMgrStadium
+file F_0058DA04 Menu/MenuMgrWipe
+file F_0058DA7C Menu/MenuMgrKinStaWindow
+file F_0058DB74 Menu/MenuMgrItemMenu
+file F_0058DBA4 Menu/MenuMgrSelectWarpPoint
+file F_0058DC40 Menu/MenuMgrWarpChoices
+file F_0058DD10 Menu/MenuMgrPinHeld
+file F_0058DDB0 Menu/MenuMgrMainGameScene
+file F_0058E0A8 Menu/MenuMgrDemoAButton
+file F_0058E1A8 Menu/MenuMgrPinTaken
+file F_0058E26C Menu/MenuMgrSave
+file C_006C7880 Actor/Object/ObjJavelinLineContact
+file C_006CE020 Actor/Object/ObjZoraFireMoveContact
+file C_006DAE14 Actor/AreaGroundColorContact
+file C_006DF80C Event/TalkFlowPlayerDestructor
+file C_006F0374 Sound/SoundDataManagerFileAddress
+file C_006F06F4 Sound/PlayerHeapDataManagerFileAddress
+file C_006D68E4 Resource/ArchiveResourceDestructor
+file C_006D3BF4 Resource/ModelResourceDestructor
+file C_006CE0A4 Sound/SoundSourceDestructor
+file C_006DA4D4 Sound/SoundSourceFactoryDestructor
+file C_006DC738 Message/GameTagProcessorDestructor
+file C_006F031C Sound/Sound3DManagerAmbientArg
+file C_006E07D4 Sound/AudioPlayerSetupSound
+file C_006EBBE8 Cutscene/DemoLinkJointMatrix
+file C_006F2D08 Menu/SRCSettingTopDestructor
+file C_006F378C Menu/SRCRecordListWindowDestructor
+file C_006F398C Menu/SRCMedalWindowDestructor
+file C_006F3E78 Menu/MainSystemItemTutorialDestructor
+file C_006F425C Menu/RentalShopTutorialDestructor
+file C_006EB380 Layout/LayoutWindowDestructor
+file C_006E5C24 Hud/KinStaCounterNumber
+file C_006E81E8 Hud/GameCoinCounterNumber
+file C_006F07B8 Sound/WaveSoundPlayerInvalidateData
+file C_006F08B4 Sound/SequenceSoundPlayerInvalidateData
+file C_006CD780 Actor/Object/ObjFireBallHost
+file C_006CDF00 Actor/Object/ObjWirtBeamHost
+file C_006D1944 Actor/Object/ObjShockWaveHost
+file C_006D1A0C Actor/Object/ObjSwordBeamHost
+file C_006D1C98 Actor/Object/TagEventTalkHost
+file C_006D2308 Event/AreaEventTalkHost
+file C_006D6E00 Actor/AreaChangeClipHost
+file C_006DA788 Actor/TagSoundPlayerHost
+file C_006DAB80 Actor/AreaChangeSceneHost
+file C_006DAC3C Actor/AreaDropBeeTreeHost
+file C_006DADB0 Actor/AreaGroundColorHost
+file C_006DAE74 Actor/AreaRockCheckerHost
+file C_006DDAE8 Actor/AreaDropBombTreeHost
+file C_006DDBA4 Actor/Object/AreaDropBaseHost
+file C_006DDC60 Actor/AreaDropOnSwitchHost
+file C_006E0EAC Actor/AreaDropAppleTreeHost
+file C_006E0F68 Actor/Object/AreaDropFairyTreeHost
+file C_006E1024 Actor/Object/AreaDropRupeeTreeHost
+file C_006E3324 Actor/Object/AreaDropKinStaTreeHost
+file C_006E4C38 Actor/Object/AreaDropRandom1TreeHost
+file C_006E4CF4 Actor/Object/AreaDropRandom2TreeHost
+file C_006E4DB0 Actor/Object/AreaDropRandom3TreeHost
+file C_006E4EB0 Event/AreaEventTalkScriptedHost
+file C_006E5EB0 Actor/AreaPlayerStateCheckHost
+file C_006E70FC Actor/TagSwitchSoundPlayerHost
+file C_006E73DC Event/AreaEventTalkEpilogueHost
+file C_006E7E2C Actor/Boss/ObjMediumGanonFireObjHost
+file C_006EBB1C Actor/AreaLoadHost
+file C_006F028C Sound/Sound3DActorAmbientArg
+file F_0058F43C Actor/ActorFilters1
+file F_0058F64C Actor/ActorFilters2
+file F_0058F98C Actor/ActorFilters3
+file F_0058FA08 Heap/DeleteArray
+file F_0058FAAC Heap/AllocateAligned
+file F_0058FB28 Library/CecMessageIdClear
+file F_0058FB74 Menu/MenuMgrPinRecord
+file F_0058FBE8 Library/GxCommands
+file F_00590570 Math/Acos
+file F_005909A0 Math/FloatFunctions
+file F_0058DFB0 Menu/MenuMgrGetItemMessageWindow
+note 0056E5D0 Executes one command of the sequence; 1 at the track's end. The bytes 0xA0 to 0xA5 before a command change where its arguments come from (random, variable) or make it conditional (0xA2).
+note 0056EB4C Reads an argument the way its type says: from the sequence itself, as a random number between two limits, or from a variable.
+note ClipPolygon What is left of a triangle after a cut: up to nine corners.
+note ClipPolygonPoints The texture coordinates of a ClipPolygon's corners.
+note ClipCrossing A corner that a cut has made on an edge of the polygon.
+note 00570D00 Cuts the triangle by every plane in turn and adds what is left to the mesh as a fan of triangles; new corners that lie too close together are merged.
+note 0057D87C The class is given by a number, a function that makes the task, or a name; the game sets no functions for numbers and names.
+note 005807BC The comparison returns 0 for items that match.
+note 00582A60 Lights 1 or 2 alone, or with any other number all three.
+note 00582CD0 The angles are in degrees; lights 3 and up are the second set.
+note 0058959C Cameras without a distance of their own give -1.
+note 0058DBA4 Whether the upper screen shows the name of a warp point and can be closed; also true where no name is shown.
+note 0058F4B4 Unlike isMediumSoldier, any soldier.
+note 0058F734 The filter's byte at 4 says which way along the wall: 1 for a positive speed.
+note 0058FBB8 The assignment of all structs of this size: pins, the state of ADPCM sounds, spawn requests.
+note 0058FBFC 0 for zero, 3 for infinity, 4 for a denormal number, 5 for a normal one, 7 for not a number.
+note 0058F98C The same test as isMediumFire, for the filters of EnemyMedium.
+note 0058E538 What getFileAddressImpl does, for calls through the SoundArchiveLoader.
+note sead::NullFont The font for text without any other one: letters of a fixed size that are not drawn.
+note 00588258 The player after the one for the music.
+note 005919C4 For angles too large to subtract the quarter turns directly; gives what is left and which quarter it is.
+field ClipPolygon 0 s32 mNum
+field ClipPolygon 4 s32 mNumMax
+field ClipPolygon 8 sead::Vector3f* mCorners
+field ClipPolygon C sead::Vector3f mBuffer[9]
+field ClipPolygonPoints 0 s32 mNum
+field ClipPolygonPoints 4 s32 mNumMax
+field ClipPolygonPoints 8 sead::Vector2f* mPoints
+field ClipPolygonPoints C sead::Vector2f mBuffer[9]
+field ClipCrossing 0 s32 mCorner
+field ClipCrossing 4 sead::Vector3f* mPosition
+field ClipCrossingList 0 s32 mNum
+field ClipCrossingList 4 s32 mNumMax
+field ClipCrossingList 8 ClipCrossing* mCrossings
+field ClipCrossingList C ClipCrossing mBuffer[9]
+field sead::TaskConstructArg 4 sead::TaskMgr* mTaskMgr
+field sead::TickSpan 0 s64 mSpan
+slot LiverBlueCounter 1C sead::SafeString* getOwnPaneName()
+slot LiverPurpleCounter 1C sead::SafeString* getOwnPaneName()
+slot LiverYellowCounter 1C sead::SafeString* getOwnPaneName()
+func 0058F2C4 sead::SafeString* TagEventTalk::getEventPlayerName()
+func 0058F294 sead::Vector3f* ObjWirtBeam::getScale()
+func 0058E368 bool ObjZoraFire::onMoveContact(ContactInfo* contact)
+func 0058F108 void nw::snd::internal::driver::WaveSoundPlayer::invalidateData(const void* start, const void* end)
+func 0056E5D0 s32 nw::snd::internal::driver::MmlParser::parse(nw::snd::internal::driver::MmlSequenceTrack* track, bool playsNotes)
+func 0056EB4C s32 nw::snd::internal::driver::MmlParser::readArg(u8** address, nw::snd::internal::driver::SequenceSoundPlayer* player, nw::snd::internal::driver::MmlSequenceTrack* track, MmlArgType type)
+func 0058F008 sead::SafeString* KinStaCounter::getPaneName()
+func 0058EFE8 s32 KinStaCounter::getNumber()
+func 0058EFC8 s32 KinStaCounter::isHeld()
+func 0058F0FC sead::SafeString* GameCoinCounter::getPaneName()
+func 0058F0D4 s32 GameCoinCounter::getNumber()
+func 0058F0B4 s32 GameCoinCounter::isHeld()
+func 0058F014 void NumberCounterWidget::holdCountSE(s32 soundId)
+func 0058F064 void NumberCounterWidget::playEndSE(s32 soundId)
+func 005704A4 bool NewSoundList::isPlaying(s32 soundId)
+func 00570D00 s32 ClipTriangle::clip(DynamicMesh* outMesh, ClipPlane* planes, s32 planeNum, f32 minEdgeLengthSq, bool hasTexCoords)
+func 0068C570 ClipPolygon::ClipPolygon()
+func 0068C554 ClipPolygonPoints::ClipPolygonPoints()
+func 00576160 s32 FileSelectB::getDecidedFile()
+func 0057D87C sead::TaskBase* sead::TaskClassId::create(sead::TaskConstructArg* arg)
+func 0057E254 sead::FileDevice* sead::FileDeviceMgr::findDevice(const sead::SafeString& driveName)
+func 005808BC void getTimeSince(sead::TickSpan* outSpan, sead::TickTime* start)
+func 00582A60 void DemoMgr::setLightPosition(sead::Vector3f* position, s32 lights)
+func 00582CD0 void DemoMgr::setLightDirection(s32 light, f32 angleX, f32 angleY)
+func 00587A78 bool SoundMgr::holdSEAtWidget(s32 soundId, LayoutWidget* widget, SoundHandle* handle)
+func 00587DDC bool SoundMgr::playSEAtWidget(s32 soundId, LayoutWidget* widget, SoundHandle* handle)
+func 0058959C bool CameraMgr::hasDistance()
+func 0058DBA4 bool MenuMgr::isWarpPointReady()
+func 0058E0D4 bool MenuMgr::isItemSlideTutorialOpen()
+func 0058E3B0 bool AreaGroundColor::onContact(ContactInfo* contact)
+func 0058E498 void* nw::snd::SoundDataManager::setFileAddressToTable(u32 fileId, const void* address)
+func 0058E4BC void* nw::snd::internal::PlayerHeapDataManager::setFileAddressToTable(u32 fileId, const void* address)
+func 0058E59C void* nw::snd::internal::PlayerHeapDataManager::getFileAddressImpl(u32 fileId)
+func 0058E99C void* nw::snd::Sound3DManager::allocAmbientArg(u32 size)
+func 0058E988 void nw::snd::Sound3DManager::freeAmbientArg(void* arg, const nw::snd::internal::BasicSound* sound)
+func 0058F414 void nw::snd::Sound3DActor::updateAmbientArg(void* arg, const nw::snd::internal::BasicSound* sound)
+func 0058E9F0 s32 sead::AudioPlayer::setupSound(nw::snd::SoundHandle* handle, u32 soundId, bool isHeld, nw::snd::StartInfo* startInfo)
+func 0058F174 void nw::snd::internal::driver::SequenceSoundPlayer::invalidateData(const void* start, const void* end)
+func 0058F440 bool isAreaEventTalk(void* filter, ActorBase* actor)
+func 0058F4B4 bool isAnyMediumSoldier(void* filter, ActorBase* actor)
+func 0058F6C0 bool isBoomerang(void* filter, ActorBase* actor)
+func 0058F734 bool isFlatLightArrowInDirection(void* filter, ActorBase* actor)
+func 0058F87C bool isMediumThunder(void* filter, ActorBase* actor)
+func 0058F98C bool isMediumFire2(void* filter, ActorBase* actor)
+func 0058FBB8 void copySixBytes(void* out, const void* in)
+func 0058FBE8 void fillWord(u32* out, u8 value)
+func 0058FBFC s32 classifyFloat(s32 bits)
+func 0059069C static f32 atan2F(f32 y, f32 x)
+func 00590B1C static f32 expF(f32 x)
+func 00590D4C static f32 floorF(f32 x)
+func 00590DEC static f32 fmodF(f32 x, f32 y)
+func 005807BC sead::ListNode* findInList(sead::ListNode* list, const void* item, s32 offset, void* compare)
+func 0058E538 void* nw::snd::SoundDataManager::getFileAddressForLoader(u32 fileId)
+func 0058EA60 sead::Matrix34f* C_006ED8BC::getJointMatrix(const char* name)
+func 0058F28C sead::Vector3f* ObjFireBall::getScale()
+func 0058F2A4 sead::Vector3f* ObjShockWave::getScale()
+func 0058F2B4 sead::Vector3f* ObjSwordBeam::getScale()
+func 0058F29C f32* ObjWirtBeam::getMatrix()
+func 0058F2AC f32* ObjShockWave::getMatrix()
+func 0058F2BC f32* ObjSwordBeam::getMatrix()
+func 0058F308 f32* AreaChangeScene::getMatrix()
+func 0058F3E8 f32* ObjMediumGanonFireObj::getMatrix()
+func 0058F2DC sead::SafeString* AreaEventTalk::getEventPlayerName()
+func 0058F2E8 sead::SafeString* AreaChangeClip::getEventPlayerName()
+func 0058F300 sead::SafeString* TagSoundPlayer::getEventPlayerName()
+func 0058F310 sead::SafeString* AreaDropBeeTree::getEventPlayerName()
+func 0058F31C sead::SafeString* AreaGroundColor::getEventPlayerName()
+func 0058F328 sead::SafeString* AreaRockChecker::getEventPlayerName()
+func 0058F334 sead::SafeString* AreaDropBombTree::getEventPlayerName()
+func 0058F340 sead::SafeString* AreaDropBase::getEventPlayerName()
+func 0058F34C sead::SafeString* AreaDropOnSwitch::getEventPlayerName()
+func 0058F368 sead::SafeString* AreaDropAppleTree::getEventPlayerName()
+func 0058F374 sead::SafeString* AreaDropFairyTree::getEventPlayerName()
+func 0058F380 sead::SafeString* AreaDropRupeeTree::getEventPlayerName()
+func 0058F38C sead::SafeString* AreaDropKinStaTree::getEventPlayerName()
+func 0058F398 sead::SafeString* AreaDropRandom1Tree::getEventPlayerName()
+func 0058F3A4 sead::SafeString* AreaDropRandom2Tree::getEventPlayerName()
+func 0058F3B0 sead::SafeString* AreaDropRandom3Tree::getEventPlayerName()
+func 0058F3BC sead::SafeString* AreaEventTalk_::getEventPlayerName()
+func 0058F3C8 sead::SafeString* AreaPlayerStateCheck::getEventPlayerName()
+func 0058F3D4 sead::SafeString* TagSwitchSoundPlayer::getEventPlayerName()
+func 0058F3DC sead::SafeString* AreaEventTalkEpilogue::getEventPlayerName()
+func 0058F3F0 sead::SafeString* AreaLoad::getEventPlayerName()
+func 005720D0 f32 sead::NullFont::getHeight()
+func 005720B8 f32 sead::NullFont::getCharWidth()
+func 005720C8 void sead::NullFont::begin()
+func 005720C4 void sead::NullFont::end()
+func 005720CC void sead::NullFont::print(sead::Projection* projection, sead::Camera* camera, sead::Matrix34f* matrix, sead::Color4f* color, const char16* text, s32 length)
+func 00691F88 s32 _frem(s32 x, s32 y)
+func 00601AA0 s32 sqrtBits(s32 bits)
+func 00588258 nw::snd::SoundPlayer* SoundMgr::getSecondSoundPlayer()
+func 005919B4 f32 underflowF()
+func 005919C4 f32 reduceAngleF(s32* outQuadrant, s32 bits, f32 angle)
+var 00713450 sead::SafeString sLiverBlueNumberPaneName
+var 00713458 sead::SafeString sLiverPurpleNumberPaneName
+var 00713460 sead::SafeString sLiverYellowNumberPaneName
+var 00713468 sead::SafeString sLiverBluePaneName
+var 00713470 sead::SafeString sLiverPurplePaneName
+var 00713478 sead::SafeString sLiverYellowPaneName
+var 00713428 sead::SafeString sKinStaCounterNumberPaneName
+var 00713400 sead::SafeString sGameCoinCounterNumberPaneName
+var 00733CA4 ClipPolygon sClipPolygons[2]
+var 00733D94 ClipPolygonPoints sClipPolygonPoints[2]
+var 007AF314 ClipCrossingList sClipCrossings
+var 007AF368 ClipCrossingList sClipCrossingsWithPoints
+var 00709D0C s32 sClipPolygonsGuard
+var 00709D08 s32 sClipPolygonPointsGuard
+var 0072715C s32 sClipCrossingsGuard
+var 00727160 s32 sClipCrossingsWithPointsGuard
+var 00716650 s32 sTaskIdCreator
+var 00716654 s32 sTaskNameCreator
+local 0056E5D0 commandByte=80,0.0.F0 arg8=e6,0.7.r10 result=114,0.0.r0 exValue=148,0.6.r3 argType=0,0.5.r0 secondArgType=0,0.6.r9 hasArgType=0,0.9.r1 isExecuted=0,0.10.r6 player=0,0.7.k-44 command=0,0.13.r5 velocity=58,0.2.r9 length=58,0.10.r8 key=58,0.12.r0 arg=9a,0.7.r3 secondArg=ef,0.6.r8 trackNo=ab,0.4.r3 trackOffset=ab,0.16.r0 wait=8f,0.5.r0 exCommand=120,0.3.r5 variableNo=12b,0.3.r8 exArg=130,0.6.r0
+local 0056EB4C value=0,0.0.r4 min=39,0.9.r4 max=39,0.18.r5 byte=1d,0.3.r0 byte2=1d,0.3.r0 byte3=1d,0.3.r0 variableNo=26,0.3.r1
+local 0056EC9C block=0,0.3.r0 index=0,0.6.r1 offset=10,1.0.r1
+local 0056F15C block=0,0.2.r5 index=0,0.5.r1 offset=f,1.0.r1
+local 0056F1C4 block=0,0.3.r0 index=0,0.6.r1 offset=10,1.0.r1
+local 0056F268 block=0,0.2.r5 index=0,0.5.r1 offset=f,1.0.r1
+local 0056F2D0 block=0,0.3.r0 index=0,0.6.r1 offset=10,1.0.r1
+local 0056F33C block=0,0.2.r5 index=0,0.5.r1 offset=f,1.0.r1
+local 0056F090 value=0,0.1.s0 curveValue=f,1.0.s0 curveFunction=b,0.2.r0
+local 0057D2C4 positionX=1b,0.2.s9 inverseW=1b,0.6.s10
+local 0057D87C creator=b,0.0.r3 task=f,0.2.r0 result=0,0.2.r2
+local 0057E178 device=4,0.2.r0
+local 0057EAC0 commandAddress=b10 commands=0,0.5.r1 commandsEnd=0,0.9.r0
+local 0058077C pairNum=b,0.1.r1
+local 005808BC nowHigh=0,0.2.r1 nowLow=0,0.2.r0 startLow=0,0.3.r2 spanHigh=0,0.5.r1
+local 00580A88 position=b20 size=b18
+local 00581048 entry=7,0.2.r5
+local 005817F0 entry=7,0.2.r5
+local 005810A4 nameTable=27,0.3.r6 error=17,0.3.r1 message=17,0.1.r3
+local 00581850 userNum=18,0.0.r0 nameTable=18,0.4.r7 user=1e,0.3.r4
+local 00581A18 cellX=0,0.27.r1 cellZ=0,0.30.r0
+local 00581AD8 removedFlagsNum=0,0.9.F0 flag=c,0.4.r0
+local 00582C90 slot=0,0.2.r0 actor=4,0.0.r0
+local 00582DA4 slot=0,0.2.r0 actor=4,0.0.r0
+local 00582DD4 kind=0,0.3.r5 length=0,0.9.r0 newLength=16,0.1.r4
+local 00583794 letter=14,0.0.r1 copiedLetter=40,0.0.r1 outText=c,0.5.r2 tag=1a,1.0.r1 endLetter=1f,1.0.r0 end=22,0.1.r0
+local 00584084 name=b20 nameText=c,0.9.r0
+local 005841A8 filter=b10
+local 005841D8 filter=b10
+local 00584C14 nameText=0,0.8.r0 nodeIndex=0,0.14.r0 mesh=19,1.1.r2
+local 00584D1C nameText=0,0.9.r8 joint=0,0.17.r6 bone=17,1.0.r4
+local 0058791C nameText=0,0.7.r4
+local 00587A78 ownHandle=b88 sound3DInfo=b28 isStarted=1e,1.0.r5 isPanned=0,0.5.r6 result=31,0.2.r0 usedHandle=0,0.4.r4
+local 00587DDC ownHandle=b88 sound3DInfo=b28 isStarted=1e,1.0.r5 isPanned=0,0.5.r6 result=31,0.2.r0 usedHandle=0,0.4.r4
+local 00587BE0 ownHandle=b88 sound3DInfo=b28 isStarted=2a,1.0.r5 isPanned=13,0.3.r8 result=11,1.0.r0 usedHandle=13,0.2.r4 nameText=0,0.9.r4
+local 00588004 positionX=0,0.1.s0 pan=b,1.0.s0
+local 00588268 isReading=26,1.0.r0 riddleName=0,0.9.r6 shortRiddleName=17,0.7.r5 shortItemId=17,0.11.r0
+local 00588354 nameText=0,0.7.r4
+local 005883B0 soundInfo=b20 isFound=0,0.7.F0
+local 005883F8 result=e,1.0.r0 nameText=0,0.7.r4
+local 0058843C isDarkBgmPlaying=1a,0.5.r0
+local 0058A4BC collector=b60 query=b90 isHit=73,0.0.r0 startX=5d,0.2.s7 endX=3f,0.16.s6
+local 00589F28 isOutside=1b,1.0.r0 heightDiff=0,0.11.s0 minHeightDiff=e,1.0.s1
+local 005895C4 floorCode=e,0.1.r0 slopeFloorCode=2b,0.1.r0
+local 0058E498 table=0,0.0.r3 oldAddress=2,1.0.r0 entryOffset=4,0.1.r1
+local 0058E538 fileManager=0,0.1.r0
+local 0058E4BC entry=7,0.0.r1 oldAddress=7,0.1.r0 freeEntry=1a,0.1.r3
+local 0058E9F0 result=f,1.0.r0
+local 0058F014 handle=b70
+local 0058F064 handle=b70
+local 0058FBFC kind=0,0.1.r0 exponent=3,0.1.F0
+local 005902C4 written=b,0.1.r6 num=f,0.0.r4 pairNum=12,0.1.r12 command=0,0.4.r3 commandEnd=0,0.4.r12
+local 0059038C written=f,0.1.r7 num=12,0.2.r0 restNum=18,0.3.r6 source=12,0.4.r5 command=0,0.7.r4 commandEnd=0,0.8.r0
+local 00590570 xBits=0,0.0.r4
+local 0059069C yBits=0,0.0.r0 xBits=0,0.1.r1
+local 00590D4C valueBits=0,0.0.r0 exponent=0,0.3.r1
+local 00590DEC remainder=17,0.3.s0
+local 0058F108 wasCallbackRegistered=a,0.3.F0
+local 00570D00 side=4a,0.2.r0 outPolygon=26e,0.5.r4 distance=28d,0.15.s18 firstDistance=28d,0.16.s20 nextDistance=2b0,0.11.s17 currentCorner=2a4,1.0.r8 nextCorner=2ab,1.0.r7 distance2=7a,0.17.s18 firstDistance2=7a,0.18.s20 nextDistance2=a8,0.12.s17 outPolygon2=4f,0.12.r4 outPoints=4f,0.16.r5 currentCorner2=92,1.0.r11 nextCorner2=99,1.0.r10 nextSide=3db,0.2.r0 nextPlane=3e4,0.1.r0 lastSide=3ea,0.0.r0 resultPolygon=3ea,0.5.r1 resultPoints=3ea,0.9.r10

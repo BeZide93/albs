@@ -1,0 +1,33 @@
+passes C_00725ED0 004FD464
+passes C_00726118 004FD464
+passes C_00726188 004FD464
+passes C_007261A8 004FD464
+passes C_007261D0 004FD464
+passes C_00726428 004FD464
+passes C_00726430 004FD464
+passes C_00726448 004FD464
+passes C_007268BC 004FD464
+passes C_00726B84 003AB048
+passes CaptureFader 0048E140
+passes DisposerBase 0010DA7C
+passes EnemyIronSoldierType 004FD464
+passes EnemySubModel 0010DA7C
+passes EnemyWizrobeType 004FD464
+passes MapVRBase 00150E40
+passes MassBlockColorBase 001E56CC
+passes MassBlockColorWidth 001E56CC
+passes NpcShopManMagicCommon 006538F0
+passes WaterSurface 001BA8C4
+plain sead::LookAtCamera
+plain sead::MethodTreeNode
+plain CollisionShape
+field MassBase 484 void* mBlockBuffer[96]
+field ResourceLevel 18 void* mResourceBuffer[196]
+field CameraLimitAreaMgr 124 void* mAreaBuffer[64]
+field CounterDisplay 40 void* mIdleCounterBuffer[4]
+field CounterDisplay 5C void* mShownCounterBuffer[4]
+passes C_007263D0 0048E140
+parent C_006E6944 ActorTalker
+parent C_006E9D90 ActorTalker
+parent C_006EA688 ActorTalker
+passes C_006E6944 0036D6F4

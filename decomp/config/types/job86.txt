@@ -1,0 +1,365 @@
+class C_006F1D44 SellKimoTextSearcher
+class C_006F1ED0 SRCSignBoardTextSearcher
+class C_006F1DBC WarpIcon
+class C_006F20C0 FileSelectT
+class C_006F34EC WarpBalloon
+class C_006F7F74 KimoSelector
+class S_00689DF8 KimoPositions
+parent C_006F1D44 LayoutTextSearcher
+parent C_006F1ED0 LayoutTextSearcher
+same S_00451C5C C_006F1DBC
+same S_00451C5C_ MapIcon
+same S_0047D480 C_006F34EC
+same S_00451C5C_1C AnimLayout
+same S_00569310 nw::ut::Rect
+same S_004523F8 SelectWarpPoint
+same S_00452CA0 SelectWarpPoint
+same S_0045295C SelectWarpPoint
+same S_00455138 LinkChecker
+same S_004511E0 SellKimo
+same S_00451050 SelectButtonBase
+same S_004A58B0 C_006F7F74
+same S_004A5D48 C_006F7F74
+same S_C_006F1D58_144 nw::lyt::TextBox
+same S_C_006F1D58_148 nw::lyt::TextBox
+same S_C_006F1E00_1D0 nw::lyt::Pane
+same S_C_006F1B5C_94 nw::lyt::Pane
+same S_004523F8_260 C_006F438C
+same S_004523F8_264 C_006F438C
+same S_004523F8_B0 GameTextBox
+same S_004523F8_B4 GameTextBox
+same S_0045DBFC C_006F20C0
+same S_0045DC34 C_006F20C0
+same S_0045E248 C_006F20C0
+same S_0045E28C C_006F20C0
+same S_0045E2B4 C_006F20C0
+same S_0045E2E8 C_006F20C0
+same S_0045E308 C_006F20C0
+same S_0045E328 C_006F20C0
+same S_0045E408 C_006F20C0
+same S_0045E424 C_006F20C0
+same S_0045E438 C_006F20C0
+same S_0045E49C C_006F20C0
+same S_0045E5F0 C_006F20C0
+same S_0045E618 C_006F20C0
+same S_0045DC34_150 nw::lyt::Pane
+same S_0045DC34_1C AnimLayout
+enum Menu/ItemGuideMode u8 { cItemGuideMode_DragLeftTop = 0, cItemGuideMode_DragRightTop = 1, cItemGuideMode_DragLeftBottom = 2, cItemGuideMode_DragRightBottom = 3, cItemGuideMode_HeldItem = 4, cItemGuideMode_Drop = 5, cItemGuideMode_Button = 6, cItemGuideMode_Slider = 7, cItemGuideMode_Item = 8, cItemGuideMode_None = 9 }
+enum Menu/WarpPointScroll s32 { cWarpPointScroll_Right = 0, cWarpPointScroll_Left = 1, cWarpPointScroll_None = 2 }
+size WarpIcon 4C
+file C_006F1B5C Menu/ItemGuide
+file C_006F1CE0 Menu/SelectFrame
+file F_00450344 Menu/SellKimoBtnIn
+file C_006F1D58 Menu/SellKimo
+file C_006F1D44 Menu/SellKimoTextSearcher
+file F_004509AC Menu/SellKimoStates
+file C_006F1DBC Menu/WarpIcon
+file C_006F1E00 Menu/SelectWarpPoint
+file F_00452308 Menu/SelectWarpPointStates
+file F_004529A0 Menu/SelectWarpPointScroll
+file C_006F1E64 Menu/TimeUp
+file C_006F1ED0 Menu/SRCSignBoardTextSearcher
+file C_006F1F48 Menu/RaceGoalIcon
+file C_006F1FB0 Menu/LinkChecker
+file F_00455564 Menu/PinStickedPlace
+file C_006F205C Menu/FileSelectB
+file F_0045943C Menu/FileSelectBDelete
+file F_00459634 Menu/FileSelectBStartCopy
+file F_00459AF0 Menu/FileSelectBCopy
+file F_0045A89C Menu/FileSelectBSelected
+file C_006F20C0 Menu/FileSelectT
+file F_0045E28C Menu/FileSelectTStates
+file F_0045E3D8 Menu/FileSelectTShowFile
+file C_006F7F74 Menu/KimoSelector
+file C_006F34EC Menu/WarpBalloon
+file C_006F1BC0 Menu/ShadowLinkMenuWindow
+note ItemGuide.mMode Which of the layout's movements is shown. The animations have the same order: two for each, appearing and repeating.
+note ItemGuide.mDragPane Hangs below the pane of the direction that is shown.
+note 0044F4B0 Brings the animations and the place of the new mode; the old ones are out of the picture by then.
+note SelectFrame The frame around the button or panel that is chosen while one uses the pad.
+note 00450180 The frame takes the size and the place of the pane.
+note SellKimo.mButtons The three kinds of monster parts, then the shoulder buttons L (cancel) and R (sell).
+note SellKimo.mShownButtons The same without the kinds that the player doesn't know yet.
+note SellKimo.mShownPrice What the text shows now; -1 has it written anew.
+note 0045072C -1: the question; else what is said about this kind of monster part.
+note 004511E0 B while a number is being chosen: all three go back to what they were before.
+note SellKimoTextSearcher Gives the message's text box a buffer that is long enough for each of the menu's messages.
+note SRCSignBoardTextSearcher Gives the message's text box a buffer that is long enough for the message of every room.
+note SelectButtonBase.isIdle 1 for all buttons on which no number is chosen.
+note KimoSelector One kind of monster part in the menu of the potion shop: Up and Down choose how many to sell.
+note 004A58B0 When it starts, the number so far is kept, so that B can bring it back.
+note WarpIcon A warp point on the map after a new one was found; the new one has a balloon with its name.
+note WarpBalloon The balloon with the name of a warp point.
+note 00451C5C Only the new point gets a balloon.
+note 00529C1C What stands before the slash in the icon's message; -1 if there is none.
+note 00529D00 What stands behind the slash in the icon's message; -1 if there is none.
+note SelectWarpPoint The upper screen while a warp point is chosen: the name of the point, which scrolls to the next one.
+note SelectWarpPoint.mNextPointName A point that was chosen while the name was still scrolling; then it scrolls faster.
+note SelectWarpPoint.mNameViewport The part of the screen in which the names are drawn.
+note TimeUp Counts the last five seconds down in large digits and then says that the time is up.
+note TimeUp.mIndex 0 to 4: the digits 5 to 1; 5: the text; 6: nothing.
+note LinkChecker Link's face on the map of the lower screen; at the edge, turned toward the player, while the place is outside.
+note LinkChecker.mIsWarping The player leaves by a warp that was chosen in a menu; from then on the mark stays where it is.
+note LinkChecker.mIsOutside The place isn't in the part of the map that is on the screen.
+note RaceGoalIcon The goal of the race on the map of the lower screen.
+note FileSelectT The upper screen of the file selection: the chosen file's place, rupees and equipment, and the running text about Hero Mode.
+note FileSelectT.mStateMachine States: 0 wait, 1 change to another file starts, 2 and ends.
+note FileSelectT.mInOutStateMachine States: 0 hidden, 1 appears, 2 shown, 3 disappears.
+note FileSelectT.mTelopStateMachine The running text. States: 0 waits, 1 runs, 2 disappears, 3 none.
+note FileSelectT.mNextAttentionText A copy of the text that follows it, so that it runs without a gap.
+note FileSelectB.mStateMachine The states, in order: Wait, ButtonDecideToSelected, AnimToSelected, ModeSelect, ModeSelected, NewSelected, CntSelected, AnimToWait, End, AnimToDelete, DeleteWait, DeleteCommandDecide, DeleteDecide, Deleting, DeleteFinish, DeleteFinishToWait, DeleteCancel, StartCopyFull, CopyFull, EndCopyFull, StartCopyChoice, CopyChoice, ButtonDecideToStartCopy, StartCopy, CopyWait, CopyDecide, Copying, CopyFinish, EndCopy, CopyCancel.
+note FileSelectB.mHeadLineStateMachine States: 0 the line stands, 1 it goes, 2 the new one comes.
+note 005823E0 The path is the file and the label with a slash between them.
+note KimoPositions Where the kinds stand when 1, 2 or 3 of them are shown.
+note 006A6680 The events that say that the player knows a kind of monster part.
+note SelectWarpPoint.mIsClosingArrows The arrows close as soon as both have finished their animations.
+note 0070B878 Set while a layout is built whose texts change: their boxes then make no commands ahead.
+note C_006F1BC0 A window that adds nothing of its own; the only one belongs to the ShadowLinkMenu.
+note 00714020 How many of each kind the player has: three pointers to functions of PlayerMgr, two words each.
+note TimeUp.mPicturePanes One picture for each step; only the one of mIndex is shown.
+note 0045DCB0 Shows what the save file holds: sword, clothes, shield, number, rupees and place.
+note 0045E340 Puts the copy of the text and its icon behind the end of the first.
+note 004523F8 While the last name still scrolls the same way, the new one waits in mNextPointName.
+field ItemGuide 74 LayoutAnim mLoopAnim
+field ItemGuide 80 LayoutAnim mPrevInOutAnim
+field ItemGuide 94 nw::lyt::Pane* mDragPane
+field ItemGuide 98 ItemGuideMode mMode
+field ItemGuide 99 ItemGuideMode mShownMode
+field SelectFrame 74 LayoutAnim mWaitAnim
+field SellKimo B0 sead::PtrArray<nw::lyt::Pane> mKimoPanes
+field SellKimo BC nw::lyt::Pane* mKimoPaneBuffer[3]
+field SellKimo C8 sead::PtrArrayImpl mButtons
+field SellKimo D4 SelectButtonBase* mButtonBuffer[5]
+field SellKimo E8 sead::PtrArrayImpl mShownButtons
+field SellKimo F4 SelectButtonBase* mShownButtonBuffer[5]
+field SellKimo 108 sead::PtrArrayImpl mKimoButtons
+field SellKimo 114 C_006F7F74* mKimoButtonBuffer[3]
+field SellKimo 120 LayoutAnim mButtonsOutAnim
+field SellKimo 12C LayoutAnim mMessageAnim
+field SellKimo 138 SelectButtonBase* mSelected
+field SellKimo 13C SelectButtonBase* mPrevSelected
+field SellKimo 140 MessageWriter* mPriceWriter
+field SellKimo 144 nw::lyt::TextBox* mPriceText
+field SellKimo 148 nw::lyt::TextBox* mMessageText
+field SellKimo 152 s16 mShownPrice
+field SellKimo 154 u8 mKindNum
+field SellKimo 156 bool mIsCanceled
+field C_006F7F74 44 NumberWidget* mNumberWidget
+field C_006F7F74 48 nw::lyt::Pane* mUpArrowPane
+field C_006F7F74 4C nw::lyt::Pane* mDownArrowPane
+field C_006F7F74 60 LayoutAnim mButtonAnim
+field C_006F7F74 6C LayoutAnim mLoopAnim
+field C_006F7F74 84 s8 mNum
+field C_006F7F74 85 s8 mPrevNum
+field C_006F7F74 86 s8 mMaxNum
+field C_006F7F74 87 bool mIsCountingUp
+field C_006F7F74 88 bool mIsChoosingNum
+field C_006F7F74 89 bool mIsLimitReached
+field WarpIcon 38 LayoutAnim mWaitAnim
+field WarpIcon 44 WarpBalloon* mBalloon
+field WarpIcon 48 s32 mWaitFrames
+field WarpBalloon 38 LayoutAnim mPositionAnim
+field WarpBalloon 44 LayoutAnim mWaitAnim
+field WarpBalloon 50 LayoutAnim mDecideAnim
+field WarpBalloon 5C sead::Vector2f mPosition
+field WarpBalloon 64 nw::lyt::TextBox* mText
+field WarpBalloon 68 nw::lyt::Pane* mWindowPane
+field SelectWarpPoint 98 LayoutAnim mNameAnim
+field SelectWarpPoint A4 LayoutAnim mDecideAnim
+field SelectWarpPoint B0 GameTextBox* mLeftNameText
+field SelectWarpPoint B4 GameTextBox* mRightNameText
+field SelectWarpPoint B8 sead::WFixedSafeString<64> mPointName
+field SelectWarpPoint 144 sead::WFixedSafeString<64> mPrevPointName
+field SelectWarpPoint 1D0 nw::lyt::Pane* mAreaPane
+field SelectWarpPoint 1D4 sead::WFixedSafeString<64> mNextPointName
+field SelectWarpPoint 260 C_006F438C* mLeftArrow
+field SelectWarpPoint 264 C_006F438C* mRightArrow
+field SelectWarpPoint 268 sead::Viewport mNameViewport
+field TimeUp 74 LayoutAnim mAnim
+field TimeUp 80 sead::PtrArray<nw::lyt::Pane> mPicturePanes
+field TimeUp 8C nw::lyt::Pane* mPicturePaneBuffer[6]
+field TimeUp A4 s32 mIndex
+field MapMarker 74 LayoutAnim mWaitAnim
+field LinkChecker 94 LayoutAnim mVisibleAnim
+field LinkChecker A0 LayoutAnim mMapStateAnim
+field LinkChecker AC LayoutAnim mLinkColorAnim
+field LinkChecker C8 s32 mAngle
+field LinkChecker CC bool mIsOutside
+field LinkChecker D0 nw::lyt::Pane* mPane
+field LinkChecker D4 nw::lyt::Pane* mPaneS
+field LinkChecker D9 bool mIsWarping
+field FileSelectT 74 StateMachine<FileSelectT> mStateMachine
+field FileSelectT 98 StateMachine<FileSelectT> mInOutStateMachine
+field FileSelectT BC StateMachine<FileSelectT> mTelopStateMachine
+field FileSelectT E0 LayoutAnim mInOutAnim
+field FileSelectT EC LayoutAnim mSwordAnim
+field FileSelectT F8 LayoutAnim mClothesAnim
+field FileSelectT 104 LayoutAnim mShieldAnim
+field FileSelectT 110 LayoutAnim mChangeAnim
+field FileSelectT 11C LayoutAnim mSavePointAnim
+field FileSelectT 128 LayoutAnim mAttentionAnim
+field FileSelectT 134 LayoutAnim mAttentionTextAnim
+field FileSelectT 140 MessageWriter* mWriter
+field FileSelectT 144 GameTextBox* mFileNumberText
+field FileSelectT 148 GameTextBox* mRupeeText
+field FileSelectT 14C GameTextBox* mSavePlaceText
+field FileSelectT 150 nw::lyt::Pane* mAttentionTextPane
+field FileSelectT 154 GameTextBox* mAttentionText
+field FileSelectT 158 nw::lyt::Pane* mNextAttentionText
+field FileSelectT 15C nw::lyt::Pane* mNextAttentionIcon
+field FileSelectT 160 f32 mScroll
+field FileSelectT 164 f32 mAttentionWidth
+field FileSelectT 168 u8 mFile
+field KimoPositions 0 s32 mNum
+field KimoPositions 4 sead::Vector3f* mPositions
+field SellKimo 98 KimoPositions mKimoPositions[3]
+field SelectWarpPoint 280 bool mIsClosingArrows
+slot ShadowLinkItemButton 54 bool isIdle()
+slot ShadowLinkItemButton 58 bool isFixed()
+slot C_006F7F74 3C bool isPressed()
+slot C_006F7F74 40 bool isReady()
+slot C_006F7F74 44 void setSelected(s32 isSelected)
+slot C_006F7F74 48 void select()
+slot C_006F7F74 4C void deselect()
+slot C_006F7F74 50 void press()
+slot C_006F7F74 54 bool isIdle()
+slot C_006F7F74 58 bool isFixed()
+slot TimeUp 50 s32 getAnimMode(s32 index)
+slot TimeUp 4C s32 getFramesLeft()
+slot nw::lyt::Layout 0 s32 getRuntimeTypeInfo()
+func 0044F498 void ItemGuide::setMode(ItemGuideMode mode, sead::Vector2f* position)
+func 0044F4B0 void ItemGuide::showMode()
+func 0045072C void SellKimo::showMessage(s32 kind)
+func 00450F34 void SellKimo::updatePrice()
+func 00451050 SelectButtonBase* SellKimo::getButtonAtCursor()
+func 004511E0 void SellKimo::restoreNums()
+func 004A5D28 void C_006F7F74::clearNum()
+func 004A58B0 void C_006F7F74::setChoosingNum(bool isChoosing)
+func 004A5D48 void C_006F7F74::restoreNum()
+func 00451C5C void WarpIcon::setPoint(MapIcon* icon, WarpBalloon* balloon)
+func 0047D480 void WarpBalloon::setPoint(const sead::SafeString& file, const sead::SafeString& label, f32 x, f32 y)
+func 00529C1C s32 MapIcon::getMessageFile(sead::BufferedSafeString* out)
+func 00529D00 s32 MapIcon::getMessageLabel(sead::BufferedSafeString* out)
+func 00452194 void SelectWarpPoint::updateNameViewport()
+func 004523F8 void SelectWarpPoint::showPoint(const sead::SafeString& file, const sead::SafeString& label, WarpPointScroll scroll)
+func 0045295C void SelectWarpPoint::clearPoint()
+func 00452CA0 void SelectWarpPoint::decide()
+func 0051AEA4 void MenuMgr::showWarpPoint(const sead::SafeString& file, const sead::SafeString& label, WarpPointScroll scroll)
+func 0051B698 void MenuMgr::decideWarpPoint()
+func 00455138 void LinkChecker::hideMapState()
+func 0051C218 void MenuMgr::hideLinkCheckerMapState()
+func 00556E20 bool PlayerMgr::isWarpingByMenu()
+func 0045E288 void FileSelectT::enterWait()
+func 0045E640 void FileSelectT::executeWait()
+func 0045E49C void FileSelectT::enterChangeStart()
+func 0045E308 void FileSelectT::executeChangeStart()
+func 0045E3D8 void FileSelectT::enterChangeEnd()
+func 0045E28C void FileSelectT::executeChangeEnd()
+func 0045E328 void FileSelectT::enterOutWait()
+func 0045E284 void FileSelectT::executeOutWait()
+func 0045DBFC void FileSelectT::enterIn()
+func 0045E5F0 void FileSelectT::executeIn()
+func 0045E2DC void FileSelectT::enterInWait()
+func 0045DBF8 void FileSelectT::executeInWait()
+func 0045E248 void FileSelectT::enterOut()
+func 0045E618 void FileSelectT::executeOut()
+func 0045E438 void FileSelectT::enterScrollWait()
+func 0045E2E8 void FileSelectT::executeScrollWait()
+func 0045E2E0 void FileSelectT::enterScroll()
+func 0045DC34 void FileSelectT::executeScroll()
+func 0045E408 void FileSelectT::enterScrollOut()
+func 0045E2B4 void FileSelectT::executeScrollOut()
+func 0045E424 void FileSelectT::enterScrollNone()
+func 0045E2E4 void FileSelectT::executeScrollNone()
+func 0045DCB0 void FileSelectT::updateFile()
+func 0045E340 void FileSelectT::placeNextAttention()
+func 0045E4B4 void FileSelectT::showFile(u8 file)
+func 0045E5CC void FileSelectT::hideFile()
+func 005823E0 bool MessageMgr::getMessageByPath(MessageInfo* out, const sead::SafeString& path)
+func 0023248C void LayoutWidget::draw(nw::lyt::Drawer* drawer, nw::lyt::DrawInfo* drawInfo)
+template 0066D8D0 StateMachine<FileSelectT>::initialize(FileSelectT* owner, const u8& stateNum)
+template 0066D78C StateMachine<FileSelectT>::change(s32 state)
+template 0066D614 StateMachine<FileSelectB>::initialize(FileSelectB* owner, const u8& stateNum)
+var 00713FC8 sead::SafeString sSelectFrameName
+var 00713FD0 sead::SafeString sSelectCursorPaneName
+var 00714010 sead::SafeString sSellKimoName
+var 00714018 sead::SafeString sSellKimoMessagePaneName
+var 00713FF8 s32 sSellKimoMaxTextLength
+var 007136D0 s32 sSRCSignBoardMaxTextLength
+var 007141B8 sead::SafeString sSelectWarpPointName
+var 00713698 sead::SafeString sTimeUpName
+var 00713908 sead::SafeString sLinkCheckerName
+var 00713910 sead::SafeString sDestinationIconName
+var 00713918 sead::SafeString sRaceGoalIconName
+var 00713920 sead::Vector2f sRaceGoalIconPosition
+var 00713A48 sead::SafeString sFileSelectTName
+var 00713A50 sead::SafeString sFileNumberPaneName
+var 00713A58 sead::SafeString sSavePlacePaneName
+var 00713A60 sead::SafeString sRupeePaneName
+var 00713A68 sead::SafeString sRupeeLabel
+var 00713A70 sead::SafeString sAttentionTextPaneName
+var 00713A78 sead::SafeString sHardModeAttentionPaneName
+var 00713A80 sead::SafeString sNextAttentionIconPaneName
+var 00713A88 sead::SafeString sNextAttentionTextPaneName
+var 00713A90 sead::SafeString sFileNumberLabel
+var 00713A98 sead::SafeString sFileNumberHardLabel
+var 006A6680 const u16 sKimoFlags[3]
+var 0070B880 s32 sGameTextBoxTypeInfo
+var 0070B878 bool sAreTextCommandsDynamic
+var 00714020 s32 sKimoNumGetters[6]
+local 0044F4B0 anim=40,0.3.r0 panelPosPane=52,0.5.r0
+local 0044F7D0 layoutName=ba8 leftTopAnim=b5c rightTopAnim=b50 leftBottomAnim=b98 rightBottomAnim=b8c heldItemAnim=b80 dropAnim=b44 buttonAnim=b68 sliderAnim=b38 itemAnim=b74 widget=223,0.2.r4
+local 00450180 matrix=b40 cursorPane=0,0.4.r0
+local 0045036C widget=0,0.7.r0
+local 004503C8 shownButtonsEnd=0,0.7.r6 firstKind=11,0.7.r8 kind=11,0.8.r4 ownedNum=24,0.0.r0 ownedNum2=52,0.0.r0 cursor=a0,0.3.r0 selectedPlace=b9,1.0.r7 shownButton=0,0.6.r4 countedButton=11,0.5.r6 kimoPane=82,0.2.r6 kimoButton=82,0.4.r8 positions=42,0.1.k-40
+local 0045072C message=b18
+local 00450F34 message=b20 price=15,0.6.r5
+local 00451050 index=b,0.0.r1
+local 00451218 kimoButtonsEnd=6,0.2.r6 kimoButton=b,0.2.r4 widget=10,0.3.r4
+local 004512A8 textSearcher=b6c paneName=b54 kindIndex=11b,0.21.r6 kindNum=154,0.0.r8 priceWriter=0,0.70.r0 positions=159,0.3.r0 kimoButton=1b1,0.1.r0 shoulderButton=1dd,0.1.r5
+local 004507C8 message=b50 isMessagePane=33,0.0.r0 kind=3c,0.7.r4 length=44,0.17.r0 messagePaneName=0,0.22.r11 messageLabel=44,0.5.r0
+local 00450A00 isSelectedReady=0,0.4.r0
+local 00450AC4 isFixed=0,0.4.r0 isIdle=8,0.3.r0 pressed=1f,0.3.r0 shift=27,0.3.r1 place=2f,0.0.r0 maxPlace=2f,0.2.r12
+local 00450C60 isPressed=8,0.3.r0 pressed=1c,0.10.r0 newCursor=6c,0.2.r0 row=2a,0.2.r0 shift=5d,0.3.r1 place=65,0.0.r12 maxPlace=65,0.2.r0 shift2=41,0.3.r1 place2=49,0.0.r0 maxPlace2=49,0.2.r3 shownButton=0,0.3.r5 shownButtonsEnd=0,0.4.r6
+local 00451C5C mapX=0,0.9.s1 mapY=18,0.3.s1 paneX=18,0.1.s17 paneY=25,0.4.s16 unlockedPane=8d,0.6.r0 newPane=9a,0.5.r0 newFramePane=a7,0.5.r0 unlockedPane2=32,0.5.r0 newPane2=3e,0.6.r0 newFramePane2=4b,0.6.r0
+local 00452194 matrix=b38 centerY=3,0.13.s4 halfHeight=3,0.15.s2 halfWidth=26,0.0.s6
+local 00452CB4 viewport=b38 leftFlags=1c,0.0.r1 rightFlags=23,0.0.r1 leftFlags2=60,0.0.r2 rightFlags2=67,0.0.r2 widget=40,0.1.r4
+local 004530E4 leftArrow=ce,0.9.r0 rightArrow=e3,0.2.r0
+local 004523F8 message=b28
+local 00452744 leftLength=0,0.9.r0 leftName=16,0.5.r0 rightLength=16,0.20.r0 rightName=36,0.5.r0
+local 004529A0 leftLength=0,0.9.r0 leftName=17,0.5.r0 rightLength=17,0.20.r0 rightName=37,0.5.r0
+local 00452B20 leftLength=0,0.9.r0 leftName=17,0.5.r0 rightLength=17,0.20.r0 rightName=37,0.5.r0
+local 00453950 oldPane=16,0.1.r0 newPane=20,0.2.r0 oldFlags=1a,0.0.r1 newFlags=25,0.0.r2
+local 00453A34 pane=6,0.1.r0 flags=a,0.0.r2
+local 00453E48 message=b50 isMessagePane=35,0.0.r0 length=49,0.2.r0 messagePaneName=0,0.22.r11
+local 00454CB8 scale=0,0.12.s1 mapX=0,0.20.s2 mapY=0,0.21.s3 edgeX=2d,0.0.s0 edgeY=37,0.4.s1 roundedX=3f,0.1.s5 roundedY=52,0.1.s0 direction=66,1.0.r0 degrees=a6,0.8.s0
+local 004550C4 widget=16,0.1.r4
+local 00456D70 message=b28
+local 004570F0 pad=0,0.10.r0
+local 004571B0 pressed=9,0.6.r0
+local 0045737C file=6,0.0.r5 otherFile=17,0.0.r0
+local 00457440 file=6,0.0.r5 hiddenFile=18,0.0.r1
+local 00459280 button=2a,0.0.r5
+local 00459388 button=1c,0.0.r4
+local 00459A84 button=7,0.1.r4
+local 0045B1DC file=6,0.0.r0
+local 0045B33C file=6,0.0.r0
+local 0045B450 headLinePane=16,0.8.r4 headLineWindow=2a,0.0.r0 widget=69,0.1.r4 headLineX=2f,0.0.s0 headLineY=2f,0.0.s1
+local 0045B640 file=8,0.0.r0 openFile=11,0.0.r6 button=1f,0.0.r0 openButton=28,0.0.r6 file2=5a,0.0.r0 openFile2=63,0.0.r6
+local 0045B84C nextFile=3d,0.1.r1 prevFile=53,0.1.r1
+local 0045BB5C button=2f7,0.1.r0 file=325,0.1.r0
+local 00459504 pad=1c,0.10.r0
+local 0045972C targetFile=5a,0.0.r1 button=80,0.0.r0 otherFile=a3,0.0.r0
+local 00459CD0 targetFile=22,0.0.r1 otherFile=33,0.3.r0 otherButton=3a,0.0.r1
+local 00459E48 file=9,0.0.r6
+local 00459F54 sourceFile=13,0.0.r1
+local 0045A918 fileStatePane=1a,0.2.r0 button=44,0.0.r0
+local 0045AB40 hasSage=72,0.1.r7 sage=72,0.2.r5 eventFlags=76,0.7.r6
+local 0045AEF0 otherFile=1a,0.17.r5 otherButton=47,0.1.r0 copyButton=78,0.0.r0 button=9e,0.0.r0
+local 0045DBB0 textRect=b18
+local 0045DC34 nextScroll=0,0.2.s1
+local 0045DCB0 playerData=b1e0 messageInfo=b40 swordLevel=0,0.21.s18 clothesLevel=0,0.23.s17 shieldLevel=0,0.24.s16 course=e3,0.6.r0 isNew=f3,0.1.r0 locationName=11f,0.8.r0 placeName=b230 placeNameLength=133,0.12.r6 swordPane=3c,0.5.r0 swordPane2=1f,0.6.r0 shieldPane=7b,0.5.r0 shieldPane2=66,0.1.r0
+local 0045E340 iconX=0,0.4.s1 textLeft=0,0.20.s3 textWidth=0,0.22.s4
+local 0045E4B4 nextState=20,1.0.r1
+local 005823E0 fileName=b88 fileNameBuffer=b7c pathLength=0,0.13.r4 separatorLength=18,0.5.r10 compareLength=2b,0.6.r5 isSame=57,0.0.r0 separatorIndex=60,0.0.F0 fileNameLength=64,0.5.r5 bufferSize=81,0.0.r0 labelStart=85,0.10.r4
+local 005826A4 textLength=3c,0.9.r0 textSize=24,0.3.r7 missingText=b30 missingText2=b38

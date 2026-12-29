@@ -1,0 +1,34 @@
+passes EnemyLeeverSandDiver 003C30DC
+passes EnemyDevilandSandDiver 003C30DC
+passes EnemyGueldManSandDiver 003C30DC
+passes EnemyHockBockSandDiver 003C30DC
+passes WarpFloorFade 003673F4
+inside sead::FrameHeap FrameHeap(const sead::SafeString& name, sead::Heap* parent, void* start, u32 size, s8 direction, bool isLockEnabled) : sead::Heap(name, parent, start, size, direction, isLockEnabled), mFreeStart(NULL), mFreeEnd(NULL) {}
+inside LiverNumberCounter LiverNumberCounter() : NumberCounter(2, 99, 5, 60), mPane(NULL) { extern sead::SafeString sLiverCounterSEName; setSounds(sLiverCounterSEName); }
+inside LiverBlueCounter LiverBlueCounter() {}
+inside LiverYellowCounter LiverYellowCounter() {}
+inside LiverPurpleCounter LiverPurpleCounter() {}
+field TagDoorOpenCloseChecker 338 u8 mDoorBuffer[1536]
+inside TagDoorOpenCloseChecker TagDoorOpenCloseChecker(ActorParam* param) : ActorBase(param), mFreeDoor((DoorCheck*)mDoorBuffer), mDoorMemory((DoorCheck*)mDoorBuffer), mDoorMax(96), mWaitsForOpening(param->mArgs[0]), mHasDoors(false), mIsDone(false), mDoorNum(1) { for (s32 i = 0; i < 96; i++) *(void**)&mDoorBuffer[i * 16] = i < 95 ? &mDoorBuffer[(i + 1) * 16] : NULL; }
+func 004A064C sead::Viewport::Viewport(sead::FrameBuffer* frameBuffer)
+func 00169A40 void PlayerModel::setBoots(s32 level)
+func 00435B54 CollisionShape::CollisionShape(const s32& type)
+inside CollisionShapePoint CollisionShapePoint() : CollisionShape(cCollisionShapeType_Point) {}
+inside CollisionShapePlane CollisionShapePlane() : CollisionShape(cCollisionShapeType_Plane), mNormal(sead::Vector3f::ex), mDistance(0.0f) {}
+inside CollisionShapeCapsule CollisionShapeCapsule() : CollisionShape(cCollisionShapeType_Capsule), mStart(sead::Vector3f::zero), mEnd(sead::Vector3f::ex), mRadius(0.0f) {}
+inside CollisionShapeOrientedBoxType CollisionShapeOrientedBoxType(const s32& type) : CollisionShape(type) {}
+inside CollisionShapeOrientedBox CollisionShapeOrientedBox() : CollisionShapeOrientedBoxType(cCollisionShapeType_Box) {}
+inside ContactInfo ContactInfo() : mDepth(0.0f), mAttribute(0x1F), mOtherFlags(0), mOtherId(0), mOtherUserData(0), mQueryAttr(NULL), mHasCorrection(false) {}
+field PlayerColliders 78 CollisionShapeSphere mBodyCheckShape
+field PlayerColliders 130 CollisionShapeSphere mMoveCheckShape
+field PlayerColliders 1F8 CollisionShapeCylinder mMoveShape
+field PlayerColliders 32C PlayerCollidersDelegate mBodyDelegate
+field PlayerColliders 374 PlayerCollidersDelegate mTargetDelegate
+field PlayerColliders 384 PlayerCollidersDelegate mMoveDelegate
+field PlayerColliders 5A8 PlayerCollidersDelegate mShieldDelegate
+field PlayerColliders 5B8 PlayerCollidersDelegate mShieldFilterDelegate
+inside CollisionShapeSphere CollisionShapeSphere(const sead::Vector3f& position, f32 radius) : CollisionShape(cCollisionShapeType_Sphere), mRadius(radius) { mPosition = position; }
+inside sead::RomFileDevice RomFileDevice() : sead::RomFileDeviceBase("ctr") {}
+func 00300598 void __rt_raise(s32 signal, s32 kind)
+note 00300598 The C library's own errors come here. The game does nothing about them.
+func 001145C0 s32 __ARM_fpclassify(s32 low, s32 high)

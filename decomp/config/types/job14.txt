@@ -1,0 +1,720 @@
+class S_0023288C H3dHeader
+class S_003FCCF8 H3dSections
+class S_0016DAD0 H3dResource
+class S_0010B380 H3dContents
+class S_00133510 H3dModel
+class S_00133510_34 H3dMaterial
+class S_003FC784__30_0_0_34_0 H3dMaterialParams
+class S_003FB084__0_0 H3dTexture
+class S_00133510_70 H3dBone
+class S_0050525C_ H3dShader
+class S_003CA380 H3dShaderProgram
+class S_00133600_ H3dAnimation
+class S_005680A0 H3dAnimElement
+class S_00566F70 H3dCurve
+class S_002C1294 H3dMaterialStates
+class S_00566C34 H3dMaterialState
+class S_002C1294_ H3dSkeletonState
+class S_002C1294__C H3dBoneTransform
+class S_0056613C H3dModelBufferSizes
+class S_0016E460 ModelData
+class S_00533304 AnimData
+class S_001699A0 AnimKeyCaches
+class S_001699A0_0 AnimKeyCache
+class S_003FB084_ TextureBinding
+class S_003CA380_ ShaderBinaryHeader
+class S_003FC8DC WorkBuffer
+class S_00561964_10 ShaderProgramHeader
+class S_00566350 H3dBuildResult
+class S_003FB500 WorkBlock
+class S_003FCE5C H3dRelocateResult
+class S_00506798 MassRupeeUnit
+class C_006F4DD0 MassRupeeUnitDelegate
+class C_006F444C MojBarrierDelegate
+class C_006E83AC MaterialHook
+class C_006E62C8 ConstantColorHook
+class S_00133D34_ MapEffects
+class C_006C6404 MapDungeon
+class S_004AD670_ MapAnim
+class S_00133510_68 H3dMeshCulling
+class S_003FC354 H3dCommandList
+same S_0016DAD0_2C H3dHeader
+same S_003FC784__2C H3dHeader
+same S_003FC784_ H3dResource
+same S_003FB084 H3dResource
+same S_002C1294___4 H3dResource
+same S_003FC784__30 H3dContents
+same S_003FB084_30 H3dContents
+same S_003FC784__30_0_0 H3dModel
+same S_003FA1C8 H3dModel
+same S_003FA0B0_ H3dModel
+same S_003FA2E0 H3dModel
+same S_003FC784__30_0_0_34 H3dMaterial
+same S_00133510_34_0 H3dMaterialParams
+same S_0068FDFC_0_0 H3dTexture
+same S_00567588 H3dAnimation
+same S_0013346C H3dAnimation
+same S_004AD670_0 H3dAnimation
+same S_00133510___0 H3dAnimation
+same S_00133600__C_0 H3dAnimElement
+same S_00133510_ H3dMaterialStates
+same S_005675BC H3dMaterialStates
+same S_0069021C H3dMaterialStates
+same S_002C1294_0 H3dMaterialState
+same S_00566508 H3dMaterialState
+same S_0016E354 ModelData
+same S_00133600 ModelData
+same S_00522E7C ModelData
+same S_00522E1C ModelData
+same S_00133790_ ModelData
+same S_002C1294__ ModelData
+same S_00133790 AnimData
+same S_0013388C AnimData
+same S_00133510__ AnimData
+same S_004AD670 AnimData
+same S_0016A2A4 AnimData
+same S_0051E940 AnimData
+same S_003FB198 TextureBinding
+same S_0068FDFC TextureBinding
+same S_003CB3DC H3dShaderProgram
+same S_003CB558 H3dShaderProgram
+same S_00561964 H3dShaderProgram
+same S_00561964_ ShaderBinaryHeader
+same S_003FC8DC_ WorkBuffer
+same S_0070BC24 ModelResource
+same S_C_006EB7B0_798 ModelResource
+same S_003FC784__30_3C_0 Light
+same S_0016FD34 ActorParam
+same S_002E0064 ActorParam
+same S_00135C24 ActorParam
+same S_001349D4_ ActorParam
+same S_00133D34 ActorModel
+same S_001501C8 ActorModel
+same S_0014DE98_14 ActorModel
+same S_MapFixed_538 CollisionBody
+same S_001339A4 VramHeapSet
+same S_00135698_4F4 Animator
+same S_00135698_4F4_14 AnimTrack
+same S_00506FE4 MassRupeeUnit
+same S_00506F38 MassRupeeUnit
+same S_00506FC8 MassRupeeUnit
+same S_004CE68C MaterialHook
+same S_001349D4 MapDungeon
+same S_006901E4 MapAnim
+same S_004AD670__ MapMgr
+same S_001354BC MojBarrier
+same S_00135698 MojBarrier
+same S_001358B4 MojBarrier
+same S_003CBE60 nn::gr::BindSymbol
+same S_0016DAC0 H3dMaterialStates
+enum Gfx/H3dAnimType u8 { cH3dAnimType_Skeletal = 0, cH3dAnimType_Material = 1, cH3dAnimType_Visibility = 2 }
+enum Gfx/H3dAnimPrimitive u16 { cH3dAnimPrimitive_Float = 0, cH3dAnimPrimitive_Vector2 = 2, cH3dAnimPrimitive_Color = 5, cH3dAnimPrimitive_Texture = 6, cH3dAnimPrimitive_Matrix = 9 }
+enum Gfx/H3dAnimTarget u16 { cH3dAnimTarget_ConstantColor0 = 1, cH3dAnimTarget_ConstantColor1 = 2, cH3dAnimTarget_ConstantColor2 = 3, cH3dAnimTarget_ConstantColor3 = 4, cH3dAnimTarget_ConstantColor4 = 5, cH3dAnimTarget_ConstantColor5 = 6, cH3dAnimTarget_Emission = 7, cH3dAnimTarget_Ambient = 8, cH3dAnimTarget_Diffuse = 9, cH3dAnimTarget_Specular0 = 10, cH3dAnimTarget_Specular1 = 11, cH3dAnimTarget_BorderColor0 = 12, cH3dAnimTarget_Texture0 = 13, cH3dAnimTarget_BorderColor1 = 14, cH3dAnimTarget_Texture1 = 15, cH3dAnimTarget_BorderColor2 = 16, cH3dAnimTarget_Texture2 = 17, cH3dAnimTarget_BlendColor = 18, cH3dAnimTarget_TexCoordScale0 = 19, cH3dAnimTarget_TexCoordRotation0 = 20, cH3dAnimTarget_TexCoordTranslation0 = 21, cH3dAnimTarget_TexCoordScale1 = 22, cH3dAnimTarget_TexCoordRotation1 = 23, cH3dAnimTarget_TexCoordTranslation1 = 24, cH3dAnimTarget_TexCoordScale2 = 25, cH3dAnimTarget_TexCoordRotation2 = 26, cH3dAnimTarget_TexCoordTranslation2 = 27 }
+enum Gfx/H3dCurveRepeat u8 { cH3dCurveRepeat_Clamp = 0, cH3dCurveRepeat_Loop = 1, cH3dCurveRepeat_Mirror = 2 }
+enum Actor/Object/MassRupeeState u8 { cMassRupeeState_Wait = 0, cMassRupeeState_Taken = 1, cMassRupeeState_Gone = 2, cMassRupeeState_Hidden = 3 }
+enum Actor/Object/MojBarrierPhase u8 { cMojBarrierPhase_Wait = 0, cMojBarrierPhase_Hit = 3, cMojBarrierPhase_Event = 4, cMojBarrierPhase_Break = 5 }
+size ModelData 104
+size AnimData 18
+size H3dMaterialStates 8
+size H3dSkeletonState 24
+size H3dBoneTransform 40
+size H3dResource 34
+size H3dModel 94
+size H3dMaterial 2C
+size H3dMaterialParams 108
+size H3dAnimation 20
+size H3dShaderProgram 104
+size H3dTexture 20
+size H3dMaterialState 154
+size H3dBone 64
+size H3dShader 28
+size H3dContents B4
+size H3dHeader 44
+size ShaderProgramHeader 40
+size AnimBinding 8
+size MassRupeeUnitDelegate 10
+size MojBarrierDelegate 10
+size MassRupeeUnit 30
+size MapEffects 124
+size MapDungeon 55C
+file MassRupee Actor/Object/MassRupee
+file C_006D3BC8 Resource/ModelResource
+file F_001339A4 Heap/VramHeapSet
+file MapFixed Actor/Object/MapFixed
+file C_006C6404 Actor/Object/MapDungeon
+file F_001354BC Actor/Object/MojBarrierOnHit
+file MojBarrier Actor/Object/MojBarrier
+file F_001363BC Actor/Object/MojCurtainErase
+note H3dHeader Start of a bch file ("BCH", the binary format of the library H3D).
+note H3dSections Where the parts of a bch file are, and the buffers it needs besides.
+note H3dResource A bch file that is ready to use.
+note H3dContents The tables of a bch file: for each kind the entries, how many, and the tree of their names.
+note H3dModel A model as its bch file has it.
+note H3dTexture A texture with the commands that select it, one list for each of the three texture units.
+note H3dAnimation An animation as its bch file has it.
+note H3dAnimElement What an animation does with one bone, material or mesh. mFlags has two bits for each of its curves: the lower for a constant instead of a curve, the one 8 bits up for a component that isn't animated.
+note H3dMaterialStates The state of all materials of a model: its own, or one that models share.
+note H3dMaterialState What can change about a material while it is shown. Bit 0x100 of mFlags says that its commands have to be made anew.
+note H3dSkeletonState The pose of a model. mFlags is 1 if any of its bones is a billboard.
+note H3dModelBufferSizes How much memory the state of a model takes: first the sum for each buffer, then number and size of each part.
+note ModelData One model of a ModelResource, the pose and the materials it starts with, and the ActorModels that show it.
+note AnimData One animation of a ModelResource, bound to the model that it was used with last.
+note TextureBinding The textures that a material animation switches between.
+note AnimKeyCaches Remembers the last pair of keys of every curve of an animation, so that it need not be looked for each time.
+note ShaderBinaryHeader Start of a compiled shader ("DVLB").
+note ShaderProgramHeader One program of a compiled shader ("DVLE").
+note H3dShaderProgram Makes the commands that select a vertex shader, and a geometry shader if there is one. mGeometryProgram is -1 without one.
+note MassRupeeUnit One of the rupees that a MassRupee looks after.
+note MassRupee Rupees that lie or float in a room, all of them in one actor. In a dark room only those that light falls on can be seen.
+note 001D6794 The frame of the animation "color" that has the color of this kind of rupee.
+note 00506798 True if at least two torches burn, or if the light around the player or another light reaches the rupee.
+note 00506F38 Fades a rupee out while no light falls on it, 16 of 255 each frame.
+note 005068F8 Rupees of the same color share the state of their materials, which the animation "color" sets once.
+note MaterialHook Adds commands of its own when a material is drawn.
+note ConstantColorHook Replaces constant colors of a material.
+note 001339A4 Makes new pairs of heaps from what is left of the current ones, up to this index.
+note 00133C7C Frees the pair with this index and goes back to the one before it.
+note MapEffects The effects that belong to a piece of the map; they only run while they can be seen.
+note 001340A4 Shows the meshes with "after" in their name and hides those with "before", or the other way round.
+note 001344C0 The effects are called as the model, with _00 to _19 behind it.
+note MapFixed A piece of the map that doesn't move and can come and go with flags.
+note MapDungeon A piece of the map of a dungeon.
+note MapAnim A material animation that several pieces of the map share, so that all of them show the same frame.
+note MojBarrier The barrier that only the right Master Sword can break.
+note 004D18B4 Shows the meshes called slit_on or those called slit_off, depending on whether cracks in walls are open.
+note 001B79FC The preferred bank is 0 for A, 1 for B and 2 for the one with more room; takes main memory if both are full.
+note ModelResource A bch file: its models and animations, and where in video memory its data is.
+note 0016DAD0 Makes the starting state of the model, notes which materials write depth and test alpha, and takes the bounds from the "OBBox" boxes in the file.
+note 0016E354 The file has moved in memory: makes everything anew that points into it.
+note 003FC460 Looks up the textures, the shaders and the tables for light by their names; negative if something isn't in this file.
+note 003FC784 Turns the addresses in the file back into offsets.
+note 003FCCF8 Turns the offsets in the file into addresses and prepares its shaders; negative if the file is wrong.
+note 003FCE5C Each relocation has the section to change, the kind of address and the place; addresses for the graphics chip are kept aside to undo them later.
+note 003FD0C8 Undoes what init and bind did, so that the file can be moved.
+note 0023387C Moves the data from video memory to main memory, because its part of video memory is about to be freed.
+note 00529744 True if one of the two current heaps has this much left.
+note 00561600 A command can carry 128 words at most.
+note 003CA75C Works out which registers of the shader hold position, color and texture coordinates.
+note 00135778 Counts only if the sword is the one that the story needs; another one hurts the player.
+note 0014DE98 Also marks the model if the actor has a shadow.
+note 0069021C Writes the values of this frame into the materials.
+note 003FC354 Pads the commands to 16 bytes and ends them with a jump; writes to the copy in main memory if the commands are in video memory.
+note VramHeapSet Up to seven pairs of heaps in the two banks of video memory, one pair for each level of the resource heaps.
+field H3dHeader 0 u32 mMagic
+field H3dHeader 4 u8 mMinVersion
+field H3dHeader 5 u8 mVersion
+field H3dHeader 28 s32 mCommandSize
+field H3dHeader 2C s32 mRawDataSize
+field H3dHeader 30 s32 mRawExtSize
+field H3dHeader 34 s32 mRelocationSize
+field H3dHeader 38 s32 mWorkSize
+field H3dHeader 3C s32 mWorkCommandSize
+field H3dHeader 40 u8 mFlags
+field H3dHeader 42 u16 mAddressNum
+field H3dSections 0 H3dContents* mContents
+field H3dSections 4 const char* mStrings
+field H3dSections 8 void* mCommands
+field H3dSections C void* mRawData
+field H3dSections 10 void* mRawExt
+field H3dSections 14 u32* mRelocation
+field H3dSections 18 void* mWork
+field H3dSections 1C void* mWorkCommands
+field H3dSections 20 void* mCommandSource
+field H3dSections 24 void* mWorkCommandSource
+field H3dResource 0 H3dSections mSections
+field H3dResource 28 s32* mSavedAddresses
+field H3dResource 2C H3dHeader* mHeader
+field H3dResource 30 H3dContents* mContents
+field H3dContents 0 H3dModel** mModels
+field H3dContents 4 u16 mModelNum
+field H3dContents 18 H3dShader** mShaders
+field H3dContents 1C u16 mShaderNum
+field H3dContents 24 H3dTexture** mTextures
+field H3dContents 28 NameTree mTextureNames
+field H3dContents 3C Light** mLights
+field H3dContents 40 u16 mLightNum
+field H3dContents 60 H3dAnimation** mSkeletalAnims
+field H3dContents 64 u16 mSkeletalAnimNum
+field H3dContents 6C H3dAnimation** mMaterialAnims
+field H3dContents 70 u16 mMaterialAnimNum
+field H3dContents 78 H3dAnimation** mVisibilityAnims
+field H3dContents 7C u16 mVisibilityAnimNum
+field H3dModel 1 u8 mBoneScaling
+field H3dModel 34 H3dMaterial* mMaterials
+field H3dModel 38 NameTree mMaterialNames
+field H3dModel 44 s32 mMeshNum
+field H3dModel 6C s32 mCullingNum
+field H3dModel 70 H3dBone* mBones
+field H3dModel 74 NameTree mBoneNames
+field H3dModel 80 s32 mMeshNodeBitNum
+field H3dModel 84 const char* mName
+field H3dModel 88 NameTree mMeshNodeNames
+field H3dModel 90 H3dResource* mResource
+field H3dMaterial 0 H3dMaterialParams* mParams
+field H3dMaterial 4 H3dTexture* mTextures[3]
+field H3dMaterial 1C const char* mTextureNames[3]
+field H3dMaterial 28 const char* mName
+field H3dMaterialParams 4 u16 mFlags
+field H3dMaterialParams 8 H3dShader* mShader
+field H3dMaterialParams 54 u16 mLightSetIndex
+field H3dMaterialParams 56 u16 mFogIndex
+field H3dMaterialParams 58 u32 mEmissionColor
+field H3dMaterialParams 5C u32 mAmbientColor
+field H3dMaterialParams 60 u32 mDiffuseColor
+field H3dMaterialParams 64 u32 mSpecular0Color
+field H3dMaterialParams 68 u32 mSpecular1Color
+field H3dMaterialParams 6C u32 mConstantColors[6]
+field H3dMaterialParams 84 u32 mBlendColor
+field H3dMaterialParams 8C void* mLuts[6]
+field H3dMaterialParams C0 u32 mConstantAssignment
+field H3dMaterialParams CC s32 mFragmentCommandNum
+field H3dMaterialParams D0 u32* mFragmentCommands
+field H3dTexture 0 u32* mUnit0Commands
+field H3dTexture 4 s32 mUnit0CommandNum
+field H3dTexture 8 u32* mUnit1Commands
+field H3dTexture C s32 mUnit1CommandNum
+field H3dTexture 10 u32* mUnit2Commands
+field H3dTexture 14 s32 mUnit2CommandNum
+field H3dTexture 18 u8 mFormat
+field H3dTexture 1C const char* mName
+field H3dBone 0 u32 mFlags
+field H3dBone 4 s16 mParent
+field H3dBone 8 sead::Vector3f mScale
+field H3dBone 14 sead::Vector3f mRotation
+field H3dBone 20 sead::Vector3f mTranslation
+field H3dBone 2C sead::Matrix34f mInverseBindMatrix
+field H3dShader 0 ShaderBinaryHeader* mBinary
+field H3dShader 4 s32 mBinarySize
+field H3dShader 8 u32* mCommands
+field H3dShader C s32 mCommandNum
+field H3dShader 10 u32* mConstantCommands
+field H3dShader 14 s32 mConstantCommandNum
+field H3dShader 18 u32* mResetCommands
+field H3dShader 1C s32 mResetCommandNum
+field H3dShader 20 s16 mVertexProgram
+field H3dShader 22 s16 mGeometryProgram
+field H3dShader 24 H3dShaderProgram* mProgram
+field ShaderEntry 4 H3dShader* mShader
+field H3dAnimation 0 const char* mName
+field H3dAnimation 4 u8 mFlags
+field H3dAnimation 5 H3dAnimType mType
+field H3dAnimation 6 u16 mCurveNum
+field H3dAnimation 8 f32 mFrameNum
+field H3dAnimation C H3dAnimElement** mElements
+field H3dAnimation 10 s32 mElementNum
+field H3dAnimation 18 const char** mTextureNames
+field H3dAnimation 1C s32 mTextureNum
+field H3dAnimElement 0 const char* mName
+field H3dAnimElement 4 H3dAnimTarget mTarget
+field H3dAnimElement 6 H3dAnimPrimitive mPrimitive
+field H3dAnimElement 8 u32 mFlags
+field H3dAnimElement C H3dCurve* mCurves[9]
+field H3dCurve 0 f32 mStartFrame
+field H3dCurve 4 f32 mEndFrame
+field H3dCurve 8 H3dCurveRepeat mPreRepeat
+field H3dCurve 9 H3dCurveRepeat mPostRepeat
+field H3dCurve A u16 mIndex
+field H3dCurve C u8 mInterpolation
+field H3dCurve D u8 mFormat
+field H3dMaterialStates 0 H3dMaterialState* mStates
+field H3dMaterialStates 4 s32 mNum
+field H3dMaterialState 0 u16 mFlags
+field H3dMaterialState 2 u8 mEtc1Textures
+field H3dMaterialState 4 s32 mCommandNumMax
+field H3dMaterialState 8 u32 mConstantAssignment
+field H3dMaterialState 14 u32* mCommands[2]
+field H3dMaterialState 20 u16 mLightSetIndex
+field H3dMaterialState 22 u16 mFogIndex
+field H3dMaterialState 24 u32 mConstantColors[6]
+field H3dMaterialState 3C u32 mEmissionColor
+field H3dMaterialState 40 u32 mAmbientColor
+field H3dMaterialState 44 u32 mDiffuseColor
+field H3dMaterialState 48 u32 mSpecular0Color
+field H3dMaterialState 4C u32 mSpecular1Color
+field H3dMaterialState 50 u32 mBlendColor
+field H3dMaterialState EC sead::Vector2f mTexCoordScale0
+field H3dMaterialState F4 f32 mTexCoordRotation0
+field H3dMaterialState F8 sead::Vector2f mTexCoordTranslation0
+field H3dMaterialState 104 sead::Vector2f mTexCoordScale1
+field H3dMaterialState 10C f32 mTexCoordRotation1
+field H3dMaterialState 110 sead::Vector2f mTexCoordTranslation1
+field H3dMaterialState 11C sead::Vector2f mTexCoordScale2
+field H3dMaterialState 124 f32 mTexCoordRotation2
+field H3dMaterialState 128 sead::Vector2f mTexCoordTranslation2
+field H3dMaterialState 130 u32 mBorderColors[3]
+field H3dMaterialState 13C u32* mTexture0Commands
+field H3dMaterialState 140 s32 mTexture0CommandNum
+field H3dMaterialState 144 u32* mTexture1Commands
+field H3dMaterialState 148 s32 mTexture1CommandNum
+field H3dMaterialState 14C u32* mTexture2Commands
+field H3dMaterialState 150 s32 mTexture2CommandNum
+field H3dSkeletonState 0 u8 mFlags
+field H3dSkeletonState 1 u8 mBoneScaling
+field H3dSkeletonState 4 s16* mParents
+field H3dSkeletonState 8 s32 mParentNum
+field H3dSkeletonState C H3dBoneTransform* mTransforms
+field H3dSkeletonState 10 s32 mTransformNum
+field H3dSkeletonState 14 sead::Matrix34f* mMatrices
+field H3dSkeletonState 18 s32 mMatrixNum
+field H3dSkeletonState 1C sead::Vector3f* mScales
+field H3dSkeletonState 20 s32 mScaleNum
+field H3dBoneTransform 0 u32 mFlags
+field H3dBoneTransform 4 sead::Vector3f mScale
+field H3dBoneTransform 10 sead::Matrix34f mMatrix
+field H3dModelBufferSizes 0 s32 mMaterialBufferSize
+field H3dModelBufferSizes 4 s32 mCommandBufferSize
+field H3dModelBufferSizes 8 s32 mSkeletonBufferSize
+field H3dModelBufferSizes C s32 mMeshBufferSize
+field H3dModelBufferSizes 10 s32 unk10
+field H3dModelBufferSizes 18 s32 mMaterialStateNum
+field H3dModelBufferSizes 1C s32 mMaterialStateSize
+field H3dModelBufferSizes 20 s32 mCommandNum
+field H3dModelBufferSizes 24 s32 mCommandSize
+field H3dModelBufferSizes 28 s32 mParentNum
+field H3dModelBufferSizes 2C s32 mParentSize
+field H3dModelBufferSizes 30 s32 mTransformNum
+field H3dModelBufferSizes 34 s32 mTransformSize
+field H3dModelBufferSizes 38 s32 mMatrixNum
+field H3dModelBufferSizes 3C s32 mMatrixSize
+field H3dModelBufferSizes 40 s32 mScaleNum
+field H3dModelBufferSizes 44 s32 mScaleSize
+field H3dModelBufferSizes 48 s32 mMeshBitNum
+field H3dModelBufferSizes 4C s32 mMeshBitSize
+field H3dModelBufferSizes 50 s32 mCullingNum
+field H3dModelBufferSizes 54 s32 mCullingSize
+field H3dBuildResult 0 s32 mPosition
+field H3dBuildResult 4 s32 mResult
+field WorkBlock 0 s32 mAddress
+field WorkBlock 4 s32 mSize
+field WorkBuffer 0 s32 mPosition
+field WorkBuffer 4 s32 mEnd
+field H3dRelocateResult 0 s32* mSavedAddresses
+field H3dRelocateResult 4 s32 mResult
+field ModelData 0 ModelResource* mResource
+field ModelData 4 H3dResource* mH3dResource
+field ModelData 8 H3dModel* mModel
+field ModelData C H3dMaterialStates mMaterialStates
+field ModelData 14 s32 unk14
+field ModelData 18 H3dMaterialStates mSecondMaterialStates
+field ModelData 20 s32 unk20
+field ModelData 24 H3dMaterialStates* mCurrentMaterialStates
+field ModelData 28 H3dSkeletonState mSkeletonState
+field ModelData 4C H3dModelBufferSizes mBufferSizes
+field ModelData AC s32 mShaderEntryNum
+field ModelData B0 ShaderEntry** mShaderEntries
+field ModelData B4 s32 mDepthFlagNum
+field ModelData B8 bool* mIsDepthWriteOff
+field ModelData BC s32 mAlphaFlagNum
+field ModelData C0 bool* mIsAlphaTestOn
+field ModelData C4 sead::ListImpl mActorModels
+field ModelData D0 sead::Vector3f mBoundCenter
+field ModelData DC f32 mBoundRadius
+field ModelData E0 sead::Vector3f mBoundMin
+field ModelData EC sead::Vector3f mBoundMax
+field ModelData F8 s32 mFragmentCommandNum
+field ModelData FC u32** mFragmentCommands
+field AnimData 0 H3dAnimation* mAnimation
+field AnimData 4 ModelData* mModelData
+field AnimData 8 AnimBinding mBinding
+field TextureBinding 0 H3dTexture** mTextures
+field TextureBinding 4 s32 mNum
+field AnimKeyCaches 0 AnimKeyCache* mCaches
+field AnimKeyCaches 4 s32 mNum
+field AnimKeyCache 8 f32 mStartFrame
+field AnimKeyCache C f32 mEndFrame
+field AnimKeyCache 10 f32 mCoefficients[4]
+field ModelResource C4 H3dResource* mH3dResource
+field ModelResource C8 sead::PtrArray<ModelResource> mModels
+field ModelResource D4 sead::PtrArrayImpl mAnims
+field ModelResource E0 ModelResource* mTextureResource
+field ModelResource E4 H3dSections mSections
+field ModelResource 110 void* mRawDataSource
+field ModelResource 114 void* mRawExtSource
+field ModelResource 118 void* mCommandSource
+field ModelResource 11C bool mIsInVram
+field ModelResource 11D bool mCleansUpOnDelete
+field ShaderBinaryHeader 0 u32 mMagic
+field ShaderBinaryHeader 4 s32 mProgramNum
+field ShaderProgramHeader 6 bool mIsGeometry
+field ShaderProgramHeader 7 bool mMergesOutputs
+field ShaderProgramHeader 8 s32 mStart
+field ShaderProgramHeader 14 u8 mGeometryMode
+field ShaderProgramHeader 15 u8 mFirstConstant
+field ShaderProgramHeader 16 u8 mFullVertexNum
+field ShaderProgramHeader 17 u8 mVertexNum
+field ShaderProgramHeader 18 s32 mConstantOffset
+field ShaderProgramHeader 1C s32 mConstantNum
+field ShaderProgramHeader 28 s32 mOutputOffset
+field ShaderProgramHeader 2C s32 mOutputNum
+field ShaderProgramHeader 30 s32 mUniformOffset
+field ShaderProgramHeader 34 s32 mUniformNum
+field ShaderProgramHeader 38 s32 mSymbolOffset
+field H3dShaderProgram 0 s32 mVertexProgram
+field H3dShaderProgram 4 s32 mGeometryProgram
+field H3dShaderProgram 8 s32 mOutputIndex
+field H3dShaderProgram C u8 mProgramNum
+field H3dShaderProgram 10 ShaderProgramHeader* mPrograms[32]
+field H3dShaderProgram 90 u32* mCode
+field H3dShaderProgram 94 s32 mCodeNum
+field H3dShaderProgram 98 u32* mSwizzles
+field H3dShaderProgram 9C s32 mSwizzleNum
+field H3dShaderProgram A0 u8 mPrimitiveMode
+field H3dShaderProgram A4 u32 mVertexBools
+field H3dShaderProgram A8 u32 mGeometryBools
+field H3dShaderProgram AC u32* mOutputCommands
+field H3dShaderProgram B0 s32* mOutputCommandNums
+field H3dShaderProgram B4 u32* mConstantCommands
+field H3dShaderProgram B8 s32* mConstantCommandNums
+field H3dShaderProgram BC s32 mGeometryProgramNum
+field H3dShaderProgram C0 s32* mConstantCommandOffsets
+field H3dShaderProgram C4 s32* mOutputIndices
+field H3dShaderProgram C8 s32* mOutputCommandOffsets
+field H3dShaderProgram CC nn::gr::BindSymbol mTextureMatrix0
+field H3dShaderProgram D4 nn::gr::BindSymbol mTextureMatrix1
+field H3dShaderProgram DC nn::gr::BindSymbol mTextureMatrix2
+field H3dShaderProgram E4 nn::gr::BindSymbol mTextureTranslation
+field H3dShaderProgram EC nn::gr::BindSymbol mTexCoordMap
+field H3dShaderProgram F4 nn::gr::BindSymbol mMaterialAmbient
+field H3dShaderProgram FC nn::gr::BindSymbol mMaterialDiffuse
+field ActorModel 20 H3dMaterialStates* mMaterialStates
+field ActorModel 24 H3dSkeletonState* mSkeletonState
+field ActorModel 50 ModelData* mModelData
+field AnimData 10 TextureBinding mTextures
+field MassRupeeUnitDelegate 4 MassRupeeUnit* mOwner
+field MassRupeeUnitDelegate 8 s32 mFunction[2]
+field MojBarrierDelegate 4 MojBarrier* mOwner
+field MojBarrierDelegate 8 s32 mFunction[2]
+field MassRupeeUnit 0 MassRupeeState mState
+field MassRupeeUnit 4 ActorModel* mModel
+field MassRupeeUnit 8 ConstantColorHook* mColorHook
+field MassRupeeUnit C CollisionShape* mShape
+field MassRupeeUnit 10 HitInfo* mHitInfo
+field MassRupeeUnit 14 MassRupeeUnitDelegate mHitDelegate
+field MassRupeeUnit 24 Shadow* mShadow
+field MassRupeeUnit 28 u16 mAmount
+field MassRupeeUnit 2A u16 mColorFrame
+field MassRupeeUnit 2C u8 mKind
+field MassRupeeUnit 2D bool mIsUnlit
+field MassRupee 624 H3dMaterialStates* mColorStates[8]
+field MassRupee 644 AnimData* mTwinkleAnim
+field MassRupee 648 ModelData* mModelData
+field MassRupee 64C AnimKeyCaches mTwinkleCaches
+field MassRupee 654 f32 mTwinkleFrame
+field MassRupee 658 f32 mTwinklePrevFrame
+field MassRupee 65C f32 mTwinkleSpeed
+field MassRupee 660 f32 mTwinkleEndFrame
+field MassRupee 664 s32 mTwinkleLoopNum
+field MassRupee 668 bool mIsTwinkleLoop
+field MassBlock 24 s32 mAngleZ
+field MassBlock 28 u16 mArgs[4]
+field MapEffects 0 s32 mNum
+field MapEffects 4 s32 mNumMax
+field MapFixed 40C MapEffects mEffects
+field MapFixed 530 ActorModel* mModel
+field MapFixed 534 Animator* mAnimator
+field MapFixed 538 CollisionBody* mBody
+field MapFixed 548 bool mWaitsForTag
+field MapDungeon 40C MapEffects mEffects
+field MapDungeon 530 ActorModel* mModel
+field MapDungeon 534 CollisionBody* mBody
+field MapDungeon 538 sead::PtrArrayImpl mAnimators
+field MapDungeon 544 sead::PtrArray<MapAnim> mMapAnims
+field MapDungeon 550 ActorHeap mMaterialHeap
+field MapDungeon 554 ActorHeap unk554
+field MapAnim 0 AnimData* mAnim
+field MapAnim 4 f32 mFrame
+field MapAnim 8 f32 mPrevFrame
+field MapAnim C f32 mSpeed
+field MapAnim 10 f32 mEndFrame
+field MapAnim 14 s32 mLoopNum
+field MapAnim 18 bool mIsLoop
+field MapMgr 7728 ModelResource* mSharedResource
+field MapMgr 7730 s32 mAnimNum
+field MapMgr 7734 s32 mAnimNumMax
+field MapMgr 7738 MapAnim* mAnims
+field MojBarrier 40C HitInfo mHitInfo
+field MojBarrier 454 MojBarrierDelegate mHitDelegate
+field MojBarrier 464 CollisionShape* mHitShape
+field MojBarrier 468 CollisionShape* mBodyShape
+field MojBarrier 46C Collider* mCollider
+field MojBarrier 470 CollisionBody mBody
+field MojBarrier 4DD bool mHasAppearFlag
+field MojBarrier 4DE bool mHasBrokenFlag
+field MojBarrier 4EC ActorModel* mModel
+field MojBarrier 4F0 Animator* mWaitAnimator
+field MojBarrier 4F4 Animator* mBreakAnimator
+field MojBarrier 4FC CameraEvent mEvent
+field MojBarrier 604 MojBarrierPhase mPhase
+field MojBarrier 608 s32 mBreakTimer
+field ModelCreateArg 10 ModelData* mModelData
+field ModelCreateArg 14 ActorModel* mSource
+field ModelCreateArg 18 s32 mFlags
+field ModelCreateArg 1C u8 mModelKind
+field ModelCreateArg 20 sead::Heap* mMaterialHeap
+field ModelCreateArg 24 sead::Heap* mCommandHeap
+field ModelCreateArg 30 H3dSkeletonState* mSkeletonState
+field ModelCreateArg 34 H3dMaterialStates* mMaterialStates
+field ModelCreateArg 38 bool mSharesMaterials
+field MapDungeon 558 bool unk558
+field H3dCommandList 0 u32* mCommands
+field H3dCommandList 4 s32 mNum
+slot ModelResource 1C void reload(sead::Heap* heap)
+slot ModelResource 20 void unbind()
+func 00133510 bool AnimData::bind(H3dModel* model, H3dMaterialStates* materials)
+func 00133790 bool AnimData::bind(ModelData* modelData)
+func 0013388C bool AnimData::bind(ActorModel* model)
+func 00133600 void AnimData::init(sead::Heap* heap, ModelData* modelData, H3dAnimation* animation)
+func 00133984 AnimData::AnimData()
+func 00133870 void Animator::bind(s32 index, ActorModel* model)
+func 001699A0 void applyMaterialAnim(H3dMaterialStates* materials, AnimData* anim, AnimKeyCaches* caches, f32 frame)
+func 0069021C void applyMaterialAnim(H3dAnimation* animation, H3dMaterialStates* materials, AnimBinding* binding, TextureBinding* textures, f32 frame, f32 defaultValue)
+func 0014DE98 ActorModel* createActorModel(ActorProfile* profile, ModelCreateArg* arg)
+func 0016DAD0 void ModelData::init(sead::Heap* heap, ModelResource* resource, H3dResource* h3dResource, H3dModel* model)
+func 0016E354 void ModelData::onReload(sead::Heap* heap)
+func 0016E460 ModelData::ModelData()
+func 004D0804 void ActorModel::onReload(sead::Heap* heap)
+func 003FB084 s32 TextureBinding::bind(H3dAnimation* animation, H3dResource* resource)
+func 003FB198 void TextureBinding::initialize(H3dTexture** textures, s32 num)
+func 003FAF74 void AnimKeyCaches::initialize(AnimKeyCache* caches, s32 num)
+func 003FC354 void writeTextureCommands(s32 a0, H3dCommandList* list, nn::gr::TextureUnit* unit, s32 a3, s32 a4, s32 a5, s32 commandSource, s32 commands)
+func 003FC460 s32 H3dModel::bind(H3dResource* resource, s32 commandSource, s32 commands)
+func 003FC784 s32 H3dResource::undoRelocation(u32* relocation, s32 num, H3dResource* resource)
+func 003FC8DC void H3dResource::initShaders(WorkBuffer* work, WorkBuffer* commands, s32 commandSource, s32 commandAddress)
+func 003FCCF8 s32 H3dResource::init(H3dHeader* header, H3dSections* sections)
+func 003FCE5C void relocateH3d(H3dRelocateResult* out, H3dResource* resource, u32* relocation, s32 num, H3dSections* sections, H3dHeader* header, WorkBuffer* work)
+func 003FD0C8 s32 H3dResource::unbind()
+func 00529744 bool GfxMemoryMgr::canAllocate(s32 size, s32 alignment)
+func 00529808 bool GfxMemoryMgr::canAllocateA(s32 size, s32 alignment)
+func 00529874 bool GfxMemoryMgr::canAllocateB(s32 size, s32 alignment)
+func 003CA380 void H3dShaderProgram::init(ShaderBinaryHeader* binary, s32 vertexProgram, s32 geometryProgram, void* buffer)
+func 003CA554 void H3dShaderProgram::assignBuffer(void* buffer)
+func 003CA75C u32* H3dShaderProgram::writeOutputCommands(u32* commands, s32 vertexProgram, s32 geometryProgram)
+func 003CB134 void H3dShaderProgram::calcCommandOffsets()
+func 003CB3DC void H3dShaderProgram::writeConstantCommands()
+func 003CB558 void H3dShaderProgram::clear()
+func 005613D4 u32* H3dShaderProgram::writeFullCommands(u32* commands)
+func 00561600 u32* H3dShaderProgram::writeDataCommands(u32* commands, s32 reg, u32* data, s32 num)
+func 00561808 u32* H3dShaderProgram::writeCommands(u32* commands, bool isWithPrologue)
+func 00561964 s32 H3dShaderProgram::calcBufferSize(ShaderBinaryHeader* binary)
+func 0056613C void calcModelBufferSizes(H3dModel* model, H3dModelBufferSizes* sizes, s32* textureUnitNum)
+func 00566350 void initSkeletonState(H3dBuildResult* out, H3dModel* model, H3dSkeletonState* skeleton, s32 buffer, H3dModelBufferSizes* sizes)
+func 00566A28 void initMaterialStates(H3dBuildResult* out, H3dModel* model, H3dMaterialStates* materials, s32 buffer, s32 commandBuffer, H3dModelBufferSizes* sizes)
+func 00566508 void initMaterialState(H3dModel* model, u16 material, H3dMaterialState* state)
+func 00566750 void resetPose(H3dModel* model, H3dSkeletonState* skeleton)
+func 00566C34 void resetMaterialTextures(H3dModel* model, u16 material, H3dMaterialState* state)
+func 0058BAF0 ShaderEntry* ModelResourceMgr::findShaderEntry(H3dShader* shader)
+func 00566F70 f32 H3dCurve::wrapFrame(f32 frame)
+func 005670A0 f32 H3dCurve::evaluate(f32 frame)
+func 005675BC void markAnimatedMaterials(H3dAnimation* animation, H3dMaterialStates* materials, AnimBinding* binding)
+func 003FD364 void setMaterialColor(H3dMaterialState* state, S_003FD364* color, u32 componentMask, u16 target)
+func 0051E940 void AnimData::markAnimatedMaterials(ActorModel* model)
+func 00533304 AnimData* ModelResource::findAnim(const sead::SafeString& name, s32 type)
+func 00533400 ModelData* ModelResource::findModel(const sead::SafeString& name)
+func 00522E7C void ModelData::createMaterialStates(H3dMaterialStates* materials, sead::Heap* heap, sead::Heap* commandHeap)
+func 00522E1C void ModelData::createSkeletonState(H3dSkeletonState* skeleton, sead::Heap* heap)
+func 003FB500 void takeWork(WorkBlock* out, WorkBuffer* buffer, s32 size, s32 alignment)
+func 00584CA8 u32* ActorModel::getConstantColor(s32 material, s32 index)
+func 00584BC4 const char* ActorModel::getMeshName(s32 mesh)
+func 00506798 bool MassRupee::isLit(s32 index, MassRupeeUnit* units)
+func 005068F8 void MassRupee::createColorStates()
+func 00506B68 void MassRupee::createUnits()
+func 00506F38 void MassRupee::updateAlpha(s32 index, MassRupeeUnit* units)
+func 00506FC8 bool MassRupeeUnit::onHit(ContactInfo* contact)
+func 00506FE4 MassRupeeUnit::MassRupeeUnit()
+func 00539A74 bool MassBlock::isFlagOn(s32 index)
+func 00539A98 bool MassBlock::isFlagOn(s32 num, s32 kind)
+func 00539AA8 void MassBlock::setFlag(s32 index, bool isOn)
+func 001D6794 f32 getRupeeColorFrame(s32 kind, s32 variant)
+func 004CE68C void attachMaterialHook(ActorModel* model, s32 material, MaterialHook* hook)
+func 0016A2FC Animator::Animator(s32 resourceNum, const sead::SafeString& name, s32 trackNum)
+func 001339A4 void VramHeapSet::push(s32 index)
+func 00133C7C void VramHeapSet::pop(s32 index)
+func 00133D34 void MapEffects::update(Actor* actor, ActorModel* model)
+func 001340A4 void MapEffects::switchMeshes(ActorModel* model, bool isAfter)
+func 001344C0 void MapEffects::create(Actor* actor, const sead::SafeString& name)
+func 001349D4 MapDungeon::MapDungeon(ActorParam* param)
+func 006901E4 void MapAnim::apply(ActorModel* model)
+func 004AD670 MapAnim* MapMgr::addAnim(AnimData* anim)
+func 0013550C void MojBarrier::createAnimators()
+func 00135778 bool MojBarrier::onHit(ContactInfo* contact)
+func 001357FC void MojBarrier::enterWait()
+func 00135BA0 void MojBarrier::executeWait()
+func 00135800 void MojBarrier::enterOnHit()
+func 001354BC void MojBarrier::executeOnHit()
+func 001358B4 void MojBarrier::enterOnBreak()
+func 00135698 void MojBarrier::executeOnBreak()
+func 0050761C MassRupee::MassRupee(ActorParam* param)
+func 00135C24 MojBarrier::MojBarrier(ActorParam* param)
+func 004D18B4 void switchSlitMeshes(ActorModel* model)
+func 001D6FD0 Actor* spawnRupee(sead::Vector3f* position, s16 kind, s16 mode, sead::Vector3f* velocity, s16 room)
+func 00567588 void applyMaterialAnim(H3dAnimation* animation, H3dMaterialStates* materials, AnimBinding* binding, TextureBinding* textures, f32 frame, f32 defaultValue, AnimKeyCaches* caches)
+func 001B79FC void* GfxMemoryMgr::allocateVram(s32 size, s32 alignment, s32 bank)
+func 005FF314 void nngxAddVramDmaCommand(void* source, void* target, s32 size)
+func 00600660 u32 nn::gxlow::getVramStartAddress(s32 area)
+func 00581010 void xlink::UserInstanceELink::searchAsset(xlink::LocatorELink* locator, const char* name)
+func 003CBE60 nn::gr::BindSymbol::BindSymbol()
+func 0016DAC0 H3dMaterialStates::H3dMaterialStates()
+var 0070BC20 bool sLoadsToVram
+var 0070BC21 bool sCleansUpOnDelete
+var 0070BC24 ModelResource* sTextureResource
+var 0070BC44 const char* sLoadingName
+var 00725F10 u32 sVramAStart
+var 00725F08 u32 sVramAEnd
+var 0070BD90 const char* sMojBarrierBgmName
+var 0074FFC0 sead::Vector3f sMojBarrierModelOffset
+var 0074FFCC sead::Vector3f sMojBarrierCameraOffset
+var 00790A24 s32 sRupeeActorIds[6]
+var 00709C38 s8 sIsSlitOn
+local 00506798 lightSphere=b78 radius=36,0.4.s0 isHit=44,0.6.r0 unit=10,0.37.r4
+local 005068F8 colorFrame=42,0.1.r5 frame=38,0.1.s16 states=4e,1.0.r10 block=28,0.0.r0 resource=0,0.13.r0
+local 00506B68 blockPosition=24,0.7.r1 newHook=41,0.3.r10 hook=41,0.2.r0 constantColor=7a,0.3.r1 newHitInfo=9b,1.0.r1 shape=24,0.3.r0
+local 00506E2C frame=23,0.10.r0 statesOfColor=23,0.9.r1 states=38,0.0.r0 resource=0,0.28.r0
+local 00506F38 hook=0,0.4.r1 color=0,0.6.r0 newColor=f,0.1.r0
+local 00507034 index=0,0.3.r5 newState=7f,0.1.r1 block=15,1.1.r9 isReleased=b3,0.0.r0 isAdded=ed,0.3.r0 hasAppeared=2d,0.0.r0 canBeSeen=11b,0.3.r0 frame=12c,0.7.s0 states=159,1.0.r0 unit=10,0.4.r0
+local 0050761C kind=5c,0.3.r8 frame=5c,0.7.s0 amount=6f,1.0.r0 index=79,0.2.r4 isGone=8d,0.1.r0 hasAppeared=e7,0.2.r0 color=c3,0.5.r9 canBeSeen=c3,0.7.r0 newColor=ce,0.7.r0 block=87,1.2.r10 unit=36,1.0.r5
+local 0069021C value=b58 state=13,0.4.r8 element=13,0.7.r5 material=d,0.2.r0 current=4f,0.0.r1 target=7d,0.1.r0 component=65,1.0.s0 colorComponent=2d,1.0.s0 texCoord=a0,1.0.r0 texture=b2,0.6.r0 etc1Textures4=ca,1.0.r0
+local 00133510 result=0,0.4.r5 newResult=f,0.2.r0
+local 00133790 result=0,0.5.r5 newResult=10,0.1.r0
+local 0013388C result=0,0.1.r5 newResult=11,0.2.r0
+local 00133600 usedHeap=0,0.1.r7
+local 0016DAD0 textureUnitNum=b5c result=b58 states=12,0.2.r4 commandBuffer=1a,0.12.r0 skeletonBuffer=4c,0.4.r0 materialNum=4c,0.18.r4 material=cb,0.2.r0 isDepthWriteOff2=cf,0.5.k-208 isAlphaTestOn2=d9,0.1.r9 foundRegisters=d9,0.2.r1 nextCommand=d9,0.9.r2 commands=d9,0.11.r14 commandEnd=d9,0.12.r3 commandHeader=eb,0.0.r12 reg=111,0.0.r12 corners=bc8 hasBounds=15d,0.3.r7 mesh=173,0.3.r4 metadata=173,0.4.r6 boxIndex=17a,0.6.r0 box=184,0.6.r0 corner=1bb,0.2.r7 minZ=15d,0.1.s16 maxX=15d,0.2.s17 minX=15d,0.4.s18 minY=15d,0.5.s19 maxY=15d,0.6.s20 maxZ=15d,0.7.s21 radius=1f0,0.12.s0 halfHeight=1f0,0.13.s2 halfDepth=1f0,0.16.s1
+local 0016E354 materialStates=5,0.2.r6 state=d,0.3.r5
+local 0023387C oldHeap=18,0.0.k-52 sizes=18,0.15.r2 offsets=18,0.16.r12 section=2a,0.0.r10 sectionSize=2a,0.2.F0 workCommandBytes=34,0.18.r8 workCommandBuffer=5a,0.4.r0 commandBytes=6e,0.0.r7 commandBuffer=78,0.7.r0 isRawDataInVram=8a,0.1.k-48 rawDataBytes=8a,0.2.r8 rawDataBuffer=99,0.5.r0 bankEnd=b4,0.1.r8 rangeStart=c3,0.1.F0 rangeEnd=c3,0.1.F1 isInBankA=8a,0.4.r11 rawExtBytes=cb,0.0.r10 canTakeRawExt=cb,0.1.r7 usesBankA=cb,0.4.r8 usesAnyBank=cb,0.5.r6 rawExtBuffer=105,0.4.r0 model=124,0.4.r8 bindResult=124,0.6.r0 shaderBindResult=12e,0.6.r0 secondBindResult=138,0.6.r0 m=17f,0.3.r4
+local 00233F4C resource=0,0.9.r0 sizes=13,0.6.r0 offsets=13,0.7.r2 section=1c,0.0.r12 sectionSize=1c,0.2.F0 workCommandBytes=26,0.17.r8 workCommandBuffer=4a,0.4.r0 commandBytes=5d,0.0.r7 commandBuffer=67,0.7.r0 rawDataBytes=79,0.0.r8 isRawDataInVram=79,0.2.r11 rawDataBuffer=87,0.5.r0 bankEnd=a1,0.1.r8 rangeStart=b0,0.1.F0 rangeEnd=b0,0.1.F1 isInBankA=7e,0.0.r9 rawExtBytes=b8,0.0.r8 canTakeRawExt=b8,0.1.r6 usesBankA=b8,0.4.r7 usesAnyBank=b8,0.5.r10 rawExtBuffer=f1,0.4.r0 model=110,0.4.r8 bindResult=110,0.6.r0 shaderBindResult=11a,0.6.r0 secondBindResult=124,0.6.r0 animNum=16b,0.8.r10 modelIndex=182,0.2.r4 firstModelData=182,0.0.r8 newModelData=18b,1.0.r6 animation=1bf,0.0.r9 animationPlace=1ac,0.3.r0 animData=1cd,1.0.r6
+local 003CA380 position=0,0.6.r12 programNum=0,0.7.r0 offset=d,0.0.r5 swizzles=14,0.8.r5 swizzle=24,0.1.r3 outputIndex=2a,0.14.r6 outputOffset=2a,0.15.r7 program=6d,0.1.r8
+local 003CA554 commandNum=0,0.0.r2 program=0,0.1.r6 constants=c,0.4.r3 constantType=14,0.2.r12 outputIndex=39,0.3.r1 vertexProgram=39,0.6.r4 outputNum=39,0.7.r6 position=64,0.0.r1
+local 003CA75C clockMask=c,0.2.r4 componentMask=c4,0.3.r7 outputKind=c4,0.4.r6 outputRegister=c4,0.5.r5 component=c4,0.6.r2 semantic=ce,0.0.r3 geometryMode=185,0.4.r2
+local 003CB134 geometryIndex=27,0.1.r3 vertexIndex=27,0.2.r2 program=27,0.5.r1 outputNum=3f,0.6.r2
+local 003CB3DC offset=0,0.0.r9 program=0,0.1.r5 commands=6,0.4.r1 bools=10,0.2.r7 floatRegister=10,0.0.r2 intRegister=10,0.1.r6 constants=13,0.2.r8 floatHeader=18,1.2.k-40 constant=1c,0.1.r3 constantType=1c,0.3.r10
+local 003FB084 isMissing=0,0.3.r10 isFound=0,0.6.r11 result=25,1.0.r0 textureIndex=28,0.10.r0 texture=28,0.2.r7
+local 003FC354 start=0,0.3.r1 end=25,0.2.r0 size=2d,0.2.r3 paddingNum=35,0.0.r2 copyStart=9,0.1.r4 copyEnd=21,0.0.r0 copySize=9,0.7.r1 copyPaddingNum=13,0.2.r3
+local 003FC784 result=0,0.0.r0 offset=c,1.0.r4 kind=6,0.4.r5 place=11,1.0.r7 section=45,0.0.r5 value=15,0.0.r4 entry=6,0.0.r4
+local 003FC8DC shaderEnd=0,0.8.r11 shader=b,0.0.r4 binarySize=b,0.2.F0 program=15,1.0.r5 bufferSize=37,0.3.r1 constantStart=83,0.2.r0 resetStart=a8,0.2.r0 commandEnd=cd,0.2.r0
+local 003FCCF8 result=0,0.3.r5 work3=b38 commandBuffer=b30 relocateResult=b20
+local 003FCE5C result=0,0.4.r8 savesAddresses=0,0.8.r10 vramAddress=0,0.12.k-68 savedNum=0,0.14.r9 index=0,0.15.r6 entry=15,0.0.r0 kind=15,0.3.r3 offset=15,0.4.r0 place=20,1.0.r4 value=24,0.0.r2 section=36,0.0.r0 address=3f,0.1.r0 virtualAddress=3f,0.2.k-72 savedPlace=78,0.5.r2
+local 003FD0C8 result=0,0.3.r0 model=12,0.0.r0 modelEnd=c,0.3.r12 materialNum=12,0.1.r1 material=12,0.2.r0 materialEnd=12,0.5.r3 light=33,0.0.r1 lightEnd=2d,0.3.r2
+local 004D0804 state=a,0.4.r5
+local 00529744 startA=e,0.4.r0 endA=12,0.3.r1 startB=1c,0.5.r0 endB=28,0.1.r1 restB=12,0.1.r9
+local 00529808 start=d,0.5.r0 end=12,0.1.r1 rest=15,1.0.r0
+local 00529874 start=d,0.5.r0 end=12,0.1.r1 rest=15,1.0.r0
+local 00561600 restNum=0,0.3.r5 first=6,0.0.r0 end=18,1.1.r0
+local 005616A0 strings=6,0.4.r8 uniforms=6,0.6.r9 length=6,0.8.r11 uniform=14,0.0.r6 start=28,0.4.r0 end=28,0.9.r1
+local 00561964 position=0,0.1.r2 programNum2=0,0.2.r3 offset=7,0.0.r14 constantCommandNum=e,0.2.r2 constants=1b,0.4.r4 constantType=23,0.2.r6 geometryNum=34,0.1.r3 outputNum=4c,0.3.r5 program=69,0.1.r4 size=64,0.0.r2
+local 0056613C commandNum=0,0.12.r12 materialNum=0,0.13.r2 boneNum=20,0.2.r2 meshBitBytes=42,0.2.r2
+local 00566350 work=b68 block=b58 scaleBlock=b60 parentNum=0,0.15.r1 transformNum=16,0.6.r1 matrixNum=24,0.10.r1 scaleNum=37,0.8.r1 hasBillboard=45,0.3.r10 parentEnd=45,0.4.r9 bone=4c,0.4.r6 boneIndex=45,0.2.r5
+local 0058BAF0 entry=8,1.0.r12
+local 001339A4 oldIndex=8,0.0.r0 oldPair=b,1.0.r4 oldHeapA=12,0.5.r7 startA=1c,0.3.r0 endA=24,0.3.r1 oldHeapB=24,0.2.r6 startB=2f,0.3.r1 endB=37,0.2.r0 restB=3b,1.0.r9 newStartA=43,0.3.r0 bankA=6a,1.0.r0 newStartB=76,0.3.r0 bankB=91,1.0.r0
+local 00133C7C pair=5,0.1.r2 heapA=8,0.1.r12 heapB=8,0.5.r2 previousPair=14,1.0.r1 previousHeapA=15,0.1.r2 markA=15,0.2.r12 previousHeapB=1b,0.0.r1 markB=1b,0.1.r2
+local 00133D34 isVisible=7,0.1.r7 effect=43,1.0.r5 event2=84,0.15.r0 emitterSet=c3,0.0.r2 eventFlags=51,0.0.r1 isRunning=75,0.0.r0 timer=78,0.1.r0 effectPosition=84,0.3.r1 isInView=84,0.13.r0 isStillRunning=9c,1.0.r0 localPosition=b5c position=b50 user=ac,0.2.r1 handle=b68
+local 001340A4 meshNum=26,0.2.r0 meshName=2c,0.3.r1 part=b38 nameLength=2c,0.11.r6 beforeLength=42,0.5.r9 isBeforeMesh=81,0.0.r0 before=55,0.18.r1 afterLength=a7,0.5.r9 isAfterMesh=e6,0.0.r0 after=ba,0.18.r1 isVisible=88,0.2.r1 mesh=88,0.1.r2
+local 001344C0 effectName=b90 digit=7e,0.2.r5 length=7e,0.7.r0 effect=f6,1.0.r5 user=fd,0.8.r0 assetName=fd,0.9.r2 locator=fd,0.10.r1 handle=b40 newNum=122,0.1.r0
+local 004D2D70 isAfter=58,0.2.r0 isActive=d,1.0.r0
+local 001349D4 createArg=b200 modelPath=ba8 collisionPath=bf8 modelName=b1c4 animNum=e,0.79.r10 sharedAnimNum=65,1.0.r9 sharedAnim=9e,1.1.r7 anim=cc,1.1.r7 animator=e2,0.0.r8 rotation=b178 isAfter=14f,0.2.r0 body=157,0.1.r0 collisionModel=18b,0.6.r5 isSameRotation=1e1,1.0.r0 scaledModel=20a,0.2.r0 isSameScale=226,1.0.r1 ownerId=b40 isHera14=268,0.23.r0
+local 0014E024 isActive=c,0.2.r0 animator=1e,1.1.r7
+local 0013550C waitAnimator=0,0.3.r0 breakAnimator=18,0.3.r0 request=b98
+local 00135698 track=5,0.1.r0
+local 00135800 found=0,0.10.r0 swordBeam=0,0.11.r0
+local 001358B4 request=b78
+local 001359B0 cameraParam=b50 cameraTarget=b24
+local 00135A6C timer=12,0.3.r0 modelPosition=b28
+local 00135C24 bodySize=67,0.22.r8 modelPosition=b30

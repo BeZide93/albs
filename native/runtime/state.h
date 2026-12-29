@@ -27,6 +27,8 @@ uint32_t ks_id(KObject *o);          /* while saving: an object's number in the 
 KObject *ks_obj(uint32_t id);        /* while loading */
 void k_state_save(SBuf *b);          /* handles, threads, timers, the memory map, the clock */
 void k_state_save_objects(SBuf *b);  /* last: every object the other sections named */
+void k_state_save_frames(SBuf *b);   /* the return addresses into decompiled functions, and the code there */
+int  k_state_frames_fit(SRd *r, uint32_t *where);   /* whether this program has that code */
 int  k_state_mem_fixups(uint32_t *addr, int max);   /* words the memory copy gets 1 added to (decrement-and-wait arbiters) */
 void k_state_load_objects(SRd *r);   /* first */
 int  k_state_load(SRd *r);

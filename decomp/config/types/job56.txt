@@ -1,0 +1,342 @@
+class 006D79F8 MapSurfaceBase
+class S_0058FB14 MapSurfaceMeshes
+class C_00726478 WaterSurface
+class S_0027BF34 HammerStop
+class 006F4D58 HammerStopContactDelegate
+class 006F48CC MojGuruGuruBarContactDelegate
+class 006F48D8 MojSwitchColorContactDelegate
+class S_MojGuruGuruBar_5AC RateEase
+class 006F48C0 MapRoomsContactDelegate
+same S_00275FF4 MapRooms
+same S_002760AC MapRooms
+same S_002766D0 MapRooms
+same S_002767E8_ MapRooms
+same S_002767E8 ActorParam
+same S_00276950 StageEntrance
+same S_00276EAC MapRooms
+same S_00276EAC_ MassBlock
+same S_0027BF18 HammerStop
+same S_MassHammerStop_628 HammerStop
+same S_0027C13C_628 HammerStop
+same S_0027C13C MassHammerStop
+same S_0027C13C_628_4 ActorModel
+same S_0027C13C_480_0 MassBlock
+same S_MassHammerStop_628_C HitInfo
+same S_0027CFB8 MojGuruGuruBar
+same S_0027CFD8 MojGuruGuruBar
+same S_0027D0E4 MojGuruGuruBar
+same S_0027D684 MojGuruGuruBar
+same S_0027CCB8 MojGuruGuruBar
+same S_0027D79C ActorParam
+same S_0027D5D8 ContactInfo
+same S_0027CFB8_5AC RateEase
+same S_0027CFD8_5AC RateEase
+same S_0027D0E4_5AC RateEase
+same S_0027D684_5AC RateEase
+same S_0027E0C8 ActorParam
+same S_0027E91C ContactInfo
+same S_0027E91C_2C ColliderAttr
+enum Actor/Object/MapSurfaceKind u8 { cMapSurfaceKind_None = 0, cMapSurfaceKind_Levels = 1, cMapSurfaceKind_Main = 2, cMapSurfaceKind_OnOff = 3, cMapSurfaceKind_Once = 4 }
+enum Actor/Object/HammerStopState u8 { cHammerStopState_Up = 0, cHammerStopState_Sinking = 1, cHammerStopState_Down = 2 }
+struct CourseWork 34
+size StageEntrance 28
+size MapSurfaceMeshes 7
+size HammerStop 28
+size HammerStopContactDelegate 10
+size MojGuruGuruBarContactDelegate 10
+size MojSwitchColorContactDelegate 10
+size RateEase 1C
+size MapRoomsContactDelegate 10
+file F_00272E30 Scene/SceneEnvMgrActive
+file F_00273AA4 Gfx/DrawableListNode
+file C_006D78CC Hud/PlayerLifeGauge
+file MapFloatAlways Actor/Object/MapFloatAlways
+file F_00273CF4 Field/RailMoverRound
+file F_002745BC Field/RailMoverStates
+file F_00275FEC Field/MapGround
+file F_002766D0 Field/MapRoomsLoad
+file F_00276950 Field/MapEntrance
+file F_00276E6C Field/MapRoomsBlocks
+file F_00279BDC Field/StagePlacement
+file F_0027A604 Field/StageLoad
+file C_006D79F8 Actor/Object/MapSurfaceBase
+file MapSurfaceFloor Actor/Object/MapSurfaceFloor
+file MapSurfaceRoom Actor/Object/MapSurfaceRoom
+file CourseWork Actor/CourseWork
+file MassHammerStop Actor/Object/MassHammerStop
+file MassShrubLight Actor/Object/MassShrubLight
+file MojCandleFloor Actor/Object/MojCandleFloor
+file MojDoorChurchS Actor/Object/MojDoorChurchS
+file MojGuruGuruBar Actor/Object/MojGuruGuruBar
+file MojRentalHouse Actor/Object/MojRentalHouse
+file MojSwitchColor Actor/Object/MojSwitchColor
+file F_0027CCB8 Actor/Object/MojGuruGuruBarHit
+file F_0027EEC8 Actor/Object/MojSwitchWaterStates
+file F_00280640 Actor/Object/MojTileTornadoShake
+file C_006F4D58 Actor/Object/HammerStopContactDelegate
+file C_006F48CC Actor/Object/MojGuruGuruBarContactDelegate
+file C_006F48D8 Actor/Object/MojSwitchColorContactDelegate
+file C_006F48C0 Field/MapRoomsContactDelegate
+note 00272E30 Tells every room which env its area has and loads the light sets of all envs in use.
+note 0027355C Hands the active env's kind of following light and its two fixed lights to the lights of the player and of the dark.
+note MapFloatAlways A floating floor that turns transparent while the player is well below it.
+note 00273B3C Fades from 5 to 10 units above the player; one that rests in the player's room stays opaque.
+note 002748A4 On the way forward; at the point it waits for the flag that sends it on or the one that sends it back.
+note 00274D0C On the way back; at the point it waits for the flag that sends it on or the one that sends it back.
+note 00273CF4 Moves toward the last point of the rail, then does what the mode says: rests, turns, starts over or waits for its flag.
+note 00275FF4 The highest ground that a line meets, or the lowest number there is without one.
+note 002760AC The highest ground between 1 above and 20 below a position, or the lowest number there is without one.
+note 002766D0 Finds the rooms behind the placement numbers that each room is linked to, in both directions.
+note 00276ED4 Lets the rooms go that are not seen from the new one: they fade out or are gone at once.
+note 0027BAFC Objects that are no actors: entrances, rooms and blocks that a mass actor draws.
+note 0027B078 Only the actors of the given floor and of the ones right above and below it stay.
+note MapSurfaceBase A water surface of a dungeon: water switches move it along a rail from one level to the next.
+note MapSurfaceMeshes Indices of a surface's meshes: one for each water level, another three for the levels once a flag is on, and the water's edge.
+note 00277648 The model has a mesh for each of the levels; the new one shows once the surface has moved.
+note 002779D8 The surface is there or not, by its flag.
+note 002773B4 The surface moves a single time and shows a mesh of its own while it does.
+note 0027866C Like updateLevels(), for the water of a whole dungeon, which looks different once flag 0x7E is on.
+note WaterSurface What a water switch looks for among the actors that it is linked to.
+note CourseWork What a course remembers while the player is in it: which units of the mass actors are gone and how high the water of the two groups of switches stands.
+note 00290824 Only in the attraction whose water rises: a player below the surface is put on it and swims.
+note HammerStop One of the posts of a MassHammerStop, which a hammer knocks into the ground.
+note 0027BF7C Whether the player is within 2 units of a position and looks at it, give or take 40 degrees.
+note RateEase A rate between two values that moves by a step each frame.
+note MojGuruGuruBar A turning bar of flames in a dungeon. The tornado rod blows the flames low; the ice rod stops the bar for 180 frames.
+note MojSwitchColor The switch that raises and lowers the red and blue blocks; its flag is on while it is red.
+note 0027D5D8 What the flames burn: the player and its shadow, Gibdos, and two layers of collision.
+note MojRentalHouse The house next to Link's: Ravio's shop once its flag is on.
+note MapRoom.mEntrances Indices into MapRooms.mEntrances of the entrances that lead into this room.
+note MapRoom.mShownRooms The rooms that link to this one; they stay visible while the player is in it.
+note MapRoom.mLinkedRooms The rooms that this one links to.
+note StageEntrance.mIsRestart 1 if the entrance becomes the place to start over from even in a dungeon.
+note RailMover.mWaterLevel How many stops of a triggered rail lie behind it, 0 to 2; only the water surfaces read it.
+field RailMover 64 StateMachine<RailMover> mStateMachine
+field RailMover 5C xlink::HandleELink mEventHandle
+field RailMover 38 s8 mWaterLevel
+field MapRoom 320 sead::PtrArrayImpl mLinkedRooms
+field MapRoom 310 void* mShownRoomBuffer[4]
+field MapRoom 32C void* mLinkedRoomBuffer[4]
+field MapRoom 33C s16 mEntrances[64]
+field MapRoom 3BC s32 mEntranceNum
+field MapRoom 3FD u8 mFadePriority
+field StageEntrance C sead::Vector3f mStartPosition
+field StageEntrance 1C s16 mIsRestart
+field StageEntrance 20 s16 mPlacementId
+field StageEntrance 22 s16 mLinkId
+field StageEntrance 24 sead::SafeString* mName
+field MapRooms 1C void* mActorParamBuffer[384]
+field MapRooms 62C ActorParam* mExtraParamBuffer
+field MapRooms 630 sead::PtrArray<MassBlock> mMassBlocks
+field MapRooms 63C void* mMassBlockBuffer[512]
+field MapRooms 15B4C sead::PtrArrayImpl mRails
+field MapMgr 7ABE bool mHasVr
+field MapSurfaceMeshes 0 u8 mLevels[6]
+field MapSurfaceMeshes 6 u8 mEdge
+field MapSurfaceBase 490 s16 mWaterLevel
+field MapSurfaceBase 492 u16 mWaterGroup
+field MapSurfaceBase 494 ActorModel* mWaveModel
+field MapSurfaceBase 498 Animator* mAnimator
+field MapSurfaceBase 49C Animator* mSwitchAnimator
+field MapSurfaceBase 4A0 Animator* mWaveAnimator
+field MapSurfaceBase 4A4 Animator* mStampAnimator
+field MapSurfaceBase 4A8 bool mIsMoving
+field MapSurfaceBase 4A9 bool mIsOn
+field MapSurfaceBase 4AA bool mIsMini
+field MapSurfaceBase 4AC MapSurfaceMeshes mMeshes
+field MapSurfaceBase 4B3 u8 mMeshOffset
+field MapSurfaceBase 4B4 s16 mPrevWaterLevel
+field MapSurfaceBase 4B6 s16 mMeshTimer
+field MapSurfaceBase 4B8 s16 mWaveTimer
+field MapSurfaceBase 4BA s16 mStampTimer
+field CourseWork 0 MassRemovedFlags mHammerStopFlags
+field CourseWork C MassRemovedFlags mPotFlags
+field CourseWork 18 MassRemovedFlags mRupeeFlags
+field CourseWork 24 MassRemovedFlags mTreeFlags
+field CourseWork 30 s16 mWaterLevels[2]
+field ActorMgr 3DBE4 CourseWork* mCourseWork
+field HammerStopContactDelegate 4 HammerStop* mOwner
+field HammerStopContactDelegate 8 s32 mFunction[2]
+field HammerStop 0 HammerStopState mState
+field HammerStop 4 ActorModel* mModel
+field HammerStop 8 CollisionShape* mShape
+field HammerStop C HitInfo* mHitInfo
+field HammerStop 10 CollisionBody* mCollisionBody
+field HammerStop 14 HammerStopContactDelegate mContactDelegate
+field HammerStop 24 f32 mDepth
+field MassHammerStop 61C f32 mShapeOffsetY
+field MassHammerStop 620 f32 mTiltBackRate
+field MassHammerStop 624 s32 mStopNum
+field MassHammerStop 628 HammerStop* mStops
+field MojGuruGuruBarContactDelegate 4 MojGuruGuruBar* mOwner
+field MojGuruGuruBarContactDelegate 8 s32 mFunction[2]
+field MojSwitchColorContactDelegate 4 MojSwitchColor* mOwner
+field MojSwitchColorContactDelegate 8 s32 mFunction[2]
+field RateEase 0 f32 mStart
+field RateEase 4 f32 mEnd
+field RateEase 8 f32 mStep
+field RateEase C f32 mRate
+field RateEase 10 f32 mValue
+field MojGuruGuruBar 430 ActorModel* mModel
+field MojGuruGuruBar 434 Timer mTimer
+field MojGuruGuruBar 4B4 MojGuruGuruBarContactDelegate mHitDelegate
+field MojGuruGuruBar 4C4 HitInfo* mHitInfo
+field MojGuruGuruBar 4C8 CollisionBody mCollisionBody
+field MojGuruGuruBar 510 xlink::HandleELink mFireEffects[12]
+field MojGuruGuruBar 570 Collider* mCollider
+field MojGuruGuruBar 574 CollisionShapeCapsule* mShape
+field MojGuruGuruBar 57C f32 mFireRate
+field MojGuruGuruBar 584 CollisionShapeOrientedBox* mBaseShape
+field MojGuruGuruBar 588 bool mTurnsLeft
+field MojGuruGuruBar 58C s32 mFireNum
+field MojGuruGuruBar 590 s32 mStopFrames
+field MojGuruGuruBar 594 s32 mSpeed
+field MojGuruGuruBar 598 bool mHasFlag
+field MojGuruGuruBar 599 bool mHasStopTimer
+field MojGuruGuruBar 59C Timer mStopTimer
+field MojGuruGuruBar 5A8 s32 mBarAngle
+field MojGuruGuruBar 5AC RateEase* mSpeedEase
+field MojGuruGuruBar 5B0 Timer mFreezeTimer
+field MojGuruGuruBar 5BC bool mIsFrozen
+field MojGuruGuruBar 5BD bool mIsFireFaded
+field MojRentalHouse 40C ActorModel* mModel
+field MojRentalHouse 410 CollisionBody* mCollisionBody
+field MojSwitchColor 40C Timer mTimer
+field MojSwitchColor 418 u8 mColor
+field MojSwitchColor 41C ActorModel* mModel
+field MojSwitchColor 420 CollisionShape* mShape
+field MojSwitchColor 424 CollisionShapeCylinder* mHitShape
+field MojSwitchColor 428 CollisionBody* mCollisionBody
+field MojSwitchColor 43C s32 mColorMaterial
+field MapRoomsContactDelegate 4 MapRooms* mOwner
+field MapRoomsContactDelegate 8 s32 mFunction[2]
+field MapRooms 15B58 MapRoomsContactDelegate mGroundDelegate
+slot HammerStopContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MojGuruGuruBarContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MojSwitchColorContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MapRoomsContactDelegate 00 bool invoke(ContactInfo* contact)
+func 00272E30 void SceneEnvMgr::assignRoomEnvs()
+func 0027355C void SceneEnvMgr::applyLightFollowers()
+func 004ACC38 MapRoom* MapMgr::findCurrentRoom()
+func 00273B3C void MapFloatAlways::updateAlpha()
+func 00275FEC f32 MapMgr::getGroundHeight(sead::Vector3f* start, sead::Vector3f* end, s32 layerMask)
+func 00275FF4 f32 MapRooms::getGroundHeight(sead::Vector3f* start, sead::Vector3f* end, s32 layerMask)
+func 002760A4 f32 MapMgr::getGroundHeightAt(sead::Vector3f* position, s32 layerMask)
+func 002760AC f32 MapRooms::getGroundHeightAt(sead::Vector3f* position, s32 layerMask)
+func 002766D0 void MapRooms::linkRooms()
+func 002767E8 void MapRooms::addRoom(ActorParam* param)
+func 00276950 void MapRooms::setEntrance(s32 index, StageEntrance* entrance)
+func 00276EAC void MapRooms::addMassBlock(MassBlock* block)
+func 00276ED4 void MapRooms::hideOldRooms(bool fadesOut)
+func 00279BDC bool loadRails(sead::PtrArrayImpl* rails, const void* byaml, sead::Vector3f* offset)
+func 0027A604 bool readRails(sead::PtrArrayImpl* rails, ByamlIter* iter, sead::Vector3f* offset)
+func 0027B0F0 void linkRailPoints(sead::PtrArrayImpl* rails)
+func 00279C14 void placeActor(ByamlIter* iter, s32 actorId, s32 actorIndex, bool hasRooms, sead::Vector3f* offset)
+func 0027AE1C void spawnColiseumAudience(Course course)
+func 0027AE98 bool placeObjects(const void* byaml, sead::Vector3f* offset)
+func 0027B7B4 void spawnSimpleVr(StageLocation* location)
+func 0027BA50 bool readTransform(sead::Vector3f* scale, sead::Vector3f* rotation, sead::Vector3f* position, ByamlIter* iter)
+func 0027BAFC void placeSystemObject(s32 id, ByamlIter* iter, sead::Vector3f* offset)
+func 0027B078 void destroyActorsOnFarFloors(s32 floor)
+func 0027B0A8 void destroyRoomActors(s32 room)
+func 00279840 MapSurfaceBase::MapSurfaceBase(ActorParam* param)
+func 0058FB14 MapSurfaceMeshes::MapSurfaceMeshes()
+func 002773B4 void MapSurfaceBase::updateOnce()
+func 00277648 void MapSurfaceBase::updateLevels()
+func 002779D8 void MapSurfaceBase::updateOnOff()
+func 00277CE8 void MapSurfaceBase::createOnce()
+func 00278130 void MapSurfaceBase::createLevels()
+func 00278BE0 void MapSurfaceBase::createOnOff()
+func 00278FF0 void MapSurfaceBase::createMain()
+func 0027866C void MapSurfaceFloor::updateMain()
+func 0029081C void PlayerMgr::swimAtHeight(f32 height)
+func 00290824 s32 PlayerStateMgr::swimAtHeight(f32 height)
+func 0027BF34 HammerStop::HammerStop()
+func 0027BF18 bool HammerStop::onContact(ContactInfo* contact)
+func 0027C13C void MassHammerStop::restoreStops()
+func 0027C2BC void MassHammerStop::createStops()
+func 0027CDD4 void MojGuruGuruBar::updateTransform()
+func 0027CFD4 void MojGuruGuruBar::enterStop()
+func 0027D750 void MojGuruGuruBar::executeStop()
+func 0027D284 void MojGuruGuruBar::enterTimerStop()
+func 0027D0E4 void MojGuruGuruBar::executeTimerStop()
+func 0027CFB8 void MojGuruGuruBar::enterMove()
+func 0027D684 void MojGuruGuruBar::executeMove()
+func 0027CFD8 void MojGuruGuruBar::initSpeed()
+func 0027D144 void MojGuruGuruBar::updateShape()
+func 0027D288 void MojGuruGuruBar::checkHits()
+func 0027CCB8 bool MojGuruGuruBar::onHit(ContactInfo* contact)
+func 0027D79C MojGuruGuruBar::MojGuruGuruBar(ActorParam* param)
+func 0027E7E4 void MojSwitchColor::setColor(u8 color)
+func 0027E91C bool MojSwitchColor::onHit(ContactInfo* contact)
+func 0027EA34 void MojSwitchColor::toggle(bool playsSound)
+func 0027BF7C bool MassHammerStop::isPlayerFacing(sead::Vector3f* position)
+func 0027D5D8 bool MojGuruGuruBar::filterFireContact(ContactInfo* contact)
+func 0027EC18 MojSwitchColor::MojSwitchColor(ActorParam* param)
+func 0027C948 MojCandleFloor::MojCandleFloor(ActorParam* param)
+func 0027CAD8 MojDoorChurchS::MojDoorChurchS(ActorParam* param)
+func 0027E0C8 MojRentalHouse::MojRentalHouse(ActorParam* param)
+func 0027D458 void xlink::HandleELink::construct()
+template 00660CE8 StateMachine<RailMover>::change(s32 state)
+var 0070C968 s32 sCarriedId
+var 0070C180 const char* sMojRentalHouseModelNames[2]
+local 00272E30 envIndex=16,0.2.r5 areaId=3d,1.0.r12 isAdded=0,0.8.r0 isEnvAdded=4a,0.3.r0
+local 00272FA4 envIndex=0,0.7.r0 usesFlags=19,0.1.r11 envAreaId=55,1.0.r2 isFlagOn=5e,1.0.r0 isScopedFlagOn=3d,1.0.r0 flagKind=76,0.3.F0 bestFlagKind=76,0.3.F1
+local 00273210 usesFlags=0,0.2.r6 isOrderFlagOn=28,0.3.r0 isFlagOn=4a,0.5.r14 envAreaId=5e,1.0.r2 newOrder=6c,0.3.r1 changeFrames=a9,1.0.r7 changeFrameNum=b3,0.5.s0 oldEnv=85,0.2.r0 newEnv=96,1.0.r1 newEnvIndex=7e,1.0.r5
+local 0027355C activeEnvs=0,0.6.r4 isScoped=15,0.1.r10 activeEnv=49,0.1.r1 fixedLightFlags=5c,0.3.r8 fixedEnv=71,0.0.r3 isFixed=66,0.1.r14 lightBit=6c,0.0.r12 lightIndex=80,1.0.r1 darkFlag=8a,0.4.r12 playerFlag=9a,0.2.r12 scopeEnvs=ca,0.1.r1 direction=66,0.2.r1 darkPosition=ad,0.1.r3 playerPosition=b6,0.1.r2
+local 00273B3C positionX=17,0.1.s0 alpha=3a,0.2.s0 height=3a,0.7.s1 fade=45,0.4.s16
+local 00273CF4 reverseRate=4c,0.4.s0
+local 002745BC handle=b18
+local 00274730 handle=b18
+local 002748A4 isForwardFlagOn=1a,0.0.r0 isBackFlagOn=30,0.1.r0 isReverse=3a,0.1.r2 segment=3a,0.3.r0 prevPoint=dc,0.1.r0
+local 00274C28 handle=b18 nextPoint=10,1.1.r3 firstPoint=b,1.0.r1
+local 00274D0C rate=c,1.0.s16 goesForward=1e,1.0.r5 goesBack=2e,1.0.r1 isForwardFlagOn=1a,0.0.r0 isBackFlagOn=30,0.1.r0 isReverse=3a,0.1.r2 segment=3a,0.3.r0 newFrames=bc,0.0.F0 waterLevel=c7,0.3.r0 followingPoint=94,0.1.r0
+local 00275068 handle=b18 nextPoint=14,1.0.r3 lastPoint=a,1.0.r1
+local 00275158 handle=b18 waterLevel=2e,0.4.r1
+local 002752C8 handle=b18 waterLevel=2e,0.4.r1
+local 00275FF4 query=b48 isHit=0,0.31.F0
+local 002760AC query=b78 start=b38 end=b2c isHit=0,0.48.F0
+local 002767E8 halfDepth=0,0.6.s6 halfWidth=0,0.7.s8 centerY=0,0.8.s0 halfHeight=0,0.9.s7 centerX=0,0.13.s5 roomIndex=0,0.11.r4
+local 00276E6C end=0,0.2.r0
+local 00276ED4 shownRooms=0,0.13.r5 shownRoomNum=17,0.0.r1 shownRoom=1c,1.1.r2 newState=2f,1.0.r10 prevState=49,0.1.r1 stateName=5b,0.3.r0 prevRoom=86,0.14.r6 floor=a0,0.1.r0
+local 002773B4 scale=b34 rotation=b28 position=b40 movesNow=2b,1.0.r0
+local 00277648 movesNow=4a,1.0.r0
+local 002779D8 scale=b40 rotation=b34 position=b58 turn=b4c movesNow=33,1.0.r0 isHagure=b0,0.5.r0 isHagureMoving=4d,0.5.r0 isVisible=5a,0.0.r1
+local 00277CE8 modelPath=b168 waveAnimName=b11c animName=bd0 switchAnimName=b84 mainAnimator=69,0.8.r0 mainAnimatorName=64,0.4.r0 switchAnimator=70,0.20.r0 switchAnimatorName=8b,1.0.r0 waveAnimator=99,0.20.r0 waveAnimatorName=b3,1.0.r0 request=b1c8
+local 00278130 modelPath=b138 waveName=b184 switchAnimName=bec waveAnimName=ba0 createArg=b21c mainAnimator=0,0.80.r0 mainAnimatorName=66,1.0.r0 switchAnimator=74,0.22.r0 switchAnimatorName=92,1.0.r0 waveAnimator=a0,0.20.r0 waveAnimatorName=bb,1.0.r0 request=b1e0 isMiniC=c9,0.29.r0 waterLevel=13a,1.0.r1
+local 00278BE0 modelPath=b128 waveName=b184 switchAnimName=bdc waveAnimName=b90 createArg=b21c mainAnimator=0,0.73.r0 mainAnimatorName=60,1.0.r0 switchAnimator=6e,0.20.r0 switchAnimatorName=8a,1.0.r0 waveAnimator=98,0.20.r0 waveAnimatorName=b3,1.0.r0 request=b1e0 isHagure=c1,0.32.r0
+local 00278FF0 modelPath=b1d4 waveName=b224 switchAnimName=b188 waveAnimName=b13c stampAnimName=bf0 createArg=b2c4 mainAnimator=0,0.82.r0 mainAnimatorName=68,1.0.r0 switchAnimator=76,0.22.r0 switchAnimatorName=93,1.0.r0 waveAnimator=a1,0.20.r0 waveAnimatorName=bc,1.0.r0 stampAnimator=145,0.1.r0 stampAnimatorName=14d,1.0.r0 request=b280 stampRequest=b84 meshIndex=ca,0.73.r5 meshOffset=17a,0.2.r0 hasEdge=17f,0.11.r0
+local 00279840 isOnOff=3f,0.5.r0 newKind=65,1.0.r7 isMain=54,0.5.r0 isDungeon=5e,0.5.r0 drawableNum=9d,0.2.F0 drawable=8d,1.0.r6 writesDepth=90,0.1.r0 modelName=0,0.33.k-120
+local 0027866C movesNow=43,1.0.r0 framesLeft=7b,0.0.r0
+local 00279BDC iter=b18 isRead=0,0.7.r0
+local 00279C14 placementId=bbc serial=b54 scale=b158 rotation=b60 position=b164 placementType=b50 name=b14c path=b148 loadArg=bb0 otherLoadArg=b140 roomIndex=b168 param=d,0.2.r4 lastSerial=23,0.6.r3 maxSerial=23,0.7.r0 lastPlacementId=33,0.6.r2 maxPlacementId=33,0.7.r1 modelName=d9,0.1.r0 menuFlags=13f,0.2.r1 linkedId=16a,0.3.r1 room=170,0.1.r0
+local 0027A3A8 end=0,0.7.r5 mapRoom=0,0.11.r7 isAreaSpawn=1e,0.1.r0 actorRoom=2c,0.3.r0
+local 0027ACA4 argIter=b28 args=b60 flagIter=b20 flags=b70 isRead=0,0.7.r0
+local 0027AE1C param=b2d0
+local 0027AE98 rootIter=b38 systemIter=b40 iter=b30 objectIter=b28 systemId=b44 objectId=b20 systemIndex=0,0.15.r4 hasId=13,0.10.r0 hasRooms=43,0.0.r7 isRead=71,0.0.r0 id=5e,0.0.r0 actorIndex=61,0.1.r0 firstRoomBounds=2e,0.3.r0
+local 0027B58C linkIter=b30 entryIter=b28 value=b20 link=20,0.7.r5 isRead=0,0.7.r0 linkNum=c,0.0.r6
+local 0027B680 railIter=b28 entryIter=b20 railIndex=b30 pointIndex=b2c isRead=0,0.7.r0 railNum=c,0.0.r5 noRail=11,0.0.r7
+local 0027B7B4 param=b2e0 modelName=66,0.1.r0
+local 0027BA50 isFound=0,0.9.r0 values=b48
+local 0027BAFC entrance=b348 param=b314 rotation=b320 position=b50 scale=b3c name=b44 placementId=b40 roomIndex=b30 isRead=0,0.8.r0 lastPlacementId=e,0.6.r1 maxPlacementId=e,0.1.r0 linkId=7d,0.4.r4 hasName=8c,0.39.r0 room=cc,0.4.r1 entranceNum=cc,0.6.r0 block=37,0.2.r5 entranceIndex=8c,0.0.r5 isRestart=8c,0.27.r1 entranceName=b6,0.1.r0
+local 0027BF7C origin=b28 toPosition=b1c angleDiff=b10 angle=1f,1.0.r0 isFacing=67,1.0.r0 distanceX=0,0.9.s2 distanceZ=0,0.4.s3 toZ=14,0.4.s2 toX=14,0.6.s1
+local 0027C13C actorId=0,0.2.r11 isRemoved=1f,0.6.r0 block=1d,1.0.r7 blockX=1f,0.3.s17 blockY=1f,0.4.s16 blockZ=1f,0.5.s18 stop=16,0.4.r0
+local 0027C2BC newStops=d,0.5.r0 blocksEnd=14,0.2.r4 actorId=14,0.7.r10 attribute=2e,0.1.r0 shapeY=2e,0.14.s0 block=2e,0.8.r0 hitInfo=64,0.1.r0 collisionBody=76,0.2.r0
+local 0027C590 stop=1d,0.2.r0 state=1d,0.3.r2 block=3a,1.1.r9 isFacing=3d,0.2.r0 depth=5a,0.3.r0 oldDepth=5a,0.5.s1 step=65,1.0.s0 newDepth=11,0.9.s16 isDown=78,1.0.r1 downBlock=89,1.1.r0 blockX=11,0.5.s17 blockY=11,0.6.s18 tiltRate=8c,0.19.s0
+local 0027C948 createArg=b68
+local 0027CAD8 messageEvent=3d,0.14.r0 messageLabel=2f,1.0.r0 label=2f,1.2.r1
+local 0027CDD4 turn=0,0.14.r0 fireOffset=b48 firePosition=b30 eventPosition=b3c
+local 0027CFD8 newEase=0,0.2.r0
+local 0027D144 innerEnd=b50 outerEnd=b44 origin=b38 endSum=b5c center=b2c length=0,0.11.s1 capsuleStart=13,0.30.r0
+local 0027D288 isBlown=0,0.16.r5 minRate=1d,0.1.s1 newRate=23,0.1.s0
+local 0027D464 stateTimer=12,0.4.r0 framesLeft=2a,0.0.r0
+local 0027D5D8 isBurned=0,0.6.r0 layer=d,0.1.r0
+local 0027D79C hitInfo=0,0.77.r0 collider=164,0.1.r0 contactDelegateMemory=169,0.2.r0 isStrong=162,1.0.r8 strongCourse=140,0.28.F0 stopFrames=55,0.7.r0 fireNum=55,0.0.r1 functions=67,0.6.r0 capsule=176,0.6.r6 box=1ba,0.3.r0 user=21c,0.0.r0 handle=21c,0.2.r6
+local 0027E7E4 colorValue=b10 alpha=e,0.4.r0
+local 0027E864 handle=b18 user=c,0.3.r1 eventName=c,0.4.r2
+local 0027EA34 handle=b18 redUser=2f,0.3.r1 blueUser=16,0.2.r1 timer=0,0.6.r0
+local 0027EC18 ownerId=b44 collisionBody=0,0.32.r0 material=24,0.51.r0 materialState=24,0.59.r0 positionX=24,0.63.s16 shapeY=24,0.69.s18 shapePosition=24,0.71.r0 hitShapePosition=24,0.79.r0
+local 0027EEC8 speed=6f,0.1.s0 levelTrack=6f,0.2.r0
+local 0027E0C8 modelPath=b134 collisionPath=bac rotation=b158 createArg=be8 loadArg=b1a8 ownerId=b30 collisionBody=7d,1.2.r0 modelNum=17,0.26.F0 modelName=0,0.14.r4 hasSameRotation=ff,1.0.r0 hasSameScale=159,1.0.r1 rotationFlags=138,0.3.r0 scaleFlags=17b,0.7.r1 modelResource=17,0.24.r0 collisionModel=aa,0.6.r4 scaledModel=13d,0.2.r0
+local 0027A604 railsIter=b58 railIter=b60 railId=b68 pointsIter=b50 pointIter=b70 valuesIter=b78 itemIter=b38 argIter=b98 scale=b94 rotation=ba0 position=b48 maxId=14,0.0.r5 railIndex=14,0.1.r4 isRead=88,0.5.r0 id=28,0.0.r0 newRail=44,0.1.r0 rail=47,1.0.r7 newPoint=a7,0.1.r0 point=cf,0.1.r5 link=178,0.3.r0 pointNum=91,0.9.F0 controlIndex=12f,1.0.r4 linkNum=157,0.0.r8 linkIndex=15d,1.0.r5 nextPointIndex=18d,0.2.r0 nextRailIndex=193,0.2.r0
+local 0027B0F0 end=0,0.3.r10 pointEntry=3e,0.0.r8 pointsEnd=b,0.3.r9 point=11,0.0.r0 linkEntry=16,0.1.r5 linksEnd=16,0.3.r7 link=1d,0.0.r2 railIndex=1d,0.2.r0 pointIndex=1d,0.3.r2 linkedRail=22,1.1.r0 linkedPoint=27,1.1.r4 pointNum=4c,0.0.r9 prevIndex=50,0.1.r3 prevPoint=56,1.1.r5 nextPoint=5c,1.0.r7 prevLink=5e,0.0.r0 nextLink=6f,0.1.r0 firstPoint=89,1.1.r4 lastPoint=8e,1.1.r5 railPointNum=c8,0.0.r9 railPoint=cf,1.1.r4 nextNum=d2,0.0.r5 nextPointLink=df,1.1.r2 nextRailIndex=e2,0.0.r1 nextPointIndex=e2,0.1.r2 nextRail=e5,1.1.r1 nextRailPoint=e8,0.1.r1 prevNum=f9,0.0.r5 prevPointLink=106,1.1.r2 prevRailIndex=109,0.0.r1 prevRailPoint=109,0.1.r2 prevRail=10c,1.1.r1

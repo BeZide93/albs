@@ -1,0 +1,469 @@
+class C_006F46B0 MojWaterFlowDelegate
+class C_006D1130 ObjDemonBase
+class C_006F7680 ObjDemonDelegate
+class C_006F46BC ObjGrassLiftDelegate
+class C_006F46E0 ObjLynelFireDelegate
+class C_006F77D0 MainSystemBaseDelegate
+same S_001C9640 ActorParam
+same S_001C8F60 ContactInfo
+same S_001C8FF8 ContactInfo
+same S_002915B8 sead::Vector3f
+same S_0034B268 GameCoinThread
+same S_001CD73C ActorParam
+same S_001CD098 ObjDemonBase
+same S_001CD0F8 ObjDemonBase
+same S_00556898 PlayerMgr
+same S_001CEA44 ActorParam
+same S_001CE950 ObjGrassLift
+same S_001CE950_ ContactInfo
+same S_001D42A8 ActorParam
+same S_001D41C0 ContactInfo
+same S_001D3D68 ContactInfo
+same S_001D3EA4 sead::Vector3f
+same S_0043C3F4 MainSystemBase
+same S_0043C408 MainSystemBase
+same S_0043C658 MainSystemBase
+same S_0043C684 MainSystemBase
+same S_0043D104 MainSystemBase
+same S_0043D13C MainSystemBase
+same S_0043D18C MainSystemBase
+same S_0043D2B8 MainSystemBase
+same S_0043D2E0 MainSystemBase
+same S_0043D434 MainSystemBase
+same S_0043D474 MainSystemBase
+same S_0043D488 MainSystemBase
+same S_0043D4F4 MainSystemBase
+same S_0043D560 MainSystemBase
+same S_0043D5CC MainSystemBase
+same S_0043D6A4 MainSystemBase
+same S_0043D6D4 MainSystemBase
+same S_0043D7EC MainSystemBase
+same S_0043D9B4 MainSystemBase
+same S_0043D9EC MainSystemBase
+same S_0043DA18 MainSystemBase
+same S_0043DA74 MainSystemBase
+same S_0043DAD0 MainSystemBase
+same S_0043DAE0 MainSystemBase
+same S_0043DBD8 MainSystemBase
+same S_0043DC90 MainSystemBase
+same S_0043DD2C MainSystemBase
+same S_0043DE84 MainSystemBase
+same S_0043DEC8 MainSystemBase
+same S_0043DF04 MainSystemBase
+same S_0043DF40 MainSystemBase
+same S_0043E258 MainSystemBase
+same S_0043E268 MainSystemBase
+same S_00478DBC MainSystemBase
+same S_001B6C24 MainSystemBase
+same S_00573738 MainSystemBase
+same S_005737A4 MainSystemBase
+same S_0043C48C MainSystemBase
+same S_0043D434_154 FieldMap
+same S_00448E30 FieldMap
+same S_0044A108 FieldMap
+same S_0044AD64 FieldMap
+same S_0044AE1C FieldMap
+same S_0044B62C FieldMap
+same S_0046769C DungeonMap
+same S_002BF358 DungeonMap
+same S_00477024 ItemMenu
+same S_00478DEC ItemMenu
+same S_00579EF8 ItemMenu
+same S_005190C8 MenuMgr
+same S_0058D860 MenuMgr
+same S_00290468 PlayerMgr
+same S_002570E4 GameSound3DEngine
+same S_002BEE80 TouchButton
+same S_002BF3B0 TouchButton
+enum Actor/Object/DemonKind u8 { cDemonKind_Purple = 0, cDemonKind_Blue = 1, cDemonKind_Yellow = 2 }
+enum Actor/Object/DemonAppearKind u8 { cDemonAppearKind_Placed = 0, cDemonAppearKind_Blow = 1, cDemonAppearKind_TreasureBox = 2 }
+enum Actor/Object/GrassLiftState u8 { cGrassLiftState_Wait = 0, cGrassLiftState_Lifted = 1, cGrassLiftState_Thrown = 2, cGrassLiftState_Fall = 3, cGrassLiftState_WaterDrop = 4 }
+enum Menu/BButtonIcon u8 { cBButtonIcon_None = 0, cBButtonIcon_Sword = 1, cBButtonIcon_MasterSword = 2, cBButtonIcon_MasterSwordLv2 = 3, cBButtonIcon_MasterSwordLv3 = 4, cBButtonIcon_Swim = 5 }
+size MojWaterFlowDelegate 10
+size ObjDemonDelegate 10
+size ObjGrassLiftDelegate 10
+size ObjLynelFireDelegate 10
+size MainSystemBaseDelegate 10
+file MojWaterFlow Actor/Object/MojWaterFlow
+file NpcAttention Actor/Npc/NpcAttention
+file NpcBridgeMan Actor/Npc/NpcBridgeMan
+file NpcCommander Actor/Npc/NpcCommander
+file NpcDanpeiUra Actor/Npc/NpcDanpeiUra
+file NpcGameKokko Actor/Npc/NpcGameKokko
+file NpcGossipMan Actor/Npc/NpcGossipMan
+file NpcHintGhost Actor/Npc/NpcHintGhost
+file NpcMaskWoman Actor/Npc/NpcMaskWoman
+file NpcMiddleMan Actor/Npc/NpcMiddleMan
+file NpcMobManUra Actor/Npc/NpcMobManUra
+file NpcPriestUra Actor/Npc/NpcPriestUra
+file NpcSahasGirl Actor/Npc/NpcSahasGirl
+file NpcZeldaDemo Actor/Npc/NpcZeldaDemo
+file ObjBoomerang Actor/Object/ObjBoomerang
+file ObjHonekko Actor/Object/ObjHonekko
+file C_006D1130 Actor/Object/ObjDemonBase
+file ObjDemonBlue Actor/Object/ObjDemonBlue
+file F_001CCEEC Actor/Object/ObjDemonBaseCarry
+file F_001CCF2C Actor/Object/ObjDemonBaseStates
+file ObjGrassLift Actor/Object/ObjGrassLift
+file ObjJewelMask Actor/Object/ObjJewelMask
+file F_001CEEEC Actor/Object/ObjJewelMaskStates
+file ObjLynelFire Actor/Object/ObjLynelFire
+file C_006F1690 Menu/MainSystemBase
+note MojWaterFlow A current in the water that carries the player, and statues that move, along its length.
+note MojWaterFlow.mFlowVelocity Always 0.16 units a frame.
+note 0034B258 The thread reads the number of Play Coins the next time it wakes up.
+note 0034B268 The thread takes the Play Coins the next time it wakes up.
+note NpcHintGhost A ghost that only shows while the hint glasses are used and sells a hint for Play Coins.
+note NpcHintGhost.mMessageFile Without a file, mMessageLabel is the name of a flowchart instead.
+note 00547640 What the name has in front of a slash. The result is its length, or -1 if there is no slash.
+note 00547730 What the name has behind a slash. The result is its length, or -1 if there is no slash.
+note 00502FF8 Ends the flowchart that runs and starts another one with the same talker.
+note 0030DFA0 0 is the main talker, 100 the player.
+note 0030D120 0 is the main talker, 100 the player.
+note ObjDemonBase The monster parts Monster Guts, Monster Horn and Monster Tail to pick up.
+note 001CD098 Whether the player has never picked up one of this kind.
+note 001CD204 With a negative room it is the one the player is in.
+note 0037D414 Lets the item rise out of a treasure box.
+note ObjGrassLift.mCrossedFloor What it flies over: 1 is a valley or nothing, 2 water, 3 other ground, 0 not known yet.
+note ObjGrassLift.mShapeMaxY A thrown one cannot hit anything higher than this.
+note 001CE950 Big pots, skulls and dark rocks break it.
+note ObjGrassLift A tuft of grass or a bush that can be lifted and thrown.
+note 001D3EA4 Damage 0 keeps the one of the hit data. Kind 0 comes from a Lynel, 1 and 2 from a boss: 1 lives for 20 frames, 2 for 8.
+note MainSystemBase The lower screen during play: rupees, the B button's icon, the buttons for bell, collection and items, the map and the item menu.
+note MainSystemBase.mShownFlags 1: the bell's button, 4: the rupees, 8: the B button.
+note MainSystemBase.mAnimStep 1 waits for mShowAnim, 3 for mHideAnim; then the delegate is called and it is 2 or 0.
+note MainSystemBase.mPressedButton While its animation runs, the other buttons don't react.
+note 0043DF40 The dungeon map is locked again here, not unlocked: it seems to be a mistake of the game.
+note 002BF3B0 Unlike disable(), it keeps the state and with it the look of the button.
+note NpcGameKokko The keeper of the Cucco game: starts it at the level that is picked, and talks about the result when the player is back.
+note NpcGameKokko.mIsResultTalkDone Also set when there is no result to talk about.
+note NpcSahasGirl.mKind Argument 3: 10 is the girl as a sage, 1 has other animations and a second model.
+note NpcSahasGirl.mTargetY With argument 1 set, the girl floats up or down to this height.
+note 001CB3B4 Only with the hint glasses on.
+note 001CB5C0 Branch 0: 0 if there is a Play Coin to use. Branch 1: the first argument is 1.
+note 001CB400 0 and 2 wait for the Play Coins, 1 uses one, 3 gives the hint, 4 and 5 set and clear a flag of the counters.
+note 0043DC28 Called with the screen for a new item: the map makes room for the item panels.
+note 0043D4F4 Ends by itself after 160 frames, except for kind 2.
+note 002BEEA8 Watches the B button's icon and the four touch buttons.
+note 00573738 Rupees, B button and item button are all in and still.
+note 001C9098 The player is also pulled toward the middle line of the current.
+field MojWaterFlowDelegate 4 MojWaterFlow* mOwner
+field MojWaterFlowDelegate 8 s32 mFunction[2]
+field MojWaterFlow 430 ActorModel* mModel
+field MojWaterFlow 438 Animator* mMaterialAnimator
+field MojWaterFlow 43C CollisionShape* mShape
+field MojWaterFlow 440 Collider mCollider
+field MojWaterFlow 4A4 Timer mDelayTimer
+field MojWaterFlow 4B0 bool mIsFlagInverted
+field MojWaterFlow 4B8 f32 mLength
+field MojWaterFlow 4BC sead::Vector3f mFlowVelocity
+field MojWaterFlow 4C8 sead::Matrix33f mRotation
+field MojWaterFlow 4EC MojWaterFlowDelegate mHitDelegate
+field MojWaterFlow 4FC MojWaterFlowDelegate mPlayerFilter
+field GameCoinThread B0 bool mIsCoinNumRead
+field GameCoinThread B1 bool mIsUseRequested
+field GameCoinThread B2 u16 mCoinNum
+field GameCoinThread B4 u16 mUseNum
+field NpcHintGhost 98C sead::FixedSafeString<256> mMessageFile
+field NpcHintGhost A98 sead::FixedSafeString<256> mMessageLabel
+field C_006DF7B4 148 sead::ListImpl mTalkers
+field C_006DF7B4 154 s32 mTalkersOffset
+field ObjDemonDelegate 4 ObjDemonBase* mOwner
+field ObjDemonDelegate 8 s32 mFunction[2]
+field ObjDemonBase 4F8 DemonAppearKind mAppearKind
+field ObjDemonBase 4F9 DemonKind mKind
+field ObjDemonBase 4FC ObjDemonDelegate mGetDemoDelegate
+field ObjDemonBase 50C bool mIsGetDemoRequested
+field PickupItem 46C FallMotion mFallMotion
+field ObjGrassLiftDelegate 4 ObjGrassLift* mOwner
+field ObjGrassLiftDelegate 8 s32 mFunction[2]
+field ObjGrassLift 4F4 ActorModel* mGrassModel
+field ObjGrassLift 4F8 TextureHook* mTextureHook0
+field ObjGrassLift 4FC TextureHook* mTextureHook1
+field ObjGrassLift 500 GrassLiftState mState
+field ObjGrassLift 504 CollisionShape* mShape
+field ObjGrassLift 508 Collider mCollider
+field ObjGrassLift 56C Shadow* mShadow
+field ObjGrassLift 570 bool mIsDone
+field ObjGrassLift 571 bool mHasCheckedFloor
+field ObjGrassLift 572 u8 mCrossedFloor
+field ObjGrassLift 574 f32 mThrowerY
+field ObjGrassLift 578 f32 mScaleRate
+field ObjGrassLift 57C f32 mShapeOffsetY
+field ObjGrassLift 580 f32 mGravity
+field ObjGrassLift 584 f32 mShapeMaxY
+field ObjGrassLift 588 f32 mFloorY
+field ObjGrassLift 58C Timer mThrowTimer
+field ObjGrassLift 598 sead::Vector3f mScale
+field ObjGrassLift 5A4 FallMotion mFallMotion
+field ObjGrassLift 5B8 ObjGrassLiftDelegate mWallDelegate
+field ObjGrassLift 5C8 ObjGrassLiftDelegate mBreakDelegate
+field ObjJewelMask 430 ActorModel* mModel
+field ObjJewelMask 434 Animator* mAnimator
+field ObjJewelMask 438 Animator* mMaterialAnimator
+field ObjJewelMask 43C Timer mWaitTimer
+field ObjJewelMask 448 f32 mFadeSpeed
+field ObjLynelFireDelegate 4 ObjLynelFire* mOwner
+field ObjLynelFireDelegate 8 s32 mFunction[2]
+field ObjLynelFire 40C HitInfo* mHitInfo
+field ObjLynelFire 418 ObjLynelFireDelegate mGuardDelegate
+field ObjLynelFire 428 ObjLynelFireDelegate mHitDelegate
+field ObjLynelFire 438 CollisionShape* mShape
+field ObjLynelFire 43C ObjLynelFireDelegate mMagicDelegate
+field ObjLynelFire 44C Collider* mCollider
+field ObjLynelFire 450 GuardContact* mGuardContact
+field ObjLynelFire 478 f32 mSpeed
+field ObjLynelFire 47C Timer mLifeTimer
+field ObjLynelFire 488 s32 mPitch
+field ObjLynelFire 48D bool mIsFromBoss
+field MainSystemBaseDelegate 4 MainSystemBase* mOwner
+field MainSystemBaseDelegate 8 s32 mFunction[2]
+field MainSystemBase BC LayoutAnim mBaseAnim
+field MainSystemBase C8 LayoutAnim mRupeeAnim
+field MainSystemBase D4 MessageInfo mRupeeMessage
+field MainSystemBase E4 MessageWriter* mRupeeWriter
+field MainSystemBase E8 nw::lyt::Pane* mRupeePane
+field MainSystemBase EC LayoutAnim mIconAnim
+field MainSystemBase F8 LayoutAnim mBButtonAnim
+field MainSystemBase 104 nw::lyt::Pane* mSwordPane
+field MainSystemBase 108 nw::lyt::Pane* mSwimPane
+field MainSystemBase 10C nw::lyt::Pane* mBButtonPane
+field MainSystemBase 110 BButtonIcon mBButtonIcon
+field MainSystemBase 114 LayoutAnim mBellAnim
+field MainSystemBase 120 C_006DA3C4* mBellButton
+field MainSystemBase 124 LayoutAnim mCollectAnim
+field MainSystemBase 130 C_006DA3C4* mCollectButton
+field MainSystemBase 134 LayoutAnim mItemAnim
+field MainSystemBase 140 C_006DA3C4* mItemButton
+field MainSystemBase 144 C_006DA3C4* mShortCutButton
+field MainSystemBase 14C C_006DA3C4* mPressedButton
+field MainSystemBase 16D bool mIsButtonPressed
+field MainSystemBase 170 s32 mRupeeNum
+field MainSystemBase 174 s16 mStepTimer
+field MainSystemBase 176 u8 mShownFlags
+field MainSystemBase 178 LayoutAnim* mShowAnim
+field MainSystemBase 17C LayoutAnim* mHideAnim
+field MainSystemBase 180 MainSystemBaseDelegate* mShowDelegate
+field MainSystemBase 184 MainSystemBaseDelegate* mHideDelegate
+field MainSystemBase 188 u8 mAnimStep
+field MainSystemBase 18C MainSystemBaseDelegate mAnimDelegate
+field MainSystemBase 19C u8 mGetItemKind
+field MainSystemBase 19D bool mIsIconOut
+field ItemMenu F0 StateMachine<ItemMenu> mStepMachine
+field ItemMenu 30C bool mIsOpening
+field NpcGameKokko 98B bool mIsResultTalkDone
+field NpcSahasGirl 990 u8 mKind
+field NpcSahasGirl 991 bool mPlaysBindSound
+slot MainSystemBaseDelegate 00 void invoke()
+func 001C9640 MojWaterFlow::MojWaterFlow(ActorParam* param)
+func 001C8F60 bool MojWaterFlow::onHit(ContactInfo* contact)
+func 001C8FF8 bool MojWaterFlow::filterPlayer(ContactInfo* contact)
+func 002915B8 bool PlayerMgr::startSwimFlowing(sead::Vector3f* velocity)
+func 002915C0 bool PlayerStateMgr::startSwimFlowing(sead::Vector3f* velocity)
+func 001CA158 NpcCommander::NpcCommander(ActorParam* param)
+func 001CA830 NpcGameKokko::NpcGameKokko(ActorParam* param)
+func 001CBA18 NpcHintGhost::NpcHintGhost(ActorParam* param)
+func 001CC3F8 NpcSahasGirl::NpcSahasGirl(ActorParam* param)
+func 001CCA48 NpcZeldaDemo::NpcZeldaDemo(ActorParam* param)
+func 0034B258 void GameCoinThread::requestRead()
+func 0034B268 void GameCoinThread::requestUse(u16 num)
+func 0034B2BC GameCoinThread::GameCoinThread(sead::Heap* heap)
+func 001CB9B8 static bool NpcHintGhost::isTalking()
+func 001CB798 void NpcHintGhost::setScaleRate(f32 rate)
+func 00547640 s32 ActorParam::getModelNameFile(sead::FixedSafeString<256>* outFile)
+func 00547730 s32 ActorParam::getModelNameLabel(sead::FixedSafeString<256>* outLabel)
+func 00502FF8 void TalkEvent::changeFlow(const sead::SafeString& label)
+func 0030DF20 void C_006DF7B4::clearTalkers()
+func 0030DFA0 void C_006DF7B4::addTalker(s32 id)
+func 0030D120 bool C_006DF7B4::setSpeaker(s32 id)
+func 0030DCCC void C_006DF7B4::initTalkers(Talker* talker)
+func 001CD73C ObjDemonBase::ObjDemonBase(ActorParam* param)
+func 001CD098 bool ObjDemonBase::isFirst()
+func 001CD0F8 void ObjDemonBase::onGetDemoStart()
+func 001CD204 static void ObjDemonBase::create(sead::Vector3f* position, s16 kind, s16 appearKind, s16 room)
+func 0037D414 void PickupItem::startRise()
+func 00556B94 bool PlayerMgr::isGetDemoRunning()
+func 00556AF8 bool PlayerMgr::isGameOverRunning()
+func 00556C48 bool PlayerMgr::isCameraEventRunning()
+func 00556898 bool PlayerMgr::canRingBell()
+func 001CEA44 ObjGrassLift::ObjGrassLift(ActorParam* param)
+func 001CDDC8 void ObjGrassLift::setState(GrassLiftState state)
+func 001CDF44 void ObjGrassLift::updateModel()
+func 001CE008 void ObjGrassLift::updateThrown()
+func 001CE648 bool ObjGrassLift::onWallContact(ContactInfo* contact)
+func 001CE950 bool ObjGrassLift::onBreakContact(ContactInfo* contact)
+func 001CF3D4 ObjJewelMask::ObjJewelMask(ActorParam* param)
+func 001CF1A0 void ObjJewelMask::playAnim(s32 index)
+func 001CF0D8 void ObjJewelMask::playMaterialAnim(s32 index)
+func 001D42A8 ObjLynelFire::ObjLynelFire(ActorParam* param)
+func 001D3D68 bool ObjLynelFire::onMagicContact(ContactInfo* contact)
+func 001D3DA0 bool ObjLynelFire::onHit(ContactInfo* contact)
+func 001D3EA4 static void ObjLynelFire::create(sead::Vector3f* position, s32 angle, s32* ownerId, s32 pitch, s16 damage, s16 kind)
+func 0043D474 void MainSystemBase::enterNormal()
+func 0043C408 void MainSystemBase::executeNormal()
+func 0043D0D8 void MainSystemBase::enterWarp()
+func 0043E268 void MainSystemBase::executeWarp()
+func 0047AE34 void MainSystemBase::exitWarp()
+func 0043DE30 void MainSystemBase::enterWarpPointAdd()
+func 0043DAE0 void MainSystemBase::executeWarpPointAdd()
+func 0043DDD8 void MainSystemBase::exitWarpPointAdd()
+func 0043D78C void MainSystemBase::enterCollect()
+func 0043C684 void MainSystemBase::executeCollect()
+func 0043D73C void MainSystemBase::exitCollect()
+func 0043CFFC void MainSystemBase::enterItem()
+func 0043E258 void MainSystemBase::executeItem()
+func 0043CFA8 void MainSystemBase::exitItem()
+func 0043DC28 void MainSystemBase::enterItemViewer()
+func 0043D4F4 void MainSystemBase::executeItemViewer()
+func 0043C6B8 void MainSystemBase::exitItemViewer()
+func 002BECDC void MainSystemBase::enterStepMap()
+func 0043DA74 void MainSystemBase::enterStepTutorial()
+func 0043D13C void MainSystemBase::executeStepTutorial()
+func 0043D9EC void MainSystemBase::exitStepTutorial()
+func 0043CE28 void MainSystemBase::enterStepBellGet()
+func 0043C658 void MainSystemBase::executeStepBellGet()
+func 0043DA18 void MainSystemBase::enterStepBellOpen()
+func 0043CF5C void MainSystemBase::executeStepBellOpen()
+func 0043DF04 void MainSystemBase::enterStepTutorialKinsta()
+func 0043DEC8 void MainSystemBase::exitStepTutorialKinsta()
+func 0043D104 void MainSystemBase::executeStepItemOpen()
+func 00478DBC void MainSystemBase::enterStepItemSelect()
+func 0043D488 void MainSystemBase::executeStepItemSelect()
+func 0043DBD8 void MainSystemBase::exitStepItemSelect()
+func 0043D2B8 void MainSystemBase::executeStepItemClose()
+func 0043DAD0 void MainSystemBase::enterStepWarpOpen()
+func 0043D18C void MainSystemBase::executeStepWarpOpen()
+func 0043D2E0 void MainSystemBase::executeStepWarpClose()
+func 0043D6A4 void MainSystemBase::executeStepCollectOpen()
+func 0043DD2C void MainSystemBase::enterStepCollectWait()
+func 0043D6D4 void MainSystemBase::executeStepCollectWait()
+func 0043D9B4 void MainSystemBase::executeStepCollectClose()
+func 0043C6E4 void MainSystemBase::showButtons()
+func 0043CE2C void MainSystemBase::hideButtons()
+func 0043D388 void MainSystemBase::showRupeesAndBButton()
+func 0043D1D4 void MainSystemBase::hideRupeesAndBButton()
+func 0043D5CC void MainSystemBase::showRupees()
+func 0043D370 void MainSystemBase::showAll()
+func 0043D560 void MainSystemBase::onButtonsShown()
+func 001B6C24 void MainSystemBase::onShortCutShown()
+func 0043C4FC void MainSystemBase::playBaseAnim()
+func 0043E11C void MainSystemBase::updateBButtonIcon()
+func 00573650 nw::lyt::Pane* MainSystemBase::findSwordPane(s32 icon)
+func 0043D434 void MainSystemBase::openWarpMap()
+func 0043C3F4 void MainSystemBase::storePins()
+func 0043D7EC void MainSystemBase::disableMapTouch()
+func 0043DE84 void MainSystemBase::enableMapTouch()
+func 0043DC90 void MainSystemBase::disableMapTouchForKinsta()
+func 0043DF40 void MainSystemBase::enableMapTouchForKinsta()
+func 00573738 bool MainSystemBase::areButtonsShown()
+func 005737A4 bool MainSystemBase::isTutorialKinsta()
+func 002BEEA8 void MainSystemBase::executeStepMap(s32 a1, s32 a2, s32 a3)
+func 00477024 bool ItemMenu::startOpen()
+func 00478DEC void ItemMenu::show()
+func 0047AF3C void ItemMenu::hideForMap()
+func 0047AE54 void ItemMenu::showAfterMap()
+func 00478E08 void ItemMenu::openForGetItem(s32 kind)
+func 00479E9C bool ItemMenu::isSelectionDone()
+func 00579CEC bool ItemMenu::isGuideOnButton()
+func 00579EF8 bool ItemMenu::isClosed()
+func 0058D888 bool MenuMgr::isPinMenuClosed()
+func 0058DC54 bool MenuMgr::isWarpChoicesClosed()
+func 0058D7CC bool MenuMgr::isCollectMenuShown()
+func 0058D724 bool MenuMgr::isCollectMenuActive()
+func 0058D808 bool MenuMgr::isCollectMenuClosed()
+func 0051ACC4 void MenuMgr::destroyCollectMenu()
+func 005190C8 bool MenuMgr::openCollectMenu()
+func 00519464 void MenuMgr::closeCollectMenu()
+func 0051B1E4 void MenuMgr::disableMapTouch()
+func 0051C034 void MenuMgr::enableMapTouch()
+func 0051BC50 void MenuMgr::disableMapTouchForKinsta()
+func 0051C318 void MenuMgr::enableMapTouchForKinsta()
+func 0058DC10 bool MenuMgr::isTutorialKinsta()
+func 0058D860 bool MenuMgr::areButtonsShown()
+func 00290468 bool PlayerMgr::startBell(s32 a1, s32 a2, s32 a3)
+func 0053FB24 bool PlayerMgr::isSwimming()
+func 0053FB2C bool PlayerStateMgr::isSwimming()
+func 0053EFC4 bool PlayerStateGetDemo::isSwimming()
+func 00297318 void BgmMgr::restoreAfterMenu()
+func 002973E8 void BgmMgr::lowerForMenu()
+func 002570DC void GameAudio3DMgr::restoreFxSend(s32 frames)
+func 002570E4 void GameSound3DEngine::restoreFxSend(s32 frames)
+func 0046769C void DungeonMap::enableTouch()
+func 002BF358 void DungeonMap::disableTouch()
+func 0044AD64 void FieldMap::enableTouch()
+func 00448E30 void FieldMap::disableTouch()
+func 0044AE1C void FieldMap::enableTouchForKinsta()
+func 0044A108 void FieldMap::disableTouchForKinsta()
+func 002BECAC void TouchButton::enable(bool enablesTouch)
+func 002BF2BC void TouchButton::disable()
+func 002BEE80 void TouchButton::unlockTouch()
+func 002314C0 void MainSystemBase::enterStage()
+func 002BF3B0 void TouchButton::lockTouch()
+func 0043DE20 void MainSystemBase::enterStepCollectClose()
+func 0043DA70 void MainSystemBase::enterStepItemOpen()
+func 0043DBC4 void MainSystemBase::enterStepItemClose()
+func 0043DBC8 void MainSystemBase::enterStepWarpClose()
+func 0043DC8C void MainSystemBase::executeStepTutorialKinsta()
+func 0043DD28 void MainSystemBase::enterStepCollectOpen()
+func 0058E26C void MenuMgr::storeSaveData(void* data)
+func 00446828 void FieldMap::storePins()
+func 0044B62C void FieldMap::exitStage()
+template 0066C568 StateMachine<MainSystemBase>::execute()
+template 0066E7A0 StateMachine<ItemMenu>::change(s32 state)
+template 0066C5E0 StateMachine<MainSystemBase>::initialize(MainSystemBase* owner, const u8& stateNum)
+var 0070E230 bool sIsHintGhostTalking
+var 006A0F30 u8 sDemonGetItems[3]
+var 006A0F34 u16 sDemonGetFlags[3]
+var 007844E4 s32 sDemonActorIds[3]
+var 0077173C NpcParam sNpcCommanderParam
+var 00771764 NpcModelInfo sNpcCommanderModelInfo
+var 0077323C NpcParam sNpcGameKokkoParam
+var 007754CC NpcParam sNpcHintGhostParam
+var 0077DC30 NpcParam sNpcSahasGirlParam
+var 007814C8 NpcParam sNpcZeldaDemoParam
+var 0070DE38 sead::SafeString sNpcGameKokkoResultLabel
+var 0070E248 sead::SafeString sNpcHintGhostTalkLabel
+var 0070EA48 sead::SafeString sNpcSahasGirlSubModelName
+local 001C8F60 isStatue=1e,1.0.r0 statue=16,0.1000.r0
+local 001C8FF8 isAccepted=0,0.1.r0
+local 001C8ED0 delay=0,0.1.r0
+local 001C8F18 delay=0,0.1.r0
+local 001C9640 centerOffset=b80 center=be0 scaledLength=27,0.25.s0 sizeX=194,0.22.s17 sizeY=194,0.23.s16
+local 001CE008 duration=0,0.8.F1 isTimeUp=11,1.0.r7 speedStep=13,0.0.s17 newSpeedY=24,0.0.s2 scaleRate=38,0.9.s0 scaleRateBits=38,0.16.r0 gravityStep=52,0.5.s18 newGravity=66,0.0.s2 offset=b44 correction=b50 offsetY=95,0.8.s1 touchedCodes=a2,0.5.r0 breakSound=bc0 query=bb4 isHit=15c,0.22.r0 searchY=11d,0.2.s0
+local 001CE680 query=b50 dropOffset=b2c scaleRate=6a,1.0.s1 scaleRateBits=51,0.23.r0 throwerY=51,0.13.s0
+local 001CE8E0 isThrown=0,0.2.r0 velocityX=6,0.0.s0 velocityZ=6,0.1.s1
+local 001CE950 dropPosition=b18
+local 001CDF44 scale=0,0.16.s0 shadowPosition=b20 shapeY=0,0.28.G0
+local 001CDDC8 ownerId=b1c
+local 001CD204 param=b2e0
+local 001CD73C appearKind=166,0.2.r0 angleX=18a,0.1.F0
+local 001D3EA4 param=b2e0 parentId=0,0.31.r0
+local 001D3DBC lifeFrames=1b,1.0.r3 lifeRate=1b,1.1.s1 speed=18,0.1.s0
+local 001D3F5C parent=44,0.6.r6 lynel=67,0.5.r5 shapePosition=2d,0.5.r0
+local 001D41D4 offset=b28 correction=b1c
+local 001D42A8 isFromBoss=34,0.18.r0
+local 001CEEEC newAlpha=b,1.0.s1
+local 001CF0D8 request=b78 trackRequest=b6c
+local 001CF1A0 request=b78 trackRequest=b6c
+local 001CCEF4 state=a,1.0.r1
+local 002BEEA8 icon=31,1.0.r0 isGuideOnButton=65,0.1.r0 bellLevel=de,0.3.r0 isBellEnabled=fb,0.3.r0 otherButton=bb,0.4.r0
+local 0043E11C icon=e,0.4.r0 swordLevel=e,0.2.r1 newSwordPane=36,0.2.r0 isSwimShown=36,0.11.r2
+local 0043C134 animDelegate=32,0.0.r0
+local 0043D4F4 stepTimer=f,0.3.r0
+local 0043CF5C stepTimer=0,0.4.r0
+local 001CB400 result=11,0.1.r0 label=b28 file=b30 fileName=2a,0.6.r2 flags=65,0.2.r1
+local 001CB5C0 result=10,0.0.r0
+local 001CB798 scale=9,0.2.s0
+local 001CB3B4 action=0,0.4.r0
+local 001CBA18 fileLength=16a,0.9.r6 labelLength=16a,0.13.r0 modelInfo=b48
+local 001CC3F8 modelInfo=b40
+local 001CC268 newY=2b,1.0.s0
+local 001CA830 modelInfo=b38
+local 001CCA48 modelInfo=b38
+local 001CA158 kind=0,0.13.r8
+local 001CA6D0 result=e,1.2.r0
+local 00547640 slashPos=7,0.6.r0 copyLength=11,0.2.r4
+local 00547730 slashPos=7,0.6.r0 nameLength=11,0.6.r0 labelLength=22,0.2.r9 copyLength=22,0.10.r4 labelStart=22,0.12.r0
+local 0052C728 distanceX=0,0.7.s0 distanceZ=0,0.9.s1
+local 0052C784 playerX=8,0.2.s3 playerZ=8,0.4.s2 distanceX=8,0.5.s0 distanceZ=8,0.7.s1 playerY=16,0.0.r2
+local 0030DCCC cameraPosition=b20

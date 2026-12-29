@@ -1,0 +1,848 @@
+class 006F4530 NpcFollowerDelegate
+class 006F4560 ObjIceBlockDelegate
+class 006F4704 PlayerObjectDelegate
+class 006F48A8 EnemyJewelRockDelegate
+class 006F49BC SwitchDoorBaseDelegate
+class 006F49C8 AreaDropBaseDelegate
+class 006F49EC EnemyMediumGanonContactDelegate
+class 006F4A28 WallBreakBaseDelegate
+class 006F4A64 PlayerStateSwordDelegate
+class 006F4B3C PlayerCollidersDelegate
+class 006F4B6C PickupItemDelegate
+class 006F4BFC ObjMediumGanonTridentDelegate
+class 006F4C44 ObjRockDelegate
+class 006F4C98 EnemyBaseDelegate
+class 006F4DAC MassTreeUnitDelegate
+class 006F4DC4 HitCheckerDelegate
+class 006F2F18 MessageWindowNormal
+class 006F2B50 MessageWindowZelda
+class 006F2A94 MessageWindowHilda
+class 006F29D8 MessageWindowObake
+class 006F387C MessageWindowNenwa
+class 006F0A2C nw::font::CharTagProcessor
+class 006F4F48 MessageFileMapNode
+class 006F4F5C FlowEntryMapNode
+class 006F4F70 MapIconMapNode
+class 006F4F84 LayoutTextureMapNode
+class 006F4F98 StageOffsetMapNode
+same S_00678718__ AnimKeyCache
+same S_00678718_ H3dCurveStepLinear32
+same S_00678718 H3dKeyStepLinear32
+same S_0067C5FC_ AnimKeyCache
+same S_0067C5FC_20 H3dKeyStepLinear32
+same S_0067C5FC H3dCurveStepLinear32
+same S_0067A510_20 H3dKeyStepLinear32
+same S_0067A510 H3dCurveStepLinear32
+same S_0067A940_20 H3dKeyStepLinear32
+same S_0067A940 H3dCurveStepLinear32
+same S_006788F8__ AnimKeyCache
+same S_006788F8_ H3dCurveStepLinear64
+same S_006788F8 H3dKeyStepLinear64
+same S_0067CBE0_ AnimKeyCache
+same S_0067CBE0_20 H3dKeyStepLinear64
+same S_0067CBE0 H3dCurveStepLinear64
+same S_0067A5F0_20 H3dKeyStepLinear64
+same S_0067A5F0 H3dCurveStepLinear64
+same S_0067AAB8_20 H3dKeyStepLinear64
+same S_0067AAB8 H3dCurveStepLinear64
+same S_00678A34__ AnimKeyCache
+same S_00678A34_ H3dCurveUnifiedHermite32
+same S_00678A34 H3dKeyUnifiedHermite32
+same S_0067CFE0_ AnimKeyCache
+same S_0067CFE0_20 H3dKeyUnifiedHermite32
+same S_0067CFE0 H3dCurveUnifiedHermite32
+same S_0067A69C_20 H3dKeyUnifiedHermite32
+same S_0067A69C H3dCurveUnifiedHermite32
+same S_0067ABB4_20 H3dKeyUnifiedHermite32
+same S_0067ABB4 H3dCurveUnifiedHermite32
+same S_0067B1D8_20 H3dKeyUnifiedHermite32
+same S_0067B1D8 H3dCurveUnifiedHermite32
+same S_00678C5C__ AnimKeyCache
+same S_00678C5C_ H3dCurveUnifiedHermite48
+same S_00678C5C H3dKeyUnifiedHermite48
+same S_0067D700_ AnimKeyCache
+same S_0067D700_20 H3dKeyUnifiedHermite48
+same S_0067D700 H3dCurveUnifiedHermite48
+same S_0067A75C H3dCurveUnifiedHermite48
+same S_00678E40__ AnimKeyCache
+same S_00678E40_ H3dCurveUnifiedHermite96
+same S_00678E40 H3dKeyUnifiedHermite96
+same S_0067DCE0_ AnimKeyCache
+same S_0067DCE0_20 H3dKeyUnifiedHermite96
+same S_0067DCE0 H3dCurveUnifiedHermite96
+same S_0067A784_20 H3dKeyUnifiedHermite96
+same S_0067A784 H3dCurveUnifiedHermite96
+same S_0067AE04_20 H3dKeyUnifiedHermite96
+same S_0067AE04 H3dCurveUnifiedHermite96
+same S_0067B458_20 H3dKeyUnifiedHermite96
+same S_0067B458 H3dCurveUnifiedHermite96
+same S_00678F84__ AnimKeyCache
+same S_00678F84_ H3dCurveHermite48
+same S_00678F84 H3dKeyHermite48
+same S_0067E1FC_ AnimKeyCache
+same S_0067E1FC_20 H3dKeyHermite48
+same S_0067E1FC H3dCurveHermite48
+same S_0067A838 H3dCurveHermite48
+same S_006791A4__ AnimKeyCache
+same S_006791A4_ H3dCurveHermite64
+same S_006791A4 H3dKeyHermite64
+same S_0067E914_ AnimKeyCache
+same S_0067E914_20 H3dKeyHermite64
+same S_0067E914 H3dCurveHermite64
+same S_0067A868 H3dCurveHermite64
+same S_0067E848 H3dKeyHermite64
+same S_0067939C__ AnimKeyCache
+same S_0067939C_ H3dCurveHermite128
+same S_0067939C H3dKeyHermite128
+same S_0067EF3C_ AnimKeyCache
+same S_0067EF3C_20 H3dKeyHermite128
+same S_0067EF3C H3dCurveHermite128
+same S_0067A894_20 H3dKeyHermite128
+same S_0067A894 H3dCurveHermite128
+same S_0067B0DC_20 H3dKeyHermite128
+same S_0067B0DC H3dCurveHermite128
+same S_0067B770_20 H3dKeyHermite128
+same S_0067B770 H3dCurveHermite128
+same S_006826A8 WarpButton
+same S_006826A8_ WarpButton
+same S_006874D4 sead::OffsetListHead
+same S_006874EC sead::OffsetListHead
+enum Gfx/H3dCurveInterpolation u8 { cH3dCurveInterpolation_Step = 0, cH3dCurveInterpolation_Linear = 1, cH3dCurveInterpolation_Hermite = 2 }
+enum Gfx/H3dCurveFormat u8 { cH3dCurveFormat_Hermite128 = 0, cH3dCurveFormat_Hermite64 = 1, cH3dCurveFormat_Hermite48 = 2, cH3dCurveFormat_UnifiedHermite96 = 3, cH3dCurveFormat_UnifiedHermite48 = 4, cH3dCurveFormat_UnifiedHermite32 = 5, cH3dCurveFormat_StepLinear64 = 6, cH3dCurveFormat_StepLinear32 = 7 }
+enum Library/TagOperation s32 { cTagOperation_Default = 0, cTagOperation_NoCharSpace = 1, cTagOperation_CharSpace = 2, cTagOperation_NextLine = 3, cTagOperation_EndDraw = 4 }
+struct H3dKeyStepLinear32 4
+struct H3dCurveStepLinear32 24 H3dCurve
+struct H3dKeyStepLinear64 8
+struct H3dCurveStepLinear64 24 H3dCurve
+struct H3dKeyUnifiedHermite32 4
+struct H3dCurveUnifiedHermite32 24 H3dCurve
+struct H3dKeyUnifiedHermite48 6
+struct H3dCurveUnifiedHermite48 24 H3dCurve
+struct H3dKeyUnifiedHermite96 C
+struct H3dCurveUnifiedHermite96 24 H3dCurve
+struct H3dKeyHermite48 6
+struct H3dCurveHermite48 24 H3dCurve
+struct H3dKeyHermite64 8
+struct H3dCurveHermite64 24 H3dCurve
+struct H3dKeyHermite128 10
+struct H3dCurveHermite128 24 H3dCurve
+size AreaChangeDelegate 10
+size NpcFollowerDelegate 10
+size ObjIceBlockDelegate 10
+size PlayerObjectDelegate 10
+size EnemyJewelRockDelegate 10
+size EnemyMediumGanonContactDelegate 10
+size PlayerStateSwordDelegate 10
+size PlayerCollidersDelegate 10
+size ObjMediumGanonTridentDelegate 10
+size ObjRockDelegate 10
+size EnemyBaseDelegate 10
+size MassTreeUnitDelegate 10
+size HitCheckerDelegate 10
+size H3dCurve 20
+size MessageFileMapNode 54
+size FlowEntryMapNode 54
+size MapIconMapNode 6C
+size LayoutTextureMapNode 64
+size StageOffsetMapNode 6C
+file C_006F4410 Actor/Enemy/EnemyGibdoDelegate
+file C_006F441C Actor/Enemy/EnemyGiiboDelegate
+file C_006F4428 Actor/Enemy/EnemyKeeseDelegate
+file C_006F4434 Actor/Enemy/EnemyLynelDelegate
+file C_006F4440 Actor/Enemy/EnemyPametDelegate
+file C_006F444C Actor/Object/MojBarrierDelegate
+file C_006F4458 Actor/Object/MojCurtainDelegate
+file C_006F4464 Actor/Object/MojIceCubeDelegate
+file C_006F4470 Actor/Object/MojLiftIceDelegate
+file C_006F447C Actor/Object/MojMokuzouDelegate
+file C_006F4488 Actor/Object/ObjEyeBallDelegate
+file C_006F4494 Actor/Object/ObjGoroIwaDelegate
+file C_006F44A0 Actor/Enemy/ObjJavelinDelegate
+file C_006F44AC Actor/Object/ObjSandRodDelegate
+file C_006F44B8 Actor/Object/ObjTornadeDelegate
+file C_006F44D0 Actor/Enemy/EnemyBubbleDelegate
+file C_006F44DC Actor/Enemy/EnemyKuLandDelegate
+file C_006F44E8 Actor/Enemy/EnemyLeeverDelegate
+file C_006F44F4 Actor/Enemy/EnemyOmugaiDelegate
+file C_006F4500 Actor/Object/MojSunlightContactDelegate
+file C_006F450C Actor/Object/MojWindDelegate
+file C_006F4518 Actor/Npc/NpcBirdLiftDelegate
+file C_006F4524 Actor/Object/AreaChangeDelegate
+file C_006F4530 Actor/Npc/NpcFollowerDelegate
+file C_006F4548 Actor/Object/ObjFireBallDelegate
+file C_006F4554 Actor/Object/ObjHookShotDelegate
+file C_006F4560 Actor/Object/ObjIceBlockDelegate
+file C_006F456C Actor/Object/ObjKeySmallDelegate
+file C_006F4578 Actor/Object/ObjWirtBeamDelegate
+file C_006F4584 Actor/Object/ObjZoraFireDelegate
+file C_006F4590 Actor/Object/AreaWarpHoleDelegate
+file C_006F459C Actor/Object/AreaWarpTileDelegate
+file C_006F45A8 Actor/Boss/EnemyDegTailDelegate
+file C_006F45B4 Actor/Enemy/EnemyEyegoreDelegate
+file C_006F45C0 Actor/Enemy/EnemyFunguinDelegate
+file C_006F45CC Actor/Enemy/EnemyHipLoopDelegate
+file C_006F45D8 Actor/Enemy/EnemyKodongoDelegate
+file C_006F45E4 Actor/Enemy/EnemyKuChaseDelegate
+file C_006F45F0 Actor/Enemy/EnemyOctorokDelegate
+file C_006F45FC Actor/Enemy/EnemyPoeDelegate
+file C_006F4608 Actor/Enemy/EnemyShooterDelegate
+file C_006F4614 Actor/Enemy/EnemySoldierDelegate
+file C_006F4620 Actor/Enemy/EnemyStalfosDelegate
+file C_006F4638 Actor/Object/MassIceBlockContactDelegate
+file C_006F4644 Actor/Object/MojArrowWallDelegate
+file C_006F4650 Actor/Object/MojBoardFallDelegate
+file C_006F465C Actor/Object/MojCubeBreakDelegate
+file C_006F4668 Actor/Object/MojIcePillarDelegate
+file C_006F4674 Actor/Object/MojSignboardDelegate
+file C_006F4680 Actor/Object/MojSwitchHitDelegate
+file C_006F468C Actor/Object/MojTelephoneDelegate
+file C_006F4698 Actor/Object/MojTrapFloatDelegate
+file C_006F46A4 Actor/Object/MojWarpSagesDelegate
+file C_006F46B0 Actor/Object/MojWaterFlowDelegate
+file C_006F46BC Actor/Object/ObjGrassLiftDelegate
+file C_006F46C8 Actor/Object/KokkoContactDelegate
+file C_006F46D4 Actor/Object/KokkoActionDelegate
+file C_006F46E0 Actor/Object/ObjLynelFireDelegate
+file C_006F46EC Actor/Object/ObjScarecrowDelegate
+file C_006F46F8 Actor/Object/ObjSwordBeamDelegate
+file C_006F4704 Actor/Player/PlayerObjectDelegate
+file C_006F4710 Event/AreaEventTalkActorDelegate
+file C_006F471C Event/AreaEventTalkSoundDelegate
+file C_006F4728 Event/AreaFirstSaveEventDelegate
+file C_006F4734 Cutscene/DemoPaintingDelegate
+file C_006F4740 Actor/Enemy/EnemyBiriDelegate
+file C_006F474C Actor/Enemy/EnemyBombZakoDelegate
+file C_006F4758 Actor/Enemy/EnemyDeadRockDelegate
+file C_006F4764 Actor/Boss/EnemyDeguRockDelegate
+file C_006F4770 Actor/Enemy/EnemyDevilandDelegate
+file C_006F477C Actor/Enemy/EnemyGueldManDelegate
+file C_006F4788 Actor/Enemy/EnemyHockBockDelegate
+file C_006F4794 Actor/Enemy/EnemyKyameronDelegate
+file C_006F47A0 Actor/Enemy/EnemyNuranuruDelegate
+file C_006F47AC Actor/Boss/EnemySandBossDelegate
+file C_006F47B8 Actor/Enemy/EnemyTektightDelegate
+file C_006F47C4 Actor/Boss/EnemyTogegomaDelegate
+file C_006F47DC Event/BellEventDelegate
+file C_006F47E8 Minigame/MiniGameRSContactDelegate
+file C_006F47F4 Minigame/MiniGameRSActionDelegate
+file C_006F4848 Actor/Object/ObjSandNeedleDelegate
+file C_006F4854 Actor/Object/ObjSandPillarDelegate
+file C_006F4860 Actor/Object/ObjTurtleTurnDelegate
+file C_006F486C Actor/Object/ObjTurtleTurnFlowDelegate
+file C_006F4878 Actor/Object/ObjTurtleWallDelegate
+file C_006F4884 Actor/Object/ObjTurtleWallFlowDelegate
+file C_006F4890 Actor/AreaSwitchContactDelegate
+file C_006F489C Actor/Enemy/EnemyIceBubbleDelegate
+file C_006F48A8 Actor/Boss/EnemyJewelRockDelegate
+file C_006F48B4 Actor/Enemy/EnemyPeaceDelegate
+file C_006F48E4 Actor/Object/MojTileTornadoDelegate
+file C_006F48F0 Actor/Npc/NpcShopManBombDelegate
+file C_006F48FC Actor/Object/ObjCreepeeBombDelegate
+file C_006F4908 Actor/Object/ObjIceFloatingDelegate
+file C_006F4914 Actor/Object/ObjOctorokRockDelegate
+file C_006F4920 Actor/Object/ObjOmugaiShellDelegate
+file C_006F492C Actor/Enemy/EnemyFallMasterDelegate
+file C_006F4938 Actor/Boss/EnemyHagureBossDelegate
+file C_006F4944 Actor/Enemy/EnemyJellyGiiboDelegate
+file C_006F4950 Actor/Enemy/EnemySalamanderDelegate
+file C_006F495C Actor/Enemy/EnemyShadowLinkDelegate
+file C_006F4968 Actor/Enemy/EnemyTainonDelegate
+file C_006F4980 Actor/Object/MojNeedleRollerDelegate
+file C_006F498C Actor/Object/MojSwitchCandleDelegate
+file C_006F4998 Actor/Object/MojVolcanicRockDelegate
+file C_006F49A4 Actor/Object/ObjVolcanicBombDelegate
+file C_006F49B0 Actor/Player/PlayerStateDashDelegate
+file C_006F49BC Actor/Object/SwitchDoorBaseDelegate
+file C_006F49C8 Actor/Object/AreaDropBaseDelegate
+file C_006F49D4 Actor/Enemy/EnemyBigIceGimosDelegate
+file C_006F49E0 Collision/LineHitDelegate
+file C_006F49EC Actor/Boss/EnemyMediumGanonContactDelegate
+file C_006F49F8 Actor/Enemy/EnemyStalfosBoneDelegate
+file C_006F4A1C Actor/Object/MojJumpStandDelegate
+file C_006F4A28 Actor/Object/WallBreakBaseDelegate
+file C_006F4A64 Actor/Player/PlayerStateSwordDelegate
+file C_006F4A70 Actor/Object/MojTreasureBoxDelegate
+file C_006F4A7C Actor/Boss/EnemyBlackShueyesDelegate
+file C_006F4A88 Minigame/ShadowLinkResultActionDelegate
+file C_006F4A94 Actor/Object/MojFloorBreakDelegate
+file C_006F4AA0 Actor/Object/MojPushPullDelegate
+file C_006F4AAC Actor/Object/MojSwitchSunlightDelegate
+file C_006F4AB8 Actor/Object/MojWindowSunlightDelegate
+file C_006F4AC4 Actor/Object/ObjFlatLightArrowDelegate
+file C_006F4AD0 Actor/Object/ObjSalamanderFireDelegate
+file C_006F4ADC Actor/Object/ObjStopGoroNeedleDelegate
+file C_006F4AE8 Actor/Player/PlayerMoverDelegate
+file C_006F4AF4 Camera/PlayerCameraDelegate
+file C_006F4B00 Actor/Boss/EnemyKnuckleMasterDelegate
+file C_006F4B0C Actor/Boss/EnemySandBossChildDelegate
+file C_006F4B18 Actor/Object/MojWaterMoveStatueDelegate
+file C_006F4B24 Actor/Boss/ObjJewelRockBulletDelegate
+file C_006F4B30 Actor/Boss/ObjMediumGanonBallDelegate
+file C_006F4B3C Actor/Player/PlayerCollidersDelegate
+file C_006F4B48 Event/AreaEventTalkEventDelegate
+file C_006F4B54 Actor/Enemy/EnemyHockBockBulletDelegate
+file C_006F4B60 Actor/Boss/ObjBlackShueyesBallDelegate
+file C_006F4B6C Actor/Item/PickupItemDelegate
+file C_006F4B78 Actor/AreaPlayerStateCheckDelegate
+file C_006F4B84 Actor/Enemy/EnemyIronSoldierDelegate
+file C_006F4B90 Actor/Enemy/ShadowLinkSwordDelegate
+file C_006F4B9C Actor/Enemy/EnemyShooterStateBaseDelegate
+file C_006F4BA8 Actor/Enemy/EnemySoldierStateBaseDelegate
+file C_006F4BC0 Event/AreaEventTalkEpilogueEventDelegate
+file C_006F4BCC Actor/Enemy/ShadowLinkAIDelegate
+file C_006F4BD8 Actor/Enemy/ShadowLinkInsectNetDelegate
+file C_006F4BE4 Actor/Enemy/ShadowLinkShieldDelegate
+file C_006F4BF0 Actor/Boss/ObjMediumGanonFireObjDelegate
+file C_006F4BFC Actor/Boss/ObjMediumGanonTridentDelegate
+file C_006F4C08 Actor/Boss/ObjMediumGanonBallChildDelegate
+file C_006F4C14 Actor/Boss/ObjMediumGanonMagicDarkDelegate
+file C_006F4C20 Actor/Enemy/SandDiverDelegate
+file C_006F4C2C Actor/Object/ObjPotDelegate
+file C_006F4C38 Actor/Object/MojRaftDelegate
+file C_006F4C44 Actor/Object/ObjRockDelegate
+file C_006F4C5C Actor/Object/MassFireContactDelegate
+file C_006F4C68 Actor/Object/ObjArrowDelegate
+file C_006F4C74 Actor/Object/ObjBombLDelegate
+file C_006F4C80 Actor/Item/ObjFairyContactDelegate
+file C_006F4C8C Actor/Enemy/EnemyAmosDelegate
+file C_006F4C98 Actor/Enemy/EnemyBaseDelegate
+file C_006F4CA4 Actor/Enemy/EnemyPopoDelegate
+file C_006F4CB0 Actor/Enemy/EnemyStalDelegate
+file C_006F4CBC Actor/Enemy/EnemyTailDelegate
+file C_006F4CC8 Event/GameOverActionDelegate
+file C_006F4CD4 Actor/Object/MojBeamosDelegate
+file C_006F4CE0 Actor/Object/MojLavaUpDelegate
+file C_006F4CEC Actor/Object/MojSeesawDelegate
+file C_006F4CF8 Actor/Object/ObjIceRodDelegate
+file C_006F4D04 Actor/Object/ObjIcicleDelegate
+file C_006F4D10 Actor/Object/ObjKinStaContactDelegate
+file C_006F4D1C Actor/Object/ObjMedusaDelegate
+file C_006F4D28 Actor/Object/ObjWinderDelegate
+file C_006F4D34 Actor/Object/MassTileIceContactDelegate
+file C_006F4D64 Actor/Object/MassYukaByunUnitDelegate
+file C_006F4D7C Collision/ContactListenerDelegate
+file C_006F4DAC Actor/Object/MassTreeUnitDelegate
+file C_006F4DB8 Actor/Enemy/AttackColliderDelegate
+file C_006F4DC4 Collision/HitCheckerDelegate
+file C_006F4DD0 Actor/Object/MassRupeeUnitDelegate
+file C_006F4DDC Actor/Object/KokkoBranchDelegate
+file C_006F4DE8 Minigame/MiniGameRSBranchDelegate
+file C_006F4E00 Minigame/ShadowLinkResultBranchDelegate
+file C_006F4E0C Event/AreaEventTalkBranchDelegate
+file C_006F4E18 Event/AreaEventTalkEpilogueBranchDelegate
+file C_006F4E24 Event/GameOverBranchDelegate
+file F_00678708 Gfx/H3dCurveEvaluate
+file F_0067B868 Gfx/H3dCurveCache
+file F_0067E150 Gfx/H3dCurveCacheHermite
+file C_006F2F18 Message/MessageWindowNormal
+file C_006F2B50 Message/MessageWindowZelda
+file C_006F2A94 Message/MessageWindowHilda
+file C_006F29D8 Message/MessageWindowObake
+file C_006F387C Message/MessageWindowNenwa
+file F_00680974 Menu/SharedWindowCreate
+file F_0067F490 Library/LayoutDrawTraversal
+file F_0067F858 Library/SndSequenceTrackParam
+file C_006F0A2C Library/FontCharTagProcessor
+file C_006F0A50 Library/FontTagProcessor
+file F_006824D4 Collision/CollisionShapeTransform
+file F_006874D4 Library/OffsetListConstruct
+file C_006F4F48 Message/MessageFileMapNode
+file C_006F4F5C Message/FlowEntryMapNode
+file C_006F4F70 Field/MapIconMapNode
+file C_006F4F84 Layout/LayoutTextureMapNode
+file C_006F4F98 Field/StageOffsetMapNode
+note H3dCurve.mValueScale The values of the packed key formats times this, plus mValueOffset.
+note H3dCurve.mFrameScale The frames of the packed key formats times this.
+note H3dCurve.mInvDuration 1 / the length in frames, for a first guess at the key.
+note H3dKeyStepLinear32 Frame in the lower 12 bits, value in the upper 20.
+note H3dKeyUnifiedHermite32 Whole frames, a value of 12 bits and one slope of 12 bits, in 32nds.
+note H3dKeyUnifiedHermite48 The frame is in 32nds, the slope in 256ths.
+note H3dKeyUnifiedHermite96 One slope for both sides of the key.
+note H3dKeyHermite48 Whole frames, a value of 16 bits and two slopes of 12 bits each, in 32nds.
+note H3dKeyHermite64 Frame in the lower 12 bits, value in the upper 20; the slopes are in 256ths.
+note 0067EF3C Looks for the keys around the frame and keeps their polynomial in the cache.
+note 0067A334 Goes on to the next pair of keys; false if the frame is not between them, either.
+note 0067C4C0 False if the frame is not between this key and the next one.
+note 0067939C The same for a stretch played backward: from this key to the one before it.
+note 00714BB0 By interpolation, then by format.
+note MessageWindowObake For the ghosts that sell hints.
+note MessageWindowNenwa For voices that speak from afar.
+note nw::font::CharTagProcessor For text of 1-byte characters, which the game has none of; only its destructor is left.
+note nw::font::TagProcessorBase.process Does line breaks and tabs.
+note 006826A8 From left to right.
+note MessageFileMapNode.erase Puts the node back among the free ones of its map.
+note MessageFileMapNode A node of a sead::StrTreeMap together with its value and the room for its key.
+note FlowEntryMapNode A node of a sead::StrTreeMap together with its value and the room for its key.
+note MapIconMapNode A node of a sead::StrTreeMap together with its value and the room for its key.
+note LayoutTextureMapNode A node of a sead::StrTreeMap together with its value and the room for its key.
+note StageOffsetMapNode A node of a sead::StrTreeMap together with its value and the room for its key.
+note 00686FCC The only function of another delegate, whose table comes right after this one's and which nothing uses.
+note H3dCurve.mFormat Picks the structs of the curve and of its keys, H3dCurve... and H3dKey..., and the functions in sH3dCurveEvaluators.
+note nw::font::TagProcessorBase What the control characters in a text do; this one knows tabs and line breaks. The result says how the writer goes on.
+field AreaChangeDelegate 8 s32 mFunction[2]
+field NpcFollowerDelegate 4 NpcFollower* mOwner
+field NpcFollowerDelegate 8 s32 mFunction[2]
+field ObjIceBlockDelegate 4 ObjIceBlock* mOwner
+field ObjIceBlockDelegate 8 s32 mFunction[2]
+field PlayerObjectDelegate 4 PlayerObject* mOwner
+field PlayerObjectDelegate 8 s32 mFunction[2]
+field EnemyJewelRockDelegate 4 EnemyJewelRock* mOwner
+field EnemyJewelRockDelegate 8 s32 mFunction[2]
+field EnemyMediumGanonContactDelegate 4 EnemyMediumGanon* mOwner
+field EnemyMediumGanonContactDelegate 8 s32 mFunction[2]
+field PlayerStateSwordDelegate 4 PlayerStateSword* mOwner
+field PlayerStateSwordDelegate 8 s32 mFunction[2]
+field PlayerCollidersDelegate 4 PlayerColliders* mOwner
+field PlayerCollidersDelegate 8 s32 mFunction[2]
+field ObjMediumGanonTridentDelegate 4 ObjMediumGanonTrident* mOwner
+field ObjMediumGanonTridentDelegate 8 s32 mFunction[2]
+field ObjRockDelegate 4 ObjRock* mOwner
+field ObjRockDelegate 8 s32 mFunction[2]
+field EnemyBaseDelegate 4 EnemyBase* mOwner
+field EnemyBaseDelegate 8 s32 mFunction[2]
+field GroundCheck 8 s32 mFunction[2]
+field MassTreeUnitDelegate 4 MassTreeUnit* mOwner
+field MassTreeUnitDelegate 8 s32 mFunction[2]
+field HitCheckerDelegate 4 HitChecker* mOwner
+field HitCheckerDelegate 8 s32 mFunction[2]
+field H3dCurve E u16 mKeyNum
+field H3dCurve 10 f32 mValueScale
+field H3dCurve 14 f32 mValueOffset
+field H3dCurve 18 f32 mFrameScale
+field H3dCurve 1C f32 mInvDuration
+field H3dCurve C H3dCurveInterpolation mInterpolation
+field H3dCurve D H3dCurveFormat mFormat
+field H3dKeyStepLinear32 0 u32 mFrameAndValue
+field H3dCurveStepLinear32 20 H3dKeyStepLinear32* mKeys
+field H3dKeyStepLinear64 0 f32 mFrame
+field H3dKeyStepLinear64 4 f32 mValue
+field H3dCurveStepLinear64 20 H3dKeyStepLinear64* mKeys
+field H3dKeyUnifiedHermite32 0 u8 mFrame
+field H3dKeyUnifiedHermite32 1 u8 mValueLow
+field H3dKeyUnifiedHermite32 2 u8 mValueHighSlopeLow
+field H3dKeyUnifiedHermite32 3 s8 mSlopeHigh
+field H3dCurveUnifiedHermite32 20 H3dKeyUnifiedHermite32* mKeys
+field H3dKeyUnifiedHermite48 0 u16 mFrame
+field H3dKeyUnifiedHermite48 2 u16 mValue
+field H3dKeyUnifiedHermite48 4 s16 mSlope
+field H3dCurveUnifiedHermite48 20 H3dKeyUnifiedHermite48* mKeys
+field H3dKeyUnifiedHermite96 0 f32 mFrame
+field H3dKeyUnifiedHermite96 4 f32 mValue
+field H3dKeyUnifiedHermite96 8 f32 mSlope
+field H3dCurveUnifiedHermite96 20 H3dKeyUnifiedHermite96* mKeys
+field H3dKeyHermite48 0 u8 mFrame
+field H3dKeyHermite48 1 u8 mValueLow
+field H3dKeyHermite48 2 u8 mValueHigh
+field H3dKeyHermite48 3 u8 mInSlopeLow
+field H3dKeyHermite48 4 u8 mInSlopeHighOutSlopeLow
+field H3dKeyHermite48 5 s8 mOutSlopeHigh
+field H3dCurveHermite48 20 H3dKeyHermite48* mKeys
+field H3dKeyHermite64 0 u32 mFrameAndValue
+field H3dKeyHermite64 4 s16 mInSlope
+field H3dKeyHermite64 6 s16 mOutSlope
+field H3dCurveHermite64 20 H3dKeyHermite64* mKeys
+field H3dKeyHermite128 0 f32 mFrame
+field H3dKeyHermite128 4 f32 mValue
+field H3dKeyHermite128 8 f32 mInSlope
+field H3dKeyHermite128 C f32 mOutSlope
+field H3dCurveHermite128 20 H3dKeyHermite128* mKeys
+field MessageFileMapNode 1C sead::StrTreeMap* mMap
+field FlowEntryMapNode 1C sead::StrTreeMap* mMap
+field MapIconMapNode 24 sead::StrTreeMap* mMap
+field LayoutTextureMapNode 1C sead::StrTreeMap* mMap
+field StageOffsetMapNode 24 sead::StrTreeMap* mMap
+field MessageFileMapNode 18 MessageFile* mFile
+field MessageFileMapNode 20 char mKeyBuffer[49]
+field FlowEntryMapNode 18 s32 mFileIndex
+field FlowEntryMapNode 20 char mKeyBuffer[49]
+field MapIconMapNode 18 f32 mX
+field MapIconMapNode 1C f32 mY
+field MapIconMapNode 20 f32 mFrame
+field MapIconMapNode 28 char mKeyBuffer[65]
+field LayoutTextureMapNode 18 nw::lyt::TextureInfo* mTextureInfo
+field LayoutTextureMapNode 20 char mKeyBuffer[65]
+field StageOffsetMapNode 18 sead::Vector3f mOffset
+field StageOffsetMapNode 28 char mKeyBuffer[65]
+field MessageFileMapNode 4 sead::StrTreeMapNode* mLeft
+field MessageFileMapNode 8 sead::StrTreeMapNode* mRight
+field MessageFileMapNode 10 sead::SafeString mKey
+field FlowEntryMapNode 4 sead::StrTreeMapNode* mLeft
+field FlowEntryMapNode 8 sead::StrTreeMapNode* mRight
+field FlowEntryMapNode 10 sead::SafeString mKey
+field MapIconMapNode 4 sead::StrTreeMapNode* mLeft
+field MapIconMapNode 8 sead::StrTreeMapNode* mRight
+field MapIconMapNode 10 sead::SafeString mKey
+field LayoutTextureMapNode 4 sead::StrTreeMapNode* mLeft
+field LayoutTextureMapNode 8 sead::StrTreeMapNode* mRight
+field LayoutTextureMapNode 10 sead::SafeString mKey
+field StageOffsetMapNode 4 sead::StrTreeMapNode* mLeft
+field StageOffsetMapNode 8 sead::StrTreeMapNode* mRight
+field StageOffsetMapNode 10 sead::SafeString mKey
+slot EnemyGibdoDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyGiiboDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyKeeseDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyLynelDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyPametDelegate 0 bool invoke(ContactInfo* contact)
+slot MojBarrierDelegate 0 bool invoke(ContactInfo* contact)
+slot MojCurtainDelegate 0 bool invoke(ContactInfo* contact)
+slot MojIceCubeDelegate 0 bool invoke(ContactInfo* contact)
+slot MojLiftIceDelegate 0 bool invoke(ContactInfo* contact)
+slot MojMokuzouDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjEyeBallDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjGoroIwaDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjJavelinDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjSandRodDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjTornadeDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyBubbleDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyKuLandDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyLeeverDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyOmugaiDelegate 0 bool invoke(ContactInfo* contact)
+slot MojSunlightContactDelegate 0 bool invoke(ContactInfo* contact)
+slot MojWindDelegate 0 bool invoke(ContactInfo* contact)
+slot NpcBirdLiftDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaChangeDelegate 0 bool invoke(Actor* area)
+slot NpcFollowerDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjBombContactDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjFireBallDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjHookShotDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjIceBlockDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjKeySmallDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjWirtBeamDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjZoraFireDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaWarpHoleDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaWarpTileDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyDegTailDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyEyegoreDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyFunguinDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyHipLoopDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyKodongoDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyKuChaseDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyOctorokDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyPoeDelegate 0 bool invoke(s32 event)
+slot EnemyShooterDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemySoldierDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyStalfosDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyZazakkuDelegate 0 bool invoke(ContactInfo* contact)
+slot MojArrowWallDelegate 0 bool invoke(ContactInfo* contact)
+slot MojBoardFallDelegate 0 bool invoke(ContactInfo* contact)
+slot MojCubeBreakDelegate 0 bool invoke(ContactInfo* contact)
+slot MojIcePillarDelegate 0 bool invoke(ContactInfo* contact)
+slot MojSignboardDelegate 0 bool invoke(ContactInfo* contact)
+slot MojSwitchHitDelegate 0 bool invoke(ContactInfo* contact)
+slot MojTelephoneDelegate 0 bool invoke(ContactInfo* contact)
+slot MojTrapFloatDelegate 0 bool invoke(ContactInfo* contact)
+slot MojWarpSagesDelegate 0 bool invoke(ContactInfo* contact)
+slot MojWaterFlowDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjGrassLiftDelegate 0 bool invoke(ContactInfo* contact)
+slot KokkoContactDelegate 0 bool invoke(ContactInfo* contact)
+slot KokkoActionDelegate 0 bool invoke(s32 action)
+slot ObjLynelFireDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjScarecrowDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjSwordBeamDelegate 0 bool invoke(ContactInfo* contact)
+slot PlayerObjectDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaEventTalkActorDelegate 0 bool invoke(ActorBase* actor)
+slot AreaEventTalkSoundDelegate 0 s32 invoke()
+slot AreaFirstSaveEventDelegate 0 bool invoke(s32 event)
+slot EnemyDeguRockDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyDevilandDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyGueldManDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyHockBockDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyKyameronDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyNuranuruDelegate 0 bool invoke(ContactInfo* contact)
+slot BellEventDelegate 0 bool invoke(s32 kind)
+slot MiniGameRSContactDelegate 0 bool invoke(ContactInfo* contact)
+slot MiniGameRSActionDelegate 0 bool invoke(s32 action)
+slot MiniGameRSPotDelegate 0 bool invoke(ContactInfo* contact)
+slot MojBlockBoundDelegate 0 bool invoke(ContactInfo* contact)
+slot MojHeartPaintDelegate 0 bool invoke(ContactInfo* contact)
+slot MojRupeePaintDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjFirePillarDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjSandNeedleDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjSandPillarDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjTurtleTurnDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjTurtleTurnFlowDelegate 0 bool invoke(s32 kind)
+slot ObjTurtleWallDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjTurtleWallFlowDelegate 0 bool invoke(s32 kind)
+slot AreaSwitchContactDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyIceBubbleDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyJewelRockDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyPeaceDelegate 0 bool invoke(ContactInfo* contact)
+slot MojTileTornadoDelegate 0 bool invoke(ContactInfo* contact)
+slot NpcShopManBombDelegate 0 bool invoke(Actor* area)
+slot ObjCreepeeBombDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjIceFloatingDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjOctorokRockDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjOmugaiShellDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyFallMasterDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyHagureBossDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyJellyGiiboDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemySalamanderDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyShadowLinkDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyTainonDelegate 0 bool invoke(ContactInfo* contact)
+slot MojNeedleRollerDelegate 0 bool invoke(ContactInfo* contact)
+slot MojSwitchCandleDelegate 0 bool invoke(ContactInfo* contact)
+slot MojVolcanicRockDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjVolcanicBombDelegate 0 bool invoke(ContactInfo* contact)
+slot SwitchDoorBaseDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaDropBaseDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyMediumGanonContactDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyStalfosBoneDelegate 0 bool invoke(ContactInfo* contact)
+slot CatchInsectEventActionDelegate 0 bool invoke(s32 kind)
+slot TriForceBraveGetEventActionDelegate 0 bool invoke(s32 kind)
+slot MojJumpStandDelegate 0 bool invoke(ContactInfo* contact)
+slot WallBreakBaseDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjBoomerangBaseDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjEnemyFireBallDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjTriForceBraveDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjTurtleBulliedFlowDelegate 0 bool invoke(s32 kind)
+slot PlayerStateSwordDelegate 0 bool invoke(ContactInfo* contact)
+slot MojTreasureBoxDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyBlackShueyesDelegate 0 bool invoke(ContactInfo* contact)
+slot ShadowLinkResultActionDelegate 0 bool invoke(s32 action)
+slot MojFloorBreakDelegate 0 bool invoke(ContactInfo* contact)
+slot MojPushPullDelegate 0 bool invoke(ContactInfo* contact)
+slot MojSwitchSunlightDelegate 0 bool invoke(ContactInfo* contact)
+slot MojWindowSunlightDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjFlatLightArrowDelegate 0 bool invoke(ContactInfo* contact)
+slot PlayerMoverDelegate 0 bool invoke(ContactInfo* contact)
+slot PlayerCameraDelegate 0 bool invoke(ContactInfo* contact)
+slot MojWaterMoveStatueDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjJewelRockBulletDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjMediumGanonBallDelegate 0 bool invoke(ContactInfo* contact)
+slot PlayerCollidersDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaEventTalkEventDelegate 0 bool invoke(s32 event)
+slot EnemyHockBockBulletDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjBlackShueyesBallDelegate 0 bool invoke(ContactInfo* contact)
+slot PickupItemDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaPlayerStateCheckDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyIronSoldierDelegate 0 bool invoke(ContactInfo* contact)
+slot ShadowLinkSwordDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyShooterStateBaseDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemySoldierStateBaseDelegate 0 bool invoke(ContactInfo* contact)
+slot AreaEventTalkEpilogueEventDelegate 0 bool invoke(s32 event)
+slot ShadowLinkAIDelegate 0 bool invoke(ContactInfo* contact)
+slot ShadowLinkInsectNetDelegate 0 bool invoke(ContactInfo* contact)
+slot ShadowLinkShieldDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjMediumGanonFireObjDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjMediumGanonTridentDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjMediumGanonBallChildDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjMediumGanonMagicDarkDelegate 0 bool invoke(ContactInfo* contact)
+slot SandDiverDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjPotDelegate 0 bool invoke(ContactInfo* contact)
+slot MojRaftDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjRockDelegate 0 bool invoke(ContactInfo* contact)
+slot MassFireContactDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjFairyContactDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyBaseDelegate 0 bool invoke(ContactInfo* contact)
+slot GameOverActionDelegate 0 bool invoke(s32 action)
+slot MojBeamosDelegate 0 bool invoke(ContactInfo* contact)
+slot MojLavaUpDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjIcicleDelegate 0 bool invoke(ContactInfo* contact)
+slot MassTileIceContactDelegate 0 bool invoke(ContactInfo* contact)
+slot MassYukaByunUnitDelegate 0 bool invoke(ContactInfo* contact)
+slot GroundCheck 0 bool invoke(ContactInfo* contact)
+slot ContactListenerDelegate 0 bool invoke(ContactInfo* contact)
+slot MassTreeUnitDelegate 0 bool invoke(ContactInfo* contact)
+slot AttackColliderDelegate 0 bool invoke(ContactInfo* contact)
+slot HitCheckerDelegate 0 bool invoke(ContactInfo* contact)
+slot MassRupeeUnitDelegate 0 bool invoke(ContactInfo* contact)
+slot KokkoBranchDelegate 0 s32 invoke(s32 branchNum, s32 branch)
+slot MiniGameRSBranchDelegate 0 s32 invoke(s32 branchNum, s32 branch)
+slot CatchInsectEventBranchDelegate 0 s32 invoke(s32 branchNum, s32 branch)
+slot ShadowLinkResultBranchDelegate 0 s32 invoke(s32 branchNum, s32 branch)
+slot AreaEventTalkBranchDelegate 0 s32 invoke(s32 branchNum, s32 branch)
+slot AreaEventTalkEpilogueBranchDelegate 0 s32 invoke(s32 branchNum, s32 branch)
+slot GameOverBranchDelegate 0 s32 invoke(s32 branchNum, s32 branch)
+slot MessageFileMapNode 8 void erase()
+slot FlowEntryMapNode 8 void erase()
+slot MapIconMapNode 8 void erase()
+slot LayoutTextureMapNode 8 void erase()
+slot StageOffsetMapNode 8 void erase()
+slot ContactListenerDelegate C bool invokeUnused()
+slot nw::font::TagProcessorBase C TagOperation process(s32 code, nw::font::PrintContext* context)
+slot nw::font::TagProcessorBase 10 TagOperation calcRect(nw::ut::Rect* rect, s32 code, nw::font::PrintContext* context)
+func 00678718 bool AnimKeyCache::setStepLinear32Mirrored(H3dCurveStepLinear32* curve, H3dKeyStepLinear32* key, f32 frameOffset, f32 frame)
+func 0067B868 bool AnimKeyCache::setStepLinear32(H3dCurveStepLinear32* curve, H3dKeyStepLinear32* key, f32 frameOffset, f32 frame)
+func 006794E0 bool H3dCurveStepLinear32::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067C5FC void H3dCurveStepLinear32::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A510 f32 H3dCurveStepLinear32::evaluateStep(f32 frame)
+func 0067A940 f32 H3dCurveStepLinear32::evaluateLinear(f32 frame)
+func 006788F8 bool AnimKeyCache::setStepLinear64Mirrored(H3dCurveStepLinear64* curve, H3dKeyStepLinear64* key, f32 frameOffset, f32 frame)
+func 0067BA30 bool AnimKeyCache::setStepLinear64(H3dCurveStepLinear64* curve, H3dKeyStepLinear64* key, f32 frameOffset, f32 frame)
+func 006796F4 bool H3dCurveStepLinear64::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067CBE0 void H3dCurveStepLinear64::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A5F0 f32 H3dCurveStepLinear64::evaluateStep(f32 frame)
+func 0067AAB8 f32 H3dCurveStepLinear64::evaluateLinear(f32 frame)
+func 00678A34 bool AnimKeyCache::setUnifiedHermite32Mirrored(H3dCurveUnifiedHermite32* curve, H3dKeyUnifiedHermite32* key, f32 frameOffset, f32 frame)
+func 0067BB60 bool AnimKeyCache::setUnifiedHermite32(H3dCurveUnifiedHermite32* curve, H3dKeyUnifiedHermite32* key, f32 frameOffset, f32 frame)
+func 006798D0 bool H3dCurveUnifiedHermite32::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067CFE0 void H3dCurveUnifiedHermite32::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A69C f32 H3dCurveUnifiedHermite32::evaluateStep(f32 frame)
+func 0067ABB4 f32 H3dCurveUnifiedHermite32::evaluateLinear(f32 frame)
+func 0067B1D8 f32 H3dCurveUnifiedHermite32::evaluateHermite(f32 frame)
+func 00678C5C bool AnimKeyCache::setUnifiedHermite48Mirrored(H3dCurveUnifiedHermite48* curve, H3dKeyUnifiedHermite48* key, f32 frameOffset, f32 frame)
+func 0067BD88 bool AnimKeyCache::setUnifiedHermite48(H3dCurveUnifiedHermite48* curve, H3dKeyUnifiedHermite48* key, f32 frameOffset, f32 frame)
+func 00679AEC bool H3dCurveUnifiedHermite48::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067D700 void H3dCurveUnifiedHermite48::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A75C f32 H3dCurveUnifiedHermite48::evaluateStep(f32 frame)
+func 0067AD1C f32 H3dCurveUnifiedHermite48::evaluateLinear(f32 frame)
+func 0067B35C f32 H3dCurveUnifiedHermite48::evaluateHermite(f32 frame)
+func 0067D648 H3dKeyUnifiedHermite48* H3dCurveUnifiedHermite48::findKey(f32 frame)
+func 00678E40 bool AnimKeyCache::setUnifiedHermite96Mirrored(H3dCurveUnifiedHermite96* curve, H3dKeyUnifiedHermite96* key, f32 frameOffset, f32 frame)
+func 0067BF6C bool AnimKeyCache::setUnifiedHermite96(H3dCurveUnifiedHermite96* curve, H3dKeyUnifiedHermite96* key, f32 frameOffset, f32 frame)
+func 00679D10 bool H3dCurveUnifiedHermite96::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067DCE0 void H3dCurveUnifiedHermite96::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A784 f32 H3dCurveUnifiedHermite96::evaluateStep(f32 frame)
+func 0067AE04 f32 H3dCurveUnifiedHermite96::evaluateLinear(f32 frame)
+func 0067B458 f32 H3dCurveUnifiedHermite96::evaluateHermite(f32 frame)
+func 00678F84 bool AnimKeyCache::setHermite48Mirrored(H3dCurveHermite48* curve, H3dKeyHermite48* key, f32 frameOffset, f32 frame)
+func 0067C0A8 bool AnimKeyCache::setHermite48(H3dCurveHermite48* curve, H3dKeyHermite48* key, f32 frameOffset, f32 frame)
+func 00679EFC bool H3dCurveHermite48::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067E1FC void H3dCurveHermite48::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A838 f32 H3dCurveHermite48::evaluateStep(f32 frame)
+func 0067AF10 f32 H3dCurveHermite48::evaluateLinear(f32 frame)
+func 0067B558 f32 H3dCurveHermite48::evaluateHermite(f32 frame)
+func 0067E150 H3dKeyHermite48* H3dCurveHermite48::findKey(f32 frame)
+func 006791A4 bool AnimKeyCache::setHermite64Mirrored(H3dCurveHermite64* curve, H3dKeyHermite64* key, f32 frameOffset, f32 frame)
+func 0067C2C8 bool AnimKeyCache::setHermite64(H3dCurveHermite64* curve, H3dKeyHermite64* key, f32 frameOffset, f32 frame)
+func 0067A120 bool H3dCurveHermite64::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067E914 void H3dCurveHermite64::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A868 f32 H3dCurveHermite64::evaluateStep(f32 frame)
+func 0067B000 f32 H3dCurveHermite64::evaluateLinear(f32 frame)
+func 0067B678 f32 H3dCurveHermite64::evaluateHermite(f32 frame)
+func 0067E848 H3dKeyHermite64* H3dCurveHermite64::findKey(f32 frame)
+func 0067939C bool AnimKeyCache::setHermite128Mirrored(H3dCurveHermite128* curve, H3dKeyHermite128* key, f32 frameOffset, f32 frame)
+func 0067C4C0 bool AnimKeyCache::setHermite128(H3dCurveHermite128* curve, H3dKeyHermite128* key, f32 frameOffset, f32 frame)
+func 0067A334 bool H3dCurveHermite128::advanceCache(AnimKeyCache* cache, f32 frame)
+func 0067EF3C void H3dCurveHermite128::fillCache(AnimKeyCache* cache, f32 frame)
+func 0067A894 f32 H3dCurveHermite128::evaluateStep(f32 frame)
+func 0067B0DC f32 H3dCurveHermite128::evaluateLinear(f32 frame)
+func 0067B770 f32 H3dCurveHermite128::evaluateHermite(f32 frame)
+func 00680974 CollectMenu* createCollectMenu(sead::Heap* heap)
+func 006809D4 CollectTutorial* createCollectTutorial(sead::Heap* heap)
+func 00680A34 GetWindowBronze* createGetWindowBronze(sead::Heap* heap)
+func 00680AB0 GetWindowGold* createGetWindowGold(sead::Heap* heap)
+func 00680B2C GetWindowSilver* createGetWindowSilver(sead::Heap* heap)
+func 00680BA8 WarpChoices* createWarpChoices(sead::Heap* heap)
+func 00680C08 MessageWindowRBoard* createMessageWindowRBoard(sead::Heap* heap)
+func 00680C84 SelectWarpPoint* createSelectWarpPoint(sead::Heap* heap)
+func 00680CE4 KMapDark* createKMapDark(sead::Heap* heap)
+func 00680D44 MessageWindowStone* createMessageWindowStone(sead::Heap* heap)
+func 00680DC0 MessageWindowKenja* createMessageWindowKenja(sead::Heap* heap)
+func 00680E20 KMapLight* createKMapLight(sead::Heap* heap)
+func 00680E80 MessageWindowYousei* createMessageWindowYousei(sead::Heap* heap)
+func 00680EE0 MessageWindowObake* createMessageWindowObake(sead::Heap* heap)
+func 00680F98 MessageWindowHilda* createMessageWindowHilda(sead::Heap* heap)
+func 00681050 MessageWindowZelda* createMessageWindowZelda(sead::Heap* heap)
+func 00681104 ItemSlideTutorial* createItemSlideTutorial(sead::Heap* heap)
+func 00681164 MessageWindowNormal* createMessageWindowNormal(sead::Heap* heap)
+func 006811E8 MessageWindowShadowLink* createMessageWindowShadowLink(sead::Heap* heap)
+func 00681248 MessageWindowSystem* createMessageWindowSystem(sead::Heap* heap)
+func 006812A8 MessageWindowMedium* createMessageWindowMedium(sead::Heap* heap)
+func 00681308 MessageWindowNenwa* createMessageWindowNenwa(sead::Heap* heap)
+func 0068138C MainSystemItemTutorial* createMainSystemItemTutorial(sead::Heap* heap)
+func 006813EC ShopTutorial* createShopTutorial(sead::Heap* heap)
+func 0068144C MessageWindowBoard* createMessageWindowBoard(sead::Heap* heap)
+func 006814AC RentalShopTutorial* createRentalShopTutorial(sead::Heap* heap)
+func 0068150C StoryDemo* createStoryDemo(sead::Heap* heap)
+func 006826A8 s32 compareWarpButtons(WarpButton* button, WarpButton* otherButton)
+func 006874D4 sead::OffsetListHead::OffsetListHead()
+func 006874EC sead::OffsetListHead::OffsetListHead()
+func 00680970 nw::font::TagProcessorBase::~TagProcessorBase()
+func 00680700 nw::font::CharTagProcessor::~CharTagProcessor()
+var 00714BB0 void* sH3dCurveEvaluators[24]
+var 00714C10 void* sH3dCurveCacheFillers[8]
+var 00714C34 void* sH3dCurveCacheAdvancers[8]
+local 00678718 isInside=70,0.0.r0 pairStart=0,0.17.s2 pairEnd=0,0.20.s3 value=31,0.9.s1 nextRawValue=31,0.11.s6 nextValue=48,0.18.s4 value2=48,0.19.s1 invLength=48,0.29.s1
+local 006788F8 isInside=c,1.0.r0 pairStart=0,0.6.s2 pairEnd=0,0.7.s0 nextValue=20,0.1.s4 nextValue2=2c,0.1.s4 invLength=2c,0.14.s2
+local 00678A34 isInside=81,0.0.r0 pairStart=0,0.12.s2 pairEnd=0,0.16.s0 rawValue=20,0.6.s5 rawValue2=30,0.6.s1 nextValueHighSlopeLow=30,0.7.r1 nextValueLow=30,0.8.r2 value=30,0.15.s1 nextValueHighSlopeLow2=4b,0.8.r4 value2=4b,0.16.s1 nextRawValue=4b,0.17.s5 nextSlopeHigh=4b,0.19.r2 valueDiff=4b,0.37.s2 invLength=4b,0.38.s1 slope=4b,0.39.s4 nextSlope=4b,0.40.s5
+local 00678C5C isInside=70,0.0.r0 pairStart=0,0.16.s2 pairEnd=0,0.19.s0 rawValue=22,0.3.s5 rawValue2=2f,0.3.s1 nextRawValue=2f,0.4.r1 value=2f,0.9.s1 value2=44,0.12.s1 nextRawValue2=44,0.13.s5 nextRawSlope=44,0.15.r2 nextSlope=44,0.23.s6 valueDiff=44,0.25.s7 slope2=44,0.26.s5 invLength=44,0.35.s3
+local 00678E40 isInside=c,1.0.r0 pairStart=0,0.6.s2 pairEnd=0,0.7.s0 nextValue=20,0.1.s4 nextSlope=2c,0.1.s1 nextValue2=2c,0.3.s5 invLength=2c,0.17.s2
+local 00678F84 isInside=7f,0.0.r0 pairStart=0,0.12.s2 pairEnd=0,0.16.s0 rawValue=2f,0.6.s1 nextValueHigh=2f,0.7.r2 nextValueLow=2f,0.8.r1 value=2f,0.13.s1 nextInSlopeLow=48,0.13.r12 nextInSlopeHigh=48,0.19.r3 value2=48,0.20.s1 nextRawValue=48,0.21.s5 nextSlope=48,0.35.s6 valueDiff=48,0.36.s7 slope=48,0.37.s4 invLength=48,0.43.s3
+local 006791A4 isInside=76,0.0.r0 pairStart=0,0.17.s2 pairEnd=0,0.20.s0 nextFrameAndValue=31,0.3.r1 rawValue=31,0.5.s1 value=31,0.11.s1 value2=48,0.13.s1 nextRawValue=48,0.14.s5 nextRawSlope=48,0.16.r2 valueDiff=48,0.29.s1 slope=48,0.30.s4 nextSlope=48,0.31.s5 invLength=48,0.9.s8 invLength=48,0.34.s2
+local 0067939C isInside=c,1.0.r0 pairStart=0,0.6.s2 pairEnd=0,0.7.s0 nextValue=20,0.1.s4 nextSlope=2c,0.1.s1 nextValue2=2c,0.3.s5 invLength=2c,0.17.s2
+local 006794E0 lastFrame=1e,0.17.s1
+local 006796F4 lastKey=1f,0.5.r1 lastFrame=1f,0.10.s0
+local 006798D0 lastKey=1e,0.5.r1 rawValue=1e,0.16.s4 lastFrame=1e,0.19.s1
+local 00679AEC lastKeyOffset=1f,0.5.r2 rawValue=1f,0.13.s4 lastFrame=1f,0.18.s1
+local 00679D10 lastKey=20,0.7.r1 lastFrame=20,0.11.s0
+local 00679EFC lastKey=1f,0.6.r1 rawValue=1f,0.16.s4 lastFrame=1f,0.19.s1
+local 0067A120 lastFrame=1e,0.17.s1
+local 0067A334 lastKey=1f,0.5.r1 lastFrame=1f,0.10.s0
+local 0067A510 previousFrame=23,0.0.r3 nextFrame=29,0.0.r3 firstKey=0,0.3.r3 rawFrame=0,0.8.r2 key=0,0.1.r1
+local 0067A5F0 firstKey=0,0.1.r2 key=0,0.0.r1
+local 0067A69C previousFrame=1d,0.0.r3 nextFrame=21,0.0.r3 firstKey=0,0.3.r3 rawFrame=0,0.6.r2 key=0,0.1.r1
+local 0067A75C key=0,0.1.r0
+local 0067A784 firstKey=0,0.1.r2 guess=10,0.8.r0 key=0,0.0.r1
+local 0067A838 key=0,0.1.r0
+local 0067A868 key=0,0.1.r0
+local 0067A894 firstKey=0,0.1.r2 key=0,0.0.r1
+local 0067A940 previousFrame=25,0.0.r12 nextFrame=2b,0.0.r12 firstKey=0,0.7.r12 lastKey=0,0.8.r3 rawFrame=0,0.12.r2 keyFrame=31,0.5.s2 nextFrameAndValue=43,0.0.r1 ratio=43,0.10.s3 key=0,0.1.r1
+local 0067AAB8 firstKey=0,0.3.r3 lastKey=0,0.6.r2 ratio=33,0.6.s1 key=0,0.0.r1
+local 0067ABB4 previousFrame=1f,0.0.r12 nextFrame=23,0.0.r12 firstKey=0,0.7.r12 lastKey=0,0.8.r3 rawFrame=0,0.10.r2 keyFrame=27,0.3.s1 ratio=3a,0.11.s3 key=0,0.1.r1
+local 0067AD1C key=0,0.2.r0 lastKey=0,0.10.r1 keyFrame=0,0.15.s2 ratio=1e,0.10.s3
+local 0067AE04 firstKey=0,0.3.r3 lastKey=0,0.8.r2 guess=12,0.8.r0 ratio=36,0.6.s1 key=0,0.0.r1
+local 0067AF10 key=0,0.2.r0 lastKey=0,0.10.r1 keyFrame=1e,0.16.s4 ratio=1e,0.11.s3 keyFrame=0,0.13.s2
+local 0067B000 key=0,0.2.r0 lastKey=0,0.8.r2 keyFrame=1c,0.14.s4 nextFrameAndValue=1c,0.0.r0 ratio=1c,0.11.s3 keyFrame=0,0.13.s2
+local 0067B0DC firstKey=0,0.3.r3 lastKey=0,0.6.r2 ratio=33,0.6.s1 key=0,0.0.r1
+local 0067B1D8 previousFrame=1f,0.0.r12 nextFrame=23,0.0.r12 firstKey=0,0.5.r12 lastKey=0,0.8.r3 rawFrame=0,0.10.r2 keyFrame=27,0.3.s1 nextValueHighSlopeLow=39,0.17.r0 key=0,0.2.r1
+local 0067B35C key=0,0.2.r0 lastKey=0,0.10.r1 keyFrame=1e,0.12.s5 keyFrame=0,0.15.s2
+local 0067B458 firstKey=a,1.0.r1 lastKey=0,0.7.r3 guess=12,0.8.r0 key=0,0.0.r2
+local 0067B558 key=0,0.2.r0 lastKey=0,0.9.r1 keyFrame=1e,0.5.s4 keyFrame=0,0.13.s2
+local 0067B678 key=0,0.2.r0 lastKey=0,0.9.r1 keyFrame=1d,0.3.s4 nextFrameAndValue=1d,0.0.r2 keyFrame=0,0.14.s2
+local 0067B770 firstKey=0,0.3.r3 lastKey=0,0.6.r2 key=0,0.0.r1
+local 0067B868 isInside=6b,0.0.r0 pairStart=0,0.17.s3 pairEnd=0,0.20.s4 cube=19,0.2.s0 value=31,0.10.s1 nextRawValue=31,0.12.s6 value2=47,0.13.s5 nextRawValue2=47,0.15.s6 valueDiff=47,0.9.s8 invLength=47,0.8.s9 square=47,0.34.s1 valueDiff=47,0.23.s3 invLength=47,0.25.s1
+local 0067BA30 isInside=c,1.0.r0 pairStart=0,0.6.s2 pairEnd=0,0.7.s3 cube=e,0.2.s0 nextValue=1f,0.1.s4 nextValue2=2b,0.2.s5 invLength=2b,0.7.s6 square=2b,0.5.s7 invLength=2b,0.13.s2 square=2b,0.23.s1
+local 0067BB60 isInside=81,0.0.r0 pairStart=0,0.12.s2 pairEnd=0,0.16.s0 rawValue=20,0.6.s5 rawValue2=30,0.6.s1 nextValueHighSlopeLow=30,0.7.r1 nextValueLow=30,0.8.r2 value=30,0.15.s1 nextValueHighSlopeLow2=4b,0.8.r4 value2=4b,0.16.s1 nextRawValue=4b,0.17.s5 nextSlopeHigh=4b,0.19.r2 valueDiff=4b,0.37.s2 invLength=4b,0.38.s1 slope=4b,0.39.s4 nextSlope=4b,0.40.s5
+local 0067BD88 isInside=70,0.0.r0 pairStart=0,0.16.s2 pairEnd=0,0.19.s3 rawValue=2f,0.3.s0 nextRawValue=2f,0.4.r1 value=2f,0.11.s0 value2=44,0.12.s0 nextRawSlope=44,0.16.s6 nextRawValue2=44,0.17.s5 slope2=44,0.24.s6 nextSlope=44,0.25.s4 valueDiff=44,0.30.s8 invLength=44,0.32.s1 valueDiff=44,0.27.s7
+local 0067BF6C isInside=c,1.0.r0 pairStart=0,0.6.s2 pairEnd=0,0.7.s0 nextValue=20,0.1.s4 nextValue2=2c,0.2.s5 nextSlope=2c,0.3.s3 invLength=2c,0.17.s6 invLength=2c,0.15.s2
+local 0067C0A8 isInside=7f,0.0.r0 pairStart=0,0.12.s2 pairEnd=0,0.16.s0 rawValue=2f,0.6.s1 nextValueHigh=2f,0.7.r2 nextValueLow=2f,0.8.r1 value=2f,0.13.s1 nextInSlopeLow=48,0.13.r12 nextInSlopeHigh=48,0.19.r3 value2=48,0.20.s1 nextRawValue=48,0.21.s5 nextSlope=48,0.35.s6 valueDiff=48,0.36.s7 slope=48,0.37.s4 invLength=48,0.43.s3
+local 0067C2C8 isInside=76,0.0.r0 pairStart=0,0.17.s2 pairEnd=0,0.20.s0 nextFrameAndValue=31,0.3.r1 rawValue=31,0.5.s1 value=31,0.11.s1 value2=48,0.13.s1 nextRawValue=48,0.14.s5 nextRawSlope=48,0.16.r2 valueDiff=48,0.29.s2 invLength=48,0.30.s1 slope=48,0.36.s7 nextSlope=48,0.32.s5 slope=48,0.31.s4
+local 0067C4C0 isInside=c,1.0.r0 pairStart=0,0.6.s2 pairEnd=0,0.7.s0 nextValue=20,0.1.s4 nextValue2=2c,0.2.s5 nextSlope=2c,0.3.s3 invLength=2c,0.17.s6 invLength=2c,0.15.s2
+local 0067C5FC previousFrame=8e,0.0.r2 nextFrame=95,0.0.r2 previousFrame2=108,0.0.r2 nextFrame2=10e,0.0.r2 localFrame=0,0.3.s17 loopOffset=6a,0.2.s2 isMirrored=0,0.12.r7 lastKey=0,0.13.r2 rawFrame=0,0.16.r1 repeat=1d,1.0.r6 rawValue=2d,0.4.s2 lastFrame=40,0.12.s1 loop=21,0.5.r0 keyFrame=83,0.7.r2 nextKey=114,0.2.r1 nextKeyFrame=114,0.13.s0 keyFrame2=114,0.14.s2 pairEnd=114,0.21.s0 frameAndValue2=152,0.0.r0 rawValue2=161,0.4.s3 nextFrameAndValue=161,0.5.r0 value=161,0.11.s3 rawValue3=12f,0.4.s3 nextFrameAndValue2=12f,0.5.r0 length=12f,0.8.s0 invLength=12f,0.13.s2 value2=12f,0.14.s3 valueDiff=12f,0.21.s1 nextKey2=9a,0.3.r1 keyFrame3=9a,0.6.s0 nextFrameAndValue3=9a,0.7.r2 pairStart=9a,0.20.s0 pairEnd2=9a,0.21.s1 frameAndValue3=e1,0.0.r0 value3=ef,0.10.s2 nextRawValue=ef,0.12.s5 value4=b5,0.10.s8 nextRawValue2=b5,0.12.s9 valueDiff2=b5,0.20.s1 invLength2=b5,0.22.s2 loopOffset=0,0.10.s16
+local 0067CBE0 pairEnd=82,0.10.s0 nextKey=82,0.3.r1 pairStart=92,0.9.s9 nextFrame=ab,0.0.r0 localFrame=0,0.3.s16 loopOffset=82,0.0.s2 lastKey=0,0.10.r0 isMirrored=0,0.11.r7 repeat=19,1.0.r6 lastFrame=36,0.3.s0 loop=1d,0.5.r0 keyFrame=6c,0.4.s1 keyFrame2=d8,0.4.s2 nextKeyFrame=d8,0.5.s7 value3=e8,0.0.s7 nextValue=e8,0.1.s2 invLength=e8,0.9.s1 keyFrame3=82,0.4.s2 nextKeyFrame2=82,0.5.s7 value4=92,0.0.s7 nextValue2=92,0.1.s8 invLength2=92,0.10.s4 value5=b4,0.0.s2 nextValue3=b4,0.1.s3 pairStart=82,0.9.s1 loopOffset=0,0.7.s0
+local 0067CFE0 previousFrame=8d,0.0.r2 nextFrame=92,0.0.r2 previousFrame2=119,0.0.r2 nextFrame2=11d,0.0.r2 localFrame=0,0.3.s16 lastKey=0,0.12.r0 isMirrored=0,0.13.r7 rawFrame=0,0.15.r1 loopOffset=6b,0.2.s2 repeat=1a,1.0.r6 rawValue=2a,0.6.s2 rawValue2=40,0.10.s3 lastFrame=40,0.13.s0 loop=1e,0.5.r0 keyFrame=84,0.1.r2 nextKey=121,0.3.r1 keyFrame2=121,0.4.s1 nextKeyFrame=121,0.5.r2 pairStart=121,0.16.s1 pairEnd=121,0.17.s0 rawValue3=16c,0.6.s4 rawValue4=17d,0.6.s2 nextValueHighSlopeLow=17d,0.7.r0 nextValueLow=17d,0.8.r1 value=17d,0.15.s2 valueHighSlopeLow=138,0.0.r2 nextValueHighSlopeLow2=138,0.7.r3 nextSlopeHigh=138,0.11.r1 rawValue5=138,0.12.s9 nextRawValue=138,0.14.r12 rawSlope=138,0.16.r0 value2=138,0.22.s3 invLength=138,0.29.s1 valueDiff=138,0.34.s2 slope=138,0.35.s4 nextSlope=138,0.36.s9 keyFrame3=95,0.3.s1 nextKeyFrame2=95,0.4.r2 nextKey2=95,0.5.r1 pairStart2=95,0.16.s1 pairEnd2=95,0.17.s2 nextValue=f9,0.18.s3 value3=f9,0.19.s0 valueHighSlopeLow2=ac,0.0.r2 nextValueHighSlopeLow3=ac,0.7.r3 rawSlope2=ac,0.16.r0 value4=ac,0.21.s4 nextRawSlope=ac,0.23.s10 nextRawValue2=ac,0.24.s9 invLength2=ac,0.33.s2 valueDiff2=ac,0.35.s0 slope2=ac,0.36.s9 nextSlope2=ac,0.37.s3 loopOffset=0,0.16.s0
+local 0067D648 foundKey=13,1.0.r0 previousFrame=22,0.0.r2 nextFrame=27,0.0.r2 rawFrame=0,0.7.r1 lastKey=b,0.4.r3 guess=15,0.7.r0
+local 0067D700 previousFrame=8e,0.0.r2 nextFrame=93,0.0.r2 previousFrame2=109,0.0.r2 nextFrame2=10d,0.0.r2 isMirrored=0,0.2.r7 localFrame=0,0.3.s17 loopOffset=0,0.15.s2 lastKey=0,0.17.r0 zero=0,0.18.r3 rawFrame=0,0.21.r1 repeat=1e,1.0.r6 rawValue=2e,0.3.s2 rawValue2=41,0.7.s3 lastFrame=41,0.11.s1 loop=22,0.5.r0 guess=79,0.9.r0 keyFrame=85,0.1.r2 nextKey=111,0.0.r1 nextKeyFrame=111,0.11.s0 keyFrame2=111,0.12.s3 pairEnd=111,0.19.s0 rawValue3=154,0.3.s4 rawValue4=162,0.3.s1 nextRawValue=162,0.4.r0 value=162,0.11.s1 rawValue5=12a,0.3.s2 nextRawValue2=12a,0.4.r2 rawSlope=12a,0.5.r0 nextRawSlope=12a,0.6.r1 value2=12a,0.13.s2 nextSlope=12a,0.20.s10 valueDiff=12a,0.22.s11 slope=12a,0.23.s9 length=12a,0.24.s4 invLength=12a,0.30.s1 keyFrame3=96,0.3.s0 nextKeyFrame2=96,0.4.r2 nextKey2=96,0.5.r1 pairStart=96,0.18.s0 pairEnd2=96,0.19.s2 rawValue6=e3,0.3.s4 rawValue7=f1,0.3.s1 nextRawValue3=f1,0.4.r0 value3=f1,0.9.s1 rawValue8=af,0.3.s1 nextRawValue4=af,0.4.r2 rawSlope2=af,0.5.r0 nextRawSlope2=af,0.6.r1 value4=af,0.13.s1 nextSlope2=af,0.20.s10 valueDiff2=af,0.22.s11 slope2=af,0.23.s9 invLength2=af,0.31.s3 loopOffset=0,0.10.s1
+local 0067DCE0 localFrame=0,0.3.s16 isMirrored=0,0.4.r7 loopOffset=84,0.2.s2 lastKey=0,0.12.r0 repeat=1a,1.0.r6 lastFrame=37,0.3.s0 loop=1e,0.5.r0 guess=61,0.10.r0 keyFrame=6e,0.4.s0 nextKey=dc,0.3.r1 keyFrame2=dc,0.4.s1 nextKeyFrame=dc,0.5.s0 pairStart=dc,0.9.s1 pairEnd=ec,0.10.s10 value3=106,0.0.r0 value4=10f,0.0.s2 nextValue=10f,0.1.s3 value5=ec,0.0.s8 slope=ec,0.1.s2 nextValue2=ec,0.2.s9 nextSlope=ec,0.3.s7 invLength=ec,0.11.s4 nextKey2=84,0.3.r1 keyFrame3=84,0.4.s1 nextKeyFrame2=84,0.5.s2 pairStart2=84,0.9.s0 pairEnd2=84,0.10.s1 value6=b0,0.0.r0 value7=b9,0.0.s2 nextValue3=b9,0.1.s3 nextSlope2=94,0.1.s7 value8=94,0.2.s8 nextValue4=94,0.3.s9 slope2=94,0.5.s2 invLength2=94,0.12.s1 loopOffset=0,0.8.s17 pairEnd=dc,0.10.s0
+local 0067E150 foundKey=11,1.0.r0 previousFrame=20,0.0.r2 nextFrame=25,0.0.r2 rawFrame=0,0.5.r1 lastKey=9,0.4.r3 guess=13,0.7.r0
+local 0067E1FC previousFrame=8d,0.0.r2 nextFrame=92,0.0.r2 previousFrame2=115,0.0.r2 nextFrame2=119,0.0.r2 localFrame=0,0.3.s17 isMirrored=0,0.4.r7 loopOffset=6a,0.2.s2 lastKey=0,0.16.r0 rawFrame=0,0.18.r1 repeat=1b,1.0.r6 rawValue=2b,0.5.s2 rawValue2=40,0.9.s3 lastFrame=40,0.12.s1 loop=1f,0.5.r0 guess=78,0.9.r0 keyFrame=84,0.1.r2 nextKey=11d,0.3.r1 keyFrame2=11d,0.4.s1 nextKeyFrame=11d,0.5.r2 pairStart=11d,0.16.s1 pairEnd=11d,0.17.s2 value=179,0.11.s3 nextInSlopeLow=134,0.12.r3 value2=134,0.13.s5 nextRawValue=134,0.18.s4 rawSlope=134,0.20.r0 nextInSlopeHigh=134,0.21.r2 valueDiff=134,0.31.s11 nextSlope=134,0.32.s10 slope=134,0.33.s3 invLength=134,0.40.s0 nextKey2=95,0.2.r1 nextKeyFrame2=95,0.7.s3 keyFrame3=95,0.8.s2 pairStart2=95,0.16.s2 pairEnd2=95,0.17.s0 valueLow=e9,0.0.r1 valueHigh=e9,0.1.r0 rawValue3=f9,0.5.s3 nextValueLow=f9,0.6.r0 nextValueHigh=f9,0.7.r1 value3=f9,0.13.s3 nextInSlopeHighOutSlopeLow=ac,0.9.r12 nextInSlopeLow2=ac,0.12.r3 value4=ac,0.13.s10 nextRawValue2=ac,0.14.s3 outSlopeHigh=ac,0.15.r2 inSlopeHighOutSlopeLow=ac,0.16.r0 valueDiff2=ac,0.32.s11 nextSlope2=ac,0.33.s4 slope2=ac,0.34.s1 invLength2=ac,0.42.s5 loopOffset=0,0.10.s16
+local 0067E848 foundKey=14,1.0.r0 previousFrame=24,0.0.r2 nextFrame=2b,0.0.r2 rawFrame=0,0.7.r1 lastKey=b,0.3.r3
+local 0067E914 previousFrame=8e,0.0.r2 nextFrame=95,0.0.r2 previousFrame2=10f,0.0.r2 nextFrame2=115,0.0.r2 localFrame=0,0.3.s17 loopOffset=6a,0.2.s2 isMirrored=0,0.12.r7 lastKey=0,0.13.r2 rawFrame=0,0.16.r1 repeat=1d,1.0.r6 rawValue=2d,0.4.s2 lastFrame=40,0.12.s0 loop=21,0.5.r0 keyFrame=83,0.7.r2 nextKey=11b,0.3.r1 keyFrame2=11b,0.6.s1 nextFrameAndValue=11b,0.7.r2 pairStart=11b,0.20.s1 pairEnd=11b,0.21.s0 frameAndValue2=162,0.0.r0 rawValue2=171,0.4.s2 nextFrameAndValue2=171,0.5.r0 value=171,0.11.s2 rawSlope=136,0.3.r0 rawValue3=136,0.5.s3 nextFrameAndValue3=136,0.6.r2 nextRawSlope=136,0.7.r1 value2=136,0.16.s3 valueDiff=136,0.25.s1 invLength=136,0.26.s3 slope=136,0.27.s2 nextSlope=136,0.28.s9 nextKey2=9a,0.3.r1 keyFrame3=9a,0.6.s0 nextFrameAndValue4=9a,0.7.r2 pairStart2=9a,0.20.s0 pairEnd2=9a,0.21.s1 frameAndValue3=e8,0.0.r0 value3=f6,0.10.s2 nextRawValue=f6,0.12.s5 rawSlope2=b5,0.3.r0 nextRawSlope2=b5,0.12.s10 value4=b5,0.13.s2 nextRawValue2=b5,0.16.s9 invLength2=b5,0.25.s1 valueDiff2=b5,0.27.s2 slope2=b5,0.28.s4 nextSlope2=b5,0.29.s9 loopOffset=0,0.10.s16
+local 0067EF3C localFrame=0,0.3.s16 loopOffset=0,0.7.s17 lastKey=0,0.10.r0 isMirrored=0,0.11.r7 repeat=19,1.0.r6 lastFrame=36,0.3.s0 loop=1d,0.5.r0 keyFrame=6c,0.4.s0 nextKey=db,0.3.r1 keyFrame2=db,0.4.s1 nextKeyFrame=db,0.5.s2 pairStart=db,0.9.s0 pairEnd=eb,0.11.s10 value3=105,0.0.r0 value4=10e,0.0.s2 nextValue=10e,0.1.s3 value5=eb,0.0.s8 slope=eb,0.1.s2 nextValue2=eb,0.2.s9 nextSlope=eb,0.3.s7 invLength=eb,0.12.s4 foundKey=82,0.0.r1 keyFrame3=82,0.1.s1 nextKey2=82,0.2.r0 nextKeyFrame2=82,0.4.s2 pairStart2=82,0.10.s1 pairEnd2=82,0.11.s0 value6=af,0.0.r0 value7=b8,0.0.s2 nextValue3=b8,0.1.s3 slope2=93,0.0.s2 nextSlope2=93,0.1.s7 value8=93,0.2.s8 nextValue4=93,0.3.s9 invLength2=93,0.11.s1 pairEnd=db,0.10.s1
+local 00680974 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 006809D4 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00680A34 previousHeap=4,1.0.r4 memory=10,0.3.r0 window=16,0.1.r5 restoredHeap=16,0.2.r1
+local 00680AB0 previousHeap=4,1.0.r4 memory=10,0.3.r0 window=16,0.1.r5 restoredHeap=16,0.2.r1
+local 00680B2C previousHeap=4,1.0.r4 memory=10,0.3.r0 window=16,0.1.r5 restoredHeap=16,0.2.r1
+local 00680BA8 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00680C08 previousHeap=4,1.0.r4 memory=10,0.3.r0 window=16,0.1.r5 restoredHeap=16,0.2.r1
+local 00680C84 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00680CE4 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00680D44 previousHeap=4,1.0.r4 memory=10,0.3.r0 window=16,0.1.r5 restoredHeap=16,0.2.r1
+local 00680DC0 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00680E20 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00680E80 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00680EE0 previousHeap=5,1.0.r5 memory=a,0.3.r0 window=f,1.0.r4 restoredHeap=1f,0.1.r1
+local 00680F98 previousHeap=5,1.0.r5 memory=a,0.3.r0 window=f,1.0.r4 restoredHeap=1f,0.1.r1
+local 00681050 previousHeap=5,1.0.r5 memory=a,0.3.r0 window=f,1.0.r4 restoredHeap=1f,0.1.r1
+local 00681104 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00681164 previousHeap=4,1.0.r5 memory=9,0.3.r0 window=e,1.0.r4 restoredHeap=19,0.1.r1
+local 006811E8 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00681248 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 006812A8 previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 00681308 previousHeap=4,1.0.r5 memory=9,0.3.r0 window=e,1.0.r4 restoredHeap=19,0.1.r1
+local 0068138C previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 006813EC previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 0068144C previousHeap=4,1.0.r4 memory=e,1.3.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 006814AC previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 0068150C previousHeap=4,1.0.r4 memory=f,1.2.r0 window=10,0.1.r5 restoredHeap=10,0.2.r1
+local 006824D4 target=15,0.1.r0 targetZ=15,0.5.r1 normalX=1c,0.0.r2 normalY=1c,0.1.r3 axis=b34 topOffset=b40 topOffset2=b54 top=b1040 bottomOffset=b2040 bottomOffset2=b70 bottom=b3040 topX=48,0.21.s16 topY=48,0.21.s17 topZ=48,0.21.s18 bottomX=48,0.32.s0 bottomY=48,0.32.s1 bottomZ=48,0.32.s2
+local 006826A8 buttonX=0,0.3.G2 otherX=0,0.3.G3
+local 006826CC pinY=0,0.3.G2 otherY=0,0.3.G3 pinX=b,0.3.G2 otherX=b,0.3.G3
+local 00682718 ownKind=0,0.2.F0 otherKind=0,0.2.F1 result=0,0.0.r0
+local 0067F490 pane=f,0.1.r4 nextPane=1e,0.1.r0 listEnd=23,0.2.r1 nextLink=28,0.0.r0 parentListEnd=2f,0.2.r1 parentNextLink=34,0.0.r0
+local 0067F858 flags=0,0.1.r4 track=e,0.1.r0 object=12,0.0.r0
+local 0067F8D4 oldFrames=0,0.1.r3 value=0,0.2.s1
+local 00680708 operation=5,1.0.r0 tabLength=1a,0.4.s0
+local 006807B0 operation=2d,0.1.r0 newLineLeft=22,1.0.r0 newLineTop=2a,1.0.r0 newLineBottom=a,0.18.s0 tabLength=3e,0.4.s0 bottom=4c,0.7.s2 newLeft=5a,1.0.r0 newTop=64,1.0.r0

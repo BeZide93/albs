@@ -1,0 +1,439 @@
+class S_003F7CC4_ nw::eft::ResHeader
+class S_003F41C8 nw::eft::ShaderProgram
+class S_003F41C8_ nw::eft::ResShaderProgram
+class C_006EFE5C nw::eft::Config
+same S_003F6FF4 C_006EFE5C
+class S_003F8660 nw::eft::CommandBuffer
+class S_003F3854 nw::eft::ParticleBuffers
+class S_003F3854_8 nw::eft::ParticleQuads
+class C_006F0508 nw::snd::internal::ArchiveFileStream
+class S_003E655C nw::ut::FilePosition
+class C_006F0968 nw::snd::SoundHeap
+class S_003E67D8 nw::ut::FrameHeap
+class S_0041D858 nw::snd::internal::FrameHeap
+class S_0041DAA0 nw::snd::internal::FrameHeapBlock
+class S_003F7CC4__ nw::eft::ResourceVramConfig
+same S_003E7050 nw::eft::EmitterSet
+same S_C_006EFE74_14 nw::eft::EmitterSet
+same S_003F35A8 nw::eft::EmitterCommands
+same S_003F7CC4 nw::eft::Heap
+same S_003F6F80_ nw::eft::Heap
+same S_003F6F84 nw::eft::Heap
+same S_003F6F80 nw::eft::ShaderProgram
+same S_00716270 nw::eft::ParticleBuffers
+same S_003F3668 nw::eft::ParticleBuffers
+same S_003F3854_C nw::eft::ParticleQuads
+same S_003E676C nw::ut::FrameHeap
+same S_003E68D8 nw::ut::internal::LinkListImpl
+same S_0041D87C nw::snd::internal::FrameHeap
+same S_003E6A90 nw::font::CommandBuffer
+enum Effect/EmitterVolumeType s32 { cEmitterVolumeType_Point = 0, cEmitterVolumeType_Circle = 1, cEmitterVolumeType_CircleSameDivide = 2, cEmitterVolumeType_FillCircle = 3, cEmitterVolumeType_Sphere = 4, cEmitterVolumeType_SphereSameDivide = 5, cEmitterVolumeType_SphereSameDivide64 = 6, cEmitterVolumeType_FillSphere = 7, cEmitterVolumeType_Cylinder = 8, cEmitterVolumeType_FillCylinder = 9, cEmitterVolumeType_Box = 10, cEmitterVolumeType_FillBox = 11, cEmitterVolumeType_Line = 12, cEmitterVolumeType_LineSameDivide = 13, cEmitterVolumeType_Rectangle = 14 }
+struct nw::eft::TextureImage 7C
+struct nw::eft::PrimitiveBuffer 14
+struct nw::eft::Primitive 810
+struct nw::eft::ResEmitterSetData 1C
+struct nw::ut::FrameHeapState 10
+struct nw::snd::internal::FrameHeapSection 18
+size nw::eft::ResHeader 48
+size nw::eft::ParticleQuads 2B0
+size nw::eft::EmitterSet 288
+size nw::eft::EmitterInstance 2B0
+size nw::eft::Resource 3C
+size nw::eft::EmitterCommands 60
+size nw::eft::ParticleBuffers 1118
+size nw::ut::FrameHeap 34
+size nw::snd::internal::FrameHeap 10
+size nw::ut::FilePosition 8
+size nw::snd::internal::ArchiveFileStream 54
+size C_006EFE74 4F8
+size nw::eft::ResourceVramConfig 8
+file C_006EFE74 Library/EffectLibrarySystem
+file F_003E728C Library/ParticleEmission
+file C_006EFDAC Library/EmitterCalc
+file F_003E9B28 Library/ParticleEmissionBox
+file F_003EB748 Library/ParticleEmissionCylinder
+file F_003EC2CC Library/ParticleEmissionSameDivide
+file F_003E6DD4 Library/EmitterSetMatrix
+file F_003E7050 Library/EmitterSetConstruct
+file C_006F0508 Library/SoundArchiveFileStream
+file F_003E6760 Library/Color4u8
+file C_006F6960 Library/AudioDataHeap
+file F_003E6868 Library/HeapFill
+file F_003E696C Library/LinkListErase
+file C_006F0968 Library/SoundHeap
+note nw::snd::internal::ArchiveFileStream One sound's piece of the sound archive's file, or of a file of its own, read as a stream.
+note nw::snd::SoundHeap The heap sound data is loaded into. What it holds can be thrown away in sections, and whoever used it is told.
+note nw::ut::FrameHeap A heap that hands out memory from both ends and frees it all at once, or back to a saved state.
+note nw::eft::ResourceVramConfig Where a resource's textures and models go, in place of what the system was set up with: 1 and 2 are the two banks of VRAM.
+note nw::eft::EmitterCalc Moves an emitter and its particles on by a frame, and writes the commands that draw them.
+note nw::eft::ParticleBuffers The corners and the drawing order all particles share, and the commands that draw several at once.
+note nw::eft::Primitive A model particles are drawn as instead of a flat picture.
+note nw::eft::Resource A loaded effect file: its emitter sets, textures, shader programs and models.
+note nw::eft::EmitterCommands The register commands of one emitter that stay the same from frame to frame.
+note nw::eft::Config What the effect system is set up with: how many of each thing it can hold, and where its memory comes from.
+note 003E728C Gives a new particle everything its emitter's data asks for: place, speed, life, size, turn, color and picture.
+note 003E8730 The shorter form for simple particles: no random place, no spread of the direction, no stripe and one texture without patterns.
+note 00716338 The directions of 2, 3, 4, 6, 8, 12, 20 and 32 points spread evenly over a sphere.
+note 00716358 The directions of 2 to 64 points spread over a sphere.
+note 003F3854 Makes the corners of eight quads and the drawing orders, and writes ahead the commands that draw them.
+note 003F8674 Makes what an effect file needs to be used: shader programs, models, textures in VRAM, and the list of emitter sets.
+field nw::eft::EmitterData 4 u32 mFlags
+field nw::eft::EmitterData 38 s32 mNameOffset
+field nw::eft::EmitterData 3C const char* mName
+field nw::eft::EmitterData 40 nw::eft::TextureImage mTextures[2]
+field nw::eft::EmitterData 13C s32 mAnimsOffset
+field nw::eft::EmitterData 14C s32 mPrimitiveIndex
+field nw::eft::EmitterData 180 bool mDrawsParent
+field nw::eft::EmitterData 181 bool mEmitsByDistance
+field nw::eft::EmitterData 182 bool mHasVolumeLatitude
+field nw::eft::EmitterData 188 s32 mUpdateFlags
+field nw::eft::EmitterData 250 s32 mVolumeType
+field nw::eft::EmitterData 268 f32 mVolumeAngleRandom
+field nw::eft::EmitterData 270 f32 mVolumeLatitude
+field nw::eft::EmitterData 274 sead::Vector3f mVolumeLatitudeDirection
+field nw::eft::EmitterData 284 sead::Vector3f mVolumeScale
+field nw::eft::EmitterData 290 sead::Vector3f mColor
+field nw::eft::EmitterData 2A0 sead::Vector3f mSubColor
+field nw::eft::EmitterData 2B0 f32 mAlpha
+field nw::eft::EmitterData 2C4 f32 mEmissionRate
+field nw::eft::EmitterData 2D8 f32 mOutwardSpeed
+field nw::eft::EmitterData 2DC f32 mDirectionSpeed
+field nw::eft::EmitterData 2E4 sead::Vector3f mDirection
+field nw::eft::EmitterData 304 sead::Vector3f mGravity
+field nw::eft::EmitterData 310 f32 mHorizontalSpeed
+field nw::eft::EmitterData 31C s32 mParticleLife
+field nw::eft::EmitterData 324 s32 mMeshType
+field nw::eft::EmitterData 328 s32 mBillboardType
+field nw::eft::EmitterData 32C sead::Vector2f mRotationCenter
+field nw::eft::EmitterData 4C0 f32 mAlphaStartChange
+field nw::eft::EmitterData 4C4 f32 mAlphaEndChange
+field nw::eft::EmitterData 4C8 s32 mAlphaStartPercent
+field nw::eft::EmitterData 4CC s32 mAlphaEndPercent
+field nw::eft::EmitterData 4D8 s32 mScaleStartPercent
+field nw::eft::EmitterData 4DC s32 mScaleEndPercent
+field nw::eft::EmitterData 4F4 sead::Vector2f mScaleStartChange
+field nw::eft::EmitterData 4FC sead::Vector2f mScaleEndChange
+field nw::eft::EmitterData 508 sead::Vector3f mParticleRotation
+field nw::eft::EmitterData 520 sead::Vector3f mAngularVelocity
+field nw::eft::EmitterData 544 s32 mShaderIndex
+field nw::eft::EmitterData 548 u32 mChildFlags
+field nw::eft::EmitterData 564 s32 mChildStartPercent
+field nw::eft::EmitterData 56C s32 mChildInterval
+field nw::eft::EmitterData 594 s32 mChildPrimitiveIndex
+field nw::eft::EmitterData 5A0 s32 mChildMeshType
+field nw::eft::EmitterData 5B0 nw::eft::TextureImage mChildTexture
+field nw::eft::EmitterData 738 s32 mChildShaderIndex
+field nw::eft::TextureImage 0 u16 mWidth
+field nw::eft::TextureImage 2 u16 mHeight
+field nw::eft::TextureImage 60 s32 mFormat
+field nw::eft::TextureImage 64 s32 mOriginalOffset
+field nw::eft::TextureImage 68 s32 mOriginalSize
+field nw::eft::TextureImage 70 s32 mNativeSize
+field nw::eft::TextureImage 74 s32 mNativeOffset
+field nw::eft::TextureImage 78 void* mImage
+field nw::eft::EmitterSet 0 nw::eft::System* mSystem
+field nw::eft::EmitterSet 1FC sead::Vector3f mMatrixScale
+field nw::eft::EmitterSet 220 sead::Vector3f mVolumeScale
+field nw::eft::EmitterSet 238 f32 mAlpha
+field nw::eft::EmitterSet 23C f32 mOutwardSpeedRatio
+field nw::eft::EmitterSet 240 f32 mDirectionSpeedRatio
+field nw::eft::EmitterSet 248 sead::Vector3f mAddedVelocity
+field nw::eft::EmitterSet 254 sead::Vector3f mDirection
+field nw::eft::EmitterSet 260 s32 mStartFrame
+field nw::eft::EmitterSet 264 sead::Vector3f mParticleRotation
+field nw::eft::EmitterSet 270 s32 mEmissionPointNum
+field nw::eft::EmitterSet 274 sead::Vector3f* mEmissionPoints
+field nw::eft::EmitterSet 281 bool mHasDirection
+field nw::eft::EmitterSet 284 bool mHasEndlessParticles
+field nw::eft::Config 8 s32 mEmitterNum
+field nw::eft::Config C s32 mParticleNum
+field nw::eft::Config 10 s32 mEmitterSetNum
+field nw::eft::Config 14 s32 mResourceNum
+field nw::eft::Config 18 s32 mStripeNum
+field nw::eft::Config 1C u8 mTextureVramPlace
+field nw::eft::Config 1D u8 mPrimitiveVramPlace
+field nw::eft::Config 20 nngx::Cmdlist* mCmdlist
+field C_006EFE74 4 bool mIsInitialized
+field C_006EFE74 C nw::eft::Resource** mResources
+field C_006EFE74 32C nw::eft::Particle* mParticles
+field C_006EFE74 330 s32 mCurrentParticle
+field C_006EFE74 334 nw::eft::AlphaAnim* mAlphaAnims
+field C_006EFE74 338 nw::eft::ScaleAnim* mScaleAnims
+field C_006EFE74 33C nw::eft::ParticleStripe* mStripes
+field C_006EFE74 340 nw::eft::ParticleStripe* mStripeGroups[64]
+field C_006EFE74 444 s32 mCurrentStripe
+field C_006EFE74 44C s32 mParticleNum
+field C_006EFE74 450 s32 mStripeNum
+field C_006EFE74 458 s32 mParticleMask
+field C_006EFE74 45C s32 mStripeMask
+field C_006EFE74 474 s32 mActiveEmitterSetNum
+field C_006EFE74 478 s32 mEmittedParticleNum
+field C_006EFE74 4F0 nngx::Cmdlist* mCmdlist
+field C_006EFE74 8 nw::eft::Heap* mHeap
+field C_006EFE74 10 s32 mResourceNum
+field C_006EFE74 14 nw::eft::EmitterSet* mEmitterSets
+field C_006EFE74 18 s32 mEmitterSetNum
+field C_006EFE74 1C s32 mEmitterSetMask
+field C_006EFE74 20 nw::eft::EmitterInstance* mEmitterGroups[64]
+field C_006EFE74 120 nw::eft::EmitterSet* mEmitterSetGroupHeads[64]
+field C_006EFE74 220 nw::eft::EmitterSet* mEmitterSetGroupTails[64]
+field C_006EFE74 320 nw::eft::EmitterInstance* mEmitters
+field C_006EFE74 324 s32 mCurrentEmitter
+field C_006EFE74 328 s32 mFreeEmitterNum
+field C_006EFE74 440 s32 mCurrentEmitterSet
+field C_006EFE74 448 s32 mEmitterNum
+field C_006EFE74 454 s32 mEmitterMask
+field C_006EFE74 490 s32 mCreateId
+field nw::eft::Resource 4 nw::eft::System* mSystem
+field nw::eft::Resource 8 s32 mResourceId
+field nw::eft::Resource C nw::eft::ResHeader* mHeader
+field nw::eft::Resource 10 const char* mNameTable
+field nw::eft::Resource 14 u8* mTextureTable
+field nw::eft::Resource 1C nw::eft::Heap* mHeap
+field nw::eft::Resource 24 s32 mShaderProgramNum
+field nw::eft::Resource 2C s32 mPrimitiveNum
+field nw::eft::Resource 30 u8 mTextureVramPlace
+field nw::eft::Resource 31 u8 mPrimitiveVramPlace
+field nw::eft::Resource 34 nngx::Cmdlist* mCmdlist
+field nw::eft::ResHeader 8 s32 mEmitterSetNum
+field nw::eft::ResHeader 10 s32 mNameTableOffset
+field nw::eft::ResHeader 14 s32 mTextureTableOffset
+field nw::eft::ResHeader 1C s32 mShaderTableOffset
+field nw::eft::ResHeader 24 s32 mAnimTableOffset
+field nw::eft::ResHeader 2C s32 mPrimitiveTableOffset
+field nw::eft::ResHeader 40 s32 mMaterialCommandTableOffset
+field nw::eft::ResEmitterSetData 8 s32 mNameOffset
+field nw::eft::ResEmitterSetData C const char* mName
+field nw::eft::ResEmitterSetData 10 s32 mEmitterNum
+field nw::eft::ResEmitterSetData 14 s32 mEmitterTableOffset
+field nw::eft::EmitterCommands 0 u32* mCommands[2]
+field nw::eft::EmitterCommands 8 s32 mCommandSizes[2]
+field nw::eft::EmitterCommands 10 s32 mCommandCapacities[2]
+field nw::eft::EmitterCommands 38 bool mHasPrimitive[2]
+field nw::eft::CommandBuffer 0 u32* mCommands
+field nw::eft::CommandBuffer 4 s32 mCommandNum
+field nw::eft::CommandBuffer 8 nw::eft::Heap* mHeap
+field nw::eft::ParticleBuffers 0 nw::eft::Heap* mHeap
+field nw::eft::ParticleBuffers 4 bool mIsInitialized
+field nw::eft::ParticleBuffers 8 nw::eft::ParticleQuads* mQuads
+field nw::eft::ParticleBuffers C void* mVramQuads
+field nw::ut::FilePosition 0 s32 mFileSize
+field nw::ut::FilePosition 4 s32 mPosition
+field nw::snd::internal::ArchiveFileStream 14 nw::snd::internal::FileInputStream mOwnFile
+field nw::snd::internal::ArchiveFileStream 34 nw::snd::internal::FileInputStream* mFile
+field nw::snd::internal::ArchiveFileStream 38 nw::ut::FilePosition mFilePosition
+field nw::snd::internal::ArchiveFileStream 40 s32 mOffset
+field nw::snd::internal::ArchiveFileStream 44 s32 mSize
+field nw::snd::internal::ArchiveFileStream 48 void* mErrorCallback
+field nw::snd::internal::ArchiveFileStream 4C void* mErrorCallbackArg
+field nw::snd::internal::ArchiveFileStream 50 bool mIsOpen
+field nw::snd::internal::ArchiveFileStream 51 bool mClosesFile
+field nw::snd::SoundHeap 4 nn::os::CriticalSection mLock
+field nw::snd::SoundHeap 10 nw::snd::internal::FrameHeap mFrameHeap
+field sead::AudioDataHeap 24 void* mBuffer
+field nw::snd::internal::FrameHeap 0 nw::ut::FrameHeap* mHeap
+field nw::snd::internal::FrameHeap 4 nw::ut::internal::LinkListImpl mSections
+field nw::snd::internal::FrameHeapSection 0 nw::ut::internal::LinkListNode mLink
+field nw::snd::internal::FrameHeapSection 8 nw::ut::internal::LinkListImpl mBlocks
+field nw::snd::internal::FrameHeapSection 14 bool mCallsDisposeCallbacks
+field nw::snd::internal::FrameHeapBlock 0 nw::ut::internal::LinkListNode mLink
+field nw::snd::internal::FrameHeapBlock 8 void* mBuffer
+field nw::snd::internal::FrameHeapBlock C s32 mSize
+field nw::snd::internal::FrameHeapBlock 10 void* mDisposeCallback
+field nw::snd::internal::FrameHeapBlock 14 void* mDisposeCallbackArg
+field nw::ut::FrameHeap 4 nw::ut::internal::LinkListNode mLink
+field nw::ut::FrameHeap C s32 mStart
+field nw::ut::FrameHeap 10 s32 mEnd
+field nw::ut::FrameHeap 14 s32 mMagic
+field nw::ut::FrameHeap 18 nw::ut::internal::LinkListImpl mChildren
+field nw::ut::FrameHeap 24 s32 mOptions
+field nw::ut::FrameHeap 28 s32 mHead
+field nw::ut::FrameHeap 2C s32 mTail
+field nw::ut::FrameHeap 30 nw::ut::FrameHeapState* mStates
+field nw::ut::FrameHeapState 0 s32 mTag
+field nw::ut::FrameHeapState 4 s32 mHead
+field nw::ut::FrameHeapState 8 s32 mTail
+field nw::ut::FrameHeapState C nw::ut::FrameHeapState* mPrevious
+field C_006EFE74 460 s32 mCalculatedEmitterNum
+field C_006EFE74 464 s32 mDrawnEmitterNum
+field C_006EFE74 46C s32 mDrawnStripeVertexNum
+field C_006EFE74 480 s32 mDrawnStripeNum
+field C_006EFE74 49C nw::eft::EmitterCalc* mCompactEmitterCalc
+field C_006EFE74 4A0 void* mResourcesMemory
+field C_006EFE74 4A4 void* mEmitterSetsMemory
+field C_006EFE74 4A8 void* mSimpleCalcMemory
+field C_006EFE74 4AC void* mComplexCalcMemory
+field C_006EFE74 4B0 void* mCompactCalcMemory
+field C_006EFE74 4B8 s32 mForcedDrawCallback[2]
+field C_006EFE74 4C0 void* mDrawCallbacks[8]
+field C_006EFE74 4E0 s32 mDrawnParticleNum
+field C_006EFE74 4E4 s32 mTextureVramPlace
+field C_006EFE74 4E8 s32 mPrimitiveVramPlace
+field C_006EFE74 494 nw::eft::EmitterCalc* mEmitterCalcs[2]
+field nw::eft::Resource 20 nw::eft::ShaderProgram** mShaderPrograms
+field nw::eft::Resource 28 nw::eft::Primitive** mPrimitives
+field nw::eft::Resource 38 s32 mMaterialCommands
+field nw::eft::ResourceVramConfig 0 u8 mTexturePlace
+field nw::eft::ResourceVramConfig 1 u8 mPrimitivePlace
+field nw::eft::ResourceVramConfig 4 nngx::Cmdlist* mCmdlist
+field nw::eft::ResEmitterSet 0 nw::eft::ResEmitterSetData* mHeader
+field nw::eft::ResEmitterSet C s32 mUserData
+field nw::eft::ResEmitterSet 20 const char* mName
+field nw::eft::ResEmitterSet 2C s32 mShaderProgramNum
+field nw::eft::ResEmitterSetData 0 s32 mUserData
+field nw::eft::ResEmitter 0 s32 mDataOffset
+field nw::eft::EmitterData 34 s32 mDrawCallbackIndex
+field nw::eft::EmitterData 140 s32 mAnimNum
+field nw::eft::EmitterData 158 s32 mMaterialCommandsOffset
+field nw::eft::EmitterData 714 s32 mChildMaterialCommandsOffset
+field nw::eft::EmitterSet 208 sead::Vector2f mOwnParticleScale
+field nw::eft::ParticleQuads 0 sead::Vector3f mPositions[32]
+field nw::eft::ParticleQuads 180 sead::Vector2f mTexCoords[32]
+field nw::eft::ParticleQuads 280 u8 mIndices[48]
+field nw::eft::PrimitiveBuffer 4 s32 mComponentNum
+field nw::eft::PrimitiveBuffer 8 s32 mSize
+field nw::eft::PrimitiveBuffer C void* mData
+field nw::eft::PrimitiveBuffer 10 void* mVramData
+field nw::eft::Primitive 0 bool mIsInitialized
+field nw::eft::Primitive 8 nw::eft::PrimitiveBuffer mPositions
+field nw::eft::Primitive 1C nw::eft::PrimitiveBuffer mColors
+field nw::eft::Primitive 30 nw::eft::PrimitiveBuffer mTexCoords
+field nw::eft::Primitive 44 nw::eft::PrimitiveBuffer mIndices
+field nw::eft::Primitive 58 void* mUsedPositions
+field nw::eft::Primitive 5C void* mUsedColors
+field nw::eft::Primitive 60 void* mUsedTexCoords
+field nw::eft::Primitive 804 void* mUsedIndices
+field nw::eft::Primitive 808 u8 mVramPlace
+field nw::eft::Primitive 809 bool mHasSingleColor
+field nw::eft::Primitive 80C nngx::Cmdlist* mCmdlist
+field nw::eft::ParticleBuffers 950 u8* mStripeIndices
+field nn::gr::IndexStream 0 s32 mAddress
+field nw::eft::ParticleBuffers 34 nw::eft::CommandBuffer unk34[30]
+field nw::eft::ParticleBuffers 19C nn::gr::BindSymbol unk19C[3]
+field nw::eft::ParticleBuffers 1B4 nn::gr::Vertex mQuadVertex
+field nw::eft::ParticleBuffers 944 nn::gr::IndexStream mQuadIndexStream
+field nw::eft::ParticleBuffers 954 u8* mVramStripeIndices
+field nw::eft::ParticleBuffers 97C nn::gr::IndexStream mStripeIndexStream
+field nw::eft::ParticleBuffers 988 nn::gr::Vertex mStripeVertex
+field nw::eft::Config 4 nw::eft::Heap* mHeap
+field nw::eft::Primitive 4 s32 mIndexNum
+field C_006EFE74 4EC s32 mBufferVramPlace
+field nw::eft::Config 1E u8 mBufferVramPlace
+slot C_006EFE74 08 void initialize(nw::eft::Heap* heap, nw::eft::Config* config)
+slot nw::snd::internal::ArchiveFileStream 0C bool canRead()
+slot nw::snd::internal::ArchiveFileStream 24 s32 read(void* buffer, s32 size)
+slot nw::snd::internal::ArchiveFileStream 3C s32 getSize()
+slot nw::snd::internal::ArchiveFileStream 40 void seek(s32 offset, s32 origin)
+slot nw::snd::internal::ArchiveFileStream 4C bool canSeek()
+slot nw::snd::internal::ArchiveFileStream 54 s32 getPosition()
+slot nw::snd::SoundHeap 08 void* alloc(s32 size)
+slot nw::eft::EmitterCalc 10 u32* calcParticles(u32* commands, nw::eft::EmitterInstance* emitter, s32 isStopped)
+slot nw::eft::EmitterCalc 14 u32* calcChildParticles(u32* commands, nw::eft::EmitterInstance* emitter, s32 isStopped)
+slot nw::eft::EmitterCalc 18 void calcParticlesUndrawn(nw::eft::EmitterInstance* emitter)
+slot nw::eft::EmitterCalc 1C void calcChildParticlesUndrawn(nw::eft::EmitterInstance* emitter)
+func 003E83AC static nw::eft::Particle* nw::eft::EmitterCalc::emitPoint(nw::eft::EmitterInstance* emitter)
+func 003E90EC static nw::eft::Particle* nw::eft::EmitterCalc::emitCircle(nw::eft::EmitterInstance* emitter)
+func 003EC2CC static nw::eft::Particle* nw::eft::EmitterCalc::emitCircleSameDivide(nw::eft::EmitterInstance* emitter)
+func 003E9470 static nw::eft::Particle* nw::eft::EmitterCalc::emitSphere(nw::eft::EmitterInstance* emitter)
+func 003EC6A4 static nw::eft::Particle* nw::eft::EmitterCalc::emitSphereSameDivide(nw::eft::EmitterInstance* emitter)
+func 003EA164 static nw::eft::Particle* nw::eft::EmitterCalc::emitCylinder(nw::eft::EmitterInstance* emitter)
+func 003EB748 static nw::eft::Particle* nw::eft::EmitterCalc::emitFillCylinder(nw::eft::EmitterInstance* emitter)
+func 003E9B28 static nw::eft::Particle* nw::eft::EmitterCalc::emitFillBox(nw::eft::EmitterInstance* emitter)
+func 003E728C static void nw::eft::EmitterCalc::initializeParticle(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle)
+func 003E8730 static void nw::eft::EmitterCalc::initializeCompactParticle(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle)
+func 003E8698 static void nw::eft::EmitterCalc::addParticle(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle)
+func 003E7050 nw::eft::EmitterSet::EmitterSet()
+func 003F3668 bool nw::eft::ParticleBuffers::transferToVram(nngx::Cmdlist* cmdlist, s32 place)
+func 003F35A8 nw::eft::EmitterCommands::EmitterCommands()
+func 003F3600 nw::eft::EmitterCommands::~EmitterCommands()
+func 003F9538 void nw::eft::Resource::finalize(nw::eft::Heap* heap)
+func 003F8660 nw::eft::CommandBuffer::CommandBuffer()
+func 0040F74C nw::snd::internal::ArchiveFileStream::ArchiveFileStream(const char* path, s32 offset, s32 size, bool isErrorAllowed, void* errorCallback, void* errorCallbackArg)
+func 0040F8D4 nw::snd::internal::ArchiveFileStream::ArchiveFileStream(nw::snd::internal::FileInputStream* file, s32 offset, s32 size, void* errorCallback, void* errorCallbackArg)
+func 003E655C void nw::ut::FilePosition::seek(s32 offset, s32 origin)
+func 003E65BC s32 nw::ut::FilePosition::skip(s32 offset)
+func 0041E0C0 bool nw::snd::SoundHeap::create(void* buffer, s32 size)
+func 0041E100 void nw::snd::SoundHeap::destroy()
+func 0041DB10 bool nw::snd::internal::FrameHeap::create(void* buffer, s32 size)
+func 0041DB94 void nw::snd::internal::FrameHeap::destroy()
+func 0041D858 void nw::snd::internal::FrameHeap::clear()
+func 0041D87C bool nw::snd::internal::FrameHeap::newSection()
+func 0041DAA0 void* nw::snd::internal::FrameHeap::alloc(s32 size, void* disposeCallback, void* disposeCallbackArg)
+func 0041DCF4 nw::snd::internal::FrameHeap::FrameHeap()
+func 0041DD0C nw::snd::internal::FrameHeap::~FrameHeap()
+func 003E676C void nw::ut::FrameHeap::initializeBase(s32 magic, s32 start, s32 end, s32 options)
+func 003E6930 void nw::ut::FrameHeap::finalizeBase()
+func 003E6868 void nw::ut::FrameHeap::fillFreed(void* start, s32 size)
+func 003E6894 void nw::ut::FrameHeap::fillAllocated(void* start, s32 size)
+func 003E67D8 nw::ut::FrameHeap* nw::ut::FrameHeap::free(s32 mode)
+func 003E6D50 nw::ut::FrameHeap* nw::ut::FrameHeap::destroy()
+func 003E6AD4 bool nw::ut::FrameHeap::restoreState(s32 tag)
+func 003E6B78 bool nw::ut::FrameHeap::saveState(s32 tag)
+func 003E6C04 void* nw::ut::FrameHeap::alloc(s32 size, s32 alignment)
+func 003E68D8 static nw::ut::FrameHeap* nw::ut::FrameHeap::findContaining(nw::ut::internal::LinkListImpl* heaps, void* address)
+func 003E6A90 nw::font::CommandBuffer::CommandBuffer()
+func 003E6CBC static nw::ut::FrameHeap* nw::ut::FrameHeap::create(void* start, s32 size, s32 options, s32 a3)
+func 003F8674 void nw::eft::Resource::initialize(nw::eft::Heap* heap, nw::eft::ResHeader* header, s32 resourceId, nw::eft::System* system, nw::eft::ResourceVramConfig* vramConfig)
+func 003F99B8 nw::eft::Resource::Resource(nw::eft::Heap* heap, nw::eft::ResHeader* header, s32 resourceId, nw::eft::System* system, nw::eft::ResourceVramConfig* vramConfig)
+func 003F9A00 void nw::eft::freeVram(void* address, s32 use)
+func 00600614 bool nngx::isInitialized()
+func 003E70C8 void nw::eft::createRandomVectors(nw::eft::Heap* heap)
+func 003ECB98 void nw::eft::createWaveTable(nw::eft::Heap* heap)
+func 003F3854 bool nw::eft::ParticleBuffers::initialize(nw::eft::Heap* heap, nngx::Cmdlist* cmdlist, s32 place)
+func 003EA524 static nw::eft::Particle* nw::eft::EmitterCalc::removeParticle(nw::eft::Particle* particle)
+func 003F8600 nw::eft::System::System(nw::eft::Config* config)
+var 00716288 nw::eft::System* sEmitterCalcSystem
+var 00716270 nw::eft::ParticleBuffers* sParticleBuffers
+var 007A8820 nw::ut::internal::LinkListImpl sHeaps
+var 007257AC s32 sUnusedHeapFill
+var 007257B0 s32 sAllocatedHeapFill
+var 007257B4 s32 sFreedHeapFill
+var 007162E8 void* sEmitFunctions[15]
+var 007270E0 s32 sZeroVector2Guard
+var 00716338 sead::Vector3f* sSphereDivideTables[8]
+var 00716358 sead::Vector3f* sSphereDivide64Tables[63]
+local 003E83AC emissionRate=0,0.8.s0 frame=0,0.11.F0 emissionTotal=0,0.5.s2 particleNum=17,0.4.r7 result=ac,0.3.r0 firstParticle=24,0.2.r9 newParticle=2e,0.6.r0 outwardSpeed=24,0.4.s16 i=a9,0.0.r6 zeroVector3Guard=3a,0.3.r0 randomNormal=4c,0.14.r0 directionZ=8b,0.4.s0 directionX=88,1.0.s1 directionY=88,1.1.s3 velocityY=4c,0.20.s1 positionX=66,0.0.s2 positionZ=66,0.1.s1 positionY=66,0.2.s3 squaredLength=82,0.3.s5 inverseLength=8b,0.1.s0 nextRandom=6f,0.7.r0
+local 003E90EC emissionRate=0,0.8.s0 frame=0,0.7.F0 emissionTotal=0,0.5.s2 particleNum=17,0.4.r8 result=db,0.3.r0 firstParticle=4a,0.0.r10 newParticle=51,0.7.r0 outwardSpeed=24,0.15.s17 sweepAngle=24,0.17.s21 radiusX=24,0.18.s18 radiusZ=24,0.19.s19 startAngle=24,0.3.s7 i=d8,0.0.r6 angle=5e,0.15.r0 fraction=5e,0.29.s2 angleSin=5e,0.34.s0 angleCos=5e,0.35.s3 positionX=92,0.18.s2 directionZ=24,0.12.s8 positionY=8a,0.1.s0 positionZ=8a,0.2.s3 nextRandom=92,0.6.r0 squaredLength=a6,0.3.s5 directionX=ac,1.0.s2 directionY=ac,1.1.s0 inverseLength=af,0.1.s1
+local 003E9470 normal=b104 rotation=bc0 unrotatedNormal=b88 emissionRate=0,0.9.s0 frame=0,0.8.F0 emissionTotal=0,0.12.s2 particleNum=18,0.4.r8 result=23,1.0.r0 firstParticle=6a,1.0.r10 newParticle=5e,0.7.r0 outwardSpeed=25,0.17.s18 radiusX=25,0.18.s19 radiusY=25,0.21.s20 radiusZ=25,0.22.s23 startAngle=3d,1.0.s24 sweepAngle=3d,1.1.s25 i=1a2,0.0.r7 angle=8d,0.13.r0 fraction=8d,0.24.s0 angleSin=f7,0.10.s10 angleCos=72,0.26.s17 fullAngle=72,0.13.r0 fullAngleFraction=f7,0.4.s12 latitude=aa,0.3.r0 normalY=116,0.15.s13 squaredRingRadius=dc,0.5.s1 ringRadius=e4,1.0.s2 normalX=e6,0.0.s1 normalZ=e6,0.1.s2 axisX=f7,0.1.s4 axisY=f7,0.2.s9 axisZ=f7,0.3.s8 cosPlusOne=f7,0.15.s3 twiceHalfCos=10f,0.1.s3 quatW=10a,0.3.s7 inverseTwiceHalfCos=10f,0.3.s8 quatX=10a,0.1.s4 quatY=10a,0.0.s3 quatZ=10a,0.2.s8 quatFactor=25,0.19.s26 quatYY=116,0.16.s10 quatZZ=25,0.20.s28 quatXX=5a,0.1.s29 quatWX=5a,0.2.s30 quatWY=5a,0.3.s31 quatYZ=116,0.21.s14 quatXY=116,0.22.s6 quatWZ=116,0.23.s3 quatXZ=116,0.24.s4 directionZ=148,0.1.s0 positionX=148,0.3.s1 positionZ=15f,0.1.s2 positionY=15f,0.2.s21 nextRandom=167,0.6.r0 squaredLength=17b,0.3.s4 directionX=181,1.0.s1 directionY=181,1.1.s3 inverseLength=184,0.1.s0
+local 003E9B28 emissionRate=0,0.8.s1 frame=0,0.11.F0 emissionTotal=0,0.5.s2 particleNum=17,0.4.r8 result=22,1.0.r0 firstParticle=24,0.8.r9 newParticle=3f,0.6.r0 outwardSpeed=24,0.15.s16 sizeX=24,0.16.s18 sizeY=24,0.19.s19 sizeZ=24,0.20.s20 i=24,0.18.r6 hollowRatio=4c,0.0.s17 thickness=24,0.9.s8 secondShare=24,0.1.s9 pick=24,0.0.s10 nextRandom=7a,0.9.r0 positionX=120,0.1.s3 positionY=12b,0.2.s1 positionZ=12b,0.2.s2 inverseLength=12b,0.6.s4 sideX=140,0.0.s1 sideZ=140,0.2.s2 directionZ=15d,0.4.s0 squaredLength=15d,0.6.s6 directionX=166,1.0.s1 directionY=166,1.1.s3 inverseSideLength=169,0.1.s0
+local 003EA164 emissionRate=0,0.8.s0 frame=0,0.11.F0 emissionTotal=0,0.5.s2 particleNum=17,0.4.r9 result=ea,0.3.r0 firstParticle=4f,0.1.r11 newParticle=55,0.7.r0 outwardSpeed=24,0.19.s17 radiusX=24,0.20.s18 halfHeight=24,0.21.s20 radiusZ=24,0.22.s21 sweepAngle=24,0.23.s22 startAngle=24,0.3.s8 i=e7,0.0.r6 heightRandom=62,0.9.r10 angle=62,0.16.r0 fraction=62,0.39.s3 angleSin=62,0.42.s1 angleCos=62,0.43.s2 positionX=24,0.4.s13 directionZ=99,0.1.s0 positionZ=99,0.2.s1 nextRandom=a1,0.8.r0 positionY=b5,0.1.s4 squaredLength=b5,0.3.s2 directionX=bb,1.0.s2 directionY=24,0.26.s19 inverseLength=be,0.1.s0
+local 003EB748 emissionRate=0,0.8.s0 frame=0,0.11.F0 emissionTotal=0,0.5.s2 particleNum=17,0.4.r9 result=100,0.3.r0 firstParticle=4f,0.1.r11 newParticle=55,0.7.r0 outwardSpeed=24,0.19.s17 sweepAngle=24,0.20.s22 radiusX=24,0.21.s18 halfHeight=24,0.22.s20 radiusZ=24,0.23.s21 startAngle=24,0.24.s16 i=fd,0.0.r6 depthRandom=62,0.9.r10 angle=62,0.16.r0 hollowRatio=62,0.25.s1 randomRatio=62,0.31.s0 heightRandom=62,0.37.r0 squaredDepth=62,0.42.s0 angleSin=62,0.43.s1 angleCos=62,0.44.s2 depth=96,1.0.s0 directionZ=98,0.9.s0 positionX=98,0.17.s1 positionZ=af,0.1.s2 nextRandom=b6,0.6.r0 positionY=ca,0.0.s5 squaredLength=ca,0.4.s1 directionX=d1,1.0.s1 directionY=d1,1.1.s3 inverseLength=d4,0.1.s0
+local 003EC2CC emissionRate=0,0.8.s0 frame=0,0.7.F0 emissionTotal=0,0.5.s2 particleNum=18,0.4.r8 result=ef,0.3.r0 firstParticle=46,0.0.r11 newParticle=52,0.7.r0 outwardSpeed=25,0.10.s16 radiusX=25,0.15.s17 radiusZ=25,0.16.s18 angleStep=e8,0.0.k-96 i=ec,0.0.r6 startAngle=69,0.14.s0 angle=78,0.2.r0 fraction=78,0.18.s3 angleSin=78,0.23.s1 angleCos=78,0.24.s2 positionX=78,0.25.s3 positionZ=99,0.1.s2 positionY=b3,0.1.s4 nextRandom=a0,0.7.r0 squaredLength=b3,0.5.s1 directionX=bb,1.0.s1 directionY=25,0.2.s7 directionZ=b3,0.4.s2 inverseLength=bd,0.1.s2
+local 003EC6A4 normal=ba0 rotation=b90 unrotatedNormal=b60 emissionRate=0,0.8.s0 frame=0,0.7.F0 emissionTotal=0,0.5.s2 particleNum=18,0.4.r10 result=135,0.3.r0 firstParticle=6c,1.0.r9 newParticle=62,0.7.r0 nextNormal=25,0.12.r5 i=132,0.0.r8 outwardSpeed=25,0.17.s16 radiusX=25,0.19.s17 radiusY=25,0.20.s18 radiusZ=25,0.21.s20 normalY=42,0.2.s0 latitude=52,0.2.r0 axisX=7e,0.2.s4 axisY=7e,0.2.s5 axisZ=7e,0.3.s1 cosPlusOne=7e,0.15.s0 twiceHalfCos=25,0.2.s10 inverseTwiceHalfCos=96,0.2.s3 quatW=91,0.0.s0 quatX=91,0.1.s2 quatY=91,0.3.s1 quatZ=91,0.2.s6 quatFactor=9d,0.9.s3 quatYY=9d,0.13.s7 quatZZ=9d,0.14.s8 quatYZ=42,0.6.s19 quatXX=9d,0.16.s6 quatWY=9d,0.17.s1 quatWX=9d,0.18.s5 quatWZ=3c,0.4.s23 quatXY=3c,0.1.s24 quatXZ=3c,0.2.s25 directionZ=cc,0.1.s0 positionX=cc,0.3.s1 positionZ=e3,0.1.s2 positionY=10a,0.2.s1 nextRandom=ea,0.6.r0 squaredLength=10a,0.4.s3 directionX=111,1.0.s3 directionY=111,1.1.s1 inverseLength=114,0.1.s0
+local 003E8730 randomSpeedRatio=0,0.19.s3 directionSpeed=0,0.21.s17 speedRatio=0,0.27.s16 randomVector=50,0.9.r0 velocityX=50,0.16.s0 velocityY=6a,0.4.s2 velocityZ=50,0.1.s18 addedX=73,0.13.s2 addedY=50,0.20.G0 addedZ=73,0.12.s1 stateX=73,0.38.r1 randomValue=73,0.43.r1 lastFrame=bb,0.15.r0 randomScale=bb,0.17.s0 scaleX=bb,0.18.s16 scaleY=bb,0.19.s17 zeroVelocity=231,0.0.r9 alphaStartFrame=cf,0.12.r3 scaleEndFrame=f1,0.21.r2 inverseStartLength=f1,0.33.s0 startChangeX=f1,0.36.s2 startChangeY=f1,0.37.s0 inverseEndLength=f1,0.38.s1 peakScaleX=f1,0.43.s7 endChangeY=f1,0.44.s1 startScaleY=f1,0.47.s0 endChangeX=f1,0.48.s10 rotationX=140,0.16.s2 rotationY=140,0.26.s3 rotationZ=140,0.42.s4 angularVelocityX=140,0.50.s5 angularVelocityY=140,0.64.s6 angularVelocityZ=140,0.74.s7 nextRandom=140,0.63.r0 isXDirectionRandom=140,0.72.F0 colorSource=252,0.5.r0 subColorSource=25e,0.5.r0 randomScrollX=1d1,0.1.s1 randomScrollY=1d1,0.24.s0 randomScaleX=1d1,0.31.s1 randomScaleY=1d1,0.48.s0
+local 003E728C directionSpeed=0,0.21.s21 speedRatio=0,0.24.s16 randomNormal=31,0.8.r1 randomVector=ff,0.8.r0 nextRandom=6c,0.7.r7 minimumCos=6c,0.9.s17 angle=6c,0.18.r0 fraction=bf,0.26.s14 angleSin=6c,0.32.s2 angleCos=6c,0.33.s4 spreadY=6c,0.42.s17 squaredRingRadius=2c,0.1.s18 ringRadius=9a,1.0.s1 directionX=9c,0.6.s10 directionY=9c,0.7.s1 directionZ=9c,0.8.s9 cosPlusOne=44,0.1.s22 twiceHalfCos=b7,0.2.s0 quatW=b2,0.3.s1 inverseTwiceHalfCos=b7,0.4.s10 quatX=b2,0.1.s9 quatY=b2,0.0.s0 quatZ=b2,0.2.s2 quatFactor=bf,0.11.s4 quatYY=bf,0.15.s11 quatZZ=bf,0.16.s12 quatYZ=bf,0.17.s13 quatXX=bf,0.18.s2 quatWY=bf,0.19.s0 quatWX=bf,0.20.s10 quatWZ=bf,0.21.s1 quatXY=bf,0.22.s7 quatXZ=bf,0.23.s4 addedX=158,0.9.s1 addedY=158,0.1.s0 addedZ=158,0.8.s2 velocityZ=158,0.26.s0 velocityX=158,0.27.s1 velocityY=158,0.28.s2 emissionScaleX=19b,0.13.s1 emissionScaleY=19b,0.13.s2 lastFrame=19b,0.15.r1 randomScale=19b,0.18.s0 zeroVelocity=22e,0.0.r9 anim=248,1.0.r0 animNum=24a,0.0.r3 alphaStartFrame=1b0,0.11.r2 scaleEndFrame=1d4,0.16.r3 startChangeX=1d4,0.25.s0 startChangeY=1d4,0.21.s4 endChangeX=1d4,0.27.s7 inverseEndLength=1d4,0.32.s2 endVelocityY=1d4,0.33.s5 inverseStartLength=1d4,0.34.s1 peakScaleX=1d4,0.35.s6 peakScaleY=1d4,0.30.s3 startScaleX=200,0.0.s2 startScaleY=200,0.1.s3 particleScaleY=274,0.1.s10 particleScaleX=274,0.6.s11 rotationX=2a9,0.13.s2 rotationY=2a9,0.29.s3 rotationZ=2a9,0.39.s1 angularVelocityX=2a9,0.55.s5 angularVelocityY=2a9,0.64.s4 angularVelocityZ=2a9,0.74.s6 isXDirectionRandom=2a9,0.72.F0 colorSource=3f0,0.5.r0 subColorSource=401,0.5.r0 pattern=3ba,0.9.r0 subPattern=3d5,0.10.r0 randomScrollX=33a,0.1.s2 randomScrollY=33a,0.16.s2 randomScaleX=33a,0.33.s1 randomScaleY=33a,0.40.s2 randomSubScrollX=33a,0.68.s2 randomSubScrollY=33a,0.76.s1 randomSubScaleX=33a,0.93.s1 randomSubScaleY=33a,0.100.s2
+local 003E676C siblings=e,0.0.r5 parent=e,0.3.r0
+local 003E67D8 state=11,0.5.r0
+local 003E68D8 node=5,0.0.r4 nextNode=0,0.1.r2 heap=c,0.1.r0
+local 003E6930 siblings=0,0.1.r5 parent=0,0.4.r0
+local 003E6CBC end=0,0.2.r3 heap=0,0.3.r4
+local 003E6AD4 state=0,0.2.r0 savedHead=12,0.1.r1 oldHead=12,0.2.r2 oldTail=12,0.2.r4 isRestored=12,0.16.r4
+local 003E6B78 state=0,0.5.r6 isSaved=13,0.5.r5
+local 003E6C04 address=1b,0.4.r4 alignedSize=4,0.1.r8 result=15,0.3.r0 start=c,0.4.r7
+local 0041D87C section=0,0.4.r0
+local 0041D908 areDisposed=0,0.3.r7 section=9,0.0.r5 block=e,1.0.r4 callback=13,0.1.r3
+local 0041D9A0 targetSection=0,0.3.k-48 isDisposed=0,0.4.k-44 firstSection=0,0.5.r11 index=0,0.6.r10 end=0,0.7.r9 section=0,0.8.r12 isSameCallback=0,0.10.r0 lastBlock=17,0.0.r2 block=1d,0.0.r3
+local 0041DAA0 block=0,0.9.r0 section=d,0.11.r1
+local 0041DB10 alignedBuffer=10,0.2.r0 isCreated=14,1.0.r0
+local 0041E05C data=0,0.16.r4
+local 0040F5CC readSize=b18 sizeToRead=0,0.6.r5 end=0,0.8.r0
+local 0040F74C fileSize=b20 callback=3d,0.0.r2 wholeSize=29,0.3.r5 sizeResult=44,0.2.r0 triedSizeResult=2f,0.6.r0
+local 003E655C newPosition=b,0.2.r3
+local 0040F698 start=1,1.0.r2 position=12,0.0.r1 limit=b,0.0.r2
+local 0040F6FC handle=7,0.2.r0 isOpen=4,1.1.F0
+local 0040F8D4 fileSize=b20 closedFile=29,0.0.r5 usedFile=34,0.0.r6 handle=29,0.1.r0 wholeSize=34,0.1.r5 sizeResult=47,0.2.r0 triedSizeResult=39,0.6.r0 callback=5b,0.0.r2 isOpen=26,1.1.F0
+local 003E65BC newPosition=c,1.0.r1
+local 003E6A5C alignedSize=0,0.4.r5
+local 003E6A30 alignedBuffer=0,0.1.r12
+local 00494510 heapSize=0,0.0.r6 usedHeap=0,0.1.r5 buffer=1b,0.3.r0
+local 003E70C8 randomX=0,0.4.r5 randomY=0,0.5.r6 randomZ=0,0.6.r7 randomW=0,0.8.r4 vector=19,0.40.r1 normal=19,0.60.r0 normalX=19,0.61.s4 normalY=19,0.54.s5 normalZ=19,0.62.s3 inverseLength=19,0.72.s5
+local 003ECB98 table=0,0.4.r0 entry=0,0.13.r4 angle=13,0.7.r0 remaining=0,0.15.r6
+local 003F3668 allocator=b30 deallocator=b2c area=1f,0.3.r0 indexArea=59,0.3.r0 vramMemory=29,0.5.r10 vramIndexMemory=63,0.4.r0 usedIndices=4a,1.0.r5 isDone=4e,1.0.r0
+local 003F6FF4 commands=b90 setIndex=65,0.0.r0 resourcesMemory=0,0.70.r0 emitterSetsMemory=0,0.86.r0 emitterSets=5a,1.0.r1 simpleCalc=d2,0.5.r0 complexCalc=e8,0.6.r0 compactCalc=fe,0.6.r0 newBuffers=14e,0.4.r0 quadVertex=155,0.52.r6
+local 003E7050 index=0,0.9.r3 clearedNum=0,0.12.r2
+local 003F9A00 allocator=b14 deallocator=b18 area=b,1.0.r5 free=1c,0.3.r12
+local 003F3854 commandBuffer=b8f8 symbol=b40 cornerZ=1c,0.2.r12 quad=1c,0.5.r1 topLeft=1c,0.16.r2 topRight=1c,0.23.r2 bottomLeft=1c,0.29.r2 bottomRight=1c,0.36.r2 remaining=85,0.4.r3 command=199,0.12.r0 stripeCommand=1ff,0.12.r0 endCommandNum=1d8,0.3.r5 stripeEndCommandNum=230,0.3.r5 quadIndexAddress=a0,0.37.r0 stripeIndexAddress=130,0.7.r1
+local 003F8674 config=0,0.5.r0 shaderTable=27,0.2.r1 shaderProgramNum=27,0.3.r0 shaderProgramOffset=27,0.4.r3 programData=27,0.6.r6 commandTable=27,0.10.r7 primitiveTable=51,0.2.r1 primitiveNum=51,0.4.r0 primitiveBuffers=51,0.11.r10 newPrimitive=6c,0.6.r0 vertex=75,0.38.r6 primitiveData=bb,0.4.r4 colors=bb,0.3.r6 colorSize=bb,0.13.r7 positions=bb,0.14.r11 indices=bb,0.15.k-96 texCoords=bb,0.16.k-92 primitive=e7,0.21.r4 indexNum4=e7,0.14.k-88 positionSize=e7,0.16.k-96 setIndex=24e,0.12.k-88 setData=25e,0.8.r0 setName=25e,0.13.r1 firstTextureCommand=355,0.2.r11 secondTextureCommand=355,0.3.k-96 materialCommandTable=355,0.6.r8 materialCommands=355,0.7.r0
+local 003F9538 usedHeap=5,1.0.r7 primitive=cb,0.1.r4 positionData=cb,0.3.r1 colorData=db,0.0.r1 texCoordData=e9,0.0.r1 indexData=f7,0.0.r1 vramPositionData=d5,0.0.r0 vramColorData=e3,0.0.r0 vramTexCoordData=f1,0.0.r0 vramIndexData=ff,0.0.r0
+local 003E6DD4 scaleX=0,0.33.s1 scaleY=0,0.40.s3 scaleZ=0,0.42.s2 inverseScaleX=24,0.1.s4 inverseScaleY=35,0.0.s4 inverseScaleZ=46,0.0.s0
+local 0041E0C0 isCreated=0,0.10.r4

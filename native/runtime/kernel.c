@@ -1705,6 +1705,16 @@ static void rec_to_cpu(const ThreadRec *t, CPU *c) {
     c->cpsr_rest = t->cpsr_rest; c->thumb = t->thumb; memcpy(c->s, t->s, sizeof c->s); c->fpscr = t->fpscr; c->tls = t->tls; c->tls_rw = t->tls_rw;
 }
 
+/* the end of what is mapped from an address on, `most` bytes at most; the address itself when it is in no region */
+static uint32_t k_region_end(uint32_t a, uint32_t most) {
+    for (int i = 0; i < nregions; i++)
+        if (a >= regions[i].base && a - regions[i].base < regions[i].size) {
+            const uint32_t left = regions[i].size - (a - regions[i].base);
+            return a + (left < most ? left : most);
+        }
+    return a;
+}
+
 int k_state_mem_fixups(uint32_t *addr, int max) {
     int n = 0;
     for (int i = 0; i < MAX_THREADS && n < max; i++) {
@@ -1755,6 +1765,40 @@ typedef struct {   /* an object in the state */
 
 /* the slot of the thread an object names: -1 none, -2 a finished one whose slot another thread has now (new_thread) */
 static int32_t ks_slot(const KThread *t) { return !t ? -1 : threads[t->index] == t ? t->index : -2; }
+/* The game's threads that stand in decompiled functions (dispatch.cpp rt_decomp_code_at): each return address of theirs, in
+   the registers and up the stack, and which code it goes back to. Those addresses are this program's, not the game's: a
+   state is only good where they lead to the same code (k_state_frames_fit). The stacks are scanned word by word, since
+   nothing says where the frames are: 64 KB at most, and a word that is one by chance does no harm. */
+void k_state_save_frames(SBuf *b) {
+    uint32_t lo, hi, n = 0; rt_decomp_range(&lo, &hi);
+    SBuf list = { 0 };
+    k_lock();
+    for (int i = 0; i < MAX_THREADS && hi; i++) {
+        KThread *t = threads[i]; if (!t || t->finished) continue;
+        for (int k = 0; k < 16; k++) {
+            const uint32_t v = t->cpu.r[k], code = v >= lo && v < hi ? rt_decomp_code_at(v) : 0;
+            if (code) { sb_u32(&list, v); sb_u32(&list, code); n++; }
+        }
+        const uint32_t sp = t->cpu.r[13] & ~3u, end = k_region_end(sp, 0x10000u);
+        for (uint32_t a = sp; sp && a < end; a += 4) {
+            const uint32_t v = rd32(a), code = v >= lo && v < hi ? rt_decomp_code_at(v) : 0;
+            if (code) { sb_u32(&list, v); sb_u32(&list, code); n++; }
+        }
+    }
+    pthread_mutex_unlock(&K);
+    sb_u32(b, n); if (list.n) sb_put(b, list.p, list.n);
+    free(list.p);
+}
+/* whether this program has the code that a state's threads stand in; fills in the first address where it has not */
+int k_state_frames_fit(SRd *r, uint32_t *where) {
+    const uint32_t n = sr_u32(r);
+    for (uint32_t i = 0; i < n && !r->bad; i++) {
+        const uint32_t pc = sr_u32(r), code = sr_u32(r);
+        if (rt_decomp_code_at(pc) != code) { *where = pc; return 0; }
+    }
+    return !r->bad;
+}
+
 void k_state_save_objects(SBuf *b) {
     k_lock();
     sb_u32(b, ks_n);

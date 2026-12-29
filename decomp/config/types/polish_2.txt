@@ -1,0 +1,162 @@
+inside ShopTalker ShopTalker(Actor* actor) : ActorTalker(actor), mRentalPrice(0), mPrice(0), mItem(0), mShopKind(cShopKind_Rental), mIsSale(false), mIsBuying(false) {}
+inside KokkoTalker KokkoTalker(Actor* actor) : Talker(actor), mNumber0(0), mNumber1(0), mNumber2(0) {}
+inside TextMenuListPage TextMenuListPage(s32 id, const sead::SafeString& title) : TextMenuPage(id, title), mFreeItems(NULL), mItemBuffer(NULL), mItemMax(0) {}
+inside MessageInfo MessageInfo() : mText(NULL), mFile(NULL), mSize(0), mIndex(-1) {}
+inside sead::Viewport Viewport(const sead::Viewport& other) : mMin(other.mMin), mMax(other.mMax), mDevicePosture(other.mDevicePosture) {}
+field MojNeedleRoller 478 sead::Buffer<MojNeedleRollerSegment> mSegments
+func 001E1064 GameResource* GameResourceMgr::find(const sead::SafeString& path, s32 level)
+field sead::ResourceFactory 18 sead::ResourceFactory* mListObject
+field sead::ResourceFactory 1C s32 mList
+inside ArchiveResourceFactory ~ArchiveResourceFactory() {}
+inside sead::SZSDecompressor ~SZSDecompressor() {}
+func 005D0B68 void initShadowLinkSettingModelStatics()
+var 007145D0 TimeoutConstants sShadowLinkSettingModelTimeouts
+var 007145E0 sead::SafeString sShadowLinkSettingModelLeftHandJointName
+var 007145E8 sead::SafeString sShadowLinkSettingModelRightHandJointName
+var 0070B0D8 TimeoutConstants sShadowLinkModelTimeouts
+var 0070B0E8 sead::SafeString sShadowLinkModelRootJointName
+var 0070B0F0 sead::SafeString sShadowLinkModelCenterJointName
+var 0070B0F8 sead::SafeString sShadowLinkModelLeftHandJointName
+var 0070B100 sead::SafeString sShadowLinkModelRightHandJointName
+var 0070B108 sead::SafeString sShadowLinkModelHeadJointName
+var 0070B110 sead::SafeString sShadowLinkModelLeftShoulderJointName
+var 0070B118 sead::SafeString sShadowLinkModelStomachJointName
+var 0070B120 sead::SafeString sShadowLinkModelWaistJointName
+var 00747D6C sead::SafeString sShadowLinkModelItemNames[32]
+var 00747E6C sead::SafeString sShadowLinkModelRootJointNames[2]
+func 00117974 void destroyShadowLinkModelItemNames()
+func 001179C8 void destroyShadowLinkModelRootJointNames()
+func 005EFC2C void initGyroscopeReaderStatics()
+note 005EFC2C What the reader of the gyroscope compares with: no acceleration, and a direction without any turn.
+var 00722A68 nn::os::Tick sGyroscopeStartTick
+var 00722A70 TimeoutConstants sGyroscopeReaderTimeouts
+var 007A86C0 sead::Vector3f sGyroscopeZeroVector
+var 007A86CC nn::hid::Direction sGyroscopeIdentityDirection
+field KclShape 490 sead::Vector3f mSweepCenter
+local 0042E7F4 length=23,0.5.s0 center=b28 hasPolygons=1b,0.3.r0
+func 00111EE4 void nw::snd::internal::driver::SoundThread::unregisterUpdateCallback(S_00111EE4_* callback)
+local 004D1D84 isMatch=34,0.0.r0 animator=e,0.1.r6
+struct PlayerStateInfo 10
+field PlayerStateInfo 0 PlayerStateGroup mGroup
+field PlayerStateInfo 2 PlayerAnimId mAnim
+field PlayerStateInfo 4 s32 mFlags
+field PlayerStateInfo 8 sead::SafeString mName
+note PlayerStateInfo What each of the player's states is like.
+file PlayerStateInfo Actor/Player/PlayerStateInfo
+var 007111A8 PlayerStateInfo sPlayerStateInfos[178]
+note PlayerStateMgr Holds the player's current state and goes from one to the next.
+field WaterModelBase 424 CollisionBody* mFixedBody
+field WaterModelBase 428 xlink::HandleELink mSplashEffect
+parent 006EFE34 nw::eft::EmitterSimpleCalc
+field Rail 20 sead::PtrArray<RailPoint> mPoints
+field AreaSwitchBase 410 AreaSwitchContactDelegate mOwnContactDelegate
+field BackgroundLoadThread 10C BackgroundLoadState mLoadState
+field DynamicMeshModel 1F0 sead::Matrix34f mMeshMatrix
+field EnemyBase 58C s32 mCodeMask
+field EnemyBase 59C s32 mEnemyFlags
+field EnemyBiriBase 900 EnemyBiriDelegate mOwnCollisionDelegate
+field EnemyBombZako 8E0 EnemyBombZakoDelegate mOwnCollisionDelegate
+field EnemyDeadRock 8E0 EnemyDeadRockDelegate mOwnCollisionDelegate
+field EnemyDeadRock 8F0 sead::Vector3f mWallNormalSum
+field EnemyDeadRock 994 EnemyDeadRockDelegate mOwnPushFilterDelegate
+field EnemyDegTail 11EC Timer mStunStateTimer
+field EnemyEyegore 9A4 EnemyEyegoreDelegate mOwnGuardDelegate
+field EnemyGibdo 900 EnemyGibdoDelegate mOwnHitDelegate
+field EnemyGibdo 910 EnemyGibdoDelegate mOwnCollisionDelegate
+field EnemyGibdo 920 EnemyGibdoDelegate mOwnPushFilterDelegate
+field EnemyGiibo 8F4 EnemyGiiboDelegate mOwnPushFilterDelegate
+field EnemyGiibo 904 EnemyGiiboDelegate mOwnCollisionDelegate
+field EnemyHagureBoss A2C EnemyHagureBossDelegate mOwnCollisionDelegate
+field EnemyHagureBoss A44 EnemyHagureBossDelegate mOwnHitFilterDelegate
+field EnemyHagureShield 8E0 sead::Vector3f mMoveStartPosition
+field EnemyHipLoop 90C EnemyHipLoopDelegate mOwnCollisionDelegate
+field EnemyJellyGiibo 900 EnemyJellyGiiboDelegate mOwnPushFilterDelegate
+field EnemyJellyGiibo 910 EnemyJellyGiiboDelegate mOwnCollisionDelegate
+field EnemyKodongo 93C EnemyKodongoDelegate mOwnCollisionDelegate
+field EnemyLynel 8E0 EnemyLynelDelegate mOwnCollisionDelegate
+field EnemyMedium 92C Timer mStunPhaseTimer
+field EnemyOctorok 954 EnemyOctorokDelegate mOwnCollisionDelegate
+field EnemyPamet 8E4 EnemyPametDelegate mOwnCollisionDelegate
+field EnemySalamander 960 EnemySalamanderDelegate mOwnCollisionDelegate
+field EnemySalamander 970 EnemySalamanderDelegate mOwnPushFilterDelegate
+field EnemySandBossChild 8E0 EnemySandBossChildDelegate mOwnHitDelegate
+field EnemyShooterStateBase 960 sead::Vector3f mHitWallNormal
+note EnemySoldier.mHitWallNormal Of the last wall it ran into.
+field EnemySoldier A18 s32 mShieldHookShotId
+field EnemySoldierStateBase 960 sead::Vector3f mHitWallNormal
+field EnemyTainonBase 8F4 f32 mReactionScale
+field FileSelectB 210 s32 mSelection
+note FileSelectB.mSelection The button (FileSelectButtonId) under the cursor, or the file while a file is chosen; -1 for none.
+field GameAudioPlayer 180 sead::PtrArrayImpl mVolumePlayers
+field ItemShortCut 124 s8 mSelectedItem
+field Kokko 4F4 ActorModel* mKokkoModel
+field MapFixed 544 ActorHeap mModelHeap
+field MapSurfaceBase 4AB MapSurfaceKind mSurfaceKind
+field MapVRHera 420 MapRoom* mCurrentRoom
+field MiniGameRSMgr 49C MiniGameRSContactDelegate mOwnContactDelegate
+field MojBoardFall 458 MojBoardFallDelegate mOwnContactDelegate
+field MojCandleFloor 418 sead::FixedSafeString<20> mFloorModelName
+field MojSwitchColor 42C MojSwitchColorContactDelegate mOwnContactDelegate
+field MojWarpSages 45C MojWarpSagesDelegate mOwnContactDelegate
+field NpcCrossOldMan 991 bool mIsForceTalkRequested
+field NpcFollower BF3 bool mIsAreaTalkRequested
+field ObjEyeBall 584 sead::Vector3f mStuckCheckPosition
+field ObjFairy 568 ObjFairyContactDelegate mOwnContactDelegate
+field ObjGoroIwa 484 sead::Vector3f mPrevRollPosition
+field ObjHookShot 4C0 sead::Vector3f mChainStartPosition
+note ObjHookShot.mChainStartPosition Where the chain starts; it moves along with the one who shot it.
+field ObjMediumGanonBallChild 440 ObjMediumGanonBallChildDelegate mOwnContactDelegate
+field ObjMediumGanonFireObj 440 ObjMediumGanonFireObjDelegate mOwnContactDelegate
+field ObjMediumGanonMagicDark 438 ObjMediumGanonMagicDarkDelegate mOwnContactDelegate
+field ObjScarecrow 440 ObjScarecrowDelegate mOwnContactDelegate
+field PickupItem 429 bool mIsGroundInWater
+field PlayerStateGetDemo 90 s32 mAngleToCamera
+field PullSwitchBase 490 sead::Vector3f mHandleStartPosition
+field SellKimo 155 u8 mCursorPlaces
+note SellKimo.mCursorPlaces Bits 6 and 7: the row, kinds or shoulder buttons; bits 0 and 1: the place in the first row, 2 and 3: in the second.
+field TagCameraFocus 410 bool mIsDone
+field TagEventTalk 7AC TalkEvent mAutoTalkEvent
+field TagEventTalk A90 ActorTalker mAutoTalker
+field TagEventTalk AB8 bool mIsAutoTalkRequested
+field TalkWindow E4 StateMachine<TalkWindow> mTalkStateMachine
+field nw::lyt::TextBox F4 u8 mTextFlags
+note nw::lyt::TextBox.mTextFlags Bits 0 and 1: alignment of the lines; 2: the text changed; 3: shadow; 4: invisible border; 5: border in two passes; 6: lines are broken at the pane's width; 7: without a draw buffer of its own.
+field nw::snd::Sound3DActor 82 bool mIs3DFinalized
+field sead::AudioPlayer 124 s32 mRequiredBufferSize
+field sead::GameFrameworkCtrTriple 130 s32 mTopTripleBuffers[3]
+field sead::GameFrameworkCtrTriple 13C s32 mBottomTripleBuffers[3]
+field ActorBase 2A0 s32 mRailIndex
+field ActorBase 2A4 s32 mRailPointIndex
+note PullSwitchBase.mHandlePosition Where the handle is now, between mHandleStartPosition and mEndPosition.
+local 0053F164 info=c,0.2.r0
+enum Gfx/ShaderType u8 { cShaderType_Vertex = 0, cShaderType_Geometry = 1 }
+enum Gfx/SymbolType u8 { cSymbolType_Input = 1, cSymbolType_Float = 2 }
+inside nn::gr::BindSymbol BindSymbol(u8 shaderType, u8 symbolType) : mShaderType(shaderType), mSymbolType(symbolType), mStart(0xFF), mEnd(0xFF), mName(NULL) {}
+inside nn::gr::IndexStream IndexStream() : mAddress(0), mCount(0), mIsByte(false) {}
+inside nn::gr::Vertex Vertex() : mCommandSize(0) { memset(mCommand, 0, sizeof(mCommand)); for (s32 i = 0; i < 12; i++) { mIsAttributeEnabled[i] = 0; mInterleaveInfos[i].clear(); mConstAttributes[i].mDimension = 0; for (s32 j = 0; j < 4; j++) mConstAttributes[i].mValue[j] = 0.0f; } }
+inside nn::hid::TouchPanelReader TouchPanelReader(nn::hid::TouchPanel* touchPanel) : mTouchPanel(touchPanel), mIndex(-1) { mTick[0] = mTick[1] = -1; }
+inside CameraAnimPlayer CameraAnimPlayer() : mAnimation(NULL), mRequest(0), mSteepness(1.0f), mFrame(0.0f), mSpeed(1.0f), mIsPaused(true), mIsStarted(false) { memset(&mParam, 0, sizeof(mParam)); memset(mBaseView, 0, sizeof(mBaseView)); mBasePosition = mAt = mUp = mOffset = sead::Vector3f(); memset(mBaseProjection, 0, sizeof(mBaseProjection)); mParam.mStereoParam.mLevelDistance = 4.0f; mParam.mStereoParam.mFactor = 0.5f; }
+var 0070B9D0 s32 sDynamicMeshUniformsGuard
+var 0074F648 sead::Vector4f sDynamicMeshUniforms[2]
+field MassRupee 61C sead::Buffer<MassRupeeUnit> mUnits
+field MassTileIce 61C sead::Buffer<MassTileIceUnit> mUnits
+field MassIceBlock 620 sead::Buffer<MassIceBlockUnit> mUnits
+field MassPillarUp 61C sead::Buffer<MassPillarUpUnit> mUnits
+field MassGrassBase 630 sead::Buffer<MassGrassUnit> mUnits
+field MassShrubBase 62C sead::Buffer<MassShrubUnit> mUnits
+field MassFire 620 sead::Buffer<MassFireUnit> mUnits
+field MassRock 620 sead::Buffer<MassRockUnit> mUnits
+field MassYukaByun 61C sead::Buffer<MassYukaByunUnit> mUnits
+field MassYukaPera 61C sead::Buffer<MassYukaPeraUnit> mUnits
+field MassBlockColorBase 63C sead::Buffer<MassBlockColorUnit> mUnits
+field MassBlockColorWidth 638 sead::Buffer<MassBlockColorWidthUnit> mUnits
+field MassPot 620 sead::Buffer<MassPotUnit> mUnits
+enum System/TreeMapNodeColor u8 { cTreeMapNodeColor_Black = 0, cTreeMapNodeColor_Red = 1 }
+field MessageFileMapNode C TreeMapNodeColor mColor
+field FlowEntryMapNode C TreeMapNodeColor mColor
+field MapIconMapNode C TreeMapNodeColor mColor
+field LayoutTextureMapNode C TreeMapNodeColor mColor
+field StageOffsetMapNode C TreeMapNodeColor mColor
+field sead::StrTreeMapNode C TreeMapNodeColor mColor
+enum Sound/DriverCommandId u8 { cDriverCommandId_Reply = 2, cDriverCommandId_PlayerInitialize = 3, cDriverCommandId_PlayerFinalize = 4, cDriverCommandId_PlayerStart = 5, cDriverCommandId_PlayerStop = 6, cDriverCommandId_PlayerPause = 7, cDriverCommandId_PlayerParam = 8, cDriverCommandId_PlayerPanMode = 9, cDriverCommandId_PlayerPanCurve = 10, cDriverCommandId_PlayerFrontBypass = 11, cDriverCommandId_PlayerClearResourceFlag = 12, cDriverCommandId_SequenceSetup = 13, cDriverCommandId_SequenceLoad = 14, cDriverCommandId_SequencePrepare = 15, cDriverCommandId_SequenceSkip = 16, cDriverCommandId_SequenceTempoRatio = 17, cDriverCommandId_SequenceChannelPriority = 18, cDriverCommandId_SequenceLocalVariable = 19, cDriverCommandId_SequenceGlobalVariable = 20, cDriverCommandId_SequenceTrackVariable = 21, cDriverCommandId_SequenceTrackMute = 22, cDriverCommandId_SequenceTrackSilence = 23, cDriverCommandId_SequenceTrackVolume = 24, cDriverCommandId_SequenceTrackPitch = 25, cDriverCommandId_SequenceTrackPan = 26, cDriverCommandId_SequenceTrackSurroundPan = 27, cDriverCommandId_SequenceTrackLowPassFreq = 28, cDriverCommandId_SequenceTrackPanRange = 29, cDriverCommandId_SequenceTrackBiquadFilter = 30, cDriverCommandId_SequenceTrackBankIndex = 31, cDriverCommandId_SequenceTrackTranspose = 32, cDriverCommandId_SequenceTrackVelocityRange = 33, cDriverCommandId_WaveSoundPrepare = 34, cDriverCommandId_WaveSoundLoad = 35, cDriverCommandId_WaveSoundPriority = 36, cDriverCommandId_WaveSoundChannelPriority = 37, cDriverCommandId_StreamSetup = 38, cDriverCommandId_StreamPrepare = 39, cDriverCommandId_StreamHeaderLoaded = 40, cDriverCommandId_StreamDataLoaded = 41, cDriverCommandId_StreamTrackVolume = 42, cDriverCommandId_StreamTrackInitialVolume = 43, cDriverCommandId_StreamTrackPan = 44, cDriverCommandId_StreamTrackSurroundPan = 45, cDriverCommandId_Dispose = 46, cDriverCommandId_RegisterDisposeCallback = 47, cDriverCommandId_UnregisterDisposeCallback = 48, cDriverCommandId_AppendEffect = 49, cDriverCommandId_AppendSoftwareDelay = 50, cDriverCommandId_AppendSoftwareReverb = 51, cDriverCommandId_AppendDelay = 52, cDriverCommandId_AppendReverb = 53, cDriverCommandId_ClearEffects = 54, cDriverCommandId_SyncVoices = 55 }
+var 00693910 const s32 cActorId_EnemyMedium

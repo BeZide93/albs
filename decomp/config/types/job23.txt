@@ -1,0 +1,518 @@
+class 006E5940 PlayerModelJointCallback
+class S_0014D7F4 SpringVector3f
+class 006DA4A4 SoundSourceFactory
+class S_0049EF80 Segment3f
+class S_C_006E492C_3A0 PlayerTarget
+class 006E0754 PlayerStateSword
+class 006F0EAC CollisionShapeSphere
+class 006F0F20 CollisionShapeCylinder
+class 006C7E28 AreaChangeBase
+same S_00526744 ObjRentalItem
+same S_00526B84 ObjRentalItem
+same S_00526C94 ObjRentalItem
+same S_00526DA4 ObjRentalItem
+same S_00526FC4 ObjRentalItem
+same S_00526A74 ObjRentalItem
+same S_00526EB4 ObjRentalItem
+same S_00653DA4__ sead::Vector3f
+same S_006535CC__ sead::Vector3f
+same S_006528D0__ sead::Vector3f
+same S_00653004__ sead::Vector3f
+same S_0039DF7C ObjMediumGanonTrident
+same S_0039E0FC ObjMediumGanonTrident
+same S_0039E0FC_ ContactInfo
+same S_0039D304 ObjMediumGanonTrident
+same S_0039D304_ ContactInfo
+same S_0039D224 ObjMediumGanonTrident
+same S_0039D224_ ContactInfo
+same S_0039DE10 ObjMediumGanonTrident
+same S_0039DE10_ ContactInfo
+same S_002978EC SoundSource
+same S_00653004 C_006D968C
+same S_00653DA4 C_006D98CC
+same S_006535CC C_006D97AC
+same S_006528D0 NpcFortuneShopBase
+same S_00361A20 PlayerColliders
+same S_0053F4F8 ColliderAttr
+same S_00361B04 ContactInfo
+same S_00361BEC ContactInfo
+same S_00361FA4 ContactInfo
+same S_00362198 ContactInfo
+same S_00361BEC_2C ColliderAttr
+same S_00362198_2C ColliderAttr
+same S_002919CC PlayerStateSword
+same S_0031EFF0 PlayerStateSword
+same S_0033CA24 xlink::HandleELink
+same S_C_006E0754_194 xlink::EventELink
+same S_C_006E0754_1A4 xlink::EventELink
+same S_0014E9A0 ContactInfo
+same S_001910C4 ObjIceBlock
+same S_001910EC ObjIceBlock
+same S_0019111C ObjIceBlock
+same S_00191144 ObjIceBlock
+same S_001913AC ObjIceBlock
+same S_001913DC ObjIceBlock
+same S_00190994 ObjIceBlock
+same S_00190C9C ObjIceBlock
+same S_00190988 ObjIceBlock
+same S_00392AAC ObjIceBlock
+same S_00393144 ObjIceBlock
+same S_00191550 ActorParam
+same S_001912E0 ContactInfo
+same S_003929C4 FallMotion
+same S_003922C0 ActorParam
+same S_004A6710 xlink::UserInstanceSLink
+same S_00151328 Shadow
+same S_0029E9F0 ActorParam
+same S_00292184 PlayerStateMgr
+same S_0052FC3C_ ActorTable
+same S_00151B98 ActorParam
+same S_001520CC CrossMgr
+same S_001520C4 C_006DAF94
+same S_0052FC3C ActorBase
+enum Actor/ShopKind u8 { cShopKind_Rental = 0, cShopKind_Magic = 1, cShopKind_Item = 2, cShopKind_Fortune = 3, cShopKind_ItemOrMagic = 4 }
+enum Actor/TridentAttack s32 { cTridentAttack_None = 0, cTridentAttack_Thrust = 1, cTridentAttack_SecondThrust = 2, cTridentAttack_Swing = 3, cTridentAttack_Throw = 4 }
+enum Actor/ShopItemRequest u8 { cShopItemRequest_None = 0, cShopItemRequest_Remove = 1, cShopItemRequest_RentOut = 2, cShopItemRequest_SellOut = 3 }
+size SpringVector3f 18
+size Segment3f 18
+size PlayerTarget C
+size FallMotion 14
+file C_006E5940 Actor/Player/PlayerModelJointCallback
+file F_0014D994 Math/Spring
+file ObjRentalItem Actor/Object/ObjRentalItem
+file ObjMediumGanonTrident Actor/Boss/ObjMediumGanonTrident
+file C_006DA4A4 Sound/SoundSourceFactory
+file C_006E492C Actor/Player/PlayerColliders
+file C_006E0754 Actor/Player/PlayerStateSword
+file F_0014FDC4 Actor/Enemy/EnemyBaseWalk
+file F_001505D0 Actor/ActorGroundMaterial
+file F_001506F8 Actor/ActorGroundKind
+file ObjIceBlock Actor/Object/ObjIceBlock
+file TagSwitchSoundPlayer Actor/TagSwitchSoundPlayer
+file F_00151120 Actor/Object/ObjEyeBallHide
+file F_001511F0 Gfx/ShadowScale
+file F_001512B4 Gfx/Shadow
+file C_006C7E28 Actor/AreaChangeBase
+file AreaChangeScene Actor/AreaChangeScene
+file AreaThunder Actor/AreaThunder
+file F_00151788 Actor/AreaThunderFlash
+file F_00152078 Net/CrossMgrRequest
+note PlayerModelJointCallback Turns the player's head and upper body toward what the player looks at, joint by joint, while the model is animated.
+note SpringVector3f A position that swings to its target like a spring.
+note 0014D8A4 True once the value moves slower than stopSpeed.
+note ObjRentalItem Goods on a shop's shelf: they tell the shopkeeper what the player looks at.
+note ObjRentalItem.mActionWait Frames until the player can look at the goods again.
+note ObjRentalItem.mRequest What the shopkeeper asked for after the sale.
+note ObjMediumGanonTrident Yuga Ganon's trident: held by the boss, or thrown across the arena and back.
+note SoundSourceFactory Hands out the sound sources of one actor and takes them back.
+note 005264C0 True when the shopkeeper who sells these goods is near; with startsTalk the shopkeeper is told what is being bought.
+note Segment3f A line from one point to another.
+note 0049EF80 outRate is how far along the segment its closest point is, from 0 to 1.
+note Actor.mShieldCooldown Frames until the player's shield can stop this actor again.
+note PlayerTarget Something in front of the player that an action may be meant for; the smaller mDistance, the better.
+note 0014F804 False while the player's shield has just stopped the actor.
+note 0053F2D4 True when the player holds the shield toward the attack and the shield can stop it.
+note PlayerStateSword Everything the player does with the sword: cutting, holding it forward, charging, spinning and the great swing after a purple potion.
+note PlayerStateSword.mCancelsBrace The sword is not held forward after the cut, because it hit something.
+note 00537B48 0 to 3 for the player's own swords, 4 for any other.
+note 004A9948 The collider can be hit from every room.
+note 0014FDC4 Turns toward the target and walks once it lies ahead and is farther than one step.
+note ObjIceBlock An ice block the player can lift and throw: it slides, melts after 10 seconds and breaks what it hits.
+note TagSwitchSoundPlayer Plays a sound when one of its two flags goes on, at the actor it is linked to.
+note TagSwitchSoundPlayer.mIsContinuous Plays the first sound every frame until the second flag goes on.
+note TagSwitchSoundPlayer.mStopsFirst The second flag stops the first sound.
+note TagSwitchSoundPlayer.mPlaysAtStart Plays the sound of a flag that is on already, too.
+note AreaChangeBase A box that takes the player somewhere else when touched.
+note AreaChangeBase.mWallBody Stands in the way while the delegate forbids to leave; only the Lost Woods have one.
+note AreaChangeScene Takes the player to another stage: a door, stairs, the edge of a map or a fissure.
+note AreaChangeScene.mFindTimer Frames left to find the linked actor, which hides the fissure's effect while it exists and its flag is off.
+note 0053FD30 True when nothing keeps the player from going to another stage or room.
+note AreaThunder Lightning: flag 0 is on during a flash, and a material of the dungeon's map lights up.
+note 001520CC Takes the Shadow Link of a save file back out of what StreetPass sends.
+note 003790A0 Called after a joint's matrix was calculated, before those of its children.
+note ContactInfo.mOtherFlags The flags of the other collider's shape (CollisionShape::mFlags).
+note ObjMediumGanonTrident.mGuardTimer After the player's shield stopped the trident, it can't hit the player for these frames.
+note 005909A0 The C library's cosf.
+note 0059163C The C library's sinf.
+note 0048B330 The angle between both comes from atanTable, its sine from sSinCosTable (sine, its slope, cosine, its slope for each 256th of a turn).
+field PlayerModelJointCallback 4 PlayerModel* mPlayerModel
+field SpringVector3f 0 sead::Vector3f mValue
+field SpringVector3f C sead::Vector3f mVelocity
+field ObjRentalItem 478 ModelResource* mModelResource
+field ObjRentalItem 47C ModelResource* mSoldOutModelResource
+field ObjRentalItem 480 ActorModel* mModel
+field ObjRentalItem 484 ActorModel* mSoldOutModel
+field ObjRentalItem 488 ModelResource* mRentedOutModelResource
+field ObjRentalItem 48C ActorModel* mRentedOutModel
+field ObjRentalItem 4B4 Animator* mMaterialAnimator
+field ObjRentalItem 4B8 Animator* mRentedOutAnimator
+field ObjRentalItem 4BC CollisionShape* mShape
+field ObjRentalItem 4C0 CollisionBody* mBody
+field ObjRentalItem 4C4 f32 mPlayerY
+field ObjRentalItem 4C8 u16 mActionWait
+field ObjRentalItem 4CA u8 mItem
+field ObjRentalItem 4CB ShopKind mShopKind
+field ObjRentalItem 4CC u8 mMaterialAnim
+field ObjRentalItem 4CD ShopItemRequest mRequest
+field ObjRentalItem 4CE s8 mMaterialFrame
+field ObjMediumGanonTrident 430 Collider* mCollider
+field ObjMediumGanonTrident 434 CollisionShape* mShape
+field ObjMediumGanonTrident 438 Shadow* mShadow
+field ObjMediumGanonTrident 43C sead::Vector3f mPrevTipPosition
+field ObjMediumGanonTrident 448 sead::Vector3f mPrevCenter
+field ObjMediumGanonTrident 454 sead::Vector3f mThrowStart
+field ObjMediumGanonTrident 460 sead::Vector3f mThrowTarget
+field ObjMediumGanonTrident 478 sead::Vector3f mHitPosition
+field ObjMediumGanonTrident 484 sead::Vector3f mWallCorrection
+field ObjMediumGanonTrident 490 sead::Vector3f mArenaCenter
+field ObjMediumGanonTrident 49C TridentAttack mAttack
+field ObjMediumGanonTrident 4A0 s32 mThrowPhase
+field ObjMediumGanonTrident 4D4 ActorModel* mModel
+field ObjMediumGanonTrident 4D8 Timer mRecoilTimer
+field ObjMediumGanonTrident 4E4 Timer mAttackTimer
+field ObjMediumGanonTrident 4F0 Timer mStateTimer
+field ObjMediumGanonTrident 4FC Timer mGuardTimer
+field ObjMediumGanonTrident 508 bool mChecksContacts
+field ObjMediumGanonTrident 509 bool mHasHit
+field ObjMediumGanonTrident 51C sead::Quatf mRotation
+field ObjMediumGanonTrident 52C sead::Quatf mTargetRotation
+field SoundSourceFactory 4 sead::IDisposer mDisposer
+field SoundSourceFactory 14 EventPlayerHost* mHost
+field SoundSourceFactory 18 Actor* mActor
+field ObjMediumGanonTrident 4A4 ContactDelegate mFilterDelegate
+field ObjMediumGanonTrident 4B4 ContactDelegate mSwordDelegate
+field ObjMediumGanonTrident 4C4 ContactDelegate mAttackDelegate
+field ObjMediumGanonTrident 50C ContactDelegate mWallDelegate
+field Segment3f 0 sead::Vector3f mStart
+field Segment3f C sead::Vector3f mEnd
+field Actor 396 u8 mShieldCooldown
+field PlayerColliders 18 s32* mAngle
+field PlayerColliders 1C CollisionShapeSphere mBodyShape
+field PlayerColliders D4 CollisionShapeSphere mTargetShape
+field PlayerColliders 18C CollisionShapeCylinder mShieldShape
+field PlayerColliders 264 Collider mBodyCollider
+field PlayerColliders 2C8 Collider mMoveCollider
+field PlayerColliders 33F bool mIsHit
+field PlayerColliders 340 sead::Vector3f mHitPosition
+field PlayerColliders 34C s32 mAttackerId
+field PlayerColliders 350 ColliderAttr* mHitAttr
+field PlayerColliders 354 sead::Vector3f mHitCorrection
+field PlayerColliders 360 sead::Vector3f mAttackDirection
+field PlayerColliders 36C u16 mHitAttribute
+field PlayerColliders 370 s32 mHitCodes
+field PlayerTarget 0 s32 mActorId
+field PlayerTarget 4 f32 mDistance
+field PlayerTarget 8 s32 mUserData
+field PlayerColliders 394 sead::PtrArray<PlayerTarget> mTargets
+field PlayerColliders 3A0 PlayerTarget* mFreeTarget
+field PlayerColliders 3A4 PlayerTarget* mTargetBufferStart
+field PlayerColliders 3A8 PlayerTarget mTargetBuffer[32]
+field PlayerColliders 528 void* mTargetPtrs[32]
+field PlayerColliders 5C8 HitAttr* mShieldHitAttr
+field PlayerColliders 5CC HitAttr* mBodyHitAttr
+field PlayerColliders 5D0 bool mIsGroundBody
+field PlayerColliders 5D1 bool mHasHardHit
+field PlayerColliders 5D2 bool mHasMoveContact
+field PlayerStateSword 70 PlayerSword* mSword
+field PlayerStateSword 74 s8 mCut
+field PlayerStateSword 78 CollisionShapeCylinder mShape
+field PlayerStateSword 148 f32 mAnimRate
+field PlayerStateSword 14C f32 mPrevAnimRate
+field PlayerStateSword 150 s32 mHitJoint
+field PlayerStateSword 154 bool mIsColliderOn
+field PlayerStateSword 155 bool mHasRecoiled
+field PlayerStateSword 156 bool mCancelsBrace
+field PlayerStateSword 158 bool mSpinsInRecoil
+field PlayerStateSword 15C s32 mHitFrames
+field PlayerStateSword 160 s32 mRecoilTimer
+field PlayerStateSword 164 sead::Vector3f mSwordScale
+field PlayerStateSword 170 sead::Vector3f mCurrentScale
+field PlayerStateSword 17C s32 mChargeTimer
+field PlayerStateSword 180 sead::Vector3f mRecoilVelocity
+field PlayerStateSword 18C xlink::HandleELink mCutEffect
+field PlayerStateSword 194 xlink::HandleELink mRollCutEffect
+field PlayerStateSword 19C xlink::HandleELink mChargeEffect
+field PlayerStateSword 1A4 xlink::HandleELink mTerritoryEffect
+field PlayerStateSword 1AC ContactDelegate mContactDelegate
+field PlayerStateSword 1BC s32 mHitStopTimer
+field PlayerStateSword 1C0 Spring mRollSize
+field PlayerStateSword 1C8 f32 mStartY
+field FallMotion D bool mHasSound
+field FallMotion E bool mHasFallSound
+field FallMotion F bool mIsLarge
+field ObjIceBlock 4F4 ActorModel* mBlockModel
+field ObjIceBlock 51C CollisionShape* mShape
+field ObjIceBlock 520 Collider mCollider
+field ObjIceBlock 584 Shadow* mShadow
+field ObjIceBlock 588 bool mIsDone
+field ObjIceBlock 589 bool mHasCheckedFloor
+field ObjIceBlock 58C f32 mThrowerY
+field ObjIceBlock 590 f32 mScaleRate
+field ObjIceBlock 594 f32 mShapeOffsetY
+field ObjIceBlock 598 s32 mStartRoom
+field ObjIceBlock 59C Timer mThrowTimer
+field ObjIceBlock 5A8 Timer mSlideTimer
+field ObjIceBlock 5B4 sead::Vector3f mScale
+field ObjIceBlock 5C0 FallMotion mFallMotion
+field ObjIceBlock 5D4 ContactDelegate mWallDelegate
+field ObjIceBlock 5E4 ContactDelegate mBreakDelegate
+field ObjIceBlock 5F4 SoundHandle mBreakSound
+field FallMotion 10 bool mPlaysValley
+field TagSwitchSoundPlayer 40C sead::FixedSafeString<32> mName
+field TagSwitchSoundPlayer 438 s32 mSoundActorId
+field TagSwitchSoundPlayer 43C xlink::LocatorSLink mLocators[2]
+field TagSwitchSoundPlayer 464 s32 mSoundIds[2]
+field TagSwitchSoundPlayer 46C SoundHandle mSoundHandles[2]
+field TagSwitchSoundPlayer 52C bool mHasFlag[2]
+field TagSwitchSoundPlayer 52E bool mIsDone[2]
+field TagSwitchSoundPlayer 530 bool mIsInitialized
+field TagSwitchSoundPlayer 531 bool mIsContinuous
+field TagSwitchSoundPlayer 532 bool mStopsFirst
+field TagSwitchSoundPlayer 533 bool mPlaysAtStart
+field TagSwitchSoundPlayer 534 bool mPlaysInAllRooms
+field TagSwitchSoundPlayer 535 bool mIsInCurrentRoom
+field AreaChangeBase 40C CollisionBody* mBody
+field AreaChangeBase 410 CollisionBody* mWallBody
+field AreaChangeBase 414 CollisionShape* mShape
+field AreaChangeBase 418 u16 mAttribute
+field AreaChangeBase 420 bool mIsEnabled
+field AreaChangeScene 430 sead::Matrix34f mMatrix
+field AreaChangeScene 460 sead::Vector3f mDirection
+field AreaChangeScene 46C CollisionBody* mGroundBody
+field AreaChangeScene 470 CollisionShape* mGroundShape
+field AreaChangeScene 474 xlink::HandleELink mEffect
+field AreaChangeScene 47C s32 mLinkedActorId
+field AreaChangeScene 480 bool mHasLinkedActor
+field AreaChangeScene 481 bool mShowsEffect
+field AreaChangeScene 482 u16 mFindTimer
+field PlayerStateMgr D4 AreaChangeScene* mAreaChange
+field PlayerStateStageChange BB bool mShowsFissure
+field PlayerMgr 24 s32* mPlayerAngle
+field AreaThunder 430 s32 mTimer
+field AreaThunder 434 ActorModel* mMapModel
+field AreaThunder 438 s32 mMaterial
+field AreaThunder 43C s32 mMaterialKind
+field AreaThunder 440 f32 mBrightness
+field AreaThunder 444 f32 mTargetBrightness
+field C_006DAF94 514 CrossMgr* mCrossMgr
+field PlayerModel CA bool mIsLookingAt
+field PlayerModel CB bool mIsHeadTurned
+field PlayerModel D0 sead::Vector3f mLookAtPosition
+field PlayerModel DC SpringVector3f mHeadDirection
+field PlayerModel 120 f32 mLookAtDamping
+field PlayerModel 12C sead::Vector3f mLeftShoulderUp
+field PlayerModel 138 sead::Vector3f mLeftHandForward
+field PlayerModel 114 s32 mChestAngleY
+field PlayerModel 118 s32 mChestAngleX
+field SoundSource 4D bool mIsUsed
+field ContactInfo 24 s32 mOtherFlags
+field CollisionShape 2C s32 mFlags
+slot SoundSourceFactory 00 SoundSource* create()
+slot SoundSourceFactory 04 void release(SoundSource* source)
+slot AreaChangeBase 4C void onPlayerTouch()
+slot PlayerModelJointCallback 00 s32 onJoint(H3dSkeletonState* skeletonState, s32 joint)
+slot SoundSourceFactory 08 sead::Matrix34f* getMatrix()
+func 0014D7F4 f32 SpringVector3f::update(sead::Vector3f* target, f32 rate, f32 damping)
+func 0014D8A4 bool SpringVector3f::updateUntilStill(sead::Vector3f* target, f32 rate, f32 damping, f32 stopSpeed)
+func 00194684 void ObjRentalItem::initKind(s32* state, s32* model, s32* soldOutModel, s32* rentedOutModel)
+func 00194C14 void ObjRentalItem::updateModels()
+func 005264C0 bool ObjRentalItem::notifyShopkeeper(bool startsTalk)
+func 00526744 bool ObjRentalItem::notifyShopManItem(bool startsTalk)
+func 00526854 bool ObjRentalItem::notifyShopManMagic(bool startsTalk)
+func 00526964 bool ObjRentalItem::notifyStallkeeper(bool startsTalk)
+func 00526A74 bool ObjRentalItem::notifyFortuneGirl(bool startsTalk)
+func 00526B84 bool ObjRentalItem::notifyShopManItemUra(bool startsTalk)
+func 00526C94 bool ObjRentalItem::notifyShopManItemLake(bool startsTalk)
+func 00526DA4 bool ObjRentalItem::notifyShopManMagicUra(bool startsTalk)
+func 00526EB4 bool ObjRentalItem::notifyFortuneUra(bool startsTalk)
+func 00526FC4 bool ObjRentalItem::notifyShopManItemLakeUra(bool startsTalk)
+func 0014E338 ActorModel* Actor::createModelByName(const sead::SafeString& name, s32 a2, s32 a3, bool isEventModel, u8 a5, u8 a6)
+func 0039D5C8 void ObjMediumGanonTrident::updateModel()
+func 0039DC1C void ObjMediumGanonTrident::setAttack(TridentAttack attack, s32 frames)
+func 0039E1DC void ObjMediumGanonTrident::updateCollision()
+func 0039DF7C bool ObjMediumGanonTrident::tryCatch()
+func 0039E0FC bool ObjMediumGanonTrident::onAttackContact(ContactInfo* contact)
+func 0039D304 bool ObjMediumGanonTrident::filterAttack(ContactInfo* contact)
+func 0039D224 bool ObjMediumGanonTrident::onSwordContact(ContactInfo* contact)
+func 0039DE10 bool ObjMediumGanonTrident::onWallContact(ContactInfo* contact)
+func 0048B680 static void makeQuat(sead::Quatf* out, f32 angleX, f32 angleY, f32 angleZ)
+func 0014E640 void Actor::addSoundSource(SoundSource* source)
+func 00194BFC static ItemId ObjRentalItem::getRentalItem(s32 index)
+func 00194EF8 ObjRentalItem::ObjRentalItem(ActorParam* param)
+func 00653004 void C_006D968C::setGoods(s32* actorId, sead::Vector3f* position, u8 item, s32 rentalPrice, u16 price)
+func 00653DA4 void C_006D98CC::setGoods(s32* actorId, sead::Vector3f* position, s32 item, u16 price, s32 a5)
+func 006535CC void C_006D97AC::setGoods(s32* actorId, sead::Vector3f* position, s32 item, u16 price, s32 a5)
+func 0039E924 ObjMediumGanonTrident::ObjMediumGanonTrident(ActorParam* param)
+func 0049EF80 static f32 calcSegmentDistanceSq(sead::Vector3f* point, Segment3f* segment, f32* outRate)
+func 003623F8 PlayerColliders::PlayerColliders(PlayerObject* player)
+func 00361C34 void PlayerColliders::update()
+func 00361B04 bool PlayerColliders::onBodyContact(ContactInfo* contact)
+func 00361BEC bool PlayerColliders::onShieldContact(ContactInfo* contact)
+func 00361FA4 bool PlayerColliders::onTargetContact(ContactInfo* contact)
+func 00362198 bool PlayerColliders::filterShieldContact(ContactInfo* contact)
+func 003623E8 bool PlayerColliders::onMoveContact(ContactInfo* contact)
+func 00361910 bool PlayerColliders::checkShieldHit()
+func 003617B0 bool PlayerColliders::checkBodyHit(bool checksGroundBody, bool checksModelBody)
+func 0014F804 static bool startShieldCooldown(s32* actorId)
+func 0052E860 f32 PlayerObject::getBodyScale()
+func 0053F4F8 bool PlayerStateMgr::isHitDuringDash(s32 codes, ColliderAttr* attr)
+func 0054012C bool PlayerStateMgr::hasBodyCollider()
+func 0053F2D4 bool PlayerStateMgr::isGuarded(sead::Vector3f* attackDirection, sead::Vector3f* hitPosition, s32 codes, ColliderAttr* attr)
+func 0032079C PlayerStateSword::PlayerStateSword(PlayerStateArg* arg)
+func 0031E87C void PlayerStateSword::setColliderOn(bool isOn)
+func 0031E8D8 void PlayerStateSword::updateChargeEffect()
+func 0031E9A8 void PlayerStateSword::updateCutEffect()
+func 0031EBA0 bool PlayerStateSword::onContact(ContactInfo* contact)
+func 0031EDC4 bool PlayerStateSword::startRecoil(sead::Vector3f* position, bool spins, f32 speed)
+func 0031EFC4 bool PlayerStateSword::startCompete()
+func 005467E4 bool PlayerStateSword::isWallAhead(f32 distance)
+func 0014FF9C static void reflectContactWeapon(ContactInfo* contact, s32 hitFlags)
+func 001DB784 bool PlayerObject::fireSwordBeam()
+func 004EBA98 void SoundMgr::playSwordSwing()
+func 0053ECB4 sead::Matrix34f* PlayerModel::getHeadMatrix()
+func 0053ECD0 sead::Matrix34f* PlayerModel::getRootMatrix()
+func 0053ED90 sead::Matrix34f* PlayerModel::getLeftShoulderMatrix()
+func 00546488 sead::Vector3f* PlayerPart::getModelScale()
+func 00537B48 s32 PlayerItems::getSwordKind()
+func 004A3788 void xlink::HandleELink::fade()
+func 0028D700 void PlayerAnim::setFrame(f32 frame, f32 speed)
+func 0053EE20 f32 PlayerAnim::getSpeed()
+func 004A9948 void CollisionMgr::addGlobalCollider(Collider* collider, u8 layer)
+func 002917AC bool PlayerStateMgr::startSwordRecoil(sead::Vector3f* position, bool spins, f32 speed)
+func 002917DC bool PlayerStateMgr::startSwordRecoil(bool spins, f32 speed)
+func 00291918 bool PlayerStateMgr::startSwordCompete()
+func 0014FDC4 void EnemyBase::walkTo(sead::Vector3f* target, s32 maxTurn, f32 speed, f32 turnRate)
+func 00584E64 s32 ActorModel::getGroundMaterial()
+func 00584E70 s32 ActorModel::getGroundKind()
+func 001505D0 s32 Actor::getModelGroundMaterial()
+func 001506F8 s32 Actor::getModelGroundKind()
+func 00392ACC void FallMotion::startWaterDrop()
+func 00392C20 bool FallMotion::updateWaterDrop()
+func 00393164 void FallMotion::startFall()
+func 003929C4 bool FallMotion::updateFall()
+func 00191550 ObjIceBlock::ObjIceBlock(ActorParam* param)
+func 001507A4 bool ObjIceBlock::onWallContact(ContactInfo* contact)
+func 00151214 void ObjIceBlock::updateModel()
+func 001912E0 bool ObjIceBlock::onBreakContact(ContactInfo* contact)
+func 00191050 void ObjIceBlock::enterWait()
+func 0019111C void ObjIceBlock::enterLifted()
+func 00191144 void ObjIceBlock::enterThrown()
+func 001910C4 void ObjIceBlock::enterSlide()
+func 0019100C void ObjIceBlock::enterMelt()
+func 0019106C void ObjIceBlock::enterBreak()
+func 00393144 void ObjIceBlock::enterFall()
+func 00392AAC void ObjIceBlock::enterWaterDrop()
+func 00190C9C void ObjIceBlock::executeLifted()
+func 00190D4C void ObjIceBlock::executeThrown()
+func 00190994 void ObjIceBlock::executeSlide()
+func 001913DC void ObjIceBlock::executeMelt()
+func 00190988 void ObjIceBlock::executeBreak()
+func 001913AC void ObjIceBlock::executeFall()
+func 001910EC void ObjIceBlock::executeWaterDrop()
+func 00191494 void ObjIceBlock::executeWait(s32 a1)
+func 00361A20 bool PlayerColliders::findTargets(s32 a1, s32 a2)
+func 003922C0 TagSwitchSoundPlayer::TagSwitchSoundPlayer(ActorParam* param)
+func 00391F94 void TagSwitchSoundPlayer::initialize()
+func 0039222C void TagSwitchSoundPlayer::playSound(Actor* actor, s32 index)
+func 00150A20 void Actor::stopSE(s32 soundId, s32 fadeFrames)
+func 005817C0 void xlink::UserInstanceSLink::searchAsset(xlink::LocatorSLink* locator, const char* name)
+func 0025B824 void SoundHandle::setPitch(f32 pitch)
+func 004A7600 xlink::LocatorSLink::LocatorSLink()
+func 0010A464 SoundHandle::SoundHandle()
+func 0025B84C SoundHandle::~SoundHandle()
+func 00151328 sead::Matrix33f* Shadow::editRotation()
+func 0015133C void Shadow::setRotation(sead::Matrix33f* rotation)
+func 00151358 void Shadow::updateScale2()
+func 001515F8 AreaChangeBase::AreaChangeBase(ActorParam* param)
+func 001514C8 bool AreaChangeBase::isBlocked()
+func 0029E9F0 AreaChangeScene::AreaChangeScene(ActorParam* param)
+func 0029E7B0 void AreaChangeScene::updateFissureEffect()
+func 0052138C bool AreaChangeScene::getDestination(StageLocation* outLocation)
+func 00292184 void PlayerStateMgr::setAreaChange(AreaChangeScene* area)
+func 00361708 void PlayerMgr::startAreaChange(AreaChangeScene* area)
+func 0053FD30 bool PlayerStateMgr::canLeave(bool isRoomChange)
+func 0053FEF0 bool PlayerStateMgr::showsFissure()
+func 0053FEE8 bool PlayerMgr::showsFissure()
+func 00151B98 AreaThunder::AreaThunder(ActorParam* param)
+func 001520B0 static CameraView* constructCameraView(CameraView* view)
+func 001520CC void CrossMgr::deletePacket(s32 fileId)
+func 001520C4 void C_006DAF94::deletePacket(s32 fileId)
+func 0052FC3C ActorBase* ActorTable::findByPlacementId(s32 placementId, s32 roomParity, s32 skipCount)
+func 004EDEA0 void Collider::setOwner(s32* actorId)
+func 002978FC SoundSourceFactory::SoundSourceFactory(EventPlayerHost* host, Actor* actor)
+func 00297934 SoundSourceFactory::~SoundSourceFactory()
+func 00437950 static s32 compareTargetDistance(PlayerTarget* a, PlayerTarget* b)
+func 0048C258 static void sortPtrArray(sead::PtrArrayImpl* array, void* compare)
+func 005569D4 bool PlayerMgr::isGuarded(sead::Vector3f* attackDirection, sead::Vector3f* hitPosition, s32 flags, ColliderAttr* attr)
+func 005909A0 static f32 cosF(f32 angle)
+func 0059163C static f32 sinF(f32 angle)
+var 006A2B24 ItemId sRentalItems[10]
+var 007127E0 const char* sTagSwitchSoundNames[2]
+var 0070FB8C s32 sHeadTurnMax
+var 0070F7D0 s32 sTridentSpin
+var 0078C434 sead::Vector3f sTridentThrowTip
+var 0078C440 sead::Vector3f sTridentThrowEnd
+var 0078C44C sead::Vector3f sTridentSwingTip
+var 0078C458 sead::Vector3f sTridentSwingEnd
+var 0078C464 sead::Vector3f sTridentHeldTip
+var 0078C470 sead::Vector3f sTridentHeldEnd
+var 0078C47C sead::Vector3f sTridentTip
+var 0078C488 sead::Vector3f sTridentEnd
+var 00711D50 f32 sSwordAirFriction
+var 00711D54 s32 sSwordTurnSpeed
+var 00694508 f32* sThunderBrightness[4]
+var 006C3AB8 f32 sSinCosTable[1024]
+local 0048C258 num=0,0.1.r1 first=2e,0.1.r8 last=1a,0.0.r9 lastSwap=12,0.2.r10 i=17,0.0.r4 j=1d,0.1.r4 item=c,0.0.r7 next=12,0.1.r0 item2=20,0.0.r7 prev=26,0.1.r0
+local 00194684 item=8e,1.0.r0 beeFrame=ab,0.3.r0 potionKind=56,0.2.r0 rentalItem=10,0.2.r0
+local 005264C0 entry=14,0.5.r0 shopkeeper=1f,0.0.r1
+local 0039D760 handPosition=b48 handDirection=b3c turnRate=0,0.11.s17 handJoint=1b,0.1.r0 handMatrix=1b,0.6.r0 angle=46,0.3.r2 angle2=8e,0.3.r2 angle3=ae,0.3.r2 throwRate=57,1.0.s0 easedThrowRate=60,0.13.s0 returnRate=bf,1.0.s0 easedReturnRate=c8,0.15.s18 handJoint2=f9,0.2.r0 handMatrix2=f9,0.6.r1 framesLeft=104,0.0.r0
+local 0039E1DC tip=bf0 end=bcc center=b84 forward=b4c middle=b78 shadowScale=bd8 direction=be4 radius=ae,0.2.s17 halfRadius=b6,0.1.s0 height=b9,0.6.s0 shapeFlags=79,0.1.r1 isShadowVisible=2c,0.44.r1 isTouchingWall=114,0.6.r6 capsule=122,0.32.r0 capsule2=e4,0.3.r0 segmentRate=122,0.14.s0 ganon=ae,0.0.r5
+local 0039DF7C handDirection=b28 handPosition=b18 handJoint=10,0.1.r0 handMatrix=10,0.5.r0 handAngle=10,0.20.r5 angleDifference=b1c distanceAngle=10,0.38.r5 distanceX=3b,0.4.s0 distanceZ=3b,0.5.s1
+local 0039E0FC isPlayer=d,1.0.r1 isGuarded=23,0.6.r0
+local 00190994 correction=b68 center=b3c pushDirection=b48 circleArg=b5c scaleRate=13,0.10.s0
+local 00190D4C circleArg=b44 center=b28 scaleRate=c,0.14.s0
+local 00391CEC isWaiting=7d,1.0.r8 isAudible=1a,1.0.r9 soundActor=3c,0.1.r10 isOn=79,0.2.r0 isStopped=4e,0.2.r0 isPlaying=54,0.7.r0
+local 00391F94 hasAnySound=2d,0.1.r6 index=2d,0.2.r4 hasSound=32,1.0.r0 isWaiting=6e,1.0.r9 isAudible=65,0.0.k-44 isOn=6a,0.2.r0 soundActor=2a,1.0.k-48 soundName=34,0.3.r2
+local 0029E5E0 wallNormal=b28 facing=27,0.21.s0 playerDirection=15,0.6.r0
+local 0029E7B0 isVisible=1c,0.1.r5 effect=b28
+local 0029E9F0 kind=0,0.18.r0 isDestinationField=5c,0.2.r0 isField=68,1.0.r1 isLeavingToField=6f,0.1.F0 groundColorKind=70,1.0.r5 effectVariation=a6,0.15.r1 buffer=b2f0
+local 00151870 step=51,0.8.s0 nextBrightness=67,0.0.s0 alpha=51,0.4.s16 alphaByte=7b,0.12.r0
+local 0014FDC4 direction=b40 distance=0,0.31.s20 facing=0,0.36.s19 sin=b34 cos=b30
+local 0049EF80 along=b2c toPoint=b20 dot=0,0.20.s2 lengthSq=1e,0.2.s1 rate=0,0.18.s0 nearestX=1a,0.0.s1 nearestY=1a,0.1.s3 nearestZ=1a,0.2.s2 dx=38,0.3.s0 dy=38,0.4.s3 dz=38,0.5.s1
+local 0014D7F4 value=b38 difference=b20 acceleration=b50
+local 0014D8A4 value=b40 difference=b28 acceleration=b58
+local 00361FA4 forward=b38 direction=b4c facing=0,0.5.s17 distance=2e,0.17.s1
+local 00362198 toAttacker=b20 attackerAngle=66,0.2.r0 flags=7d,0.0.r0
+local 00361C34 isUnmerged=a,1.0.r6 speed=9e,0.4.s0
+local 003617B0 query=b48
+local 00361A20 query=b30
+local 0031F000 isColliderOn=0,0.3.r8 bladeOffset=57,0.7.s20 cutData=18b,0.12.r0 cutRate=18b,0.9.s0 cutSize=1df,0.27.s0 braceSize=263,0.21.s0 walkSize=2d3,0.21.s0 rollRate=47c,0.11.s0 bigRollRate=530,0.10.s0 isRollColliderOn=547,1.0.r5 heightChange=385,0.4.s0 fallHeight=129,0.4.s0
+local 0031EDC4 recoilSpeed=0,0.2.s16 direction=b38
+local 0031EBA0 toOther=b20 direction=b2c forward=b3c
+local 0031E54C angle=f,1.0.r0 isNewGroup=f,1.1.r5 attackFlags=75,0.16.r5 damage=8c,0.15.r0 angleDifference=b30
+local 005464DC start=b3c end=b30
+local 0031E9A8 matrix=b78 scale=8,0.85.s0
+local 0031E8D8 matrix=b70 scaleMatrix=b40 scale=7,0.9.s0
+local 001DB784 param=b2d8
+local 00526744 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526854 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526964 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526A74 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526B84 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526C94 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526DA4 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526EB4 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 00526FC4 entry=35,0.4.r2 shopkeeper=15,0.0.r0
+local 0048B330 toRate=0,0.3.s18 cosAngle=0,0.9.s2 isNegated=1e,1.1.r7 angle=2b,0.1.r0 sinAngle=24,0.5.s1 entry=48,0.5.r1 sine=48,0.10.s1 fromRate=59,1.0.s1 inverseSine=5b,0.2.s3 toAngle=5b,0.5.r1 fromEntry=5b,0.10.r0 toEntry=5b,0.20.r0
+local 0048B680 halfZ=0,0.4.s19 halfY=0,0.7.s20 halfX=0,0.12.s21 cosZ=0,0.9.s18 cosY=0,0.13.s17 cosX=0,0.18.s16 sinZ=0,0.22.s19 sinY=0,0.26.s20 sinX=0,0.27.s0
+local 0048B57C halfAngle=0,0.3.s17 cosHalf=0,0.8.s16 sinHalf=0,0.9.s0
+local 0048B740 cosZ=b28 cosY=b24 cosX=b14 sinZ=b20 sinY=b1c sinX=b18 cosZ2=0,0.15.s5 cosY2=0,0.16.s3 sinY2=0,0.17.s4 sinZ2=0,0.18.s2 sinX2=0,0.22.s1 cosX2=0,0.23.s0
+local 0048B5D4 sinHalf=b18 cosHalf=b14
+local 0039D5C8 handJoint=42,0.7.r0 rotation=b50 offset=b60 position=b20 modelScale=59,0.4.r0 modelScale2=32,0.4.r0
+local 0039DCB4 handJoint=c,0.1.r0 handMatrix=c,0.5.r5 forward=b20 forwardAngle=c,0.17.r0
+local 0039E924 ganon=1b0,0.34.r0 capsule=0,0.127.r0
+local 00151214 scale=0,0.16.s0 shapeY=0,0.28.s0
+local 001913DC framesLeft=0,0.3.r1
+local 00194D78 playerY=40,0.7.G0 heightChange=40,0.6.s0
+local 00194EF8 modelIndex=25,0.26.r2 soldOutIndex=89,0.0.r2 rentedOutIndex=97,0.0.r2
+local 0053FD30 isAllowed=45,1.0.r0 isRoomChangeAllowed=4f,0.3.r1

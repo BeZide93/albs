@@ -1,0 +1,673 @@
+same S_001119F4_ sead::Matrix34f
+class S_001150B0 sead::Matrix44f
+class C_006F7500 sead::Camera
+class C_006F5108 sead::LookAtCamera
+class C_006F5064 sead::OrthoCamera
+class C_006F50DC sead::DirectCamera
+class C_006F4F20 sead::Projection
+class C_006F6FFC sead::PerspectiveProjection
+class C_006F69D8 sead::FrustumProjection
+class C_006F5CBC sead::OrthoProjection
+class C_006F67AC sead::DirectProjection
+class C_006D7880 RenderCamera
+class C_006E632C StereoRenderCamera
+class S_003E22CC sead::StereoCamera
+class S_003E22D4 nn::ulcd::StereoCamera
+class S_0058FBCC StereoCameraParam
+class S_003E2E88 nn::ulcd::CameraAxes
+class C_006F50C8 sead::Decompressor
+class C_006F6704 sead::SZSDecompressor
+class S_004929F0 sead::SZSDecompContext
+class S_00492D98 sead::ResourceLoadArg
+class C_006F74F0 sead::Mutex
+class C_006EFD44 nn::ngc::ProfanityFilter
+class S_001164D4 nn::ngc::RegexPool
+class S_003D5AD0 nn::ngc::RegexToken
+class S_00100910 nn::ngc::RegexLexer
+class S_003D6A98_ nn::ngc::RegexSimpleMatcher
+class S_003D9888_4 nn::ngc::RegexRange
+class S_003D6FE0 nn::ngc::RegexCharSet
+class S_00676878 nn::ngc::RegexNfaTransition
+class S_00676824 nn::ngc::RegexDfaTransition
+class S_00676AA0 nn::ngc::RegexNfaTransitionNode
+class S_003D8A50_0_8 nn::ngc::RegexDfaTransitionNode
+class S_003DA36C nn::ngc::RegexNfaState
+class S_003D6F78_ nn::ngc::RegexNfaBuilder
+class S_003DA0FC nn::ngc::RegexNfaStateCopier
+class S_003D69CC nn::ngc::RegexDfaState
+class S_003D88D8 nn::ngc::RegexDfaStateNode
+class S_003D88D8__ nn::ngc::RegexDfaBuilder
+class S_003D57CC nn::ngc::RegexDfaRunner
+class S_003DA0FC_ nn::ngc::RegexStateMapNode
+class S_003C8BF0 ContentArchiveInfo
+same S_00115A90 sead::Matrix44f
+same S_001119F4 sead::Matrix34f
+same S_0058FBCC_ StereoCameraParam
+same S_003E23F4 nn::ulcd::StereoCamera
+same S_0053AB8C RenderCamera
+same S_0055A478 StereoRenderCamera
+same S_0048E924 sead::DirectCamera
+same S_00494EAC sead::FrustumProjection
+same S_00498470 sead::PerspectiveProjection
+same S_003E2E88_ sead::Vector3f
+same S_003D6F78__0 nn::ngc::RegexToken
+same S_003D697C nn::ngc::RegexLexer
+same S_00676A44_C nn::ngc::RegexRange
+same S_005645D8_ nn::ngc::RegexCharSet
+same S_0068FBAC nn::ngc::RegexNfaTransition
+same S_0068FB40 nn::ngc::RegexDfaTransition
+same S_003D87F4_8 nn::ngc::RegexNfaTransitionNode
+same S_003D57CC_0_C nn::ngc::RegexDfaTransitionNode
+same S_003D81CC___0 nn::ngc::RegexNfaState
+same S_003D8164 nn::ngc::RegexNfaBuilder
+same S_003D57CC_0 nn::ngc::RegexDfaStateNode
+same S_00115224 sead::Matrix44f
+same S_0057EAFC sead::Matrix44f
+same S_00115AC8 sead::Matrix44f
+same S_00115AC8_ sead::Matrix44f
+same S_00115B14 sead::Matrix44f
+same S_00115B3C sead::Matrix44f
+same S_0026EC7C RenderCamera
+same S_001309A4 StereoRenderCamera
+same S_003E1B2C sead::Vector3f
+same S_003E1B2C_ sead::Vector3f
+same S_003E1B2C__ sead::Vector3f
+same S_003D6A98___0 nn::ngc::RegexToken
+same S_003D67B4_0 nn::ngc::RegexToken
+same S_003D6330_0 nn::ngc::RegexToken
+same S_003D59C0 nn::ngc::RegexLexer
+same S_003D5A00 nn::ngc::RegexLexer
+same S_003D5A40 nn::ngc::RegexLexer
+same S_003D5A90 nn::ngc::RegexLexer
+same S_003D5D38 nn::ngc::RegexLexer
+same S_003D5E68 nn::ngc::RegexLexer
+same S_003D5E94 nn::ngc::RegexLexer
+same S_003D5EC0 nn::ngc::RegexLexer
+same S_003D5EEC nn::ngc::RegexLexer
+same S_003D5F80 nn::ngc::RegexLexer
+same S_003D5FAC nn::ngc::RegexLexer
+same S_003D5FD8 nn::ngc::RegexLexer
+same S_003D6004 nn::ngc::RegexLexer
+same S_003D6030 nn::ngc::RegexLexer
+same S_003D605C nn::ngc::RegexLexer
+same S_003D60C8 nn::ngc::RegexLexer
+same S_003D60F4 nn::ngc::RegexLexer
+same S_003D6120 nn::ngc::RegexLexer
+same S_003D614C nn::ngc::RegexLexer
+same S_003D6178 nn::ngc::RegexLexer
+same S_003D620C nn::ngc::RegexLexer
+same S_003D6238 nn::ngc::RegexLexer
+same S_003D6264 nn::ngc::RegexLexer
+same S_003D6290 nn::ngc::RegexLexer
+same S_003D62B4 nn::ngc::RegexLexer
+same S_003D6304 nn::ngc::RegexLexer
+same S_003D6364 nn::ngc::RegexLexer
+same S_003D63A4 nn::ngc::RegexLexer
+same S_003D63E4 nn::ngc::RegexLexer
+same S_003D6464 nn::ngc::RegexLexer
+same S_003D64D0 nn::ngc::RegexLexer
+same S_003D66F8 nn::ngc::RegexLexer
+same S_003D6738 nn::ngc::RegexLexer
+same S_003D6894 nn::ngc::RegexLexer
+same S_003D68D4 nn::ngc::RegexLexer
+same S_003D6914 nn::ngc::RegexLexer
+same S_003D9888_4_0 nn::ngc::RegexRange
+same S_003D9B18_4 nn::ngc::RegexRange
+same S_005645D8_4 nn::ngc::RegexRange
+same S_005645D8__4 nn::ngc::RegexRange
+same S_0068FB40_C nn::ngc::RegexRange
+same S_0068FBAC_C nn::ngc::RegexRange
+same S_00676878_C nn::ngc::RegexRange
+same S_00676878___C nn::ngc::RegexRange
+same S_003D9888 nn::ngc::RegexCharSet
+same S_003D9B18 nn::ngc::RegexCharSet
+same S_005645D8 nn::ngc::RegexCharSet
+same S_00676878__ nn::ngc::RegexNfaTransition
+same S_006769F0 nn::ngc::RegexNfaTransition
+same S_006769D8 nn::ngc::RegexNfaTransition
+same S_00676A44 nn::ngc::RegexNfaTransition
+same S_0067680C nn::ngc::RegexDfaTransition
+same S_003D9234_0_14 nn::ngc::RegexNfaTransitionNode
+same S_003D87F4 nn::ngc::RegexNfaState
+same S_003DA0FC_1C nn::ngc::RegexNfaState
+same S_003DA0FC_2C nn::ngc::RegexNfaState
+same S_003DA0FC__44 nn::ngc::RegexNfaState
+same S_003DA0FC__0 nn::ngc::RegexNfaState
+same S_003D8460__0 nn::ngc::RegexNfaState
+same S_003D6E80__ nn::ngc::RegexNfaBuilder
+same S_003D7C6C nn::ngc::RegexNfaBuilder
+same S_003D81CC nn::ngc::RegexNfaBuilder
+same S_003D8150 nn::ngc::RegexNfaBuilder
+same S_003D7F98 nn::ngc::RegexNfaBuilder
+same S_003D80DC nn::ngc::RegexNfaBuilder
+same S_003D9234_0 nn::ngc::RegexDfaStateNode
+same S_003D8A50_0 nn::ngc::RegexDfaStateNode
+enum Gfx/DevicePosture u8 { cDevicePosture_Same = 0, cDevicePosture_RotateRight = 1, cDevicePosture_RotateLeft = 2, cDevicePosture_RotateHalfAround = 3, cDevicePosture_FlipX = 4, cDevicePosture_FlipY = 5 }
+enum Library/RegexTokenType u8 { cRegexTokenType_Char = 0, cRegexTokenType_Or = 1, cRegexTokenType_BracketOpen = 2, cRegexTokenType_BracketOpenNot = 3, cRegexTokenType_BracketClose = 4, cRegexTokenType_Range = 5, cRegexTokenType_And = 6, cRegexTokenType_CharClass = 7, cRegexTokenType_NotCharClass = 8, cRegexTokenType_GroupOpen = 9, cRegexTokenType_GroupClose = 10, cRegexTokenType_ZeroOrOne = 11, cRegexTokenType_ZeroOrMore = 12, cRegexTokenType_OneOrMore = 13, cRegexTokenType_RepeatExactly = 14, cRegexTokenType_RepeatAtLeast = 15, cRegexTokenType_RepeatBetween = 16, cRegexTokenType_Anchor = 17, cRegexTokenType_End = 18 }
+enum Library/RegexAnchor u8 { cRegexAnchor_LineStart = 0, cRegexAnchor_LineEnd = 1, cRegexAnchor_WordBoundary = 2, cRegexAnchor_NotWordBoundary = 3, cRegexAnchor_TextStart = 4, cRegexAnchor_TextEnd = 5, cRegexAnchor_TextEndOrLastLine = 6 }
+enum Library/RegexTransitionKind u8 { cRegexTransitionKind_Epsilon = 1, cRegexTransitionKind_Char = 2, cRegexTransitionKind_CharSet = 3, cRegexTransitionKind_Anchor = 4 }
+enum Library/RegexLexerError s32 { cRegexLexerError_None = 0, cRegexLexerError_NoMemory = 1, cRegexLexerError_UnmatchedQuoteEnd = 2, cRegexLexerError_BadRepeat = 3, cRegexLexerError_TrailingBackslash = 4, cRegexLexerError_UnknownEscape = 5, cRegexLexerError_BadHex = 6, cRegexLexerError_BadOctal = 7, cRegexLexerError_BadControlChar = 8, cRegexLexerError_BadClassName = 9 }
+enum Library/RegexParseResult s32 { cRegexParseResult_Ok = 0, cRegexParseResult_SequenceEnd = 1, cRegexParseResult_NoMemory = 2, cRegexParseResult_UnmatchedGroup = 3, cRegexParseResult_NothingToRepeat = 4, cRegexParseResult_UnmatchedBracket = 5, cRegexParseResult_EmptyBrackets = 6, cRegexParseResult_BadRange = 7, cRegexParseResult_UnexpectedToken = 8 }
+enum Library/RegexSimpleMatch s32 { cRegexSimpleMatch_NotSimple = 0, cRegexSimpleMatch_Match = 1, cRegexSimpleMatch_NoMatch = 2 }
+enum Library/ProfanityPatternList u8 { cProfanityPatternList_Japanese = 0, cProfanityPatternList_AmericanEnglish = 1, cProfanityPatternList_CanadianFrench = 2, cProfanityPatternList_LatinAmericanSpanish = 3, cProfanityPatternList_BritishEnglish = 4, cProfanityPatternList_EuropeanFrench = 5, cProfanityPatternList_German = 6, cProfanityPatternList_Italian = 7, cProfanityPatternList_EuropeanSpanish = 8, cProfanityPatternList_Dutch = 9, cProfanityPatternList_Korean = 10, cProfanityPatternList_Chinese = 11, cProfanityPatternList_Portuguese = 12, cProfanityPatternList_Russian = 13, cProfanityPatternList_SouthAmericanPortuguese = 14, cProfanityPatternList_Taiwanese = 15, cProfanityPatternList_TaiwaneseEnglish = 16 }
+size S_003E22D4 60
+size S_003E22CC 2D0
+size S_001164D4 C
+size S_003D5AD0 10
+size S_00100910 1C
+size S_003D6A98_ 8
+size S_003D9888_4 C
+size S_003D6FE0 C
+size S_00676878 14
+size S_00676824 14
+size S_00676AA0 1C
+size S_003D8A50_0_8 1C
+size S_003DA36C 18
+size S_003D6F78_ 1C
+size S_003DA0FC 14
+size S_003D69CC 28
+size S_003D88D8 30
+size S_003D88D8__ 18
+size S_003D57CC 4
+size nn::ngc::RegexStateMapNode 10
+file C_006E632C Gfx/StereoRenderCamera
+file F_00115A90 Math/Matrix44
+file F_00115B68 Math/VectorCalc
+file C_006F6704 Resource/SZSDecompressor
+file C_006F74F0 System/Mutex
+file F_00115F10 Library/DuplicateHandle
+file F_00115F34 Library/LongDivision
+file C_006EFD44 Library/ProfanityFilter
+note 0011629C strncmp of the C library
+note 00115F34 Unsigned 64-bit division of the compiler's library
+note 0011624C Signed 64-bit division of the compiler's library
+note nn::ngc::ProfanityFilter Checks words against the list of forbidden words of the system's archive "ngword:".
+note 003D6B50 Patterns of plain characters, with .* or an anchor around them at most, need no automaton.
+note 003DAEB4 Drops spaces, writes kana as large full-width katakana and full-width letters and digits as half-width ones.
+note 003DA0A0 Four characters: the one asked for and up to three with the same letter in another case.
+note 003D5AD0 Spaces are skipped, and what stands between \Q and \E is taken as it is.
+note 003D7634 parseSequence is in here a second time.
+note 00493250 Handles files with the extension "szs"; without a buffer of its own one is made for each file.
+note 003E2B04 The depth is computed from the real distance between the eyes and the screen.
+note 0048E924 Fills the cameras and projections of both eyes out of the ones in the middle.
+note 0055A478 The frustum of one eye between other near and far planes.
+note 00492298 The identity when the matrix has no inverse.
+note 00115B68 The rotation that turns one direction into the other; the identity when they are opposite.
+note ContentArchiveInfo Which content of which title an archive is opened from.
+note 00116224 Signed 64-bit shift to the right of the compiler's library
+note 003D25A0 The console's region; a free function, no object is used.
+note 003C7EC0 32 bytes for every open file and 24 for every open directory
+field S_001150B0 0 f32 m[4][4]
+field sead::Camera 4 sead::Matrix34f mMatrix
+field sead::LookAtCamera 34 sead::Vector3f mPosition
+field sead::LookAtCamera 40 sead::Vector3f mAt
+field sead::LookAtCamera 4C sead::Vector3f mUp
+field sead::DirectCamera 34 sead::Matrix34f mDirectMatrix
+field sead::Projection 4 bool mIsDirty
+field sead::Projection 5 bool mIsDeviceDirty
+field sead::Projection 8 sead::Matrix44f mMatrix
+field sead::Projection 48 sead::Matrix44f mDeviceMatrix
+field sead::Projection 88 DevicePosture mDevicePosture
+field sead::Projection 8C f32 mDeviceZScale
+field sead::Projection 90 f32 mDeviceZOffset
+field sead::PerspectiveProjection 94 f32 mNear
+field sead::PerspectiveProjection 98 f32 mFar
+field sead::PerspectiveProjection 9C f32 mAngle
+field sead::PerspectiveProjection A0 f32 mFovySin
+field sead::PerspectiveProjection A4 f32 mFovyCos
+field sead::PerspectiveProjection A8 f32 mFovyTan
+field sead::PerspectiveProjection AC f32 mAspect
+field sead::PerspectiveProjection B0 sead::Vector2f mOffset
+field sead::FrustumProjection 94 f32 mNear
+field sead::FrustumProjection 98 f32 mFar
+field sead::FrustumProjection 9C f32 mTop
+field sead::FrustumProjection A0 f32 mBottom
+field sead::FrustumProjection A4 f32 mLeft
+field sead::FrustumProjection A8 f32 mRight
+field sead::DirectProjection 94 sead::Matrix44f mDirectMatrix
+field RenderCamera 10 sead::LookAtCamera mLookAtCamera
+field RenderCamera 68 sead::PerspectiveProjection mPerspectiveProjection
+field RenderCamera 120 sead::Matrix34f mInverseViewMatrix
+field RenderCamera 150 sead::Matrix44f mInverseProjectionMatrix
+field RenderCamera 190 sead::DirectCamera mDirectCamera
+field RenderCamera 1F4 sead::DirectProjection mDirectProjection
+field RenderCamera 2C8 u32 mFlags
+field StereoCameraParam 0 f32 mLevelDistance
+field StereoCameraParam 4 f32 mFactor
+field StereoCameraParam 8 bool mIsReal
+field StereoRenderCamera 528 sead::StereoCamera mStereoCamera
+field sead::StereoCamera 0 sead::DirectProjection mLeftProjection
+field sead::StereoCamera D4 sead::DirectProjection mRightProjection
+field sead::StereoCamera 1A8 sead::DirectCamera mLeftCamera
+field sead::StereoCamera 20C sead::DirectCamera mRightCamera
+field sead::StereoCamera 270 nn::ulcd::StereoCamera mStereoCamera
+field nn::ulcd::StereoCamera 0 f32 mLeft
+field nn::ulcd::StereoCamera 4 f32 mRight
+field nn::ulcd::StereoCamera 8 f32 mBottom
+field nn::ulcd::StereoCamera C f32 mTop
+field nn::ulcd::StereoCamera 10 f32 mNear
+field nn::ulcd::StereoCamera 14 f32 mFar
+field nn::ulcd::StereoCamera 18 sead::Vector3f mPosition
+field nn::ulcd::StereoCamera 24 sead::Vector3f mRightDirection
+field nn::ulcd::StereoCamera 30 sead::Vector3f mUpDirection
+field nn::ulcd::StereoCamera 3C sead::Vector3f mTargetDirection
+field nn::ulcd::StereoCamera 48 f32 mLimitParallax
+field nn::ulcd::StereoCamera 4C f32 mLevelWidth
+field nn::ulcd::StereoCamera 50 f32 mLevelDistance
+field nn::ulcd::StereoCamera 54 f32 mNearDistance
+field nn::ulcd::StereoCamera 58 f32 mFarDistance
+field nn::ulcd::StereoCamera 5C f32 mEyeOffset
+field nn::ulcd::CameraAxes 0 sead::Vector3f mRight
+field nn::ulcd::CameraAxes C sead::Vector3f mUp
+field nn::ulcd::CameraAxes 18 sead::Vector3f mTarget
+field StereoRenderCamera 7F8 StereoCameraParam mStereoParam
+field StereoRenderCamera 804 f32 mNear
+field StereoRenderCamera 808 f32 mFar
+field sead::SZSDecompressor 4C u32 mWorkSize
+field sead::SZSDecompressor 50 u8* mWorkBuffer
+field sead::SZSDecompContext 0 u8* mDest
+field sead::SZSDecompContext 4 s32 mDestCount
+field sead::SZSDecompContext 8 s32 mForceDestCount
+field sead::SZSDecompContext C u8 mFlagMask
+field sead::SZSDecompContext D u8 mFlags
+field sead::SZSDecompContext E u8 mPackHigh
+field sead::SZSDecompContext F u8 mStep
+field sead::SZSDecompContext 10 u16 mLzOffset
+field sead::SZSDecompContext 12 u8 mHeaderSize
+field sead::ResourceLoadArg 0 sead::SafeString mPath
+field sead::ResourceLoadArg 8 sead::Heap* mInstanceHeap
+field sead::ResourceLoadArg C sead::Heap* mLoadDataHeap
+field sead::ResourceLoadArg 10 s32 mInstanceAlignment
+field sead::ResourceLoadArg 14 s32 mLoadDataAlignment
+field sead::ResourceLoadArg 18 u8* mLoadDataBuffer
+field sead::ResourceLoadArg 1C u32 mLoadDataBufferSize
+field sead::ResourceLoadArg 28 u32 mDivSize
+field sead::Mutex 10 u32 mHandle
+field nn::ngc::RegexPool 0 u8* mUsed
+field nn::ngc::RegexPool 4 u8* mBlocks
+field nn::ngc::RegexPool 8 u32 mNext
+field nn::ngc::RegexToken 0 nn::ngc::RegexToken* mPrev
+field nn::ngc::RegexToken 4 nn::ngc::RegexToken* mNext
+field nn::ngc::RegexToken 8 RegexTokenType mType
+field nn::ngc::RegexToken A u16 mValue
+field nn::ngc::RegexToken C u16 mMax
+field nn::ngc::RegexLexer 0 nn::ngc::RegexToken* mLastToken
+field nn::ngc::RegexLexer 4 nn::ngc::RegexToken* mFirstToken
+field nn::ngc::RegexLexer 8 nn::ngc::RegexPool* mPool
+field nn::ngc::RegexLexer C const char16* mPattern
+field nn::ngc::RegexLexer 10 s32 mPosition
+field nn::ngc::RegexLexer 14 s32 mLength
+field nn::ngc::RegexLexer 18 s32 mBracketDepth
+field nn::ngc::RegexSimpleMatcher 0 const char16* mText
+field nn::ngc::RegexSimpleMatcher 4 u32 mLength
+field nn::ngc::RegexRange 0 nn::ngc::RegexRange* mPrev
+field nn::ngc::RegexRange 4 nn::ngc::RegexRange* mNext
+field nn::ngc::RegexRange 8 u16 mFirst
+field nn::ngc::RegexRange A u16 mLast
+field nn::ngc::RegexCharSet 0 nn::ngc::RegexRange* mLastRange
+field nn::ngc::RegexCharSet 4 nn::ngc::RegexRange* mFirstRange
+field nn::ngc::RegexCharSet 8 nn::ngc::RegexPool* mPool
+field nn::ngc::RegexNfaTransition 0 nn::ngc::RegexNfaState* mTarget
+field nn::ngc::RegexNfaTransition 4 RegexTransitionKind mKind
+field nn::ngc::RegexNfaTransition 6 u16 mValue
+field nn::ngc::RegexNfaTransition 8 nn::ngc::RegexCharSet mCharSet
+field nn::ngc::RegexNfaTransitionNode 0 nn::ngc::RegexNfaTransitionNode* mPrev
+field nn::ngc::RegexNfaTransitionNode 4 nn::ngc::RegexNfaTransitionNode* mNext
+field nn::ngc::RegexNfaTransitionNode 8 nn::ngc::RegexNfaTransition mTransition
+field nn::ngc::RegexDfaTransition 0 nn::ngc::RegexDfaStateNode* mTarget
+field nn::ngc::RegexDfaTransition 4 RegexTransitionKind mKind
+field nn::ngc::RegexDfaTransition 6 u16 mValue
+field nn::ngc::RegexDfaTransition 8 nn::ngc::RegexCharSet mCharSet
+field nn::ngc::RegexDfaTransitionNode 0 nn::ngc::RegexDfaTransitionNode* mPrev
+field nn::ngc::RegexDfaTransitionNode 4 nn::ngc::RegexDfaTransitionNode* mNext
+field nn::ngc::RegexDfaTransitionNode 8 nn::ngc::RegexDfaTransition mTransition
+field nn::ngc::RegexNfaState 0 nn::ngc::RegexNfaState* mPrev
+field nn::ngc::RegexNfaState 4 nn::ngc::RegexNfaState* mNext
+field nn::ngc::RegexNfaState 8 nn::ngc::RegexNfaTransitionNode* mLastTransition
+field nn::ngc::RegexNfaState C nn::ngc::RegexNfaTransitionNode* mFirstTransition
+field nn::ngc::RegexNfaState 10 nn::ngc::RegexPool* mPool
+field nn::ngc::RegexNfaState 14 s32 mIndex
+field nn::ngc::RegexNfaBuilder 0 nn::ngc::RegexToken* mToken
+field nn::ngc::RegexNfaBuilder 4 nn::ngc::RegexNfaState* mLastState
+field nn::ngc::RegexNfaBuilder 8 nn::ngc::RegexNfaState* mFirstState
+field nn::ngc::RegexNfaBuilder C nn::ngc::RegexPool* mStatePool
+field nn::ngc::RegexNfaBuilder 10 nn::ngc::RegexNfaState* mAcceptState
+field nn::ngc::RegexNfaBuilder 14 nn::ngc::RegexPool* mPool
+field nn::ngc::RegexNfaBuilder 18 s32 mGroupDepth
+field nn::ngc::RegexDfaState 0 nn::ngc::RegexDfaTransitionNode* mLastTransition
+field nn::ngc::RegexDfaState 4 nn::ngc::RegexDfaTransitionNode* mFirstTransition
+field nn::ngc::RegexDfaState 8 nn::ngc::RegexPool* mTransitionPool
+field nn::ngc::RegexDfaState C nn::ngc::RegexNfaTransitionNode* mLastNfaTransition
+field nn::ngc::RegexDfaState 10 nn::ngc::RegexNfaTransitionNode* mFirstNfaTransition
+field nn::ngc::RegexDfaState 14 nn::ngc::RegexPool* mNfaTransitionPool
+field nn::ngc::RegexDfaState 18 nn::ngc::RegexPool* mPool
+field nn::ngc::RegexDfaState 1C u8* mNfaStates
+field nn::ngc::RegexDfaState 20 u32 mNfaStateCount
+field nn::ngc::RegexDfaState 24 bool mIsAccepting
+field nn::ngc::RegexDfaStateNode 0 nn::ngc::RegexDfaStateNode* mPrev
+field nn::ngc::RegexDfaStateNode 4 nn::ngc::RegexDfaStateNode* mNext
+field nn::ngc::RegexDfaStateNode 8 nn::ngc::RegexDfaState mState
+field nn::ngc::RegexDfaBuilder 0 nn::ngc::RegexPool* mPool
+field nn::ngc::RegexDfaBuilder 4 nn::ngc::RegexDfaStateNode* mLastState
+field nn::ngc::RegexDfaBuilder 8 nn::ngc::RegexDfaStateNode* mFirstState
+field nn::ngc::RegexDfaBuilder C nn::ngc::RegexPool* mStatePool
+field nn::ngc::RegexDfaBuilder 10 u32 mNfaStateCount
+field nn::ngc::RegexDfaBuilder 14 nn::ngc::RegexNfaState** mNfaStates
+field nn::ngc::RegexDfaRunner 0 nn::ngc::RegexDfaStateNode* mState
+field nn::ngc::ProfanityFilter 18 bool mHasMemoryBlock
+field nn::ngc::ProfanityFilter 19 bool mIsArchiveMounted
+field nn::ngc::ProfanityFilter 1A bool mSkipsAtSignCheck
+field nn::ngc::ProfanityFilter 1B ProfanityPatternList mPatternList
+field nn::ngc::ProfanityFilter 1C void* mWorkMemory
+field nn::ngc::ProfanityFilter 20 u8* mRegexWork
+field nn::ngc::ProfanityFilter 24 char16* mPatternText
+field nn::ngc::ProfanityFilter 28 u8* mArchiveWork
+field nn::ngc::ProfanityFilter 2C u16* mWords
+field nn::ngc::RegexStateMapNode 0 nn::ngc::RegexStateMapNode* mPrev
+field nn::ngc::RegexStateMapNode 4 nn::ngc::RegexStateMapNode* mNext
+field nn::ngc::RegexStateMapNode 8 nn::ngc::RegexNfaState* mOriginal
+field nn::ngc::RegexStateMapNode C nn::ngc::RegexNfaState* mCopy
+field nn::ngc::RegexNfaStateCopier 0 nn::ngc::RegexStateMapNode* mLastNode
+field nn::ngc::RegexNfaStateCopier 4 nn::ngc::RegexStateMapNode* mFirstNode
+field nn::ngc::RegexNfaStateCopier 8 nn::ngc::RegexPool* mPool
+field nn::ngc::RegexNfaStateCopier C nn::ngc::RegexNfaState** mStates
+field nn::ngc::RegexNfaStateCopier 10 nn::ngc::RegexPool* mTransitionPool
+field sead::Decompressor 10 sead::ListNode mListNode
+field sead::Decompressor 18 sead::Decompressor* mListObject
+field sead::Decompressor 1C s32 mList
+field sead::Decompressor 20 sead::FixedSafeString<32> mExt
+field ContentArchiveInfo 0 s32 mProgramIdLow
+field ContentArchiveInfo 4 s32 mProgramIdHigh
+field ContentArchiveInfo 8 s32 mMediaType
+field ContentArchiveInfo C s32 mIndex
+slot sead::Projection 10 s32 getProjectionType()
+slot sead::Projection 14 void doUpdateMatrix(sead::Matrix44f* matrix)
+slot sead::Projection 18 void doUpdateDeviceMatrix(sead::Matrix44f* deviceMatrix, sead::Matrix44f* matrix, s32 posture)
+slot RenderCamera 10 void updateMatrices()
+slot RenderCamera 14 void copyFrom(RenderCamera* other)
+slot RenderCamera 18 sead::Camera* getCamera(bool isLeftEye)
+slot RenderCamera 20 sead::Projection* getProjection(bool isLeftEye)
+slot RenderCamera 28 void setDefaultProjection()
+slot sead::LookAtCamera 10 void doUpdateMatrix(sead::Matrix34f* matrix)
+slot sead::DirectCamera 10 void doUpdateMatrix(sead::Matrix34f* matrix)
+slot sead::SZSDecompressor 8 u8* tryDecompFromDevice(sead::ResourceLoadArg* loadArg, sead::Resource* resource, u32* outSize, u32* outAllocSize, bool* outAllocated)
+slot nn::ngc::ProfanityFilter 14 s32 checkProfanityWords(u32* results, s32 patternList, const char16** words, u32 count)
+func 0057D258 sead::Matrix44f* sead::Projection::getProjectionMatrix()
+func 0057D5C4 sead::Matrix44f* sead::Projection::getDeviceProjectionMatrix()
+func 00493EE0 void sead::DirectProjection::setDirectProjectionMatrix(sead::Matrix44f* matrix, s32 posture)
+func 0049840C void sead::PerspectiveProjection::set(f32 near, f32 far, f32 fovy, f32 aspect)
+func 00498470 void sead::PerspectiveProjection::setTBLR(f32 top, f32 bottom, f32 left, f32 right)
+func 00494EAC void sead::FrustumProjection::setTBLR(f32 top, f32 bottom, f32 left, f32 right)
+func 0055A478 void StereoRenderCamera::getEyeFrustum(sead::FrustumProjection* frustum, bool isLeftEye, f32 near, f32 far)
+func 0058FBCC void StereoCameraParam::copyFrom(StereoCameraParam* other)
+func 004956E0 sead::StereoCamera::StereoCamera()
+func 004940D0 sead::StereoCamera::~StereoCamera()
+func 003E22CC void sead::StereoCamera::initialize()
+func 003E2E68 void sead::StereoCamera::finalize()
+func 00495670 void sead::StereoCamera::calculateMatrices(sead::Projection* projection, sead::Camera* camera, f32 levelDistance, f32 factor)
+func 004956A8 void sead::StereoCamera::calculateMatricesReal(sead::Projection* projection, sead::Camera* camera, f32 levelDistance, f32 factor)
+func 0048E924 void calculateStereoMatrices(nn::ulcd::StereoCamera* stereoCamera, sead::DirectProjection* leftProjection, sead::DirectCamera* leftCamera, sead::DirectProjection* rightProjection, f32 levelDistance, f32 factor, sead::DirectCamera* rightCamera, sead::Projection* projection, sead::Camera* camera, s32 isReal)
+func 0048A2C4 void getFrustumFromMatrix(f32* top, f32* bottom, f32* left, f32* right, f32* near, f32* far, sead::Matrix44f* matrix)
+func 003E2E74 nn::ulcd::StereoCamera::StereoCamera()
+func 003E22D4 void nn::ulcd::StereoCamera::initialize()
+func 003E2E70 void nn::ulcd::StereoCamera::finalize()
+func 003E23A4 void nn::ulcd::StereoCamera::setBaseCamera(sead::Matrix34f* view)
+func 003E2E88 static void nn::ulcd::StereoCamera::getCameraInfo(sead::Matrix34f* view, sead::Vector3f* position, nn::ulcd::CameraAxes* axes)
+func 003E27CC void nn::ulcd::StereoCamera::calculateMatrices(sead::Matrix44f* leftProjection, sead::Matrix34f* leftView, sead::Matrix44f* rightProjection, f32 levelDistance, f32 factor, sead::Matrix34f* rightView, s32 pivot)
+func 003E2B04 void nn::ulcd::StereoCamera::calculateMatricesReal(sead::Matrix44f* leftProjection, sead::Matrix34f* leftView, sead::Matrix44f* rightProjection, f32 levelDistance, f32 factor, sead::Matrix34f* rightView, s32 pivot)
+func 00564688 f32 nn::ulcd::StereoCamera::getMaxParallax()
+func 00115B3C void sead::Matrix44f::makeIdentity()
+func 00492298 void sead::Matrix44f::setInverse(sead::Matrix44f* matrix)
+func 00115A90 void sead::Matrix44f::transpose()
+func 00115AC8 void sead::Matrix44f::setTranspose(sead::Matrix44f* matrix)
+func 00115B14 void sead::Matrix44f::makeZero()
+func 00115B68 bool makeVectorRotation(sead::Quatf* out, sead::Vector3f* from, sead::Vector3f* to)
+func 00115C14 f32 normalizeVector(sead::Vector2f* vector)
+func 00115C8C void multiplyComponents(sead::Vector3f* out, sead::Vector3f* a, sead::Vector3f* b)
+func 00115CA8 void transformPoint(sead::Vector3f* out, sead::Matrix34f* matrix, sead::Vector3f* point)
+func 00115CE4 void transformVector(sead::Vector3f* out, sead::Matrix33f* matrix, sead::Vector3f* vector)
+func 00115D18 void rotateVector(sead::Vector3f* out, sead::Matrix34f* matrix, sead::Vector3f* vector)
+func 00115D54 void divideComponents(sead::Vector3f* out, sead::Vector3f* a, sead::Vector3f* b)
+func 00115E10 void crossProduct(sead::Vector3f* out, sead::Vector3f* a, sead::Vector3f* b)
+func 00493250 sead::SZSDecompressor::SZSDecompressor(u32 workSize, u8* workBuffer)
+func 0049338C sead::SZSDecompressor::~SZSDecompressor()
+func 00492D50 static u32 sead::SZSDecompressor::getDecompSize(const void* src)
+func 00492D74 static u32 sead::SZSDecompressor::getDecompAlignment(const void* src)
+func 004929F0 static s32 sead::SZSDecompressor::streamDecomp(sead::SZSDecompContext* context, const void* src, u32 len)
+func 00492D20 void sead::SZSDecompContext::initialize(void* dst)
+func 00115E38 s32 decodeSZS(void* dst, const void* src)
+func 0049BAA8 sead::Mutex::Mutex()
+func 0049BAF8 sead::Mutex::~Mutex()
+func 00115EF8 s32 svcCreateMutex(u32* outHandle, bool isInitiallyLocked)
+func 00115F10 s32 svcDuplicateHandle(u32* outHandle, u32 handle)
+func 0011629C s32 compareStrings(const char* a, const char* b, s32 length)
+func 003DA5D8 nn::ngc::RegexPool::RegexPool()
+func 001164D4 void nn::ngc::RegexPool::initialize(void* work)
+func 003DA498 void* nn::ngc::RegexPool::alloc(s32 blockCount)
+func 003DA464 void nn::ngc::RegexPool::free(void* block, s32 blockCount)
+func 003D69A8 nn::ngc::RegexLexer::RegexLexer()
+func 003D5AD0 RegexLexerError nn::ngc::RegexLexer::tokenize(nn::ngc::RegexPool* pool, const char16* pattern, s32 length)
+func 003D59C0 RegexLexerError nn::ngc::RegexLexer::lexAnyChar(nn::ngc::RegexToken** token)
+func 003D5A00 RegexLexerError nn::ngc::RegexLexer::lexPlus(nn::ngc::RegexToken** token)
+func 003D5A40 RegexLexerError nn::ngc::RegexLexer::lexDollar(nn::ngc::RegexToken** token)
+func 003D5A90 RegexLexerError nn::ngc::RegexLexer::lexMinus(nn::ngc::RegexToken** token)
+func 003D5D38 RegexLexerError nn::ngc::RegexLexer::lexEscapeOctal(nn::ngc::RegexToken** token)
+func 003D5E68 RegexLexerError nn::ngc::RegexLexer::lexEscapeTextStart(nn::ngc::RegexToken** token)
+func 003D5E94 RegexLexerError nn::ngc::RegexLexer::lexEscapeNotWordBoundary(nn::ngc::RegexToken** token)
+func 003D5EC0 RegexLexerError nn::ngc::RegexLexer::lexEscapeNotDigit(nn::ngc::RegexToken** token)
+func 003D5EEC RegexLexerError nn::ngc::RegexLexer::lexEscapeNotNamedClass(nn::ngc::RegexToken** token)
+func 003D5F80 RegexLexerError nn::ngc::RegexLexer::lexEscapeNotSpace(nn::ngc::RegexToken** token)
+func 003D5FAC RegexLexerError nn::ngc::RegexLexer::lexEscapeNotWord(nn::ngc::RegexToken** token)
+func 003D5FD8 RegexLexerError nn::ngc::RegexLexer::lexEscapeTextEndOrLastLine(nn::ngc::RegexToken** token)
+func 003D6004 RegexLexerError nn::ngc::RegexLexer::lexEscapeBell(nn::ngc::RegexToken** token)
+func 003D6030 RegexLexerError nn::ngc::RegexLexer::lexEscapeWordBoundary(nn::ngc::RegexToken** token)
+func 003D605C RegexLexerError nn::ngc::RegexLexer::lexEscapeControl(nn::ngc::RegexToken** token)
+func 003D60C8 RegexLexerError nn::ngc::RegexLexer::lexEscapeDigit(nn::ngc::RegexToken** token)
+func 003D60F4 RegexLexerError nn::ngc::RegexLexer::lexEscapeEscape(nn::ngc::RegexToken** token)
+func 003D6120 RegexLexerError nn::ngc::RegexLexer::lexEscapeFormFeed(nn::ngc::RegexToken** token)
+func 003D614C RegexLexerError nn::ngc::RegexLexer::lexEscapeNewLine(nn::ngc::RegexToken** token)
+func 003D6178 RegexLexerError nn::ngc::RegexLexer::lexEscapeNamedClass(nn::ngc::RegexToken** token)
+func 003D620C RegexLexerError nn::ngc::RegexLexer::lexEscapeCarriageReturn(nn::ngc::RegexToken** token)
+func 003D6238 RegexLexerError nn::ngc::RegexLexer::lexEscapeSpace(nn::ngc::RegexToken** token)
+func 003D6264 RegexLexerError nn::ngc::RegexLexer::lexEscapeTab(nn::ngc::RegexToken** token)
+func 003D6290 RegexLexerError nn::ngc::RegexLexer::lexEscapeUnicode(nn::ngc::RegexToken** token)
+func 003D62B4 RegexLexerError nn::ngc::RegexLexer::lexEscapeWord(nn::ngc::RegexToken** token)
+func 003D62E0 RegexLexerError nn::ngc::RegexLexer::lexEscapeHex(nn::ngc::RegexToken** token)
+func 003D6304 RegexLexerError nn::ngc::RegexLexer::lexEscapeTextEnd(nn::ngc::RegexToken** token)
+func 003D6330 RegexLexerError nn::ngc::RegexLexer::lexChar(nn::ngc::RegexToken** token)
+func 003D6364 RegexLexerError nn::ngc::RegexLexer::lexAsterisk(nn::ngc::RegexToken** token)
+func 003D63A4 RegexLexerError nn::ngc::RegexLexer::lexQuestionMark(nn::ngc::RegexToken** token)
+func 003D63E4 RegexLexerError nn::ngc::RegexLexer::lexAmpersand(nn::ngc::RegexToken** token)
+func 003D6464 RegexLexerError nn::ngc::RegexLexer::lexBackslash(nn::ngc::RegexToken** token)
+func 003D64D0 RegexLexerError nn::ngc::RegexLexer::lexBrace(nn::ngc::RegexToken** token)
+func 003D66F8 RegexLexerError nn::ngc::RegexLexer::lexCaret(nn::ngc::RegexToken** token)
+func 003D6738 RegexLexerError nn::ngc::RegexLexer::lexVerticalBar(nn::ngc::RegexToken** token)
+func 003D6778 RegexLexerError nn::ngc::RegexLexer::lexEscapeChar(nn::ngc::RegexToken** token)
+func 003D6894 RegexLexerError nn::ngc::RegexLexer::lexGroupOpen(nn::ngc::RegexToken** token)
+func 003D68D4 RegexLexerError nn::ngc::RegexLexer::lexGroupClose(nn::ngc::RegexToken** token)
+func 003D6914 RegexLexerError nn::ngc::RegexLexer::lexBracketOpen(nn::ngc::RegexToken** token)
+func 003D697C RegexLexerError nn::ngc::RegexLexer::lexBracketClose(nn::ngc::RegexToken** token)
+func 003D67AC RegexLexerError nn::ngc::RegexLexer::lexUnknownEscape()
+func 003D67B4 RegexLexerError nn::ngc::RegexLexer::lexHexDigits(nn::ngc::RegexToken** token, s32 digitCount)
+func 003D6E70 nn::ngc::RegexSimpleMatcher::RegexSimpleMatcher()
+func 003D6A98 bool nn::ngc::RegexSimpleMatcher::matchChars(nn::ngc::RegexToken** token, s32 start, s32 count)
+func 003D6B50 RegexSimpleMatch nn::ngc::RegexSimpleMatcher::match(nn::ngc::RegexLexer* lexer, const char16* text)
+func 003D9974 bool nn::ngc::RegexCharSet::addRange(u16 first, u16 last)
+func 003D9B18 bool nn::ngc::RegexCharSet::add(nn::ngc::RegexCharSet* other)
+func 003D9B60 bool nn::ngc::RegexCharSet::invert()
+func 003D9ECC bool nn::ngc::RegexCharSet::intersect(nn::ngc::RegexCharSet* other)
+func 003D9770 bool nn::ngc::RegexCharSet::subtract(nn::ngc::RegexCharSet* other)
+func 003D9888 bool nn::ngc::RegexCharSet::remove(s32 character)
+func 005645D8 bool nn::ngc::RegexCharSet::intersects(nn::ngc::RegexCharSet* other)
+func 003DA38C bool nn::ngc::RegexCharSet::addClass(s32 charClass)
+func 003DA3F4 s32 nn::ngc::findRegexCharClass(const char16* text, s32 length, s32* nameLength)
+func 00676A20 nn::ngc::RegexNfaTransition::RegexNfaTransition()
+func 00676A44 nn::ngc::RegexNfaTransition::~RegexNfaTransition()
+func 00676854 nn::ngc::RegexDfaTransition::RegexDfaTransition()
+func 00676878 bool nn::ngc::RegexNfaTransition::copyFrom(nn::ngc::RegexNfaTransition* other, nn::ngc::RegexNfaState** target, nn::ngc::RegexPool* pool)
+func 006769A8 bool nn::ngc::RegexNfaTransition::copyFrom(nn::ngc::RegexNfaTransition* other, nn::ngc::RegexPool* pool)
+func 006769C4 void nn::ngc::RegexNfaTransition::setEpsilon(nn::ngc::RegexNfaState** target)
+func 00676A08 void nn::ngc::RegexNfaTransition::setChar(nn::ngc::RegexNfaState** target, u16 character)
+func 006769F0 void nn::ngc::RegexNfaTransition::setCharSet(nn::ngc::RegexNfaState** target, nn::ngc::RegexPool* pool)
+func 006769D8 void nn::ngc::RegexNfaTransition::setAnchor(nn::ngc::RegexNfaState** target, u8 anchor)
+func 0067683C void nn::ngc::RegexDfaTransition::setChar(nn::ngc::RegexDfaStateNode** target, u16 character)
+func 00676824 void nn::ngc::RegexDfaTransition::setCharSet(nn::ngc::RegexDfaStateNode** target, nn::ngc::RegexPool* pool)
+func 0067680C void nn::ngc::RegexDfaTransition::setAnchor(nn::ngc::RegexDfaStateNode** target, u8 anchor)
+func 0068FB40 bool nn::ngc::RegexDfaTransition::accepts(s32 character)
+func 0068FBAC bool nn::ngc::RegexNfaTransition::accepts(s32 character)
+func 003D88B0 nn::ngc::RegexNfaBuilder::RegexNfaBuilder()
+func 003D87F4 RegexParseResult nn::ngc::RegexNfaBuilder::build(nn::ngc::RegexPool* pool, nn::ngc::RegexLexer* lexer)
+func 003D7634 RegexParseResult nn::ngc::RegexNfaBuilder::parseAlternatives(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D6E80 RegexParseResult nn::ngc::RegexNfaBuilder::parseSequence(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D6F78 void nn::ngc::createRegexNfaState(nn::ngc::RegexNfaState** state, nn::ngc::RegexNfaBuilder* builder)
+func 003D6FE0 RegexParseResult nn::ngc::RegexNfaBuilder::parseBrackets(nn::ngc::RegexCharSet* charSet)
+func 003D7BE4 RegexParseResult nn::ngc::RegexNfaBuilder::addCharIgnoringCase(nn::ngc::RegexCharSet* charSet, u16 character)
+func 003D8460 RegexParseResult nn::ngc::RegexNfaBuilder::parseChar(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D874C RegexParseResult nn::ngc::RegexNfaBuilder::parseCharClass(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D8690 RegexParseResult nn::ngc::RegexNfaBuilder::parseNotCharClass(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D7EE8 RegexParseResult nn::ngc::RegexNfaBuilder::parseBracketOpen(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D8000 RegexParseResult nn::ngc::RegexNfaBuilder::parseBracketOpenNot(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D858C RegexParseResult nn::ngc::RegexNfaBuilder::parseGroup(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D8600 RegexParseResult nn::ngc::RegexNfaBuilder::parseAnchor(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D80C4 RegexParseResult nn::ngc::RegexNfaBuilder::parseSequenceEnd(nn::ngc::RegexNfaState** end, nn::ngc::RegexNfaState** start)
+func 003D8150 RegexParseResult nn::ngc::RegexNfaBuilder::parseGroupClose()
+func 003D80D4 RegexParseResult nn::ngc::RegexNfaBuilder::parseUnexpected()
+func 003D8148 RegexParseResult nn::ngc::RegexNfaBuilder::parseUnmatchedBracket()
+func 003D85F8 RegexParseResult nn::ngc::RegexNfaBuilder::parseNothingToRepeat()
+func 003D7C5C RegexParseResult nn::ngc::RegexNfaBuilder::repeatNone(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003D7F98 RegexParseResult nn::ngc::RegexNfaBuilder::repeatZeroOrOne(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003D80DC RegexParseResult nn::ngc::RegexNfaBuilder::repeatOneOrMore(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003D8164 RegexParseResult nn::ngc::RegexNfaBuilder::repeatZeroOrMore(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003D81CC RegexParseResult nn::ngc::RegexNfaBuilder::repeatExactly(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003D7C6C RegexParseResult nn::ngc::RegexNfaBuilder::repeatAtLeast(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003D789C RegexParseResult nn::ngc::RegexNfaBuilder::repeatBetween(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003D6A64 nn::ngc::RegexDfaState::RegexDfaState()
+func 003D69CC bool nn::ngc::RegexDfaState::initialize(nn::ngc::RegexPool* pool, s32 nfaStateCount, bool isCleared)
+func 003D974C nn::ngc::RegexDfaBuilder::RegexDfaBuilder()
+func 003D89CC void nn::ngc::RegexDfaBuilder::addEpsilonClosure(u8* nfaStates)
+func 003D9234 bool nn::ngc::RegexDfaBuilder::collectTransitions(nn::ngc::RegexDfaStateNode** state)
+func 003D8F84 bool nn::ngc::RegexDfaBuilder::buildCharTransitions(nn::ngc::RegexDfaStateNode** state)
+func 003D8A50 bool nn::ngc::RegexDfaBuilder::buildCharSetTransitions(nn::ngc::RegexDfaStateNode** state)
+func 003D930C bool nn::ngc::RegexDfaBuilder::buildAnchorTransitions(nn::ngc::RegexDfaStateNode** state)
+func 003D57CC void nn::ngc::RegexDfaRunner::followAnchors(s32 anchorMask)
+func 003DAE18 nn::ngc::ProfanityFilter::ProfanityFilter()
+func 003DA8D8 s32 nn::ngc::ProfanityFilter::initialize(void* workMemory)
+func 003DADBC void nn::ngc::ProfanityFilter::finalize()
+func 003DAB28 s32 nn::ngc::ProfanityFilter::mountArchive()
+func 0056463C s32 nn::ngc::ProfanityFilter::checkArguments(u32* results, const char16** words, u32 count)
+func 003DABC4 s32 nn::ngc::ProfanityFilter::checkWithPatternFile(u32* results, S_003DABC4* stream, const char16** words, u32 count)
+func 003DA6F0 void nn::ngc::ProfanityFilter::checkWithPattern(u32* results, const char16* pattern, s32 length, const char16** words, u32 count)
+func 003DAE68 bool nn::ngc::ProfanityFilter::hasAtSign(const char16* text, s32 length)
+func 003DB130 void nn::ngc::ProfanityFilter::getPatternLists(ProfanityPatternList* patternLists, s32* count)
+func 003DAEB4 void normalizeWord(u16* out, s32 size, const char16* word)
+func 003DA5EC s32 countNumbers(const char16* text)
+func 003C7AEC s32 mountContentArchive(const char* name, s32 mediaType, s32 programIdLow, s32 programIdHigh, s32 index, s32 maxFile, s32 maxDirectory, void* workMemory, s32 workMemorySize, bool useCache)
+func 003D5820 bool nn::ngc::RegexDfaRunner::matches(nn::ngc::RegexDfaStateNode** states, const char16* text)
+func 003D88D8 void nn::ngc::findOrCreateRegexDfaState(nn::ngc::RegexDfaStateNode** state, nn::ngc::RegexDfaBuilder* builder, u8* nfaStates)
+func 003D94F0 bool nn::ngc::RegexDfaBuilder::build(nn::ngc::RegexPool* pool, nn::ngc::RegexNfaState** states, nn::ngc::RegexNfaState** acceptState)
+func 003DA36C nn::ngc::RegexNfaStateCopier::RegexNfaStateCopier(nn::ngc::RegexNfaState** states, nn::ngc::RegexPool* pool)
+func 003DA324 void nn::ngc::findRegexStateCopy(nn::ngc::RegexStateMapNode** node, nn::ngc::RegexNfaStateCopier* copier, nn::ngc::RegexNfaState** original)
+func 003DA0FC bool nn::ngc::RegexNfaStateCopier::copy(nn::ngc::RegexNfaState** out, nn::ngc::RegexNfaState** start, nn::ngc::RegexNfaState** end)
+func 003DA0A0 const char16* nn::ngc::findRegexCaseVariants(s32 character)
+func 00676AA0 void nn::ngc::addRegexNfaTransition(nn::ngc::RegexNfaTransitionNode** node, nn::ngc::RegexNfaTransitionNode** transitions)
+func 003C7EC0 static s32 calculateArchiveWorkSize(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 maxFile, s32 maxDirectory)
+func 003C8BF0 static s32 createContentArchive(S_003C8BF0_* out, ContentArchiveInfo* info, s32 maxFile, s32 maxDirectory, s32 workMemory, s32 workMemorySize, bool useCache)
+var 00722AD0 u16 sRegexCaseVariants[1398][4]
+var 006C3008 s32 sRegexClassRangeSpans[132][2]
+var 006C07D0 u16 sRegexClassRanges[2574][2]
+var 006C3428 s32 sRegexClassNames[132][2]
+var 006B47BE u16 sSmallKana[12][2]
+var 006B47EE u16 sHalfWidthKana[58][2]
+var 006B48D6 u16 sHalfWidthVoicedKana[21][2]
+var 006B492A u16 sHalfWidthSemiVoicedKana[5][2]
+var 007159E8 s32 sRegexParseFunctions[19][2]
+var 00715A80 s32 sRegexRepeatFunctions[19][2]
+var 00715B28 s32 sRegexCharFunctions[95][2]
+var 00715E20 s32 sRegexEscapeFunctions[95][2]
+local 003D5820 charsToLineStart=17,0.0.r9 isSpaceNow=36,0.0.r4 wordAnchor=5f,1.0.r0 pos=0,0.0.r6 wasSpace=0,0.2.r7 character=0,0.8.r0 lineChar=f,0.0.r0 nextChar=26,0.0.r0 inputChar=3a,0.4.r10 transition=3a,0.6.r4 isAccepted=46,0.2.r0
+local 003D5AD0 token=b20 lexFunction=71,0.0.r2 thisOffset=71,0.1.r3 object=71,0.3.r0 error=7a,0.0.r0 newPosition=7f,0.0.r0 patternLength=85,0.0.r1 endToken=88,0.2.r0 quotedToken=25,0.2.r0 lastPosition=3c,0.1.r1 newToken=5d,0.2.r0 isQuoted=0,0.7.r5 character=63,0.11.r2
+local 003D5D38 position=0,0.2.r2 firstDigit=7,0.4.r3 shortValue=32,0.1.r3 secondDigit=37,0.2.r12 longValue=f,0.1.r2 digit2=14,0.2.r6 digit3=20,0.2.r12
+local 003D5EEC nameLength=b18 error=18,0.1.r1 position=0,0.5.r0 charClass=12,0.3.r0
+local 003D6178 nameLength=b18 error=18,0.1.r1 position=0,0.5.r0 charClass=12,0.3.r0
+local 003D605C position=0,0.1.r2 length=0,0.2.F1
+local 003D6290 position=0,0.1.r2 length=0,0.2.F1
+local 003D62E0 position=0,0.1.r2 length=0,0.2.F1
+local 003D6464 position=0,0.1.r2 length=0,0.2.F1
+local 003D63E4 newPosition=10,0.6.r1
+local 003D6914 newPosition=c,0.2.r1
+local 003D64D0 max=42,1.0.r3 start=10,0.2.r2 min=1c,1.0.r2 minDigit=21,0.1.r3 separator=33,0.2.r3 maxPosition=3a,0.0.r5 maxDigit=46,0.1.r6
+local 003D67B4 readCount=0,0.6.r12 shifted=a,0.2.r4 digit=12,0.2.r3
+local 003D59C0 bracketDepth=0,0.3.F0
+local 003D66F8 bracketDepth=0,0.3.F0
+local 003D69CC nfaStates=0,0.9.r1 index=10,0.0.r3
+local 003D6A98 variants=e,0.0.r0 position=0,0.4.r4 variant1=12,0.0.r1 variant2=1a,0.0.r1 variant3=1f,0.0.r0
+local 003D6B50 startToken=b18 textLength=0,0.5.r0 startCount=b,1.1.r3 afterStart=b,1.0.r0 middleCount=1c,0.1.r3 middleStart=1c,0.2.r6 afterMiddle=1c,0.0.r5 offset=36,0.2.r5 exactCount=56,0.1.r3 exactStart=56,0.2.r12 afterExact=56,0.0.r0
+local 003D6E80 startCopy=b28 repeatedEnd=b24 atomEnd=b20 atomEndCopy=b1c result=15,0.4.r0 parseFunction=a,0.2.r1 thisOffset=a,0.3.r0 object=a,0.5.r0 function=10,1.0.r3
+local 003D6F78 newState=0,0.5.r0
+local 003D6FE0 itemCount=0,0.2.r7 nestedSet=b30 result=68,1.0.r0 nestedResult=73,0.9.r0 first=1f,0.1.r2 last=39,0.0.r11 character=3f,0.1.r4 variants=4a,0.2.r9 variantIndex=4d,1.0.r5 variant=4f,0.1.r1 dashVariants=cd,0.2.r5 dashVariant=d2,0.1.r1 notSetResult=f3,0.12.r0 addResult=65,0.0.r0
+local 003D7634 branchEnd=b48 branchStart=b44 sequenceEnd=b50 atomEnd=b38 repeatedEnd=b3c commonEnd=16,0.3.r0 firstEnd=23,0.9.r0 firstTransition=23,0.14.r6 nextEnd=7d,0.0.r0 nextTransition=7d,0.6.r10 result=0,0.10.r0
+local 003D7BE4 variants=8,0.2.r5 variant=d,0.1.r1
+local 003D7EE8 target=b20 newState=b1c node=b18 transition=b,0.4.r0 result=12,0.12.r0
+local 003D8000 target=b20 newState=b18 node=b14 transition=b,0.4.r0 result=12,0.12.r0
+local 003D7F98 target=b18 node=b14 transition=0,0.7.r0 result=b,1.0.r0
+local 003D80DC target=b20 node=b1c transition=0,0.8.r0 result=c,1.0.r0
+local 003D8164 target=b18 node=b14 transition=0,0.7.r0 result=b,1.0.r0
+local 003D789C stack=b70 copyCount=67,0.1.r9 lastEnd=b,0.1.r10 linkNode=23,0.4.r4 skipNode=43,0.4.r4
+local 003D7C6C stack=b80 copyCount=51,0.1.r11 lastEnd=2c,0.21.r10 linkNode=23,0.4.r4 transition=69,0.4.r0 loopTransition=56,0.3.r0
+local 003D81CC stack=b58 copyCount=4e,0.0.r10 lastEnd=2a,0.19.r9 linkNode=21,0.4.r4 transition=70,0.3.r0 transitionNode=5b,0.2.r0
+local 003D8460 newState=b40 node=b3c target=b38 variants=a,0.3.r8 transition=a,0.8.r0 variantIndex=1d,1.0.r7 variantNode=24,0.5.r4 variantTarget=b34
+local 003D858C groupStart=b10 result=0,0.12.r0
+local 003D8600 target=b20 newState=b1c node=b18 transition=b,0.4.r0
+local 003D8690 target=b1c newState=b18 node=b14 transition=b,0.4.r0
+local 003D874C target=b20 newState=b1c node=b18 transition=b,0.4.r0
+local 003D87F4 start=b10 result=c,1.0.r0 startState=0,0.9.r0 stateToNumber=23,0.0.r0
+local 003D88D8 dfaState=0,0.4.r4 newState=b20 stateData=1c,0.0.r0
+local 003D89CC node=17,0.0.r3 transitions=9,0.2.r2
+local 003D8A50 otherNode=84,0.1.r5 blockCount=12,0.2.r11 nfaStates=12,0.6.r10 clearPos=1e,0.1.r0 clearCount=23,0.1.r1 sourceSet=2b,0.2.r6 node=0,0.5.r4 newNode=ba,0.10.r5 stack=b40
+local 003D8F84 dfaState=b34 target=b30 isOk=75,0.7.r0 node=0,0.5.r6 blockCount=13,0.2.r1 character=13,0.4.r10 nfaStates=13,0.7.r8 clearPos=20,0.1.r0 clearCount=25,0.1.r1 otherNode=65,0.10.r4 otherKind=36,0.0.r0 newNode=7f,0.10.r5
+local 003D9234 nfaState=c,0.1.r0 node=c,0.3.r7 newNode=15,0.5.r5
+local 003D930C dfaState=b30 node=0,0.5.r6 blockCount=a,0.2.r11 nfaStates=a,0.6.r8 otherNode=13,0.9.r1 newNode=4c,0.5.r4 isOk=73,0.0.r0
+local 003D94F0 currentState=b20 startState=b1c countedState=0,0.2.r0 stateCount=0,0.7.r3 stateTable=8a,0.0.r0 tableState=18,0.0.r0 index=18,0.1.r1 firstDfaState=24,0.5.r5 dfaState=6c,0.0.r5 checkedState=6f,0.0.r2 isAccepting=7b,0.1.r7 stateIndex=7b,0.2.r0
+local 003D9770 range=0,0.3.r0 otherRange=0,0.4.r4 first=b,0.0.r2 last=b,0.2.r9 otherFirst=b,0.1.r1 otherLast=b,0.3.r7 nextRange=2c,0.1.r10 followingRange=13,0.0.r7
+local 003D9888 newRange=24,0.5.r0 foundRange=5,0.2.r12 range=0,0.1.r1
+local 003D9974 current=b,0.2.r3 newRange=3e,0.0.r0 isMerged=0,0.3.r8 range=0,0.4.r1 rangeFirst=b,0.0.r0 rangeLast=b,0.1.r7
+local 003D9B18 isOk=10,0.0.r0 range=0,0.1.r4
+local 003D9B60 inverted=b28 range=ab,0.8.r5 gap=a4,0.3.r0 gapLast=ab,0.10.r1 lastGap=44,0.3.r0 rangeCount=17,0.1.r2 fullRange=a,0.2.r0 nextRange=3e,0.0.r9
+local 003D9ECC range=0,0.3.r0 otherRange=0,0.4.r4 first=18,0.0.r2 last=18,0.2.r9 otherFirst=18,0.1.r1 otherLast=18,0.3.r6
+local 005645D8 range=0,0.0.r2 otherRange=0,0.1.r3 otherFirst=6,0.1.r4
+local 003DA0A0 middle=4,0.2.r2 high=0,0.0.r3 low=0,0.2.r1 middleChar=4,0.5.F0
+local 003DA38C isOk=a,0.4.r0 span=0,0.2.r5 firstIndex=0,0.3.r0 index=0,0.5.r4 range=a,0.0.r1
+local 003DA3F4 entry=6,0.0.r5 name=6,0.1.r1 entryLength=a,0.0.r2
+local 003DA464 index=0,0.3.r0 endIndex=0,0.4.r2
+local 003DA498 markIndex=13,0.0.r3 markEnd=13,0.1.r1 index=0,0.2.r2 secondIndex=29,0.4.r2 secondMark=39,0.0.r3 secondEnd=39,0.1.r1 limit=29,0.0.r12 usedAgain=29,0.1.r4
+local 003DA5EC start=0,0.0.F0 character=4,0.0.r1 count=4,0.1.r2 code=a,0.0.r1
+local 003DA6F0 pool=b4c acceptState=b38 lexer=0,0.13.r0 simpleMatcher=11,0.3.r0 nfaBuilder=17,0.3.r0 dfaBuilder=1d,0.3.r0 runner=23,0.3.r0 wordIndex=72,0.0.r4 simpleWordIndex=39,0.1.r4
+local 003DA8D8 result=13,1.0.r0
+local 003DAB28 result=f,1.0.r0
+local 003DABC4 normalizedWords=b68 bufferIndex=0,0.2.r0 wordIndex=15,0.1.r4 word=18,0.0.r2 atSignIndex=28,0.1.r4 fileSize=3a,0.3.r0 position=69,0.0.r4 lineStart=55,0.2.r0 character=59,0.1.r1
+local 003DAE68 character=4,0.1.r3
+local 003DAEB4 outLength=0,0.0.r4 position=0,0.1.r5 source=d,0.0.r3 character=d,0.1.r1 voicedMark=53,0.0.r3 voicedKana=6b,0.0.r12 voicedOut=6b,0.2.k-40 kanaOut=77,0.1.r11 katakanaOut=3d,0.0.r12 hiraganaOut=26,0.0.r12 kanaIndex=77,0.3.r3
+local 00676878 newRange=33,0.2.r0 sourceRange=2e,0.2.r5 anchor=44,0.0.r1
+local 0068FB40 range=d,0.1.r0
+local 0068FBAC range=d,0.1.r0
+local 003DA324 current=0,0.2.r3
+local 003C7AEC archive=b2c info=b28 result=0,0.14.r0 registerResult=1d,0.2.r0 archiveObject=23,0.0.r0
+local 00115E38 destCount=0,0.1.r4 destSize=0,0.2.r2 srcPos=0,0.3.r1 flagMask=0,0.4.r5 pack=e,0.4.r3 copyCount=e,0.9.r7 literal=20,0.0.r12
+local 004929F0 headerPos=1c,0.3.r12 headerLeft=8,0.2.r3 longCopyCount=65,0.1.r8 pack=7e,0.3.r12 copyCount=86,0.0.r11 headerSrc=1c,0.2.r4 headerLen=1c,0.0.r5 literal=b2,0.0.r5
+local 00492D98 fileHandle=b84 context=b48 magic=75,0.4.r0 readBytes=3f,0.3.r0 readSize=102,0.4.r11 decompSize=6a,1.0.r9 isAllocated=6b,0.4.r10 allocSize=6b,0.5.k-136 left=e9,0.4.F0
+local 0049BAA8 handle=b10 result=0,0.11.r0
+local 00115EF8 handle=0,0.1.r1 result=0,0.1.r0
+local 00115F10 handle=0,0.1.r1 result=0,0.1.r0
+local 00115B68 onePlusCosine=0,0.12.s9 twoCosHalfAngle=16,0.2.s9 scale=16,0.5.s10
+local 00115C14 length=0,0.3.s0 scale=8,0.1.s6
+local 0049840C halfAngle=0,0.9.s17
+local 00498470 angle=0,0.14.s4 halfAngle=0,0.16.s23
+local 0048A2C4 nearValue=0,0.6.s1
+local 003880E8 projectionNear=23,0.9.s16 projection=be8 scale=23,0.29.s0 doubleNear=23,0.15.s2 rightAtNear=23,0.20.s17 topAtNear=23,0.23.s18
+local 0055A478 projectionNear=9,0.5.s2 scale=9,0.22.s4 rightAtNear=9,0.16.s1 topAtNear=9,0.19.s0 doubleNear=9,0.15.s4
+local 0055A3DC source=0,0.1.r4 typeInfo=0,0.4.r0
+local 003E23A4 axes=b30
+local 003E2E88 inverse=b40
+local 0048E924 leftMatrix=b120 rightMatrix=be0 rightView=ba0 leftView=b70 top=b40 bottom=b3c left=b38 right=b34 far=b124 near=b30 baseCamera=0,0.6.r6 isRealStereo=0,0.6.r7
+local 00492298 determinant=0,0.71.s18 scale=4f,0.20.s0 products=b60
+local 003DA934 patternListCount=bdc stream=bd8 path=bc0 listIds=b3c result=0,0.6.r0 listIndex=6d,0.1.r5 checkResult=4c,0.7.r0 openResult=22,0.24.r0 clearPos=e,0.0.r0 clearCount=11,0.0.r1

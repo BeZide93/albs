@@ -1,0 +1,252 @@
+class S_00433ABC KclData
+class S_00433ABC_ KclPrism
+class C_006F0F40 TransformedKclShape
+class C_006F7BD8 KclPolygonDelegate
+same S_00434F68 CollisionModel
+same S_004352FC__ CollisionTriangle
+same S_004352FC_ CollisionTriangle
+same S_004355D4 CollisionTriangle
+same S_00435C2C sead::BoundBox3f
+same S_0042E990 KclPolygonDelegate
+same S_0042E8C8 KclPolygonDelegate
+same S_004317D4 KclPolygonDelegate
+same S_004324A4_ DynamicMesh
+same S_0043285C DynamicMesh
+same S_00432DF0 DynamicMesh
+same S_00730854 DynamicMeshTriangle
+same S_00733AA0 DynamicMeshCorner
+same S_00733694 DynamicMeshIndex
+struct KclTriangle 1C
+struct DynamicMeshTriangleList C
+struct ContactListener 4
+struct DynamicMeshCorner 4
+struct DynamicMeshCornerList C
+struct DynamicMeshIndexList C
+struct ClipPlane 18
+struct DynamicMeshIndex 4
+size KclData 3C
+size KclPrism 10
+size CollisionTriangle 68
+size KclShape 4A4
+size TransformedKclShape 550
+size KclPolygonDelegate 10
+file KclShape Collision/KclShape
+file TransformedKclShape Collision/TransformedKclShape
+file KclResource Collision/KclResource
+file CollisionShapePlane Collision/CollisionShapePlane
+file CollisionShapePoint Collision/CollisionShapePoint
+file CollisionShapeSphere Collision/CollisionShapeSphere
+file CollisionShapeCapsule Collision/CollisionShapeCapsule
+file CollisionShapeCylinder Collision/CollisionShapeCylinder
+file F_004324A4 Collision/DynamicMeshFacing
+file F_0043285C Collision/DynamicMeshNormals
+file F_004331A0 Collision/ContactQuery
+file F_0043377C Actor/ReactionNames
+file F_004349EC Actor/ReactionGroupNames
+file F_00434E18 Collision/CollisionTriangle
+file F_00435714 Collision/CollisionShapeFactory
+file F_00435BE8 Collision/ColliderAttr
+file C_006CDBA8 Collision/ContactListener
+file DynamicMeshTriangleList Collision/DynamicMeshTriangleList
+file DynamicMeshCornerList Collision/DynamicMeshCornerList
+file DynamicMeshIndexList Collision/DynamicMeshIndexList
+file DynamicMeshCorner Collision/DynamicMeshCorner
+file ClipPlane Collision/ClipPlane
+file DynamicMeshIndex Collision/DynamicMeshIndex
+note KclData The header of a KCL file; the first four fields are offsets in the file and become addresses when it is loaded.
+note KclData.mPrisms The first one is not used: a list ends with 0.
+note KclData.mBlocks An octree of cells; a negative entry leads to a list of prisms, any other to eight smaller cells.
+note KclData.mMaskX The bits that a position in the area doesn't have.
+note KclData.mSphereRadius A sphere up to this size only has to look into the cell where its center is.
+note KclPrism A triangle of a KCL file: a corner, the normals of the triangle and of its three edges, and the height over the first corner.
+note CollisionModel How a shape made of triangles is scaled and turned.
+note KclTriangle A triangle as the KCL file has it, without the shape's position, scale and rotation.
+note TransformedKclShape The triangles of a KCL file, for things that turn or grow: what is checked against them is turned back first.
+note KclPolygonDelegate Is called for each triangle that a check has to look at; it is the shape's mPrism then.
+note KclShape.mAttributeOverride Takes the place of the triangles' attributes, unless its lowest five bits are all set.
+note KclShape.mPrism The triangle that is being checked.
+note KclShape.mPrismList The list of the octree that was found last.
+note KclShape.mVisitedPrisms A triangle can be in several cells of the octree; those that were checked already.
+note KclShape.mPolygonCacheList mPolygonCache like a list of the octree, which begins at its second entry.
+note CollisionShape.mPrevPosition Where it was at the update before the last one.
+note KclResource A KCL file: triangles for collisions with an octree to find them.
+note KclResource.mPositionsOffset This and the next three: what the file had where the addresses are now.
+note KclResource.mPrismNodes For KclShape::mVisitedPrisms.
+note SweepQuery.mIgnoresSideHits At an edge of a triangle, a sphere that is more beside the triangle than above it doesn't count.
+note 0042E8C8 Only the triangles that KclShape::cachePolygons collected before.
+note 0042E990 The triangles near a point: a single cell of the octree.
+note 004317D4 All triangles below an entry of the octree.
+note 0043081C An entry of the octree that the box may cover only in part. min is 0 if the box begins before the cell and -1 if it begins behind it, max is -1 if it ends behind the cell and 0 if it ends before it; anything else is where in the cell that is, the highest bit first.
+note 0043033C The delegate's function for checkLine: lets the query's delegate know when the line goes through mPrism from its front.
+note 0068156C The delegate's function for checkSphere.
+note 00681D10 checkSphereTriangle for queries with mIgnoresSideHits.
+note ContactListener The second base of actors whose ContactListenerDelegate gets the contacts; by itself it accepts all.
+note 004324A4 Of the triangles from first on, keeps only those whose normal points along direction: the cosine between them must be over 1 - tolerance.
+note 0043285C Gives the corners of different triangles that lie at the same place one normal, in the middle of theirs.
+note DynamicMeshCornerList The corners that lie where another corner lies, for DynamicMesh::smoothNormals.
+note DynamicMeshIndexList One number for each corner of a mesh; -1 is a corner whose normal has been smoothed.
+note ClipPlane One of the six planes that the triangles of a wall painting are cut along: a point on it and its normal, which points inward.
+note KclShape.mSweepDirection Not a direction but a place: the middle of the sphere, mSweepRadius big, that the cached polygons were collected in.
+note 00433944 0x1F for "None", -1 for a name that no weapon has.
+field KclPrism 0 f32 mHeight
+field KclPrism 4 u16 mPositionIndex
+field KclPrism 6 u16 mNormalIndex
+field KclPrism 8 u16 mEdgeNormalIndexA
+field KclPrism A u16 mEdgeNormalIndexB
+field KclPrism C u16 mEdgeNormalIndexC
+field KclPrism E u16 mAttribute
+field KclData 0 sead::Vector3f* mPositions
+field KclData 4 sead::Vector3f* mNormals
+field KclData 8 KclPrism* mPrisms
+field KclData C s32* mBlocks
+field KclData 10 f32 mThickness
+field KclData 14 sead::Vector3f mMin
+field KclData 20 s32 mMaskX
+field KclData 24 s32 mMaskY
+field KclData 28 s32 mMaskZ
+field KclData 2C s32 mBlockShift
+field KclData 30 s32 mRowShift
+field KclData 34 s32 mLayerShift
+field KclData 38 f32 mSphereRadius
+field CollisionModel 14 f32 mMinScale
+field CollisionModel 3C sead::Matrix33f mMatrix
+field CollisionModel 84 sead::Matrix33f mNormalMatrix
+field KclTriangle 0 KclData* mData
+field KclTriangle 4 KclPrism* mPrism
+field KclTriangle 8 s32 mPrismIndex
+field KclTriangle C sead::Vector3f mPosition
+field KclTriangle 18 f32 mThickness
+field CollisionTriangle 0 KclTriangle mKclTriangle
+field TransformedKclShape 4A4 CollisionModel mModel
+field KclPolygonDelegate 4 void* mOwner
+field KclPolygonDelegate 8 s32 mFunction[2]
+field KclShape 10 sead::Vector3f mPrevPosition
+field KclShape 1C sead::Vector3f mLastPosition
+field KclShape 30 bool mIsPlaced
+field KclShape 5C KclData* mData
+field KclShape 64 u16 mAttributeOverride
+field KclShape 70 KclPrism* mPrism
+field KclShape 74 u16* mPrismList
+field KclShape 78 sead::OffsetListHead mVisitedPrisms
+field KclShape 48C u16* mPolygonCacheList
+field CollisionShape 10 sead::Vector3f mPrevPosition
+field KclResource B4 KclData* mData
+field KclResource B8 s32 mPositionsOffset
+field KclResource BC s32 mNormalsOffset
+field KclResource C0 s32 mPrismsOffset
+field KclResource C4 s32 mBlocksOffset
+field KclResource C8 s32 mPrismNodeNum
+field KclResource CC sead::ListNode* mPrismNodes
+field KclResource D0 sead::Vector3f mMin
+field KclResource DC sead::Vector3f mMax
+field KclResource E8 f32 mSphereRadiusSq
+field SweepQuery 29 bool mIgnoresSideHits
+field DynamicMeshTriangleList 0 s32 mNum
+field DynamicMeshTriangleList 4 s32 mNumMax
+field DynamicMeshTriangleList 8 DynamicMeshTriangle* mTriangles
+field DynamicMeshCorner 0 s16 mTriangle
+field DynamicMeshCorner 2 s16 mCorner
+field DynamicMeshCornerList 0 s32 mNum
+field DynamicMeshCornerList 4 s32 mNumMax
+field DynamicMeshCornerList 8 DynamicMeshCorner* mCorners
+field DynamicMeshIndexList 0 s32 mNum
+field DynamicMeshIndexList 4 s32 mNumMax
+field DynamicMeshIndexList 8 DynamicMeshIndex* mIndices
+field ClipPlane 0 sead::Vector3f mPosition
+field ClipPlane C sead::Vector3f mNormal
+field DynamicMeshIndex 0 s32 mIndex
+slot KclPolygonDelegate 0 void invoke(KclShape* shape)
+slot KclShape 10 void updateBounds()
+slot KclShape 14 bool checkSphere(sead::BoundBox3f* correction, SphereSweepQuery* query)
+slot KclShape 18 bool checkLine(sead::BoundBox3f* correction, SweepQuery* query)
+slot CollisionShapePlane 10 void updateBounds()
+slot CollisionShapePoint 10 void updateBounds()
+slot CollisionShapeSphere 10 void updateBounds()
+slot CollisionShapeCapsule 10 void updateBounds()
+slot CollisionShapeCylinder 10 void updateBounds()
+func 00433ABC void KclTriangle::set(KclData* data, KclPrism* prism)
+func 00434F68 void CollisionTriangle::set(KclData* data, KclPrism* prism, CollisionModel* model, sead::Vector3f* position)
+func 004352FC void CollisionTriangle::setTransformed(CollisionTriangle* triangle, CollisionModel* model, sead::Vector3f* position)
+func 004355D4 CollisionTriangle::CollisionTriangle()
+func 00435C2C void CollisionModel::transformBox(sead::BoundBox3f* box)
+func 0043033C void KclShape::checkLineTriangle(KclShape* shape)
+func 0068156C void KclShape::checkSphereTriangle(KclShape* shape)
+func 00681D10 void KclShape::checkSphereTriangleNoSides(KclShape* shape)
+func 0042E8C8 bool KclShape::visitCachedPolygons(KclPolygonDelegate* delegate, s32 codeMask)
+func 0042E990 void KclShape::visitPolygonsAt(sead::Vector3f* position, s32 codeMask, KclPolygonDelegate* delegate)
+func 0042EFB0 void KclShape::visitPolygonsInBox(sead::Vector3f* min, sead::Vector3f* max, s32 codeMask, KclPolygonDelegate* delegate)
+func 004317D4 void KclShape::visitCell(s32 cells, s32 offset, KclPolygonDelegate* delegate)
+func 0043081C void KclShape::visitCellPartly(s32 cells, s32 offset, KclPolygonDelegate* delegate, s32 minX, s32 minY, s32 minZ, s32 maxX, s32 maxY, s32 maxZ)
+func 004342CC void TransformedKclShape::toLocalPosition(sead::Vector3f* out, sead::Vector3f* position)
+func 00434418 void TransformedKclShape::toLocalLength(f32* out, f32 length)
+func 005706B0 f32 KclShape::getSphereRadius()
+func 00433018 bool ContactListener::onContact(ContactInfo* contact)
+func 004324A4 void DynamicMesh::keepFacing(sead::Vector3f* direction, s32 first, f32 tolerance)
+func 0043285C void DynamicMesh::smoothNormals(f32 maxDistanceSq)
+func 00432DF0 void DynamicMesh::translate(sead::Vector3f* offset)
+func 004323A0 CollisionShapePlane::CollisionShapePlane(Plane* plane)
+func 0043560C ClipPlane::ClipPlane()
+func 00433684 KclResource::~KclResource()
+var 007307DC SphereSweepQuery* sKclLineQuery
+var 007307E0 SphereSweepQuery* sKclSphereQuery
+var 007307E4 sead::Vector3f sKclSphereCenter
+var 007307F0 f32 sKclSphereRadius
+var 007307F4 sead::Vector3f sKclLineStart
+var 00730800 sead::Vector3f sKclLineEnd
+var 0073080C sead::BoundBox3f* sKclCorrection
+var 00730810 CollisionModel* sKclModel
+var 00730814 f32 sKclThickness
+var 00730824 sead::Vector3f sKclMovement
+var 00730830 sead::Vector3f sKclSphereStart
+var 00730840 f32 sKclMoveLength
+var 00730844 s32 sKclCodeMask
+var 00730848 bool sKclIsTouched
+var 00730849 bool sKclIsHit
+var 0073084A bool sKclIsCaching
+var 0073084B bool sKclIsStopped
+var 00709CC8 f32 sKclMinSphereRadius
+var 00709CCC f32 sKclMinThickness
+var 0073084C DynamicMeshTriangleList sKeptTriangles
+var 00731A58 DynamicMeshTriangleList sKeptNormals
+var 0073368C DynamicMeshIndexList sCornersToSmooth
+var 00733A98 DynamicMeshCornerList sNearCorners
+var 00733674 sead::BoundBox3f sNoNormalBounds
+local 0042E4CC checkFunction=6c,1.0.r0 checkAdjust=6c,1.0.r1 toCenterX=14,0.9.s3 toCenterY=14,0.11.s2 toCenterZ=14,0.13.s0 maxDistance=14,0.19.s0 radiusBits=2c,0.30.r0 centerZ=2c,0.35.r1 start=2c,0.54.r1 startX=2c,0.56.r2 startY=2c,0.56.r3 sphereRadius=9c,0.1.s0 entry=74,0.5.r4 nextPrism=96,0.0.r0 slitKind=87,0.3.r0
+local 0042E8C8 entry=0,0.12.r4 nextPrism=2a,0.0.r0 slitKind=1b,0.3.r0
+local 0042E990 gridX=0,0.9.r4 gridY=f,0.5.r6 gridZ=17,0.5.r2 cellOffset=1f,0.8.r12 cell=35,0.0.r12 prismList=38,0.1.r4 entry=165,0.1.r4 nextPrism=182,0.0.r0 prismNumber=d8,0.4.r0 entry2=d8,0.5.r4 newPrism=151,0.1.r1 prismNumber2=d2,0.0.r0 entry3=d2,0.1.r4 number=be,1.0.r2 newPrism2=c6,0.0.r0 slitKind=173,0.3.r0 slitKind2=ec,0.3.r0 slitKind3=5c,0.3.r0 edgeNormalA=f6,0.30.r0 edgeNormalA2=66,0.29.r1 edgeNormalB=11d,0.3.r0 edgeNormalB2=8c,0.3.r1 edgeNormalC=12d,0.5.r0 edgeNormalC2=98,0.5.r1 normal=13e,0.3.r0 normal2=a7,0.3.r0 prismPosition=f6,0.12.r0 prismPosition2=66,0.12.r0 fromCorner=b84 fromCorner2=b3c corner=b58 corner2=b1050 fromCornerX=f6,0.25.s0 fromCornerX2=66,0.24.s0 fromCornerY=f6,0.25.s1 fromCornerY2=66,0.24.s1 fromCornerZ=f6,0.25.s2 fromCornerZ2=66,0.24.s2 depth=13e,0.8.s0 depth2=a7,0.8.s0 cached=ba,0.2.r0 radius=40,0.4.s16
+local 0042EFB0 originX=0,0.7.s1 originY=10c,0.51.G0 originZ=0,0.9.s2 maxOffsetX=0,0.11.s1 minOffsetY=0,0.18.s0 minOffsetZ=16,0.4.s0 maxOffsetY=22,0.4.s1 maxOffsetZ=28,0.7.s1 gridEndX=0,0.13.r0 minX=0,0.15.r6 minY=16,0.1.r5 minZ=1c,0.1.r4 maxX=22,0.1.r3 gridEndY=28,0.1.r0 maxY=28,0.4.r12 gridEndZ=31,0.1.r1 maxZ=31,0.4.r0 blocks=3d,0.3.k-96 firstBlockY=3d,0.5.k-100 lastBlockY=3d,0.7.k-172 firstBlockZ=3d,0.9.k-68 lastBlockX=3d,0.11.k-148 lastBlockZ=3d,0.12.r9 blockX=4b3,0.1.r8 firstMinX=3d,0.16.k-136 firstMinY=3d,0.18.k-140 firstMinZ=3d,0.20.k-88 lastMaxX=3d,0.22.k-144 lastMaxZ=3d,0.26.k-156 lastMaxY=3d,0.27.k-164 firstBlockX=3d,0.29.k-76 blockY=4af,0.1.r7 blockZ=4ac,0.0.r6 cellMinX=75,1.0.r1 cellMinY=78,1.0.r2 cellMinZ=7b,1.0.r12 cellMaxX=7e,1.0.r4 cellMaxY=81,1.0.r10 cellOffset=83,0.1.r3 cellMaxZ=86,1.0.r11 cell=c8,0.0.r2 prismList=cc,0.2.r4 prismNumber=22e,0.0.r0 entry=22e,0.1.r4 firstPrism=d2,0.10.r0 entry2=d2,0.11.r4 newPrism=217,0.2.r2 nextPrism=226,0.0.r0 number=174,1.0.r2 newPrism2=17c,0.1.r0 nextPrism2=185,0.0.r0 cell2=98,0.0.r14 doubledMinX=5b,0.3.k-104 doubledMinY=416,0.0.r2 doubledMinZ=41d,0.0.r12 doubledMaxX=424,0.0.r4 children=410,0.4.k-224 lowMinX=419,0.0.k-188 highMinX=427,0.3.k-192 lowMaxX=438,0.0.k-184 highMaxX=42e,0.0.k-212 lowMinY=420,0.0.k-84 highMinY=438,0.3.k-196 lowMaxY=427,0.4.r10 highMaxY=432,0.1.k-132 lowMinZ=427,0.0.k-204 highMinZ=438,0.4.k-208 lowMaxZ=432,0.0.r11 highMaxZ=438,0.1.r4 prismList2=9b,0.2.r4 prismNumber2=3f9,0.0.r1 entry3=3f9,0.1.r4 entry4=328,0.5.r4 newPrism3=3bc,0.2.r2 nextPrism3=3ca,0.0.r0 entry5=a7,0.5.r4 number2=310,1.0.r2 newPrism4=318,0.1.r0 nextPrism4=324,0.0.r0 newCacheEnd=221,0.1.r1 cacheEnd=221,0.2.r0 cacheEnd2=e2,0.3.k-228 slitKind=23c,0.4.r0 slitKind2=19b,0.4.r0 slitKind3=f0,0.4.r0 slitKind4=3e1,0.4.r0 slitKind5=340,0.4.r0 slitKind6=bf,0.4.r0 prismIndex=247,0.3.r0 prismIndex2=1a6,0.3.r0 prismIndex3=fe,0.3.r0 prismIndex4=3ec,0.3.r1 prismIndex5=34b,0.3.r0 prismIndex6=29b,0.3.r0 edgeNormalA=1b4,0.43.r1 edgeNormalA2=10c,0.45.r1 edgeNormalA3=359,0.43.r1 edgeNormalA4=2a9,0.43.r1 edgeNormalB=1e8,0.3.r1 edgeNormalB2=141,0.3.r1 edgeNormalB3=38d,0.3.r1 edgeNormalB4=2dd,0.3.r1 edgeNormalC=1f4,0.5.r1 edgeNormalC2=14d,0.5.r1 edgeNormalC3=399,0.5.r1 edgeNormalC4=2e9,0.5.r1 normal=203,0.3.r0 normal2=15c,0.3.r0 normal3=3a8,0.3.r0 normal4=2f8,0.3.r0 prismPosition=1b4,0.26.r0 prismPosition2=10c,0.26.r0 prismPosition3=359,0.26.r0 prismPosition4=2a9,0.26.r0 fromCorner=bf0 fromCorner2=b10f0 fromCorner3=b20e8 fromCorner4=b30f0 corner=b78 corner2=b1078 corner3=bc8 corner4=b2078 fromCornerX=1b4,0.38.s0 fromCornerX2=10c,0.38.s0 fromCornerX3=359,0.38.s0 fromCornerX4=2a9,0.38.s0 fromCornerY=1b4,0.38.s1 fromCornerY2=10c,0.39.s2 fromCornerY3=359,0.38.s1 fromCornerY4=2a9,0.38.s1 fromCornerZ=1b4,0.38.s2 fromCornerZ2=10c,0.40.s1 fromCornerZ3=359,0.38.s2 fromCornerZ4=2a9,0.38.s2 depth=203,0.8.s0 depth2=15c,0.8.s0 depth3=3a8,0.8.s0 depth4=2f8,0.8.s0 cached=170,0.2.r0 cached2=30c,0.2.r0 radius=189,0.1.s16 radius2=de,0.1.s16 radius3=328,0.8.s16 radius4=a7,0.8.s16 node=24d,1.1.r0 node2=1ac,1.1.r0 node3=104,1.1.r0 node4=351,1.1.r0 node5=2a1,1.1.r0
+local 004302B8 positionX=0,0.16.s0 positionY=0,0.16.s1 positionZ=0,0.16.s2 maxZ=0,0.12.s3
+local 0043033C query=0,0.4.r6 wantsCorrection=90,0.1.r9 hitPosition=93,1.0.r5 normalIndex=17,0.4.r0 normal=17,0.8.r8 startX=17,0.12.s16 startY=17,0.12.s17 startZ=17,0.12.s18 normalX=17,0.17.s4 normalY=17,0.17.s5 normalZ=17,0.17.s6 endX=17,0.18.s3 endY=17,0.19.s2 endZ=17,0.22.s1 startHeight=17,0.25.s0 endHeight=41,0.0.s19 oldStartX=35,0.0.s5 oldStartY=35,0.2.s7 oldStartZ=35,0.3.s6 oldStartHeight=35,0.7.s5 heightChange=49,0.0.s5 rate=54,0.4.s0 hitZ=54,0.5.s18 hitX=54,0.6.s16 hitY=54,0.7.s17 edgeNormalIndexA=54,0.14.r0 normals=54,0.15.r2 edgeNormalIndexC=54,0.17.r3 edgeNormalA=54,0.19.r0 edgeNormalIndexB=54,0.20.r1 edgeNormalB=54,0.26.r1 edgeNormalC=54,0.27.r2 attribute=a2,0.6.r1 prism=a2,0.11.r1 data=a2,0.13.r3 normalIndex2=a2,0.16.r1 normal2=a2,0.20.r1 model=c2,0.9.r4 worldNormalX=d2,0.4.s4 worldNormalY=d2,0.6.s1 worldNormalZ=d2,0.6.s2 length=d2,0.9.s0 scale=e0,0.0.s3 isAccepted=10a,0.4.r0 model2=113,0.8.r0
+local 0043081C isCaching=0,0.14.r4 prismNumber=0,0.16.r0 cell=4a,0.0.r2 prismList=4e,0.3.r4 entry=19e,0.1.r4 entry2=101,0.5.r4 newPrism=18f,0.1.r1 entry3=363,0.5.k-48 number=e7,1.0.r2 newPrism2=ef,0.0.r0 cell2=21,0.0.r2 highMinX=363,0.0.r4 highMinY=363,0.3.r6 lowMinX=369,1.0.r11 highMinZ=370,0.0.r8 lowMinY=370,0.1.k-136 lowMaxX=377,0.0.r7 lowMinZ=377,0.1.k-108 lowMaxY=37d,0.0.r9 highMaxX=37d,0.1.k-168 lowMaxZ=383,0.0.r10 highMaxY=383,0.1.k-172 highMaxZ=389,0.0.k-176 prismList2=24,0.3.r4 entry4=328,0.1.r4 entry5=29,0.9.r4 newPrism3=315,0.1.r1 number2=278,1.0.r1 newPrism4=280,0.0.r0 cacheEnd=108,1.2.r7 cacheEnd2=34,1.2.r7 slitKind=1ac,0.3.r0 slitKind2=6c,0.3.r0 slitKind3=116,0.3.r0 slitKind4=337,0.3.r0 slitKind5=42,0.3.r0 slitKind6=29d,0.3.r0 prismIndex=1b6,0.4.r0 prismIndex2=76,0.3.r0 prismIndex3=120,0.3.r0 prismIndex4=341,0.3.r1 prismIndex5=207,0.3.r0 prismIndex6=2a7,0.3.r0 edgeNormalA=84,0.37.r1 edgeNormalA2=12e,0.40.r0 edgeNormalA3=215,0.37.r1 edgeNormalA4=2b5,0.38.r0 edgeNormalB=b2,0.3.r1 edgeNormalB2=15e,0.3.r0 edgeNormalB3=243,0.3.r1 edgeNormalB4=2e4,0.3.r0 edgeNormalC=be,0.5.r1 edgeNormalC2=16a,0.5.r0 edgeNormalC3=24f,0.5.r1 edgeNormalC4=2f0,0.5.r0 normal=cd,0.3.r0 normal2=179,0.3.r0 normal3=25e,0.3.r0 normal4=2ff,0.3.r0 positionWord=84,0.20.r1 positionWord2=12e,0.20.r1 positionWord3=215,0.20.r1 positionWord4=2b5,0.20.r1 prismPosition=84,0.21.r0 prismPosition2=12e,0.21.r0 prismPosition3=215,0.21.r0 prismPosition4=2b5,0.21.r0 fromCorner=b10c8 fromCorner2=bc8 fromCorner3=b30c8 fromCorner4=b20c8 corner=b9c corner2=b8c corner3=b209c corner4=b109c fromCornerX=84,0.32.s0 fromCornerX2=12e,0.34.s0 fromCornerX3=215,0.32.s0 fromCornerX4=2b5,0.34.s0 fromCornerY=84,0.32.s1 fromCornerY2=12e,0.35.s2 fromCornerY3=215,0.32.s1 fromCornerY4=2b5,0.34.s1 fromCornerZ=84,0.32.s2 fromCornerZ2=12e,0.38.s1 fromCornerZ3=215,0.32.s2 fromCornerZ4=2b5,0.34.s2 depth=cd,0.9.r0 depth2=179,0.9.r0 depth3=25e,0.9.r0 depth4=2ff,0.9.r0 cached=e3,0.2.r0 cached2=274,0.2.r0 radius=0,0.15.s16 node=1bc,1.1.r0 node2=7c,1.1.r0 node3=126,1.1.r0 node4=20d,1.1.r0 node5=2ad,1.1.r0
+local 004317D4 prismNumber=b9,0.0.r0 cell=0,0.2.r0 prismList=8,0.6.r4 entry=16e,0.1.r4 entry2=c4,0.5.r4 newPrism=157,0.1.r1 nextPrism=165,0.0.r0 entry3=be,0.1.r4 number=aa,1.0.r1 newPrism2=b2,0.0.r0 nextPrism2=be,0.0.r0 slitKind=17b,0.3.r1 slitKind2=d8,0.3.r0 slitKind3=2b,0.3.r0 prismIndex=185,0.3.r0 prismIndex2=e5,0.3.r0 prismIndex3=35,0.3.r0 edgeNormalA=f3,0.42.r0 edgeNormalA2=43,0.39.r1 edgeNormalB=125,0.3.r0 edgeNormalB2=73,0.3.r1 edgeNormalC=131,0.5.r0 edgeNormalC2=81,0.5.r1 normal=140,0.3.r0 normal2=90,0.3.r0 positionWord=f3,0.22.r1 positionWord2=43,0.20.r1 prismPosition=f3,0.23.r0 prismPosition2=43,0.21.r0 fromCorner=b80 fromCorner2=b1080 corner=b5c corner2=b4c fromCornerX=f3,0.36.s2 fromCornerX2=43,0.32.s0 fromCornerY=f3,0.37.s1 fromCornerY2=43,0.33.s2 fromCornerZ=f3,0.40.s0 fromCornerZ2=43,0.34.s1 depth=140,0.10.r0 depth2=90,0.9.r0 cached=a6,0.2.r0 radius=11,0.3.s16 node=18b,1.1.r0 node2=eb,1.1.r0 node3=3b,1.1.r0
+local 00431F44 localStart=ba8 localEnd=b9c localQuery=b90 delegate=b50 box=b40 nextPrism=8d,0.0.r0 entry=6b,0.5.r4 zeroX=0,0.10.r0 zeroY=94,0.15.G0 centerX=1a,0.3.s4 centerY=1a,0.5.s6 centerZ=1a,0.8.s5 endX=1a,0.7.s1 endY=1a,0.9.s3 endZ=1a,0.12.s2 startX=2d,0.4.s1 startY=2d,0.5.s3 startZ=2d,0.6.s2 lineX=94,0.4.s1 lineY=94,0.6.s0 lineZ=94,0.10.s2 slitKind=7e,0.3.r0
+local 0043227C attributeWord=b10
+local 0068156C query=0,0.4.r11 moveLength=0,0.18.s18 radius=0,0.27.s19 centerX=0,0.60.s5 centerY=0,0.28.s24 centerZ=0,0.28.s25 normalIndex=0,0.34.r1 normals=0,0.35.r0 normal=0,0.37.r7 edgeNormalIndexA=0,0.39.r1 edgeNormalA=0,0.41.r6 edgeNormalIndexB=0,0.43.r1 otherEdgeNormal=0,0.45.r4 edgeNormalIndexC=0,0.47.r1 edgeNormalC=0,0.49.r5 normalX=0,0.57.s3 normalY=0,0.59.s0 normalZ=0,0.62.s1 thickness=48,0.6.s21 maxDepth=48,0.3.s18 height=50,0.1.s21 depth=12f,1.1.s16 distanceA=b0,0.3.s18 outsideEdges=6c,1.0.r9 normalX2=7c,0.8.s0 normalY2=7c,0.14.s2 normalZ2=7c,0.14.s3 startHeight=7c,0.16.s1 endX=7c,0.19.s4 endY=7c,0.19.s5 endZ=7c,0.19.s6 endHeight=91,0.2.s0 heightSum=97,0.0.s1 crossingX=9b,0.19.s0 crossingY=9b,0.19.s1 crossingZ=9b,0.19.s2 edgeDistance=d4,0.0.s0 edgeNormal=d4,0.2.r1 cosine=f8,0.8.s1 minusSineSq=107,0.2.r0 wantsCorrection=141,0.1.r6 normalIndex2=1c8,0.3.r0 model=1c8,0.13.r0 attribute=145,0.6.r0 normalIndex3=145,0.18.r0 normal2=145,0.21.r0 normalIndex4=166,0.4.r0 isAccepted=1aa,0.5.r0 maxHeightSq=104,1.1.s1 weight=10c,0.3.s2 cornerX=10c,0.24.s1 cornerY=10c,0.25.s0 cornerZ=10c,0.26.s2 statics=138,0.0.r7 model2=166,0.27.r4 contactPosition=1a6,0.3.r1 shapePosition=1a6,0.2.r2 contactPosition2=1a6,0.1.r0 worldNormalX=187,0.4.s4 worldNormalY=187,0.5.s3 worldNormalZ=187,0.6.s1 length=187,0.10.s0 scale=195,0.0.s2
+local 00681D10 query=0,0.4.r11 moveLength=0,0.18.s18 radius=0,0.27.s19 centerX=0,0.60.s5 centerY=0,0.28.s24 centerZ=0,0.28.s25 normalIndex=0,0.34.r1 normals=0,0.35.r0 normal=0,0.37.r7 edgeNormalIndexA=0,0.39.r1 edgeNormalA=0,0.41.r6 edgeNormalIndexB=0,0.43.r1 otherEdgeNormal=0,0.45.r4 edgeNormalIndexC=0,0.47.r1 edgeNormalC=0,0.49.r5 normalX=0,0.57.s3 normalY=0,0.59.s0 normalZ=0,0.62.s1 thickness=48,0.6.s21 maxDepth=48,0.3.s18 height=50,0.1.s21 depth=136,1.1.s16 distanceA=ad,0.3.s18 outsideEdges=6c,1.0.r9 normalX2=7a,0.8.s1 normalY2=7a,0.8.s2 normalZ2=7a,0.8.s3 startHeight=7a,0.14.s0 endX=7a,0.17.s4 endY=7a,0.17.s5 endZ=7a,0.17.s6 endHeight=8e,0.2.s1 heightSum=94,0.0.s0 crossingX=98,0.19.s0 crossingY=98,0.19.s1 crossingZ=98,0.19.s2 edgeDistance=d1,0.0.s0 edgeNormal=d1,0.2.r1 cosine=f5,0.8.s1 minusSineSq=108,0.2.r0 wantsCorrection=148,0.1.r6 normalIndex2=1d2,0.3.r0 model=1d2,0.13.r1 attribute=14c,0.6.r1 normalIndex3=14c,0.18.r0 normal2=14c,0.21.r0 normalIndex4=16d,0.4.r0 isAccepted=1b1,0.5.r0 maxHeightSq=104,1.1.s1 weight=10d,0.3.s2 cornerX=10d,0.24.s0 cornerY=10d,0.26.s1 cornerZ=10d,0.26.s2 cornerDistanceSq=10d,0.28.s0 statics=13f,0.0.r7 model2=16d,0.27.r4 correctionBox=1bb,0.9.r0 correction=1bb,0.8.r1 contactPosition=1ad,0.3.r1 shapePosition=1ad,0.2.r2 contactPosition2=1ad,0.1.r0 worldNormalX=18e,0.4.s4 worldNormalY=18e,0.5.s3 worldNormalZ=18e,0.6.s1 length=18e,0.10.s0 scale=19c,0.0.s2
+local 004323A0 attributeWord=b4
+local 0043244C minZ=0,0.5.s0 maxZ=0,0.13.s0
+local 004324A4 isFirst=1f,0.1.r0 isFirst2=11,0.1.r0 triangle=8d,0.0.r1 directionX=35,0.2.s1 directionY=3e,0.7.G0 normal=3a,1.2.r0 index=48,0.1.F1 triangleToKeep=48,0.0.r0 oldNum=48,0.1.F0 normalToKeep=6a,0.1.r0 oldNormalNum=6a,0.2.F0 index2=6a,0.2.F1 keptNum=4f,0.1.r14 keptNormalNum=72,0.1.r14 keptSlot=53,0.5.r2 keptNormalSlot=76,0.5.r2 newNum=96,0.0.r12 keptTriangle=9d,1.2.r1 triangleSlot=a4,0.5.r2 keptNormal=bb,0.0.r1 keptNormalNum2=bb,0.3.F0 index3=bb,0.3.F1 normalSlot=c6,0.5.r2
+local 0043285C cornerNum=1b,0.12.r5 nextCorner=158,0.1.r0 nextTriangle=15d,0.1.r0 triangleIndex=55,0.1.r0 triangleIndex2=5c,0.3.r0 triangleIndex3=5c,0.6.r0 cornerIndex=65,0.2.r3 meshCorner=65,0.5.r1 cornerWord=70,0.0.r0 cornerPosition=70,0.5.r2 triangleIndex4=70,0.6.r0 otherTriangle=70,0.8.r0 otherFirstCorner=82,0.1.r5 otherTriangleWord=82,0.2.r7 otherMeshCorner=85,0.1.r6 otherCornerWord=8e,0.0.r6 otherPosition=8e,0.2.r3 distanceX=8e,0.4.s0 distanceY=8e,0.5.s1 distanceZ=8e,0.6.s2 otherNormal=a0,0.0.r3 nearCorner=a0,0.3.r8 ownNormal=e1,0.1.r0 sumX=112,0.3.s3 sumY=112,0.5.s0 sumZ=112,0.5.s1 length=112,0.8.s4 scale=11f,0.0.s2 nearNormal=138,0.2.r12 smoothedCorner=138,0.10.r1 ownNormal2=151,0.1.r0 minX=9b,0.2.s0 minY=a7,0.2.s0 minZ=8,0.2.s20 maxX=b3,0.2.s0 maxY=b9,0.2.s0 maxZ=bf,0.2.s0 minX2=da,0.3.s0 minY2=e7,0.2.s0 minZ2=ed,0.1.s0 maxX2=f3,0.1.s0 maxY2=f9,0.1.s0 maxZ2=10a,0.2.s0 otherX=a0,0.2.s1 otherY=a7,0.1.s1 otherZ=ad,0.1.s1 otherX2=8,0.1.s21 otherY2=b9,0.1.s1 otherZ2=bf,0.1.s1 ownX=e1,0.2.s1 ownY=e7,0.1.s1 index=65,0.4.r0 otherIndex=85,0.3.r3 other=7d,1.0.r12 nearNum=c6,0.1.r6 near=129,0.3.r1
+local 00432DF0 triangleWord=7,0.1.r7 cornerWord=9,0.1.r1 corner=f,0.0.r0
+local 00432F48 diameter=0,0.4.s0
+local 00432F74 attributeWord=b4
+local 00433020 startX=0,0.10.s2 startY=0,0.14.G0 startZ=0,0.13.s1 endX=2a,0.2.s2 endY=2a,0.4.s0 endZ=2a,0.4.s1 expandedMinY=4a,0.7.s2 expandedMaxX=4a,0.10.s0 expandedMaxY=4a,0.11.s1 expandedMaxZ=4a,0.12.s3 minX=0,0.11.s5 minY=0,0.16.s4 minZ=12,0.3.s5 oldMaxX=17,0.3.s4 oldMaxY=20,0.0.s4 oldMaxZ=20,0.4.s2 minX2=2a,0.1.s5 minY2=2a,0.7.s4 minZ2=32,0.3.s5 oldMaxX2=4a,0.8.s6 oldMaxY2=40,0.0.s4 oldMaxZ2=40,0.4.s2
+local 004331F4 prismNum=0,0.27.r6 nodes=20,0.2.r0 normalX=39,0.12.s1 normalY=39,0.12.s2 normalZ=39,0.12.s3 edgeAX=39,0.15.s7 edgeAY=39,0.18.s4 edgeAZ=39,0.18.s5 positionX=39,0.25.s8 positionY=a3,1.0.s0 positionZ=a9,1.0.s6 sideAX=39,0.31.s13 sideAY=39,0.32.s14 sideAZ=39,0.29.s15 rateA=39,0.35.s1 cornerAX=6b,0.11.s16 cornerAY=6b,0.11.s17 cornerAZ=6b,0.10.s18 lengthA=5f,0.2.s3 edgeBX=6b,0.2.s12 edgeBY=6b,0.5.s11 edgeBZ=6b,0.0.s5 normalX2=6b,0.7.s14 normalY2=6b,0.1.s10 normalZ2=6b,0.3.s13 sideBX=6b,0.12.s3 sideBY=6b,0.13.s7 sideBZ=6b,0.14.s18 rateB=6b,0.17.s5 cornerBX=7f,0.4.s5 cornerBY=7f,0.6.s10 cornerBZ=7f,0.7.s3 lengthB=7f,0.1.s11 minX=8b,0.0.s13 minY=8b,0.4.s7 minZ=91,0.3.s11 maxX=96,0.3.s12 oldMaxY=9f,0.0.s8 oldMaxZ=a4,0.0.s8 minX2=ad,1.0.s8 minSphereRadius=e0,0.5.s0 ownSphereRadius=e0,0.6.s1 minThickness=ea,0.1.s0 ownThickness=ea,0.2.s1 edgeNormalA=39,0.11.r3 edgeNormalB=39,0.30.r3 edgeNormalC=39,0.17.r2 normal=39,0.10.r1 prismPosition=39,0.19.r6
+local 00433694 diameter=0,0.2.s0 height=0,0.2.s1
+local 004336CC attributeWord=b4
+local 0043377C damageName=a,1.0.r0 isFound=5d,0.0.r0 isNotFound=0,0.6.r11
+local 00433944 weaponName=b28 isNone=26,0.0.r0 index=28,1.0.r0 isFound=4d,0.0.r0
+local 00433ABC prismPosition=0,0.9.r1
+local 00433D60 scaleX=56,0.5.s5 minScale=d,0.1.s0 scaleY=d,0.3.G0 checkFunction=cd,1.0.r0 checkAdjust=cd,1.0.r1 nextPrism=ff,0.0.r0 entry=d5,0.5.r4 scaleYBits=1a,0.5.r2 scaleZBits=1a,0.5.r3 toCenterX=56,0.9.s0 toCenterY=56,0.10.s2 toCenterZ=56,0.11.s1 maxDistance=56,0.17.s1 radiusBits=6c,0.58.r1 centerZ=6c,0.65.r2 start=bc,0.5.r1 startX=bc,0.7.r2 startY=bc,0.7.r3 sphereRadius=105,0.1.s0 slitKind=e8,0.3.r0
+local 0043422C positionX=0,0.20.s0 positionY=0,0.20.s1 positionZ=0,0.20.s2
+local 004342CC scaleX=c,0.0.s1 scaleY=c,0.3.G0 minScale=c,0.2.s0 scaleZBits=19,0.5.r0
+local 00434418 scaleX=d,0.2.s2 scaleY=d,0.3.G0 minScale=d,0.1.s1 scaleZBits=1a,0.5.r0
+local 00434558 scaleX=ec,0.1.s5 minScale=f,0.1.s0 scaleY=f,0.2.s3 localStart=bac localEnd=ba0 delegate=b90 localQuery=b80 box=b40 nextPrism=e5,0.0.r0 entry=ba,0.5.r4 scaleYBits=1c,0.4.r2 centerX=59,0.4.s6 centerY=59,0.6.s5 centerZ=59,0.9.s4 endX=59,0.8.s0 endY=59,0.10.s2 endZ=59,0.12.s3 startX=6c,0.4.s0 startY=6c,0.5.s3 startZ=6c,0.6.s2 lineX=ec,0.4.s1 lineY=ec,0.6.s2 lineZ=ec,0.10.s0 slitKind=cd,0.3.r0
+local 00435C2C corners=b80 corner=b20 scaleX=a,0.0.s2 minScale=a,0.3.G0 scaleZ=a,0.2.s3 scaleYBits=19,0.4.r3 cornerX=76,0.5.s2 minX=76,0.6.s0 minY=76,0.10.s3 cornerY=82,0.1.s1 minZ=82,0.4.s0 cornerZ=88,0.1.s2 oldMaxX=88,0.4.s3 maxX=8e,0.1.s1 oldMaxY=8e,0.4.s2 maxY=94,0.1.s0 maxZ=94,0.4.s1 cornerZ2=9a,0.1.s2
+local 004349EC groupName=b20 isFound=25,0.0.r0 isNotFound=0,0.3.r8
+local 00434AB8 attrName=a,1.0.r0 isFound=4b,0.0.r0 isNotFound=0,0.6.r11
+local 00434E18 side=b2c side2=b38 side3=b102c side4=b1038 side5=b202c side6=b2038 toCorner=b302c toCornerX=0,0.69.s0 toCornerY=0,0.67.s2 toCornerZ=0,0.68.s1 thickness=0,0.79.s0
+local 00434F68 normalWord=b4,0.7.r2 normal=b4,0.8.r0 edgeNormalWordA=b4,0.17.r2 edgeNormalA=b4,0.18.r0 edgeNormalWordB=b4,0.27.r2 edgeNormalB=b4,0.28.r0 edgeNormalWordC=b4,0.37.r2 edgeNormalC=b4,0.38.r0 worldCorner=b24 toCorner=b30 toCorner2=b3c corner=b50 corner2=b1030 toWorldCorner=b2030 toWorldX=7e,0.35.s1 toWorldY=7e,0.36.s0 toWorldZ=7e,0.37.s2 edgeNormalA2=30,0.6.r2 edgeNormalB2=49,0.6.r2 edgeNormalC2=62,0.6.r2 normal2=12,0.14.r2
+local 004352FC height=68,0.40.s0 toCorner=b2c toCorner2=b44 worldCorner=b38 corner=b50 corner2=b102c toWorldCorner=b202c toWorldX=68,0.30.s0 toWorldY=68,0.31.s2 toWorldZ=68,0.32.s1
+local 004355D4 attributeWord=b4
+local 00435714 shape=10,0.1.r0 normalY=22,0.4.s0 normalZ=22,0.5.s1 zeroY=63,0.6.s0 zeroZ=63,0.6.s1 table=74,0.0.r1 tableStart=52,0.6.r1 pointType=b10 planeType=b1010 sphereType=b2010 cylinderType=b3010 boxType=bc capsuleType=b4010

@@ -1,0 +1,454 @@
+class C_006C57EC CameraBase
+class C_006C57FC MainCamera
+class C_006E3498 CameraShake
+class C_006D2468 CameraStack
+class S_00152078 CameraView
+class S_00121DF8 SceneCameraParam
+class S_00394E3C CameraShakeWave
+class C_006C580C EnemyCoppi
+class C_006C58F4 EnemyGeeze
+class C_006C59DC EnemyGhini
+class C_006E8964 PlayerStateStageChange
+class C_006DAA14 TaskFileSelect
+class S_001224C8 CameraAnimPlayer
+class C_006EB234 DemoMgr
+class S_0010B380_48_0 H3dCamera
+class S_0029C430 FileSelectBackground
+class C_006DD908 FileSelectLayoutMgr
+class S_002937AC SaveFile
+class C_006E11AC DemoCameraCommand
+class C_006E8B2C DemoCameraNearCommand
+class S_00122688_0 H3dCameraAnimation
+class S_00690C88_ H3dTransform
+class S_002D46AC FissureModel
+same S_00120FBC__ CameraBase
+same S_00121E7C CameraBase
+same S_0012159C MainCamera
+same S_001222A0 CameraMgr
+same S_001E804C___ CameraView
+same S_00530780_ CameraView
+same S_00530780 StereoCameraParam
+same S_001E8C8C StereoCameraParam
+same S_001E804C__ StereoCameraParam
+same S_00351C7C CameraShake
+same S_001E804C CameraStack
+same S_001E8270 CameraStack
+same S_0013080C sead::PerspectiveProjection
+same S_0012FD38 sead::LookAtCamera
+same S_0012FDD0 sead::LookAtCamera
+same S_00394E74 CameraShakeWave
+same S_00554E8C_ CameraShake
+same S_00554E8C sead::Vector3f
+same S_002919DC PlayerStateMgr
+same S_00122C78 CameraAnimPlayer
+same S_00122688 CameraAnimPlayer
+same S_00122588 CameraAnimPlayer
+same S_001223FC CameraAnimPlayer
+same S_00122670 CameraAnimPlayer
+same S_00122670_0 H3dCameraAnimation
+same S_00122DC0_28 ModelResource
+same S_004B0DB4_28 ModelResource
+same S_00122DC0_28_C4 H3dResource
+same S_00122DC0_28_C4_30 H3dContents
+same S_00122DC0_28_C4_30_48_0 H3dCamera
+same S_004B08FC DemoMgr
+same S_004B0DB4 DemoMgr
+same S_004B1ADC DemoMgr
+same S_001223E4 DemoMgr
+same S_00690C88 H3dAnimElement
+same S_00690E0C H3dAnimElement
+same S_0013346C_ H3dBoneTransform
+same S_00691234 sead::Vector3f
+same S_0029BD88 FileSelectBackground
+same S_0029BCE4 FileSelectBackground
+same S_0029BD08 FileSelectBackground
+same S_0029C594 FileSelectBackground
+same S_0029C5C8 FileSelectBackground
+same S_0029BF74 FileSelectBackground
+same S_0029C3D8 FileSelectBackground
+same S_0029C008 FileSelectBackground
+same S_0066BD18_ StateMachineBase
+same S_004C38B0 SaveMgr
+same S_00576160 C_006F205C
+same S_00450180 C_006F1CE0
+same S_0045DCB0 C_006F20C0
+same S_0025F9FC C_006D6C60
+same S_0029BD88_ StageLocation
+same S_0052138C StageLocation
+same S_0029C008_28 StageLocation
+same S_004AC884 MapMgr
+same S_003A5CFC AreaChangeScene
+same S_0030598C DoorBase
+same S_002D16D8 S_002D34B4
+same S_00432E58 S_002C1720
+same S_00122EF8 sead::Vector2f
+same S_0027033C FilterMgr
+enum Actor/Player/PlayerStateId s32 { cPlayerState_Wait = 0, cPlayerState_Move = 1, cPlayerState_Jump = 2, cPlayerState_KokkoJump = 3, cPlayerState_HammerJump = 4, cPlayerState_HammerJumpBig = 5, cPlayerState_HammerJumpBigLanding = 6, cPlayerState_Landing = 7, cPlayerState_Flutter = 8, cPlayerState_DashStagger = 9, cPlayerState_IceStagger = 10, cPlayerState_DamageNormalF = 11, cPlayerState_DamageNormalB = 12, cPlayerState_DamageMiddleF = 13, cPlayerState_DamageMiddleB = 14, cPlayerState_DamageBigF = 15, cPlayerState_DamageBigB = 16, cPlayerState_DamageFall = 17, cPlayerState_DamageDrown = 18, cPlayerState_DamageSandDrown = 19, cPlayerState_DamageLavaFall = 20, cPlayerState_DamageBiriBiri = 21, cPlayerState_DamagePiyori = 22, cPlayerState_DamageBoyoyon = 23, cPlayerState_DamageFirePillar = 24, cPlayerState_DamageHammer = 25, cPlayerState_DamageTornade = 26, cPlayerState_DamageTornadeWait = 27, cPlayerState_DamageBoomerangPull = 28, cPlayerState_DamageSwimF = 29, cPlayerState_DamageSwimB = 30, cPlayerState_DamageFireF = 31, cPlayerState_DamageFireB = 32, cPlayerState_DamageIce = 33, cPlayerState_DamageGrab = 34, cPlayerState_DamageGrabLikeLike = 35, cPlayerState_DamageBelchLikeLike = 36, cPlayerState_DamageBelchLikeLikeUp = 37, cPlayerState_DamageChewUpLikeLike = 38, cPlayerState_DamageShield = 39, cPlayerState_DamageSceneChange = 40, cPlayerState_DamageLayerChange = 41, cPlayerState_CutRF = 42, cPlayerState_SwordBrace = 43, cPlayerState_SwordWalk = 44, cPlayerState_SwordCompete = 45, cPlayerState_SwordRolling = 46, cPlayerState_SwordSpecialRolling = 47, cPlayerState_SwordDrinkPurple = 48, cPlayerState_ShieldUp = 49, cPlayerState_ShieldWait = 50, cPlayerState_FireShotWait = 51, cPlayerState_FireShot = 52, cPlayerState_BowWait = 53, cPlayerState_BowShot = 54, cPlayerState_HammerWait = 55, cPlayerState_HammerAttack = 56, cPlayerState_HammerMiss = 57, cPlayerState_TornadeWait = 58, cPlayerState_TornadeAttack = 59, cPlayerState_TornadeFloat = 60, cPlayerState_TornadeWinded = 61, cPlayerState_TornadeLanding = 62, cPlayerState_SwimWait = 63, cPlayerState_SwimAccel = 64, cPlayerState_SwimLand = 65, cPlayerState_SwimDive = 66, cPlayerState_SwimFlowing = 67, cPlayerState_DashWait = 68, cPlayerState_DashShot = 69, cPlayerState_DashBreak = 70, cPlayerState_DashBreakUp = 71, cPlayerState_DashAttachWall = 72, cPlayerState_DashBrake = 73, cPlayerState_BoomerangWait = 74, cPlayerState_BoomerangShot = 75, cPlayerState_HookShotWait = 76, cPlayerState_HookShotShot = 77, cPlayerState_HookShotHooked = 78, cPlayerState_HookShotGraspPull = 79, cPlayerState_HookShotWaitPull = 80, cPlayerState_HookShotAttachWall = 81, cPlayerState_HookShotWaterSwitchPull = 82, cPlayerState_SandRodWait = 83, cPlayerState_SandRodShot = 84, cPlayerState_SandRodDestroy = 85, cPlayerState_IceRodWait = 86, cPlayerState_IceRodShot = 87, cPlayerState_StageIn = 88, cPlayerState_StageInFalling = 89, cPlayerState_StageInSwim = 90, cPlayerState_StageInTornadeJump = 91, cPlayerState_StageOut = 92, cPlayerState_StageOutFalling = 93, cPlayerState_StageOutTornade = 94, cPlayerState_ZeldaScroll = 95, cPlayerState_LayerScroll = 96, cPlayerState_UraOmoteIn = 97, cPlayerState_UraOmoteOut = 98, cPlayerState_StairUpOut = 99, cPlayerState_StairDownOut = 100, cPlayerState_StairUpIn = 101, cPlayerState_StairDownIn = 102, cPlayerState_PreWallIn = 103, cPlayerState_PreWallOut = 104, cPlayerState_PreWallOutForce = 105, cPlayerState_PreWallOutForceDamege = 106, cPlayerState_Grab = 107, cPlayerState_ReverseGrab = 108, cPlayerState_Lift = 109, cPlayerState_Throw = 110, cPlayerState_CantGrab = 111, cPlayerState_GrabHeavyWait = 112, cPlayerState_GrabHeavyUp = 113, cPlayerState_LiftAndThrow = 114, cPlayerState_Grasp = 115, cPlayerState_Push = 116, cPlayerState_Pull = 117, cPlayerState_GraspPull = 118, cPlayerState_WaitPull = 119, cPlayerState_OpenDoorSuccess = 120, cPlayerState_OpenDoorFailure = 121, cPlayerState_DoorMove = 122, cPlayerState_GetDemoBefore = 123, cPlayerState_GetDemoAnm = 124, cPlayerState_GetDemoMessage = 125, cPlayerState_OneAnm = 126, cPlayerState_RailWalk = 127, cPlayerState_Pullup = 128, cPlayerState_TakeAlong = 129, cPlayerState_TakeAlongBandolero = 130, cPlayerState_WarpHoleOut = 131, cPlayerState_WarpHoleIn = 132, cPlayerState_WarpFloorOut = 133, cPlayerState_WarpFloorIn = 134, cPlayerState_WarpSagesOut = 135, cPlayerState_WarpSagesIn = 136, cPlayerState_BroomRide = 137, cPlayerState_BroomWait = 138, cPlayerState_BroomTransferOut = 139, cPlayerState_BroomTransferIn = 140, cPlayerState_BroomLandA = 141, cPlayerState_CrossResult = 142, cPlayerState_DemoWalkToTarget = 143, cPlayerState_DemoNoMainGame = 144, cPlayerState_Talk = 145, cPlayerState_Read = 146, cPlayerState_Look = 147, cPlayerState_Check = 148, cPlayerState_Touch = 149, cPlayerState_AnmFromFlow = 150, cPlayerState_FlowRailMove = 151, cPlayerState_DieBefore = 152, cPlayerState_DieAnm = 153, cPlayerState_Resurge = 154, cPlayerState_DieRental = 155, cPlayerState_Ignite = 156, cPlayerState_Insectnet = 157, cPlayerState_BottleDrink = 158, cPlayerState_BottleBeeRelease = 159, cPlayerState_BottleRelease = 160, cPlayerState_RingBell = 161, cPlayerState_MissBell = 162, cPlayerState_BellWait = 163, cPlayerState_BombSet = 164, cPlayerState_WearHintGlasses = 165, cPlayerState_UseFruitDoron = 166, cPlayerState_UseFruitDahlian = 167, cPlayerState_EatApple = 168, cPlayerState_WaitBottleMessage = 169, cPlayerState_CheckKinsta = 170, cPlayerState_BowLightWait = 171, cPlayerState_BowLightShot = 172, cPlayerState_RSStart = 173, cPlayerState_RSWait = 174, cPlayerState_RSSwing = 175, cPlayerState_RSSwingInv = 176, cPlayerState_RSFollow = 177 }
+enum Field/Course s8 { cCourse_FieldLight = 0, cCourse_FieldDark = 1, cCourse_IndoorLight = 2, cCourse_IndoorDark = 3, cCourse_CaveLight = 4, cCourse_CaveDark = 5, cCourse_Dummy7 = 6, cCourse_CrossBattle = 7, cCourse_Demo = 8, cCourse_DungeonEast = 9, cCourse_DungeonWind = 10, cCourse_DungeonHera = 11, cCourse_DungeonCastle = 12, cCourse_DungeonDark = 13, cCourse_DungeonWater = 14, cCourse_DungeonDokuro = 15, cCourse_DungeonHagure = 16, cCourse_DungeonIce = 17, cCourse_DungeonSand = 18, cCourse_DungeonKame = 19, cCourse_DungeonGanon = 20, cCourse_DungeonBoss = 21, cCourse_AttractionLight = 22, cCourse_AttractionDark = 23, cCourse_EnemyAttackS = 24, cCourse_EnemyAttackM = 25, cCourse_EnemyAttackL = 26, cCourse_Dummy28 = 27, cCourse_Dummy29 = 28, cCourse_Dummy30 = 29, cCourse_Dummy31 = 30, cCourse_Dummy32 = 31, cCourse_E3Field = 32, cCourse_Dummy34 = 33, cCourse_Dummy35 = 34, cCourse_Dummy36 = 35, cCourse_TestLocalize = 36, cCourse_TestCrossBattle = 37, cCourse_TestDemo = 38, cCourse_TestSystem = 39, cCourse_TestDesigner = 40, cCourse_TestTominaga = 41, cCourse_TestYamada = 42, cCourse_TestYamamura = 43, cCourse_TestMouri = 44, cCourse_TestNakamura = 45, cCourse_TestSakuraba = 46, cCourse_TestOkane = 47, cCourse_TestIkkaku = 48, cCourse_TestTakeuchi = 49, cCourse_TestSakasai = 50, cCourse_TestIwata = 51, cCourse_TestShikata = 52, cCourse_TestKanno = 53, cCourse_TestImamura = 54, cCourse_TestSRD = 55, cCourse_TestMinato = 56, cCourse_TestYamashitaY = 57, cCourse_TestKiuchi = 58, cCourse_TestNarita = 59, cCourse_TestShirakawa = 60, cCourse_TestAkama = 61, cCourse_Dummy63 = 62, cCourse_Dummy64 = 63 }
+enum Scene/FileSelectCamera s8 { cFileSelectCamera_SmallNormal = 0, cFileSelectCamera_LargeNormal = 1, cFileSelectCamera_LargeMountain = 2, cFileSelectCamera_SmallIce = 3, cFileSelectCamera_LargeTown = 4, cFileSelectCamera_LargeDark = 5, cFileSelectCamera_LargeDarkMountain = 6 }
+enum Scene/FileSelectStep u8 { cFileSelectStep_Open = 0, cFileSelectStep_Select = 1, cFileSelectStep_Save = 2, cFileSelectStep_WaitSave = 3, cFileSelectStep_ChangeScene = 4, cFileSelectStep_Done = 5 }
+enum Actor/Enemy/EnemyCoppiShootState u8 { cEnemyCoppiShootState_Ready = 0, cEnemyCoppiShootState_Shot = 1, cEnemyCoppiShootState_Wait = 2 }
+enum Actor/Enemy/EnemyCoppiFallState u8 { cEnemyCoppiFallState_Ground = 0, cEnemyCoppiFallState_Started = 1, cEnemyCoppiFallState_Falling = 2 }
+size SaveFile 1604
+size FileSelectBackground FC
+file C_006C57EC Camera/CameraBase
+file C_006C57FC Camera/MainCamera
+file F_0012219C Camera/MainCameraCalc
+file F_00121E7C Camera/StairsCamera
+file C_006E11AC Cutscene/DemoCameraCommand
+file C_006E8B2C Cutscene/DemoCameraNearCommand
+file F_001223FC Camera/CameraAnimPlayerFromDemo
+file F_00122588 Camera/CameraAnimPlayerStart
+file F_00122C50 Camera/CameraAnimPlayer
+file F_00122E08 Actor/Enemy/EnemyCoppiStates
+file C_006C580C Actor/Enemy/EnemyCoppi
+file C_006C58F4 Actor/Enemy/EnemyGeeze
+file C_006C59DC Actor/Enemy/EnemyGhini
+file F_00123DF8 Actor/Enemy/EnemyGibdoStates
+file C_006E8964 Actor/Player/PlayerStateStageChange
+file C_006DAA14 Scene/TaskFileSelect
+note CameraBase A camera that blends from what it showed before to what the controller on top of its stack wants, and shakes.
+note MainCamera The camera of the top screen: hands its projection and view to WorldRenderer and changes the depth of the 3D image step by step.
+note CameraView Where a camera is, what it looks at and its vertical field of view in degrees.
+note 001215C0 Shows the target view at once.
+note 00121634 mBlendKind 0 comes closer to the target, which may still move, with a smooth rate; 1 goes evenly from the start view.
+note 004D84E8 Makes a vector that isn't zero at least as long as asked for.
+note CameraShakeWave One direction of a shake: a sine that dies down over its frames.
+note 00554E8C The second wave shakes sideways, the first up and down.
+note MapLocation A place in the world: the course, the number of the map in it and the entrance.
+note CameraAnimPlayer Moves the main camera by a camera animation of a model file.
+note DemoMgr Plays the cutscenes.
+note H3dCamera A camera of a bch file.
+note FileSelectBackground Changes the map that is shown behind the title and the file selection.
+note FileSelectLayoutMgr The layouts of the title and of the file selection.
+note SaveFile One of the save files, as it is written.
+note DemoCameraCommand Starts a camera animation at its frame of a cutscene.
+note DemoCameraNearCommand Sets the near plane of the main camera at its frame of a cutscene.
+note PlayerStateAreaChange The player leaves a map or comes into one: on foot, falling, swimming, by stairs or through a fissure.
+note EnemyCoppi Moves as the player moves the stick, but mirrored. It shoots when the player looks at it, unless it is the slow kind.
+note H3dCameraAnimation An animation of a camera. The numbers of the elements are 0xFF for what isn't animated.
+note PlayerStateStageChange The player leaves a stage or comes into one: on foot, falling, swimming, by stairs or through a fissure.
+note 0029BD88 The map looks as the save file left it: the flags that matter for the place are set from the file.
+note 00576158 -1 as long as none is decided.
+note 0054D224 A new file starts with the first cutscene.
+note 004CDA94 addReceiver does nothing during the file selection.
+note 004AD7A0 The field is 8 by 8 screens of 32 by 32.
+note 004ACBFC Whether the stage has four screens instead of one.
+note 004AC884 What was changed in a field or cave stage is kept as long as it is among the last ones; the oldest is forgotten.
+note 0029C0B8 Shows one of the places that go with how far the story is in the file, first those not shown yet.
+note FissureModel The fissure that opens and closes around the player on the way between Hyrule and Lorule.
+note 00121E7C Returns for how many frames the camera goes back afterwards.
+note 005400C4 Whether this is the first stage of one of the three towers of battles.
+note 002964B8 The music wavers more and more and dies down while the player goes into a fissure.
+note 001E97D8 Turns the flat model on the wall by half a turn around the wall's normal, to show it from the other side.
+field CameraView 0 sead::Vector3f mPosition
+field CameraView C sead::Vector3f mAt
+field CameraView 18 f32 mFovy
+field CameraMgr 18 MainCamera* mCamera
+field CameraBase 10 sead::PerspectiveProjection mProjection
+field CameraBase C8 CameraView mTargetView
+field CameraBase E4 f32 mDistance
+field CameraBase E8 f32 mFovy
+field CameraBase EC CameraView mStartView
+field CameraBase 108 s32 mBlendKind
+field CameraBase 10C s32 mBlendFrames
+field CameraBase 110 s32 mBlendDuration
+field CameraBase 114 sead::LookAtCamera mLookAtCamera
+field CameraBase 16C sead::Vector3f mShakenPosition
+field CameraBase 178 sead::Vector3f mShakenAt
+field CameraBase 184 CameraShake* mShake
+field CameraBase 188 s32 mHoldFlags
+field CameraBase 18C StereoCameraParam mStartStereoParam
+field CameraBase 198 StereoCameraParam mStereoParam
+field CameraBase 1A4 s32 mAngleX
+field CameraBase 1A8 s32 mAngleY
+field CameraBase 1AC bool mBlendsAfterFade
+field CameraBase 1B0 sead::Vector3f mPosition
+field CameraBase 1BC sead::Vector3f mAt
+field CameraBase 1C8 CameraStack* mStack
+field CameraBase 1CC StereoCameraParam mTargetStereoParam
+field SceneCameraParam 14 f32 mLevelDistance
+field SceneCameraParam 1C f32 mStereoFactor
+field SceneCameraParam 26 s8 mIsRealStereo
+field MainCamera 1D8 SceneCameraParam* mSceneParam
+field MainCamera 1DC f32 mTargetLevelDistance
+field MainCamera 1E0 s32 mLevelDistanceFrames
+field MainCamera 1F4 s32 mSceneParamRequest
+field CameraShake 10 u8 mActiveWaves
+field CameraShake 14 CameraShakeWave mWaves[2]
+field CameraShakeWave 0 u16 mDuration
+field CameraShakeWave 4 f32 mAmplitude
+field CameraShakeWave 8 f32 mFrequency
+field CameraShakeWave D bool mIsCosine
+field CameraShakeWave 10 u16 mFrames
+field CameraShakeWave 12 u16 mDelay
+field CameraShakeWave 14 f32 mValue
+field PlayerState 2C PlayerStateMgr* mStateMgr
+field CameraParam 0 f32 mFovy
+field CameraParam 10 StereoCameraParam mStereoParam
+field CameraParam 1C sead::Vector3f mAtOffset
+field H3dContents 48 H3dCamera** mCameras
+field H3dContents 90 H3dCameraAnimation** mCameraAnims
+field H3dCamera 1C sead::Vector3f mPosition
+field H3dCamera 28 u8 mViewType
+field H3dCamera 30 void* mView
+field H3dCamera 34 void* mProjection
+field CameraAnimPlayer 0 H3dCameraAnimation* mAnimation
+field CameraAnimPlayer 4 CameraRequest mRequest
+field CameraAnimPlayer C CameraParam mParam
+field CameraAnimPlayer 38 f32 mBaseView[4]
+field CameraAnimPlayer 48 sead::Vector3f mBasePosition
+field CameraAnimPlayer 54 sead::Vector3f mAt
+field CameraAnimPlayer 60 sead::Vector3f mUp
+field CameraAnimPlayer 6C sead::Vector3f mOffset
+field CameraAnimPlayer 78 f32 mBaseProjection[4]
+field CameraAnimPlayer 88 f32 mSteepness
+field CameraAnimPlayer 8C f32 mFrame
+field CameraAnimPlayer 90 f32 mSpeed
+field CameraAnimPlayer 94 bool mIsPaused
+field CameraAnimPlayer 95 bool mIsStarted
+field DemoMgr 20 sead::Heap* mHeap
+field DemoMgr 28 ModelResource* mResource
+field DemoMgr 18B4 sead::PtrArrayImpl mCommands
+field DemoMgr 216C CameraAnimPlayer mCameraAnim
+field DemoMgr 23C8 sead::Vector3f mOffset
+field DemoCameraCommand 4 s32 mFrame
+field DemoCameraCommand 8 s32 mKind
+field DemoCameraCommand C s32 mAnimation
+field DemoCameraNearCommand C f32 mNear
+field H3dCameraAnimation 4 u8 mFlags
+field H3dCameraAnimation 8 f32 mFrameNum
+field H3dCameraAnimation C H3dAnimElement** mElements
+field H3dCameraAnimation 18 u8 mViewType
+field H3dCameraAnimation 1A u8 mPositionElement
+field H3dCameraAnimation 1B u8 mTargetElement
+field H3dCameraAnimation 1C u8 mTwistElement
+field H3dCameraAnimation 1E u8 mRotationElement
+field H3dCameraAnimation 21 u8 mFovyElement
+field H3dTransform 0 sead::Vector3f mScale
+field H3dTransform C sead::Vector3f mRotation
+field H3dTransform 18 sead::Vector3f mTranslation
+field FileSelectBackground 0 TaskFileSelect* mTask
+field FileSelectBackground 4 StateMachine<FileSelectBackground> mStateMachine
+field FileSelectBackground 28 StageLocation* mLocations
+field FileSelectBackground 2C s32 mLocationNumMax
+field FileSelectBackground 30 s32 mFirstLocation
+field FileSelectBackground 34 s32 mLocationNum
+field FileSelectBackground 38 StageLocation mLocationBuffer[10]
+field FileSelectBackground B0 C_006E4A50 mFade
+field FileSelectBackground E8 bool mIsCameraFast
+field TaskFileSelect E0 StageLocation mLocation
+field TaskFileSelect EC C_006D6C60* mTriForce
+field TaskFileSelect F0 FileSelectStep mStep
+field TaskFileSelect F4 CameraAnimPlayer* mCameraAnim
+field TaskFileSelect F8 ModelResource* mCameraResource
+field TaskFileSelect 138 FileSelectBackground* mBackground
+field TaskFileSelect 13C s32 mFile
+field TaskFileSelect 141 FileSelectCamera mCameraKind
+field TaskFileSelect 145 bool mIsFileChanged
+field TaskFileSelect 150 u8 mFaderKind
+field TaskFileSelect 154 void* mFader
+field FileSelectLayoutMgr 14 C_006F4070* mTitleT
+field FileSelectLayoutMgr 18 C_006F4328* mTitleLogoT
+field FileSelectLayoutMgr 1C C_006F20C0* mFileSelectT
+field FileSelectLayoutMgr 20 KeyBoardGuide* mKeyBoardGuide
+field FileSelectLayoutMgr 24 C_006F205C* mFileSelectB
+field FileSelectLayoutMgr 28 C_006F1CE0* mCursor
+field FileSelectLayoutMgr 2C C_006F400C* mTitleB
+field SaveFile 40 u32 mEventFlags[32]
+field SaveFile 560 u32 mMapFlags[512]
+field SaveFile DFC s32 mChecksum
+field SaveMgr 14 SaveFile* mFile
+field SaveMgr 9BC s32 mFileNum
+field SaveFile 0 s32 mCourse
+field SaveFile 4 s32 mStage
+field SaveFile 8 s32 mEntrance
+field StageLocation A bool mHasEntrance
+field MapMgr 7684 s32* mRecentStages
+field MapMgr 7688 s32 mRecentStageNumMax
+field MapMgr 768C s32 mFirstRecentStage
+field MapMgr 7690 s32 mRecentStageNum
+field TaskFileSelect 144 bool mIsStageRequested
+field StageLocation 0 Course mCourse
+field FissureModel 0 StateMachine<FissureModel> mStateMachine
+field FissureModel 24 ActorModel* mModel
+field FissureModel 28 Animator* mAnimator
+field FissureModel 2C s32 mFrames
+field FissureModel 30 s32 mDuration
+field FissureModel 34 f32 mRate
+field FissureModel 38 bool mIsPaused
+field PlayerStateStageChange 70 sead::Vector3f mTarget
+field PlayerStateStageChange 7C sead::Vector3f mStartPosition
+field PlayerStateStageChange 89 bool mIsSwimming
+field PlayerStateStageChange 8B bool mHasLanded
+field PlayerStateStageChange 90 FissureModel* mFissureModel
+field PlayerStateStageChange 9C H3dAnimation** mFissureAnimation
+field PlayerStateStageChange A0 f32 mFissureFrame
+field PlayerStateStageChange A4 f32 mPrevFissureFrame
+field PlayerStateStageChange A8 f32 mFissureSpeed
+field PlayerStateStageChange AC f32 mFissureFrameNum
+field PlayerStateStageChange C0 sead::Vector3f mStairsPoint
+field PlayerStateStageChange CC sead::Vector3f mStairsCenter
+field PlayerStateStageChange D8 s32 mStairsAngle
+field PlayerStateStageChange DC s32 mStairsStartAngle
+field PlayerStateStageChange E2 bool mHasStairs
+field PlayerStateStageChange E4 bool mIsWalkingIn
+field PlayerStateStageChange E8 s32 mFrames
+field PlayerStateStageChange F0 CameraRequest mCameraRequest
+field PlayerStateMgr 88 s32 mWalkAngle
+field PlayerStateMgr 8C f32 mWalkDistance
+field PlayerStateStageChange 98 Actor* mFissure
+field PlayerStateStageChange BC s32 mAreaChangeId
+field PlayerStateStageChange EC bool mHasHeightOffset
+field PlayerStateStageChange EE u16 mHeightOffset
+field PlayerStateStageChange B8 bool mIsFissureChangeRequested
+field PlayerStateStageChange B9 bool mIsChangeStarted
+field PlayerStateStageChange E0 bool mIsStairsChangeRequested
+field PlayerStateStageChange E1 bool mNeedsEvent
+field PlayerStateStageChange B4 bool mIsFissureLooped
+field PlayerStateStageChange B0 s32 mFissureLoops
+field PlayerStateStageChange 8C bool mIsJumping
+field EnemyCoppi 8E0 f32 mStickX
+field EnemyCoppi 8E4 f32 mStickZ
+field EnemyCoppi 8E8 bool mIsSlow
+field EnemyCoppi 8E9 bool mWasPlayerFacing
+field EnemyCoppi 8EA EnemyCoppiShootState mShootState
+field EnemyCoppi 8EB u8 mShootTimer
+field EnemyCoppi 8EC s32 mTargetAngle
+field EnemyCoppi 8F0 s32 mStickIgnoreFrames
+field EnemyCoppi 8F4 s32 mStickRampFrames
+field EnemyCoppi 8F8 s32 mStickRampDuration
+field EnemyCoppi 8FC f32 mStickLength
+field EnemyCoppi 900 s32 mStickAngle
+field EnemyCoppi 904 EnemyCoppiFallState mFallState
+field EnemyCoppi 908 s32 mAirFrames
+field FilterMgr 1C GlassFilter* mCurrentExtraFilter
+slot DemoCameraCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoCameraNearCommand 00 void execute(DemoMgr* demoMgr)
+func 00152078 CameraView::CameraView()
+func 001215C0 void CameraBase::skipBlend()
+func 00121634 void CameraBase::calc(S_001214F4* player)
+func 004D84E8 bool limitMinLength(sead::Vector3f* vector, f32 length)
+func 0012219C void MainCamera::calc(S_001214F4* player)
+func 0012F75C void WorldRenderer::setNear(f32 near)
+func 0012F60C void WorldRenderer::setFar(f32 far)
+func 0013080C void WorldRenderer::setProjection(sead::PerspectiveProjection* projection)
+func 0012FD38 void WorldRenderer::setLookAtCamera(sead::LookAtCamera* camera)
+func 001E8C8C void CameraStack::calc(CameraView* outView, StereoCameraParam* outStereoParam, S_001214F4* player)
+func 00351CB0 void CameraShake::calc()
+func 0013031C StereoCameraParam* WorldRenderer::getStereoParam()
+func 00394E74 bool CameraShakeWave::calc()
+func 00394E3C void CameraShakeWave::stop()
+func 00351C7C void CameraShake::stop()
+func 00554E8C void CameraShake::getOffset(sead::Vector3f* out)
+func 001224C8 void CameraAnimPlayer::setAnimation(s32 index, ModelResource* resource)
+func 001223FC void CameraAnimPlayer::setDemoAnimation(s32 index)
+func 00122588 void CameraAnimPlayer::startDemoAnimation(s32 index)
+func 00122670 void CameraAnimPlayer::rewind()
+func 00122688 void CameraAnimPlayer::updateParam()
+func 00122C78 void CameraAnimPlayer::calc()
+func 00122E08 void CameraAnimPlayer::stop()
+func 0051D5CC bool CameraAnimPlayer::isFinished()
+func 00122C50 static void CameraMgr::setNear(f32 near)
+func 00690C88 void H3dAnimElement::evaluateTransform(H3dTransform* out, f32 frame)
+func 006911F4 s32 H3dAnimElement::evaluateFloat(f32* out, f32 frame)
+func 00691234 s32 H3dAnimElement::evaluateVector3(sead::Vector3f* out, f32 frame)
+func 00690E0C void H3dAnimElement::evaluateBoneTransform(H3dBoneTransform* out, f32 frame)
+func 005680A0 void H3dAnimElement::evaluateBakedBoneTransform(H3dBoneTransform* out, f32 frame)
+func 0013346C void evaluateBone(H3dBoneTransform* out, H3dAnimation* animation, s32 element, f32 frame)
+func 00568068 void evaluateBoneElement(H3dAnimation* animation, H3dBoneTransform* out, s32 element, f32 frame)
+func 0029BD88 void FileSelectBackground::setFlags(StageLocation* location)
+func 0029C430 void FileSelectBackground::setEventFlags(StageLocation* location)
+func 0029BCE4 void FileSelectBackground::executeSleep()
+func 0029C5C8 void FileSelectBackground::executeWait()
+func 0029BF74 void FileSelectBackground::executeFadeOut()
+func 0029BD08 void FileSelectBackground::executeChange()
+func 0029C594 void FileSelectBackground::enterPreFileChange()
+func 0029C3D8 void FileSelectBackground::executePreFileChange()
+func 0029C008 void FileSelectBackground::executeFileChange()
+func 0029B9CC void TaskFileSelect::startCameraAnimation()
+func 0012C738 void FileSelectLayoutMgr::openFileSelect()
+func 002DFB68 void FileSelectLayoutMgr::openTitleLogo()
+func 002DFB9C static FileSelectLayoutMgr* FileSelectLayoutMgr::createInstance(sead::Heap* heap)
+func 002DFDA8 void FileSelectLayoutMgr::createLayouts()
+func 002DFD00 void FileSelectLayoutMgr::skipOut()
+func 002DFC2C void FileSelectLayoutMgr::closeTitle()
+func 002DFEC0 void FileSelectLayoutMgr::showTitle()
+func 00547430 s32 FileSelectLayoutMgr::getSelectedFile()
+func 0054743C bool FileSelectLayoutMgr::isTitleLogoShown()
+func 00576158 s32 FileSelectLayoutMgr::getDecidedFile()
+func 0054D224 bool SaveFile::isNew()
+func 004C38B0 void SaveMgr::selectFile(s32 file)
+func 004C3DF4 bool SaveMgr::load()
+func 004C3F88 bool SaveMgr::requestSave()
+func 004C3A70 bool SaveMgr::applyFile()
+func 004A143C s32 calcCrc32(const void* data, s32 size)
+func 005403CC s32 SoundMgr::getBgmPosition(const sead::SafeString& name)
+func 005403D4 s32 BgmMgr::getBgmPosition(const sead::SafeString& name)
+func 0029BFC8 void FileSelectBackground::enterWait()
+func 0029C0B8 void FileSelectBackground::enterFadeOut()
+func 0029C3C4 void FileSelectBackground::enterFadeOut2()
+func 0029BFA8 void FileSelectBackground::executeFadeOut2()
+func 0029C0A8 void FileSelectBackground::enterChange()
+func 0029C420 void FileSelectBackground::enterFileChange()
+func 004AD7A0 s32 getFieldScreen(f32 x, f32 z)
+func 004AC854 s32 getFieldStage(s32 screen)
+func 004ACBFC bool isLargeFieldStage(s32 stage)
+func 004AC884 void MapMgr::addRecentStage(StageLocation* location)
+func 004ACBA0 void MapMgr::forgetStage(s32 stage)
+func 004ACDF4 void MapMgr::clearMapFlags()
+func 002D48B4 void FissureModel::start(s32 isOpening, s32 duration, sead::Matrix34f* matrix)
+func 002D4A7C void FissureModel::setMatrix(sead::Matrix34f* matrix)
+func 002D4AA8 void FissureModel::calc(f32 speed)
+func 003A5CFC AreaChangeScene* PlayerStateStageChange::findStairs(s32 kind)
+func 003A762C bool PlayerStateStageChange::walkToTarget(bool keepsAngle, f32 speed)
+func 003A7928 bool PlayerStateStageChange::climbTo(sead::Vector3f* target, bool canArrive, f32 speedY)
+func 003A78A8 bool PlayerStateStageChange::isEventFinished()
+func 00121E7C s32 CameraBase::requestStairs(CameraRequest* request, bool isUp, bool isArrival)
+func 00121E74 s32 CameraMgr::requestStairs(CameraRequest* request, bool isUp, bool isArrival)
+func 0014A204 void FaderMgr::pauseFaders(bool isPaused)
+func 002FDB08 static bool EventMgr::requestEvent(Event* event)
+func 003057B4 void DoorBase::open()
+func 0030598C void DoorBase::close()
+func 005400C4 bool isEnemyAttackLobby()
+func 004EA104 bool SoundMgr::playSystemSE(const sead::SafeString& name, SoundHandle* handle)
+func 00432E58 void transformTriangles(S_002C1720* mesh, sead::Matrix34f* matrix)
+func 002964A4 void SoundMgr::updateFissureBgm(s32 frame)
+func 002964B8 void BgmMgr::updateFissureBgm(s32 frame)
+func 00296190 void BgmMgr::stopForStage(s32 fadeFrames)
+func 00122EF8 void EnemyCoppi::readStick(sead::Vector2f* stick, f32* outLength, s32* outAngle, s32* outRawAngle)
+func 002DFB78 void FileSelectLayoutMgr::openCursor()
+func 00450178 void FileSelectLayoutMgr::moveCursor(nw::lyt::Pane* pane)
+func 0016CEA0 void GlassFilter::playMaterialAnim(s32 index)
+func 002D3110 void S_002D34B4::setHidden(bool isHidden)
+func 001E97D8 void S_001E9098::turnModelOver(S_001E97D8* model)
+func 002DEFD8 void SndObjPool::stopForStageChange(s32 fadeFrames)
+func 002DEFCC void SoundMgr::stopSoundsForStageChange()
+func 004EA118 void SoundMgr::enableAllSources()
+func 0029753C void SoundSourceMgr::enableAll()
+template 0066BD18 StateMachine<FileSelectBackground>::change(s32 state)
+var 0070A210 DemoMgr* sDemoMgr
+var 007142B0 FileSelectLayoutMgr* sFileSelectLayoutMgr
+var 007142B4 sead::IDisposer* sFileSelectLayoutMgrDisposer
+local 00121634 vectors=b90 holdFlags=37,0.0.r0 blendFrames=55,0.0.r0 blendKind=58,0.0.r1 atZ=0,0.4.s22 atX=0,0.6.s17 atY=0,0.6.s18 positionX=0,0.8.s19 positionY=0,0.8.s20 positionZ=87,0.59.s4 fovyRadians=14d,0.15.s0 stereoParam=161,0.7.r0
+local 00122688 vectors=bd4 angleX=14b,0.3.s0
+local 00122C78 at=b20 limit=b2c isStarted=49,1.0.r0
+local 0029CC88 isTimeUp=1b,1.0.r0 startLocation=40,0.16.r12 nextStep=87,0.0.r0
+local 0029D1F4 triForceArg=bc8 cameraArg=b78 triForce=2c,0.21.r0
+local 0029B9CC cameraKind=8f,1.0.r0 isLarge=1c,0.0.r0 cameraName=28,0.5.r7 cameraIndex=28,0.13.r0 mapField=86,0.0.r6
+local 0029B698 isFading=0,0.3.r0 state=12,0.1.F0
+local 004ACBA0 it=0,0.2.r0 end=0,0.4.r3 list=a,0.0.r2 entry=a,0.4.r2
+local 0029BD88 eventFlags=ba8 entry=13,0.3.r5 mask=35,0.7.r2 mapFlag=51,0.1.r1
+local 0029C430 eventFlags=ba8 entry=13,0.3.r5
+local 0029C5C8 fader=13,0.4.r5
+local 004C3F88 newChecksum=17,0.3.r0 fileFlags=20,0.3.r0
+local 003A762C hasArrived=0,0.1.r5 currentSpeed=0,0.3.s16 diffX=0,0.6.s2 diffZ=0,0.5.s3 sin=b28 cos=b24
+local 003A7928 hasArrived=0,0.14.r5 diffX=0,0.10.s0 diffZ=0,0.5.s2 speed=0,0.4.s3 sin=b20 cos=b1c
+local 003A5CFC nearestSquared=0,0.8.s16 stairs=0,0.2.r7 areaChange=17,0.0.r5
+local 00394E74 isActive=2,1.0.r0 nextDelay=8,0.1.r2 framesLeft=e,0.2.r1 rate=e,0.1.s0 phase=1a,0.13.r1 sineEntry=1a,0.17.r1 fraction=1a,0.19.s4 value=2f,0.7.s0
+local 00121E7C playerPosition=0,0.11.r2 stairs=0,0.4.r7 target=ba8 param=b9c limit=b54 sin=bac cos=bb4 playerX=0,0.12.s18 playerY=0,0.14.s16 playerZ=0,0.14.s17 kind=3e,0.0.r1 distanceSquared=43,0.10.s0 box=5b,0.4.r0 centerX=5b,0.14.s17 centerY=5b,0.15.s1 centerZ=5b,0.16.s0 halfDepth=5b,0.22.s19 angle=5b,0.23.r4 paramIndex=83,1.0.r0 areaChange=1b,0.1.r5
+local 00123190 airFrames=18,0.1.r0 isScaled=4c,0.0.r0 angleRounding=5e,0.5.r0 isPlayerFacing=128,1.0.r7 joint=13a,0.9.r0 shotAngle=13a,0.29.r1 nextShootTimer=167,0.1.r1 playerAngle=10b,0.3.r9 angleToPlayer=10b,0.13.r7
+same S_00122DC0 DemoMgr
+same S_004CDA94 EventReceiver
+field TaskFileSelect FC EventReceiver mReceiver
+func 004CDA94 void EventMgr::forceAddReceiver(EventReceiver* receiver)

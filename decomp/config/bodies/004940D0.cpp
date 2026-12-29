@@ -1,0 +1,3 @@
+sead::StereoCamera::~StereoCamera()
+{
+}

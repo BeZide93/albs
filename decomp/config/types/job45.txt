@@ -1,0 +1,383 @@
+class 006D24AC EnemyBiriBase
+class C_006F4740 EnemyBiriDelegate
+class 006D2594 EnemyBombZako
+class C_006F474C EnemyBombZakoDelegate
+class 006D267C EnemyBuzzBlob
+class 006D2764 EnemyDeadRock
+class C_006F4758 EnemyDeadRockDelegate
+class 006CE278 DemoActorBase
+class C_006F4734 DemoPaintingDelegate
+class C_006EDA18 EnemyBari
+class C_006EDBE8 EnemyBiri
+class S_001EA738_ WallPolygon
+class S_001FE680 WallStepResult
+class S_0063ADF4_ WallStep
+class S_001FE4E0 FrescoSegment
+class S_001EA738__ sead::Ray3f
+class S_001E9020 WallCandidate
+class S_001FE680_2C WallTurnArray
+class S_001FE680_2C_8 WallTurn
+same S_001FEA80 DemoAnimList
+same S_001FE834 DemoActorBase
+same S_001FE928 DemoActorBase
+same S_001FE944 DemoModel
+same S_001FEA74 DemoModel
+same S_001FF22C DemoPainting
+same S_001FF5F0 DemoPainting
+same S_002035C8 EnemyBombZako
+same S_002046C8 EnemyBuzzBlob
+same S_0063ADF4__ WallTracer
+same S_001E98DC WallTracer
+same S_001E9E40 WallTracer
+same S_001E9E40_ CollisionShape
+same S_001FE514 FrescoSegment
+same S_001FE514_ FrescoSegment
+same S_001E906C FrescoSegment
+same S_001E906C_ FrescoSegment
+same S_0063ADF4 WallStepResult
+same S_00650A24 WallStepResult
+same S_0064CB28 WallStepResult
+same S_0064B4A0 WallStepResult
+same S_00649E18_ WallStepResult
+same S_0064CB28_ WallStep
+same S_00649E18 WallStep
+same S_001EA738 sead::OffsetListHead
+same S_001E9020_ WallCandidate
+same S_001FE81C StageLocation
+same S_00276890_ TagHolocaustChecker
+same S_0037A730 ActorParam
+size WallPolygon 80
+size WallStepResult 30
+size WallStep 38
+size FrescoSegment 9C
+size WallTracer 3DC8
+size sead::Ray3f 18
+size WallCandidate C
+size WallTurnArray C
+size WallTurn 10
+file C_006D24AC Actor/Enemy/EnemyBiriBase
+file F_00200370 Actor/Enemy/EnemyBiriBaseStates
+file C_006D2594 Actor/Enemy/EnemyBombZako
+file C_006D267C Actor/Enemy/EnemyBuzzBlob
+file F_00203F34 Actor/Enemy/EnemyBuzzBlobStates
+file C_006D2764 Actor/Enemy/EnemyDeadRock
+file F_002063D8 Actor/Enemy/EnemyDeadRockStates
+file C_006CE278 Cutscene/DemoActorBase
+file F_001FF22C Cutscene/DemoPaintingCreate
+file F_001E8C7C Camera/CameraStackGanon
+file F_002078D0 Actor/Enemy/EnemyDeguRockFaint
+file F_001E98DC Collision/WallTracerPolygons
+file F_001E9020 Collision/WallTracerCompare
+note DemoActorBase What the models, actors and paintings of a cutscene have in common; its table is the one of Link's painting.
+note DemoActorBase::playMaterialAnim Without a frame (below 0) the animation plays, else it stops at that frame.
+note EnemyBiriBase All kinds of Biri and Bari; a Bari splits into two Biri when it dies, the Gigabari into 16 Katabiri.
+note EnemyBiriBase::mRemainingNum How many enemies are still to be beaten in the room, for the last of the split ones.
+note EnemyBombZako Drops a bomb where it is hit; the ones that come back appear again at their place after 330 frames.
+note EnemyBuzzBlob With its third argument it is the kind that makes lightning.
+note EnemyDeadRock Turns to stone when it is hit; then it stands still for 300 frames, and only the hammer and bombs break it.
+note EnemyDeadRock::mDirection 0 to 3: +z, +x, -z, -x.
+note 00547994 The copy gets ids of its own, so that the split enemies can be found again.
+note WallPolygon A triangle near the wall that a WallTracer walks along; the search takes it out of the lists once it has been there.
+note WallStepResult How far a step along the wall came; mRest is what was left of the length when something stopped it.
+note WallStep A straight step along the wall, sideways or upward, from polygon to polygon.
+note FrescoSegment A flat piece of the wall that the painting covers, with the part of its texture that belongs there.
+note WallTracer::trace Finds the wall again that the painting is on, moves up or down and sideways along it, cuts the wall into segments and bends the model of the painting around them.
+note WallTracer::addKclPolygon Only steep triangles are walls; the others go to mOtherPolygons, the ones that the painting runs into.
+note 001E9E40 The same for the shapes of actors: boxes, cylinders and capsules are made of triangles first.
+note WallTracer::findHitPolygon Triangles that face away from the ray don't count.
+note WallTracer::mTopSegments The wall along the upper edge of the painting, which can be another one than below.
+note WallTracer::mIsMovingRight The painting is laid on the wall from the side that it moves to.
+note WallTracerWork::mBodyPolygons The polygons near the painting that are no walls, of actors and of the ground.
+note WallCandidate A polygon where a step along the wall can go on; the nearest comes first, then the one that faces the step the most.
+note WallTurn A part of a step on one polygon: how far it went and the normal there.
+note FrescoSegment::mIsTriangle The wall is there only at one of the two edges; at the other one the segment shrinks to a point.
+note FrescoSegment::mStartCorner Where the plane of the painting meets that of the segment before, which is not where the triangles of the wall end.
+note WallTraceArg::mReach How far away from the position the wall may be.
+field EnemyBiriDelegate 4 EnemyBiriBase* mOwner
+field EnemyBiriDelegate 8 s32 mFunction[2]
+field EnemyBombZakoDelegate 4 EnemyBombZako* mOwner
+field EnemyBombZakoDelegate 8 s32 mFunction[2]
+field EnemyBombZako 8F0 f32 mSpeed
+field EnemyBombZako 8F4 f32 mFloatHeight
+field EnemyBombZako 8F8 f32 mFloatSpeed
+field EnemyBombZako 8FC u16 mRespawns
+field EnemyBombZako 8FE u16 mChasesPlayer
+field EnemyBombZako 900 s32 mTargetAngle
+field EnemyBombZako 904 s32 mFloatPhase
+field EnemyBombZako 908 s32 mMoveAngle
+field EnemyBombZako 90C Timer mTimer
+field EnemyBombZako 918 Timer mRespawnTimer
+field EnemyBombZako 924 bool mIsTurning
+field EnemyBombZako 925 bool mIsRespawning
+field EnemyBuzzBlob 8BC f32 mSpeed
+field EnemyBuzzBlob 8C4 f32 mHitColorRate
+field EnemyBuzzBlob 8C8 bool mShowsHitColor
+field EnemyBuzzBlob 8CA s16 mTurnDirection
+field EnemyBuzzBlob 8CC u16 mStep
+field EnemyBuzzBlob 8D0 HitAttr* mThunderHitAttr
+field EnemyBuzzBlob 8D4 Timer mTimer
+field EnemyBuzzBlob 8E0 Timer mTurnTimer
+field EnemyBuzzBlob 8EC s32 mTargetAngle
+field EnemyDeadRockDelegate 4 EnemyDeadRock* mOwner
+field EnemyDeadRockDelegate 8 s32 mFunction[2]
+field EnemyDeadRock 8FC s32 mWalkDuration
+field EnemyDeadRock 900 s32 mWalkTime
+field EnemyDeadRock 904 s8 mDirection
+field EnemyDeadRock 905 bool mHasHitWall
+field EnemyDeadRock 908 s32 mTargetAngle
+field EnemyDeadRock 90C s32 mSpinDeceleration
+field EnemyDeadRock 910 u8 mShakeCount
+field EnemyDeadRock 911 u8 mWallHitCount
+field EnemyDeadRock 912 s16 mHitWaitFrames
+field EnemyDeadRock 914 s32 mPetrifiedFrames
+field EnemyDeadRock 918 bool mIsSpinning
+field EnemyDeadRock 91C HitAttr* mPetrifiedHitAttr
+field EnemyDeadRock 920 Timer mDieTimer
+field EnemyDeadRock 92C Timer mDieTurnTimer
+field EnemyDeadRock 938 s32 mDieStartAngle
+field EnemyDeadRock 93C sead::Vector3f mDieVelocity
+field EnemyDeadRock 948 CollisionShape* mPetrifiedShape
+field EnemyDeadRock 94C CollisionBody mPetrifiedBody
+field DemoActorBase 4 ModelResource* mResource
+field DemoActorBase 8 ActorModel* mModel
+field DemoActorBase C Animator* mBaseAnimator
+field DemoActorBase 10 Animator* mVisibilityAnimator
+field DemoActorBase 14 Animator* mMaterialAnimator
+field DemoActorBase 18 s32 mNextBaseAnim
+field DemoActorBase 1C s32 mNextBaseAnimBlend
+field DemoActorBase 20 s32 mNextMaterialAnim
+field DemoActorBase 24 s32 mCenterNode
+field DemoActorBase 30 bool mIsBasePlaying
+field DemoActorBase 31 bool mIsVisibilityPlaying
+field DemoActorBase 32 bool mIsMaterialPlaying
+field DemoPaintingDelegate 4 DemoPainting* mOwner
+field DemoPaintingDelegate 8 s32 mFunction[2]
+field DemoPainting 4 ModelResource* mResource
+field DemoPainting 18 s32 mNextBaseAnim
+field DemoPainting 1C s32 mNextBaseAnimBlend
+field DemoPainting 20 s32 mNextMaterialAnim
+field DemoPainting 24 s32 mCenterNode
+field DemoPainting 30 bool mIsBasePlaying
+field DemoPainting 31 bool mIsVisibilityPlaying
+field DemoPainting 32 bool mIsMaterialPlaying
+field DemoPainting 4C sead::Vector3f mTextureCenter
+field DemoPainting 68 DemoPaintingDelegate mOwnContactDelegate
+field DemoPainting 78 DemoPaintingDelegate* mContactDelegate
+field DemoPainting 84 WallTracer* mWallTracer
+field DemoPainting 8C f32 mTextureScale
+field ModelTexture 164 f32 mScale
+field ModelTexture 16C sead::Vector3f mCenter
+field DemoActorBase 28 s32 mFrontTilt
+field DemoActorBase 2C s32 mBackTilt
+field DemoModel 24 s32 mCenterNode
+field DemoModel 28 s32 mFrontTilt
+field DemoModel 2C s32 mBackTilt
+field DemoPainting 28 s32 mFrontTilt
+field DemoPainting 2C s32 mBackTilt
+field EnemyBiriBase 8BC Timer mWalkTimer
+field EnemyBiriBase 8C8 Timer mStateTimer
+field EnemyBiriBase 8D4 s32 mTargetMoveAngle
+field EnemyBiriBase 8D8 s32 mMoveAngle
+field EnemyBiriBase 910 HitAttr* mSparkHitAttr
+field EnemyBiriBase 914 bool mIsReturning
+field EnemyBiriBase 918 Timer mAppearTimer
+field EnemyBiriBase 924 sead::Vector3f mAppearVelocity
+field EnemyBiriBase 930 bool mIsSplit
+field EnemyBiriBase 934 s32 mRemainingNum
+field EnemyBiriBase 938 s32 mWobbleFrames
+field EnemyBiriBase 93C bool mIsFocused
+field EnemyBiriBase 93D bool mNeedsFocus
+field MapRooms 10 sead::PtrArrayImpl mActorParams
+field WallPolygon 0 s32 mOwnerId
+field WallPolygon 4 s32 mLayer
+field WallPolygon 8 CollisionTriangle mTriangle
+field WallPolygon 70 sead::ListNode mSideNode
+field WallPolygon 78 sead::ListNode mUpNode
+field WallStepResult 0 f32 mRest
+field WallStepResult 4 sead::Vector3f mPosition
+field WallStepResult 10 sead::Vector3f mDirection
+field WallStepResult 1C sead::Vector3f* mTopPosition
+field WallStepResult 20 WallPolygon* mPolygon
+field WallStepResult 28 s32 mStepNum
+field WallStep 0 WallPolygon* mPolygon
+field WallStep 4 sead::Vector3f mPosition
+field WallStep 10 sead::Vector3f mDirection
+field WallStep 1C sead::Vector3f mNormal
+field WallStep 28 sead::Vector3f* mUp
+field WallStep 2C f32 mLength
+field WallStep 34 s32 mSegment
+field FrescoSegment 0 sead::Vector3f mDirection
+field FrescoSegment 18 sead::Vector3f mNormal
+field FrescoSegment 24 sead::Vector3f mStart
+field FrescoSegment 30 sead::Vector3f mEnd
+field FrescoSegment 70 f32 mStartU
+field FrescoSegment 74 f32 mEndU
+field FrescoSegment 78 f32 mTopStartU
+field FrescoSegment 7C f32 mTopEndU
+field FrescoSegment 80 f32 mTopStartDistance
+field FrescoSegment 84 f32 mTopEndDistance
+field FrescoSegment 88 f32 mStartDistance
+field FrescoSegment 8C f32 mEndDistance
+field FrescoSegment 90 s8 mIsRight
+field WallTracer 8 sead::OffsetListHead mSidePolygons
+field WallTracer 18 sead::OffsetListHead mUpPolygons
+field WallTracer 28 WallPolygon* mPolygon
+field WallTracer 2C WallPolygon* mTopPolygon
+field WallTracer 30 sead::Vector3f mTracePosition
+field WallTracer 3C sead::Vector3f mTopPosition
+field WallTracer 48 sead::Matrix33f mTraceAxes
+field WallTracer 6C f32 mWidth
+field WallTracer 70 f32 mHeight
+field WallTracer 78 f32 mMovedLength
+field WallTracer 7C sead::BoundBox3f mRange
+field WallTracer 94 sead::Vector3f mRangeCenter
+field WallTracer A0 f32 mRangeRadius
+field WallTracer A4 s32 mSegmentNum
+field WallTracer A8 s32 mSegmentMax
+field WallTracer AC FrescoSegment* mSegments
+field WallTracer B0 FrescoSegment mSegmentBuffer[48]
+field WallTracer 1DF0 s32 mTopSegmentNum
+field WallTracer 1DF4 s32 mTopSegmentMax
+field WallTracer 1DF8 FrescoSegment* mTopSegments
+field WallTracer 1DFC FrescoSegment mTopSegmentBuffer[48]
+field WallTracer 3B3C s32 mTraceActorId
+field WallTracer 3BA8 s32 mPolygonIndex
+field WallTracer 3BB0 sead::PtrArrayImpl* mIgnoredActors
+field WallTracer 3DC0 bool mIsMovingRight
+field WallTraceArg 4C f32 mHeight
+field WallTraceArg 50 f32 mRightWidth
+field WallTraceArg 54 f32 mLeftWidth
+field WallTraceArg 58 f32 mRightTexture
+field WallTraceArg 5C f32 mLeftTexture
+field WallTraceArg 70 f32 mSteepness
+field WallTraceArg 74 s32 mIgnoredActorNum
+field WallTraceArg 78 s32 mIgnoredActorMax
+field WallTraceArg 7C s32* mIgnoredActors
+field WallTraceArg 80 s32 mIgnoredActorBuffer[4]
+field WallTraceArg 96 bool mIsOnWall
+field WallTraceArg A0 s32* mPolygonIndex
+field sead::Ray3f 0 sead::Vector3f mPos
+field sead::Ray3f C sead::Vector3f mDir
+field WallTracer 3DC2 bool mHasHeightOffset
+field WallTracer 3DC4 bool mIsWallUnknown
+field FrescoSegment C sead::Vector3f mUp
+field FrescoSegment 54 sead::Vector3f mTopStart
+field FrescoSegment 60 sead::Vector3f mTopEnd
+field WallTracerWork C WallPolygon* mFreePolygons
+field WallTracerWork 20 WallPolygon* mFreeBodyPolygons
+field WallStep 30 sead::OffsetListHead* mPolygons
+field WallCandidate 0 WallPolygon* mPolygon
+field WallCandidate 4 f32 mTurn
+field WallCandidate 8 f32 mDistance
+field WallTurnArray 0 s32 mNum
+field WallTurnArray 4 s32 mMax
+field WallTurn 0 f32 mLength
+field WallTurn 4 sead::Vector3f mNormal
+field WallTurnArray 8 WallTurn* mTurns
+field WallStepResult 2C WallTurnArray* mTurns
+field FrescoSegment 3C sead::Vector3f mStartCorner
+field FrescoSegment 48 sead::Vector3f mEndCorner
+field FrescoSegment 6C f32 mCornerLength
+field FrescoSegment 94 bool mHasStartCorner
+field FrescoSegment 95 bool mHasEndCorner
+field FrescoSegment 97 bool mIsTriangle
+field WallTraceArg 44 f32 mReach
+field WallTraceArg 60 f32 mRangeRate
+field MapRooms 61C s32 mExtraParamNum
+field MapRooms 620 s32 mExtraParamMax
+field MapRooms 624 ActorParam** mExtraParams
+field MapRooms 628 ActorParam* mFreeExtraParams
+field MapRooms 15B44 s32 mLastSerial
+field MapRooms 15B48 s32 mLastPlacementId
+field DemoPainting 90 f32 mWidth
+field DemoPainting 94 f32 mHeight
+slot EnemyBiriDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyBombZakoDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyDeadRockDelegate 00 bool invoke(ContactInfo* contact)
+slot DemoActorBase 00 void loadModel(const sead::SafeString& name)
+slot DemoActorBase 04 void playAnim(s32 index, s32 blendFrame)
+slot DemoActorBase 08 bool createAnimators(DemoAnimList* anims)
+slot DemoActorBase 0C EventPlayer* getEventPlayer()
+slot DemoModel 0C EventPlayer* getEventPlayer()
+slot DemoPainting 00 void loadModel(const sead::SafeString& name)
+slot DemoPainting 04 void playAnim(s32 index, s32 blendFrame)
+slot DemoPainting 08 bool createAnimators(DemoAnimList* anims)
+slot DemoPainting 0C EventPlayer* getEventPlayer()
+slot DemoPaintingDelegate 00 bool invoke(ContactInfo* contact)
+func 00200D84 void EnemyBiriBase::updateWobble()
+func 00201D4C bool EnemyBiriBase::onCollide(ContactInfo* contact)
+func 00202014 EnemyBiriBase::EnemyBiriBase(ActorParam* param, EnemyParam* enemyParam)
+func 00547884 void ActorParam::copyTo(ActorParam* dest, s32 actorId)
+func 00547994 ActorParam* ActorParam::addCopyToMap(s32 actorId)
+func 00203918 EnemyBombZako::EnemyBombZako(ActorParam* param)
+func 002035C8 bool EnemyBombZako::onCollide(ContactInfo* contact)
+func 00205310 EnemyBuzzBlob::EnemyBuzzBlob(ActorParam* param)
+func 002046C8 void EnemyBuzzBlob::moveToward(sead::Vector3f* target, s32 turnMax, f32 speed)
+func 00206FBC EnemyDeadRock::EnemyDeadRock(ActorParam* param)
+func 002069FC bool EnemyDeadRock::onCollide(ContactInfo* contact)
+func 00206D28 bool EnemyDeadRock::filterPush(ContactInfo* contact)
+func 0020695C void spawnEnemyDeadRock(sead::Vector3f* position, s16 kind)
+func 001FE834 bool DemoActorBase::createModel(const sead::SafeString& name)
+func 001FE928 void DemoActorBase::setBaseAnimSpeed(f32 speed)
+func 001FE944 void DemoActorBase::playMaterialAnim(s32 index, s32 frame)
+func 001FEA20 void DemoActorBase::playVisibilityAnim(s32 index)
+func 001FEA74 void DemoActorBase::setVisible(bool isVisible)
+func 001FF5FC bool DemoPainting::onContact(ContactInfo* contact)
+func 001FF5F0 void DemoPainting::setPaintingVisible(bool isVisible)
+func 001FF22C bool DemoPainting::create(const sead::SafeString& resourceName, const sead::SafeString& modelName, s32 actorIndex, f32 textureScale, f32 width, f32 height, sead::Vector3f* textureCenter)
+func 0060AFB8 void createEnemyBari(ActorParam* param)
+func 0060AFF8 void createEnemyBiri(ActorParam* param)
+func 00604760 void createEnemyBombZako(ActorParam* param)
+func 0060478C void createEnemyBuzzBlob(ActorParam* param)
+func 006047B8 void createEnemyDeadRock(ActorParam* param)
+func 00276890 ActorParam* MapRooms::addHolocaustLink(s32 checkerId, u16 placementId)
+func 001FE4E0 FrescoSegment::FrescoSegment()
+func 001FE680 WallStepResult::WallStepResult()
+func 001E906C s32 compareFrescoSegments(const FrescoSegment* a, const FrescoSegment* b)
+func 001FE514 void FrescoSegment::copyFrom(const FrescoSegment* other)
+func 001EA96C void WallTracer::trace(WallTraceArg* arg)
+func 001E9E40 void WallTracer::addShapePolygons(CollisionShape* shape, s32* ownerId)
+func 001EA738 WallPolygon* WallTracer::findHitPolygon(f32* outDistance, sead::OffsetListHead* polygons, sead::Ray3f* ray, f32 length)
+func 001E98DC void WallTracer::addKclPolygon(KclShape* shape, s32 a2, s32 a3)
+func 001E9020 s32 compareWallCandidates(const WallCandidate* a, const WallCandidate* b)
+func 001FE81C StageLocation::StageLocation()
+func 0037A730 void TagHolocaustChecker::setLinks(ActorParam* param)
+var 00737CA0 sead::Vector3f sEnemyBariExtraOffset
+var 00737CAC sead::Vector3f sEnemyGigabariExtraOffset
+var 00738484 EnemyParam sEnemyBombZakoParam
+var 0070A694 s32 sEnemyBombZakoFloatStep
+var 00738A38 EnemyParam sEnemyBuzzBlobParam
+var 00738A2C sead::Vector3f sEnemyBuzzBlobExtraOffset
+var 0070A6CC s32 sEnemyBuzzBlobTurnMax
+var 00739DF4 EnemyParam sEnemyDeadRockParam
+var 0070A74C s32 sEnemyDeadRockTurnStep
+var 0070A750 s32 sEnemyDeadRockSpinSpeed
+var 0070A754 s32 sEnemyDeadRockSpinDeceleration
+local 00200B8C shapeFlags=16,0.5.r1
+local 00200C28 rate=16,0.1.s0 startTime=16,0.2.r1 quarterSeconds=1a,0.22.r0
+local 00200D84 scale=d,0.20.s0 phase=d,0.7.r1 entry=d,0.11.r1
+local 00200EBC direction=b20 directionX=0,0.18.r1 frameNum=25,0.20.r0
+local 002010A8 quarterSeconds=11,0.8.r0
+local 00201388 args=b28 newReaction=8d,0.0.r0 exitOffset=75,0.1.r12 prevState=4f,0.1.r2 stateName=57,0.5.r0 enterOffset=7b,0.1.r3
+local 002015EC pulseKind=7c,0.1.r0 lifeRate=75,0.1.s0
+local 00201838 newParam=b300 flags=65,0.1.r0 childNum=28,0.0.r7 splitKind=28,0.8.r0 checkerParam=c0,0.8.r5 checkerActor=cb,0.5.r0 checker=e4,0.5.r0 angleStep=38,0.6.k-52
+local 00201D4C isHit=0,0.3.r6 slope=9,0.3.G0 wallAngle=12,0.1.r0 turn=12,0.5.r0
+local 00200370 toPlayer=b28 nextState=2f,0.0.r1
+local 0020055C toPlayer=b28
+local 0020062C toPlayer=b28
+local 002007F0 change=b4c difference=b40 targetVelocity=b30 framesLeft=1a,0.4.r0
+local 00202014 args=b50 quarterSeconds=10d,0.8.r0 offsetX=2a7,0.3.r7 offsetY=2a7,0.3.r9 offsetZ=2b0,0.5.s0
+local 00276890 end=0,0.3.r2 index=11,0.2.r0 index2=11,0.8.r0 index3=11,0.15.r0
+local 001FE834 createArg=b58 rootJoint=28,0.5.r0 isCreated=33,1.0.r0
+local 001FE944 request=b70 speed=1a,0.1.s0
+local 001FF22C createArg=bc0 paintingArg=b70 texture=0,0.8.r0 lightSet=40,0.18.r0 tracer=b5,0.31.r0 paintingLightSet=b5,0.24.r0
+local 001EA738 endPolygon=0,0.4.r7 polygon=0,0.8.r4 triangle=11,0.8.r10 facing=11,0.11.s7 slope=24,0.3.s1 distance=30,0.13.s16 step=b64 hitPosition=b80 work=b48 hitX=45,0.20.s1 hitY=45,0.23.s0 hitZ=45,0.26.s2
+local 002035C8 toTarget=b40 slope=0,0.6.G0 wallAngle=12,0.1.r0 wallTurn=12,0.9.r0 playerAngle=22,0.7.r0 quarter=22,0.10.r1 firstTurn=32,0.8.r10
+local 0020372C toStart=b18 nextState=b,1.0.r1 velocityY=27,0.3.r5 newSpeed=27,0.7.s0
+local 00203274 toPlayer=b40 newFloatSpeed=2c,0.2.s0 phase=b,0.4.r0 entry=b,0.10.r0 playerAngle=55,0.7.r0 scale=8d,0.8.s0
+local 002046C8 toTarget=b28 targetAngle=14,1.0.r0 targetX=0,0.12.s1 targetZ=0,0.11.s2
+local 002050BC turn=0,0.8.r0 turnTime=17,0.6.r0 step=26,0.5.r0 turnDirection=2e,1.0.r0 isTimeOver=48,1.2.r5 newSpeed=34,0.10.s0 homeX=64,0.4.s0 homeZ=64,0.6.s1
+local 00204AC0 color=b48 normalColor=b38 hitColor=b28 constantColor=b18 isAlive=0,0.1.r0 fallSpeed=31,0.4.s0 fadeStep=91,0.2.s0 riseStep=6e,0.2.s0 newRate=7e,0.0.s0 green=b6,0.27.r3 blue=b6,0.28.r2 alpha=b6,0.29.r1 materialState=e4,0.4.r5
+local 002060E8 toPlayer=b3c change=b54 difference=b48 targetVelocity=b30 playerZ=b,0.7.s2 playerX=b,0.8.s1 playerAngle=19,1.0.r0 turnRate=64,0.3.s0 framesLeft=74,0.0.r0 hitWall=0,0.1.r0 isAnimOver=92,0.1.r0
+local 00206E44 walkTime=0,0.4.r0 hitWall=10,0.1.r0 wallHitCount=15,0.4.r0 newDirection=43,1.1.r0 newAngle=38,1.0.r0
+local 00206A54 hitWaitFrames=0,0.4.r0 fallSpeed=74,0.2.s0

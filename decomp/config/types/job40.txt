@@ -1,0 +1,489 @@
+class 006D15E8 MapleBase
+class 006E3720 MapleHeadJointCallback
+class 006E3444 MapleBroomJointCallback
+class 006D16A0 RupeeBase
+class 006F7690 RupeeDelegate
+class 006F46EC ObjScarecrowDelegate
+class C_006E74B4 ShadowLinkHammer
+class C_006E3038 PlayerStateHammer
+class C_006E60BC ShadowLinkSword
+class C_006F4B90 ShadowLinkSwordDelegate
+class C_006F46F8 ObjSwordBeamDelegate
+class 006E6D18 PlayerStateBoomerang
+class 006E6D78 PlayerStatePreWall
+class 006D1A70 CallForwarder
+same S_001D5B04 ActorParam
+same S_001D941C ActorParam
+same S_001D8CC4 ContactInfo
+same S_001D9C50 ObjShockWave
+same S_001D9CA8 sead::Vector3f
+same S_001D9D40 sead::Vector3f
+same S_001D9E98 ActorParam
+same S_00387090 ContactInfo
+same S_001DA1F0 ObjSwordBeam
+same S_00385458 C_006E60BC
+same S_003859E8 C_006E60BC
+same S_001DAEEC ContactInfo
+same S_001DA3E0_ ContactInfo
+same S_0042E4CC sead::BoundBox3f
+same S_0068B2DC sead::BoundBox3f
+same S_0068B294 sead::BoundBox3f
+same S_0068B294_ sead::Vector3f
+same S_002D3C74 PlayerMagic
+same S_001DBE44 sead::Vector3f
+same S_0055B76C PlayerStateBoomerang
+same S_0055B76C_2C PlayerStateMgr
+same S_004A37EC xlink::HandleELink
+same S_004A37EC_ sead::Vector3f
+same S_001DB854 sead::Vector3f
+same S_001DB854_ sead::Vector3f
+same S_00433ABC__ CollisionTriangle
+enum Actor/Object/MapleStep u8 { cMapleStep_Come = 0, cMapleStep_Talk = 1, cMapleStep_Rise = 2, cMapleStep_FlyOff = 3, cMapleStep_WaitForMenu = 4, cMapleStep_Arrive = 5, cMapleStep_SetDown = 6, cMapleStep_Leave = 7, cMapleStep_End = 8 }
+enum Actor/Object/MapleAnim s32 { cMapleAnim_Fly = 0, cMapleAnim_FlyTalk = 1, cMapleAnim_FlyWait = 2, cMapleAnim_Lower = 3 }
+enum Actor/Object/RupeeKind u8 { cRupeeKind_Green = 0, cRupeeKind_Blue = 1, cRupeeKind_Red = 2, cRupeeKind_Purple = 3, cRupeeKind_Silver = 4, cRupeeKind_Gold = 5 }
+enum Actor/Object/RupeeMode u8 { cRupeeMode_Placed = 0, cRupeeMode_Blow = 1, cRupeeMode_Rock = 2, cRupeeMode_TreasureBox = 3, cRupeeMode_FloorBreak = 4, cRupeeMode_RuralStadium = 5, cRupeeMode_RuralColosseum = 6, cRupeeMode_Ku = 7, cRupeeMode_HappyLake = 8, cRupeeMode_Tree = 9, cRupeeMode_Stay = 10, cRupeeMode_RupeeFountain = 11 }
+size MapleHeadJointCallback C
+size MapleBroomJointCallback 14
+size RupeeDelegate 10
+size ObjScarecrowDelegate 10
+size ShadowLinkHammer 100
+size PlayerStateHammer 178
+size ShadowLinkSword 1E4
+size ShadowLinkSwordDelegate 10
+size ObjSwordBeamDelegate 10
+size PlayerStatePreWall CC
+file C_006D15E8 Actor/Object/MapleBase
+file C_006E3720 Actor/Object/MapleHeadJointCallback
+file C_006E3444 Actor/Object/MapleBroomJointCallback
+file C_006D16A0 Actor/Object/RupeeBase
+file F_001D6DE0 Actor/Object/RupeeBaseStates
+file ObjRupeeGold Actor/Object/ObjRupeeGold
+file ObjScarecrow Actor/Object/ObjScarecrow
+file C_006E74B4 Actor/Enemy/ShadowLinkHammer
+file C_006E3038 Actor/Player/PlayerStateHammer
+file F_001D9D40 Actor/Object/ObjShockWaveCreate
+file ObjShockWave Actor/Object/ObjShockWave
+file C_006E60BC Actor/Enemy/ShadowLinkSword
+file ObjSwordBeam Actor/Object/ObjSwordBeam
+file F_001DB520 Actor/Player/PlayerObjectExitCourse
+file F_001DB87C Actor/Player/PlayerObjectSave
+file F_001DB8E0 Actor/Player/PlayerObjectEnterStage
+file F_001DBD5C Actor/Player/PlayerObjectBattleEnd
+file F_001DBDD4 Actor/Player/PlayerObjectPlace
+file C_006E6D18 Actor/Player/PlayerStateBoomerang
+file C_006E6D78 Actor/Player/PlayerStatePreWall
+file C_006D1A70 System/CallForwarder
+note MapleBase The witch on her broom: after the bell she picks the player up, and at the chosen weather vane she sets them down.
+note MapleHeadJointCallback Turns the head while the witch talks.
+note MapleBroomJointCallback Keeps the place of the broom's joint, where the player sits.
+note MapleBase.mKind 1 delivers the player at the place chosen on the map; 0 comes to pick them up.
+note MapleBase.mStep Of the state: 0 comes, 1 talks, 2 rises, 3 flies off, 4 waits for the menu, 5 arrives, 6 sets down, 7 leaves, 8 ends.
+note MapleBase.mNeedsWipeOut Read and cleared by BellEvent, which then closes the picture.
+note MapleBase.mIsTalkDone Set by BellEvent when the player has chosen where to go.
+note MapleBase.mIsBroomOnly Set with event flag 0x177: the broom comes without its rider.
+note 001D575C The state is called with no arguments; a1 is only what an unused register held.
+note 001D47B4 a1 is only what an unused register held; the point itself comes in float registers.
+note RupeeBase A rupee of any color. How it came into the world (RupeeMode) decides in which state it starts.
+note ObjRupeeGold The gold rupee, worth 300; it is shown off when it is taken.
+note RupeeBase.mStadiumStep 0 rises, 1 waits for the timer, after which the rupee is gone.
+note RupeeBase.mTargetPosition Where the rupee of state Ku lands.
+note RupeeBase.mIsInDark The model fades out while no light reaches the rupee.
+note 001D6CA8 Called through mGetDemoDelegate.
+note 00559B54 The velocity of an item that lies still: just enough downward to keep touching the ground.
+note ObjScarecrow A scarecrow that swings when it is hit and falls apart after ten hits. A bird may sit on it.
+note ObjScarecrow.mHitCounter Counts hits, not frames; the scarecrow is destroyed when it is full.
+note ObjScarecrow.mSwingSize In degrees.
+note ShadowLinkHammer The hammer of the shadow Link: hits with the head of its model and sends out a shock wave.
+note PlayerStateHammer Swings the hammer; when it reaches the ground a shock wave starts there.
+note ObjShockWave The wave that a hammer blow sends over the ground: a flat shape that grows and hits what stands near.
+note ShadowLinkSword The sword of the shadow Link: cuts, spin attacks, sword beams, clashes with the player's sword, and the apples it eats to heal.
+note ShadowLinkSword.mCut The cut being made, -1 for none.
+note ShadowLinkSword.mAction 0 attacks, 1 braces, 2 spins, 3 makes the great spin, 4 dashes.
+note ObjSwordBeam The beam a sword sends out at full health.
+note ShadowLinkSword.mHasPushedPlayer Set when a clash threw the player back.
+note ShadowLinkSword.mSwordIndex 3 to 6, for the sword's level 1 to 4.
+note 00386CA8 Returns false when the player's sword is in the way; both are then thrown back.
+note 004A9BDC Like checkHitInRoom, but follows the shape from where it was to where it is now with a sphere.
+note 001DBDDC Stops the pull at a switch where the switch can go no further.
+note 001DBE4C Like setPosition, without setting the mover and the model.
+note PlayerStateBoomerang Holds the boomerang ready and throws it.
+note PlayerStatePreWall The change between walking and being a painting on the wall, in both directions.
+note PlayerStatePreWall.mLandTimer Counts the frames in the air; -1 when the landing sound has been played.
+note 0051D188 Sets the angle to the direction along the wall that is nearer to it; true for the one at -90 degrees.
+note 005401C8 False in the states UraOmoteIn and UraOmoteOut, the way through a crack between the two worlds.
+note CallForwarder Passes two calls on to the object it holds. Nothing that uses it was found.
+note 004A9B88 The triangle of the body that is being checked, for use inside a contact callback.
+note 00581A08 The body that is being checked, for use inside a contact callback.
+note RupeeBase.mMode RupeeMode; for placed rupees always cRupeeMode_Placed.
+note ObjShockWave.mVariation Which effect it shows: 0 and 4 the player's, 1 and 5 the shadow Link's, 2 and 3 other enemies'; -1 when it has been set.
+field MapleHeadJointCallback 4 MapleBase* mOwner
+field MapleHeadJointCallback 8 s32 mAngle
+field MapleBroomJointCallback 4 MapleBase* mOwner
+field MapleBroomJointCallback 8 sead::Vector3f mPosition
+field MapleBase 40C ActorModel* mModel
+field MapleBase 410 Animator* mAnimator
+field MapleBase 438 MapleHeadJointCallback mHeadCallback
+field MapleBase 444 MapleBroomJointCallback mBroomCallback
+field MapleBase 458 Shadow* mShadow
+field MapleBase 45C sead::Vector3f mBroomPosition
+field MapleBase 468 sead::Vector3f mTargetPosition
+field MapleBase 474 sead::Vector3f mEntrancePosition
+field MapleBase 480 f32 mModelOffsetY
+field MapleBase 484 f32 mModelOffsetYGoal
+field MapleBase 488 f32 mSpeed
+field MapleBase 490 s32 mAngleX
+field MapleBase 494 s32 mAngleXGoal
+field MapleBase 498 s32 mMoveAngle
+field MapleBase 49C Timer mTimer
+field MapleBase 4A8 Timer mWipeOutTimer
+field MapleBase 4B4 u8 mKind
+field MapleBase 4B6 u16 mRiseFrames
+field MapleBase 4B8 ActorModel* mBroomModel
+field MapleBase 4BC Animator* mBroomAnimator
+field MapleBase 4C1 MapleStep mStep
+field MapleBase 4C2 bool mHasAskedWipeOut
+field MapleBase 4C3 bool mNeedsWipeOut
+field MapleBase 4C4 bool mIsTalkDone
+field MapleBase 4C5 bool mIsBroomOnly
+field MapleBase 4C6 bool mIsSideBlocked
+field RupeeDelegate 4 RupeeBase* mOwner
+field RupeeDelegate 8 s32 mFunction[2]
+field RupeeBase 4F8 Timer mTimer
+field RupeeBase 508 f32 mBoundHeight
+field RupeeBase 50C f32 mPrevBoundHeight
+field RupeeBase 510 s32 mRupeeNum
+field RupeeBase 514 RupeeMode mMode
+field RupeeBase 515 RupeeKind mKind
+field RupeeBase 516 u8 mBounceNum
+field RupeeBase 518 Animator* mAnimator
+field RupeeBase 51C RupeeDelegate mGetDemoDelegate
+field RupeeBase 52C bool mNeedsGetDemo
+field RupeeBase 52D bool mIsBoundSoundReady
+field RupeeBase 52E u8 mStadiumStep
+field RupeeBase 530 sead::Vector3f mTargetPosition
+field RupeeBase 53C bool mHasLanded
+field RupeeBase 540 f32 mFlightStartY
+field RupeeBase 544 f32 mFlightDrop
+field RupeeBase 548 Timer mWaitTimer
+field RupeeBase 554 bool mHasBounced
+field RupeeBase 555 bool mIsInDark
+field ObjScarecrowDelegate 4 ObjScarecrow* mOwner
+field ObjScarecrowDelegate 8 s32 mFunction[2]
+field ObjScarecrow 40C ActorModel* mModel
+field ObjScarecrow 410 Animator* mAnimator
+field ObjScarecrow 438 s32 mBirdId
+field ObjScarecrow 43C HitInfo* mHitInfo
+field ObjScarecrow 450 ObjScarecrowDelegate mFilterDelegate
+field ObjScarecrow 460 CollisionShape* mShape
+field ObjScarecrow 464 Collider* mCollider
+field ObjScarecrow 468 Shadow* mShadow
+field ObjScarecrow 46C sead::Vector3f mBirdOffset
+field ObjScarecrow 478 f32 mAlpha
+field ObjScarecrow 47C f32 mSwingSize
+field ObjScarecrow 480 s32 mNoHitTimer
+field ObjScarecrow 484 s32 mSwingAngle
+field ObjScarecrow 488 s32 mAngleX
+field ObjScarecrow 48C s32 mAngleZ
+field ObjScarecrow 490 Timer mHitCounter
+field ObjScarecrow 49C bool mIsColorNormal
+field ObjScarecrow 49D bool mHasSearchedBird
+field ObjScarecrow 49E bool mHasFlag
+field ObjScarecrow 49F bool mIsHitIgnored
+field ShadowLinkHammer 34 ActorModel* mModel
+field ShadowLinkHammer 38 CollisionShapeSphere mShape
+field ShadowLinkHammer F8 bool mHasHitGround
+field ShadowLinkHammer F9 bool mCanMakeShockWave
+field ShadowLinkHammer FA bool mIsColliderOn
+field ShadowLinkHammer FC s32 mHitJoint
+field PlayerStateHammer 70 PlayerHammer* mHammer
+field PlayerStateHammer 74 CollisionShapeSphere mShape
+field PlayerStateHammer 134 f32 mAnimRate
+field PlayerStateHammer 138 f32 mPrevAnimRate
+field PlayerStateHammer 13C bool mIsColliderOn
+field PlayerStateHammer 13D bool mIsButtonReleased
+field PlayerStateHammer 13E bool mIsSwinging
+field PlayerStateHammer 13F bool mHasRecoiled
+field PlayerStateHammer 140 bool mIsBodyCheckOn
+field PlayerStateHammer 144 s32 mRecoilTimer
+field PlayerStateHammer 148 s32 mHitFrames
+field PlayerStateHammer 14C sead::Vector3f mStartPosition
+field PlayerStateHammer 158 sead::Vector3f mHammerScale
+field PlayerStateHammer 164 sead::Vector3f mCurrentScale
+field PlayerStateHammer 170 s32 mHitJoint
+field PlayerStateHammer 174 f32 mStartY
+field ObjShockWave 40C Timer mTimer
+field ObjShockWave 428 sead::Vector3f mScale
+field ObjShockWave 434 sead::Vector3f mCenter
+field ObjShockWave 440 f32 mHalfHeight
+field ObjShockWave 444 CollisionShape* mShape
+field ObjShockWave 448 Collider mCollider
+field ObjShockWave 4AC sead::Matrix34f mMatrix
+field ObjShockWave 4DC Spring mGrowth
+field ObjShockWave 4E4 s32 mVariation
+field ObjShockWave 4E8 bool mIsLarge
+field ShadowLinkSwordDelegate 4 ShadowLinkSword* mOwner
+field ShadowLinkSwordDelegate 8 s32 mFunction[2]
+field ShadowLinkSword 34 bool mIsColliderOn
+field ShadowLinkSword 35 bool mHasClashed
+field ShadowLinkSword 37 bool mHasHitPlayer
+field ShadowLinkSword 38 bool mIsEatingAppleRed
+field ShadowLinkSword 39 bool mIsEatingAppleGreen
+field ShadowLinkSword 3A s8 mCut
+field ShadowLinkSword 3C ActorModel* mModel
+field ShadowLinkSword 40 ActorModel* mAppleRedModel
+field ShadowLinkSword 44 ActorModel* mAppleGreenModel
+field ShadowLinkSword 48 CollisionShapeCylinder mShape
+field ShadowLinkSword 118 f32 mAnimRate
+field ShadowLinkSword 11C Spring mAppleScale
+field ShadowLinkSword 124 Spring mRollSize
+field ShadowLinkSword 12C s32 mHitFrames
+field ShadowLinkSword 130 s32 mHitJoint
+field ShadowLinkSword 134 s16 mBeamTimer
+field ShadowLinkSword 136 s16 mClashTimer
+field ShadowLinkSword 138 s16 mAppleTimer
+field ShadowLinkSword 13A s16 mAction
+field ShadowLinkSword 148 sead::Vector3f mSwordScale
+field ShadowLinkSword 154 HitInfo mHitInfo
+field ShadowLinkSword 19C ShadowLinkSwordDelegate mContactDelegate
+field ShadowLinkSword 1AC ShadowLinkSwordDelegate mClashDelegate
+field ShadowLinkSword 1BC xlink::HandleELink mCutEffect
+field ShadowLinkSword 1C4 xlink::HandleELink mRollCutEffect
+field ShadowLinkSword 1D4 xlink::HandleELink mChargeEffect
+field ObjSwordBeamDelegate 4 ObjSwordBeam* mOwner
+field ObjSwordBeamDelegate 8 s32 mFunction[2]
+field ObjSwordBeam 40C Timer mTimer
+field ObjSwordBeam 418 sead::Vector3f mScale
+field ObjSwordBeam 424 sead::Vector3f mCenter
+field ObjSwordBeam 430 sead::Vector3f mTipPosition
+field ObjSwordBeam 43C f32 mHeight
+field ObjSwordBeam 440 CollisionShape* mShape
+field ObjSwordBeam 444 Collider mCollider
+field ObjSwordBeam 4A8 sead::Matrix34f mMatrix
+field ObjSwordBeam 4D8 ObjSwordBeamDelegate mColliderDelegate
+field ObjSwordBeam 4E8 ObjSwordBeamDelegate mWallDelegate
+field ObjSwordBeam 4F8 ObjSwordBeamDelegate mHitDelegate
+field ObjSwordBeam 508 ObjSwordBeamDelegate mHitFilterDelegate
+field ObjSwordBeam 518 u16 mLayerMask
+field ObjSwordBeam 51A bool mHasHitWall
+field ObjSwordBeam 51B bool mHasVariation
+field ObjSwordBeam 51C sead::Vector3f mShotPosition
+field ShadowLinkSword 13C sead::Vector3f mModelScale
+field ShadowLinkSword 36 bool mHasPushedPlayer
+field ShadowLinkSword 3B u8 mSwordIndex
+field PlayerStateBoomerang 70 PlayerBoomerang* mBoomerang
+field PlayerStatePreWall 71 bool mHasEnteredWall
+field PlayerStatePreWall 72 bool mIsOutByInput
+field PlayerStatePreWall 7C sead::Vector3f mWallNormal
+field PlayerStatePreWall 88 sead::Vector3f mWallPosition
+field PlayerStatePreWall 94 s32 mWallActorId
+field PlayerStatePreWall 98 sead::Vector3f mCameraOffset
+field PlayerStatePreWall A4 bool mNeedsCamera
+field PlayerStatePreWall A5 bool mIsCameraOut
+field PlayerStatePreWall A6 bool mIsCameraIn
+field PlayerStatePreWall A8 xlink::HandleELink mEffect
+field PlayerStatePreWall B0 s32 mLandTimer
+field PlayerStatePreWall B4 sead::Vector3f mPrevOffset
+field PlayerStatePreWall C0 sead::Vector3f mOutOffset
+field ShadowLinkSword 1DC xlink::HandleELink mTerritoryEffect
+field CollisionTriangle 64 u16 mAttribute
+slot MapleHeadJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot MapleBroomJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot ShadowLinkWeapon 1C bool canUse()
+slot ObjSwordBeam 4C bool onWallContact(ContactInfo* contact, s32 a2, s32 a3)
+slot ObjSwordBeam 58 bool onHit(ContactInfo* contact)
+slot ShadowLinkWeapon 10 void use(s16 action)
+func 001D586C void MapleBase::enterRecoveryFlyDown()
+func 001D55C4 void MapleBase::executeRecoveryFlyDown()
+func 001D51E8 void MapleBase::executeRecoveryFlyUp()
+func 001D54BC void MapleBase::enterDeliveryFly()
+func 001D4D78 void MapleBase::executeDeliveryFly()
+func 001D4AD8 void MapleBase::playTalkAnim()
+func 001D4854 void MapleBase::playAnim(MapleAnim anim, f32 speed)
+func 001D4970 void MapleBase::createBroom()
+func 001D4AE8 void MapleBase::playBroomAnim(s32 anim, f32 speed)
+func 001D4BB8 void MapleBase::updateModels(bool isBroomOnly)
+func 0028F218 void PlayerMgr::startBroomRide(s32 mapleId)
+func 0028F220 void PlayerStateMgr::startBroomRide(s32 mapleId)
+func 0028FBC8 void PlayerMgr::startBroomTransferIn(s32 mapleId)
+func 0028FBD0 void PlayerStateMgr::startBroomTransferIn(s32 mapleId)
+func 00361434 void PlayerMgr::startBroomLand()
+func 002D55C4 void PlayerStateMgr::startBroomLand()
+func 001D5B04 MapleBase::MapleBase(ActorParam* param)
+func 001D47B4 bool MapleBase::isLineBlocked(s32 a1, f32 x, f32 y, f32 z)
+func 001D575C void MapleBase::enterRecoveryFlyUp(s32 a1)
+func 001D7B04 RupeeBase::RupeeBase(ActorParam* param)
+func 001D656C bool RupeeBase::isLit()
+func 001D6738 s32 getRupeeValue(s32 kind)
+func 001D681C void RupeeBase::playBoundSound()
+func 001D6AFC bool RupeeBase::usesGetDemo()
+func 001D6CA8 void RupeeBase::onGetDemoEnd()
+func 001D865C ObjRupeeGold::ObjRupeeGold(ActorParam* param)
+func 00559B54 sead::Vector3f* getItemStopVelocity()
+func 001D941C ObjScarecrow::ObjScarecrow(ActorParam* param)
+func 001D87DC void ObjScarecrow::playAnim(s32 anim, f32 speed)
+func 001D8968 bool ObjScarecrow::onContact(ContactInfo* contact)
+func 001D8BF4 void ObjScarecrow::updateModel()
+func 001D8CC4 bool ObjScarecrow::filterContact(ContactInfo* contact)
+func 001D8E70 void ObjScarecrow::updateBird()
+func 001D8F9C void ObjScarecrow::findBird()
+func 001D90EC void ObjScarecrow::setColor(bool isNormal)
+func 0039847C void ShadowLinkHammer::updateMatrix()
+func 0039866C ShadowLinkHammer::ShadowLinkHammer(EnemyShadowLink* owner)
+func 001D9C50 void ObjShockWave::becomeEnemyAttack()
+func 00347950 PlayerStateHammer::PlayerStateHammer(PlayerStateArg* arg)
+func 00346C4C bool PlayerStateHammer::startRecoil(sead::Vector3f* position, f32 speed)
+func 00546494 bool PlayerStateHammer::isWallAhead(f32 distance)
+func 0054CD88 bool PlayerInput::isHammerReleased()
+func 0054CFF4 bool PlayerInput::isHammerHeld()
+func 002D3B54 void PlayerMagic::useHammer()
+func 001D9CA8 static void ObjShockWave::create(sead::Vector3f* position, s32 angle, bool isLarge)
+func 001D9D40 static ObjShockWave* ObjShockWave::create(sead::Vector3f* position, s32 angle, bool isLarge, s32 ownerId)
+func 001D9E98 ObjShockWave::ObjShockWave(ActorParam* param)
+func 0038766C ShadowLinkSword::ShadowLinkSword(EnemyShadowLink* owner)
+func 001DA1F0 void ObjSwordBeam::becomeEnemyAttack()
+func 00385458 bool ShadowLinkSword::startEatingAppleRed()
+func 003859E8 bool ShadowLinkSword::startEatingAppleGreen()
+func 00385EE0 bool ShadowLinkSword::updateShape()
+func 003867E4 void ShadowLinkSword::updateCutEffect()
+func 00386930 void ShadowLinkSword::updateRollCutEffect()
+func 00386B28 void ShadowLinkSword::updateMatrices()
+func 00387090 bool ShadowLinkSword::onContact(ContactInfo* contact)
+func 00387140 bool ShadowLinkSword::onClash(ContactInfo* contact)
+func 001DB26C ObjSwordBeam::ObjSwordBeam(ActorParam* param)
+func 001DA26C void ObjSwordBeam::updateMatrix()
+func 001DA348 void ObjSwordBeam::getTipPosition(sead::Vector3f* out, sead::Vector3f* position, bool isReversed)
+func 001DA898 bool ObjSwordBeam::checkWall(bool isFirst)
+func 001DB220 bool ObjSwordBeam::onDisappear()
+func 0052E058 bool ObjSwordBeam::isInFront(sead::Vector3f* position)
+func 00386CA8 bool ShadowLinkSword::checkNoClash()
+func 001DA3E0 bool ObjSwordBeam::filterHit(ContactInfo* contact)
+func 004A9BDC bool CollisionMgr::checkHitInRoomInSteps(HitQuery* query, s32 layerMask)
+func 002917D4 bool PlayerMgr::startSwordRecoil(bool spins, f32 speed)
+func 0068B200 void sead::BoundBox3f::merge(sead::Vector3f* point)
+func 0068B2DC void sead::BoundBox3f::set(f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1)
+func 0068B294 void sead::BoundBox3f::setAround(sead::Vector3f* center, f32 sizeX, f32 sizeY, f32 sizeZ)
+func 002D3C74 void PlayerMagic::reset()
+func 002D3C54 void PlayerMagic::useBoomerang()
+func 001DBDD4 void PlayerMgr::stopPullAnim()
+func 001DBDDC void PlayerObject::stopPullAnim()
+func 001DBE44 void PlayerMgr::setPositionWithoutUpdate(sead::Vector3f* position, s32 angle)
+func 001DBE4C void PlayerObject::setPositionWithoutUpdate(sead::Vector3f* position, s32 angle)
+func 0038B648 PlayerStateBoomerang::PlayerStateBoomerang(PlayerStateArg* arg)
+func 001DB5B4 bool PlayerObject::shootBoomerang(s32 angle)
+func 0055B76C bool PlayerStateBoomerang::showsBoomerang()
+func 0038EFE8 PlayerStatePreWall::PlayerStatePreWall(PlayerStateArg* arg)
+func 0038E900 void PlayerStatePreWall::requestCamera(bool isOut, bool isIn)
+func 004A37EC xlink::HandleELink* xlink::HandleELink::setMatrixFromNormal(sead::Vector3f* normal, sead::Vector3f* position, f32 scale)
+func 0051D188 bool turnAlongWall(s32* outAngle, s32 wallAngle, s32 angle)
+func 001DB854 void PlayerObject::setPositions(sead::Vector3f* prevPosition, sead::Vector3f* position)
+func 002916E8 void toggleCameraWallMode()
+func 005430D4 bool EnemyShadowLink::canShootSwordBeam()
+func 00340704 void PlayerMover::enterStage()
+func 005401C8 bool PlayerStateMgr::isNotCrossingWorlds()
+func 004A9B88 bool CollisionMgr::getCheckedTriangle(CollisionTriangle* out, s32 a2, s32 a3)
+func 00581A08 CollisionBody* getCheckedBody()
+var 0078B314 sead::Vector3f sMaplePickUpOffset
+var 0078B32C sead::Vector3f sMapleDeliveryOffset
+var 0070F710 s32 sMapleTalkHeadAngle
+var 0072AB88 sead::Vector3f sItemStopVelocity
+var 00791D2C sead::Vector3f sScarecrowBirdOffset
+var 0070F71C s32 sMapleRiseTiltMaxStep
+var 0070F724 s32 sMapleSetDownTilt
+var 0070F728 s32 sMapleTiltMinStep
+var 0070F72C s32 sMapleTiltMaxStep
+var 0070F9E8 u8 sScarecrowHitColor[4]
+local 001D47B4 query=b50 start=b20 end=b14
+local 001D4854 request=b78 requestItem=b6c
+local 001D4970 request=b84 requestItem=b78 animator=0,0.12.r0
+local 001D4AE8 request=b78 requestItem=b6c
+local 001D4BB8 offsetMatrix=b48
+local 001D4D78 viewPosition=b70 offset=b60 lookAt=b54 change=64,1.0.s0 goal=4d,0.7.s1 newOffsetY=68,0.0.s0 targetY=23,0.15.s2 currentY=23,0.16.s1 newY=23,0.18.s1 heightDiff=23,0.20.s0 broomFrame=9b,0.2.s0 broomPrevFrame=9b,0.2.s1 broomEndFrame=9b,0.3.s2
+local 001D51E8 viewPosition=b28 riseFrames=1b,0.5.r0 change=39,0.4.s1 targetY=39,0.0.s2 currentY=39,0.1.s4 newY=4c,0.0.s1 velocityY=1b,0.1.s5 newSpeed=39,0.2.s6 nextStep=9d,0.5.r0 menuFlags=2e,0.2.r0
+local 001D54BC toEntrance=b20
+local 001D55C4 offset=b38 lookAt=b2c
+local 001D575C cameraX=0,0.6.s16 otherCameraX=1b,0.2.s16 targetX=15,1.0.s16 targetY=0,0.3.r5 targetZ=0,0.16.s17 isBlocked=17,0.1.r0 isOtherBlocked=29,0.1.r0
+local 001D586C targetX=0,0.31.s0 offsetX=0,0.36.s1
+local 001D59E8 timer=11,0.3.r0 velocityY=1e,0.1.r6 menuFlags=33,0.14.r0
+local 001D5B04 kind=0,0.90.s0 headJoint=181,0.28.r0 waistJoint=1ad,0.5.r0
+local 001D628C sound=b88 rate=c,1.0.s17 remainingRate=15,0.5.s18 height=15,0.10.s1 boundHeight=24,0.1.s16 isLanded=4f,0.1.r0
+local 001D6464 nextState=d,1.0.r1
+local 001D64A8 canCalc=7,1.0.r0
+local 001D656C lightSphere=b70 isInLight=41,0.6.r0 radius=33,0.4.s0 isTouching=3b,0.2.r0
+local 001D6794 frame=0,0.0.s0
+local 001D681C sound=b70
+local 001D6994 effect=b18 velocityY=0,0.4.s0
+local 001D6B40 velocityY=0,0.8.s0 bounceNum=27,0.8.r0
+local 001D6C68 hasEffects=7,1.0.r0
+local 001D6D04 velocityY=e,0.3.s0
+local 001D6D94 isStarted=c,0.1.r0
+local 001D7238 effect=b18
+local 001D7348 framesLeft=13,1.0.r1 flightRate=37,0.14.s4 flightAngle=37,0.3.r1 flightY=37,0.15.s0
+local 001D74E8 timer=12,0.3.r0 isRupeeLit=28,0.1.r0 alpha=30,0.9.r0
+local 001D76D8 velocityY=0,0.6.s0
+local 001D7844 velocityY=0,0.5.s0 bounceNum=27,0.10.r0
+local 001D79E4 velocityY=0,0.6.s0 bounceNum=2a,0.10.r1
+local 001D6E64 velocityY=0,0.6.s0 bounceNum=2a,0.10.r0
+local 001D7B04 mode=253,0.2.r0
+local 001D6DE4 effect=b10
+local 001D6FD0 param=b2e0
+local 001D865C request=b88 requestItem=b7c animator=0,0.13.r0
+local 001D87DC request=b78 requestItem=b6c
+local 001D89CC differenceZ=b48 differenceX=b44 cosSwing=b40 sinSwing=b3c isNormal=a,0.1.r1 distanceX=1f,0.50.s16 distanceZ=1f,0.58.r0 newSwingSize=66,0.7.s0
+local 001D8BF4 shadowScale=b20
+local 001D8D00 newAlpha=0,0.8.s0
+local 001D8D78 swingDirection=b30 toPlayer=b24
+local 001D8E70 birdPosition=b28 perch=b1c
+local 001D8F9C differenceX=18,0.4.s1 differenceZ=18,0.5.s0
+local 001D90EC colors=b18
+local 001D935C newAlpha=0,0.8.s0
+local 001D941C ownerId=b3c newHitInfo=0,0.21.r0 newCollider=17,0.25.r0
+local 00398164 damage=d,0.30.r1
+local 003982CC frame=0,0.8.s1 prevFrame=0,0.8.s2 endFrame=0,0.9.s3 hitY=25,0.7.s0 hitZ=25,0.8.s2 angleFromFront=40,0.4.r0
+local 0039847C hitPosition=b18 handJoint=0,0.8.r0
+local 003985C8 timer=f,0.3.r0
+local 0039866C ownerId=b3c
+local 001D9CA8 param=b2d8
+local 001D9D40 param=b2d8
+local 00346C4C fromHit=b48 direction=b3c difference=b30 length=52,0.6.s4
+local 00346E10 isOnButton=1d,0.31.r0 hasFallen=57,0.1.r0 isReleased=ff,0.1.r0 nextTogegoma=75,0.6.r0 hasGround=82,0.58.r0 isBlocked=bd,0.15.r0 isBlockedBehind=d0,0.21.r0 hasFallenInAttack=10d,0.1.r0 isAtGround=11e,0.2.r0 isWaveFrame=139,0.3.r0 checkAheadRate=15d,0.1.s0 isMagicFrame=16e,0.3.r0 upperFrame=1bc,0.4.s18 newAnimRate=1bc,0.7.s1 hitY=1f0,0.9.s0 hitZ=1f0,0.10.r0 angleFromFront=205,0.4.r0 lowerEndFrame=22c,0.4.s17 isFinished=24d,0.2.r0 isHeld=259,0.1.r0 canUse=25e,0.2.r0 nextState=28a,0.0.r1 isMissFinished=29f,0.3.r5 upperEndFrame=2a6,0.4.s17
+local 00347950 damage=0,0.83.r1
+local 00546494 noDelegate=b14
+local 001D9E98 ownerId=b34 duration=8d,1.1.r6
+local 00384CA0 swordLevel=d,0.5.r0
+local 00385458 isStarted=4,1.0.r0
+local 003859E8 isStarted=4,1.0.r0
+local 003854C0 animRate=1d,1.0.s0 cutData=7,0.9.r0 lastRate=1a,0.0.s1
+local 00385620 playerDirection=b38 toPlayer=b2c animRate=b,0.6.s0 shapeX=2b,0.8.s0 shapeZ=2b,0.9.s1 shapeY=2b,0.12.s2
+local 003873D8 playerDirection=b38 toPlayer=b2c animRate=b,0.6.s0 shapeX=2b,0.8.s0 shapeZ=2b,0.9.s1 shapeY=2b,0.12.s2
+local 003858B0 appleTimer=10,0.5.r0 scaleGoal=1f,0.1.s0
+local 00385B10 offset=b50 handPosition=b40 direction=b34 hitPosition=b28 shapePosition=b1c handJoint=0,0.9.r0 size=0,0.69.s0
+local 0038722C offset=b50 handPosition=b40 direction=b34 hitPosition=b28 shapePosition=b1c handJoint=0,0.4.r0 size=0,0.63.s0
+local 00385C50 damage=2f,0.9.r0 shapeX=43,0.8.r2 shapeZ=43,0.10.r3 shapeY=43,0.13.s0
+local 003865BC shapeX=34,0.8.r2 shapeZ=34,0.10.r3 shapeY=34,0.13.s0
+local 00385EE0 isHitting=75,0.0.r0 handJoint=0,0.4.r0 shapeX=56,0.8.s16 shapeZ=79,0.12.s1 size=3a,0.16.s0 isClear=72,0.2.r5 ownerY=56,0.23.G0
+local 00386224 effect=b20
+local 003867E4 matrix=b40 sinAngle=b10 cosAngle=bc
+local 00386930 direction=b18
+local 00386B28 handJoint=0,0.8.r0
+local 004A9BDC distance=0,0.4.s18 radius=2e,0.30.s16 hits=0,0.13.r5 isEveryRoom=0,0.15.r4 shapeType=2e,0.31.r0 length=54,0.39.s17 result=86,0.3.r0
+local 001DA26C translation=bd8 scaling=ba8 placement=b70 rotation=b40
+local 001DA348 signedOffset=b48 sinAngle=b38 cosAngle=b34 offset=b2c
+local 001DA3E0 isBeam=10,1.0.r0
+local 001DA438 normalY=a,0.3.G0
+local 001DA898 start=bd4 end=bc8 move=bbc query=bb0 hasHit=8f,1.0.r0 extraSteps=0,0.33.r5 stepRate=73,0.15.s0 stepNum=73,0.17.r0 checkNum=9b,0.16.r7 moveX=73,0.7.s0 moveZ=73,0.8.s2 moveY=73,0.20.G0 prevTipX=9b,0.13.r8 prevTipY=9b,0.13.r9 prevTipZ=9b,0.13.r10
+local 001DAC68 query=b50 hasHitWall=0,0.11.r7 hitsWall=37,0.74.r0
+local 001DAEEC result=a,0.5.r0
+local 001DB26C ownerId=b1c
+local 0052E058 direction=b18 directionAngle=e,1.0.r0 isAhead=53,1.0.r0
+local 001DB5B4 param=b2e8 shotPosition=b24 boomerang=13,0.4.r0 differenceX=2b,0.13.s1 differenceZ=2b,0.14.s0
+local 0038B4C0 nextState=1c,0.0.r1
+local 0038E13C wallAngle=8d,0.2.r1 side=8d,0.15.r0 anim=b0,0.2.r7
+local 0038E900 lookAt=b24 cameraEvent=3d,0.0.r0 waitEvent=37,0.0.r0
+local 0038EA34 nextState=9a,0.0.r1 tiltRate=b6,1.0.s0 wallAngle=33,0.25.r0 frame=33,0.61.r5 outRate=113,0.7.s0
+local 0038F074 wallAngle=11,0.2.r1 side=11,0.15.r0 waitEvent=2b,0.1.r0
+local 004A37EC yAxis=b78 xAxis=b6c matrix=b60 up=b24 product=b30 cosine=e,0.12.s2
+local 0051D188 difference=0,0.1.r1 isReversed=a,0.2.r0
+local 0051D1C0 fromDegrees=0,0.8.s3 toDegrees=14,0.10.s2 difference=0,0.5.s3
+local 0051D27C isReached=f,1.0.r4 difference=4,0.2.r12
+local 001DB8E0 refill=44,0.1.r0 slot=4d,0.2.r5 isNotCrossing=77,0.1.r0 isDemo=c9,0.1.r0
+local 001DBE4C transition=15,1.1.r5

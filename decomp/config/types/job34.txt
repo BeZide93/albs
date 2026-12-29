@@ -1,0 +1,562 @@
+class C_006E98F8 ObjSquirrelJointCallback
+class C_006F4578 ObjWirtBeamDelegate
+class C_006F4584 ObjZoraFireDelegate
+class C_006F4590 AreaWarpHoleDelegate
+class C_006DDD80 WarpHoleBase
+class C_006CE02C DoButton
+class C_006F327C FileSelectBtn
+class C_006F205C FileSelectB
+class C_006F379C FileStateOne
+class C_006F3304 KeyBoardGuide
+class C_006F3B54 FileSelectBButton
+class C_006F3B98 FileSelectBStartButton
+class C_006F3B10 FileSelectBBackButton
+class C_006DD634 KeyIcon
+class C_006E6C20 LifeGauge
+class C_006D78CC PlayerLifeGauge
+class C_006E1144 ShadowLinkLifeGauge
+class C_006F7EEC HeartEffect
+class C_006EF62C PadMgrDisposer
+class C_006CE0C0 BellRejectFilter
+class S_00320D50 SaveFilePlayer
+class C_007274EC FileSelectButtonBase
+class C_006CE0B4 ActorProfile
+same S_00196914 ActorParam
+same S_00198058 ActorParam
+same S_00198AFC ActorParam
+same S_00198A6C ObjZoraFire
+same S_00198A6C_ ContactInfo
+same S_00291948 StageLocation
+same S_001672F8 AnimLayout
+same S_001672F8_0 GameLayout
+same S_00231524 LayoutAnim
+same S_0023194C_ LayoutAnim
+same S_0023194C__8 AnimLayout
+same S_00583794 MessageInfo
+same S_00325094 ActorShapeTable
+same S_002E0180 sead::SafeString
+same S_0019B4D4 ActorProfile
+same S_001994AC DoButton
+same S_C_006F16F4_FC KeyIcon
+same S_C_006F16F4_74 PlayerLifeGauge
+same S_C_006F16F4_160 HangonGauge
+same S_C_006F16F4_16C HangonGauge
+same S_C_006F16F4_178 nw::lyt::Pane
+same S_0043FBE8 MainGameScene
+same S_0043FBE8_16C HangonGauge
+same S_004A50E8 HeartEffect
+same S_0038A928 LifeGauge
+same S_C_006E6C20_88 HeartEffect
+same S_0019AC24 PadMgr
+same S_0047F9CC FileStateOne
+same S_C_006F205C_1E0 FileSelectBBackButton
+same S_C_006F205C_1DC FileSelectBStartButton
+same S_C_006F205C_204 GameTextBox
+same S_C_006F205C_20C GameTextBox
+same S_00457594 FileSelectB
+same S_0045792C FileSelectB
+same S_00457F88 FileSelectB
+same S_00458A3C FileSelectB
+same S_0045A538 FileSelectB
+same S_0045A7A4 FileSelectB
+same S_00456FD0 FileSelectB
+same S_00457008 FileSelectB
+same S_00457350 FileSelectB
+same S_0045B1DC FileSelectB
+same S_0045B33C FileSelectB
+same S_0045B3D8 FileSelectB
+same S_00459AF0 FileSelectB
+same S_0045AB40 FileSelectB
+same S_004596A0 FileSelectB
+same S_0045943C FileSelectB
+same S_004594AC FileSelectB
+same S_00459474 FileSelectB
+same S_0045AAC8 FileSelectB
+same S_0045AEC8 FileSelectB
+same S_00459A4C FileSelectB
+same S_004596A0_1D0 FileSelectBButton
+same S_004596A0_1D4 FileSelectBButton
+same S_0066D544 StateMachine<FileSelectB>
+same S_0066D614_ StateMachine<FileSelectB>
+same S_004C3798 SaveMgr
+same S_004C3824 SaveMgr
+same S_00547404_ FileSelectLayoutMgr
+same S_00547404 KeyBoardGuide
+same S_00547480 KeyBoardGuide
+same S_002937C4 SaveData
+enum Hud/KeyIconKind u8 { cKeyIconKind_SmallKey = 0, cKeyIconKind_BossKey = 1, cKeyIconKind_None = 2 }
+enum Menu/FileSelectButtonId s32 { cFileSelectButton_None = -1, cFileSelectButton_OK = 0, cFileSelectButton_Copy = 1, cFileSelectButton_Delete = 2, cFileSelectButton_NormalMode = 3, cFileSelectButton_HardMode = 4, cFileSelectButton_SetName = 5, cFileSelectButton_Start = 6, cFileSelectButton_Back = 7 }
+size ObjSquirrelJointCallback 38
+size ObjWirtBeamDelegate 10
+size ObjZoraFireDelegate 10
+size AreaWarpHoleDelegate 10
+size KeyIcon 44
+size SaveFilePlayer 18
+size ButtonWidget 90
+size C_007274EC 90
+file F_001956E8 Actor/Object/ObjSquirrel_States
+file ObjSquirrel Actor/Object/ObjSquirrel
+file F_0019594C Actor/Object/ObjSquirrel_BattleStates
+file ObjTriForce Actor/Object/ObjTriForce
+file F_00197BBC Actor/Object/ObjWirtBeam_Erase
+file ObjWirtBeam Actor/Object/ObjWirtBeam
+file F_001986DC Actor/Object/ObjZoraFire_States
+file ObjZoraFire Actor/Object/ObjZoraFire
+file F_00199088 Hud/DoButton_Valid
+file DoButton Hud/DoButton
+file MainGameScene Hud/MainGameScene
+file F_0019AA9C Input/PadMgrPause
+file PadMgrDisposer Input/PadMgrDisposer
+file FileSelectBtn Menu/FileSelectBtn
+file F_0019B4D4 Actor/ActorProfileModels
+file C_006CE0B4 Actor/ActorProfile
+file BellRejectFilter Actor/BellRejectFilter
+file AreaWarpHole Actor/Object/AreaWarpHole
+note ObjSquirrel The squirrel of the fields. In the battles of StreetPass and Shadow Link it keeps away from the fighters.
+note ObjTriForce The Triforce at the end of the game: touching it starts the ending.
+note ObjWirtBeam The beam from the eye of Arrghus (Wart in Japanese): a laser, then a hot spot in the water, then a pillar of water.
+note ObjZoraFire The fireball that a Zora spits.
+note DoButton The A button on the main screen, with what it would do now.
+note MainGameScene The main screen of the game: hearts, energy gauge, keys and the A button.
+note FileSelectBtn One of the three save files on the lower screen of the file selection.
+note BellRejectFilter Finds the areas in which the bell can't be used and in which the player is.
+note AreaWarpHole The warp hole that opens when its flag is on. Without a stage it leads back to the file selection.
+note WarpHoleBase What takes the player elsewhere when they step on it.
+note 00196330 The animations: 0 wait, 1 a second way to wait, 2 look around, 3 run.
+note 00583794 Copies the message without its tags; returns the number of characters.
+note MainGameScene.mGaugeFlags 1 the A button is to be moved in, 4 the gauge is shown, 8 it is appearing, 0x20 the guide window is open, 0x80 the large gauge.
+note MainGameScene.mGaugeStep How far the event is in which the gauge grows; -1 when there is none.
+note SaveFilePlayer The player's name and the difficulty of a save file.
+note KeyBoardGuide The upper screen's text while the software keyboard is open.
+note FileStateOne What a save file's button shows: the player's name and the hearts.
+note FileSelectB The lower screen of the file selection: three files, and the buttons for starting, copying, deleting and naming them.
+note FileSelectB.mCommandFrames How long X, L and R have been held; three seconds of it open the deletion of a file.
+note 0047F9CC The code that looks at a2 and a3 only passes on what happened to be in the registers.
+note ActorProfile.mCreate The function that makes an actor of this kind.
+note ObjSquirrelJointCallback Turns the head and the body where the squirrel is looking in a battle. The two joints that would follow the head are never set.
+note DoButton.mButtonFlags 1 the text is changing, 2 moved in, 4 the guide window is open.
+note 0029822C Whether a TagCameraFocus waits for the actor's first flag.
+field ObjSquirrelJointCallback 4 ActorModel* mModel
+field ObjSquirrelJointCallback 8 s32 mHeadJoint
+field ObjSquirrelJointCallback C s32 mBodyJoint
+field ObjSquirrelJointCallback 10 s32 mAngle
+field ObjSquirrelJointCallback 14 s32 mFollowJoint
+field ObjSquirrelJointCallback 18 s32 mFollowJoint2
+field ObjSquirrelJointCallback 20 sead::Vector3f mHeadPosition
+field ObjSquirrelJointCallback 2C sead::Vector3f mFollowPosition
+field ObjSquirrel 40C ActorModel* mModel
+field ObjSquirrel 410 Animator* mAnimator
+field ObjSquirrel 414 Animator* mSubAnimator
+field ObjSquirrel 418 Shadow* mShadow
+field ObjSquirrel 440 u8 mKind
+field ObjSquirrel 444 s32 mStep
+field ObjSquirrel 448 u32 mWaitTime
+field ObjSquirrel 44C u32 mWaitCount
+field ObjSquirrel 45C s32 mTargetAngle
+field ObjSquirrel 460 CollisionShape* mShape
+field ObjSquirrel 464 Collider* mCollider
+field ObjSquirrel 468 Timer mOutScreenTimer
+field ObjSquirrel 474 sead::Vector3f mRailStart
+field ObjSquirrel 480 f32 mRailLength
+field ObjSquirrel 484 sead::Vector3f mReturnStart
+field ObjSquirrel 490 f32 mReturnDistance
+field ObjSquirrel 494 ObjSquirrelJointCallback mJointCallback
+field ObjTriForce 49C ActorModel* mModel
+field ObjTriForce 4A0 Animator* mAnimator
+field ObjTriForce 4A4 Animator* mSubAnimator
+field ObjTriForce 4A8 Shadow* mShadow
+field ObjTriForce 4AC bool mIsTouched
+field ObjTriForce 4B0 CollisionShape* mShape
+field ObjTriForce 4B4 CollisionBody mBody
+field ObjWirtBeamDelegate 4 ObjWirtBeam* mOwner
+field ObjWirtBeamDelegate 8 s32 mFunction[2]
+field ObjWirtBeam 430 CollisionShape* mPillarShape
+field ObjWirtBeam 434 CollisionShape* mLaserShape
+field ObjWirtBeam 438 Collider* mPillarCollider
+field ObjWirtBeam 43C Collider* mLaserCollider
+field ObjWirtBeam 440 Timer mTimer
+field ObjWirtBeam 44C sead::Vector3f mScale
+field ObjWirtBeam 458 sead::Matrix34f mMatrix
+field ObjWirtBeam 488 ObjWirtBeamDelegate mHitDelegate
+field ObjWirtBeam 498 bool mIsHit
+field ObjZoraFireDelegate 4 ObjZoraFire* mOwner
+field ObjZoraFireDelegate 8 s32 mFunction[2]
+field ObjZoraFire 410 ContactListenerDelegate mMoveDelegate
+field ObjZoraFire 444 Collider* mCollider
+field ObjZoraFire 448 CollisionShape* mShape
+field ObjZoraFire 44C ObjZoraFireDelegate mHitDelegate
+field ObjZoraFire 45C sead::Vector3f mFirstPosition
+field ObjZoraFire 468 sead::Vector3f mStep
+field ObjZoraFire 474 s32 mHitActorId
+field ObjZoraFire 478 f32 mTargetHeight
+field AreaWarpHoleDelegate 4 AreaWarpHole* mOwner
+field AreaWarpHoleDelegate 8 s32 mFunction[2]
+field AreaWarpHole 410 CollisionShape* mShape
+field AreaWarpHole 414 f32 mShapeRadius
+field AreaWarpHole 418 CameraEvent* mCameraEvent
+field AreaWarpHole 440 Timer mTimer
+field AreaWarpHole 44C bool mIsEventRequested
+field AreaWarpHole 44D bool mIsWarpRequested
+field AreaWarpHole 44E bool mIsWarping
+field AreaWarpHole 44F bool mIsEventEnded
+field AreaWarpHole 450 xlink::HandleELink mLandEffect
+field AreaWarpHole 458 StageLocation mLocation
+field AreaWarpHole 474 CameraRequest mCameraRequest
+field AreaWarpHole 47C s32 mCameraFrames
+field AreaWarpHole 480 u16 mCameraReturnFrames
+field DoButton 44 LayoutAnim mInvalidAnim
+field DoButton 50 LayoutAnim mWaitAnim
+field DoButton 5C LayoutAnim mChangeAnim
+field DoButton 68 LayoutAnim mPositionAnim
+field DoButton 74 GameTextBox* mText
+field DoButton 78 u8 mAction
+field DoButton 79 u8 mButtonFlags
+field MainGameScene 74 PlayerLifeGauge* mLifeGauge
+field MainGameScene 78 HeartEffect mHeartEffects[3]
+field MainGameScene FC KeyIcon* mKeys[5]
+field MainGameScene 158 sead::PtrArrayImpl mGauges
+field MainGameScene 170 DoButton* mDoButton
+field MainGameScene 175 u8 mSmallKeyNum
+field MainGameScene 176 u8 mBossKeyNum
+field MainGameScene 177 u8 mGaugeFlags
+field MainGameScene 178 nw::lyt::Pane* mPositionPane
+field MainGameScene 17C s8 mGaugeStep
+field LifeGauge 195 bool mNeedsReset
+field LifeGauge 88 HeartEffect* mEffects
+field LifeGauge 17C LayoutAnim mPositionAnim
+field LifeGauge 1C sead::PtrArrayImpl mHearts
+field HeartEffect 20 LayoutAnim mAnim
+field KeyIcon 20 nw::lyt::Pane* mPane
+field KeyIcon 24 nw::lyt::Pane* mParentPane
+field KeyIcon 28 LayoutAnim mInOutAnim
+field KeyIcon 34 LayoutAnim mSwitchAnim
+field KeyIcon 40 KeyIconKind mKind
+field SaveFilePlayer 0 char16 mName[11]
+field SaveFilePlayer 16 bool mIsHardMode
+field KeyBoardGuide 74 GameTextBox* mText
+field KeyBoardGuide 78 MessageWriter* mWriter
+field FileSelectBtn EC LayoutAnim mAnim
+field FileSelectBtn F8 u8 mFile
+field FileSelectBtn FC FileStateOne* mFileState
+field FileSelectBtn 100 bool mNeedsUpdate
+field FileStateOne 20 LayoutAnim mHardModeAnim
+field FileStateOne 2C LayoutAnim mChangeAnim
+field FileStateOne 38 LayoutAnim mStateAnim
+field FileStateOne 44 LayoutAnim mNumberAnim
+field FileStateOne 50 LayoutAnim mWaitAnim
+field FileStateOne 5C LayoutAnim mWaitInOutAnim
+field FileStateOne 68 LayoutAnim mHeartAnims[20]
+field FileStateOne 158 bool mIsHardMode
+field FileSelectB 74 LayoutAnim mIconAnims[11]
+field FileSelectB F8 LayoutAnim mDecideAnim
+field FileSelectB 104 LayoutAnim mTwoButtonsAnim
+field FileSelectB 110 LayoutAnim mThreeButtonsAnim
+field FileSelectB 11C LayoutAnim mDeleteAnim
+field FileSelectB 128 LayoutAnim mFileFullAnim
+field FileSelectB 134 LayoutAnim mCopyAnim
+field FileSelectB 140 LayoutAnim mHeadLineAnim
+field FileSelectB 14C LayoutAnim mHeadLineTextAnim
+field FileSelectB 158 LayoutAnim mCommandAnims[3]
+field FileSelectB 17C StateMachine<FileSelectB> mStateMachine
+field FileSelectB 1A0 StateMachine<FileSelectB> mHeadLineStateMachine
+field FileSelectB 1C4 FileSelectBButton* mButtons[6]
+field FileSelectB 1DC FileSelectBStartButton* mStartButton
+field FileSelectB 1E0 FileSelectBBackButton* mBackButton
+field FileSelectB 1E4 FileSelectBtn* mFiles[3]
+field FileSelectB 1F0 MessageWriter* mHeadLineWriter
+field FileSelectB 1F4 GameTextBox* mHeadLineText
+field FileSelectB 1F8 sead::SafeString mHeadLineLabel
+field FileSelectB 200 MessageWriter* mFileFullWriter
+field FileSelectB 204 GameTextBox* mFileFullText
+field FileSelectB 208 MessageWriter* mDeleteWriter
+field FileSelectB 20C GameTextBox* mDeleteText
+field FileSelectB 214 s32 mSelectedFile
+field FileSelectB 218 bool mIsNaming
+field FileSelectB 21C sead::WSafeString mPlayerName
+field FileSelectB 224 bool mIsKeyControl
+field FileSelectB 228 s32 mCommandFrames
+field FileSelectB 22C s32 mCopyTargetNum
+field FileSelectB 230 s32 mCopyFile
+field FileSelectB 234 bool mIsHardMode
+field SaveFile D60 SaveFilePlayer mPlayerInfo
+field C_006F2C0C 90 u8 mDirection
+field C_006CE0B4 4 s32 mCreate
+field C_006CE0B4 8 s32 mId
+field C_006CE0B4 C sead::SafeString mName
+field ActorProfile 4 s32 mCreate
+slot ObjSquirrelJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot ObjZoraFire 4C bool onMoveContact(ContactInfo* contact)
+slot WarpHoleBase 4C void onPlayerLand()
+slot WarpHoleBase 50 void onPlayerGo()
+slot LifeGauge 38 s32 getLife()
+slot LifeGauge 3C s32 getLifeMax()
+slot LifeGauge 48 bool needsReset()
+slot BellRejectFilter 0 bool isMatch(Actor* actor)
+func 00196914 ObjSquirrel::ObjSquirrel(ActorParam* param)
+func 0019586C void ObjSquirrel::leaveWhenOutOfView()
+func 00196330 void ObjSquirrel::playAnim(s32 anim)
+func 00197614 ObjTriForce::ObjTriForce(ActorParam* param)
+func 0019744C void ObjTriForce::playAnim(s32 anim)
+func 00198058 ObjWirtBeam::ObjWirtBeam(ActorParam* param)
+func 00197C08 bool ObjWirtBeam::onLaserHit()
+func 00197CA0 void ObjWirtBeam::updateShapes()
+func 00198AFC ObjZoraFire::ObjZoraFire(ActorParam* param)
+func 00198834 static void ObjZoraFire::spawn(sead::Vector3f* position, s32 angle, s32 parentId, f32 groundHeight)
+func 001988CC void ObjZoraFire::checkMove()
+func 00198A6C bool ObjZoraFire::onHit(ContactInfo* contact)
+func 002E117C WarpHoleBase::WarpHoleBase(ActorParam* param)
+func 0019BE30 AreaWarpHole::AreaWarpHole(ActorParam* param)
+func 0019B9C4 void AreaWarpHole::startArrivalCamera()
+func 0019BBC8 bool AreaWarpHole::onContact()
+func 00291948 bool PlayerMgr::startWarpHoleOut(StageLocation* location, s32 warpHoleId)
+func 00291950 bool PlayerStateMgr::startWarpHoleOut(StageLocation* location, s32 warpHoleId)
+func 00199554 DoButton::DoButton(AnimLayout* parent, const sead::SafeString& name)
+func 0019929C void DoButton::updateText()
+func 00199500 void DoButton::startPositionIn()
+func 001994AC void DoButton::startPositionDecide()
+func 00556A74 u8 PlayerMgr::getActionKind()
+func 00583794 s32 MessageInfo::copyText(sead::WBufferedSafeString* out)
+func 0043F904 void MainGameScene::reset()
+func 0043FC74 void MainGameScene::updateKeys()
+func 004401C8 void MainGameScene::updateGaugePowerUp()
+func 0043FB44 void MainGameScene::updateVisibility()
+func 0043FBE8 void MainGameScene::startGaugeFailure()
+func 00440358 void MainGameScene::resetLifeGauge()
+func 0031C064 void HangonGauge::setVisible(s32 isVisible)
+func 0038A928 void LifeGauge::setLayout(AnimLayout* layout, s16 anim)
+func 0038A674 void LifeGauge::reset()
+func 004A50E8 void HeartEffect::init(AnimLayout* parent, const sead::SafeString& name)
+func 003FFE34 void nw::lyt::Pane::prependChild(nw::lyt::Pane* child)
+func 0019AC24 void PadMgr::requestKeyboard(const char16* text)
+func 00320D50 void SaveFilePlayer::setHardMode()
+func 00320D78 void SaveFilePlayer::setName(const char16* name, s32 length)
+func 0054D240 bool SaveFilePlayer::isNameEmpty()
+func 002937AC void SaveData::setHardMode(s32 file)
+func 002937C4 void SaveData::copyFile(s32 to, s32 from)
+func 002939A4 void SaveData::setPlayerName(s32 file, sead::WSafeString* name)
+func 004C3798 bool SaveMgr::copyFile(s32 to, s32 from)
+func 004C3824 bool SaveMgr::deleteFile(s32 file)
+func 002DFCD8 void FileSelectLayoutMgr::openKeyBoardGuide()
+func 002DFCEC void FileSelectLayoutMgr::closeKeyBoardGuide()
+func 00547454 bool FileSelectLayoutMgr::isKeyBoardGuideClosed()
+func 00547480 bool FileSelectLayoutMgr::isKeyBoardGuideOpen()
+func 00547404 bool FileSelectLayoutMgr::isCursorShown()
+func 002DFB38 void FileSelectLayoutMgr::closeCursor()
+func 0045E4AC void FileSelectLayoutMgr::showFile(u8 file)
+func 0045E5C4 void FileSelectLayoutMgr::hideFile()
+func 0045E4B4 void C_006F20C0::showFile(u8 file)
+func 0045E5CC void C_006F20C0::hideFile()
+func 00474FCC FileSelectBtn::FileSelectBtn(u8 file)
+func 0047FE9C FileStateOne::FileStateOne(AnimLayout* parent, const sead::SafeString& name)
+func 0047FD30 void FileStateOne::setName(sead::WSafeString* name)
+func 0047FE10 void FileStateOne::setNewFile()
+func 00481F98 FileSelectBBackButton::FileSelectBBackButton(AnimLayout* parent, const sead::SafeString& name)
+func 00482800 FileSelectBStartButton::FileSelectBStartButton(AnimLayout* parent, const sead::SafeString& name)
+func 00457510 void FileSelectB::closeButtons()
+func 004576CC void FileSelectB::selectButton(s32 button, bool playsSound)
+func 0045918C void FileSelectB::updateTouch()
+func 00459280 void FileSelectB::unselectButtons()
+func 00459388 void FileSelectB::decideButton()
+func 00459A84 void FileSelectB::selectFile(s32 file)
+func 00457440 void FileSelectB::enterWait()
+func 0045B84C void FileSelectB::executeWait()
+func 0045737C void FileSelectB::exitWait(s32 next)
+func 0045B3D8 void FileSelectB::enterButtonDecideToSelected()
+func 0045B1DC void FileSelectB::executeButtonDecideToSelected()
+func 0045AB40 void FileSelectB::enterAnimToSelected()
+func 00459AF0 void FileSelectB::executeAnimToSelected()
+func 0045A1E4 void FileSelectB::enterModeSelect()
+func 00458460 void FileSelectB::executeModeSelect()
+func 0045A89C void FileSelectB::enterModeSelected()
+func 004596A0 void FileSelectB::executeModeSelected()
+func 0045A3F4 void FileSelectB::enterNewSelected()
+func 00458E18 void FileSelectB::executeNewSelected()
+func 0045A264 void FileSelectB::enterCntSelected()
+func 00458694 void FileSelectB::executeCntSelected()
+func 00459BCC void FileSelectB::enterAnimToWait()
+func 0045792C void FileSelectB::executeAnimToWait()
+func 00457080 void FileSelectB::enterEnd()
+func 0045B44C void FileSelectB::executeEnd()
+func 0045A570 void FileSelectB::enterAnimToDelete()
+func 0045943C void FileSelectB::executeAnimToDelete()
+func 0045A054 void FileSelectB::enterDeleteWait()
+func 004580FC void FileSelectB::executeDeleteWait()
+func 0045B384 void FileSelectB::enterDeleteCommandDecide()
+func 0045AEC8 void FileSelectB::executeDeleteCommandDecide()
+func 0045A7A4 void FileSelectB::enterDeleteDecide()
+func 004594AC void FileSelectB::executeDeleteDecide()
+func 0045969C void FileSelectB::enterDeleting()
+func 00457350 void FileSelectB::executeDeleting()
+func 0045A808 void FileSelectB::enterDeleteFinish()
+func 00459504 void FileSelectB::executeDeleteFinish()
+func 0045B224 void FileSelectB::enterDeleteFinishToWait()
+func 0045AAC8 void FileSelectB::executeDeleteFinishToWait()
+func 0045A6E4 void FileSelectB::enterDeleteCancel()
+func 00459474 void FileSelectB::executeDeleteCancel()
+func 0045A918 void FileSelectB::enterStartCopyFull()
+func 00459A4C void FileSelectB::executeStartCopyFull()
+func 00459634 void FileSelectB::enterCopyFull()
+func 004570F0 void FileSelectB::executeCopyFull()
+func 0045A324 void FileSelectB::enterEndCopyFull()
+func 00458A3C void FileSelectB::executeEndCopyFull()
+func 0045AEF0 void FileSelectB::enterStartCopyChoice()
+func 0045A538 void FileSelectB::executeStartCopyChoice()
+func 00459E48 void FileSelectB::enterCopyChoice()
+func 00457B90 void FileSelectB::executeCopyChoice()
+func 0045B400 void FileSelectB::enterButtonDecideToStartCopy()
+func 0045B33C void FileSelectB::executeButtonDecideToStartCopy()
+func 0045972C void FileSelectB::enterStartCopy()
+func 00457594 void FileSelectB::executeStartCopy()
+func 00459668 void FileSelectB::enterCopyWait()
+func 004571B0 void FileSelectB::executeCopyWait()
+func 00459ECC void FileSelectB::enterCopyDecide()
+func 00457F88 void FileSelectB::executeCopyDecide()
+func 00458AFC void FileSelectB::enterCopying()
+func 00456FD0 void FileSelectB::executeCopying()
+func 00459F54 void FileSelectB::enterCopyFinish()
+func 00457FC0 void FileSelectB::executeCopyFinish()
+func 00458B00 void FileSelectB::enterEndCopy()
+func 00457008 void FileSelectB::executeEndCopy()
+func 00459CD0 void FileSelectB::enterCopyCancel()
+func 00457974 void FileSelectB::executeCopyCancel()
+func 0045A898 void FileSelectB::enterHeadLineWait()
+func 00459630 void FileSelectB::executeHeadLineWait()
+func 0045A3E4 void FileSelectB::enterHeadLineOut()
+func 00458AD4 void FileSelectB::executeHeadLineOut()
+func 0045A090 void FileSelectB::enterHeadLineIn()
+func 00458438 void FileSelectB::executeHeadLineIn()
+func 0047F9CC void FileStateOne::setFile(s32 file, s32 a2, s32 a3)
+func 0019B51C ActorProfile::ActorProfile(s32 create, s32 id, const sead::SafeString& name, sead::PtrArrayImpl* array, s32 a5, s32 a6)
+func 0019B504 sead::PtrArrayImpl* getActorArray(s32 id)
+func 00325094 ActorShapeTable* ActorShapeTable::init(const sead::SafeString& name)
+func 002E0180 void getActorName(sead::SafeString* out, s32 id)
+func 00261160 bool isPlayerInBellReject(s32 a1, s32 a2, s32 a3, s32 a4)
+func 00532858 bool canRingBellHere(s32 a1, s32 a2, s32 a3, s32 a4)
+func 0023194C void LayoutAnim::setFrame(s32 frame)
+func 00532C2C s32 LayoutAnim::getFrame()
+func 00532B54 f32 LayoutAnim::getRate()
+func 00231488 void LayoutAnim::setRate(f32 rate)
+func 00482360 FileSelectBButton::FileSelectBButton(AnimLayout* parent, const sead::SafeString& name)
+func 0038AAF4 LifeGauge::LifeGauge(AnimLayout* parent, s32 names)
+func 0031C7D4 HangonGauge::HangonGauge(AnimLayout* parent, const sead::SafeString& name)
+func 0029822C bool Actor::hasCameraFocusOnFlag()
+func 00587B7C bool SoundMgr::playSEById(s32 id, SoundHandle* handle)
+func 0051B7C4 void MenuMgr::resetLifeGauge()
+func 00519D38 void MenuMgr::startGaugeFailure()
+func 0031C3A4 void HangonGauge::reset()
+func 006037C0 void createObjSquirrel(ActorParam* param)
+func 006037EC void createObjTriForce(ActorParam* param)
+func 00603818 void createObjWirtBeam(ActorParam* param)
+func 00603844 void createObjZoraFire(ActorParam* param)
+func 00603870 void createAreaWarpHole(ActorParam* param)
+func 00546258 f32 PlayerMgr::getMagicRate()
+template 0066E58C StateMachine<FileSelectBtn>::change(s32 state)
+template 0066D544 StateMachine<FileSelectB>::change(s32 state)
+var 00713968 sead::SafeString sFileSelectBName
+var 00713970 sead::SafeString sFileSelectBtnName
+var 00713978 sead::SafeString sUserNamePaneName
+var 00713980 sead::SafeString sNewFileLabel
+var 00713988 sead::SafeString sHeadLineTextPaneName
+var 00713990 sead::SafeString sHeadLineWaitLabel
+var 00713998 sead::SafeString sHeadLineSelectedLabel
+var 007139A0 sead::SafeString sHeadLineCopyFullLabel
+var 007139A8 sead::SafeString sHeadLineCopyChoiceLabel
+var 007139B0 sead::SafeString sHeadLineCopyWaitLabel
+var 007139B8 sead::SafeString sHeadLineCopyingLabel
+var 007139C0 sead::SafeString sHeadLineCopyFinishLabel
+var 007139C8 sead::SafeString sHeadLineDeleteLabel
+var 007139D0 sead::SafeString sHeadLineDeletingLabel
+var 007139D8 sead::SafeString sHeadLineDeleteFinishLabel
+var 007139E0 sead::SafeString sHeadLineNewFileLabel
+var 007139E8 sead::SafeString sFileFullPaneName
+var 007139F0 sead::SafeString sDeletePaneName
+var 007139F8 sead::SafeString sCopyFileOnePaneName
+var 00713A00 sead::SafeString sCopyFileTwoPaneName
+var 00713A28 sead::SafeString sSageIconPaneName
+var 00713A30 sead::SafeString sEmblemIconPaneName
+var 00713CF8 sead::SafeString sKeyBoardGuideName
+var 00713D00 sead::SafeString sKeyBoardGuideTextPaneName
+var 006A5D7C const s32 sFileSelectCheckOnTracks[3]
+var 006A5D88 const s32 sFileSelectCheckOffTracks[3]
+var 006A5D94 const u16 sFileSelectSageFlags[8]
+var 006A5DA4 const s32 sFileSelectEmblemItems[3]
+var 006A5DB0 const s32 sFileSelectNextButtons[8][4]
+var 006A5E30 const s32 sFileSelectCommandButtons[3]
+var 00713A08 sead::SafeString sFileSelectFramePaneName
+var 00713A20 sead::SafeString sFileSelectButtonFramePaneName
+var 00727C28 ActorProfile* sActorProfiles[640]
+var 00728628 sead::PtrArrayImpl* sActorArrays[640]
+local 001956E8 dx=17,0.6.s0 dz=17,0.8.s1
+local 00196330 request=b78 entries=b6c
+local 00196450 toTarget=b28 randomX=0,0.19.s0 randomZ=0,0.33.s0
+local 0019658C push=b24 timer=13,0.3.r0 pushX=49,0.6.s0 speed=49,0.13.s0
+local 001967EC waitCount=22,0.1.r0
+local 00196914 args=b50 ownerId=b44 newCollider=0,0.50.r0 rail=7c,0.1.r7 railId=6b,0.0.r7 railList=77,0.1.r0 points=80,0.0.r0 firstPoint=85,0.0.r0 railPoints=88,0.6.r2 pointNum=91,0.0.r3 lastPoint=95,0.0.r3 dx=98,0.13.s2 dz=98,0.14.s1 headName=d3,0.5.r0 headJoint=d3,0.11.r0 bodyName=d3,0.28.r0 bodyJoint=d3,0.34.r0 kindArg=10a,0.45.r0
+local 00195968 nextStep=67,0.0.r0 random=15,0.4.r0 dx=37,0.6.s0 dz=37,0.8.s1
+local 00195B44 dx=16,0.5.s0 dz=16,0.6.s1 startDx=16,0.15.s1 startDz=16,0.17.s0
+local 00195C34 isNear=0,0.1.r10 toHere=b34 it=0,0.8.r4 actor=13,0.0.r5 dx=38,0.4.s1
+local 00195DB4 isNear=0,0.17.r10 toHere=b34 it=0,0.22.r4 actor=22,0.0.r5 dx=47,0.4.s1
+local 00195F74 angle=0,0.5.r1
+local 00195FA4 dx=0,0.20.s2 dz=0,0.21.s1
+local 00196024 isNear=0,0.1.r10 direction=b54 away=b44 toHere=b38 it=0,0.12.r4 actor=14,0.0.r5 targetAngle=65,0.1.r0
+local 0019629C frames=a,0.10.r0
+local 001973E4 location=b18
+local 0019744C request=b78 entries=b6c
+local 00197510 timer=11,0.3.r0
+local 00197614 args=b48 ownerId=b3c shapeZ=f9,0.29.s0
+local 00197CA0 direction=b28 toHere=b1c parent=1c,0.1000.r0 capsule=44,0.1001.r0
+local 00197F1C parent=19,0.1000.r0
+local 00198058 ownerId=b54 eventArg=b48 flags=0,0.38.r1 laserCollider=0,0.44.r0 pillarCollider=2d,0.28.r0 laserShape=0,0.35.r0 pillarShape=2d,0.22.r0
+local 00198730 height=e,0.1.s0
+local 00198834 param=b2e0
+local 001988CC filter=b98 query=b6c queryAxis=b3c axisY=0,0.29.s17 height=0,0.39.G0 targetHeight=0,0.39.G1
+local 001989F8 timer=f,0.3.r1
+local 00198A6C isHit=0,0.7.r0
+local 00198AFC hitAttrIndex=0,0.58.r1 newCollider=3e,0.25.r0 direction=5b,0.27.r5 ownerId=b3c label=b38
+local 00199088 buttonFlags=2a,0.3.r0
+local 00199178 timer=f,0.3.r0
+local 0019929C info=b28 action=0,0.7.r0 length=22,0.6.r0 string=34,0.4.r0 actionText=b78
+local 00199554 layout=0,0.38.r0 type=1a8,0.3.r0
+local 0043F5C4 isAppearing=13,0.1.r0 isGuideOpen=26,0.1.r5 isMoving=3e,0.1.r0
+local 0043F768 newFlags=21,0.3.r0 largeGauge=1b,1.1.r0 isVisible=3c,0.4.r6 wasVisible=57,0.1.r3
+local 0043F904 newFlags=2d,0.3.r0 bossKey=44,0.0.r5 newSmallKeyNum=59,0.4.r1 smallKey=68,0.0.r5 noKey=82,0.1.r0 newBossKeyNum=37,0.3.r0
+local 0043FB44 isVisible=0,0.2.r4 wasVisible=1a,0.1.r3
+local 0043FC74 key=d,0.0.r0 shownKey=42,0.0.r6 shownBossKey=65,0.0.r6 nextKey=56,0.0.r0 newBossKeyNum=33,0.2.r7 bossKeyIndex=7d,0.20.r6 addedBossKey=7d,0.0.r5 usedBossKey=a4,0.1.r5 bossKeysLeft=a4,0.19.r0 newSmallKeyNum=bc,0.2.r7 smallKeyIndex=c1,1.1.r6 addedSmallKey=c8,0.0.r5 usedSmallKey=f0,0.1.r5 smallKeysLeft=f0,0.19.r0
+local 004401C8 gaugeStep=0,0.2.r0 nextStep=13,0.9.r0
+local 00440404 heartNames=b3c8 effectName=b3c4 partName=b388 layoutName=b48 lifeGauge=c6,0.1.r0 smallGauge=f9,0.4.r0 doButton=158,0.1.r0 newKey=175,0.5.r0 keyIcon=17d,1.0.r1 newLayout=17f,0.33.r0 keyLayout=1a2,1.0.r8 keyPane=1a6,0.38.r0 keyIndex=d3,0.13.r6
+local 004A50E8 newLayout=8,0.1.r0 layout=b,1.0.r5
+local 0019AC24 info=b28 defaultText=c,0.3.r5
+local 002937C4 source=2,0.7.r7 target=2,0.9.r6
+local 002939A4 buffer=b3c length=0,0.16.r4 fullLength=22,0.18.r0
+local 00457510 button=12,0.0.r0
+local 00457594 fileLayout=16,0.2.r2 framePane=26,0.5.r0
+local 004576CC selected=1f,0.1.r5 buttonFrame=1f,0.3.r0 startFrame=45,0.3.r0 backFrame=68,0.3.r0
+local 00457974 file=39,0.1.r0 framePane=2c,0.6.r0 fileLayout=2c,0.4.r6
+local 00457B90 pressed=36,0.7.r0 nextFile=a8,1.0.r1 prevFile=be,0.1.r1
+local 00457FC0 pad=20,0.10.r0
+local 004580FC commandButtons=b58 pad=0,0.12.r6 pressed=12,0.0.r0 isAllHeld=68,0.0.r7 commandFrames=93,0.1.r0
+local 00458460 pressed=9,0.6.r0 nextButton=66,1.0.r1 prevButton=76,0.1.r1
+local 00458694 pressed=9,0.6.r0 lowerButton=99,0.2.r1 upperButton=aa,0.1.r1 rightButton=ba,0.2.r1 leftButton=cb,0.2.r1
+local 00458B00 file=62,0.1.r0 framePane=53,0.5.r0 fileLayout=53,0.3.r6
+local 00458E18 pressed=9,0.6.r0 initialText=3f,0.4.r0 nextButton=b4,0.2.r1 prevButton=c4,0.2.r1 newName=b30
+local 0045A090 info=b28
+local 0045A3F4 info=b30
+local 0045A570 button=2d,0.0.r0 commandIndex=3b,0.2.r4 track=3f,0.3.r2
+local 0047481C timer=f,0.3.r0
+local 00474FCC fileState=0,0.161.r0 newTouchArea=ab,0.5.r0
+local 0047F9CC isNew=16,0.9.r0 player=b1f8 life=3e,0.10.r7 heartNum=3e,0.13.r6 heart=8b,0.0.r4 heartName=b218 quarters=7b,0.1.s0 stateFrame=0,0.12.s16 playerName=b48
+local 0047FD30 length=11,0.7.r7 string=28,0.5.r0 type=21,0.0.r0
+local 0047FE10 info=b20 text=b70
+local 004C3798 fileFlags=e,0.11.r0
+local 0019B4D4 index=0,0.2.r1 count=0,0.3.r0
+local 0019B51C actorName=b20 index=11,0.13.r2 count=11,0.14.r1 profileSlot=25,0.0.r1 arraySlot=28,0.1.r1
+local 0019B5FC halfSize=b40 half=b34 maxCorner=b28 area=a,0.1.r4 minX=23,0.12.s16 minY=23,0.13.s17 minZ=23,0.14.s18 maxX=23,0.17.s0 maxY=23,0.21.G0 maxZ=23,0.17.s2 playerX=23,0.20.s3 playerY=3e,0.0.s0 playerZ=44,0.0.s0 isInside=49,1.0.r0
+local 0019B758 handle=b18
+local 0019B848 handle=b10
+local 0019B8B8 cameraParam=b50 atOffset=b34 cameraFrames=b28 target=b24
+local 0019B9C4 cameraParam=b5c atOffset=b40 cameraFrames=b34 limit=b30 target=b24 dx=0,0.10.s1 dz=0,0.12.s2 dy=0,0.4.s3
+local 0019BAF0 timer=11,0.3.r0
+local 0019BBC8 stage=12,0.1.r1 course=12,0.2.r2 entrance=12,0.3.r0
+local 0019BC64 handle=b10
+local 0019BE30 newCameraEvent=0,0.21.r0
+func 0019B4D4 void ActorProfile::clearModels()

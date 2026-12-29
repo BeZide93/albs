@@ -1,0 +1,507 @@
+class C_006F4AD0 ObjSalamanderFireDelegate
+class C_006F4ADC ObjStopGoroNeedleDelegate
+class C_006E34F8 EnemyKnuckleMaster
+class C_006F4B00 EnemyKnuckleMasterDelegate
+class C_006F4B0C EnemySandBossChildDelegate
+class C_006E3068 PlayerStateIceRod
+class C_006E30C8 PlayerStateShield
+class S_003CE0B4 nn::pl::GameCoinData
+class S_003C7AB0 nn::fs::FileStream
+class S_003C7DD4 nn::fs::ExtSaveDataPath
+class S_00394E58 CameraShakeParam
+class S_004A210C___ xlink::CreateArgELink
+class S_004A6848 xlink::CreateArgSLink
+same S_0033DF60 ActorParam
+same S_00666318_ StateMachine<EnemyKnuckleMaster>
+same S_00358760 ActorParam
+same S_003582B0 EnemySandBossChild
+same S_003582B0_ ContactInfo
+same S_00352B0C EnemyKnuckleMaster
+same S_00353254 EnemyKnuckleMaster
+same S_00353254_ EnemyKnuckleMaster
+same S_00353714 EnemyKnuckleMaster
+same S_0035394C EnemyKnuckleMaster
+same S_0035394C_ EnemyKnuckleMaster
+same S_00353C7C EnemyKnuckleMaster
+same S_00353DC4 EnemyKnuckleMaster
+same S_00353FB8 EnemyKnuckleMaster
+same S_00354068 EnemyKnuckleMaster
+same S_003541E4_ EnemyKnuckleMaster
+same S_00354280 EnemyKnuckleMaster
+same S_003543B0 EnemyKnuckleMaster
+same S_003545C4 EnemyKnuckleMaster
+same S_003545FC EnemyKnuckleMaster
+same S_00354F64 EnemyKnuckleMaster
+same S_00354FB8 EnemyKnuckleMaster
+same S_00354FD4 EnemyKnuckleMaster
+same S_0035522C EnemyKnuckleMaster
+same S_00355308 EnemyKnuckleMaster
+same S_00355334 EnemyKnuckleMaster
+same S_00355898 EnemyKnuckleMaster
+same S_0035591C EnemyKnuckleMaster
+same S_003560B0 EnemyKnuckleMaster
+same S_0035610C EnemyKnuckleMaster
+same S_00356560 EnemyKnuckleMaster
+same S_00356578 EnemyKnuckleMaster
+same S_00356ABC EnemyKnuckleMaster
+same S_00356D80 EnemyKnuckleMaster
+same S_00356E8C EnemyKnuckleMaster
+same S_003541E4 sead::Vector3f
+same S_00354280_ sead::Vector3f
+same S_00491F5C sead::Matrix34f
+same S_004FC8D8 EnemyParts
+same S_00581850 xlink::ResourceBuffer
+same S_004A2754 xlink::ResourceBuffer
+same S_00581850_ xlink::ResUserHeaderSLink
+same S_004A7528_40 sead::ListImpl
+enum Actor/Boss/EnemyKnuckleMasterState s32 { cEnemyKnuckleMasterState_Hide = 0, cEnemyKnuckleMasterState_FAppear = 1, cEnemyKnuckleMasterState_Appear = 2, cEnemyKnuckleMasterState_Wait = 3, cEnemyKnuckleMasterState_Reaction = 4, cEnemyKnuckleMasterState_Disappear = 5, cEnemyKnuckleMasterState_SlapAttack = 6, cEnemyKnuckleMasterState_KnuckleAttack = 7, cEnemyKnuckleMasterState_Down = 8, cEnemyKnuckleMasterState_Die = 9, cEnemyKnuckleMasterState_LevelUp = 10 }
+size EnemyKnuckleMaster BAC
+size nn::pl::GameCoinData 14
+size nn::fs::FileStream 1C
+size nn::fs::ExtSaveDataPath C
+size CameraShakeParam 10
+size xlink::CreateArgELink 18
+size xlink::CreateArgSLink 18
+file ObjMoriblinShield Actor/Object/ObjMoriblinShield
+file F_0033E548 Actor/Object/ObjSalamanderFireErase
+file ObjSalamanderFire Actor/Object/ObjSalamanderFire
+file ObjStopGoroNeedle Actor/Object/ObjStopGoroNeedle
+file TagCameraAdjuster Camera/TagCameraAdjuster
+file F_003406B8 Actor/Player/PlayerMoverSafePoint
+file F_0034122C Actor/Player/PlayerMoverSlowDown
+file F_003417D0 Actor/Player/PlayerMoverAcceptContact
+file F_003427A0 Actor/Player/PlayerMoverFilterHeadOn
+file F_003459C8 Actor/Player/PlayerModelResourcesStageAnims
+file C_006E34F8 Actor/Boss/EnemyKnuckleMaster
+file F_003545C4 Actor/Boss/EnemyKnuckleMasterStates
+file C_006E35E0 Actor/Boss/EnemySandBossChild
+file F_00357D0C Actor/Boss/EnemySandBossChildStates
+file C_006E3068 Actor/Player/PlayerStateIceRod
+file C_006E30C8 Actor/Player/PlayerStateShield
+file C_006E3018 Actor/Player/PlayerMoverContactThunk
+file C_006E30F8 System/GameCoinThread
+file C_006E3210 Hud/CounterWidget
+file C_006E3268 Layout/SharedMessageSlot
+file C_006E327C Hud/NumberWidget
+file C_006F18BC Menu/SRCResult
+file AreaDropKinStaTree Actor/Object/AreaDropKinStaTree
+file AreaSwitchCylinder Actor/AreaSwitchCylinder
+file F_00351BF0 Camera/CameraShakeStart
+file C_006E3498 Camera/CameraShake
+file C_006E34A8 Minigame/ShadowLinkMedals
+file F_00352128 Event/EventPlayerEffect
+file F_00352210 Event/EventPlayerUpdate
+file F_003522A8 Event/EffectSoundPlayerPlay
+file F_003525AC Event/EventPlayerInitialize
+file F_003529A0 Event/EventPlayerArg
+note ObjMoriblinShield The shield that Link pulls off a Moriblin or a big soldier with the hookshot: it hangs on the hook, then falls and is gone.
+note 0033DDF0 Drops the shield as soon as the hook no longer flies or has it.
+note ObjSalamanderFire Fire that a Salamander leaves: it burns until its time is over or until ice, a tornado or something else puts it out.
+note ObjStopGoroNeedle A spiked iron ball that stands still until a rolling one pushes it: then it rolls on into a hole or lava.
+note TagCameraAdjuster Makes the camera keep a point in view, always or only while Link is in the areas it is linked to.
+note EnemyKnuckleMaster Knucklemaster, the boss of Skull Woods: a big glove that slaps from above and flies at Link with its fist. When its life is low it goes to a second round (cState_LevelUp) with new life.
+note EnemyKnuckleMaster.mStateValue In cState_FAppear and cState_Appear the height of the ground, in cState_KnuckleAttack the speed forward.
+note EnemyKnuckleMaster.mShadowJoints The model's joint for each joint of the shadow's model.
+note EnemySandBossChild The small snake that Zaganaga throws: it lands, then crawls to where Link was.
+note 00357F68 Sends it to somewhere near the middle of its area.
+note PlayerStateIceRod The player holds the ice rod up, with the ice waiting above, and swings it when the button is let go.
+note 0051131C Returns the id of the new actor.
+note PlayerStateShield The player holds the shield up and can only turn to eight directions at its start.
+note GameCoinThread Reads and spends the Play Coins of the console, which takes too long for the main thread.
+note nn::pl::GameCoinData What the file of the Play Coins holds: at most 300 coins, 10 new ones a day, one for each 100 steps.
+note nn::fs::FileStream A file that can be read and written; it has the tables of an input and an output stream.
+note 003CDDC8 The result 0x11464 says that the file had to be made anew.
+note 003CDC80 The result 0xC8A11465 says that there are not enough coins; 0x11464 that the file had to be made anew.
+note 003CDF3C Returns whether the file was missing or broken and had to be made anew.
+note 003CE0B4 Goes through the days since the last time and turns the steps of each into coins.
+note 003CE480 Returns whether the file had to be made anew.
+note 003CDD84 The steps of each hour from the time on, which counts milliseconds.
+note CounterWidget A counter that comes in when its number changes and goes out again after a while.
+note 0034BB9C Returns whether the number is reached.
+note NumberWidget.mDigitModes How a digit runs while counting: 0 rolls to the next one, 1 turns evenly, 2 jumps.
+note NumberWidget.mSoundIds For counting up: slow, quick and the end; then the same for counting down.
+note SRCResult The reward after a battle with a shadow Link, which is counted over to the player's rupees.
+note SRCResult.mIsClosing Goes away by itself once everything is counted.
+note AreaDropKinStaTree A tree with Maiamais: a knock against it brings out all of them in its area.
+note CameraShakeParam.mIsVertical Whether it shakes up and down (as a cosine) or sideways.
+note 00351BF8 A shake in the same direction goes on when it is more important.
+note 00352128 Fades the effect that the handle holds, if it is still there.
+note 00352198 Plays events that belong neither to an animation nor to a state.
+note EnemyKnuckleMaster.mFreeSlapPoint The first free place of the buffer; each free one holds the address of the next.
+field ObjMoriblinShield 430 ActorModel* mModel
+field ObjMoriblinShield 434 s32 mHookShotId
+field ObjMoriblinShield 438 sead::Matrix34f mBaseMatrix
+field ObjMoriblinShield 468 s32 mTumbleX
+field ObjMoriblinShield 46C s32 mTumbleZ
+field ObjMoriblinShield 470 s32 mTumbleSpeedX
+field ObjMoriblinShield 474 s32 mTumbleSpeedY
+field ObjMoriblinShield 478 s32 mTumbleSpeedZ
+field ObjSalamanderFireDelegate 4 ObjSalamanderFire* mOwner
+field ObjSalamanderFireDelegate 8 s32 mFunction[2]
+field ObjSalamanderFire 430 Collider* mCollider
+field ObjSalamanderFire 434 CollisionShape* mHitShape
+field ObjSalamanderFire 438 CollisionShape* mAttackShape
+field ObjSalamanderFire 43C HitInfo* mHit
+field ObjSalamanderFire 440 ObjSalamanderFireDelegate mHitDelegate
+field ObjSalamanderFire 450 Timer mLifeTimer
+field ObjStopGoroNeedleDelegate 4 ObjStopGoroNeedle* mOwner
+field ObjStopGoroNeedleDelegate 8 s32 mFunction[2]
+field ObjStopGoroNeedle 40C ActorModel* mModel
+field ObjStopGoroNeedle 410 Shadow* mShadow
+field ObjStopGoroNeedle 414 Collider* mCollider
+field ObjStopGoroNeedle 418 CollisionShape* mShape
+field ObjStopGoroNeedle 41C HitInfo* mHit
+field ObjStopGoroNeedle 420 CollisionShape* mBodyShape
+field ObjStopGoroNeedle 424 CollisionBody* mCollisionBody
+field ObjStopGoroNeedle 428 sead::Vector3f mShapeOffset
+field ObjStopGoroNeedle 434 f32 mRadius
+field ObjStopGoroNeedle 438 ObjStopGoroNeedleDelegate mHitDelegate
+field ObjStopGoroNeedle 448 ObjStopGoroNeedleDelegate mMoveDelegate
+field ObjStopGoroNeedle 480 sead::Vector3f mLastMovePosition
+field ObjStopGoroNeedle 48C sead::Vector3f mGroundNormal
+field ObjStopGoroNeedle 498 sead::Vector3f mWallNormal
+field ObjStopGoroNeedle 4A4 sead::Vector3f mRollDirection
+field ObjStopGoroNeedle 4B0 sead::Quatf mRotation
+field ObjStopGoroNeedle 4C4 s32 mHitCooldown
+field ObjStopGoroNeedle 4C8 f32 mLavaY
+field TagCameraAdjuster 320 s32 mAreaId
+field TagCameraAdjuster 324 bool mHasArea
+field TagCameraAdjuster 325 bool mIsLinkedToArea
+field TagCameraAdjuster 326 bool mWasPlayerInside
+field TagCameraAdjuster 327 bool mHasPlayerEntered
+field EnemyKnuckleMasterDelegate 4 EnemyKnuckleMaster* mOwner
+field EnemyKnuckleMasterDelegate 8 s32 mFunction[2]
+field EnemyKnuckleMaster 8BC ActorHeap mAnimHeap
+field EnemyKnuckleMaster 8C0 HitAttr* mDownHitAttr
+field EnemyKnuckleMaster 8C4 HitAttr* mKnuckleHitAttr
+field EnemyKnuckleMaster 9D0 f32 mStateValue
+field EnemyKnuckleMaster 9D4 f32 mFollowRate
+field EnemyKnuckleMaster 9D8 f32 mMaxFollowSpeed
+field EnemyKnuckleMaster 9DC f32 mGravity
+field EnemyKnuckleMaster 9E0 f32 mTurnRate
+field EnemyKnuckleMaster 9E4 s32 mDownStartLife
+field EnemyKnuckleMaster 9E8 u16 mStep
+field EnemyKnuckleMaster 9EA bool mIsAttacking
+field EnemyKnuckleMaster 9EB bool mWasBlocked
+field EnemyKnuckleMaster 9ED bool mHasPlayerFallen
+field EnemyKnuckleMaster 9EE bool mWasPlayerInWall
+field EnemyKnuckleMaster 9EF u8 mSlapRepeats
+field EnemyKnuckleMaster 9F0 bool mIsLeveledUp
+field EnemyKnuckleMaster 9F4 s32 mCenterJoint
+field EnemyKnuckleMaster 9F8 Timer mStateTimer
+field EnemyKnuckleMaster A04 Timer mFadeTimer
+field EnemyKnuckleMaster A10 Timer mAppearTimer
+field EnemyKnuckleMaster A1C Timer mAttackTimer
+field EnemyKnuckleMaster A28 Timer mDownTimer
+field EnemyKnuckleMaster A34 Timer mFireTimer
+field EnemyKnuckleMaster A40 Timer mBlockedTimer
+field EnemyKnuckleMaster A4C Timer mFollowStartTimer
+field EnemyKnuckleMaster A58 s32 mTargetAngle
+field EnemyKnuckleMaster A5C StateMachine<EnemyKnuckleMaster> mStateMachine
+field EnemyKnuckleMaster A80 xlink::HandleELink mStunEffect
+field EnemyKnuckleMaster A88 Shadow* mFistShadow
+field EnemyKnuckleMaster A8C sead::Vector3f mFollowPosition
+field EnemyKnuckleMaster A98 sead::Vector3f mPlayerPosition
+field EnemyKnuckleMaster AA4 sead::Vector3f mCameraTarget
+field EnemyKnuckleMaster AE0 sead::PtrArrayImpl mSlapPoints
+field EnemyKnuckleMaster B74 sead::Vector3f mContactNormal
+field EnemyKnuckleMaster B80 sead::Vector3f mFocusPosition
+field EnemyKnuckleMaster B8C f32 mFocusRate
+field EnemyKnuckleMaster B90 EnemyKnuckleMasterDelegate mCollideDelegate
+field EnemyKnuckleMaster BA0 ActorModel* mShadowModel
+field EnemyKnuckleMaster BA4 s32 mShadowJointNum
+field EnemyKnuckleMaster BA8 s16* mShadowJoints
+field EnemySandBossChildDelegate 4 EnemySandBossChild* mOwner
+field EnemySandBossChildDelegate 8 s32 mFunction[2]
+field EnemySandBossChild 8F0 EnemySandBossChildDelegate mCollideDelegate
+field EnemySandBossChild 900 f32 mJumpAcceleration
+field EnemySandBossChild 904 f32 mJumpSpeed
+field EnemySandBossChild 914 Timer mBounceTimer
+field EnemySandBossChild 920 Timer mStateTimer
+field EnemySandBossChild 930 f32 mGroundHeight
+field EnemySandBossChild 934 s32 mMovePitch
+field EnemySandBossChild 938 sead::Vector3f mTargetPosition
+field EnemySandBossChild 944 sead::BoundBox3f mArea
+field EnemySandBossChild 95C sead::Vector3f mAreaCenter
+field EnemySandBossChild 968 bool mHasBounced
+field EnemySandBossChild 969 bool mHasReachedTarget
+field PlayerObject 628 s32 mIceRodId
+field nn::pl::GameCoinData 0 s32 mMagic
+field nn::pl::GameCoinData 4 u16 mCoinNum
+field nn::pl::GameCoinData 6 u16 mTodayCoinNum
+field nn::pl::GameCoinData 8 s32 mTotalStepNum
+field nn::pl::GameCoinData C s32 mTodayStepNum
+field nn::pl::GameCoinData 10 s16 mYear
+field nn::pl::GameCoinData 12 s8 mMonth
+field nn::pl::GameCoinData 13 s8 mDay
+field nn::fs::FileStream 8 nn::fs::FileBase mFileBase
+field nn::fs::ExtSaveDataPath 0 u8 mMediaType
+field nn::fs::ExtSaveDataPath 4 s32 mIdLow
+field nn::fs::ExtSaveDataPath 8 s32 mIdHigh
+field SharedMessageSlot 4 SharedWindowTable* mTable
+field SharedMessageSlot 10 s16 mIndex
+field SharedMessageSlot 12 s16 mNumbers[4]
+field SharedMessageSlot 1C MessageInfo mString
+field NumberWidget 34 s32 mShownDigitNum
+field NumberWidget 38 f32* mShownDigits
+field NumberWidget 3C s32 mDigitModeNum
+field NumberWidget 40 u8* mDigitModes
+field NumberWidget 44 s32 mTargetNumber
+field NumberWidget 48 f32 mShownNumber
+field NumberWidget 4C s32 mFramesLeft
+field NumberWidget 50 s32 mSoundIdNum
+field NumberWidget 54 s32* mSoundIds
+field NumberWidget 58 bool mPlaysSounds
+field SRCResult 98 NumberWidget* mRewardCounter
+field SRCResult 9C NumberWidget* mRupeeCounter
+field SRCResult A0 MessageWriter* mPlusRupeeWriter
+field SRCResult A4 nw::lyt::Pane* mPlusRupeePane
+field SRCResult A8 MessageInfo* mPlusRupeeMessage
+field SRCResult AC LayoutAnim mLevelAnim
+field SRCResult B8 LayoutAnim mFinishedAnim
+field SRCResult C4 LayoutAnim mClothesAnim
+field SRCResult D0 s32 mRupeeNum
+field SRCResult D4 s32 mReward
+field SRCResult D8 bool mIsClosing
+field CameraShakeParam 0 u16 mDuration
+field CameraShakeParam 2 u16 mDelay
+field CameraShakeParam 4 f32 mAmplitude
+field CameraShakeParam 8 f32 mFrequency
+field CameraShakeParam C u8 mPriority
+field CameraShakeParam D bool mIsVertical
+field CameraShakeWave C u8 mPriority
+field xlink::CreateArgELink 0 const char* mName
+field xlink::CreateArgELink 4 void* mHost
+field xlink::CreateArgELink 8 sead::Matrix34f* mMatrix
+field xlink::CreateArgELink C sead::Vector3f* mPosition
+field xlink::CreateArgELink 10 sead::Vector3f* mScale
+field xlink::CreateArgELink 14 s32 mActionSlotNum
+field xlink::CreateArgSLink 0 const char* mName
+field xlink::CreateArgSLink 4 void* mHost
+field xlink::CreateArgSLink 8 sead::Matrix34f* mMatrix
+field xlink::CreateArgSLink C sead::Vector3f* mPosition
+field xlink::CreateArgSLink 10 s32 mActionSlotNum
+field xlink::CreateArgSLink 14 bool mIsPlayedByHost
+field EventPlayerArg 14 s32 mActionSlotNum
+field EventPlayerArg 18 s32 mVariation
+field EventPlayerArg 1C s32 mMaterial
+field xlink::ResourceBuffer C xlink::SystemELink* mSystem
+field xlink::ResUserHeaderSLink 8 s32 mNameOffset
+field EnemyKnuckleMaster AEC void* mFreeSlapPoint
+field EnemyKnuckleMaster AF0 void* mSlapPointWork
+field EnemyKnuckleMaster AF4 sead::Vector3f mSlapPointBuffer[8]
+field EnemyKnuckleMaster B54 void* mSlapPointPtrs[8]
+field ObjIceRod 478 s32 mIcicleIds[4]
+field SharedMessageSlot C MessageWindow* mWindow
+field EffectMgr 3C sead::ListImpl mEventPlayers
+slot ObjSalamanderFireDelegate 00 bool invoke(ContactInfo* contact)
+slot ObjStopGoroNeedleDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyKnuckleMasterDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemySandBossChildDelegate 00 bool invoke(ContactInfo* contact)
+slot CounterWidget 48 void forgetNumber()
+slot SharedMessageSlot 08 MessageWindow* create(s16 index)
+func 0033DF60 ObjMoriblinShield::ObjMoriblinShield(ActorParam* param)
+func 0033E710 ObjSalamanderFire::ObjSalamanderFire(ActorParam* param)
+func 0033E54C bool ObjSalamanderFire::onHit(ContactInfo* contact)
+func 0033FA2C ObjStopGoroNeedle::ObjStopGoroNeedle(ActorParam* param)
+func 0033EBEC void ObjStopGoroNeedle::updateRotation()
+func 0033EE60 bool ObjStopGoroNeedle::onMoveContact(ContactInfo* contact)
+func 0033F118 bool ObjStopGoroNeedle::onHit(ContactInfo* contact)
+func 0033F55C void ObjStopGoroNeedle::move()
+func 00356E8C EnemyKnuckleMaster::EnemyKnuckleMaster(ActorParam* param)
+func 00353FB8 void EnemyKnuckleMaster::enterHide()
+func 00356D80 void EnemyKnuckleMaster::executeHide()
+func 00354FD4 void EnemyKnuckleMaster::enterFAppear()
+func 00353254 void EnemyKnuckleMaster::executeFAppear()
+func 00354F64 void EnemyKnuckleMaster::exitFAppear(s32 next)
+func 003545FC void EnemyKnuckleMaster::enterAppear()
+func 00352B0C void EnemyKnuckleMaster::executeAppear()
+func 003545C4 void EnemyKnuckleMaster::exitAppear(s32 next)
+func 00354068 void EnemyKnuckleMaster::enterWait()
+func 00356DE0 void EnemyKnuckleMaster::executeWait()
+func 00355308 void EnemyKnuckleMaster::enterReaction()
+func 003540D8 void EnemyKnuckleMaster::executeReaction()
+func 00355334 void EnemyKnuckleMaster::enterDisappear()
+func 003543B0 void EnemyKnuckleMaster::executeDisappear()
+func 0035591C void EnemyKnuckleMaster::enterSlapAttack()
+func 00354998 void EnemyKnuckleMaster::executeSlapAttack()
+func 00355898 void EnemyKnuckleMaster::exitSlapAttack(s32 next)
+func 0035610C void EnemyKnuckleMaster::enterKnuckleAttack()
+func 003553C8 void EnemyKnuckleMaster::executeKnuckleAttack()
+func 003560B0 void EnemyKnuckleMaster::exitKnuckleAttack(s32 next)
+func 00353DC4 void EnemyKnuckleMaster::enterDown()
+func 00356ABC void EnemyKnuckleMaster::executeDown()
+func 00353C7C void EnemyKnuckleMaster::exitDown(s32 next)
+func 00353714 void EnemyKnuckleMaster::enterDie()
+func 003569E8 void EnemyKnuckleMaster::executeDie()
+func 0035522C void EnemyKnuckleMaster::enterLevelUp()
+func 00353848 void EnemyKnuckleMaster::executeLevelUp()
+func 0035394C void EnemyKnuckleMaster::follow(sead::Vector3f* target, bool movesSideways, f32 height)
+func 00355D0C void EnemyKnuckleMaster::keepDistance(sead::Vector3f* target, f32 height, f32 distance)
+func 003541E4 void EnemyKnuckleMaster::getTargetPosition(sead::Vector3f* out)
+func 00354280 void EnemyKnuckleMaster::keepInArea(sead::Vector3f* position)
+func 00355C50 void EnemyKnuckleMaster::updateShadow()
+func 00356560 void EnemyKnuckleMaster::startDie()
+func 00356578 bool EnemyKnuckleMaster::onCollide(ContactInfo* contact)
+func 00491F5C void multiplyMatrix(sead::Matrix34f* out, const sead::Matrix33f* a, const sead::Matrix34f* b)
+func 00358760 EnemySandBossChild::EnemySandBossChild(ActorParam* param)
+func 00357D0C bool EnemySandBossChild::onHit(ContactInfo* contact)
+func 003582B0 bool EnemySandBossChild::onCollide(ContactInfo* contact)
+func 00357F68 void EnemySandBossChild::turnBack(sead::Vector3f* velocity)
+func 00347F08 PlayerStateIceRod::PlayerStateIceRod(PlayerStateArg* arg)
+func 0051131C static s32 ObjIceRod::create(sead::Vector3f* position, s32 angle, bool isLevel3)
+func 0054CBB4 bool PlayerInput::isIceRodReleased()
+func 0034B1C0 PlayerStateShield::PlayerStateShield(PlayerStateArg* arg)
+func 003CDEA4 void nn::pl::initializeGameCoin()
+func 003CDDA0 void nn::pl::finalizeGameCoin()
+func 003CDDC8 s32 nn::pl::getGameCoinNum(u16* outCoinNum)
+func 003CDC80 s32 nn::pl::useGameCoins(u16* outCoinNum, s32 num)
+func 003CDED0 void nn::pl::mountGameCoinArchive()
+func 003CDF08 void nn::pl::unmountGameCoinArchive()
+func 003CDF3C bool nn::pl::openGameCoinFile(nn::fs::FileStream* file)
+func 003CE0B4 void nn::pl::updateGameCoins(nn::pl::GameCoinData* data)
+func 003CE6EC void nn::pl::createGameCoinFile()
+func 003CDE88 s32 nn::pl::getTotalStepCount()
+func 003CDD84 void nn::pl::getStepHistory(u16* outSteps, s32 hourNum, s32 timeLow, s32 timeHigh)
+func 003DB654 s32 nn::ptm::getStepHistory(u16* outSteps, s32 hourNum, s32 timeLow, s32 timeHigh)
+func 003DB6A0 s32 nn::ptm::getTotalStepCount(s32* outStepNum)
+func 003D302C void nn::err::throwFatalErrorAndBreak(s32 result, s32 address)
+func 003C7E50 s32 nn::fs::mountSharedExtSaveData(const char* archiveName, s32 id)
+func 003C9544 s32 nn::fs::openSharedExtSaveData(void** outArchive, void* path)
+func 003C7DD4 void nn::fs::ExtSaveDataPath::set(u8 mediaType, s32 idLow, s32 idHigh)
+func 0034B980 void NumberWidget::createBuffers()
+func 0034BB9C bool NumberWidget::updateCount()
+func 0034C0E4 void NumberWidget::startCount(s32 from, s32 to, s32 frames)
+func 0034C47C void NumberWidget::setMaxColor(bool isMax)
+func 00533060 void LayoutWidget::holdSE(s32 soundId, SoundHandle* handle)
+func 00533090 void LayoutWidget::playSE(s32 soundId, SoundHandle* handle)
+func 0044399C void SRCResult::show(s32 reward, bool isClosing)
+func 00512F80 void ObjKinSta::breakOut()
+func 00351BF8 void CameraShake::start(s32 kind)
+func 00351BF0 void MainCamera::shake(s32 kind)
+func 00394E58 void CameraShakeWave::start(CameraShakeParam* param)
+func 00394FA0 CameraShakeWave::CameraShakeWave()
+func 004A6848 xlink::CreateArgSLink::CreateArgSLink(const char* name, void* host)
+func 00581850 xlink::ResUserHeaderSLink* xlink::ResourceBuffer::searchSoundUser(const char* name)
+func 005810A4 xlink::ResUserHeaderELink* xlink::ResourceBuffer::searchUser(const char* name)
+func 004A6C10 void xlink::UserResourceSLink::setHeader(xlink::ResUserHeaderSLink* header)
+func 004A21EC void xlink::UserResourceELink::setHeader(xlink::ResUserHeaderELink* header)
+func 004A2754 void xlink::UserResourceNodeELink::setUp(xlink::ResourceBuffer* resources)
+func 004A3968 xlink::UserInstanceELink* xlink::SystemELink::createUser(xlink::CreateArgELink* arg, sead::Heap* heap)
+func 004A72F4 xlink::UserInstanceSLink* xlink::SystemSLink::createUser(xlink::CreateArgSLink* arg, sead::Heap* heap)
+func 004A210C xlink::UserInstanceELink::UserInstanceELink(xlink::CreateArgELink* arg, xlink::SystemELink* system, xlink::UserResourceNodeELink* resource, sead::Heap* heap)
+func 004A6868 xlink::UserInstanceSLink::UserInstanceSLink(xlink::CreateArgSLink* arg, xlink::SystemSLink* system, xlink::UserResourceNodeSLink* resource, sead::Heap* heap)
+func 004A1BFC void xlink::UserInstanceELink::setUp(sead::Heap* heap)
+func 004A6528 void xlink::UserInstanceSLink::setUp(sead::Heap* heap)
+func 004A6694 static void xlink::UserInstanceSLink::searchAndEmit(xlink::HandleSLink* out, xlink::UserInstanceSLink* user, const char* name)
+func 004A66FC void xlink::UserInstanceSLink::setActionFrame(s32 frame, s32 slot)
+func 00354FB8 EnemyParts* EnemyKnuckleMaster::enableAttacks()
+func 00510388 bool ObjIceRod::dropIcicles()
+func 00510288 bool ObjIceRod::cancel()
+func 003C7AB0 nn::fs::FileStream::~FileStream()
+func 004A20EC void setUpEventPlayerArg(EventPlayerArg* arg, const char* name, EventPlayerHost* host)
+func 003D25C0 void nn::dbg::breakAsPanic()
+template 00666318 StateMachine<EnemyKnuckleMaster>::change(EnemyKnuckleMasterState state)
+var 0070F838 s32 sMoriblinShieldDropAngle
+var 0070F83C s32 sMoriblinShieldHookDropAngle
+var 007408D0 sead::Vector3f sEnemyKnuckleMasterAreaOffset
+var 00746AC0 EnemyParam sEnemySandBossChildParam
+var 007408DC EnemyParam sEnemyKnuckleMasterParam
+var 0070AF9C s32 sEnemySandBossChildTurnSpeed
+var 00714A3D bool sIsGameCoinInitialized
+var 00716134 const char* sGameCoinArchiveName
+var 00716138 const char16* sGameCoinFilePath
+var 00694624 CameraShakeParam sCameraShakeParams[9]
+var 007A9168 sead::Quatf sIdentityQuat
+var 00713E70 sead::SafeString sSRCResultTName
+var 00713E78 sead::SafeString sSRCResultTRewardPartName
+var 00713E80 sead::SafeString sSRCResultTRupeePartName
+var 00793F50 sead::Vector3f sObjStopGoroNeedleNoPush[2]
+local 0033DCD8 rotation=b58 tumble=b34 velocityY=0,0.4.s0 tumbleX=c,0.7.r1 tumbleZ=c,0.15.r3
+local 0033DF60 modelArg=b70 modelName=b94 nameLength=2b,0.9.r7
+local 0033E710 hitShape=15,0.24.r5 attackShape=15,0.42.r0 lifeTime=10e,0.25.r0
+local 0033EBEC turn=b50 axis=b40 movement=b34 rotation=b28 angle=38,0.0.s5 length=22,0.18.s3 inverseLength=38,0.4.s0
+local 0033ED1C lavaEffect=b28 effectPosition=b1c
+local 0033EE60 sound=b88 result=2d,0.4.r7 volume=58,0.4.s0 wallVolume=2d,0.9.s16
+local 0033F118 velocity=b28 result=77,1.0.r0
+local 0033F55C push=b102c contactPush=b2c minPush=b20 maxPush=b14 velocityY=0,0.13.s0
+local 0033F830 progress=9,0.5.s1 scale=16,1.0.s0
+local 0033F908 rollVelocity=b20 speedSquared=c,0.3.s2 maxStep=c,0.1.s16 nextState=22,1.0.r1
+local 0033FA2C radius=75,0.32.s0 centerY=75,0.37.s0
+local 00340704 sweepOffset=b38 sweepStart=b2c oldPoint=29,0.2.r2
+local 003459C8 isLoaded=0,0.7.r3 loadArg=ba8 path=b1b4 pathBuffer=b1a8 anim=5a,0.37.r6 animId=13,0.2.r8 length=1b,0.30.r6 pathTop=1b,0.26.r10 folderName=1b,0.29.r0 bufferSize=55,0.1.r0
+local 00347B98 angle=15,0.10.r1
+local 00347D08 hasIceRod=0,0.4.r0 isFalling=21,0.1.r0 isReleased=2b,0.8.r0 hasFallen=11,0.1.r0 isNearEnd=5f,1.0.r5 isUpperAnimDone=62,0.2.r0 endFrame=54,0.4.s17 frame=54,0.6.s0
+local 0051131C param=b310 direction=b4c tilt=b40 paramFlags=1b,0.5.r0 iceRod=1b,0.24.r0
+local 0034AFD4 nextState=69,0.0.r1
+local 003C7E50 path=b18 archive=bc result=0,0.8.r0 registerResult=d,0.4.r0 archiveObject=15,0.0.r0
+local 003C9544 archiveHandle=b28 session=b20 closeSession=b30 result=0,0.11.r0 archive=10,0.4.r0 allocResult=1c,1.0.r4 handleLow=10,0.1.r6 handleHigh=10,0.1.r7
+local 003CDC80 stream=b44 data=b24 isNew=0,0.21.r5
+local 003CDDC8 stream=b40 data=b24 isNew=0,0.20.r4
+local 003CDD84 result=0,0.0.r0
+local 003CDE88 stepNum=b8
+local 003CDED0 result=0,0.3.r0
+local 003CDF08 result=0,0.2.r0
+local 003CDF3C isNew=0,0.0.r6 result=7,0.7.r0 module=14,0.1.r1 deleteResult=40,0.3.r0
+local 003CE0B4 now=b90 todayTime=b10a0 lastTime=b88 today=b6c todayLow=0,0.21.r7 todayHigh=0,0.21.r8 dayLow=0,0.31.r5 dayHigh=0,0.31.r6 lastDayLow=0,0.32.k-120 lastDayHigh=0,0.33.k-124 stepCount=0,0.28.k-148 daySteps=67,0.3.r14 countedSteps=67,0.9.r0 newSteps=7a,1.0.r0 restSteps=7c,0.4.r3 newCoinNum=7c,0.6.r2
+local 003CE480 readSize=b20 isNew=0,0.4.r8 result=0,0.11.r0 magic=1d,0.1.F0 deleteResult=29,0.4.r0 secondResult=3c,0.10.r0
+local 003CE5EC writtenSize=b1c seekResult=0,0.6.r0 writeResult=1c,0.8.r0
+local 003CE6EC stream=b98 today=b78 todayTime=b38 data=b30 result=0,0.6.r0 todayLow=b,0.24.r2 todayHigh=b,0.24.r3
+local 003DB654 result=0,0.14.r0
+local 003DB6A0 result=0,0.7.r0
+local 0034B458 linkIndex=d,0.0.r0 area=13,0.6.r0
+local 0034B74C wasShown=5,0.1.r12
+local 0034B980 digits=d,0.1.r0 modes=17,0.1.r0 soundIds=1c,0.4.r0
+local 0034C200 soundName=b58 length=0,0.19.r5 upQuickId=22,0.35.r1 upEndId=4a,0.12.r1 downId=5b,0.12.r1 downQuickId=6d,0.10.r1 downEndId=7c,0.12.r1
+local 0034C47C end=7,0.0.r1
+local 0034C4C0 materialNum=0,0.1.F0 material=6,1.1.r0 textureY=3,0.0.s2
+local 0034C57C shownNumber=5,0.1.r4 materialNum=c,0.3.F0 digit=c,0.9.r3 textureY=c,0.4.s0 material=17,1.1.r2 end=39,0.0.r1
+local 0034C698 limit=0,0.7.r1 pairNum=11,0.0.r0
+local 0034BA3C paneName=b4c layout=9,0.0.r10 typeInfo=2a,0.3.r0 pane=17,0.19.r6 material=38,0.3.r0
+local 0034BB9C isDone=64,0.3.r0 isUp=f,1.0.r8 step=1a,1.0.s2 distance=11,0.0.s1 neededStep=16,0.1.s6 nextNumber=6,0.6.s4 number=125,0.0.s1 rest=3d,0.3.s3 whole=69,0.2.r0 nextWhole=89,0.3.r1 digit=89,0.6.r0 mode=89,0.7.r3 nextDigit=d9,0.1.s10 material=ab,1.1.r3 shownDigit=99,0.4.r0 fraction=a6,0.3.s7 textureY=b8,0.0.s7 soundIndex=12f,0.2.r0
+local 0034C0E4 rest=0,0.9.r5 digit=15,0.9.s0 shownDigit=15,0.0.r10 distance=23,0.6.s1 speed=2d,0.2.s0
+local 00443854 rank=0,0.9.r0
+local 0044390C isRewardDone=0,0.3.r5
+local 0044399C addedRupees=b,0.4.r0
+local 0034C7C8 jointMatrix=b70 eyelidRotation=b40 matrixIndex=0,0.2.r5 eyeMatrix=15,0.2.r1 rootMatrix=8,0.2.r1
+local 0034CAF0 minPosition=b40 maxPosition=b34 areaSize=b28 idFilter=b18 found=2a,0.4.r0 kinSta=32,0.0.r0 kinStaX=35,0.1.s0 kinStaZ=3f,0.0.s0
+local 0034CC44 broomMatrix=b38
+local 00351BF8 waveIndex=14,0.9.r0 waveFlag=a,0.0.r6 param=0,0.3.r5 wave=14,0.2.r7
+local 00352128 newEffect=b18
+local 00352210 effects=0,0.3.r0 sounds=e,0.0.r0
+local 0035227C effects=0,0.0.r2 sounds=3,0.1.r0
+local 003522A8 sound=b98 soundName=b84 nameBuffer=b78 fullName=74,0.3.r0
+local 003525AC effectArg=b60 soundArg=b40 soundHeader=15,0.13.r0 sounds=2c,0.0.r0 effectHeader=39,0.4.r0 effects=48,0.3.r0 oldList=48,0.24.r8 playerList=48,0.26.r7 animator=8c,0.0.r0 playingAnimator=ab,0.0.r0
+local 00352B0C toTarget=b78 targetPosition=b6c shadowPosition=b58 sine=b7c cosine=b60 progress=c,1.0.s16 isStateDone=1c,1.0.r6 height=43,0.4.s19 heightRate=4c,0.0.s18 heightDistance=4c,0.20.s19 isDone=66,1.0.r7 targetAngle=6c,0.1.r0 distanceRate=86,0.1.s0 minSpeed=9c,0.0.s17 maxShadowY=c5,0.12.s0 shadowMatrix=d4,0.4.r5
+local 0034B918 number=f,0.2.r5 writerNumber=f,0.4.r12
+local 00352F0C shadowPosition=b10a8 focus=ba8 rotation=b9c offset=b78 toJoint=b6c up=b60 quat=b50 isShown=0,0.3.r5 minY=46,0.35.s0 joint=87,0.1.r0 jointMatrix=87,0.3.r5 isRotated=87,0.17.r0 shadowMatrix=ab,0.3.r0 row=ab,0.0.r7 heightScale=46,0.27.s16 shadowY=6b,0.1.s19
+local 00353254 target=b58 toTarget=b4c shadowPosition=b40 sine=b1060 cosine=b5c soundName=b60 progress=19,1.0.s17 isStateDone=28,1.0.r7 isEntryDone=2a,0.4.r9 height=53,0.3.s0 heightBits=5b,0.1.r8 isOnFloor=5e,0.1.r0 isDone=81,0.16.r0 heightDistance=81,0.17.s0 maxShadowY=104,0.12.s0 shadowMatrix=113,0.4.r5
+local 00353848 isDone=0,0.5.r5 frame=d,0.1.s0
+local 0035394C shadowPosition=b5c sine=b50 cosine=b4c toTarget=b48 heightAbove=0,0.11.s1 heightRate=13,0.0.s19 lift=13,0.14.s0 maxLift=13,0.16.s2 velocityY=2b,0.4.s0 distanceRate=3e,0.12.s20 nearRate=53,0.7.s17 maxShadowY=91,0.10.s0 shadowMatrix=9e,0.4.r5
+local 00354280 offset=b28 center=b1c distance=1e,0.4.s4 scale=26,0.0.s0
+local 003543B0 sine=b30 cosine=b2c shadowPosition=b28 velocityY=0,0.6.s0 height=e,0.5.s0 alpha=e,0.14.s16 heightRate=1e,0.2.s17 shadowMatrix=22,0.11.r5
+local 00355C50 sine=b20 cosine=b1c shadowPosition=b18 shadowMatrix=e,0.11.r4
+local 00355D0C flatDistance=0,0.16.s17 maxLift=0,0.22.s2 lift=0,0.25.s0 velocityY=24,0.4.s0 excess=3c,0.2.s1 speed=4a,0.5.s17 targetAngle=3c,0.5.r1 length=4a,0.24.s3 maxShadowY=a8,0.10.s0 shadowMatrix=b5,0.4.r5
+local 0035610C waitFrames=16,0.11.r0 lifeRate=16,0.3.s0
+local 003562BC isDamage=a,1.0.r12 isBlocked=84,1.0.r5
+local 00356578 toFloor=b30 floor=29,0.1.r6 found=22,0.3.r0
+local 00356760 nextPulseKind=10,0.1.r0 lifeRate=a,0.1.s0 velocityY=64,1.0.s0
+local 003569E8 oldTime=6,0.3.F0 framesLeft=b,0.0.r2 isDone=1e,0.3.r5 isShown=27,1.0.r1 nextFlags=27,1.1.r0
+local 00356ABC takenDamage=21,0.3.r7 anim=21,0.7.r6
+local 00356DE0 target=b18 nextState=21,1.0.r1
+local 00356E8C modelArg=b88 shadowH3dModel=a1,0.37.r0 shadowActorModel=a1,0.25.r0
+local 003545FC fromCenter=b6c cosine=b60 sine=b5c offset=b50 center=b44 shadowPosition=b38 distance=73,0.3.s4 scale=7a,0.0.s0 shadowMatrix=96,0.16.r5
+local 00354998 playerMove=b105c areaCenter=b1050 target=b68 center=b54 fromCenter=b44 toTarget=b38 isPlayerInWall=c,1.0.r7 isPlayerFalling=14,0.1.k-92 height=3d,0.3.s0 heightBits=44,0.1.r9 isOnFloor=47,0.6.r0 hasNextSlap=8c,0.8.r9 nextState=121,1.0.r1 waitFrames=e1,0.19.r0 lifeRate=e1,0.12.s0 usedPoint=b5,0.2.r3 droppedPoint=a4,0.3.r1
+local 00354FD4 sine=b38 cosine=b34 offset=b30 shadowMatrix=0,0.73.r6
+local 003553C8 direction=b68 toTarget=b5c attackDirection=b50 target=b44 turnScale=cf,0.17.s17 framesLeft=6d,0.4.r0 turnRate=86,0.1.s0 acceleration=bd,0.4.s1 wallFacing=cf,0.21.s17 isAgainstWall=cf,0.24.r0 isBlocked=120,0.1.r0 isDone=22,0.10.r0
+local 00355898 i=a,0.4.r1 point=10,0.3.r2
+local 0035591C slapPoint=b78 fromCenter=b6c step=b60 center=b54 waitFrames=14,0.14.r0 lifeRate=14,0.6.s0 slapNum=b7,0.5.r7 stepLength=63,0.13.s17 distance=49,0.3.s20 point=33,0.3.r1
+local 00357D3C velocity=b18
+local 00357DA8 movement=b18 height=21,0.10.s0
+local 00357F68 toPoint=b30 minX=0,0.18.s17 minZ=0,0.31.s17
+local 00358064 scaledOffset=b1028 offset=b40 fromPlayer=b34 velocity=b28
+local 003581B4 isNear=0,0.1.r0
+local 003581DC param=b318 direction=b54 tilt=b48 offset=b24
+local 003582B0 wallNormal=b38 reflection=b2c doubleReflection=b20
+local 003584FC steering=b1028 toTarget=b28 isTurning=31,0.13.F0 targetAngle=4a,0.7.r0 oldAngle=4a,0.8.r2 turn=4a,0.15.r0 speed=4a,0.30.s1 moveAngle=75,0.2.r0
+local 00358760 centerPoint=1f8,1.0.r1

@@ -1,0 +1,757 @@
+class C_006F3C20 GiriGiriResultTextSearcher
+class C_006F3D5C Epilogue
+class C_006F3E24 MainSystemItemTutorial
+class C_006F3EEC MessageWindowBoard
+class C_006F1C24 MessageWindowRBoard
+class C_006F230C MessageWindowStone
+class C_006F400C TitleB
+class C_006F4070 TitleT
+class C_006F41F4 RentalShopTutorialTextSearcher
+class C_006F426C StoryDemo
+class C_006F4328 TitleLogo
+class C_006F438C SelectWarpPointArrow
+class C_0072758C sead::ArchiveRes
+class C_006F6718 sead::SharcArchiveRes
+class S_00493408 sead::SharcArchiveHeader
+class S_C_006F6718_2C sead::SharcFatHeader
+class S_C_006F6718_38 sead::SharcFatEntry
+class C_006F6E2C sead::ControllerWrapperBase
+class C_006F6980 sead::ControllerWrapper
+class C_006F6E50 sead::ControllerAccelerometerAddon
+class C_006F53F0 sead::RomFileDevice
+class C_006F4EB8 sead::MainThread
+class C_006F5798 sead::DelegateThread
+class C_006F5080 sead::ResourceMgrDisposer
+class C_006F50F8 sead::GlobalRandomDisposer
+class C_006F55B8 sead::FileDeviceMgrDisposer
+class C_006F6A00 sead::PrimitiveRendererDisposer
+class S_004933C4 sead::ArchiveFileInfo
+class S_0049CEC8 sead::HeapArray
+class S_C_006F7610_8C sead::TaskCreateContextList
+class S_0048FAB0 sead::ThreadDelegate
+class C_006F6A34 sead::MethodTreeMgrCtrStereo
+class C_006F5814 sead::TaskCtr
+class C_006F793C sead::TaskCtrStereo
+class C_006F6E6C GameResourceFactory
+class S_0048A4E4 sead::StringIterator
+class C_006F4FAC sead::TextWriter
+class S_0048A6CC_10 sead::FontBase
+class C_00727714 sead::Texture
+class C_006F4FBC sead::TextureCtr
+class C_006F5134 sead::DirectTextureCtr
+class C_006F4FE8 sead::GraphicsCtr
+class C_006F67D4 FlowPlayerBase
+class C_006F68D8 sead::ArchiveFileDevice
+class C_006F5230 sead::AudioFxBuffer
+class C_006F52C8 sead::AudioStopper
+class C_006F6778 sead::AudioStopperCtr
+class C_0072761C sead::TaskParameter
+class C_00727604 sead::ControllerMgrParameter
+parent C_006F3C20 LayoutTextSearcher
+parent C_006F41F4 LayoutTextSearcher
+same S_004981A4 sead::Controller
+same S_004983C0 sead::Controller
+same S_0049816C_140 sead::Controller
+same S_0049816C sead::ControllerWrapperBase
+same S_0048F4E4 sead::Vector2f
+same S_0048FAB0_ sead::HeapArray
+same S_0049D0D8 sead::ListImpl
+same S_0049D0D8_4_8 sead::TaskBase
+same S_0049D060 sead::TaskBase
+same S_0048B7E4 sead::ResourceMgr
+same S_0048BAF4 sead::ResourceMgr
+same S_0048B994 sead::ResourceMgr
+same S_0048BAF4_ sead::Resource
+same S_0049A778_ sead::ResourceLoadArg
+same S_0049A690_ sead::ResourceLoadArg
+same S_0049A690__ sead::Decompressor
+same S_0049A778 sead::DirectResource
+same S_0049A690 sead::DirectResource
+same S_0048E4B4 sead::FileLoadArg
+same S_00490BD8 sead::MethodTreeNode
+same S_0048A6CC sead::TextWriter
+same S_0048B0A0_ sead::OrthoProjection
+same S_0048B0A0 sead::OrthoCamera
+same S_00492780 sead::Viewport
+same S_0048B204 sead::Vector2f
+same S_004942DC_ sead::FileHandle
+same S_004943FC sead::FileHandle
+same S_0049448C_ sead::FileHandle
+same S_0048CF50 sead::AudioSystem
+same S_0049E89C_18 sead::AudioStopper
+same S_00490988 MessageSet
+same S_0068B134 sead::Vector3f
+same S_0056BD08 nw::snd::internal::SoundArchiveLoader
+enum Menu/TitleLogoPhase s32 { cTitleLogoPhase_In = 0, cTitleLogoPhase_Skip = 1, cTitleLogoPhase_Flash = 2, cTitleLogoPhase_End = 3 }
+struct TutorialItem C
+struct sead::BoundBox2f 10
+struct AtanTableEntry 8
+struct sead::TaskCreateContext 9C
+size sead::ControllerWrapper 190
+size sead::ArchiveFileInfo 8
+size sead::HeapArray 18
+size sead::TaskMgrInitializeArg 18
+size sead::TaskCtr 15C
+size sead::TextWriter 50
+file C_006F3C34 Menu/GiriGiriResult
+file C_006F3C20 Menu/GiriGiriResultTextSearcher
+file F_00484438 Menu/SRCResultTimeUpCount
+file F_00484F7C Menu/EpilogueInput
+file C_006F3D5C Menu/Epilogue
+file F_0048554C Menu/DemoSkipButtonIn
+file C_006F3DC0 Menu/DemoSkipButton
+file C_006F3E24 Menu/MainSystemItemTutorial
+file C_006F3E88 Menu/ShopTutorial
+file C_006F3EEC Menu/MessageWindowBoard
+file C_006F3FA8 Menu/BottomScreen
+file C_006F400C Menu/TitleB
+file C_006F4070 Menu/TitleT
+file C_006F40D4 Menu/ItemGuideMask
+file F_004877DC Menu/TalkWindowBtnIn
+file C_006F41F4 Menu/RentalShopTutorialTextSearcher
+file F_00488C14 Menu/RentalShopTutorialItem
+file C_006F4208 Menu/RentalShopTutorial
+file C_006F426C Menu/StoryDemo
+file C_006F4328 Menu/TitleLogo
+file C_006F438C Menu/SelectWarpPointArrow
+file F_0048947C Menu/SelectWarpPointArrowStates
+file C_006F6718 Resource/SharcArchiveRes
+file F_00489A8C Library/FaderSpeed
+file C_006F6E2C Input/ControllerWrapperBase
+file C_006F6980 Input/ControllerWrapper
+file F_0048F3E0 Input/ControllerBase
+file F_0049816C Input/ControllerWrapperRegister
+file C_006F43E4 Input/Controller
+file C_006F6E50 Input/ControllerAccelerometerAddon
+file C_006F5360 Input/ControllerMgr
+file F_0048D1EC Input/ControllerMgrInstance
+file C_006F53F0 Resource/RomFileDevice
+file F_00489CE0 Resource/FileDeviceIsExistFile
+file F_0048A08C Resource/FileDeviceClose
+file F_0048A1AC Resource/FileHandleRead
+file C_006F4EA8 Resource/FileHandle
+file C_006F4EB8 System/MainThread
+file C_006F5798 System/DelegateThread
+file C_006F5080 Resource/ResourceMgrDisposer
+file C_006F50F8 Math/GlobalRandomDisposer
+file C_006F55B8 Resource/FileDeviceMgrDisposer
+file C_006F6A00 Gfx/PrimitiveRendererDisposer
+file F_00494F50 Gfx/PrimitiveRendererProjection
+file F_00495130 Gfx/PrimitiveRendererQuad
+file F_004952C0 Gfx/PrimitiveRendererCamera
+file sead::TaskMgr System/TaskMgr
+file F_0048B814 Resource/ResourceMgrFactory
+file C_006F5CE4 Resource/ResourceFactory
+file C_006F50C8 Resource/Decompressor
+file F_0048BAB8 Resource/ResourceMgrDecompressor
+file F_0048BB48 Resource/ResourceMgrLoad
+file F_0048FAF8 Resource/DirectResourceCreate
+file F_0048E4B4 Resource/FileDeviceMgrLoad
+file C_006F562C System/MethodTreeMgr
+file C_006F6A34 System/MethodTreeMgrCtrStereo
+file NullFaderTask Library/NullFaderTask
+file C_006F5814 System/TaskCtr
+file C_006F793C System/TaskCtrStereo
+file C_006F6E6C Resource/GameResourceFactory
+file C_006F4FAC Gfx/TextWriter
+file F_0048AB94 Gfx/TextWriterBegin
+file C_006F6CD0 Menu/TextMenuDrawer
+file C_006F7A94 Menu/TextMenu
+file C_006F546C Menu/TextMenuItem
+file C_006F69A4 Menu/TextMenuPage
+file C_006F4FBC Gfx/TextureCtr
+file C_006F5134 Gfx/DirectTextureCtr
+file C_006F4FE8 Gfx/GraphicsCtr
+file C_006F5CAC Gfx/GraphicsContext
+file C_006F5CBC Gfx/OrthoProjection
+file C_006F5064 Gfx/OrthoCamera
+file C_006F5108 Gfx/LookAtCamera
+file C_006F6FFC Gfx/PerspectiveProjection
+file F_00498514 Gfx/PerspectiveProjectionFovy
+file C_006F69D8 Gfx/FrustumProjection
+file C_006F67AC Gfx/DirectProjection
+file F_00493EE0 Gfx/DirectProjectionSet
+file C_006F6A20 Library/StringPrintOutput
+file F_0049940C Library/StringFormat
+file F_0048C19C Library/EmptySingleton
+file C_006F5124 Library/EmptySingletonDisposer
+file C_006F67D4 Event/FlowPlayerBase
+file F_004941D0 Library/UnusedNamedObject
+file C_006F68D8 Resource/ArchiveFileDevice
+file C_006F5230 Sound/AudioFxBuffer
+file C_006F52C8 Sound/AudioStopper
+file C_006F6778 Sound/AudioStopperCtr
+file C_006F7024 Sound/MemoryLoadedAudioArchive
+file C_006F72F8 Sound/MemoryLoadedAudioArchiveBase
+file F_00495BD0 Sound/AudioDataMgrLoad
+file F_00496074 Gfx/FreeGraphicsMemory
+file F_00499094 Gfx/BlackColor
+file F_0048AC68 Library/BitFlagUtil
+file F_0048C22C Library/PtrArrayImpl
+file F_004904CC Math/AngleTables
+file F_00490970 Message/MessageSetLoad
+file F_00491338 Math/Matrix33
+file F_004918CC Math/Matrix34
+file F_00492078 Math/Matrix34Rotation
+file C_006F6A10 Gfx/PrimitiveRendererDestructor
+note GiriGiriResult The result of Hyrule Hotfoot: the time that was left and the rupees that it is worth, counted up digit by digit.
+note GiriGiriResult.mDigitStep How a digit moves while it counts: 0 step by step, 1 with the digits below it, 2 at once.
+note GiriGiriResult::updateCount Answers true when the whole number is shown.
+note GiriGiriResultTextSearcher Gives the result's text box a buffer that is long enough for each of its messages.
+note Epilogue The last picture of the ending; after three seconds a button or a touch closes it.
+note DemoSkipButton The button on the lower screen that skips a cutscene; Start makes it come in.
+note MainSystemItemTutorial Tells on the upper screen what the item that is chosen on the lower screen is and what it does.
+note MainSystemItemTutorial.mIsChanging The change animation plays; the texts change in its third frame.
+note ShopTutorial Tells on the lower screen what the thing that was bought or found is and how it is used.
+note MessageWindowBoard The text of a signpost; its children are the one of a stone and one of another kind of board.
+note MessageWindowBoard::MessageWindowBoard 0 a wooden board, 1 a stone, 2 the RBoard.
+note TitleB The lower screen of the title.
+note TitleT The upper screen of the title: the black that it fades in from and the copyright line.
+note ItemGuideMask Darkens the item screen except for what the tutorial talks about.
+note RentalShopTutorialTextSearcher Gives the tutorial's text box a buffer that is long enough for the text of every item.
+note RentalShopTutorial Tells on the lower screen how the item that was rented is used.
+note StoryDemo The text of the story that is told at the beginning.
+note TitleLogo The game's logo on the title screen, with the Triforce that lights up when it is there.
+note SelectWarpPointArrow An arrow beside the name of the warp point: it stays lit while its buttons are held.
+note sead::SharcArchiveRes Nintendo's sead::SharcArchiveRes: an archive of the kind SARC, whose files are found by the hash of their names.
+note sead::ControllerWrapperBase Nintendo's sead::ControllerWrapperBase: a controller's state with the buttons in an order of its own.
+note sead::ControllerWrapper Nintendo's sead::ControllerWrapper: takes each of its buttons from the button of the real controller that its table names.
+note sead::Controller Nintendo's sead::Controller: a controller with its addons (like the accelerometer) and the wrappers that read it.
+note sead::ControllerAccelerometerAddon Reads the console's accelerometer for the controller that it belongs to.
+note sead::ControllerMgr Nintendo's sead::ControllerMgr: reads the devices and brings the controllers up to date in every frame.
+note sead::RomFileDevice Nintendo's sead::RomFileDevice: the files of the game's own card (romfs).
+note sead::FileHandle Nintendo's sead::FileHandle: an open file.
+note sead::MainThread Nintendo's sead::MainThread: stands for the thread that the program starts with.
+note sead::DelegateThread Nintendo's sead::DelegateThread: a thread that calls a function for each message that it gets.
+note sead::TaskMgr Nintendo's sead::TaskMgr: makes the tasks, prepares them in a thread of its own, runs them and takes them away.
+note sead::TaskBase.mTag Its place among the tasks: the lists are kept with the highest number first.
+note sead::TaskMgr::prepareTask What the prepare thread does over and over: prepares the first task that waits for it.
+note sead::TaskDelegateSlot Whoever wants to be told when the task that was asked for is there.
+note sead::ResourceFactory Nintendo's sead::ResourceFactory: makes the resources of one kind; the ending of a file's name says which factory it needs.
+note sead::Decompressor Nintendo's sead::Decompressor: unpacks files; the ending of the name says which one is needed.
+note C_006F562C Nintendo's sead::MethodTreeMgr: the trees of functions that are called in every frame, to calculate and to draw each screen.
+note sead::MethodTreeMgrCtrStereo The trees of sead::MethodTreeMgrCtr and one more for the right eye's picture; the upper screen's own is the left eye's.
+note NullFaderTask The fader for a change of tasks that shows nothing.
+note sead::TaskCtr A task that draws on both of the console's screens.
+note sead::TaskCtrStereo A task that draws the upper screen for each eye by itself.
+note sead::MethodTreeMgrCtrStereo::attachMethod Beside MethodType's numbers: 11 to 13 are the left eye's (the same as 5 to 7) and 14 to 16 the right eye's.
+note GameResourceFactory Makes the resources of GameResourceMgr that no other factory is named for.
+note sead::StringIterator Walks through a string character by character (sead::SafeString::iterator).
+note 0048A584 The prefix 0b means 2, 0x means 16 and a leading 0 means 8.
+note 0048A374 From Shift-JIS; characters above the table's end are taken to the private area.
+note sead::TextWriter Nintendo's sead::TextWriter: draws text with a font, for tools and debugging.
+note sead::TextWriter.mBeginsByItself Each text sets up and ends the font's drawing; false between beginDraw and endDraw.
+note TextMenuDrawer Draws the pages of a TextMenu: the backgrounds with sead::PrimitiveRenderer, the texts with sead::TextWriter.
+note TextMenu A menu of plain texts for debugging: pages of items, drawn by a TextMenuDrawer.
+note TextMenuItem A line of a TextMenuPage.
+note TextMenuPage A page of a TextMenu: a title and items to choose from.
+note sead::DirectTextureCtr A texture that is described by where it lies in memory, its size and its format.
+note sead::GraphicsCtr Nintendo's sead::GraphicsCtr: writes the settings for drawing into the command list.
+note sead::GraphicsContext Nintendo's sead::GraphicsContext: a set of settings for drawing that is applied at once.
+note sead::OrthoProjection Nintendo's sead::OrthoProjection: a view without perspective.
+note sead::OrthoCamera Nintendo's sead::OrthoCamera: looks straight at the middle of an orthographic projection.
+note sead::LookAtCamera Nintendo's sead::LookAtCamera: a camera at one place that looks at another.
+note sead::PerspectiveProjection Nintendo's sead::PerspectiveProjection: a view with perspective, given by the angle of its height.
+note sead::FrustumProjection Nintendo's sead::FrustumProjection: a view with perspective, given by the edges of its near plane.
+note sead::DirectProjection Nintendo's sead::DirectProjection: a view that is given as a finished matrix.
+note sead::StringPrintOutput Lets sead::PrintFormatter write into a string and counts the characters.
+note 0048C19C Makes a singleton of sead::GameFramework that has nothing left in the released game but its disposer.
+note FlowPlayerBase The interface that FlowPlayer is built on; it does nothing.
+note 004941D0 An object with an empty name of up to 128 characters; nothing uses it after it is made.
+note sead::ArchiveFileDevice Nintendo's sead::ArchiveFileDevice: the files in an archive as if they were a drive of their own.
+note sead::AudioFxBuffer The memory that a sound effect like the reverb works in.
+note sead::AudioStopper Belongs to sead::AudioSystem, which lets it do its work in every frame; only the console's own version does something.
+note sead::AudioStopperCtr Waits until the master volume has faded to nothing and then stops all sounds.
+note sead::AudioStopperCtr.mStopState 0 nothing asked for, 1 stops the sounds as soon as the volume is 0, 2 they are stopped.
+note sead::AudioStopperCtr.mFadeState 0 nothing asked for, 1 waits for the volume to be 0, 2 it is.
+note 00490628 e to the power of x, from a table with 32 steps.
+note 004906A8 The natural logarithm of x, from a table with 256 steps.
+note sead::ControllerAccelerometerAddon.mIsValid The device could be read in this frame.
+note sead::TaskCreateContext A task that was asked for and is not running yet.
+note sead::TaskCreateContext.mSlots Whoever wants to be told when the task is there.
+note C_0072761C What a task can be handed when it is made; each kind of task knows its own child of this.
+note sead::ControllerMgrParameter.mSetUpDelegate Adds the devices and controllers; without a parameter there are one sead::CtrDevice and one sead::CtrController.
+note C_006F6A10 This is sead::PrimitiveRenderer's own table; its struct has that name already.
+field GiriGiriResult C0 nw::lyt::TextBox* mTimeText
+field GiriGiriResult C4 nw::lyt::TextBox* mResultText
+field GiriGiriResult C8 NumberWidget* mRupeeNumber
+field GiriGiriResult CC f32 mShownDigits[4]
+field Epilogue 98 u16 mWaitFrames
+field DemoSkipButton 74 LayoutAnim mInOutAnim
+field DemoSkipButton 80 LayoutAnim mTouchAnim
+field DemoSkipButton B0 nw::lyt::Pane* mButtonPane
+field DemoSkipButton B4 bool mIsTouched
+field DemoMgr 2403 bool mIsSkipped
+field MainSystemItemTutorial 74 ItemIcon mItemIcon
+field MainSystemItemTutorial C4 LayoutAnim mChangeAnim
+field MainSystemItemTutorial D0 MessageWriter* mNameWriter
+field MainSystemItemTutorial D4 MessageWriter* mInstructionWriter
+field MainSystemItemTutorial D8 GameTextBox* mNameText
+field MainSystemItemTutorial DC GameTextBox* mInstructionText
+field MainSystemItemTutorial E0 s8 mShownItem
+field MainSystemItemTutorial E1 s8 mItem
+field MainSystemItemTutorial E2 bool mIsChanging
+field TutorialItem 0 sead::SafeString mLabel
+field TutorialItem 8 f32 mIconFrame
+field ShopTutorial 74 LayoutAnim mItemAnim
+field ShopTutorial 80 MessageWriter* mMessageWriter
+field ShopTutorial 84 nw::lyt::TextBox* mNameText
+field ShopTutorial 88 GameTextBox* mText
+field TitleB 74 LayoutAnim mShowAnim
+field TitleB 80 LayoutAnim mWaitAnim
+field TitleT 74 LayoutAnim mBlackOutAnim
+field TitleT 80 LayoutAnim mCopyrightInAnim
+field ItemGuideMask 74 LayoutAnim mPrevAnim
+field ItemGuideMask 81 s8 mShownMode
+field RentalShopTutorial 74 LayoutAnim mItemAnim
+field RentalShopTutorial 80 MessageWriter* mMessageWriter
+field RentalShopTutorial 84 nw::lyt::TextBox* mNameText
+field RentalShopTutorial 88 GameTextBox* mText
+field TitleLogo 74 LayoutAnim mTriForceAnim
+field TitleLogo 80 TitleLogoPhase mPhase
+field SelectWarpPointArrow 38 LayoutAnim mAnim
+field SelectWarpPointArrow 68 s32 mButtons
+field sead::SharcArchiveHeader 0 char mSignature[4]
+field sead::SharcArchiveHeader 4 u16 mHeaderSize
+field sead::SharcArchiveHeader 6 u16 mByteOrder
+field sead::SharcArchiveHeader 8 u32 mFileSize
+field sead::SharcArchiveHeader C u32 mDataBlockOffset
+field sead::SharcArchiveHeader 10 u16 mVersion
+field sead::SharcFatHeader 0 char mSignature[4]
+field sead::SharcFatHeader 4 u16 mHeaderSize
+field sead::SharcFatHeader 6 u16 mFileNum
+field sead::SharcFatHeader 8 u32 mHashKey
+field sead::SharcFatEntry 0 u32 mHash
+field sead::SharcFatEntry 4 u32 mNameOffset
+field sead::SharcFatEntry 8 u32 mDataStartOffset
+field sead::SharcFatEntry C u32 mDataEndOffset
+field sead::SharcArchiveRes 24 bool mIsEnabled
+field sead::SharcArchiveRes 28 sead::SharcArchiveHeader* mArchiveHeader
+field sead::SharcArchiveRes 2C sead::SharcFatHeader* mFatHeader
+field sead::SharcArchiveRes 30 u8* mFntBlock
+field sead::SharcArchiveRes 34 s32 mFatEntryNum
+field sead::SharcArchiveRes 38 sead::SharcFatEntry* mFatEntries
+field sead::SharcArchiveRes 3C u8* mDataBlock
+field sead::SharcArchiveRes 40 u8 mEndian
+field sead::Controller 13C sead::ListImpl mAddons
+field sead::Controller 148 s32 mAddonsOffset
+field sead::Controller 14C sead::ListImpl mWrappers
+field sead::Controller 158 s32 mWrappersOffset
+field sead::ControllerWrapperBase 10 sead::ControllerBase mBase
+field sead::ControllerWrapperBase 140 sead::Controller* mController
+field sead::ControllerWrapperBase 144 bool mIsEnabled
+field sead::ControllerWrapperBase 148 sead::ListNode mListNode
+field sead::ControllerWrapper 170 u8 mPadConfig[32]
+field sead::ControllerAccelerometerAddon 4 sead::ListNode mListNode
+field sead::ControllerAccelerometerAddon 10 sead::Controller* mController
+field sead::ControllerAccelerometerAddon 14 bool mIsValid
+field sead::ControllerAccelerometerAddon 18 sead::Vector3f mAcceleration
+field sead::ControllerAccelerometerAddon 24 s16 mRaw[3]
+field sead::ControllerMgr BC bool mIsInstance
+field sead::ControllerMgr C0 sead::ListImpl mDevices
+field sead::ControllerMgr CC s32 mDevicesOffset
+field sead::ControllerMgr D0 sead::PtrArrayImpl mControllers
+field sead::DelegateThread 8C S_0048FAB0* mDelegate
+field sead::ArchiveFileInfo 0 u32 mStartOffset
+field sead::ArchiveFileInfo 4 u32 mLength
+field sead::HeapArray 0 sead::Heap* mHeaps[4]
+field sead::HeapArray 14 s32 mPrimaryIndex
+field sead::TaskConstructArg 0 sead::HeapArray* mHeapArray
+field sead::TaskMgrInitializeArg 14 sead::Framework* mFramework
+field sead::TaskMgr 20 sead::Framework* mFramework
+field sead::TaskMgr 24 sead::DelegateThread* mPrepareThread
+field sead::TaskMgr 2C sead::ListImpl mPrepareList
+field sead::TaskMgr 38 sead::ListImpl mPrepareDoneList
+field sead::TaskMgr 44 sead::ListImpl mActiveList
+field sead::TaskMgr 68 sead::ListImpl mDestroyableList
+field sead::TaskMgr 74 sead::HeapArray mHeapArray
+field sead::TaskCreateContextList 0 sead::ListImpl mList
+field sead::TaskCreateContextList C sead::TaskCreateContext* mFreeHead
+field sead::TaskCreateContextList 10 void* mWork
+field sead::TaskCreateContextList 14 s32 mMaxNum
+field sead::TaskMgr 8C sead::TaskCreateContextList* mCreateContexts
+field sead::TaskMgr 90 s32 mMaxCreateNum
+field sead::TaskMgr 94 sead::TaskBase* mRootTask
+field sead::TaskMgr 98 sead::TaskCreateArg mRootTaskArg
+field sead::TaskMgr 118 sead::TaskMgrInitializeArg mInitializeArg
+field sead::TaskMgr 130 sead::MethodTreeNode mCalcNode
+field sead::TaskBase 61 u8 mTag
+field sead::ResourceMgr 1C sead::ListImpl mPostCreateResources
+field sead::ResourceMgr 28 sead::ListImpl mDecompressors
+field sead::Resource 4 sead::ListNode mListNode
+field sead::ResourceFactory 10 sead::ListNode mListNode
+field sead::ResourceFactory 20 sead::FixedSafeString<32> mExt
+field sead::ThreadDelegate 4 void* mObject
+field sead::MethodTreeNode 48 S_C_006F5930_48* mPauseEventDelegate
+field sead::MethodTreeMgrCtrStereo 394 sead::MethodTreeNode mRightRootDrawNode
+field sead::MethodTreeMgrCtrStereo 3E4 sead::MethodTreeNode mRightSysDrawNode
+field sead::MethodTreeMgrCtrStereo 434 sead::MethodTreeNode mRightAppDrawNode
+field sead::MethodTreeMgrCtrStereo 484 sead::MethodTreeNode mRightAppDrawFinalNode
+field sead::TaskCtr 6C sead::MethodTreeNode mCalcNode
+field sead::TaskCtr BC sead::MethodTreeNode mTopDrawNode
+field sead::TaskCtr 10C sead::MethodTreeNode mBottomDrawNode
+field sead::TaskCtrStereo 15C sead::MethodTreeNode mRightDrawNode
+field sead::StringIterator 4 const sead::SafeString* mString
+field sead::StringIterator 8 s32 mIndex
+field sead::TextWriter 4 sead::Viewport* mViewport
+field sead::TextWriter 8 sead::Projection* mProjection
+field sead::TextWriter C sead::Camera* mCamera
+field sead::TextWriter 10 sead::FontBase* mFont
+field sead::TextWriter 14 sead::Vector2f mCursor
+field sead::TextWriter 1C sead::Vector2f mScale
+field sead::TextWriter 24 sead::Color4f mColor
+field sead::TextWriter 38 f32 mLineSpace
+field sead::TextWriter 3C sead::Matrix34f* mMatrix
+field sead::TextWriter 40 f32 mWidthLimit
+field sead::TextWriter 44 char16* mFormatBuffer
+field sead::TextWriter 48 s32 mFormatBufferSize
+field sead::TextWriter 4C bool mBeginsByItself
+field sead::BoundBox2f 0 sead::Vector2f mMin
+field sead::BoundBox2f 8 sead::Vector2f mMax
+field TextMenuDrawer 4 sead::OrthoProjection mProjection
+field TextMenuDrawer B0 sead::OrthoCamera mCamera
+field TextMenuDrawer 108 sead::TextWriter mTextWriter
+field TextMenu 30 sead::ControllerWrapper mController
+field sead::DirectTextureCtr 4 s32 mWidth
+field sead::DirectTextureCtr 8 s32 mHeight
+field sead::DirectTextureCtr C u32 mAddress
+field sead::DirectTextureCtr 10 u8 mFormat
+field sead::DirectTextureCtr 11 u8 mMaxLod
+field sead::GraphicsCtr 54 nn::gr::RenderState mRenderState
+field sead::GraphicsCtr D4 nn::gr::Viewport mViewport
+field sead::GraphicsCtr E4 nn::gr::Scissor mScissor
+field sead::GraphicsContext 50 s32 mStencilTestFunc
+field sead::GraphicsContext 54 s32 mStencilTestRef
+field sead::GraphicsContext 58 u32 mStencilTestMask
+field sead::GraphicsContext 5C s32 mStencilOpFail
+field sead::GraphicsContext 60 s32 mStencilOpDepthFail
+field sead::GraphicsContext 64 s32 mStencilOpPass
+field sead::GraphicsContext 68 nn::gr::RenderState mRenderState
+field sead::OrthoProjection 94 f32 mNear
+field sead::OrthoProjection 98 f32 mFar
+field sead::OrthoProjection 9C f32 mTop
+field sead::OrthoProjection A0 f32 mBottom
+field sead::OrthoProjection A4 f32 mLeft
+field sead::OrthoProjection A8 f32 mRight
+field sead::ArchiveFileDevice 50 sead::ArchiveRes* mArchive
+field sead::AudioFxBuffer 10 s32 mSize
+field sead::AudioFxBuffer 14 void* mBuffer
+field sead::AudioFxBuffer 18 sead::Heap* mHeap
+field sead::AudioStopper 4 sead::AudioSystem* mSystem
+field sead::AudioStopperCtr 8 u8 mStopState
+field sead::AudioStopperCtr 9 u8 mFadeState
+field SoundMgr 7E bool mIsDemoSkipped
+field nw::snd::internal::SoundArchiveLoader 4 nw::snd::SoundArchive* mSoundArchive
+field sead::ControllerBase 10 s32 mPointerInt[2]
+field sead::ControllerBase 18 sead::BoundBox2f mPointerBound
+field sead::ResourceLoadArg 24 sead::FileDevice* mDevice
+field AtanTableEntry 0 s32 mAngle
+field AtanTableEntry 4 f32 mStep
+field sead::TaskCreateContext 0 sead::TaskBase* mTask
+field sead::TaskCreateContext 4 sead::TaskCreateArg mArg
+field sead::TaskCreateContext 84 s32 mCreateEvent
+field sead::TaskCreateContext 88 sead::ListImpl mSlots
+field sead::TaskCreateContext 94 sead::ListNode mListNode
+field sead::HeapArray 10 bool mIsAdjusted[4]
+field sead::TaskCreateArg 78 u8 mTag
+field sead::ThreadDelegate 8 s32 mFunction[2]
+field sead::ControllerMgrParameter 4 s32 mControllerNumMax
+field sead::ControllerMgrParameter 8 void* mSetUpDelegate
+field sead::MethodTreeNode 2C sead::DelegateBase mDelegate
+field sead::MethodTreeNode 34 s32 mDelegateFunction[2]
+slot sead::Controller 10 void calc()
+slot sead::ControllerWrapperBase 10 void calc(u32 prevHold, bool wasPointerOn)
+slot sead::ControllerWrapperBase 14 void setIdle()
+slot sead::ControllerWrapperBase 18 bool isIdle()
+slot sead::ControllerAccelerometerAddon 10 bool calc()
+slot sead::SharcArchiveRes 1C u8* getFileImpl(const sead::SafeString& path, sead::ArchiveFileInfo* outInfo)
+slot sead::SharcArchiveRes 20 u8* getFileFastImpl(s32 entryId, sead::ArchiveFileInfo* outInfo)
+slot sead::SharcArchiveRes 24 s32 convertPathToEntryIdImpl(const sead::SafeString& path)
+slot sead::SharcArchiveRes 38 bool prepareArchive(const void* archive)
+slot sead::TaskCtr 3C void attachCalcImpl()
+slot sead::TaskCtr 44 void detachCalcImpl()
+slot sead::TaskCtr 48 void detachDrawImpl()
+slot sead::TaskCtr 50 sead::MethodTreeNode* getMethodTreeNode(s32 methodType)
+slot sead::TaskCtr 5C void drawTop()
+slot sead::MethodTreeMgrCtr 10 void attachMethod(s32 methodType, sead::MethodTreeNode* node)
+slot sead::MethodTreeMgrCtr 18 void pauseAll(bool isPaused)
+slot sead::DirectResource 10 void doPostCreate()
+slot sead::DirectResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot sead::DirectResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+slot sead::DirectResourceFactory 1C sead::Resource* newResource(sead::Heap* heap, s32 alignment)
+slot GameResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot GameResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+slot GameResourceFactory 1C sead::Resource* newResource(sead::Heap* heap, s32 alignment)
+slot sead::TextureCtr 8 sead::DirectTextureCtr* getDirectTexture()
+slot sead::DirectTextureCtr 10 s32 getWidth()
+slot sead::DirectTextureCtr 14 s32 getHeight()
+slot sead::DirectTextureCtr 18 u32 getAddress()
+slot sead::DirectTextureCtr 1C s32 getFormat()
+slot sead::DirectTextureCtr 20 s32 getMaxLod()
+slot sead::GraphicsCtr 08 void initializeImpl()
+slot sead::GraphicsCtr 10 void setScissorImpl(f32 x, f32 y, f32 width, f32 height)
+slot sead::GraphicsCtr 14 void setDepthTestEnableImpl(bool isEnabled)
+slot sead::GraphicsCtr 18 void setDepthWriteEnableImpl(bool isEnabled)
+slot sead::GraphicsCtr 28 void setBlendEnableImpl(bool isEnabled)
+slot sead::GraphicsCtr 4C void waitForVBlankImpl()
+slot sead::GraphicsCtr 50 void setColorMaskImpl(bool r, bool g, bool b, bool a)
+slot sead::GraphicsCtr 60 void setStencilTestEnableImpl(bool isEnabled)
+slot sead::GraphicsCtr 64 void setStencilTestFuncImpl(u8 function, s32 reference, u32 mask)
+slot sead::GraphicsCtr 68 void setStencilTestOpImpl(u8 failOperation, u8 depthFailOperation, u8 passOperation)
+slot sead::ArchiveFileDevice 2C sead::FileDevice* doOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag)
+slot sead::ArchiveFileDevice 30 bool doClose(sead::FileHandle* handle)
+slot sead::ArchiveFileDevice 34 bool doRead(u32* outReadSize, sead::FileHandle* handle, u8* buffer, u32 size)
+slot sead::ArchiveFileDevice 48 bool doGetFileSize(u32* outSize, sead::FileHandle* handle)
+slot sead::ArchiveFileDevice 4C bool doIsExistFile(bool* outIsExisting, const sead::SafeString& path)
+slot sead::AudioStopper 08 sead::AudioStopper* initialize(sead::AudioSystem* system)
+slot sead::AudioStopper 0C void calc()
+slot sead::AudioStopper 14 bool isStopping()
+slot sead::FaderTaskBase 40 void attachDrawImpl()
+slot sead::FaderTaskBase 48 void detachDrawImpl()
+slot sead::FaderTaskBase 50 sead::MethodTreeNode* getMethodTreeNode(s32 methodType)
+func 0048371C void GiriGiriResult::setUp()
+func 00483084 bool GiriGiriResult::updateCount()
+func 004B086C static void DemoMgr::skip()
+func 004860F8 void MainSystemItemTutorial::appendLevelSuffix(sead::BufferedSafeString* label)
+func 00486244 void MainSystemItemTutorial::showItem()
+func 004861DC void MainSystemItemTutorial::setItem(s8 item, bool isImmediate)
+func 00486240 void MainSystemItemTutorial::hide()
+func 00486CB4 MessageWindowBoard::MessageWindowBoard(s32 kind)
+func 00489680 SelectWarpPointArrow::SelectWarpPointArrow(AnimLayout* layout, const sead::SafeString& paneName, s32 buttons)
+func 00489C30 sead::Controller::Controller(sead::ControllerMgr* mgr)
+func 0049816C void sead::ControllerWrapperBase::unregister()
+func 004981A4 void sead::ControllerWrapperBase::registerWith(sead::Controller* controller, bool copiesRepeat)
+func 004945FC void sead::ControllerWrapper::setPadConfig(s32 bitNum, const u8* config, bool enablesStickCross)
+func 0048F338 bool sead::ControllerBase::isIdleBase()
+func 0048F3E0 void sead::ControllerBase::setIdleBase()
+func 0048F4A4 void sead::ControllerBase::setPadRepeat(u32 mask, u8 delay, u8 interval)
+func 0048F4E4 u32 sead::ControllerBase::createStickCrossMask(u32 prevHold, const sead::Vector2f* stick, s32 startBit, f32 thresholdHold, f32 thresholdRelease)
+func 0048F7D4 void sead::ControllerBase::updateDerivativeParams(u32 prevHold, bool wasPointerOn)
+func 0048F99C sead::ControllerBase::ControllerBase(s32 padBitNum, s32 leftStickCrossStartBit, s32 rightStickCrossStartBit, s32 touchKeyBit)
+func 004983C0 sead::ControllerAccelerometerAddon::ControllerAccelerometerAddon(sead::Controller* controller)
+func 0048D1EC void sead::ControllerMgr::setInstance()
+func 0048FAB0 sead::DelegateThread::DelegateThread(const sead::SafeString& name, S_0048FAB0* delegate, sead::Heap* heap, s32 priority, s32 blockType, s32 quitMessage, s32 stackSize, s32 messageQueueSize)
+func 0049D0D8 void sead::TaskMgr::appendToList(sead::ListImpl* list, sead::TaskBase* task)
+func 0049E064 void sead::TaskMgr::initialize()
+func 0049D1EC void sead::TaskMgr::calcCreation()
+func 0049D060 bool sead::TaskMgr::isDestroyable(sead::TaskBase* task)
+func 0048B7E4 void sead::ResourceMgr::postCreateResources()
+func 0048BAF4 void sead::ResourceMgr::removeFromPostCreateList(sead::Resource* resource)
+func 0048B994 void sead::ResourceMgr::unregisterFactory(sead::ResourceFactory* factory)
+func 0049F6F4 void sead::Resource::postCreate()
+func 0048E4B4 u8* sead::FileDeviceMgr::tryLoad(sead::FileLoadArg* arg)
+func 0057E2F8 sead::FileDevice* sead::FileDeviceMgr::findDeviceFromPath(const sead::SafeString& path, sead::BufferedSafeString* outPathNoDrive)
+func 00490AB8 void sead::MethodTreeNode::pushFrontChild(sead::MethodTreeNode* child)
+func 00490B60 void sead::MethodTreeNode::call()
+func 00490BD8 void sead::MethodTreeNode::callRec()
+func 0057EA74 void sead::MethodTreeNode::setCriticalSectionRec(sead::CriticalSection* criticalSection)
+func 0049F9B0 void sead::TaskBase::attachMethod(s32 methodType, sead::MethodTreeNode* node)
+func 00490B58 void sead::MethodTreeMgrCtrStereo::drawRight()
+func 0048A4E4 void parseSign(s32* outSign, sead::StringIterator* it)
+func 0048A584 bool parseBase(s32* outBase, sead::StringIterator* it, const sead::SafeString& text)
+func 0048A374 void convertSjisToUtf16(char16* out, s32 outSize, const char* text, s32 length)
+func 0048A6CC void sead::TextWriter::print(const char* text, s32 length, bool isDrawing, sead::BoundBox2f* outBox)
+func 0048A744 void sead::TextWriter::printUtf16(const char16* text, s32 length, bool isDrawing, sead::BoundBox2f* outBox)
+func 0048A828 void sead::TextWriter::printLines(const char16* text, s32 length, bool isDrawing, sead::BoundBox2f* outBox, sead::Projection* projection, sead::Camera* camera)
+func 0048AB2C static void sead::TextWriter::setupGraphics()
+func 0048AB38 static sead::FontBase* sead::TextWriter::getDefaultFont()
+func 0048AB60 void sead::TextWriter::endDraw()
+func 0048AB94 void sead::TextWriter::beginDraw()
+func 0060188C void waitForVBlank(GxDisplay display)
+func 004927C8 sead::OrthoProjection::OrthoProjection(RenderViewport* viewport, f32 near, f32 far)
+func 00492888 sead::OrthoProjection::OrthoProjection(f32 near, f32 far, f32 top, f32 bottom, f32 left, f32 right)
+func 00492780 void sead::OrthoProjection::setByViewport(sead::Viewport* viewport)
+func 0048B130 sead::OrthoCamera::OrthoCamera(sead::OrthoProjection* projection)
+func 0048B204 sead::OrthoCamera::OrthoCamera(sead::Vector2f* position, f32 z)
+func 0048B0A0 void sead::OrthoCamera::setByOrthoProjection(sead::OrthoProjection* projection)
+func 0048C028 sead::LookAtCamera::LookAtCamera(sead::Vector3f* position, sead::Vector3f* at, sead::Vector3f* up)
+func 00498564 sead::PerspectiveProjection::PerspectiveProjection(f32 near, f32 far, f32 fovy, f32 aspect)
+func 00490628 f32 expTable(f32 x)
+func 004906A8 f32 logTable(f32 x)
+func 00490970 void freeMessageProjectMemory(void* memory)
+func 00490974 void* allocateMessageProjectMemory(s32 size)
+func 00490988 bool MessageSet::load(void* data, sead::Heap* heap)
+func 00490A00 void freeMessageSetMemory(void* memory)
+func 00490A04 void* allocateMessageSetMemory(s32 size)
+func 00491A18 void makeMatrixZXY(sead::Matrix34f* out, s32* angles, sead::Vector3f* position)
+func 0068B134 void makeScaleTranslationMatrix(sead::Matrix34f* out, sead::Vector3f* scale, sead::Vector3f* translation)
+func 0048C22C void freePtrArray(sead::PtrArrayImpl* array)
+func 004EC660 void SoundMgr::onDemoSkip()
+func 004EC690 void SoundMgr::startTalk(bool alwaysPlaysStart, s16 playsEnd)
+func 004EC8E8 void SoundMgr::endTalk()
+func 0056BD08 bool nw::snd::internal::SoundArchiveLoader::isAvailable()
+func 006875B0 bool parseS32Impl(s32* out, const sead::SafeString& text, s32 base)
+func 00687854 bool parseU32Impl(u32* out, const sead::SafeString& text, s32 base)
+func 00687AF4 bool parseF32Impl(f32* out, const sead::SafeString& text)
+func 00591804 f32 tanF(f32 radians)
+func 0049E510 sead::TaskMgr::TaskMgr(sead::TaskMgrInitializeArg* arg)
+func 0048D41C sead::ControllerMgr::ControllerMgr(sead::TaskConstructArg* arg)
+func 004900D0 sead::TaskCtr::TaskCtr(sead::TaskConstructArg* arg, const char* name)
+func 0049FE74 sead::TaskCtrStereo::TaskCtrStereo(sead::TaskConstructArg* arg, const char* name)
+func 0048E8DC NullFaderTask::NullFaderTask(sead::TaskConstructArg* arg)
+var 00713AD0 s32 sGiriGiriResultMaxTextLength
+var 00713AF0 sead::SafeString sGiriGiriResultLabel
+var 00713B08 sead::SafeString sGiriGiriResultTextPaneName
+var 00713830 sead::SafeString sDemoSkipButtonLayoutName
+var 00713BB8 const char* sItemSelectFileName
+var 00713BD0 const char* sItemMessageNames[32]
+var 00714060 TutorialItem sTutorialItemsB[23]
+var 00713EA0 TutorialItem sTutorialItemsA[23]
+var 00713D80 const char* sBoardLayoutName
+var 00713D84 const char* sStoneLayoutName
+var 00713D88 const char* sRBoardLayoutName
+var 00713D8C const char* sBoardTextPaneName
+var 00713D90 const char* sStoneTextPaneName
+var 00713E98 sead::SafeString sRentalShopTutorialTextPaneName
+var 00716698 sead::FontBase* sDefaultFont
+var 007257D8 sead::FontBase* sFallbackFont
+var 0079DCF8 sead::Color4f sTextMenuBackTopColor
+var 0079DD08 sead::Color4f sTextMenuPageBottomColor
+var 0079DD18 sead::Color4f sTextMenuTitleTopColor
+var 0079DD28 sead::Color4f sTextMenuTitleBottomColor
+var 0079DD38 sead::Color4f sTextMenuItemBottomColor
+var 0079DD48 sead::Color4f sTextMenuScrollBarColor
+var 00714F38 sead::SafeString sTextMenuCursor
+var 00715168 f32 sDefaultDeviceZScale
+var 0071516C f32 sDefaultDeviceZOffset
+var 00715318 sead::Heap* sMessageProjectHeap
+var 00715330 sead::Heap* sMessageSetHeap
+var 006C4AC8 f32 sExpTable[66]
+var 006C4BD0 f32 sLogTable[514]
+var 006A8A6C u8 sDefaultPadConfig[28]
+var 006A8A88 u8 sTextMenuPadConfig[6]
+var 007A81B8 sead::GraphicsContext sTextWriterGraphicsContext
+var 007A9860 sead::Matrix44f sIdentityMatrix44
+var 00713E10 sead::SafeString sBottomScreenLayoutName
+var 007166E0 u8 sHostEndian
+var 00714EC8 sead::Vector2f sIdlePointer
+var 00714ED0 s32 sIdlePointerInt[2]
+var 006C53D8 AtanTableEntry sAtanTable[129]
+var 006A8B54 u16 sSjisToUtf16Table[9400]
+local 00482DA4 timer=f,0.3.r0
+local 00483084 seNameSize=b107c seName=b84 seNameBuffer=b78 step=17,0.7.s2 countStep=23,0.0.s3 framesLeft=3c,0.2.r0 difference=42,0.5.s0 roundedUp=6d,1.0.r0 digit=6e,0.5.r4 whole=74,0.0.s0 nextRoundedUp=74,0.11.r8 digitTarget=74,0.14.r0 digitPlace=d6,0.1.r1 oldDigit=d6,0.2.s1 newDigit=dd,0.1.s2 quickPlace=88,0.1.r0 quickDigit=42,0.3.s18 digitWhole=8c,0.5.r2 copyLength=a4,0.19.r4 oldLength=11d,0.10.r8 appendPosition=132,0.2.r6 appendLength=138,0.3.r4 spaceLeft=146,0.1.r0 newLength=14c,0.9.r0
+local 00483614 step=0,0.14.s0
+local 0048371C resultInfo=b30 timeInfo=b28 rest=4a,0.7.r4 nextRest=59,0.5.r3 digit=59,0.9.s0 shownDigit=59,0.1.r6
+local 00483908 textSearcher=b30 messageWriter=0,0.35.r0 rupeeNumber=28,0.5.r0
+local 00523A64 result=f,0.2.r0 seconds=e,1.0.s0
+local 00523CE8 result=2,1.0.r0 centiseconds=13,1.0.s0 rounded=19,0.1.r0
+local 00482E80 paneName=b58 message=b50 searchedName=0,0.22.r11 nameChar=2c,0.1.r12 isResultText=35,0.0.r0
+local 00484FC8 timer=f,0.3.r0
+local 00485058 waitFrames=0,0.2.r1
+local 00485084 layoutName=b30 touchArea=0,0.49.r0 flags=33,0.10.r1
+local 00485574 timer=f,0.3.r0
+local 00485748 isDemo=0,0.1.r0
+local 004858B8 isDemo10=0,0.2.r0 fileSelectTask=b18
+local 004B083C isDemo=7,1.0.r0
+local 004B086C kind=17,0.0.r1
+local 00486004 isChanging=5,0.1.r0
+local 004860F8 level=14,0.1.F0
+local 00486244 message=b38 label=b88
+local 004864E8 layoutName=b28 newNameWriter=0,0.23.r0 newInstructionWriter=1a,0.2.r0
+local 004867F8 message=b38
+local 00486984 layoutName=b20 messageWriter=0,0.17.r0
+local 00486EE8 layoutName=b20
+local 00487038 layoutName=b30
+local 004873FC layoutName=b80 yButtonAnim=b70 xyButtonAnim=b54 itemNoBellAnim=b48 itemAnim=b3c knobAnim=b60 widget=bb,0.1.r4
+local 00488AE4 paneName=b48 searchedName=0,0.22.r11 nameChar=2b,0.1.r12 isText=34,0.0.r0
+local 00488C14 message=b38
+local 00488DC8 layoutName=b20 textSearcher=b18 messageWriter=0,0.17.r0
+local 00489264 layoutName=b20
+local 004893E8 timer=f,0.3.r0
+local 00489680 arrowLayout=0,0.25.r0
+local 004894A4 isDone=0,0.2.r0 windowNum=6,0.2.r2 padIndex=e,0.1.r0
+local 00489534 windowNum=0,0.2.r3 padIndex=8,0.1.r1
+local 004933C4 entryId=0,0.5.r0
+local 00493408 endian=d,0.1.r2 fatEntries=31,0.4.r2 fntHeader=3a,0.6.r6 fntOffset=48,0.7.F1
+local 004935EC pathChars=0,0.8.r1 hash=0,0.9.r6 index=0,0.10.r0 pathChar=10,0.0.r2 low=16,0.2.r1 high=16,0.3.r2 entryId=6a,0.0.r5 entryHash=1a,0.4.F0 searchedHash=1a,0.4.F1 nameIndex=30,0.3.r2 isDifferent=64,0.0.r0
+local 00489A8C frames=b,0.4.r1
+local 00489B3C wasPointerOn=0,0.3.r9 isAddonIdle=0,0.14.r7 addon=19,0.1.r5 idleFrame=26,1.1.r0 wrapper=36,0.1.r5
+local 0048A1AC readSize=bc result=4,1.0.r0
+local 0048A374 dst=0,0.1.r7 character=14,0.0.r12 privateCharacter=27,1.1.r12 trail=2e,0.0.r10 column=37,1.0.r10 row=43,1.0.r12 place=4f,0.0.r10
+local 0048A4E4 stringLength=0,0.12.r0 character=1c,0.0.r0
+local 0048A584 stringLength=0,0.12.r0 character=1d,0.0.r0 isNumber=20,1.0.r0 base=23,1.0.r0 next=27,0.2.r6 prefix=3e,0.0.r0 nextChar=19,0.0.r9
+local 0048A6CC buffer=b420
+local 0048A744 defaultProjection=b124 defaultCamera=b78
+local 0048A828 worldMatrix=bc0 charMatrix=b90 lineWidth=3c,0.0.s16 index=66,0.20.r0 lineStart=0,0.5.r5 lineHeight=0,0.30.s21 rightEdge=0,0.31.s22 top=24,0.2.s1 lineEnd=3c,0.2.r10 character=58,0.2.r1 charWidth=42,0.3.s0 scaledWidth=42,0.8.s0 lineBottom=92,0.1.s0 maxX=92,0.2.s1 lineRight=92,0.3.s2 endX=af,0.0.s16 fontHeight=0,0.26.s0
+local 0048B0A0 height=0,0.4.s2 width=0,0.6.s1 centerX=0,0.24.s2 centerY=0,0.25.s3
+local 00492780 halfHeight=0,0.9.s1 halfWidth=0,0.10.s0
+local 00495CF4 barPosition=b38 barSize=b28 barHeight=0,0.18.s0 barTop=0,0.25.s1
+local 00495F0C quad=b48 centerY=0,0.31.s1
+local 004A0AFC controllerNum=20,1.1.F0
+local 0048AC68 pairs=0,0.3.r0 nibbles=0,0.7.r0 byteSums=0,0.9.r0 halfSums=0,0.10.r0
+local 0048ACAC lowerBits=0,0.5.r0 pairs=0,0.8.r0 nibbles=0,0.12.r0 byteSums=0,0.14.r0 halfSums=0,0.15.r0
+local 0048AD08 bufferAddress=b20 commands=0,0.13.r1 commandsEnd=0,0.25.r0
+local 0048AD94 bufferAddress=b10 commands=0,0.14.r5 commandsEnd=0,0.17.r0
+local 0048ADE4 bufferAddress=b20 commands=14,0.0.r1 commandsEnd=14,0.6.r0
+local 0048AE70 bufferAddress=b18 commands=0,0.6.r5 commandsEnd=0,0.11.r0
+local 0048AEB8 bufferAddress=b20 commands=0,0.8.r1 commandsEnd=0,0.15.r0
+local 0048AF10 bufferAddress=b18 commands=0,0.6.r5 commandsEnd=0,0.11.r0
+local 0048AF54 bufferAddress=b20 commands=0,0.8.r1 commandsEnd=0,0.16.r0
+local 0048AFA8 bufferAddress=b18 commands=0,0.6.r5 commandsEnd=0,0.11.r0
+local 0048AFEC bufferAddress=b18 commands=0,0.6.r1 commandsEnd=a,0.5.r0
+local 0048B130 centerX=0,0.14.s18 centerY=0,0.15.s19 width=0,0.19.s2
+local 0049D0D8 other=13,0.0.r1 otherList=19,0.2.r7
+local 0049DC40 context=f,1.16.r5 slotEvent=2e,0.1.r10 slotEvent2=52,0.1.r6
+local 0049E064 constructArg=b60 faderHeaps=b38 thread=0,0.9.r6 threadDelegate=e,0.3.r0 stackSize=1a,0.8.k-84 nullFader=2d,0.14.r0 contextList=3d,0.10.r0 newContextList=49,1.0.r5 contexts=57,0.2.r0 offset=64,0.5.r1 contextsLeft=64,0.1.r3
+local 0049E254 task=b,0.0.r5 classType=f,0.1.r0 className=24,0.0.r1 isSameName=3c,0.0.r0
+local 0049E3C8 primaryHeap=e,0.3.r1 previousHeap=13,1.0.r8 createContext=1f,1.0.r5 nextNode=2a,0.0.r1 heapPolicy=34,0.2.r0
+local 0049E510 heapPlace=58,0.2.r1
+local 0048B8B8 list=25,0.1.r5
+local 0049A690 dataSize=b20 bufferSize=b1c isAllocated=b18 resource=0,0.7.r5 data=b,0.15.r12 loadedSize=1b,0.1.r2 loadedBufferSize=1b,0.1.r6 needsUnload=1b,0.4.r1 settingFlag=2b,0.5.r1
+local 0049A778 fileArg=b38 resource=0,0.6.r5 direction=28,1.0.r6 data=33,0.0.r0 loadedData=3a,0.0.r1 settingFlag=4c,0.5.r12
+local 0048BB48 extension=b60 result=16,0.2.r0 resourceExtension=49,0.5000.r0
+local 0057DAC0 backward=b48 up=b38 right=b2c rightOffset=f,0.33.s4 upOffset=f,0.37.s1
+local 0048ED44 playerNum=0,0.2.r5
+local 0057EE84 isBusy=4,0.0.r0
+local 0057E050 module=12,0.2.r4
+local 0048D210 device=b,0.1.r5
+local 0048D288 device=29,0.11.r0 controller=38,0.10.r0 newController=44,1.0.r5 addon=51,0.4.r0 addons=51,0.0.r4
+local 0048D7DC text=b98
+local 0048E4B4 deviceArg=b38 pathNoDrive=b148 result=0,0.16.r0 device=0,0.17.r6
+local 0048E59C pathNoDrive=b124
+local 0048F3E0 framesCleared=a,0.0.r2 index=a,0.2.r3
+local 0048F4E4 length=0,0.4.s4 downBit=9,0.5.r6 leftBit=9,0.7.r7 rightBit=9,0.8.r4 mask=64,1.0.r0 angle=28,0.1.r0
+local 0048F6C4 minX=2,0.0.s0 maxX=2,0.1.s4 positionX=c,0.0.s2 minY=7,0.0.s1 maxY=7,0.1.s3 positionY=12,0.0.s4 newPointerFlag=25,1.1.r3
+local 0048F7D4 stickMask=0,0.4.r5 allStickBits=17,0.4.r0 newHold=2f,0.1.r1 bit=3b,0.1.r6 repeatPulse=41,0.1.r1 repeatDelay=45,0.1.r2 newPointerFlag=5f,1.0.r0
+local 0048FBE0 pauseFlag=10,0.0.r5
+local 0048FF84 pauseFlag=10,0.0.r5
+local 0048FFEC bottomNode=10,0.3.r4 pauseFlag=10,0.4.r5
+local 0049FE00 pauseFlag=13,0.0.r5
+local 004904CC angle=15,0.3.r0
+local 00490628 exponent=0,0.6.r1 tablePos=0,0.12.s1 entry=0,0.17.r2
+local 004906A8 tablePos=0,0.13.s1 entry=0,0.18.r1
+local 00490988 textNum=0,0.10.r0
+local 00491338 sinCosTable=b38 cosY=0,0.17.s9 cosZ=0,0.18.s6 sinY=0,0.19.s2 sinZ=0,0.20.s8 cosX=0,0.25.s11 sinX=0,0.26.s5
+local 00491624 sinCosTable=b38 cosX=0,0.32.s13 sinZ=0,0.18.s4 sinX=0,0.19.s3 cosZ=0,0.20.s2 sinY=0,0.22.s7 cosY=0,0.23.s8
+local 00491938 sinCosTable=b38 sinZ=0,0.17.s9 sinY=0,0.18.s5 cosX=0,0.19.s10 sinX=0,0.20.s6 cosY=0,0.22.s7 cosZ=0,0.22.s8
+local 00491A18 sinCosTable=b40 cosY=0,0.17.s3 cosZ=0,0.18.s6 sinY=0,0.19.s9 sinZ=0,0.20.s8 cosX=0,0.23.s7 sinX=0,0.28.s2
+local 00491404 xy2=0,0.20.s3 xz2=0,0.18.s9 yz2=0,0.19.s10 oneMinusXX2=0,0.15.s0
+local 00491B3C xy2=0,0.14.s3 xz2=0,0.16.s2 yz2=0,0.19.s4 oneMinusXX2=0,0.18.s0
+local 004914B4 trace=0,0.13.s12 newW=11,0.6.s0 newX=11,0.7.s8 newY=11,0.8.s9 newZ=11,0.9.s10
+local 00491C08 trace=0,0.13.s12 newW=11,0.6.s0 newX=11,0.7.s8 newY=11,0.8.s9 newZ=11,0.9.s10
+local 00491D78 sinX=0,0.6.s16 sinY=0,0.9.s17 sinZ=0,0.28.s12 cosX=0,0.15.s19 cosY=0,0.18.s20 cosZ=0,0.21.s1 scaleX=0,0.26.s4
+local 00491E80 sinCosTable=b38 cosX=0,0.27.s13 sinZ=0,0.33.s14 sinX=0,0.19.s4 cosZ=0,0.20.s2 sinY=0,0.22.s6 cosY=0,0.23.s7
+local 0049216C sinCosTable=b40 cosX=0,0.30.s13 sinZ=0,0.18.s3 sinX=0,0.19.s6 cosZ=0,0.20.s2 sinY=0,0.22.s4 cosY=0,0.23.s5
+local 0057EAFC minusCenterX=0,0.9.s6 halfWidth=0,0.21.s2 minusCenterY=0,0.15.s1 halfHeight=0,0.26.s2 inverseDepth=0,0.37.s1
+local 0057EFC0 inverseWidth=0,0.7.s1 inverseHeight=0,0.23.s1 inverseDepth=0,0.38.s1
+local 0057F6C0 height=0,0.9.s0 width=0,0.10.s3 offsetX=0,0.11.s2 halfWidth=0,0.8.s4 offsetY=0,0.15.s3 halfHeight=0,0.16.s0 inverseWidth=0,0.19.s7 inverseHeight=0,0.30.s5 inverseDepth=0,0.7.s9
+local 00689240 resource=0,0.1.r0
+local 004942DC isDone=5,1.0.r0
+local 00494310 isDone=0,0.1.r0 isExisting=e,0.5.r0
+local 00494374 fileInfo=b18 data=c,0.1.r0 fileSize=1b,0.2.r1
+local 0049448C readSize=0,0.2.r5 fileSize=0,0.6.r0
+local 004946A4 mappedHold=f,0.2.r6 isTouchKeyHold=33,1.0.r2 pointer=36,0.1.r3 isPointerOn=39,1.0.r1 mappedPrevHold=3b,0.3.r1 source=1e,0.2.r0
+local 00494850 size=b70 position=b68 barPosition=b5c barSize=b50 itemNum=0,0.5.r10 currentItemNum=c,0.4.r5 lastFirstLine=14,0.7.r0 lineNum=1f,0.6.r5 charWidth=2c,0.4.s18 lineHeight=2c,0.9.s17 top=2c,0.19.s19 left=2c,0.22.s16 height=2c,0.36.s1 backLine=78,0.35.r6 textLine=ca,0.28.r5 backItem=78,0.37.r7 textItem=ca,0.30.r6
+local 00495130 rotation=b1030 quadMatrix=b98 matrix=b68 scale=b34 turnedScale=b24
+local 004952F8 destination=13,0.0.r8 restSize=0,0.13.r5 copyLength=1b,0.0.r4
+local 004953F8 pauseFlag=13,0.0.r5
+local 004982DC controlDevice=0,0.5.r5 device=14,0.1000.r0 isValid=1e,0.2.r0 rawY=22,0.12.r2 rawZ=22,0.13.r3
+local 004990C8 isOpen=0,0.2.r0 infoBlock=6,0.5.r0 isLoaded=28,0.0.r6 stringBlock=19,0.5.r0
+local 00499174 infoBlock=b,0.0.r0 stringBlock=11,0.0.r0
+local 00689B68 infoBlock=b,0.0.r0 stringBlock=11,0.0.r0
+local 0049940C args=b8 string=0,0.10.r0 length=0,0.11.r4 destination=16,0.1.r7 restSize=16,0.3.r5 writtenLength=16,0.7.r0
+local 004994B0 args=b8 length=0,0.10.r0
+local 004994FC args=b8 length=0,0.10.r0
+same S_0049DC40 sead::TaskDelegateSlot
+field sead::TaskCreateArg 70 sead::TaskDelegateSlot* mSlot
+func 0049DC40 bool sead::TaskMgr::pushCreateRequest(const sead::TaskCreateArg* arg, sead::TaskDelegateSlot* slot)

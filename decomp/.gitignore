@@ -1,0 +1,6 @@
+# your own copy of the game, and everything made from it or from the compiler
+/orig/
+/build/
+/toolchains/
+__pycache__/
+*.pyc

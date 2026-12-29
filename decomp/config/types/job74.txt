@@ -1,0 +1,496 @@
+class 006F4C08 ObjMediumGanonBallChildDelegate
+class 006F4C14 ObjMediumGanonMagicDarkDelegate
+class C_006E904C MosaicFader
+class C_006EAA90 StageMosaicFader
+class C_006E9E38 CapFaderUraOmote
+class C_006E9EC4 LoadingFaderBattleOut
+class C_006E9F50 WipeFader
+class C_006EAB10 SimpleFader
+class C_006EAB8C SimpleWhiteFader
+class C_006E9170 ShadowLinkKandelaar
+class C_006EF838 ShadowLinkKandelaarJointCallback
+class C_006EF844 PlayerKandelaarJointCallback
+class C_006E9FCC ShadowLinkHintGlasses
+class C_006E92E0 ShadowLinkStateBomb
+class C_006E957C ShadowLinkStateItem
+class C_006E9A10 ShadowLinkStateArrow
+class C_006E9FF4 ShadowLinkStateHammer
+class C_006EA13C ShadowLinkStateIceRod
+class C_006EA3CC ShadowLinkStateShield
+class C_006EA7B8 ShadowLinkStateFireRod
+class C_006EA900 ShadowLinkStateSandRod
+class C_006EAA48 UraTexture
+class C_006E9130 ActorSerialFilter
+class C_006EA6CC HammerWallFilter
+class C_006E99E0 BlackShueyesTriangleJointCallback
+same S_003AEF7C FaderDrawInfo
+same S_003BC218 FaderDrawInfo
+same S_003BC77C FaderDrawInfo
+same S_003BC9B4 FaderDrawInfo
+same S_00462A34 Wipe
+same S_003C2184 FaderDrawInfo
+same S_0053ED14 PlayerModel
+same S_003C1C74 UraTexture
+same S_003AF224 ActorBase
+same S_003C0110 ContactInfo
+enum Scene/FaderKind s32 { cFaderKind_Loading = 0, cFaderKind_CircleWipe = 1, cFaderKind_Wipe = 2, cFaderKind_LoadingWhite = 3, cFaderKind_BattleStart = 4, cFaderKind_SimpleBlack = 5, cFaderKind_SimpleWhite = 6, cFaderKind_Mosaic = 7, cFaderKind_MosaicOutWhite = 8, cFaderKind_StageMosaic = 9, cFaderKind_StageMosaicOutWhite = 10, cFaderKind_UraOmote = 11, cFaderKind_None = 12, cFaderKind_BattleOut = 13, cFaderKind_BootLoad = 14 }
+struct DoorCheck 10
+struct ShadowLinkRoom 10
+size PlayerHookShot 20
+size ShadowLinkKandelaarJointCallback C
+size PlayerKandelaarJointCallback C
+size PlayerBoomerang 20
+size PlayerFruitEscape 20
+size PlayerFruitStop 20
+size PlayerFin 20
+size ShadowLinkStateBomb 94
+size ShadowLinkStateItem 94
+size ShadowLinkStateArrow 90
+size ShadowLinkStateHammer 94
+size ShadowLinkStateIceRod 90
+size ShadowLinkStateShield 9C
+size ShadowLinkStateFireRod 90
+size ShadowLinkStateSandRod 90
+size UraTexture 190
+size ActorSerialFilter 8
+size HammerWallFilter 4
+size BlackShueyesTriangleJointCallback 18
+size PlayerNet 1C
+size PlayerHintGlasses 1C
+file ObjMediumGanonBallChild Actor/Boss/ObjMediumGanonBallChild
+file F_003ADA40 Actor/Boss/ObjMediumGanonMagicDarkAttack
+file C_006E8F7C Actor/Player/PlayerHookShot
+file C_006E8FA4 Actor/Enemy/EnemySalamanderJointCallback
+file TagDoorOpenCloseChecker Actor/TagDoorOpenCloseChecker
+file ObjMediumGanonMagicDark Actor/Boss/ObjMediumGanonMagicDark
+file C_006E904C Scene/MosaicFader
+file C_006EAA90 Scene/StageMosaicFader
+file C_006E9E38 Scene/CapFaderUraOmote
+file C_006E9EC4 Scene/LoadingFaderBattleOut
+file C_006E9F50 Scene/WipeFader
+file C_006EAB10 Scene/SimpleFader
+file F_003C2154 Scene/SimpleFaderFrames
+file C_006E9170 Actor/Enemy/ShadowLinkKandelaar
+file C_006E9954 Actor/Player/PlayerKandelaar
+file C_006E9904 Actor/Player/PlayerBoomerang
+file C_006E992C Actor/Player/PlayerNet
+file C_006E9DD4 Actor/Player/PlayerFruitEscape
+file C_006EAA68 Actor/Player/PlayerFruitStop
+file C_006EA6D8 Actor/Player/PlayerHintGlasses
+file C_006EA700 Actor/Player/PlayerFin
+file C_006E9FCC Actor/Enemy/ShadowLinkHintGlasses
+file C_006E92E0 Actor/Enemy/ShadowLinkStateBomb
+file C_006E957C Actor/Enemy/ShadowLinkStateItem
+file C_006E9A10 Actor/Enemy/ShadowLinkStateArrow
+file C_006E9FF4 Actor/Enemy/ShadowLinkStateHammer
+file C_006EA13C Actor/Enemy/ShadowLinkStateIceRod
+file C_006EA3CC Actor/Enemy/ShadowLinkStateShield
+file C_006EA7B8 Actor/Enemy/ShadowLinkStateFireRod
+file C_006EA900 Actor/Enemy/ShadowLinkStateSandRod
+file C_006EAA48 Gfx/UraTexture
+file C_006E9130 Actor/ActorSerialFilter
+file C_006EA6CC Actor/Player/HammerWallFilter
+file C_006E99E0 Actor/Boss/BlackShueyesTriangleJointCallback
+file F_003AF244 Net/ShadowLinkRoom
+file F_003B7194 Net/ShadowLinkRoomMessage
+file F_003B5E14 Menu/ShadowLinkItemButtonCreate
+file F_003C23B8 Actor/Enemy/SandDiverMove
+file C_006EAC34 Actor/Enemy/ShadowLinkJointCallback
+file C_006EAB8C Scene/SimpleWhiteFader
+file C_006EF838 Actor/Enemy/ShadowLinkKandelaarJointCallback
+file C_006EF844 Actor/Player/PlayerKandelaarJointCallback
+file F_003AF0E4 Scene/MosaicFaderConstruct
+file MojCandleWallWindOutSide Actor/Object/MojCandleWallWindOutSide
+file MojSwitchTileEastOctagon Actor/Object/MojSwitchTileEastOctagon
+file MojSwitchTileSandOctagon Actor/Object/MojSwitchTileSandOctagon
+file MojSwitchTileGanonOctagon Actor/Object/MojSwitchTileGanonOctagon
+file MojSwitchTileDokuroOctagon Actor/Object/MojSwitchTileDokuroOctagon
+file MojSwitchTileHagureOctagon Actor/Object/MojSwitchTileHagureOctagon
+file C_006E98F8 Actor/Object/ObjSquirrelJointCallback
+file C_006E9D84 Actor/Object/MojWaterExitJointCallback
+file TagActivateOnEventChecker Actor/TagActivateOnEventChecker
+file TagHolocaustOnEventChecker Actor/TagHolocaustOnEventChecker
+file F_0060A118 Actor/Boss/ObjMediumGanonMagicDarkCreate
+note ObjMediumGanonBallChild One of the five small balls that a ball of Yuga Ganon breaks into when it hits the boss.
+note ObjMediumGanonBallChild.mHasHitWall It breaks at the second wall contact.
+note ObjMediumGanonBallChild.mPlayerHeight The height that it comes down to on the first three units of its way.
+note ObjMediumGanonMagicDark The dark magic of Yuga Ganon. One actor, the manager, spawns seven others one after the other where the player is going to be; each grows into an attack.
+note ObjMediumGanonMagicDark.mActiveNum How many of the spawned attacks haven't ended yet.
+note 003ADD04 Also true when the last attacks take longer than 300 frames.
+note MosaicFader The old picture dissolves into a mosaic, the new one comes out of a mosaic.
+note MosaicFader::waitForMosaic Called every frame; the fader for stages stays dark there until the mosaic is ready.
+note StageMosaicFader A MosaicFader that keeps its pictures in the stage manager's heap and doesn't go on before the mosaic is complete.
+note CapFaderUraOmote The change between the two worlds through a crack: the captured picture slides away and the new one slides in.
+note 007128A8 Set when Link goes into the crack: which way the pictures slide.
+note LoadingFaderBattleOut The way out of a Shadow Link battle: the captured picture breaks up while the stage is loading.
+note WipeFader Fade to black with the round wipe of the menus' layouts, which closes around the player.
+note Wipe.mInFrames How long it takes to close; negative: as long as the animation. The same for the wait and for opening again.
+note SimpleFader Fades to one color and back.
+note SimpleWhiteFader Fades to an almost white color and back.
+note ShadowLinkKandelaar The lamp of a shadow Link: a weapon with a collider of its own that swings at the hand.
+note PlayerFin The flipper on one foot while swimming.
+note ShadowLinkState::chooseNextState While it holds its weapon ready: approach, step back or attack, by chance and by the distance.
+note ShadowLinkState::dropItem Called when it gets dizzy; only the class for bombs has something to let go of.
+note ShadowLinkStateBomb Shadow Link with a bomb: it puts one down, picks it up and throws it; if the bomb is kicked away it goes after it.
+note ShadowLinkStateItem Shadow Link while it uses something at once: a drink, a fairy, a bee, a fruit, the lamp or the hint glasses.
+note ShadowLinkStateArrow Shadow Link with bow and arrows.
+note ShadowLinkStateHammer Shadow Link with the hammer.
+note ShadowLinkStateIceRod Shadow Link with the ice rod.
+note ShadowLinkStateShield Shadow Link behind its raised shield, until it lowers it or strikes back.
+note ShadowLinkStateFireRod Shadow Link with the fire rod.
+note ShadowLinkStateSandRod Shadow Link with the sand rod.
+note UraTexture The world behind the cracks, drawn for one eye before the frame and then copied into the top screen as the background. Really a ModelTexture.
+note ActorSerialFilter Picks the actor that has a serial number already, so that a new actor doesn't get the same.
+note HammerWallFilter Which walls Link's hammer stops at: all but those with code 17.
+note BlackShueyesTriangleJointCallback Puts the corners of the triangle of light at the three balls.
+note TagDoorOpenCloseChecker Sets its flag when all doors linked to it have closed, or opened.
+note ShadowLinkRoom A room in which the sign of a shadow Link can stand, with the name of the place.
+note ShadowLinkStateShield::chooseNextStateOrLower Lowers the shield for the sword after a while, when the player isn't in front or by chance.
+note CapFaderUraOmote.mTextureCommands Binds the picture for the left and for the right eye.
+note ShadowLinkStateHammer.mUnusedFrames Set like mActionFrames, but never read.
+field ObjMediumGanonBallChildDelegate 4 ObjMediumGanonBallChild* mOwner
+field ObjMediumGanonBallChildDelegate 8 s32 mFunction[2]
+field ObjMediumGanonBallChild 430 s32 mIsTimeUp
+field ObjMediumGanonBallChild 434 Collider* mCollider
+field ObjMediumGanonBallChild 438 CollisionShape* mShape
+field ObjMediumGanonBallChild 43C Shadow* mShadow
+field ObjMediumGanonBallChild 454 Timer mLifeTimer
+field ObjMediumGanonBallChild 460 Timer mSlowdownTimer
+field ObjMediumGanonBallChild 46C Timer unk46C
+field ObjMediumGanonBallChild 478 sead::Vector3f mCollisionOffset
+field ObjMediumGanonBallChild 490 sead::Vector3f mShadowScale
+field ObjMediumGanonBallChild 49C sead::Color4f mColor
+field ObjMediumGanonBallChild 4AC xlink::HandleELink mBallEffect
+field ObjMediumGanonBallChild 4B4 f32 mSpeed
+field ObjMediumGanonBallChild 4B8 f32 mPlayerHeight
+field ObjMediumGanonBallChild 4BC bool mHasHitWall
+field ObjMediumGanonMagicDarkDelegate 4 ObjMediumGanonMagicDark* mOwner
+field ObjMediumGanonMagicDarkDelegate 8 s32 mFunction[2]
+field ObjMediumGanonMagicDark 430 CollisionShapeCylinder* mShape
+field ObjMediumGanonMagicDark 434 Collider* mCollider
+field ObjMediumGanonMagicDark 448 f32 mMaxRadius
+field ObjMediumGanonMagicDark 44C s32 mIsAttacking
+field ObjMediumGanonMagicDark 450 s32 mTimer
+field ObjMediumGanonMagicDark 454 s32 mSpawnedNum
+field ObjMediumGanonMagicDark 458 s32 mActiveNum
+field MosaicFader 1EC MosaicCapture* mCapture
+field StageMosaicFader 1EC MosaicCapture* mCapture
+field CapFaderUraOmote 1EC WorldCapture* mCapture
+field CapFaderUraOmote 1F0 s8 mTiming
+field CapFaderUraOmote 1F1 u8 mCaptureKind
+field CapFaderUraOmote 1F2 bool mAllocatesTextures
+field CapFaderUraOmote 1F4 ActorModel* mModel
+field CapFaderUraOmote 1F8 Animator* mAnimator
+field LoadingFaderBattleOut 1EC WorldCapture* mCapture
+field LoadingFaderBattleOut 1F0 s8 mTiming
+field LoadingFaderBattleOut 1F1 u8 mCaptureKind
+field LoadingFaderBattleOut 1F2 bool mAllocatesTextures
+field LoadingFaderBattleOut 1F4 ActorModel* mModel
+field LoadingFaderBattleOut 1F8 Animator* mAnimator
+field LoadingFaderBattleOut 210 sead::GraphicsContext mGraphicsContext
+field LoadingFaderBattleOut 2F8 Animator* mMaterialAnimator
+field WipeFader 1EC Wipe* mWipe
+field Wipe 84 f32 mInFrames
+field Wipe 88 f32 mWaitFrames
+field Wipe 8C f32 mOutFrames
+field SimpleFader 1EC sead::Color4f mColor
+field SimpleFader 1FC s32 mFadeOutFrames
+field SimpleFader 200 s32 mWaitFrames
+field SimpleFader 204 s32 mFadeInFrames
+field SimpleWhiteFader 1EC sead::Color4f mColor
+field ShadowLinkKandelaarJointCallback 4 ShadowLinkKandelaar* mOwner
+field ShadowLinkKandelaarJointCallback 8 s32 mJoint
+field ShadowLinkKandelaar 10 ShadowLinkKandelaarJointCallback mJointCallback
+field ShadowLinkKandelaar 40 ActorModel* mModel
+field ShadowLinkKandelaar 44 Animator* mAnimator
+field ShadowLinkKandelaar 48 bool mIsUsed
+field ShadowLinkKandelaar 4C s32 mJoint
+field ShadowLinkKandelaar 50 SpringAngle mSwing
+field ShadowLinkKandelaar 58 sead::Vector3f mJointPosition
+field ShadowLinkKandelaar 64 sead::Vector3f mPrevJointPosition
+field ShadowLinkKandelaar 70 sead::Vector3f mPrevVelocity
+field ShadowLinkKandelaar 7C CollisionShapeSphere mShape
+field ShadowLinkKandelaar D8 Collider mCollider
+field PlayerKandelaarJointCallback 4 PlayerKandelaar* mOwner
+field PlayerKandelaarJointCallback 8 s32 mJoint
+field PlayerKandelaar 1C PlayerKandelaarJointCallback mJointCallback
+field PlayerKandelaar 34 SpringAngle mSwing
+field PlayerKandelaar 3C sead::Vector3f mJointPosition
+field PlayerKandelaar 48 sead::Vector3f mPrevJointPosition
+field PlayerKandelaar 54 sead::Vector3f mPrevVelocity
+field PlayerBoomerang 1C Animator* mAnimator
+field PlayerFin 1C bool mIsRight
+field ShadowLinkHintGlasses 34 ActorModel* mModel
+field ShadowLinkHintGlasses 38 s16 mTimer
+field ShadowLinkHintGlasses 3A bool mIsUsed
+field ShadowLinkStateBomb 90 s32 mBombId
+field ShadowLinkStateItem 90 ShadowLinkWeaponKind mItem
+field ShadowLinkStateShield 90 sead::Vector3f mKnockBackVelocity
+field UraTexture 18C bool mIsLeftEye
+field UraTexture 18D bool mIsEnabled
+field UraTexture 18E bool mIsDrawRequested
+field ActorSerialFilter 4 s32 mSerial
+field BlackShueyesTriangleJointCallback 4 EnemyBlackShueyes* mOwner
+field BlackShueyesTriangleJointCallback 8 s32 mTopJoint
+field BlackShueyesTriangleJointCallback C s32 mLeftJoint
+field BlackShueyesTriangleJointCallback 10 s32 mRightJoint
+field BlackShueyesTriangleJointCallback 14 bool mIsMain
+field BlackShueyesBallGroup B0 BlackShueyesTriangleJointCallback mJointCallback
+field DoorCheck 0 s32 mActorId
+field DoorCheck 4 bool mIsCounted
+field DoorCheck 8 sead::ListNode mListNode
+field TagDoorOpenCloseChecker 320 sead::ListImpl mDoors
+field TagDoorOpenCloseChecker 32C DoorCheck* mFreeDoor
+field TagDoorOpenCloseChecker 330 DoorCheck* mDoorMemory
+field TagDoorOpenCloseChecker 334 s32 mDoorMax
+field TagDoorOpenCloseChecker 938 u16 mWaitsForOpening
+field TagDoorOpenCloseChecker 93A bool mHasDoors
+field TagDoorOpenCloseChecker 93B bool mIsDone
+field TagDoorOpenCloseChecker 93C u8 mDoorNum
+field ShadowLinkRoom 0 s32 mRoom
+field ShadowLinkRoom 4 sead::SafeString mMessageLabel
+field ShadowLinkRoom C s32 mBattleStage
+field CollisionShapeCylinder 64 f32 mRadius
+field CollisionShapeCylinder 68 f32 mHalfHeight
+field CapFaderUraOmote 200 CommandBlock mTextureCommands[2]
+field ShadowLinkStateHammer 90 s16 mUnusedFrames
+field CapFaderUraOmote 1FC s32 unk1FC
+slot sead::FaderTaskBase 60 void calcFade()
+slot MosaicFader 68 void startFade()
+slot MosaicFader 6C void drawFade(FaderDrawInfo* info)
+slot MosaicFader 74 void waitForMosaic()
+slot StageMosaicFader 68 void startFade()
+slot StageMosaicFader 6C void drawFade(FaderDrawInfo* info)
+slot StageMosaicFader 74 void waitForMosaic()
+slot CapFaderUraOmote 68 void startFade()
+slot CapFaderUraOmote 6C void drawFade(FaderDrawInfo* info)
+slot CapFaderUraOmote 74 void loadResources(sead::Heap* heap)
+slot CapFaderUraOmote 78 void convertCapture()
+slot CapFaderUraOmote 7C void updateCapture()
+slot CapFaderUraOmote 80 void onCaptureFadeChange(s32* change)
+slot LoadingFaderBattleOut 68 void startFade()
+slot LoadingFaderBattleOut 6C void drawFade(FaderDrawInfo* info)
+slot LoadingFaderBattleOut 74 void loadResources(sead::Heap* heap)
+slot LoadingFaderBattleOut 78 void convertCapture()
+slot LoadingFaderBattleOut 7C void updateCapture()
+slot WipeFader 68 void startFade()
+slot WipeFader 6C void drawFade(FaderDrawInfo* info)
+slot SimpleFader 68 void startFade()
+slot SimpleFader 6C void drawFade(FaderDrawInfo* info)
+slot LoadingFaderBattleOut 80 void onCaptureFadeChange(s32* change, s32 a2, s32 a3)
+slot MosaicFader 64 bool isCovering()
+slot MosaicFader 70 void startFrame()
+slot StageMosaicFader 64 bool isCovering()
+slot StageMosaicFader 70 void startFrame()
+slot CapFaderUraOmote 64 bool isCovering()
+slot CapFaderUraOmote 70 void startFrame()
+slot LoadingFaderBattleOut 64 bool isCovering()
+slot LoadingFaderBattleOut 70 void startFrame()
+slot WipeFader 64 bool isCovering()
+slot WipeFader 70 void startFrame()
+slot SimpleFader 64 bool isCovering()
+slot SimpleFader 70 void startFrame()
+slot ShadowLinkKandelaarJointCallback 0 s32 updateJoint(H3dSkeletonState* skeletonState, s32 joint)
+slot PlayerKandelaarJointCallback 0 s32 updateJoint(H3dSkeletonState* skeletonState, s32 joint)
+slot ShadowLinkState F8 void chooseNextState(u16 braceFrames)
+slot ShadowLinkState 108 void dropItem()
+slot ShadowLinkStateBomb 140 void enterSearch()
+slot ShadowLinkStateBomb 144 void executeSearch()
+slot ShadowLinkStateBomb 148 void exitSearch()
+slot ActorSerialFilter 0 bool matches(ActorBase* actor)
+slot HammerWallFilter 0 bool accepts(ContactInfo* contact)
+slot BlackShueyesTriangleJointCallback 0 s32 updateJoint(H3dSkeletonState* skeletonState, s32 joint)
+slot ShadowLinkStateShield 140 void chooseNextStateOrLower()
+slot SimpleWhiteFader 64 bool isCovering()
+slot SimpleWhiteFader 68 void startFade()
+slot SimpleWhiteFader 6C void drawFade(FaderDrawInfo* info)
+slot SimpleWhiteFader 70 void startFrame()
+func 003AD40C ObjMediumGanonBallChild::ObjMediumGanonBallChild(ActorParam* param)
+func 003AD394 bool ObjMediumGanonBallChild::onContact(ContactInfo* contact)
+func 003AE090 ObjMediumGanonMagicDark::ObjMediumGanonMagicDark(ActorParam* param)
+func 003ADE58 bool ObjMediumGanonMagicDark::onContact(ContactInfo* contact)
+func 003ADA40 static void ObjMediumGanonMagicDark::startAttack()
+func 003ADD04 static bool ObjMediumGanonMagicDark::isFinished()
+func 003AEF6C void MosaicFader::startFade()
+func 003AEF7C void MosaicFader::drawFade(FaderDrawInfo* info)
+func 003AF0BC void MosaicFader::updateFade()
+func 0055F1A8 bool MosaicFader::isCovering()
+func 002FE724 void MosaicFader::startFrame()
+func 003AEEB0 void MosaicFader::waitForMosaic()
+func 003AF0E4 MosaicFader::MosaicFader(sead::TaskConstructArg* arg)
+func 00549C10 s32 MosaicCapture::getFrameNum()
+func 003C1F8C void StageMosaicFader::waitForMosaic()
+func 003C209C StageMosaicFader::StageMosaicFader(sead::TaskConstructArg* arg)
+func 003BC2F0 CapFaderUraOmote::CapFaderUraOmote(sead::TaskConstructArg* arg, const sead::SafeString& name)
+func 003BC2A8 void CapFaderUraOmote::updateFade()
+func 003BBBD4 void CapFaderUraOmote::onFadeChange(s32* change)
+func 003BBC74 void CapFaderUraOmote::loadModel(const sead::SafeString& name, sead::Heap* heap)
+func 003BB8EC void CapFaderUraOmote::drawModel(s32 eye)
+func 003BB770 void CapFaderUraOmote::convertCapture()
+func 003BCA74 WipeFader::WipeFader(sead::TaskConstructArg* arg)
+func 00462A34 void Wipe::open()
+func 00462AA0 void Wipe::close()
+func 003C2178 void SimpleFader::startFade()
+func 003C2184 void SimpleFader::drawFade(FaderDrawInfo* info)
+func 003C21F4 SimpleFader::SimpleFader(sead::TaskConstructArg* arg, const char* name)
+func 003C2154 void SimpleFader::setFrames(s32 fadeOut, s32 wait, s32 fadeIn)
+func 003C2160 void SimpleFader::resetFrames()
+func 0053ED14 sead::Matrix34f* PlayerModel::getLeftLegMatrix()
+func 0053ED58 sead::Matrix34f* PlayerModel::getRightLegMatrix()
+func 002C2C9C ModelCreateArg::ModelCreateArg(ModelData* modelData)
+func 003B2808 void ShadowLinkStateBomb::throwBomb()
+func 003B2914 ShadowLinkStateBomb::ShadowLinkStateBomb(EnemyShadowLink* owner)
+func 003B4344 void ShadowLinkStateItem::playItemAnim()
+func 003B491C ShadowLinkStateItem::ShadowLinkStateItem(EnemyShadowLink* owner)
+func 003B7808 ShadowLinkStateArrow::ShadowLinkStateArrow(EnemyShadowLink* owner)
+func 003BD678 ShadowLinkStateHammer::ShadowLinkStateHammer(EnemyShadowLink* owner)
+func 003C1C74 void UraTexture::copyToFrameBuffer()
+func 003AEB00 void TagDoorOpenCloseChecker::checkOpened()
+func 003AEBF8 void TagDoorOpenCloseChecker::checkClosed()
+func 003AECF0 void TagDoorOpenCloseChecker::findDoors()
+func 003AF244 void destroyShadowLinkRoom(ShadowLinkRoom* room)
+func 0060A0F0 void createObjMediumGanonBallChild(ActorParam* param)
+func 0060A118 void createObjMediumGanonMagicDark(ActorParam* param)
+func 0060A144 void createTagDoorOpenCloseChecker(ActorParam* param)
+func 0060A368 void createTagActivateOnEventChecker(ActorParam* param)
+func 00688500 void createTaskMosaicFader(sead::TaskConstructArg* arg)
+func 00688538 void createTaskCapFaderUraOmote(sead::TaskConstructArg* arg)
+func 006885A0 void createTaskLoadingFaderBattleOut(sead::TaskConstructArg* arg)
+func 006885D8 void createTaskWipeFader(sead::TaskConstructArg* arg)
+func 00688610 void createTaskStageMosaicFader(sead::TaskConstructArg* arg)
+func 00688648 void createTaskSimpleBlackFader(sead::TaskConstructArg* arg)
+func 00688690 void createTaskSimpleWhiteFader(sead::TaskConstructArg* arg)
+func 003B01AC void ShadowLinkKandelaar::updateSwing()
+func 003B05CC ShadowLinkKandelaar::ShadowLinkKandelaar(EnemyShadowLink* owner)
+func 003BCE6C ShadowLinkHintGlasses::ShadowLinkHintGlasses(EnemyShadowLink* owner)
+func 003BE194 ShadowLinkStateIceRod::ShadowLinkStateIceRod(EnemyShadowLink* owner)
+func 003BFB18 ShadowLinkStateShield::ShadowLinkStateShield(EnemyShadowLink* owner)
+func 003C0C14 ShadowLinkStateFireRod::ShadowLinkStateFireRod(EnemyShadowLink* owner)
+func 003C16D8 ShadowLinkStateSandRod::ShadowLinkStateSandRod(EnemyShadowLink* owner)
+func 003BC894 LoadingFaderBattleOut::LoadingFaderBattleOut(sead::TaskConstructArg* arg)
+func 006883B0 void createTaskLoadingFader(sead::TaskConstructArg* arg)
+func 00688490 void createTaskLoadingFaderWhite(sead::TaskConstructArg* arg)
+func 006884C8 void createTaskBattleStartFader(sead::TaskConstructArg* arg)
+func 0068828C void createTaskFaderNone(sead::TaskConstructArg* arg)
+func 006883E8 void createTaskBootLoadFader(sead::TaskConstructArg* arg)
+func 0014A354 sead::FaderTaskBase* FaderMgr::startFader(FaderKind kind)
+func 0014AA1C bool SceneMgr::requestScene(const sead::TaskClassId& scene, FaderKind fader)
+func 004EF408 bool StageMgr::requestReload(FaderKind fader)
+func 004EF418 bool StageMgr::requestChange(StageLocation* location, FaderKind fader, bool isWholeCourse)
+func 004EFA7C bool StageMgr::requestCourseStart(FaderKind fader)
+func 004EFAB0 bool StageMgr::requestLastEntrance(FaderKind fader)
+func 004EFAE4 bool StageMgr::requestEscape(FaderKind fader)
+var 007128A8 bool sIsSlitChangeFlipped
+var 007128C0 const char* sSlitChangeAnimNames[4]
+var 00709FC8 ShadowLinkRoom sShadowLinkRooms[29]
+var 00796774 sead::TaskClassId sFaderClassIds[15]
+local 003AD198 shadowScale=b1020 newEffect=b20 position=72,0.1.r1 effectUser=56,0.0.r1
+local 003AD394 isAccepted=1a,0.0.r0
+local 003AD40C shadowScale=b50 ownerId=b34 shapeFlags=0,0.93.r0 newCollider=0,0.99.r0 newShape=0,0.87.r0 parent=14e,0.5.r0 ball=16a,0.1000.r0
+local 003ADA40 manager=19,0.1000.r0
+local 003ADB10 timer=0,0.4.r0 startRadius=13,0.4.s0 radius=13,0.6.s0 diameter=13,0.9.s1 parent=26,0.4.r5
+local 003ADCC8 radius=0,0.7.s0 diameter=0,0.9.s1
+local 003ADD04 manager=19,0.1000.r0
+local 003ADDE0 timer=10,0.3.r1
+local 003ADE58 toPlayer=b18
+local 003ADEA4 spawnParam=b2f8 target=b34 playerMove=b28 nextTimer=b,1.0.r1 toTargetX=11,0.26.s5 toTargetZ=11,0.27.s1 distance=34,0.4.s4 scale=3c,0.0.s0 spawnedNum=43,0.35.r1
+local 003AE090 newCollider=cd,0.1.r0 newShape=d2,0.5.r0 function0=e0,0.35.r0 function1=e0,0.35.r1 work=b4c
+local 003AE590 createArg=b58
+local 003AE670 rotation=b70 matrix=b40 result=1a,1.0.r0 matrixRow=21,0.1.r5
+local 003AEB00 openedNum=0,0.2.r8 check=0,0.5.r4
+local 003AEBF8 closedNum=0,0.2.r8 check=0,0.5.r4
+local 003AECF0 newCheck=b30 doorNum=6,0.1.r8 link=6,0.3.r4 linkIndex=a,0.1.r1 door=10,0.6.r0
+local 003AEEB4 state=0,0.1.r0 captureHeap=f,0.6.r0 mosaicFrames=1e,0.6.r5
+local 003AF0E4 capture=0,0.20.r0
+local 003AFA60 createArg=b68 prevHeap=b,1.0.r6 newAnimator=10,0.21.r0 rotationJoint=39,0.29.r0 joint=39,0.43.r0 transform=39,0.31.r0
+local 003AFCD8 handPosition=b18 lightId=bc handMatrix=0,0.9.r0
+local 003AFEE8 request=b68
+local 003AFF94 request=ba4 lightId=b44 handPosition=b3c track=28,0.1.r0 handMatrix=3f,0.8.r0
+local 003B01AC localMove=b30 move=b24 targetAngle=b18 angle=76,1.0.r0 parentMatrix=19,0.4.r5 transform=0,0.5.r0 prevVelocityX=53,0.0.s0 prevVelocityY=53,0.4.s1 prevVelocityZ=53,0.4.s2 velocityX=53,0.8.s2 velocityZ=53,0.11.s0 speedDiff=53,0.15.s0 downMove=6d,0.3.s2 sideMove=6d,0.4.s1
+local 003B05CC ownerId=b3c
+local 003AFE34 matrix=b68 rotation=b38
+local 003B1998 canChange=0,0.5.r0 oldState=a,0.2.r0 exitAdjust=14,0.1.r12 prevState=24,0.1.r1 newState=2c,0.1.r0 stateName=35,0.3.r0 enterState=40,0.0.r0 enterAdjust=45,0.1.r3
+local 003B1C20 toBomb=b20 bomb=17,0.1000.r0 toBombX=42,0.15.s0 toBombZ=42,0.16.s1
+local 003B1DC4 timer=f,0.3.r0
+local 003B1E64 bomb=2c,0.1000.r0
+local 003B1FC4 request=b88 bomb=18,0.1000.r0 carryAnim=27,0.5.r0 isCarryAnim=27,0.9.r0 runAnim=4b,0.5.r0 isRunAnim=5b,1.0.r0
+local 003B21C4 bomb=16,0.1000.r0
+local 003B22A0 bomb=18,0.1000.r0
+local 003B2390 moveInput=0,0.11.r0
+local 003B23E0 framesLeft=0,0.6.r0
+local 003B244C throwDirection=b20 bomb=18,0.1000.r0
+local 003B25C8 ownerId=b14 bombId=30,1.0.r0 moveInput=0,0.11.r0 itemLevel=0,0.12.r1 bomb=20,0.9.r5
+local 003B26C0 random=0,0.9.F0
+local 003B2808 throwDirection=b20 bomb=18,0.1000.r0
+local 003B4108 canChange=0,0.5.r0 oldState=a,0.2.r0 exitAdjust=14,0.1.r12 prevState=24,0.1.r1 newState=2c,0.1.r0 stateName=35,0.3.r0 enterState=40,0.0.r0 enterAdjust=45,0.1.r3
+local 003B4344 toPlayer=29,0.5.r0
+local 003B4E9C matrix=b78 rotation=b48
+local 003B4FAC work=bb8 headModel=d,0.0.r6 bodyModel=59,0.0.r6 followModel=9d,0.0.r6 followModel2=f6,0.0.r5
+local 003B54E0 createArg=bb8 newAnimator=0,0.9.r0 request=b70 animator=13,0.36.r0 track=45,0.1.r2
+local 003B56FC createArg=b48
+local 003B5790 matrix=b68 rotation=b38
+local 003B5840 createArg=bb8 newAnimator=0,0.8.r0 rotationJoint=12,0.33.r0 joint=12,0.47.r0 transform=12,0.35.r0 request=b7c
+local 003B59C8 request=b68
+local 003B5A18 localMove=b28 move=b1c targetAngle=b10 angle=74,1.0.r0 parentMatrix=23,0.0.r0 transform=e,0.4.r0 prevVelocityX=50,0.0.s0 prevVelocityY=50,0.4.s1 prevVelocityZ=50,0.4.s2 velocityX=50,0.10.s0 velocityY=50,0.8.s2 velocityZ=50,0.8.s3 speedDiff=50,0.16.s0 downMove=6b,0.3.s2 sideMove=6b,0.4.s1
+local 003B5E14 newLayout=a,0.1.r0 layout=f,0.0.r8 animNum=17,1.0.r6 itemIcon=30,0.1.r0 touchArea=3d,0.3.r0 sameTouchArea=45,0.6.r0
+local 003B6DEC ballPosition=b18 group=d,1.0.r0 ball=1d,0.0.r2 ballIndex=1d,0.1.F0 triangleModel=6,1.0.r5 jointMatrix=25,0.8.r0 cornerY=25,0.5.k-20
+local 003B7194 wantedRoom=0,0.2.r2 found=0,0.3.r4 i=d,0.0.r1
+local 003B72A0 canChange=0,0.5.r0
+local 003B72D8 moveInput=0,0.7.r0
+local 003B73DC timer=f,0.3.r0
+local 003B7480 aimAnim=6,0.3.r0
+local 003B75AC moveInput=0,0.16.r0
+local 003BB680 jointMatrix=7,0.3.r1
+local 003BB6CC createArg=b48
+local 003BB774 newAnimator=0,0.13.r0 animator=28,0.5.r0 frames=28,0.13.r1 frames2=41,0.4.r0 secondResource=3e,0.0.r0
+local 003BBADC offset=b20 isStillCovering=8,0.3.r0
+local 003BC0AC request=b78 state=0,0.6.r1
+local 003BC218 color=b18 alpha=10,0.4.s0
+local 003BC468 newAnimator=0,0.13.r0 newMaterialAnimator=1a,0.15.r0
+local 003BC614 request=b90 state=0,0.2.r0
+local 003BC77C color=b20 alpha=2e,0.6.s0 state=0,0.4.F0
+local 003BC9B4 color=b18 alpha=a,0.4.s0
+local 003BCA74 wipe=0,0.21.r0
+local 003BCBA4 createArg=b58 prevHeap=b,1.0.r5
+local 003BCD80 framesLeft=5,0.2.r0
+local 003BD130 canChange=0,0.5.r0
+local 003BD168 track=34,0.2.r0 frame=34,0.3.s1 prevFrame=34,0.3.s2 endFrame=34,0.4.s3
+local 003BD358 timer=f,0.3.r0
+local 003BD3FC holdAnim=c,0.3.r0
+local 003BD4C8 moveInput=0,0.7.r0
+local 003BDC48 canChange=0,0.5.r0
+local 003BDD44 timer=f,0.3.r0
+local 003BDDE8 holdAnim=6,0.3.r0
+local 003BDE4C random=36,0.3.r0
+local 003BEF58 canChange=0,0.5.r0 oldState=a,0.2.r0 exitAdjust=14,0.1.r12 prevState=24,0.1.r1 newState=2c,0.1.r0 stateName=35,0.3.r0 enterState=40,0.0.r0 enterAdjust=45,0.1.r3
+local 003BF374 timer=f,0.3.r0
+local 003BF418 request=b70 raiseAnim=c,0.5.r0
+local 003BF4F8 knockBack=b48 direction=b3c fromAttacker=b30 attacker=c,0.15.r5 parentActor=3a,0.5.r6 attackerParent=4c,0.1001.r0 fromAttackerX=59,0.4.s2 fromAttackerY=59,0.5.s1 fromAttackerZ=59,0.6.s0 knockBackX=59,0.10.s5 knockBackY=59,0.11.s4 knockBackZ=59,0.12.s3 velocity=7b,0.3.r0
+local 003BF784 request=b78 holdAnim=24,0.4.r0
+local 003BF8F0 toPlayer=b18 angle=12,1.0.r0 toPlayerZ=0,0.8.s2 toPlayerX=0,0.10.s1
+local 003C0128 createArg=b48
+local 003C01BC createArg=b48
+local 003C0228 legMatrix=6,0.0.r0
+local 003C0660 canChange=0,0.5.r0
+local 003C0768 timer=f,0.3.r0
+local 003C080C holdAnim=6,0.3.r0
+local 003C0870 random=36,0.3.r0
+local 003C09AC result=a,1.0.r0
+local 003C0A54 moveInput=0,0.7.r0
+local 003C11E4 canChange=0,0.5.r0
+local 003C12E0 timer=f,0.3.r0
+local 003C1384 holdAnim=6,0.3.r0
+local 003C13E8 random=36,0.3.r0
+local 003C1558 moveInput=0,0.5.r0
+local 003C1D1C sizeAddress=b28 camera=7,0.3.r10 viewMatrix=11,0.4.r9 projectionMatrix=11,0.8.r11 afterBind=11,0.16.r2 commandSize=11,0.22.r8 callStart=29,0.5.r0 afterCall=29,0.10.r0 blockStart=3c,0.1.r0 nextSizeAddress=3c,0.2.r2 firstBlockSize=3c,0.3.F0
+local 003C1EEC createArg=b48
+local 003C1FC4 state=0,0.1.r0 pictureHeap=8,0.15.r0
+local 003C209C capture=0,0.20.r0
+local 003C3594 headMatrix=b68 turnedHeadMatrix=b1068 matrix=b98 up=b2068 side=b5c forward=b50 newSide=b205c handForward=b2050 handUp=b305c handSide=b3068 newHandUp=b405c
+local 003B44D4 drinkEffect=b20 purpleEffect=b18 useBottle=a8,0.3.r2 action=a8,0.4.r1 isOpening=62,0.5.r0 isFinished=9c,0.7.r0 track=1c,0.4.r0 frame=1c,0.5.s1 prevFrame=1c,0.5.s2 endFrame=1c,0.6.s3 drinkTrack=9c,0.4.r0 drinkTrack2=af,0.3.r0 openTrack=6b,0.3.r0 fruitTrack=f3,0.3.r0 fruitFrame=f3,0.4.s1 fruitPrevFrame=f3,0.4.s2 fruitEndFrame=f3,0.5.s3 bottle=28,0.2.r0 usedBottle=a8,0.1.r0 fruit=fe,0.2.r0
+local 003AEF7C black=b1020 white=b20 alpha=0,0.6.s0 doubleRate=0,0.5.s2 screen2=20,0.1.F0
+local 003C2184 color=b20 graphicsContext=b108 alpha=0,0.9.s0
+local 003BC2F0 capture=0,0.25.r0
+local 003BBBD4 prevHeap=11,1.0.r5
+local 003BB8EC newAddress=b3c commandWriter=b38 address=b18 viewMatrix=0,0.5.r4 projectionMatrix=0,0.6.r6 drawable=3a,1.1.r0
+local 003BBC74 textureUnit=b5c0 commands=b518 work=b1e0 nameLength=4f,0.4.r4 pathLength=4a,0.1.r5 nameText=64,0.5.r0 resource=71,0.39.r0 address=c4,0.7.k-1472

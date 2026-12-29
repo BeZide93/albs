@@ -1,0 +1,1 @@
+SRCRecordPanel::SRCRecordPanel() : mText(NULL) {}

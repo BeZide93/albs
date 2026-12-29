@@ -1,0 +1,79 @@
+func 002E1BB4 CameraRequest::CameraRequest(s32 frames)
+size TextMenuItem 5C
+struct TextMenuItemNode 64 TextMenuItem
+field TextMenuItemNode 5C sead::ListNode mListNode
+field TextMenuListPage 90 TextMenuItemNode* mFreeItems
+field TextMenuListPage 94 TextMenuItemNode* mItemBuffer
+class 006DE858 ModelTexture
+same S_002FF73C ModelTexture
+file C_006DE858 Gfx/ModelTexture
+size ModelTexture 18C
+func 00300548 ModelTexture::~ModelTexture()
+slot ModelTexture 10 void clear(bool isByCpu)
+slot ModelTexture 14 void draw(CommandWriter* writer)
+field ModelTexture 18 ModelTexture* mNodeOwner
+field ModelTexture 1C sead::ListImpl* mList
+parent C_006EAA48 ModelTexture
+func 003C1EA0 UraTexture::~UraTexture()
+func 001063C0 VramHeapSet::VramHeapSet()
+size VramHeapPair 10
+field VramHeapSet 0 VramHeapPair mPairs[7]
+func 00601D98 void nngxAddL2BTransferCommand(nngx::Cmdlist* cmdlist, s32 source, s32 destination, s32 width, s32 height, s32 format, s32 blockSize)
+func 005FF2A8 void nngxAddL2BTransfer(nngx::Cmdlist* cmdlist, s32 source, s32 destination, s32 width, s32 height, s32 format, s32 blockSize)
+func 00601600 void nngxStopCmdlist()
+func 003E3F00 void nn::gxlow::disableInterrupts()
+func 003E3F10 void nn::gxlow::enableInterrupts()
+struct nn::cec::RawMessageId 8
+field nn::cec::RawMessageId 0 s32 mWords[2]
+file nn::cec::RawMessageId Net/RawMessageId
+note nn::cec::RawMessageId A message's id as it lies in a file, without a constructor.
+field nn::cec::MessageBox 564 nn::cec::RawMessageId mOutboxIndex[99]
+func 003D3588 void nn::fnd::DateTime::set(s32 year, s32 month, s32 day, s32 hour, s32 minute, s32 second, s32 milliSecond)
+field nn::hid::TouchPanelLifoRing 0 s64 mTick
+field nn::hid::TouchPanelLifoRing 8 s64 mPreviousTick
+func 003E6100 void nn::hid::TouchPanelLifoRing::read(nn::hid::TouchPanelStatus* out, s32 num, s32* outReadNum, s64* tick, s32* index)
+func 001124C8 void nw::eft::System::initializeEmitter(nw::eft::EmitterInstance* emitter, nw::eft::EmitterData* data, s32 resourceId, s32 emitterSetId, u32 seed, bool keepsCreateId)
+func 001132CC nw::eft::ShaderProgram* nw::eft::Resource::getShaderProgram(s32 emitterSetId, s32 index)
+field nw::eft::ResEmitterSet 28 nw::eft::ShaderProgram** mShaderPrograms
+field nw::eft::ResEmitterSet 30 nw::eft::Primitive** mPrimitives
+field nw::eft::EmitterInstance F4 nw::eft::Primitive* mPrimitives[2]
+field nw::eft::Primitive 68 nn::gr::Vertex mVertex
+field nw::eft::Primitive 7F8 nn::gr::IndexStream mIndexStream
+field nw::font::DispCharacter 8 u32 mColors[2]
+field nw::font::PrintContext 10 f32 mOriginY
+field nw::font::PrintContext 14 f32 mScaleX
+field nw::font::PrintContext 18 f32 mScaleY
+field nw::font::PrintContext 1C u32 mFlags
+field nw::font::PrintContext 20 u16 mPreviousCode
+size nw::font::PrintContext 24
+note nw::font::PrintContext.mFlags 1 no character space before the next character.
+func 0067FB14 f32 nw::font::TextWriterBase::calculateLineWidth(const char16* text, s32 length)
+field WallTracerWork 0 sead::PtrArray<WallPolygon> mPolygons
+field WallTracerWork 14 sead::PtrArray<WallPolygon> mBodyPolygons
+field WallTracerWork 28 s32 mClipTriangleNum
+field WallTracerWork 2C s32 mClipTriangleMax
+field WallTracerWork 30 ClipTriangle* mClipTriangles
+field WallTracer 4 sead::PtrArray<WallPolygon>* mOtherPolygons
+field WallTracer 3BB4 sead::PtrArrayImpl mUnusedPolygons
+field WallTracer 3BC0 void* mUnusedPolygonBuffer[128]
+field WallTracer 3DC3 bool mIgnoresObstacles
+field WallTraceArg 6C f32 mExitRadius
+field WallTraceArg 94 bool mIgnoresObstacles
+field WallTraceArg 95 bool mKeepsMesh
+field WallTraceArg 97 bool mIsCacheUsed
+field WallTraceArg 98 sead::Vector3f* mApproach
+note WallTraceArg.mExitRadius How much room there has to be in front of the wall; if there is less, the attribute says that it can't be left.
+note WallTraceArg.mIgnoresObstacles What only blocks the way along a wall doesn't count, if there was a wall the last time.
+note WallTraceArg.mKeepsMesh If there was a wall the last time, the picture isn't cut out again, only moved.
+note WallTraceArg.mApproach The move that led to the wall: what it went through counts as touched.
+field FrescoSegment 96 bool mReachesTop
+struct TriangleStartArray C
+field TriangleStartArray 0 s32 mNum
+field TriangleStartArray 4 s32 mMax
+field TriangleStartArray 8 s32* mValues
+note TriangleStartArray The first triangle of each segment in the mesh that WallTracer::trace makes.
+var 007AB5EC TriangleStartArray sTriangleStarts
+var 007AB5F8 s32 sTriangleStartBuffer[32]
+var 00726100 s32 sTriangleStartsGuard
+var 007AF3BC sead::Vector2f sNoCornerPoints[3]
+var 0072719C s32 sNoCornerPointsGuard

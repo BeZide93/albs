@@ -1,0 +1,40 @@
+#pragma once
+
+#include "Types.hpp"
+
+enum EnemyReactionKind
+{
+    cRT_None = 0,
+    cRT_SandPillarLiftUp = 1,
+    cRT_Comeback = 2,
+    cRT_AttackBack = 3,
+    cRT_Boyoyon = 4,
+    cRT_HammerShockFreeze = 5,
+    cRT_TornadoFreeze = 6,
+    cRT_BoomerangHookshotFreeze = 7,
+    cRT_SandRodFaint = 8,
+    cRT_ShadowLinkFaint = 9,
+    cRT_DalianFaint = 10,
+    cRT_Launch = 11,
+    cRT_LaunchLava = 12,
+    cRT_SinkingSand = 13,
+    cRT_ZeroKnockBack = 14,
+    cRT_SmallKnockBack = 15,
+    cRT_KnockBack = 16,
+    cRT_BigKnockBack = 17,
+    cRT_IceKnockBack = 18,
+    cRT_IceFreeze = 19,
+    cRT_HammerFlatDie = 20,
+    cRT_Fall = 21,
+    cRT_FallNoStruggle = 22,
+    cRT_FallToWater = 23,
+    cRT_FallToWaterNoStruggle = 24,
+    cRT_FallToLava = 25,
+    cRT_FallToLavaNoStruggle = 26,
+    cRT_FallToSinkingSand = 27,
+    cRT_FallToSinkingSandNoStruggle = 28,
+    cRT_DrinkPurple = 29,
+    cRT_SpecialDieKnockBack = 30,
+    cRT_IceBreak = 31,
+    cRT_HammerBreak = 32,
+};

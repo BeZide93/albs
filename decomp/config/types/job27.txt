@@ -1,0 +1,744 @@
+class S_00170328 CommandWriter
+class S_00170378 RenderContext
+class S_005681C0 H3dMesh
+class S_005681C0_10 H3dSubMesh
+class S_003CBE84_ H3dTextureMatrices
+class S_003FA8AC_40 RenderEnvironmentCamera
+class S_003CBCDC nn::gr::FragmentLight
+class S_003CBC74 nn::gr::LightSource
+class S_003CBB00 nn::gr::RenderState
+class S_00563A5C nn::gr::Viewport
+class S_00563170_ nn::gr::Scissor
+class 006C8AF4 MeshDrawable
+class 006F553C MaterialHookList
+class S_0056497C DepthRange
+class S_00568224_ VisibleRuns
+class S_005688C0___0 H3dIndexRun
+class S_00567198 CullingIterator
+class 006E62DC LightFollower
+class 006C8B14 DynamicMeshDrawable
+class 006EF60C LightMgrDisposer
+class 006D2490 EffectCallback
+class S_0035229C xlink::EventArgELink
+class S_003EEF88 nw::eft::Particle
+class 006F7CEC MassTileIceTouchDelegate
+class 006F4D34 MassTileIceContactDelegate
+class S_0016F43C MassTileIceUnit
+class 006F0E50 KclShape
+class 006F0EF4 KclResource
+class S_00561FF0_ nn::gr::LogicOp
+class S_00562530 nn::gr::ShadowMap
+class S_00562430_ nn::gr::AlphaTest
+class S_00561E28 nn::gr::StencilTest
+class S_00562488 nn::gr::DepthTest
+class S_00561F74 nn::gr::CullingTest
+class S_00562060 nn::gr::WBuffer
+class S_00562280 nn::gr::FrameBufferAccess
+class S_00273AA4 DrawableListNode
+same S_003FC2F8_ H3dMaterialState
+same S_003FA8AC_ H3dMaterialState
+same S_00565D80 H3dMaterialState
+same S_00564C14 H3dMaterial
+same S_00564C14_0 H3dMaterialParams
+same S_00564C14_0_8 H3dShader
+same S_003FA8AC RenderEnvironment
+same S_003FC2F8 LightCommands
+same S_C_006D78B4_98 ShaderEntry
+same S_005681C0_B0_0 ShaderEntry
+same S_00568224__ nn::gr::BindSymbol
+same S_00568224 H3dSkeletonState
+same S_005681C0_2C H3dModel
+same S_001712B4__2C H3dModel
+same S_005681C0_2C_68 H3dMeshCulling
+same S_004CF6E0 ActorModel
+same S_0016D37C ActorModel
+same S_0016D47C_8 ConstantColorHook
+same S_0016EA5C_ ActorParam
+same S_00276E6C_ MapRooms
+same S_004A8EB4 sead::SafeString
+same S_002C1E4C CommandWriter
+same S_001712B4_ H3dMesh
+same S_003CBCDC_ nn::gr::FragmentLight
+same S_005626C0 nn::gr::FragmentLight
+same S_00562930 nn::gr::FragmentLight
+same S_00562978 nn::gr::LightSource
+same S_00562A88_ nn::gr::LightSource
+same S_C_006D78B4_A8 MaterialHookList
+same S_00568798 VisibleRuns
+same S_001B7D64_88_0 VisibleRuns
+same S_005688C0__ VisibleRuns
+same S_00567198__10 H3dIndexRun
+same S_00567198_ H3dMeshCulling
+same S_005688C0_ H3dMesh
+same S_005688C0__2C H3dModel
+same S_004CFA28 ActorModel
+same S_004CFA28_50_8 H3dModel
+same S_004CFA28__ PartCullingEntry
+same S_003879AC LightFollower
+same S_0016B0E4 sead::Vector3f
+same S_00111188_38 EffectCallback
+same S_004A323C__8_38 EffectCallback
+same S_001FFE2C xlink::EventArgELink
+same S_001FFE2C_10 nw::eft::Handle
+same S_003522A8 EventPlayer
+same S_0016BCBC sead::Color4f
+same S_003EEF88_ sead::Color4f
+same S_003E6D64 nw::eft::EmitterSet
+same S_003E6D64_D8 nw::eft::EmitterData
+same S_003EEF88_144 nw::eft::EmitterInstance
+same S_003EEF88_144_18 nw::eft::EmitterSet
+same S_003EEF88_144_D8 nw::eft::EmitterData
+same S_0026F16C EffectLight
+same S_0026F16C__ sead::Vector3f
+same S_0016A65C_4 sead::Color4u8
+same S_0016A65C_C sead::Color4u8
+same S_0016A65C_14 sead::Color4u8
+same S_0016A65C_1C sead::Color4u8
+same S_0065888C StateMachineBase
+same S_0016EC48 MapRoom
+same S_002771B4 ContactInfo
+same S_0016F7D4 MassTileIceUnit
+same S_0016F814 MassTileIceUnit
+same S_00431F28 KclShape
+same S_004EDB1C KclShape
+same S_004EDB1C_ CollisionBody
+same S_004EDAB0 sead::Vector3f
+same S_00561FF0__4 nn::gr::RenderState
+same S_00562530_14 nn::gr::RenderState
+same S_00562430__4 nn::gr::RenderState
+same S_00561E28_14 nn::gr::RenderState
+same S_00562488_4 nn::gr::RenderState
+same S_00562280_0 nn::gr::RenderState
+same S_004A8D80 ModelLoadArg
+same S_0042E7F4 KclShape
+enum Actor/Object/MassTileIceState u8 { cMassTileIceState_Whole = 0, cMassTileIceState_Cracked = 1, cMassTileIceState_Gone = 2, cMassTileIceState_Hidden = 3 }
+size CommandWriter 14
+size H3dMesh 38
+size H3dSubMesh 34
+size H3dTextureMatrices 94
+size RenderEnvironmentCamera 6C
+size nn::gr::FragmentLight 1B0
+size nn::gr::LightSource 2C
+size nn::gr::RenderState 80
+size nn::gr::Viewport 10
+size nn::gr::Scissor 1C
+size H3dIndexRun 8
+size VisibleRuns C
+size H3dMeshCulling 1C
+size C_006D78B4 8C
+size LightFollower A4
+size MeshDrawable AC
+size xlink::EventArgELink 18
+size nw::eft::Particle 148
+size MassTileIceTouchDelegate 10
+size MassTileIceContactDelegate 10
+size MassTileIceUnit 3C
+size nn::gr::LogicOp 8
+size nn::gr::ShadowMap 18
+size nn::gr::AlphaTest 8
+size nn::gr::StencilTest 18
+size nn::gr::DepthTest 8
+size nn::gr::CullingTest 8
+size nn::gr::WBuffer 18
+size nn::gr::FrameBufferAccess 4
+size DrawableListNode 10
+file C_006C8AF4 Gfx/MeshDrawable
+file C_006E62DC Gfx/LightFollower
+file C_006C8B14 Gfx/DynamicMeshDrawable
+file C_006D78B4 Gfx/Drawable
+file C_006EF60C Gfx/LightMgrDisposer
+file F_0016A91C Gfx/LightMgrAddTransition
+file F_0016B110 Gfx/LightMgrSetLightSet
+file F_0016B2E4 Gfx/LightMgrLoadResource
+file F_0016B444 Gfx/LightMgrStartEnvironment
+file F_0016B5B8 Gfx/LightMgrChangeEnvironment
+file F_0016B8DC Gfx/LightMgrApplyPlayerLights
+file F_0016BAF8 Gfx/LightMgrAddLitNum
+file F_0016C42C Gfx/LightMgrDirections
+file C_006D2490 Effect/EffectCallback
+file C_006CEF1C Scene/SceneEnv
+file F_0016CF38 Gfx/GlassFilter
+file C_006C8914 Field/MapRoom
+file F_0016E8F8 Field/MapRoomStates
+file C_006D79E4 Field/MapRooms
+file MapVRSimple Field/MapVRSimple
+file MassFloorBg Actor/Object/MassFloorBg
+file MassTileIce Actor/Object/MassTileIce
+file C_006F7CEC Actor/Object/MassTileIceUnit
+file C_006F3A00 Menu/DigitalTimer
+note CommandWriter Where the next GPU commands go; the first part of a CommandList. A call ends the current block, so its size is written afterward.
+note RenderContext What the GPU is already set to while drawables are drawn, so that only what differs gets written.
+note H3dSubMesh Skinning: 1 smooth, 2 rigid.
+note H3dMesh The low byte of the key is the priority, bits 8 and 9 are the layer.
+note H3dMaterialState Bits of the flags: 1 lit, 0x10 fog, 0x20 polygon offset, 0x80 commands were rebuilt, 0x100 dirty, 0x200 colors, 0x400 combiner constants, 0x800 blend color, 0x1000 to 0x4000 texture coordinates and 0x8000 border colors changed.
+note H3dMaterialParams Bits of the fragment flags: 1 recalculates bump normals, 2 clamps highlights, 4 and 8 distribution tables, 0x10 reflection tables, 0x20 and 0x40 geometric factors. The frame access offset is where the depth and color access commands lie in the fragment commands.
+note nn::gr::LightSource Positions are 16-bit, attenuations 20-bit floats, as the GPU takes them.
+note DepthRange Bit 31 of the format is set for a w-buffer, bits 24 to 30 are the bits per depth value, the rest is the fixed offset.
+note VisibleRuns The parts of a mesh's indices that are in view.
+note H3dMeshCulling A tree of boxes: each node has the numbers of its two children, of the next node to look at when it is out of view, and of its index runs.
+note 00170378 Writes the shader only if the last drawable had another one.
+note 001708A0 Writes only what differs from the last drawable's material.
+note 00564C14 Uses the light commands made earlier and adds the lights' positions, which change with the camera.
+note 003CBE84 The GPU wants the parts of each vector in reverse order.
+note 003CBDDC The GPU's 16-bit float: 5 bits of exponent, 10 of mantissa.
+note 003CBE20 The GPU's 24-bit float: 7 bits of exponent, 16 of mantissa.
+note MaterialHookList The hooks of one drawable, called each time its material is applied.
+note LightFollower Moves lights of an environment with the player, a little toward the camera. Flags: 1 has a position, 2 active, 4 jumped last time, 8 at the camera itself, 0x10 and 0x20 the second and the third position stay where they are.
+note 0016B0E4 The number of the light is not used: all lights of a slot have one position.
+note DynamicMeshDrawable Draws a model whose triangles are made anew each frame.
+note EffectCallback What Nintendo's effect link tells the game: starts the sound that belongs to an effect, and lights effects like the place they are in.
+note 003522A8 The sound is called like the effect, with el_ before it.
+note 001FFE2C Effects with one of two flags shine: they set an effect light from the color of their first particle.
+note 003E6D64 Counts only emitters that are still alive.
+note 0016A7E8 Takes the colors that the other set has; an alpha of 255 means that it has none.
+note 0016D37C The model fills the view at the distance where both eyes see the same.
+note 0016E7AC Waits until the room's actors are there.
+note MapVRSimple A background that always stays around the camera.
+note MassFloorBg The solid boxes for the blocks of a floor; it has no model.
+note MassTileIceUnit One of the ice tiles that a MassTileIce looks after.
+note MassTileIce Ice tiles that crack and break when somebody stands on them for a while, melt from fire and grow again.
+note 0016F954 Broken by weight, or else melted.
+note KclShape The triangles of a KCL file, for things that don't turn or grow.
+note DigitalTimer The time shown during a minigame, either gone by or left.
+note 00481810 Chooses which function of MiniGameMgr gives the time.
+note 0016E5A0 The commands go to video memory unless it is asked for main memory.
+note nn::gr::RenderState How the GPU mixes a drawn pixel into the picture; each part knows the whole, because together they decide which buffers are read and written.
+note 004ED9F4 Only when the KCL's box comes near enough to the sphere around the sweeps.
+note 0020029C The color the emitter set had without the light is kept in EffectMgr, so that it can be lit anew.
+field CommandWriter 0 u32* mCurrent
+field CommandWriter 4 u32* mStart
+field CommandWriter 8 u32* mBlockStart
+field CommandWriter C u32* mBlockSizeAddress
+field CommandWriter 10 s32 mFirstBlockSize
+field RenderContext 0 ShaderBinaryHeader* mShaderBinary
+field RenderContext 4 s16 mVertexProgram
+field RenderContext 6 s16 mGeometryProgram
+field RenderContext 10 RenderEnvironment* mEnvironment
+field RenderContext 14 s32 mMaterialId
+field RenderContext 18 bool mHasMaterialChanges
+field RenderContext 19 s8 mFogIndex
+field RenderContext 1A s16 mLightSetIndex
+field H3dMesh 0 u16 mMaterialIndex
+field H3dMesh 4 u16 mNodeIndex
+field H3dMesh 6 u16 mKey
+field H3dMesh 8 u32* mEnableCommands
+field H3dMesh C s32 mEnableCommandNum
+field H3dSubMesh 0 u8 mSkinning
+field H3dSubMesh 2 u16 mBoneIndexNum
+field H3dSubMesh 4 u16 mBoneIndices[20]
+field H3dSubMesh 2C u32* mCommands
+field H3dSubMesh 30 s32 mCommandNum
+field H3dMesh 10 H3dSubMesh* mSubMeshes
+field H3dMesh 14 s32 mSubMeshNum
+field H3dMesh 18 u32* mDisableCommands
+field H3dMesh 1C s32 mDisableCommandNum
+field H3dMesh 2C H3dModel* mModel
+field H3dModel 40 H3dMesh* mMeshes
+field H3dModel 68 H3dMeshCulling* mCullings
+field H3dMaterial 10 u32* mTextureCommands
+field H3dMaterial 14 s32 mTextureCommandNum
+field H3dMaterialParams 0 s32 mId
+field H3dMaterialParams 6 u8 mFragmentFlags
+field H3dMaterialParams 7 u8 mFrameAccessOffset
+field H3dMaterialParams A4 u8 mLayerConfig
+field H3dMaterialParams A5 u8 mFresnelSelector
+field H3dMaterialParams A6 u8 mBumpMode
+field H3dMaterialParams A7 u8 mBumpTexture
+field H3dMaterialParams A8 u32 mLutInputCommands[6]
+field H3dMaterialParams C4 f32 mPolygonOffset
+field H3dMaterialState C u32* mCurrentCommands
+field H3dMaterialState 10 s32 mCurrentCommandNum
+field H3dMaterialState 1C s32 mCommandIndex
+field H3dTextureMatrices 0 sead::Vector4f mRows[8]
+field H3dTextureMatrices 80 sead::Vector2f mTranslation
+field H3dTextureMatrices 90 bool mHasTranslation
+field H3dMaterialState 54 H3dTextureMatrices mTextureMatrices
+field RenderEnvironmentCamera 0 u8 mFlags
+field RenderEnvironmentCamera 1 u8 mProjectionKind
+field RenderEnvironmentCamera 4 sead::Matrix34f mProjection
+field RenderEnvironmentCamera 34 sead::Matrix34f mView
+field RenderEnvironmentCamera 64 f32 mNear
+field RenderEnvironmentCamera 68 f32 mFar
+field nn::gr::LightSource 0 u8 mIndex
+field nn::gr::LightSource 1 bool mIsTwoSided
+field nn::gr::LightSource 2 bool mUsesGeometricFactor0
+field nn::gr::LightSource 3 bool mUsesGeometricFactor1
+field nn::gr::LightSource 4 u8 mDiffuseColor[3]
+field nn::gr::LightSource 7 u8 mAmbientColor[3]
+field nn::gr::LightSource A u8 mSpecular0Color[3]
+field nn::gr::LightSource D u8 mSpecular1Color[3]
+field nn::gr::LightSource 10 u32 mPositionXY
+field nn::gr::LightSource 14 u32 mPositionZ
+field nn::gr::LightSource 18 bool mIsDirectional
+field nn::gr::LightSource 1C u32 mAttenuationBias
+field nn::gr::LightSource 20 u32 mAttenuationScale
+field nn::gr::LightSource 24 u32 mSpotDirectionXY
+field nn::gr::LightSource 28 u32 mSpotDirectionZ
+field nn::gr::FragmentLight 0 u8 mAmbientColor[3]
+field nn::gr::FragmentLight 4 nn::gr::LightSource mSources[8]
+field nn::gr::FragmentLight 164 bool mIsSourceEnabled[8]
+field nn::gr::FragmentLight 16C bool mIsSpotEnabled[8]
+field nn::gr::FragmentLight 174 bool mIsDistanceAttenuationEnabled[8]
+field nn::gr::FragmentLight 17C bool mIsShadowEnabled[8]
+field nn::gr::FragmentLight 184 u8 mLayerConfig
+field nn::gr::FragmentLight 185 u8 mFresnelSelector
+field nn::gr::FragmentLight 186 u8 mShadowTexture
+field nn::gr::FragmentLight 187 u8 mBumpMode
+field nn::gr::FragmentLight 188 u8 mBumpTexture
+field nn::gr::FragmentLight 189 bool mIsPrimaryShadowEnabled
+field nn::gr::FragmentLight 18A bool mIsSecondaryShadowEnabled
+field nn::gr::FragmentLight 18B bool mIsAlphaShadowEnabled
+field nn::gr::FragmentLight 18C bool mIsShadowInverted
+field nn::gr::FragmentLight 18D bool mIsBumpRecalculated
+field nn::gr::FragmentLight 18E bool mClampsHighlights
+field nn::gr::FragmentLight 18F bool mIsDistribution0Enabled
+field nn::gr::FragmentLight 190 bool mIsDistribution1Enabled
+field nn::gr::FragmentLight 191 bool mIsReflectionEnabled
+field nn::gr::Viewport 0 s32 mX
+field nn::gr::Viewport 4 s32 mY
+field nn::gr::Viewport 8 s32 mWidth
+field nn::gr::Viewport C s32 mHeight
+field nn::gr::Scissor 0 bool mIsEnabled
+field nn::gr::Scissor 4 s32 mX
+field nn::gr::Scissor 8 s32 mY
+field nn::gr::Scissor C s32 mWidth
+field nn::gr::Scissor 10 s32 mHeight
+field nn::gr::Scissor 14 s32 mBufferWidth
+field nn::gr::Scissor 18 s32 mBufferHeight
+field RenderViewport 20 nn::gr::Viewport mViewport
+field RenderViewport 30 nn::gr::Scissor mScissor
+field DepthRange 0 u32 mFormat
+field DepthRange 8 f32 mNear
+field DepthRange C f32 mFar
+field H3dIndexRun 0 u32 mIndexBuffer
+field H3dIndexRun 4 s32 mCount
+field VisibleRuns 0 H3dIndexRun* mRuns
+field VisibleRuns 8 u8 mNum
+field H3dMeshCulling 0 void* mNodes
+field H3dMeshCulling 4 s32 mNodeNum
+field H3dMeshCulling 8 void* mNodeBounds
+field H3dMeshCulling 10 H3dIndexRun* mRuns
+field H3dMeshCulling 18 u16 mShaderBools
+field H3dMeshCulling 1A u16 mMatrixIndex
+field PartCullingEntry 0 VisibleRuns* mVisibleRuns
+field CullingIterator 0 s16 mNode
+field CullingIterator 2 u8 mRun
+field CullingIterator 3 u8 mRunNum
+field CullingIterator 4 u8 mIndexShift
+field ActorModel 28 u8* mNodeVisibility
+field ActorModel 5C sead::PtrArray<Drawable> mDrawables
+field ActorModel 68 sead::PtrArrayImpl mExtraDrawables
+field ActorModel 104 sead::Matrix34f mViewMatrix
+field ActorModel 15C s32 mLightSetIndex
+field RenderContext C sead::Matrix34f* mViewMatrix
+field H3dMaterialParams C8 u32* mCalledFragmentCommands
+field LightCommands 4C bool mIsRightEye
+field WorldRenderer 14 RenderContext mRenderContext
+field RenderContext 8 Drawable* mLastDrawable
+field C_006D78B4 78 s32 mMaterialSortKey
+field C_006D78B4 7C u32 mSortKey
+field C_006D78B4 80 s32 mMaterialId
+field C_006D78B4 84 u8 mLightSetIndex
+field C_006D78B4 85 u8 mShaderIndex
+field C_006D78B4 86 u8 mMeshKey
+field C_006D78B4 87 u8 mPriority
+field C_006D78B4 89 u8 mLayer
+field MaterialHookList 4 sead::ListImpl mHooks
+field MaterialHookList 10 bool mIsEnabled
+field MeshDrawable 8C ActorModel* mModel
+field MeshDrawable 90 H3dMesh* mMesh
+field MeshDrawable 94 H3dMaterial* mMaterial
+field MeshDrawable 98 ShaderEntry* mShader
+field MeshDrawable 9C bool mIsVisible
+field MeshDrawable A0 s32 mPartIndex
+field MeshDrawable A4 u16 mDepthReadBits
+field MeshDrawable A6 u16 mDepthWriteBits
+field MeshDrawable A8 MaterialHookList* mHooks
+field LightFollower 4 s32 mEntryNum
+field LightFollower 8 s32 mEntryNumMax
+field LightFollower C void* mEntries
+field LightFollower 58 sead::Vector3f mPositions[3]
+field LightFollower 7C f32 mDistance
+field LightFollower 80 f32 mRate
+field LightFollower 84 f32 mTargetRate
+field LightFollower 88 s32 mFrame
+field LightFollower 8C s32 mFrameNum
+field LightFollower 90 f32 mStep
+field LightFollower 94 sead::Vector3f mDirection
+field LightFollower A0 u16 mFlags
+field LightFollower A2 s8 mKind
+field LightTransition 24 LightFollower* mPlayerLights
+field LightMgr FA9 bool mIsJumpingToPlayer
+field LightMgr FAA bool mIsBlendingToPlayer
+field DynamicMeshDrawable AC C_006DBB00* mOwner
+field xlink::EventArgELink 0 void* mParams
+field xlink::EventArgELink 4 s32 mParamNum
+field xlink::EventArgELink 8 xlink::ResAssetELink* mAsset
+field xlink::EventArgELink C xlink::UserInstanceELink* mUser
+field xlink::EventArgELink 10 nw::eft::Handle* mEffect
+field xlink::EventArgELink 14 xlink::EventELink* mEvent
+field xlink::UserInstanceELink 30 EventPlayer* mPlayer
+field nw::eft::Particle 2C sead::Vector3f mWorldPosition
+field nw::eft::Particle 5C f32 mAlpha
+field nw::eft::Particle 64 sead::Vector2f mScale
+field nw::eft::Particle A8 f32 mFade
+field nw::eft::Particle B0 sead::Vector3f mColor
+field nw::eft::Particle 144 nw::eft::EmitterInstance* mEmitter
+field nw::eft::EmitterInstance 90 f32 mFade
+field nw::eft::EmitterInstance DC nw::eft::Particle* mParticles
+field nw::eft::EmitterInstance 194 sead::Color4f mColor
+field LightMgr FA0 EffectLight* mSecondEffectLight
+field EffectLight 72 bool mIsSetByEffect
+field ColorSet 0 s32 mMaterialColorNum
+field ColorSet 4 sead::Color4u8* mMaterialColors
+field ColorSet 8 s32 mShadeColorNum
+field ColorSet C sead::Color4u8* mShadeColors
+field ColorSet 10 s32 mShadowColorNum
+field ColorSet 14 sead::Color4u8* mShadowColors
+field ColorSet 18 s32 mDarkColorNum
+field ColorSet 1C sead::Color4u8* mDarkColors
+field GlassFilter 4 ModelResource* mResource
+field GlassFilter 8 ConstantColorHook* mColorHook
+field GlassFilter C Animator* mAnimator
+field GlassFilter 14 u8 mModelColor[4]
+field GlassFilter 37 bool mGrowsWithDepth
+field MapRoom 3F4 s32 mRailNum
+field MapRoom 3D4 s32 mRails[8]
+field C_006D79E4 15B68 sead::Vector3f mHighestGround
+field MapVRSimple 410 ActorModel* mModel
+field MapVRSimple 414 bool mIsStill
+field MassTileIceTouchDelegate 4 MassTileIceUnit* mOwner
+field MassTileIceTouchDelegate 8 s32 mFunction[2]
+field MassTileIceContactDelegate 4 MassTileIceUnit* mOwner
+field MassTileIceContactDelegate 8 s32 mFunction[2]
+field MassTileIceUnit 0 MassTileIceTouchDelegate mTouchDelegate
+field MassTileIceUnit 10 MassTileIceContactDelegate mContactDelegate
+field MassTileIceUnit 20 ActorModel* mModel
+field MassTileIceUnit 24 CollisionBody* mBody
+field MassTileIceUnit 28 Animator* mAnimator
+field MassTileIceUnit 2C CollisionShape* mShape
+field MassTileIceUnit 30 f32 mHeight
+field MassTileIceUnit 34 MassTileIceState mState
+field MassTileIceUnit 35 u8 mTimer
+field MassTileIceUnit 36 u8 mIndex
+field MassTileIceUnit 37 bool mIsSteppedOn
+field MassTileIceUnit 38 bool mIsMelted
+field MassTileIceUnit 39 bool mIsBroken
+field MassTileIceUnit 3A bool mIsFrozen
+field MassTileIceUnit 3B bool mHidesBelowPlayer
+field MassTileIce 624 f32 mPlayerGroundHeight
+field CollisionBody 10 KclShape* mKclShape
+field DigitalTimer 74 LayoutAnim mCountAnim
+field DigitalTimer 80 nw::lyt::Pane* mTimerPane
+field DigitalTimer 84 MessageWriter* mWriter
+field DigitalTimer 88 s32 mGetTime[2]
+field DigitalTimer 90 s32 mFrames
+field DigitalTimer 94 s32 mOutTimer
+field sead::FrameBuffer 4 sead::Vector2f mVirtualSize
+field sead::FrameBuffer C sead::Vector2f mPhysicalMin
+field sead::FrameBuffer 14 sead::Vector2f mPhysicalMax
+field nn::gr::LogicOp 0 bool mIsEnabled
+field nn::gr::LogicOp 1 u8 mOperation
+field nn::gr::LogicOp 4 nn::gr::RenderState* mParent
+field nn::gr::ShadowMap 0 bool mIsEnabled
+field nn::gr::ShadowMap 1 bool mIsPerspective
+field nn::gr::ShadowMap 4 f32 mBias
+field nn::gr::ShadowMap C f32 mPenumbraBias
+field nn::gr::ShadowMap 10 f32 mPenumbraScale
+field nn::gr::ShadowMap 14 nn::gr::RenderState* mParent
+field nn::gr::AlphaTest 0 bool mIsEnabled
+field nn::gr::AlphaTest 1 u8 mReference
+field nn::gr::AlphaTest 2 u8 mFunction
+field nn::gr::AlphaTest 4 nn::gr::RenderState* mParent
+field nn::gr::StencilTest 0 bool mIsEnabled
+field nn::gr::StencilTest 1 u8 mWriteMask
+field nn::gr::StencilTest 4 u8 mFunction
+field nn::gr::StencilTest 8 s32 mReference
+field nn::gr::StencilTest C s32 mCompareMask
+field nn::gr::StencilTest 10 u8 mFailOperation
+field nn::gr::StencilTest 11 u8 mDepthFailOperation
+field nn::gr::StencilTest 12 u8 mPassOperation
+field nn::gr::StencilTest 14 nn::gr::RenderState* mParent
+field nn::gr::DepthTest 0 bool mIsEnabled
+field nn::gr::DepthTest 1 bool mIsWriting
+field nn::gr::DepthTest 2 u8 mFunction
+field nn::gr::DepthTest 4 nn::gr::RenderState* mParent
+field nn::gr::CullingTest 0 bool mIsEnabled
+field nn::gr::CullingTest 1 u8 mFrontFace
+field nn::gr::CullingTest 2 u8 mCulledFace
+field nn::gr::CullingTest 4 nn::gr::RenderState* mParent
+field nn::gr::WBuffer 0 f32 mScale
+field nn::gr::WBuffer 4 bool mIsPolygonOffsetEnabled
+field nn::gr::WBuffer 8 f32 mPolygonOffset
+field nn::gr::WBuffer C f32 mNear
+field nn::gr::WBuffer 10 f32 mFar
+field nn::gr::WBuffer 14 u8 mDepthBits
+field nn::gr::FrameBufferAccess 0 nn::gr::RenderState* mParent
+field nn::gr::RenderState 0 bool mIsBlendEnabled
+field nn::gr::RenderState 1 u8 mBlendEquationRgb
+field nn::gr::RenderState 2 u8 mBlendEquationAlpha
+field nn::gr::RenderState 3 u8 mBlendSourceRgb
+field nn::gr::RenderState 4 u8 mBlendSourceAlpha
+field nn::gr::RenderState 5 u8 mBlendDestinationRgb
+field nn::gr::RenderState 6 u8 mBlendDestinationAlpha
+field nn::gr::RenderState 7 u8 mBlendColor[4]
+field nn::gr::RenderState C nn::gr::RenderState* mBlendParent
+field nn::gr::RenderState 10 nn::gr::LogicOp mLogicOp
+field nn::gr::RenderState 18 nn::gr::ShadowMap mShadowMap
+field nn::gr::RenderState 30 nn::gr::AlphaTest mAlphaTest
+field nn::gr::RenderState 38 nn::gr::StencilTest mStencilTest
+field nn::gr::RenderState 50 u8 mColorMask
+field nn::gr::RenderState 54 nn::gr::DepthTest mDepthTest
+field nn::gr::RenderState 5C nn::gr::CullingTest mCullingTest
+field nn::gr::RenderState 64 nn::gr::WBuffer mWBuffer
+field nn::gr::RenderState 7C nn::gr::FrameBufferAccess mFrameBufferAccess
+field nn::gr::FragmentLight 194 u8 mDistribution0LutInput
+field nn::gr::FragmentLight 195 bool mIsDistribution0LutAbsolute
+field nn::gr::FragmentLight 196 u8 mDistribution0LutScale
+field nn::gr::FragmentLight 198 u8 mDistribution1LutInput
+field nn::gr::FragmentLight 199 bool mIsDistribution1LutAbsolute
+field nn::gr::FragmentLight 19A u8 mDistribution1LutScale
+field nn::gr::FragmentLight 19C u8 mSpotLutInput
+field nn::gr::FragmentLight 19D bool mIsSpotLutAbsolute
+field nn::gr::FragmentLight 19E u8 mSpotLutScale
+field nn::gr::FragmentLight 1A0 u8 mFresnelLutInput
+field nn::gr::FragmentLight 1A1 bool mIsFresnelLutAbsolute
+field nn::gr::FragmentLight 1A2 u8 mFresnelLutScale
+field nn::gr::FragmentLight 1A4 u8 mReflectionBlueLutInput
+field nn::gr::FragmentLight 1A5 bool mIsReflectionBlueLutAbsolute
+field nn::gr::FragmentLight 1A6 u8 mReflectionBlueLutScale
+field nn::gr::FragmentLight 1A8 u8 mReflectionGreenLutInput
+field nn::gr::FragmentLight 1A9 bool mIsReflectionGreenLutAbsolute
+field nn::gr::FragmentLight 1AA u8 mReflectionGreenLutScale
+field nn::gr::FragmentLight 1AC u8 mReflectionRedLutInput
+field nn::gr::FragmentLight 1AD bool mIsReflectionRedLutAbsolute
+field nn::gr::FragmentLight 1AE u8 mReflectionRedLutScale
+field KclShape 4 sead::Vector3f mPosition
+field KclShape 34 sead::Vector3f mMin
+field KclShape 40 sead::Vector3f mMax
+field KclShape 58 KclResource* mResource
+field KclShape 5C void* mData
+field KclShape 68 s32 mOwnerId
+field KclShape 6C u16 mUserIndex
+field KclShape 88 u16 mPolygonCache[512]
+field KclShape 488 u16* mPolygonCacheEnd
+field KclShape 49C f32 mSweepRadius
+field KclShape 4A0 bool mHasSeveralSweeps
+field KclResource B4 void* mData
+field KclShape 28 u16 mAttribute
+field KclShape 2C s32 mFlags
+field KclShape 54 u16 mType
+field DrawableListNode 0 sead::ListNode mNode
+field DrawableListNode 8 C_006D78B4* mDrawable
+field DrawableListNode C void* mList
+field C_006D78B4 4 DrawableListNode mNodes[7]
+field LitEmitterSet 0 EventPlayer* mPlayer
+field LitEmitterSet 8 sead::Color4f mColor
+slot MeshDrawable 10 bool isDrawnIn(s32 pass)
+slot MeshDrawable 08 bool draw(s32 pass, CommandWriter* writer, s32* a3)
+slot LightFollower 08 void calc()
+slot LightFollower 14 void calcParams()
+slot LightFollower 18 void preCalc()
+slot EffectCallback 00 void onEvent(xlink::EventArgELink* arg)
+slot EffectCallback 04 bool preCreate(xlink::EventArgELink* arg)
+slot EffectCallback 08 void postCreate(xlink::EventArgELink* arg)
+slot EffectCallback 10 void applyLight(xlink::EventArgELink* arg)
+slot C_006D79E4 08 bool onGroundContact(ContactInfo* contact)
+slot TouchDelegate 00 void invoke(s32* actorId)
+slot MeshDrawable 14 void postUpdate()
+slot MassTileIceTouchDelegate 00 void invoke(s32* actorId)
+slot EffectCallback 0C void applySceneLight(xlink::EventArgELink* arg)
+func 00563A5C u32* nn::gr::Viewport::makeCommand(u32* command)
+func 00563170 u32* nn::gr::Scissor::makeCommand(u32* command)
+func 003CC090 void CommandWriter::call(u32* commands, s32 size)
+func 003CBAE4 u32* writeBufferFlush(u32* command)
+func 003CBB00 nn::gr::RenderState::RenderState()
+func 003CBC74 nn::gr::LightSource::LightSource()
+func 003CBCDC nn::gr::FragmentLight::FragmentLight()
+func 003CBC1C static u32* nn::gr::FragmentLight::makeDisableCommand(u32* command, bool isDummyUsed)
+func 005626C0 u32* nn::gr::FragmentLight::makeCommand(u32* command, bool isDummyUsed)
+func 00562930 u32* nn::gr::FragmentLight::makeLightCommand(u32* command)
+func 00562978 u32* nn::gr::LightSource::makeCommand(u32* command)
+func 00562A88 u32* nn::gr::LightSource::makeColorCommand(u32* command)
+func 003CBDDC s32 toFloat16(f32 value)
+func 003CBE20 s32 toFloat24(f32 value)
+func 003CBE84 u32* writeUniform(u32* command, s32 index, const sead::Vector4f* values, s32 num)
+func 003FC2F8 void writeRecordedLights(CommandWriter* writer, H3dMaterialState* state, LightCommands* lights)
+func 004CF6E0 void ActorModel::writeTransitionColors(CommandWriter* writer, H3dMaterialState* state)
+func 0056497C u32* writePolygonOffset(DepthRange* range, u32* command, f32 offset)
+func 003FA8AC bool H3dTextureMatrices::update(H3dMaterialState* state, RenderEnvironment* environment)
+func 00564C14 void H3dMaterial::applyPrepared(CommandWriter* writer, H3dMaterialState* state, RenderEnvironment* environment)
+func 005655D0 void H3dMaterial::prepareAndApply(CommandWriter* writer, H3dMaterialState* state, RenderEnvironment* environment)
+func 00565B8C void H3dMaterial::applyDirectly(CommandWriter* writer, H3dMaterialState* state, RenderEnvironment* environment)
+func 00565904 void H3dMaterial::writeLightLuts(CommandWriter* writer, H3dMaterialState* state, RenderEnvironment* environment)
+func 00565204 void H3dMaterial::writeChanges(CommandWriter* writer, H3dMaterialState* state, RenderEnvironment* environment)
+func 00565130 s32 H3dMaterial::writeFog(CommandWriter* writer, H3dMaterialState* state, RenderEnvironment* environment, s32 lastFogIndex)
+func 00565A10 void H3dMaterial::writeLuts(CommandWriter* writer, nn::gr::FragmentLight* light)
+func 00564DA0 void H3dMaterial::calcLightColors(RenderEnvironment* environment, H3dMaterialState* state)
+func 00565D80 void H3dMaterial::writeLightColors(CommandWriter* writer, RenderEnvironment* environment, H3dMaterialState* state)
+func 005681C0 void H3dMesh::draw(CommandWriter* writer)
+func 00568224 void H3dMesh::drawVisibleRigid(CommandWriter* writer, H3dSkeletonState* skeleton, VisibleRuns* runs, nn::gr::BindSymbol* matrix)
+func 005683D0 void H3dMesh::drawSkinned(CommandWriter* writer, H3dSkeletonState* skeleton, nn::gr::BindSymbol* matrices)
+func 00568798 void H3dMesh::drawVisible(CommandWriter* writer, VisibleRuns* runs)
+func 005688C0 void H3dMesh::findVisibleRuns(VisibleRuns* runs, S_005688C0* bounds, PartCuller* culler)
+func 00567198 bool H3dMeshCulling::findNext(CullingIterator* iterator, S_00567198__* bounds, PartCuller* culler)
+func 004CE804 void ActorModel::setLightSet(s32 index, bool isForAllMaterials, bool isForced)
+func 0016B658 bool LightMgr::needsLightLuts(s32 slotIndex)
+func 001712B4 MeshDrawable::MeshDrawable(ActorModel* model, H3dMesh* mesh)
+func 00170378 void MeshDrawable::writeShader(CommandWriter* writer, RenderContext* context, sead::Matrix34f* viewMatrix)
+func 00170558 void MeshDrawable::drawMesh(CommandWriter* writer)
+func 001708A0 void MeshDrawable::applyMaterial(CommandWriter* writer, bool isWritingShader)
+func 00523510 bool isWritingDepth(Drawable* drawable)
+func 003879AC void LightFollower::jumpTo(sead::Vector3f* playerPosition)
+func 0016B0E4 void LightMgr::setLightPosition(s32 slotIndex, s32 lightIndex, sead::Vector3f* position)
+func 005189DC C_006EF508::C_006EF508(ShadowMgr* owner, ModelData* plane, bool isFront, s32 index)
+func 0016C004 void LightMgr::lightEmitterSet(nw::eft::EmitterSet* emitterSet)
+func 0016C3C8 void LightMgr::darkenEmitterSet(nw::eft::EmitterSet* emitterSet)
+func 0026F16C Light* EffectLight::setFromEffect(sead::Vector3f* position)
+func 003E6D64 nw::eft::EmitterInstance* nw::eft::EmitterSet::getAliveEmitter(s32 index)
+func 003EEF88 void nw::eft::Particle::calcColor(sead::Color4f* color)
+func 0016A7DC sead::Color4u8::Color4u8()
+func 00300C6C SceneEnv::~SceneEnv()
+func 0016D37C void placeBeforeCamera(ActorModel* model, f32 distanceRate)
+func 0016E898 void MapRoom::enterSleep()
+func 0016E7A4 void MapRoom::executeSleep()
+func 0016E930 void MapRoom::enterFadeIn()
+func 0016E7AC void MapRoom::executeFadeIn()
+func 0016E8F8 void MapRoom::enterActive()
+func 0016E7A8 void MapRoom::executeActive()
+func 0016E9D0 void MapRoom::enterFadeOut()
+func 0016E834 void MapRoom::executeFadeOut()
+func 0016E95C void MapRoom::enterDestroy()
+func 0016E820 void MapRoom::executeDestroy()
+func 0016EA5C void MapRoom::setParam(ActorParam* param)
+func 0016EC48 void MapRoom::calc()
+func 00277240 C_006D79E4::C_006D79E4()
+func 0027735C C_006D79E4::~C_006D79E4()
+func 0016F250 MassFloorBg::MassFloorBg(ActorParam* param)
+func 0016F43C void MassTileIce::updateGone(MassTileIceUnit* unit)
+func 0016F56C void MassTileIce::updateWhole(MassTileIceUnit* unit)
+func 0016F6A4 void MassTileIce::updateCracked(MassTileIceUnit* unit)
+func 0016F954 void MassTileIce::destroyUnit(MassTileIceUnit* unit, bool isBroken)
+func 0016F7D4 bool MassTileIceUnit::onContact(ContactInfo* contact)
+func 0016F8C4 MassTileIceUnit::MassTileIceUnit()
+func 0016FD34 MassTileIce::MassTileIce(ActorParam* param)
+func 004A8EB4 KclResource* loadKclResource(const sead::SafeString& path)
+func 004ED9F4 void CollisionBody::checkKclSweep(SweepQuery* queries, s32 queryNum, CollisionShape* range, s32 a4)
+func 004EDAB0 void CollisionBody::setKclPosition(sead::Vector3f* position)
+func 004EDB1C void CollisionBody::setKclUserIndex(u16 index)
+func 004EDC5C void CollisionBody::loadKcl(const sead::SafeString& path)
+func 005237F8 s32 MiniGameMgr::getTime()
+func 00523800 s32 MiniGameMgr::getTimeLeft()
+func 00561E28 u32* writeStencilTest(nn::gr::StencilTest* state, u32* commands, bool isWritingAccess)
+func 00562488 u32* writeDepthTest(nn::gr::DepthTest* state, u32* commands, bool isWritingAccess)
+func 00562530 u32* writeShadowMap(nn::gr::ShadowMap* state, u32* commands, bool isWritingAccess, bool isDummyUsed)
+func 00562060 u32* writeWBuffer(nn::gr::WBuffer* state, u32* commands)
+func 00431F28 void KclShape::setResource(KclResource* resource)
+func 0042E7F4 bool KclShape::cachePolygons(SphereSweepQuery* queries, s32 queryNum)
+func 004A8D80 KclResource* loadKclResourceByArg(ModelLoadArg* arg)
+func 00273AA4 DrawableListNode::DrawableListNode()
+template 0065888C StateMachine<MapRoom>::change(s32 state)
+var 0070B908 const char* sColorSetKeys[4]
+var 0069C634 s32 sColorSetSizes[4]
+local 0016A508 value=b4c list=b48 buffer=12,0.0.r5 red=1e,0.1.r1 color=1e,0.3.r0 green=2b,0.1.r1 color2=2b,0.3.r0 blue=38,0.1.r1 color3=38,0.3.r0 alpha=45,0.1.r1 color4=45,0.3.r0
+local 0016A65C materialColor=10,1.1.r1 shadeColor=27,1.1.r2 shadowColor=3e,1.1.r1 darkColor=54,1.1.r2
+local 0016A7E8 buffer=2,0.0.r3 sourceBuffer=2,0.1.r12 sourceNum=8,0.0.r6 sourceColor=a,1.1.r5
+local 0016A878 colors=b,1.0.r0 buffers=0,0.3.r0 work=0,0.6.r8 num=9,0.0.r3 buffer=10,0.1.r6 nextColors=0,0.8.r8
+local 001B8114 path=bfc pathBuffer=bf0 loadArg=b70 loadOptions=b3c iter=b28 byaml=7,0.53.r0 pathEnd=bf1
+local 001B8290 list=b70 switchList=b68 value=b60 text=b5c name=b50 scope=1a,0.0.r6 flagKind=32,0.0.r0 characterLight=5f,0.1.r9 buffer=65,0.5.r10 length=65,0.9.r6 backgroundLight=99,0.2.r9 buffer2=a0,0.5.r10 length2=a0,0.9.r6 fog=d7,0.1.r9 buffer3=dd,0.5.r10 length3=dd,0.9.r6 red=129,0.4.s0 green=138,0.6.s17 blue=147,0.5.s17 n=159,0.4.r5 direction=16d,0.4.r1 direction2=174,0.4.r0 direction3=17b,0.5.r0 number=b64 characterLightName=65,0.0.r0 assureTermination=79,0.2.r1 backgroundLightName=a0,0.0.r0 assureTermination2=b4,0.2.r1 fogName=dd,0.0.r0 assureTermination3=f1,0.2.r1 colorSetName=10f,0.0.r0 row=99,0.1.r0
+local 001B8B1C characterLight=16,0.1.r3 backgroundLight=22,0.1.r3 fog=2e,0.1.r3
+local 0016A91C transition=16,1.0.r2 other=8,1.1.r12
+local 0016B0E4 slot=0,0.1.r0
+local 003879AC offset=b28 vector=b1c
+local 0016B110 index=1b,1.0.r0 transition=10,1.1.r2 result=0,0.5.r0 transitionNum=16,0.1.F0 foundIndex=16,0.1.F1
+local 0016B2E4 loadArg=bf0 loadOptions=bbc path=ba0 resource=0,0.44.r0 nameText=0,0.31.r4 loadOptions2=bb4
+local 0016B444 transition=c,1.1.r12 isDarkPlace=1c,0.1.r1 rendererFlags=2b,0.7.r1 oldFlags=2b,0.8.r2
+local 0016B5B8 previous=0,0.0.r2 transition=d,1.1.r12
+local 0016B658 slot=0,0.1.r2
+local 00170328 isDrawn=b,0.7.r0
+local 00170378 sizeAddress=b28 entry=0,0.5.r7 shader=0,0.8.r5 commandList=13,1.0.r0 commands=1f,0.0.r8 size=1f,0.3.r10 paddedEnd=24,0.5.r0 callEnd=24,0.10.r0 blockStart=37,0.1.r0 firstBlockSize=37,0.3.F0 hasNoGeometryProgram=17,1.0.r0 hadNoGeometryProgram=1a,1.0.r1 command=42,0.6.r5 newGeometryProgram=42,0.2.r2 nextSizeAddress=37,0.2.r2
+local 00170558 last=13,0.1000.r0 isCulledInParts=5a,0.5.r2 runs=b7,1.0.r2 runs2=85,1.0.r3 buffer=99,0.8.r0 entry=b1,1.2.r12 buffer2=78,0.4.r2 entry2=7f,1.2.r6
+local 001708A0 work=b58 state=0,0.16.r4 stateOffset=0,0.14.r0 lastMesh=32,0.0.F0 lastState=19,0.1.r5 lastMaterialIndex=34,0.3.r0 lastStateOffset=34,0.5.r0 isLit=3c,0.1.r11 needsLuts=3e,1.4.r0 lastLightSetIndex=46,0.0.r1 hasChanges=16e,0.5.r0 hasTransition=177,0.3.F0 depthWriteBits=1c9,0.3.k-92 depthWriteBits2=1b2,0.3.k-92 depthWriteBits3=19c,0.3.k-92 node=1e4,0.2.r0 nextNode=1f2,0.1.r4 hook=1e9,0.2.r0 paddedEnd=99,0.5.r0 callEnd=99,0.10.r0 paddedEnd2=bf,0.5.r0 callEnd2=bf,0.10.r0 paddedEnd3=e5,0.5.r0 callEnd3=e5,0.10.r0 paddedEnd4=10b,0.5.r0 callEnd4=10b,0.9.r0 paddedEnd5=12f,0.5.r0 callEnd5=12f,0.10.r0 textureCommands=b7,0.4.r0 texture0Commands=dd,0.4.r0 texture1Commands=103,0.4.r0 afterFlush=1c9,0.12.r0 afterFlush2=1b2,0.11.r0 afterFlush3=19c,0.12.r0 sizeAddress=ac,0.2.r2 firstBlockSize=ac,0.3.F0 sizeAddress2=d2,0.2.r2 firstBlockSize2=d2,0.3.F0 sizeAddress3=f8,0.2.r2 firstBlockSize3=f8,0.3.F0 sizeAddress4=11d,0.2.r2 firstBlockSize4=11d,0.3.F0 sizeAddress5=142,0.2.r2 firstBlockSize5=142,0.3.F0
+local 003CBCDC self=0,0.9.r0 index=31,0.2.r2 source=31,0.3.r5
+local 003CBDDC exponent=0,0.1.r1 result=a,0.5.r0
+local 003CBE20 exponent=0,0.1.r1 result=a,0.4.r0
+local 003CBE84 end=0,0.22.r0 restNum=14,0.0.r6 w=14,0.1.r4 z=14,0.2.r5 y=14,0.3.r1 x=14,0.5.r2 out=14,0.4.r12
+local 003CC054 blockSizeAddress=0,0.0.r2 start=8,0.0.r1
+local 003CC090 sizeAddress=b18 paddedEnd=2,0.9.r0 callEnd=2,0.14.r0 blockStart=19,0.1.r0 firstBlockSize=19,0.3.F0 nextSizeAddress=19,0.2.r2
+local 003CC1E4 padNum=2,0.2.r12 pairNum=b,0.0.r2 out=a,1.1.r1
+local 003FC2F8 buffer=3,0.3.r3 ranges=3,0.5.r12 range=d,0.1.r1
+local 004CF6E0 color=0,0.21.r4 color2=0,0.37.r5 header=32,0.7.r12 header2=42,0.7.r12
+local 00523510 params=0,0.1.r0
+local 005626C0 isShadowEnabled=0,0.2.r6 isSourceEnabled=19,0.0.r5 isSpotEnabled=19,0.5.r7 isAttenuationEnabled=19,0.6.r8 sourceOrder=0,0.3.r9 sourceNum=0,0.4.r4 disableBits=19,0.3.r3 isEnabled=21,0.0.r11 isSpot=24,0.2.r11 shift=31,0.0.r11 out=54,0.2.r1 isAnyShadowEnabled=54,0.9.r7 config=62,0.1.r12 hasNoBump=7c,1.0.r0
+local 00562930 end=0,0.1.r0
+local 00562978 header=0,0.9.r2 lightConfig=32,0.2.r3
+local 00562A88 header=0,0.9.r3
+local 0056497C end=16,0.2.r0 depthBits=c,0.1.r0
+local 00564C14 command=34,0.2.r0 end=3b,0.4.r0 source=1e,0.2.r2 header=1e,0.7.r12
+local 00564DA0 light=0,0.7.r5 colors=60,0.8.r12 source=60,0.9.r8 colors2=10,0.8.r3 source2=10,0.9.r7 lightSet=b4,0.7.r1 red=b4,0.13.r0 green=c7,0.6.r0 blue=d4,0.6.r0
+local 00565130 fog=0,0.11.r12 fog2=0,0.12.r0 mode=0,0.13.r1 isDepthFlipped=0,0.17.r12 end=23,0.8.r6
+local 00565204 color=8,0.4.r2 color2=8,0.16.r2 color3=8,0.28.r2 color4=8,0.40.r2 color5=8,0.53.r2 color6=8,0.64.r1 uniformEnd=59,0.8.r0 borderColor=78,0.0.r1 borderColor2=78,0.11.r1 borderColor3=78,0.20.r1 vertexColorScale=91,0.24.r3 lightSet=cf,0.4.r0
+local 005655D0 disableEnd=a0,0.2.r0 offsetEnd=a7,0.4.r0 lightEnd=37,0.50.r0 offsetEnd2=6d,0.4.r0 size=76,0.2.r1 paddedEnd=76,0.4.r2 padNum=7c,0.2.r3 out=81,0.0.r0 pairNum=84,0.0.r1 end=8b,0.2.r0 source=22,0.2.r2 header=22,0.8.r12
+local 00565904 words=b28 spotAttenuationLut=8,0.6.r5 spotHeader=10,1.1.r1 distanceAttenuationLut=22,0.6.r5 distanceHeader=2a,1.2.r0
+local 00565A10 isAbsolute=b2c inputs=0,0.17.r1 scales=0,0.23.r1 lut=1f,0.2.r5 isAbsolute1=37,0.1.r1 isAbsolute2=3f,0.4.r1 isAbsolute3=50,0.1.r1 isAbsolute4=4b,0.2.r1 isAbsolute5=46,0.1.r1
+local 00565B8C disableEnd=50,0.2.r0 lightEnd=a,0.57.r0 offsetEnd=47,0.4.r0
+local 00565D80 light=0,0.11.r5 colors=68,0.8.r1 source=68,0.9.r3 colors2=14,0.8.r0 source2=14,0.9.r3 lightSet=c0,0.7.r1 red=c0,0.13.r0 green=d3,0.6.r0 blue=e0,0.6.r0
+local 00568224 meshOffset=0,0.17.r0 quotient=0,0.19.r0 meshOffset2=0,0.45.r0 quotient2=0,0.46.r0 command=0,0.13.r8 drawCommand=43,0.1.r0 run=43,0.2.r7 bufferOffset=43,0.4.s0
+local 005683D0 skinMatrices=b7d8 boneMatrices=b418 work=b3d8 boneIndex=66,0.2.r12 row=66,0.3.r2 boneMatrix=66,0.5.r2 source=66,0.7.r1 rowNum=7b,0.5.r3 uniformEnd=7b,0.31.r14 restNum=95,0.0.r8 out=95,0.4.r1 boneIndex2=b0,0.5.r0 nodeMatrices=b0,0.2.r2 boneIndex3=1a,0.2.r2 rowNum2=2c,0.3.r14 uniformEnd2=2c,0.30.r0 restNum2=45,0.0.r8 out2=45,0.1.r1 commandSize=c1,0.3.r6 paddedEnd=c6,0.5.r0 callEnd=c6,0.11.r0 blockStart=da,0.1.r0 sizeAddress=da,0.2.r2 firstBlockSize=da,0.3.F0 endSubMesh=0,0.13.r0 commandEnd=b0,0.17.r0 w=95,0.1.r2 z=95,0.2.r12 y=95,0.3.r4 x=95,0.5.r6 w2=45,0.2.r2 z2=45,0.3.r12 y2=45,0.4.r4 x2=45,0.5.r6
+local 00568798 meshOffset=0,0.14.r3 quotient=0,0.15.r3 drawCommand=0,0.27.r0 run=26,0.1.r12 bufferOffset=26,0.3.s0 command=0,0.22.r0
+local 0016B8DC isDarkPlace=15,1.0.r3 actorSlot=17,0.0.r1 playerSlot=17,0.1.r0 actorSlotIndex=1a,1.0.r1
+local 0016BAF8 litRoom=c,0.4.r12 transition=1c,1.1.r4 transition2=24,1.1.r4 transition3=2c,1.1.r4 darkLights=3a,0.0.r3
+local 0016BCBC direction=b58 toLight=b4c flags=0,0.13.r2 usesActorLight=0,0.14.r0 isBrightInDark=15,1.0.r9 slotIndex=1e,1.0.r0 slot=24,0.1.r2 light=2f,1.1.r4 slotIndex2=32,0.0.F0 slot2=32,0.1.r2 slot3=36,0.1.r2 slotColor=36,0.0.r8 lightKind=3d,0.0.r0 flags2=47,0.10.r0 cameraMatrix=5f,0.1.r0 facing=3d,0.4.s0 brightness=71,0.2.s16 scale=8b,0.0.s21 isDark=83,1.0.r0 ambientScale=94,0.2.s1 diffuseBlue=af,0.8.r0 ambientBlue=af,0.9.r1 viewZx=5f,0.2.s17 viewZy=5f,0.3.s18 viewZz=5f,0.4.s19
+local 0016C004 color=b28 position=b18
+local 0016C3C8 position=b28 color=b18
+local 001FFE2C particleColor=b28 flags=0,0.12.r6 effectLight=115,1.2.r0 emitter=14,0.2.r4 alpha=1f,0.13.s0 diffuseRed=35,0.5.s1 diffuseGreen=44,0.10.s3 diffuseBlue=67,1.0.s3 ambientRed=68,0.8.s5 ambientGreen=79,0.10.s2 ambientBlue=8c,0.8.s5 specularRed=9d,0.9.s5 specularGreen=1f,0.3.s16 specularBlue=1f,0.4.s17 specular2Red=d2,0.8.s3 specular2Green=e3,0.8.s3 specular2Blue=f4,0.8.s1 specularGreen=b0,0.8.s3 specularBlue=c1,0.8.s3
+local 0026F16C lastState=0,0.12.r0 leaveFunctions=15,0.0.r3 adjust=43,0.1.r12 previousState=23,0.1.r2 stateName=32,0.3.r0 enterFunctions=3d,0.1.r0 adjust2=49,0.1.r3 light=59,0.0.r0 lightNum=59,0.2.F0
+local 00351FC0 groupId=0,0.11.r5 flags=0,0.14.r0
+local 003E6D64 aliveNum=0,0.0.r3 emitterIndex=0,0.2.r2 emitter=7,0.1.r5
+local 003EEF88 brightness=0,0.7.s0 green=0,0.11.s2 setAlpha=0,0.12.s1 blue=0,0.33.s4
+local 0016C42C slot=0,0.3.r1 slot2=a,1.0.r1 light=13,1.1.r0
+local 0016C524 slot=0,0.2.r0 slot2=7,0.1.r0 light=12,1.1.r0
+local 0016C494 result=0,0.2.r0 resource=0,0.3.r1 index=17,1.0.r0 transition=d,1.1.r3 transitionNum=13,0.1.F0 foundIndex=13,0.1.F1
+local 0016C588 result=34,0.2.r0 resource=34,0.3.r6 other=a,1.0.r0 otherName=13,0.1.r6 isSame=13,0.14.r0 newLightSet=3c,1.0.r0
+local 0016CF38 oldHeap=0,0.4.r0 argument=b88 options=b78 options2=b48 previousHeap=1f,1.0.r8 newHeap=12,0.9.r0 model=4e,1.1.r0 newModel=51,0.17.r0 flags=51,0.20.r1 colorAddress=51,0.39.r0 color=51,0.40.r0 isMorningFog=51,0.65.r0 metaData=ab,0.1.r0 stateIndex=bd,0.1.r3 state=bd,0.7.r1 newAnimator=cd,0.1.r0 animIndex=d6,0.0.r5 ownHeap=e9,0.5.r0 restoredHeap=e9,0.10.r1 loadedResource=25,0.36.r0
+local 0016D37C distance=0,0.12.s16 projection=f,1.0.r6 scale=18,0.11.s0 near=11,0.1.s1 angle=11,0.2.s0 halfTangent=18,0.0.s0 flags=18,0.7.r2
+local 0016D47C position=b50 moved=b38 scale=b2c color=0,0.7.r0 hasFrames=c,0.1.F0 zeroFrames=c,0.1.F1 red=1f,0.0.r2 green=1f,0.11.r1 blue=1f,0.22.r2 alpha=1f,0.33.r2 isVisible=50,1.0.r1 pass=5a,0.1.r2 isRegistered=5a,0.2.r1 depthScale=68,0.0.s17 halfTangent=74,0.1.s0 wantedScale=74,0.13.s0 scaledModel=8c,0.1.r5 movedModel=8c,0.15.r0 blendSign=b4,0.2.r0 isBlending=b4,0.3.r5 moveRate=e7,0.3.s3 moveX=e7,0.5.s0 scrollX=fa,0.0.s2 moveZ=fa,0.2.s0 scrollZ=107,0.2.s3 state=107,0.8.r0 row=111,0.0.r3 translation=111,0.3.r2 u=119,0.0.s0 v=126,0.0.s1 newTranslation=12e,0.2.r2 changeRate=0,0.2.s0 scaleX=8c,0.6.r0 scaleY=8c,0.6.r1 scaleZ=8c,0.6.r2
+local 0016D9C0 hookMemory=0,0.5.r0 hook=0,0.6.r5 function=9,0.16.r2 adjust=9,0.16.r3
+local 0016E5A0 size=b28 position=b20 positionY=0,0.38.s4 height=0,0.40.s2 positionX=0,0.41.s1 bufferHeight=0,0.61.s1 viewportEnd=0,0.67.r0 byteNum=0,0.70.r1 paddedEnd=0,0.72.r2 padNum=48,0.2.r3 out=4d,0.0.r0 pairNum=50,0.0.r1 commandNum=57,0.5.r5 buffer=72,0.2.r0 vramBuffer=5f,0.5.r0 width=0,0.39.s3 height2=0,0.52.s2
+local 00580AE8 width=e,0.3.s1 frameHeight=e,0.4.s2 height=20,0.9.s2 frameHeight2=20,0.10.s3 turnedY=e,0.7.s0 rateX=40,0.2.s0 rateY=40,0.6.s1 physicalX=40,0.11.s0 physicalY=40,0.17.s1
+local 00580C50 width=0,0.3.s0 height=0,0.5.s1 rateX=10,0.5.s3 rateY=10,0.6.s1
+local 0016E7AC fade=a,0.2.s0
+local 0016E834 fade=0,0.3.s0
+local 0016ECBC tail=0,0.63.r0 enterFunctions=0,0.77.r0 out=0,0.83.r0 function=58,0.3.r2 stateNum=62,0.0.r6 exitFunctions=62,0.2.r0 out2=68,0.1.r0 pairNum=6f,0.0.r1 function2=71,0.3.r2 names=7f,0.3.r0 enters=90,0.8.r12 executes=90,0.15.r0 exits=90,0.19.r0 enters2=90,0.28.r12 executes2=90,0.37.r0 exits2=90,0.41.r0 executes3=90,0.57.r0 exits3=90,0.62.r0 enters4=90,0.71.r12 executes4=90,0.79.r2 exits4=90,0.84.r0 executes5=90,0.100.r1 exits5=90,0.103.r0 entranceIndex=116,0.1.r2
+local 0016E9D4 limitArea=14,0.1000.r0
+local 0016EA5C index=0,0.77.r0 centerY=69,0.11.s0 centerZ=69,0.12.s2
+local 0016EC48 timer=f,0.3.r1
+local 00277240 roomsEnd=0,0.39.r0 function=0,0.64.r2 adjust=0,0.64.r3 function=0,0.68.r2 adjust=0,0.68.r3
+local 0016F250 layers=b68 attribute=b5c owner=b44 blockId=13,0.3.r1 shapeMemory=1e,0.1.r0 shape=1e,0.2.r6 defaultLayer=24,0.3.r1 bodyMemory=44,0.22.r0 body=5b,1.0.r5
+local 0016F43C effect=b20 newTimer=8,0.1.r0 track=29,0.13.r0 effects=14,0.0.r1
+local 0016F56C effect=b20 effects=18,0.0.r1
+local 0016F6A4 track=0,0.4.r0
+local 0016F814 touchedId=0,0.5.r1 kind=17,0.0.r0
+local 0016F954 soundName=b20 effect=b18 sound=21,0.6.r12 effects=36,0.0.r1 effects2=1d,0.0.r1 block=43,0.1.r1
+local 0016FAB0 i=0,0.4.r5 unit=e,0.1.r4 track=28,0.4.r0 playerHeight=65,0.5.s0 newState=7e,0.0.r0
+local 0016FD34 unitMemory=1f,0.2.r0 block=14f,0.1.r6 blockEnd=2b,0.3.r0 model=42,1.1.r7 unit=45,0.6.r0 bodyMemory=4e,0.2.r0 body=55,0.0.r7 function=7e,1.1.r0 owner=7e,1.3.r2 index=55,0.38.F1 bodyUnit=83,1.0.r1 unit2=90,0.8.r0 shape=9b,0.4.r7 blockData=9b,0.5.r0 z=9b,0.8.s0 y=9b,0.9.s1 unit3=9b,0.21.r0 unitNum3=b4,0.2.F0 index2=b4,0.2.F1 attribute=b13c actorId=b44 pathBuffer=ba4 path=bb0 unitCount=55,0.38.F0 arguments=b134 request=b118 requestData=b10c saved=b60 stringFunctions=55,0.10.r0 unitSize=9b,0.16.r2 touchFunction=85,0.0.s0 touchAdjust=85,0.0.s1 animator=d1,1.0.r7 animatorMemory=c9,0.4.r0 contactOwner=bb,0.0.r0 contactUnit=9b,0.20.r1 contactFunction=be,0.1.r3 unit4=be,0.9.r0 unit5=e1,0.40.r0 unit6=13e,0.2.r0 unit7=158,0.2.r0 hiddenUnit=161,1.0.r7 unit8=149,0.1.r0 pathEnd=ba5
+local 004ED9F4 reach=5,0.3.s0 x=5,0.4.s1 kcl=0,0.0.r0
+local 004A8EB4 argument=b40 options=bc
+local 004EDB28 memory=0,0.5.r0 shape=b,0.3.r2 resource=0,0.3.r5 quadHeight=b,0.14.s1 quadDepth=b,0.14.s2
+local 004EDC5C memory=0,0.5.r0 resource=0,0.3.r5
+local 0016F8C4 touchAdjust=0,0.5.r12 contactAdjust=0,0.12.s1
+local 001712B4 i=0,0.26.r0 node=19,0.1.r1 entry=2d,0.20.r0 meshOffset=44,0.7.r0 quotient=44,0.8.r0 hooks=44,0.13.r0 stateIndex=56,0.13.r1 sortKey=7d,0.2.r1
+local 005189DC zero=0,0.17.r3 node=19,0.1.r2
+local 00171510 sizeAddress=b18 triangleNum=9,0.2.r0 viewMatrix=e,0.9.r1 bufferIndex=e,0.21.r2 buffer=e,0.20.r0 drawnTriangleNum=25,0.2.r2 commands=25,0.9.r5 commandSize=25,0.12.r6 paddedEnd=33,0.5.r0 callEnd=33,0.10.r0 blockStart=46,0.1.r0 nextSizeAddress=46,0.2.r2 firstBlockSize=46,0.3.F0
+local 00171744 wholeSeconds=0,0.4.r1 exact=0,0.10.s0 result=0,0.12.r0
+local 004815F4 secondsBefore=0,0.5.r5
+local 004816B4 messageInfo=b28 seconds=21,1.0.r5 centiseconds=21,1.1.r6
+local 00481810 function=6,1.0.r1 adjust=6,1.1.r0
+local 00481858 writer=0,0.18.r0 typeInfo=4d,0.3.r0
+local 004ED9C8 kcl=0,0.1.r0
+local 004EDAB0 kcl=0,0.0.r0
+local 004EDAD0 kcl=0,0.3.r0
+local 0020029C red=0,0.5.s16 green=0,0.5.s17 blue=0,0.5.s18 alpha=0,0.5.s19 emitterNum=0,0.9.F0 groupId=d,0.1.r0 litSets=1f,0.2.r0 litSetNum=1f,0.3.r1 litSetMax=26,0.2.r2 litSetBuffer=26,0.3.r0 index=26,0.4.r1 offset=2d,0.0.r1 litSet=2d,0.2.r0
+local 003FA8AC work=b138 index=0,0.4.r6 transform=10,0.1.r5 flags=10,0.2.r0 mapping=15,0.0.r1 transformKind=2a,0.2.r0 mapping2=ce,0.0.r0 scaleU=39,0.4.s18 scaleV=39,0.4.s19 moveU=39,0.7.s20 moveV=39,0.7.s21 cosine=39,0.9.s1 sine=39,0.13.s0 scaleU2=63,0.4.s18 scaleV2=63,0.4.s19 moveU2=63,0.7.s20 moveV2=63,0.7.s21 cosine2=63,0.9.s0 sine2=63,0.14.s1 scaleU3=89,0.4.s18 scaleV3=89,0.4.s19 moveU3=89,0.2.s21 moveV3=89,0.6.s20 cosine3=89,0.10.s3 sine3=89,0.11.s0 offsetU=89,0.14.s5 offsetV=89,0.18.s3 cameraIndex=1c,0.2.r1 cameraRow=1c,0.3.r1 cameraIndex2=e1,0.3.r0 cameraRow2=e1,0.5.r0 camera=e1,0.7.r5 ownTranslation=eb,0.1.r0 cameraIndex3=fc,0.3.r1 cameraRow3=fc,0.5.r1 camera2=fc,0.9.r5 cameraKind=fc,0.16.r0 targetBits=168,0.6.r10 sourceRow=17a,0.1.r2 targetRow=17a,0.3.r2 target=17a,0.5.r2 sourceY=17a,0.2.s1 sourceZ=17a,0.2.s2 sourceW=17a,0.2.s3 depthScale=114,0.4.s18 depthScale2=14e,0.3.s0 depthScale3=131,0.4.s18
+local 00523800 kind=0,0.1.F0
+local 003879FC offset=b38 vector=b2c settings=18,0.1.r2 targetX=39,1.0.s0 targetY=39,1.0.s1 targetZ=39,1.0.s2 toCameraX=3b,0.8.s2 toCameraY=3b,0.8.s3 toCameraZ=3b,0.7.s1 distance=3b,0.12.s4 scale=4c,0.0.s0 wholeRate=a,0.10.s16 entry=84,0.3.r1 lightPosition=84,0.1.r3 isStarting=2e,1.0.r2 endFrame=65,1.0.F0 nextFrame=65,1.0.F1 isBlending=18,0.2.r0 isJumping=18,0.3.r6 cameraPosition=34,0.2.r0 blendRate=6a,0.3.s16 positionKind=89,0.0.r0 lightIndex=89,0.1.r2 slotIndex=89,0.2.r1 newFlags=95,0.3.r1

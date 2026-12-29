@@ -4,7 +4,7 @@
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
 project(albw_native C CXX)
-set(ALBW_NATIVE_VERSION "0.1.3b")   # the launcher shows it; the native code's module.json records it
+set(ALBW_NATIVE_VERSION "0.1.3d")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp). A plain variable, not a cache entry: a build
 # folder configured under the project's first name kept that one, and the Windows releases through 0.0.3 asked GitHub for
@@ -337,6 +337,34 @@ string(REPLACE "\r" "" ALBW_VSGEN_TEXT "${ALBW_VSGEN_TEXT}")
 string(SHA256 ALBW_VSGEN_SHA256 "${ALBW_VSGEN_TEXT}")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/runtime/pica_vsgen.c)
 set_source_files_properties(runtime/pica_vsgen.c PROPERTIES COMPILE_DEFINITIONS ALBW_VSGEN_SHA256="${ALBW_VSGEN_SHA256}")
+# The USA release's game code comes from the decompiled source in decomp/: tools/albw/decomp.py compiles it into decomp.bin,
+# beside the recompiler, which builds the player's code from it (and from the player's dump, what it lacks). It needs Python
+# and a recent clang with the ARM target; a file made from the same sources on another machine is taken as it is.
+set(ALBW_DECOMP "auto" CACHE STRING "auto: decomp/ if this machine can; ON: an error if it can't; OFF: only recompiled code")
+set(ALBW_DECOMP_BIN ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/recomp/decomp.bin)
+if(ALBW_DECOMP STREQUAL "OFF")
+    file(REMOVE ${ALBW_DECOMP_BIN} ${ALBW_DECOMP_BIN}.sum)
+elseif(NOT CMAKE_CROSSCOMPILING)
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_FOUND)
+        file(GLOB_RECURSE ALBW_DECOMP_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/src/* ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/include/*
+             ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/config/*)
+        set(ALBW_DECOMP_ARGS "")
+        if(ALBW_DECOMP STREQUAL "auto")
+            set(ALBW_DECOMP_ARGS --auto)
+        endif()
+        add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/decomp.py --work ${CMAKE_CURRENT_BINARY_DIR}/decomp ${ALBW_DECOMP_ARGS}
+            COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            DEPENDS ${ALBW_DECOMP_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/decomp.py ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/decomp_keep.txt
+            COMMENT "The decompiled game code" VERBATIM)
+        add_custom_target(albw-decomp ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp)
+    elseif(NOT ALBW_DECOMP STREQUAL "auto")
+        message(FATAL_ERROR "ALBW_DECOMP: needs Python 3")
+    else()
+        message(STATUS "alinkbetweenscreens: no Python 3, the game's code is recompiled only")
+    endif()
+endif()
 # The settings overlay is the emulator-based build's (src/albw/overlay.cpp) on Dear ImGui (externals/albw-imgui, unmodified
 # upstream, MIT), its Vulkan functions loaded at run time as there.
 set(ALBW_IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../externals/albw-imgui)

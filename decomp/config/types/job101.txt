@@ -1,0 +1,776 @@
+same S_00601F38 nngx::Cmdlist
+file F_005F06A4 System/StaticInitializersAreaPlayerStateCheck
+file F_005F4BEC System/StaticInitializersMojHyruleSoliderPaint
+file F_005F8E9C System/StaticInitializersShadowLinkBoomerang
+file F_005FD208 System/StaticInitializersShadowLinkStateSandRod
+file F_006026E0 Actor/ActorFactories1
+file F_006033E0 Actor/ActorFactories1B
+file F_006040D0 Actor/ActorFactories1C
+file F_005FF2C8 Library/NngxMemoryFill
+file F_005FF7F0 Library/NngxClearCmdlist
+file F_006005B0 Library/NngxRequestsSize
+file F_00600660 Library/GxLowVram
+file F_00601378 Library/NngxMoveCommandbufferPointer
+file F_00601914 Library/GxLowCache
+file F_00601AA0 Library/NngxDisplayTransfer
+file F_00601F38 Library/NngxRequests
+note 005FF2C8 Fills up to two areas of video memory with a value of 16, 24 or 32 bits each.
+note 00601F38 The two areas are filled at the same time; bits is how many one value has: 16, 24 or 32.
+note 006005B0 How many bytes a number of requests takes.
+note 005FF418 A list that no one has made yet is made. The place in the last one is kept.
+func 005F06A4 void initAreaPlayerStateCheckStatics()
+func 005F078C void initTimeouts_005F078C()
+func 005F07B8 void initTimeouts_005F07B8()
+func 005F07E4 void initShadowLinkBowStatics()
+func 005F0B7C void initShadowLinkFruitStatics()
+func 005F0EC0 void initShadowLinkModelStatics()
+func 005F1438 void initShadowLinkSwordStatics()
+func 005F177C void initNpcBlacksmithWifeUraStatics()
+func 005F1A18 void initObjGtEvBottleMessageStatics()
+func 005F1AFC void initObjPictureSahasPupilStatics()
+func 005F1CF0 void initTimeouts_005F1CF0()
+func 005F1D1C void initPlayerStateBoomerangStatics()
+func 005F1D48 void initArrowPaneNames13()
+func 005F1DF8 void initTimeouts_005F1DF8()
+func 005F1E2C void initArrowPaneNames31()
+func 005F1EDC void initTagCameraAddDistanceStatics()
+func 005F1FC8 void initTagKyameronGeneratorStatics()
+func 005F20AC void initTagMiniGameTowerGoalStatics()
+func 005F2198 void initTagSageRoomCameraMgrStatics()
+func 005F23AC void initTagSwitchSoundPlayerStatics()
+func 005F2498 void initTimeouts_005F2498()
+func 005F24C4 void initSRCResultGaugeStatics()
+func 005F24F0 void initSRCMainSystemBaseStatics()
+func 005F2900 void initTimeouts_005F2900()
+func 005F292C void initGameOverStatics()
+func 005F2A48 void initStadiumBottomStatics()
+func 005F2B30 void initStadiumStatics()
+func 005F2CA0 void initSelectPowerUpStatics()
+func 005F2ED8 void initTimeouts_005F2ED8()
+func 005F2F04 void initTimeouts_005F2F04()
+func 005F2F30 void initTimeouts_005F2F30()
+func 005F2F70 void initTimeouts_005F2F70()
+func 005F2FB0 void initTimeouts_005F2FB0()
+func 005F2FDC void initTimeouts_005F2FDC()
+func 005F3008 void initTimeouts_005F3008()
+func 005F3034 void initTimeouts_005F3034()
+func 005F3060 void initTimeouts_005F3060()
+func 005F308C void initFlowchartHeapStatics()
+func 005F30B8 void initTextBuffer_005F30B8()
+func 005F3164 void initTimeouts_005F3164()
+func 005F3190 void initTimeouts_005F3190()
+func 005F31BC void initAreaCameraAddDistanceStatics()
+func 005F32A8 void initAreaEventTalkEpilogueStatics()
+func 005F3414 void initCameraShakeWaveStatics()
+func 005F3450 void initItemNames13()
+func 005F3794 void initShadowLinkBottleStatics()
+func 005F3AD8 void initShadowLinkHammerStatics()
+func 005F3E5C void initShadowLinkIceRodStatics()
+func 005F41E0 void initShadowLinkInsectNetStatics()
+func 005F4564 void initItemNames10()
+func 005F48A8 void initShadowLinkShieldStatics()
+func 005F4BEC void initMojHyruleSoliderPaintStatics()
+func 005F4D10 void initNpcShopManStallkeeperStatics()
+func 005F5680 void initObjMediumGanonFireObjStatics()
+func 005F5784 void initObjMediumGanonTridentStatics()
+func 005F5944 void initTimeouts_005F5944()
+func 005F5970 void initTagCrossLavaGeneratorStatics()
+func 005F5A5C void initTagMiniGameTowerStartStatics()
+func 005F5BCC void initTimeouts_005F5BCC()
+func 005F5BF8 void initTimeouts_005F5BF8()
+func 005F5C24 void initTimeouts_005F5C24()
+func 005F5C50 void initGameCoinCounterStatics()
+func 005F5DA8 void initSRCSettingBottomStatics()
+func 005F6160 void initSRCSettingTopStatics()
+func 005F65DC void initDemoAButtonStatics()
+func 005F6674 void initPinMenuWindowStatics()
+func 005F6764 void initItemSlideTutorialStatics()
+func 005F6790 void initPlayRecordStatics()
+func 005F6870 void initTimeouts_005F6870()
+func 005F68BC void initCrc8Table_005F68BC()
+func 005F68C8 void initTimeouts_005F68C8()
+func 005F68F4 void initTimeouts_005F68F4()
+func 005F6934 void initTimeouts_005F6934()
+func 005F6960 void initTimeouts_005F6960()
+func 005F698C void initSoundHeapName()
+func 005F69EC void initTimeouts_005F69EC()
+func 005F6A18 void initTimeouts_005F6A18()
+func 005F6A44 void initPrimitiveRendererStatics()
+func 005F6A70 void initTimeouts_005F6A70()
+func 005F6A9C void initDspMasterSettings()
+func 005F6AD4 void initTimeouts_005F6AD4()
+func 005F6B00 void initShadowLinkFireRodStatics()
+func 005F6E84 void initItemNames38()
+func 005F71C8 void initShadowLinkSandRodStatics()
+func 005F754C void initMojDoorSwitchWindStatics()
+func 005F7740 void initArrowPaneNames6()
+func 005F77F0 void initPlayerStateStageChangeStatics()
+func 005F78DC void initArrowPaneNames44()
+func 005F798C void initTimeouts_005F798C()
+func 005F79B8 void initFloorNumberStatics()
+func 005F7A58 void initKeyBoardGuideStatics()
+func 005F7AF8 void initTimeouts_005F7AF8()
+func 005F7B24 void initWaveTable()
+func 005F7B50 void initTimeouts_005F7B50()
+func 005F7B7C void initTimeouts_005F7B7C()
+func 005F7BA8 void initTimeouts_005F7BA8()
+func 005F7BD4 void initTimeouts_005F7BD4()
+func 005F7C00 void initShadowLinkHookShotStatics()
+func 005F7F84 void initShadowLinkWeaponStatics()
+func 005F82F4 void initShadowLinkStateMgrStatics()
+func 005F8638 void initObjMediumGanonBallChildStatics()
+func 005F8720 void initObjMediumGanonMagicDarkStatics()
+func 005F8800 void initTimeouts_005F8800()
+func 005F882C void initTagDoorOpenCloseCheckerStatics()
+func 005F8910 void initTimeouts_005F8910()
+func 005F893C void initSRCRecordCompleteWindowStatics()
+func 005F8A08 void initSRCStartStatics()
+func 005F8CD0 void initSRCShadowLinkInfoStatics()
+func 005F8E70 void initTimeouts_005F8E70()
+func 005F8E9C void initTimeouts_005F8E9C()
+func 005F8EC8 void initTimeouts_005F8EC8()
+func 005F8F18 void initTimeouts_005F8F18()
+func 005F8F44 void initTimeouts_005F8F44()
+func 005F8F70 void initTimeouts_005F8F70()
+func 005F8F9C void initShadowLinkBoomerangStatics()
+func 005F9320 void initShadowLinkKandelaarStatics()
+func 005F967C void initShadowLinkStateStatics()
+func 005F99C0 void initShadowLinkStateBombStatics()
+func 005F9D04 void initShadowLinkStateDashStatics()
+func 005FA048 void initShadowLinkStateItemStatics()
+func 005FA38C void initTimeouts_005FA38C()
+func 005FA3B8 void initItemSlotStatics()
+func 005FA48C void initSRCRecordListWindowStatics()
+func 005FA5F0 void initAnalogTimerStatics()
+func 005FA744 void initAppletStartStatics()
+func 005FA770 void initTimeouts_005FA770()
+func 005FA79C void initGraphicsMemoryMgrStatics()
+func 005FA7C8 void initTimeouts_005FA7C8()
+func 005FA7F4 void initShadowLinkPracticeStatics()
+func 005FA8CC void initShadowLinkRoomsStatics()
+func 005FADD8 void initShadowLinkStateArrowStatics()
+func 005FB11C void initShadowLinkStateSwordStatics()
+func 005FB460 void initShadowLinkTornadeRodStatics()
+func 005FB7E4 void initTimeouts_005FB7E4()
+func 005FB810 void initTimeouts_005FB810()
+func 005FB83C void initSRCMedalWindowStatics()
+func 005FB9A0 void initAreaMapArrowStatics()
+func 005FBB54 void initDigitalTimerStatics()
+func 005FBC18 void initTimeouts_005FBC18()
+func 005FBC44 void initTimeouts_005FBC44()
+func 005FBC70 void initTimeouts_005FBC70()
+func 005FBC9C void initTimeouts_005FBC9C()
+func 005FBCC8 void initTimeouts_005FBCC8()
+func 005FBCF4 void initShadowLinkHintGlassesStatics()
+func 005FC038 void initShadowLinkStateHammerStatics()
+func 005FC37C void initShadowLinkStateIceRodStatics()
+func 005FC6C0 void initShadowLinkStateInsectStatics()
+func 005FCA04 void initShadowLinkStateShieldStatics()
+func 005FCD48 void initTimeouts_005FCD48()
+func 005FCD74 void initTimeouts_005FCD74()
+func 005FCDA0 void initTimeouts_005FCDA0()
+func 005FCDCC void initTimeouts_005FCDCC()
+func 005FCDF8 void initMadeUpEntryStatics()
+func 005FCEC4 void initShadowLinkStateFireRodStatics()
+func 005FD208 void initShadowLinkStateSandRodStatics()
+func 005FD54C void initTimeouts_005FD54C()
+func 005FD578 void initGiriGiriResultStatics()
+func 005FD79C void initTimeouts_005FD79C()
+func 005FD7C8 void initTimeouts_005FD7C8()
+func 005FD7F4 void initShadowLinkStateHookShotStatics()
+func 005FDB38 void initTimeouts_005FDB38()
+func 005FDB64 void initTimeouts_005FDB64()
+func 005FDB90 void initTimeouts_005FDB90()
+func 005FDBBC void initTimeouts_005FDBBC()
+func 005FDBE8 void initTimeouts_005FDBE8()
+func 005FDC14 void initShadowLinkStateBoomerangStatics()
+func 005FDF58 void initSRCResultTimeUpStatics()
+func 005FE234 void initShadowLinkStateTornadeRodStatics()
+func 005FE578 void initTimeouts_005FE578()
+func 005FE5A4 void initTimeouts_005FE5A4()
+func 005FE5D0 void initTimeouts_005FE5D0()
+func 005FE5FC void initGameFrameworkCtrTripleStatics()
+func 005FE628 void initTimeouts_005FE628()
+func 005FE654 void initTimeouts_005FE654()
+func 005FE680 void initMapVRStatics()
+func 005F2F5C void initTypeInfo_005F2F5C()
+func 005F8EF4 void initTypeInfos_005F8EF4()
+func 006029F0 void createMojBarrier(ActorParam* param)
+func 00602A1C void createMojCurtain(ActorParam* param)
+func 00602A48 void createMojDoorKey(ActorParam* param)
+func 00602A74 void createMojDoorOre(ActorParam* param)
+func 00602AA0 void createMojIceCube(ActorParam* param)
+func 00602ACC void createMojLiftIce(ActorParam* param)
+func 00602AF8 void createMojMokuzou(ActorParam* param)
+func 00602B90 NpcBardUra* createNpcBardUra(ActorParam* param)
+func 00602C00 void createNpcClimber(ActorParam* param)
+func 00602C2C NpcLakeMan* createNpcLakeMan(ActorParam* param)
+func 00602CA4 NpcMaskMan* createNpcMaskMan(ActorParam* param)
+func 00602D08 void createNpcOldLady(ActorParam* param)
+func 00602DA4 NpcScholar* createNpcScholar(ActorParam* param)
+func 00602E08 void createNpcSoldier(ActorParam* param)
+func 00602E70 void createObjCrystal(ActorParam* param)
+func 00602E98 void createObjEyeBall(ActorParam* param)
+func 00602EC0 void createObjGoroIwa(ActorParam* param)
+func 00602F24 void createObjJavelin(ActorParam* param)
+func 00602F50 void createObjPendant(ActorParam* param)
+func 00602F7C void createObjPicture(ActorParam* param)
+func 00602FA8 void createObjSandRod(ActorParam* param)
+func 00602FD0 void createObjTornade(ActorParam* param)
+func 00602FFC void createAreaThunder(ActorParam* param)
+func 006031E8 MapVRSimple* createMapVRSimple(ActorParam* param)
+func 00603280 void createMassFloorBg(ActorParam* param)
+func 006032A8 void createMassTileIce(ActorParam* param)
+func 00603328 void createMojEyeStand(ActorParam* param)
+func 006033E0 void createNpcBirdLift(ActorParam* param)
+func 0060340C NpcCustomer* createNpcCustomer(ActorParam* param)
+func 006034A8 NpcDwarfUra* createNpcDwarfUra(ActorParam* param)
+func 00603564 void createNpcFairyBig(ActorParam* param)
+func 00603590 void createNpcFollower(ActorParam* param)
+func 006035BC void createNpcGuardMan(ActorParam* param)
+func 006035E8 void createNpcKokkoBig(ActorParam* param)
+func 00603614 void createNpcMobwoman(ActorParam* param)
+func 00603640 void createNpcWoodGirl(ActorParam* param)
+func 00603668 void createObjFireBall(ActorParam* param)
+func 006036BC void createObjIceBlock(ActorParam* param)
+func 006036E8 void createObjIceFloor(ActorParam* param)
+func 00603714 void createObjKeySmall(ActorParam* param)
+func 00603740 void createObjKinSta10(ActorParam* param)
+func 00603798 void createObjRentalItem(ActorParam* param)
+func 0060389C void createAreaWarpTile(ActorParam* param)
+func 006038C4 void createEnemyCreepee(ActorParam* param)
+func 006038F0 void createEnemyDegTail(ActorParam* param)
+func 00603918 void createEnemyEyegore(ActorParam* param)
+func 00603944 void createEnemyFunguin(ActorParam* param)
+func 00603A44 void createEnemySoldier(ActorParam* param)
+func 00603A9C void createEnemyZazakku(ActorParam* param)
+func 00603B2C void createMapPartsMove(ActorParam* param)
+func 00603C64 void createMassPillarUp(ActorParam* param)
+func 00603C90 void createMojArrowWall(ActorParam* param)
+func 00603CB8 void createMojBoardFall(ActorParam* param)
+func 00603CE4 void createMojBoardHook(ActorParam* param)
+func 00603D10 void createMojCubeBreak(ActorParam* param)
+func 00603D3C void createMojDoorGanon(ActorParam* param)
+func 00603D64 void createMojDoorHouse(ActorParam* param)
+func 00603D90 void createMojIcePillar(ActorParam* param)
+func 00603DBC void createMojLightHole(ActorParam* param)
+func 00603DE4 void createMojQuicksand(ActorParam* param)
+func 00603E10 void createMojSignboard(ActorParam* param)
+func 00603E3C void createMojSwitchHit(ActorParam* param)
+func 00603E68 void createMojTelephone(ActorParam* param)
+func 00603ECC void createMojTrapFloat(ActorParam* param)
+func 00603EF8 void createMojWarpSages(ActorParam* param)
+func 00603F24 void createMojWaterExit(ActorParam* param)
+func 00603F50 void createMojWaterFlow(ActorParam* param)
+func 00603F7C NpcAttention* createNpcAttention(ActorParam* param)
+func 00603FCC NpcBridgeMan* createNpcBridgeMan(ActorParam* param)
+func 00604040 void createNpcCommander(ActorParam* param)
+func 0060406C NpcDanpeiUra* createNpcDanpeiUra(ActorParam* param)
+func 006040D0 void createNpcGameKokko(ActorParam* param)
+func 00604128 NpcGossipMan* createNpcGossipMan(ActorParam* param)
+func 0060418C void createNpcHintGhost(ActorParam* param)
+func 006041B8 NpcMaskWoman* createNpcMaskWoman(ActorParam* param)
+func 0060421C NpcMiddleMan* createNpcMiddleMan(ActorParam* param)
+func 00604280 NpcMobManUra* createNpcMobManUra(ActorParam* param)
+func 006042E4 NpcPriestUra* createNpcPriestUra(ActorParam* param)
+func 00604348 void createNpcSahasGirl(ActorParam* param)
+func 006043E4 ObjDemonBlue* createObjDemonBlue(ActorParam* param)
+func 00604440 void createObjGrassLift(ActorParam* param)
+func 0060446C void createObjJewelMask(ActorParam* param)
+func 00604498 void createObjLynelFire(ActorParam* param)
+func 006044C0 void createObjRupeeGold(ActorParam* param)
+func 006044EC void createObjScarecrow(ActorParam* param)
+func 00604514 void createObjShockWave(ActorParam* param)
+func 00604540 void createObjSwordBeam(ActorParam* param)
+func 0060456C void createPlayerObject(ActorParam* param)
+func 00604598 TagEnvEffect* createTagEnvEffect(ActorParam* param)
+func 00604654 void createTagEventTalk(ActorParam* param)
+func 00604680 void createTagItemEvent(ActorParam* param)
+func 00604710 void createAreaEventTalk(ActorParam* param)
+func 00604738 void createAreaFirstSave(ActorParam* param)
+func 00604D20 void createMiniGameRSPot(ActorParam* param)
+func 00604D4C void createMojBlockBound(ActorParam* param)
+func 00604D78 void createMojCandleWall(ActorParam* param)
+func 00604DA4 void createMojCrossBoard(ActorParam* param)
+func 00604DD0 void createMojDoorChurch(ActorParam* param)
+func 00604DF8 void createMojDoorHyrule(ActorParam* param)
+func 00604E20 void createMojDoorSwitch(ActorParam* param)
+func 00604E5C void createMojHeartPaint(ActorParam* param)
+func 00604E88 void createMojJumpStandL(ActorParam* param)
+func 005FF2C8 void nngxAddMemoryFillCommand(s32 address0, s32 size0, s32 value0, s32 bits0, s32 address1, s32 size1, s32 value1, s32 bits1)
+func 00601F38 void nngx::addMemoryFillRequest(nngx::Cmdlist* cmdlist, s32 address0, s32 size0, s32 value0, s32 bits0, s32 address1, s32 size1, s32 value1, s32 bits1)
+func 006005B0 s32 nngx::getRequestsSize(s32 num)
+var 00708890 TimeoutConstants sAreaPlayerStateCheckTimeouts
+var 0072F0E8 ActorProfile sAreaPlayerStateCheckProfile
+var 0072F0C8 ActionSlotNames sAreaPlayerStateCheckActionSlotNames
+var 00709A50 TimeoutConstants sTimeouts_00709A50
+var 00709A60 TimeoutConstants sTimeouts_00709A60
+var 0070AFE0 TimeoutConstants sShadowLinkBowTimeouts
+var 0070B020 TimeoutConstants sShadowLinkFruitTimeouts
+var 0070B258 TimeoutConstants sShadowLinkSwordTimeouts
+var 0070D9F8 TimeoutConstants sNpcBlacksmithWifeUraTimeouts
+var 00770F74 ActorProfile sNpcBlacksmithWifeUraProfile
+var 00770F54 ActionSlotNames sNpcBlacksmithWifeUraActionSlotNames
+var 0070F500 TimeoutConstants sObjGtEvBottleMessageTimeouts
+var 00787464 ActorProfile sObjGtEvBottleMessageProfile
+var 00787444 ActionSlotNames sObjGtEvBottleMessageActionSlotNames
+var 0070F8A8 TimeoutConstants sObjPictureSahasPupilTimeouts
+var 0078EC5C ActorProfile sObjPictureSahasPupilProfile
+var 0078EC3C ActionSlotNames sObjPictureSahasPupilActionSlotNames
+var 00710D68 TimeoutConstants sTimeouts_00710D68
+var 00711078 TimeoutConstants sPlayerStateBoomerangTimeouts
+var 00711158 TimeoutConstants sTimeouts_00711158
+var 00711D98 TimeoutConstants sTimeouts_00711D98
+var 00711DA8 TimeoutConstants sTimeouts_00711DA8
+var 007125E8 TimeoutConstants sTagCameraAddDistanceTimeouts
+var 00796D1C ActorProfile sTagCameraAddDistanceProfile
+var 00796CFC ActionSlotNames sTagCameraAddDistanceActionSlotNames
+var 007126F8 TimeoutConstants sTagKyameronGeneratorTimeouts
+var 007998AC ActorProfile sTagKyameronGeneratorProfile
+var 0079988C ActionSlotNames sTagKyameronGeneratorActionSlotNames
+var 00712720 TimeoutConstants sTagMiniGameTowerGoalTimeouts
+var 00799D88 ActorProfile sTagMiniGameTowerGoalProfile
+var 00799D68 ActionSlotNames sTagMiniGameTowerGoalActionSlotNames
+var 00712798 TimeoutConstants sTagSageRoomCameraMgrTimeouts
+var 0079A9D8 ActorProfile sTagSageRoomCameraMgrProfile
+var 0079A9B8 ActionSlotNames sTagSageRoomCameraMgrActionSlotNames
+var 007127E8 TimeoutConstants sTagSwitchSoundPlayerTimeouts
+var 0079B148 ActorProfile sTagSwitchSoundPlayerProfile
+var 0079B128 ActionSlotNames sTagSwitchSoundPlayerActionSlotNames
+var 00713220 TimeoutConstants sTimeouts_00713220
+var 007135A0 TimeoutConstants sSRCResultGaugeTimeouts
+var 007136A0 TimeoutConstants sSRCMainSystemBaseTimeouts
+var 00713880 TimeoutConstants sTimeouts_00713880
+var 00713B40 TimeoutConstants sGameOverTimeouts
+var 00713B60 TimeoutConstants sStadiumBottomTimeouts
+var 00713B78 TimeoutConstants sStadiumTimeouts
+var 00713C70 TimeoutConstants sSelectPowerUpTimeouts
+var 007146D0 TimeoutConstants sTimeouts_007146D0
+var 00725720 TimeoutConstants sTimeouts_00725720
+var 00722AA8 TimeoutConstants sTimeouts_00722AA8
+var 00725898 TimeoutConstants sTimeouts_00725898
+var 00714D48 TimeoutConstants sTimeouts_00714D48
+var 007257B8 TimeoutConstants sTimeouts_007257B8
+var 00714E48 TimeoutConstants sTimeouts_00714E48
+var 007165D8 TimeoutConstants sTimeouts_007165D8
+var 00716718 TimeoutConstants sTimeouts_00716718
+var 00715308 TimeoutConstants sFlowchartHeapTimeouts
+var 00716750 TimeoutConstants sTimeouts_00716750
+var 007086F8 TimeoutConstants sTimeouts_007086F8
+var 00708708 TimeoutConstants sTimeouts_00708708
+var 00708798 TimeoutConstants sAreaCameraAddDistanceTimeouts
+var 0072AF38 ActorProfile sAreaCameraAddDistanceProfile
+var 0072AF18 ActionSlotNames sAreaCameraAddDistanceActionSlotNames
+var 00708820 TimeoutConstants sAreaEventTalkEpilogueTimeouts
+var 0072E22C ActorProfile sAreaEventTalkEpilogueProfile
+var 0072E20C ActionSlotNames sAreaEventTalkEpilogueActionSlotNames
+var 00709A40 TimeoutConstants sCameraShakeWaveTimeouts
+var 0070AFC8 TimeoutConstants sTimeouts_0070AFC8
+var 0070B000 TimeoutConstants sShadowLinkBottleTimeouts
+var 0070B030 TimeoutConstants sShadowLinkHammerTimeouts
+var 0070B060 TimeoutConstants sShadowLinkIceRodTimeouts
+var 0070B070 TimeoutConstants sShadowLinkInsectNetTimeouts
+var 0070B128 TimeoutConstants sTimeouts_0070B128
+var 0070B148 TimeoutConstants sShadowLinkShieldTimeouts
+var 0070C038 TimeoutConstants sMojHyruleSoliderPaintTimeouts
+var 00758640 ActorProfile sMojHyruleSoliderPaintProfile
+var 00758620 ActionSlotNames sMojHyruleSoliderPaintActionSlotNames
+var 0070EDA8 TimeoutConstants sNpcShopManStallkeeperTimeouts
+var 0077EFB0 ActorProfile sNpcShopManStallkeeperProfile
+var 0077EF90 ActionSlotNames sNpcShopManStallkeeperActionSlotNames
+var 0077F218 ActorProfile sNpcShopManItemProfile
+var 0077F1F8 ActionSlotNames sNpcShopManItemActionSlotNames
+var 0077F480 ActorProfile sNpcShopManItemUraProfile
+var 0077F460 ActionSlotNames sNpcShopManItemUraActionSlotNames
+var 0077F6E8 ActorProfile sNpcShopManItemLakeProfile
+var 0077F6C8 ActionSlotNames sNpcShopManItemLakeActionSlotNames
+var 0077F950 ActorProfile sNpcShopManItemLakeUraProfile
+var 0077F930 ActionSlotNames sNpcShopManItemLakeUraActionSlotNames
+var 0070F7B0 TimeoutConstants sObjMediumGanonFireObjTimeouts
+var 0078BD1C ActorProfile sObjMediumGanonFireObjProfile
+var 0078BCFC ActionSlotNames sObjMediumGanonFireObjActionSlotNames
+var 0070F7D8 TimeoutConstants sObjMediumGanonTridentTimeouts
+var 0078C1EC ActorProfile sObjMediumGanonTridentProfile
+var 0078C1CC ActionSlotNames sObjMediumGanonTridentActionSlotNames
+var 00710D98 TimeoutConstants sTimeouts_00710D98
+var 00712678 TimeoutConstants sTagCrossLavaGeneratorTimeouts
+var 007982C4 ActorProfile sTagCrossLavaGeneratorProfile
+var 007982A4 ActionSlotNames sTagCrossLavaGeneratorActionSlotNames
+var 00712730 TimeoutConstants sTagMiniGameTowerStartTimeouts
+var 00799FF0 ActorProfile sTagMiniGameTowerStartProfile
+var 00799FD0 ActionSlotNames sTagMiniGameTowerStartActionSlotNames
+var 00712F28 TimeoutConstants sTimeouts_00712F28
+var 00713300 TimeoutConstants sTimeouts_00713300
+var 007133B0 TimeoutConstants sTimeouts_007133B0
+var 007133F0 TimeoutConstants sGameCoinCounterTimeouts
+var 00713770 TimeoutConstants sSRCSettingBottomTimeouts
+var 007137B8 TimeoutConstants sSRCSettingTopTimeouts
+var 00713800 TimeoutConstants sDemoAButtonTimeouts
+var 00713928 TimeoutConstants sPinMenuWindowTimeouts
+var 00713CC8 TimeoutConstants sItemSlideTutorialTimeouts
+var 00713E48 TimeoutConstants sPlayRecordTimeouts
+var 00714780 TimeoutConstants sTimeouts_00714780
+var 007159A8 TimeoutConstants sTimeouts_007159A8
+var 007256D0 TimeoutConstants sTimeouts_007256D0
+var 00714F70 TimeoutConstants sTimeouts_00714F70
+var 00714E28 TimeoutConstants sTimeouts_00714E28
+var 00716558 TimeoutConstants sTimeouts_00716558
+var 00714F00 TimeoutConstants sTimeouts_00714F00
+var 00715280 TimeoutConstants sTimeouts_00715280
+var 00715198 TimeoutConstants sPrimitiveRendererTimeouts
+var 00715088 TimeoutConstants sTimeouts_00715088
+var 00709EE8 TimeoutConstants sTimeouts_00709EE8
+var 0070B010 TimeoutConstants sShadowLinkFireRodTimeouts
+var 0070B098 TimeoutConstants sTimeouts_0070B098
+var 0070B138 TimeoutConstants sShadowLinkSandRodTimeouts
+var 0070BF30 TimeoutConstants sMojDoorSwitchWindTimeouts
+var 00753AE8 ActorProfile sMojDoorSwitchWindProfile
+var 00753AC8 ActionSlotNames sMojDoorSwitchWindActionSlotNames
+var 00753D50 ActorProfile sMojDoorSwitchEastProfile
+var 00753D30 ActionSlotNames sMojDoorSwitchEastActionSlotNames
+var 0070D7C0 TimeoutConstants sTimeouts_0070D7C0
+var 00711D20 TimeoutConstants sPlayerStateStageChangeTimeouts
+var 00712F08 TimeoutConstants sTimeouts_00712F08
+var 00713270 TimeoutConstants sTimeouts_00713270
+var 00713840 TimeoutConstants sFloorNumberTimeouts
+var 00713CE8 TimeoutConstants sKeyBoardGuideTimeouts
+var 00714760 TimeoutConstants sTimeouts_00714760
+var 007162C8 TimeoutConstants sWaveTableTimeouts
+var 00725680 TimeoutConstants sTimeouts_00725680
+var 007166F8 TimeoutConstants sTimeouts_007166F8
+var 00715420 TimeoutConstants sTimeouts_00715420
+var 00708758 TimeoutConstants sTimeouts_00708758
+var 0070B050 TimeoutConstants sShadowLinkHookShotTimeouts
+var 0070B088 TimeoutConstants sShadowLinkWeaponTimeouts
+var 0070B208 TimeoutConstants sShadowLinkStateMgrTimeouts
+var 0070F798 TimeoutConstants sObjMediumGanonBallChildTimeouts
+var 0078BAB4 ActorProfile sObjMediumGanonBallChildProfile
+var 0078BA94 ActionSlotNames sObjMediumGanonBallChildActionSlotNames
+var 0070F7C0 TimeoutConstants sObjMediumGanonMagicDarkTimeouts
+var 0078BF84 ActorProfile sObjMediumGanonMagicDarkProfile
+var 0078BF64 ActionSlotNames sObjMediumGanonMagicDarkActionSlotNames
+var 00712430 TimeoutConstants sTimeouts_00712430
+var 00712698 TimeoutConstants sTagDoorOpenCloseCheckerTimeouts
+var 00798794 ActorProfile sTagDoorOpenCloseCheckerProfile
+var 00798774 ActionSlotNames sTagDoorOpenCloseCheckerActionSlotNames
+var 00713230 TimeoutConstants sTimeouts_00713230
+var 00713670 TimeoutConstants sSRCRecordCompleteWindowTimeouts
+var 00713718 TimeoutConstants sSRCStartTimeouts
+var 00714038 TimeoutConstants sSRCShadowLinkInfoTimeouts
+var 007146F0 TimeoutConstants sTimeouts_007146F0
+var 00722A28 TimeoutConstants sTimeouts_00722A28
+var 00722A50 TimeoutConstants sTimeouts_00722A50
+var 00715988 TimeoutConstants sTimeouts_00715988
+var 007258B8 TimeoutConstants sTimeouts_007258B8
+var 007151B8 TimeoutConstants sTimeouts_007151B8
+var 0070AFF0 TimeoutConstants sShadowLinkBoomerangTimeouts
+var 0070B0B0 TimeoutConstants sShadowLinkKandelaarTimeouts
+var 0070B168 TimeoutConstants sShadowLinkStateTimeouts
+var 0070B178 TimeoutConstants sShadowLinkStateBombTimeouts
+var 0070B198 TimeoutConstants sShadowLinkStateDashTimeouts
+var 0070B1F8 TimeoutConstants sShadowLinkStateItemTimeouts
+var 007131E0 TimeoutConstants sTimeouts_007131E0
+var 007133D0 TimeoutConstants sItemSlotTimeouts
+var 00713748 TimeoutConstants sSRCRecordListWindowTimeouts
+var 00713AA0 TimeoutConstants sAnalogTimerTimeouts
+var 00715868 TimeoutConstants sAppletStartTimeouts
+var 00714DC0 TimeoutConstants sTimeouts_00714DC0
+var 00714FC8 TimeoutConstants sGraphicsMemoryMgrTimeouts
+var 00716668 TimeoutConstants sTimeouts_00716668
+var 00709F48 TimeoutConstants sShadowLinkPracticeTimeouts
+var 00709FB0 TimeoutConstants sShadowLinkRoomsTimeouts
+var 0070B158 TimeoutConstants sShadowLinkStateArrowTimeouts
+var 0070B238 TimeoutConstants sShadowLinkStateSwordTimeouts
+var 0070B268 TimeoutConstants sShadowLinkTornadeRodTimeouts
+var 00712F18 TimeoutConstants sTimeouts_00712F18
+var 00712F48 TimeoutConstants sTimeouts_00712F48
+var 007136F8 TimeoutConstants sSRCMedalWindowTimeouts
+var 007138E0 TimeoutConstants sAreaMapArrowTimeouts
+var 00713AB8 TimeoutConstants sDigitalTimerTimeouts
+var 00725888 TimeoutConstants sTimeouts_00725888
+var 007256A0 TimeoutConstants sTimeouts_007256A0
+var 00714E38 TimeoutConstants sTimeouts_00714E38
+var 00714F10 TimeoutConstants sTimeouts_00714F10
+var 0070BD38 TimeoutConstants sTimeouts_0070BD38
+var 0070B040 TimeoutConstants sShadowLinkHintGlassesTimeouts
+var 0070B1B8 TimeoutConstants sShadowLinkStateHammerTimeouts
+var 0070B1D8 TimeoutConstants sShadowLinkStateIceRodTimeouts
+var 0070B1E8 TimeoutConstants sShadowLinkStateInsectTimeouts
+var 0070B228 TimeoutConstants sShadowLinkStateShieldTimeouts
+var 007131A0 TimeoutConstants sTimeouts_007131A0
+var 00713250 TimeoutConstants sTimeouts_00713250
+var 007256C0 TimeoutConstants sTimeouts_007256C0
+var 00714DB0 TimeoutConstants sTimeouts_00714DB0
+var 00709E98 TimeoutConstants sMadeUpEntryTimeouts
+var 0070B1A8 TimeoutConstants sShadowLinkStateFireRodTimeouts
+var 0070B218 TimeoutConstants sShadowLinkStateSandRodTimeouts
+var 007131C0 TimeoutConstants sTimeouts_007131C0
+var 00713AD8 TimeoutConstants sGiriGiriResultTimeouts
+var 00725868 TimeoutConstants sTimeouts_00725868
+var 00714FF8 TimeoutConstants sTimeouts_00714FF8
+var 0070B1C8 TimeoutConstants sShadowLinkStateHookShotTimeouts
+var 00725858 TimeoutConstants sTimeouts_00725858
+var 007258A8 TimeoutConstants sTimeouts_007258A8
+var 007256B0 TimeoutConstants sTimeouts_007256B0
+var 007165C8 TimeoutConstants sTimeouts_007165C8
+var 00709FA0 TimeoutConstants sTimeouts_00709FA0
+var 0070B188 TimeoutConstants sShadowLinkStateBoomerangTimeouts
+var 007136B8 TimeoutConstants sSRCResultTimeUpTimeouts
+var 0070B248 TimeoutConstants sShadowLinkStateTornadeRodTimeouts
+var 007131B0 TimeoutConstants sTimeouts_007131B0
+var 00714F50 TimeoutConstants sTimeouts_00714F50
+var 00715998 TimeoutConstants sTimeouts_00715998
+var 00714FB0 TimeoutConstants sGameFrameworkCtrTripleTimeouts
+var 00714FD8 TimeoutConstants sTimeouts_00714FD8
+var 007125C8 TimeoutConstants sTimeouts_007125C8
+var 0070D290 TimeoutConstants sMapVRTimeouts
+var 007687E8 ActorProfile sMapVRSimpleProfile
+var 007687C8 ActionSlotNames sMapVRSimpleActionSlotNames
+var 00768A50 ActorProfile sMapVRHeraProfile
+var 00768A30 ActionSlotNames sMapVRHeraActionSlotNames
+var 00768CB8 ActorProfile sMapVRSkyProfile
+var 00768C98 ActionSlotNames sMapVRSkyActionSlotNames
+var 00714C98 s32 sTypeInfo_00714C98
+var 00714C64 s32 sTypeInfo_00714C64
+var 00714C68 s32 sTypeInfo_00714C68
+var 007A82A0 sead::FixedSafeString<1024> sTextBuffer_007A82A0
+var 007A86AC sead::Mutex sTextBufferMutex_007A86AC
+var 007A8E58 Crc8Table sCrc8Table_007A8E58
+var 00716568 sead::SafeString sSoundHeapName
+var 00713680 sead::SafeString sSRCRecordCompleteWindowLayoutName
+var 00713708 sead::SafeString sSRCRecordListLayoutName
+var 00713710 sead::SafeString sSRCRecordListIndexLayoutName
+var 00713AC8 sead::SafeString sDigitalTimerLayoutName
+var 00713B88 sead::SafeString sStadiumTLayoutName
+var 00709FC0 sead::SafeString sCrossBoardMessageName
+var 0070EDB8 sead::SafeString sItemShopShieldName
+var 0070EDC0 sead::SafeString sDarkItemShopShieldName
+var 007711DC NpcParam sNpcBlacksmithWifeUraParam
+var 00709A38 s32 sShakePhasePerFrame
+var 00711D18 s32 sStairsTurnSpeed
+var 007965E4 sead::Vector3f sStageChangeWallOffset
+var 0070B080 u8 sShadowLinkWeaponColor[4]
+var 0074760C sead::Vector3f sShadowLinkHammerOffset
+var 00747618 sead::Vector3f sShadowLinkHammerShift
+var 0074793C sead::Vector3f sShadowLinkIceRodOffset
+var 00747948 sead::Vector3f sShadowLinkIceRodShift
+var 00747A54 sead::Vector3f sShadowLinkInsectNetOffset
+var 00747A60 sead::Vector3f sShadowLinkInsectNetShift
+var 007473F4 sead::Vector3f sShadowLinkFireRodOffset
+var 00747400 sead::Vector3f sShadowLinkFireRodShift
+var 0074807C sead::Vector3f sShadowLinkSandRodOffset
+var 00748088 sead::Vector3f sShadowLinkSandRodShift
+var 00747824 sead::Vector3f sShadowLinkHookShotOffset
+var 00747830 sead::Vector3f sShadowLinkHookShotShift
+var 007471DC sead::Vector3f sShadowLinkBoomerangOffset
+var 007471E8 sead::Vector3f sShadowLinkBoomerangShift
+var 00749394 sead::Vector3f sShadowLinkTornadeRodOffset
+var 007493A0 sead::Vector3f sShadowLinkTornadeRodShift
+var 0077D658 NpcParam sNpcBardUraParam
+var 0077D298 NpcParam sNpcLakeManParam
+var 0077D568 NpcParam sNpcMaskManParam
+var 0077D130 NpcParam sNpcOldLadyParam
+var 0077D5B8 NpcParam sNpcScholarParam
+var 0077D478 NpcParam sNpcCustomerParam
+var 0077D3D8 NpcParam sNpcDwarfUraParam
+var 0077D428 NpcParam sNpcBridgeManParam
+var 0077D0B8 NpcParam sNpcDanpeiUraParam
+var 0077D5E0 NpcParam sNpcGossipManParam
+var 0077D540 NpcParam sNpcMaskWomanParam
+var 0077D1A8 NpcParam sNpcMiddleManParam
+var 0077D360 NpcParam sNpcMobManUraParam
+var 0077D108 NpcParam sNpcPriestUraParam
+var 006A2130 f32 sObjMediumGanonFireObjBaseScale
+var 006A21BC f32 sObjMediumGanonTridentBaseScale
+var 006A20E4 f32 sObjMediumGanonBallChildBaseScale
+local 00602770 actor=0,0.2.r0
+local 0060279C actor=0,0.2.r0
+local 006027D8 actor=0,0.2.r0
+local 00602814 actor=0,0.2.r0
+local 00602840 actor=0,0.2.r0
+local 0060286C actor=0,0.2.r0
+local 006028A8 actor=0,0.2.r0
+local 006028E4 actor=0,0.2.r0
+local 0060290C actor=0,0.2.r0
+local 00602938 actor=0,0.2.r0
+local 00602960 actor=0,0.2.r0
+local 0060298C actor=0,0.2.r0
+local 006029C4 actor=0,0.2.r0
+local 006029F0 actor=0,0.2.r0
+local 00602A1C actor=0,0.2.r0
+local 00602A48 actor=0,0.2.r0
+local 00602A74 actor=0,0.2.r0
+local 00602AA0 actor=0,0.2.r0
+local 00602ACC actor=0,0.2.r0
+local 00602AF8 actor=0,0.2.r0
+local 00602B20 actor=0,0.2.r0
+local 00602B58 actor=0,0.2.r0
+local 00602B90 actor=0,0.2.r0
+local 00602C00 actor=0,0.2.r0
+local 00602C2C actor=0,0.2.r0
+local 00602CA4 actor=0,0.2.r0
+local 00602D08 actor=0,0.2.r0
+local 00602DA4 actor=0,0.2.r0
+local 00602E08 actor=0,0.2.r0
+local 00602E34 actor=0,0.2.r0
+local 00602E70 actor=0,0.2.r0
+local 00602E98 actor=0,0.2.r0
+local 00602EC0 actor=0,0.2.r0
+local 00602EEC actor=0,0.2.r0
+local 00602F24 actor=0,0.2.r0
+local 00602F50 actor=0,0.2.r0
+local 00602F7C actor=0,0.2.r0
+local 00602FA8 actor=0,0.2.r0
+local 00602FD0 actor=0,0.2.r0
+local 00602FFC actor=0,0.2.r0
+local 00603028 actor=0,0.2.r0
+local 00603054 actor=0,0.2.r0
+local 0060307C actor=0,0.2.r0
+local 006030A8 actor=0,0.2.r0
+local 006030D4 actor=0,0.2.r0
+local 006030FC actor=0,0.2.r0
+local 00603128 actor=0,0.2.r0
+local 00603154 actor=0,0.2.r0
+local 00603180 actor=0,0.2.r0
+local 006031BC actor=0,0.2.r0
+local 006031E8 memory=0,0.2.r0 actor=5,1.0.r4
+local 00603280 actor=0,0.2.r0
+local 006032A8 actor=0,0.2.r0
+local 006032D4 actor=0,0.2.r0
+local 00603300 actor=0,0.2.r0
+local 00603328 actor=0,0.2.r0
+local 00603354 actor=0,0.2.r0
+local 0060337C actor=0,0.2.r0
+local 006033A4 actor=0,0.2.r0
+local 006033E0 actor=0,0.2.r0
+local 0060340C actor=0,0.2.r0
+local 006034A8 memory=0,0.2.r0 actor=6,0.9.r4
+local 00603564 actor=0,0.2.r0
+local 00603590 actor=0,0.2.r0
+local 006035BC actor=0,0.2.r0
+local 006035E8 actor=0,0.2.r0
+local 00603614 actor=0,0.2.r0
+local 00603640 actor=0,0.2.r0
+local 00603668 actor=0,0.2.r0
+local 00603694 actor=0,0.2.r0
+local 006036BC actor=0,0.2.r0
+local 006036E8 actor=0,0.2.r0
+local 00603714 actor=0,0.2.r0
+local 00603740 actor=0,0.2.r0
+local 0060376C actor=0,0.2.r0
+local 00603798 actor=0,0.2.r0
+local 006037C0 actor=0,0.2.r0
+local 006037EC actor=0,0.2.r0
+local 00603818 actor=0,0.2.r0
+local 00603844 actor=0,0.2.r0
+local 00603870 actor=0,0.2.r0
+local 0060389C actor=0,0.2.r0
+local 006038C4 actor=0,0.2.r0
+local 006038F0 actor=0,0.2.r0
+local 00603918 actor=0,0.2.r0
+local 00603944 actor=0,0.2.r0
+local 0060396C actor=0,0.2.r0
+local 00603998 actor=0,0.2.r0
+local 006039C0 actor=0,0.2.r0
+local 006039EC actor=0,0.2.r0
+local 00603A18 actor=0,0.2.r0
+local 00603A44 actor=0,0.2.r0
+local 00603A70 actor=0,0.2.r0
+local 00603A9C actor=0,0.2.r0
+local 00603AC4 actor=0,0.2.r0
+local 00603B2C actor=0,0.2.r0
+local 00603C64 actor=0,0.2.r0
+local 00603C90 actor=0,0.2.r0
+local 00603CB8 actor=0,0.2.r0
+local 00603CE4 actor=0,0.2.r0
+local 00603D10 actor=0,0.2.r0
+local 00603D3C actor=0,0.2.r0
+local 00603D64 actor=0,0.2.r0
+local 00603D90 actor=0,0.2.r0
+local 00603DBC actor=0,0.2.r0
+local 00603DE4 actor=0,0.2.r0
+local 00603E10 actor=0,0.2.r0
+local 00603E3C actor=0,0.2.r0
+local 00603E68 actor=0,0.2.r0
+local 00603E94 actor=0,0.2.r0
+local 00603ECC actor=0,0.2.r0
+local 00603EF8 actor=0,0.2.r0
+local 00603F24 actor=0,0.2.r0
+local 00603F50 actor=0,0.2.r0
+local 00603F7C actor=0,0.2.r0
+local 00603FCC actor=0,0.2.r0
+local 00604040 actor=0,0.2.r0
+local 0060406C actor=0,0.2.r0
+local 006040D0 actor=0,0.2.r0
+local 006040FC actor=0,0.2.r0
+local 00604128 actor=0,0.2.r0
+local 0060418C actor=0,0.2.r0
+local 006041B8 actor=0,0.2.r0
+local 0060421C actor=0,0.2.r0
+local 00604280 actor=0,0.2.r0
+local 006042E4 actor=0,0.2.r0
+local 00604348 actor=0,0.2.r0
+local 00604374 actor=0,0.2.r0
+local 006043A0 actor=0,0.2.r0
+local 006043E4 memory=0,0.2.r0 actor=6,0.5.r4
+local 00604440 actor=0,0.2.r0
+local 0060446C actor=0,0.2.r0
+local 00604498 actor=0,0.2.r0
+local 006044C0 actor=0,0.2.r0
+local 006044EC actor=0,0.2.r0
+local 00604514 actor=0,0.2.r0
+local 00604540 actor=0,0.2.r0
+local 0060456C actor=0,0.2.r0
+local 00604654 actor=0,0.2.r0
+local 00604710 actor=0,0.2.r0
+local 00604738 actor=0,0.2.r0
+local 00604760 actor=0,0.2.r0
+local 0060478C actor=0,0.2.r0
+local 006047B8 actor=0,0.2.r0
+local 006047E4 actor=0,0.2.r0
+local 00604810 actor=0,0.2.r0
+local 0060483C actor=0,0.2.r0
+local 0060487C actor=0,0.2.r0
+local 006048A8 actor=0,0.2.r0
+local 006048D0 actor=0,0.2.r0
+local 0060490C actor=0,0.2.r0
+local 00604938 actor=0,0.2.r0
+local 00604978 actor=0,0.2.r0
+local 006049B8 actor=0,0.2.r0
+local 006049E0 actor=0,0.2.r0
+local 00604A0C actor=0,0.2.r0
+local 00604A34 actor=0,0.2.r0
+local 00604A5C actor=0,0.2.r0
+local 00604A88 actor=0,0.2.r0
+local 00604AB4 actor=0,0.2.r0
+local 00604AE0 actor=0,0.2.r0
+local 00604B0C actor=0,0.2.r0
+local 00604B80 actor=0,0.2.r0
+local 00604BE0 actor=0,0.2.r0
+local 00604CC8 actor=0,0.2.r0
+local 00604CF4 actor=0,0.2.r0
+local 00604D20 actor=0,0.2.r0
+local 00604D4C actor=0,0.2.r0
+local 00604D78 actor=0,0.2.r0
+local 00604DA4 actor=0,0.2.r0
+local 00604DD0 actor=0,0.2.r0
+local 00604DF8 actor=0,0.2.r0
+local 00604E20 actor=0,0.2.r0
+local 00604E5C actor=0,0.2.r0
+local 00604E88 actor=0,0.2.r0
+local 00603B98 memory=0,0.2.r0 actor=6,0.6.r4 hitInfo=18,1.2.r0
+local 00604598 memory=0,0.2.r0 actor=7,0.4.r4 arg=b38 isPlayerScaled=21,1.0.r0 playerMgr=7,0.24.r0
+local 00604680 actor=0,0.2.r0 kind=6,0.25.r1
+local 00604C0C memory=0,0.2.r0 actor=6,0.6.r4 index=18,0.5.r1 count=18,0.2.r0
+local 006026E0 state=0,0.2.r2 source=7,0.1.r2 typeSize=11,1.0.r0
+local 005FF314 cmdlist=0,0.2.r5 flags=0,0.13.r0 runningCmdlist=0,0.19.r0
+local 005FF398 requestWords=0,0.4.r14 request=0,0.6.r0
+local 005FF418 bucket=0,0.3.r7 cmdlist=0,0.4.r4 allocator=13,0.1.r12 previous=1e,0.6.r0 next=2d,0.0.r1 lastCmdlist=3d,0.0.r1 buffer=48,1.0.r2
+local 00600660 addressA=e,1.0.r0 addressB=4,1.0.r0
+local 00601AF0 scaleMode=e,1.0.r14 scaleX=c,0.1.r0 scaleY=13,0.2.r7 sourceFormatBits=19,1.0.r1 pixelSize=31,1.0.r12 formatBits=31,1.1.r8 formats=4f,0.20.r7 flags=69,1.0.r0 size=6b,0.0.r8 sourceSize=6b,0.1.r9 widthDifference=7c,0.1.r0 flippedDestination=75,0.5.r0 scaledFlags=89,0.3.r0 allFlags=92,0.0.r0
+local 00601F38 control0=0,0.18.r0 newControl0=1a,1.1.r0 control1=22,0.6.r0
+local 00602148 wantedCallback=0,0.0.r6 cmdlist=0,0.2.r4 requestWords=0,0.5.r0 request=0,0.6.r8 numFinished=0,0.9.r0
+local 0060226C numStarted=0,0.1.r0 cmdlist=6,0.0.r5 commandFlags=29,0.0.r0 control1=31,0.0.r1 address1=31,0.4.r0 control0=31,0.14.r1 address0=31,0.15.r0 transferFlags=47,0.1.r0 sourceSize=47,0.2.r1 outSize=47,0.2.r2 isFlipped=47,0.8.r3 inSize=74,0.0.r3 gapFlags=78,0.2.r0 outSizes=7d,0.0.r1
+local 005F0EC0 flashSpeed=0,0.180.r0
+local 005F2198 turnSpeed=0,0.48.r0
+local 005FE680 turnSpeed=0,0.81.r0

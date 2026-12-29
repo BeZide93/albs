@@ -1,0 +1,3 @@
+https://github.com/7akeem0/albw-decomp-ai
+c84a86aa8c2d94f3b4efa05efa9bb2640c13823d 2026-12-13
+Copied by tools/upstream.py; not edited here.

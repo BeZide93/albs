@@ -1,0 +1,12 @@
+size GameResourceMgr 1FF4
+func 00103E9C GameResourceMgr::GameResourceMgr()
+var 006B47B8 const char cNdmServiceName[6]
+func 0010E3C4 void copyMemory(void* dest, const void* src, u32 size)
+func 0010E524 void copyMemoryToOffset1(void* dest, const void* src, s32 size, u32 destOffset)
+func 0010E5D0 void copyMemoryToOffset2(void* dest, const void* src, s32 size)
+func 0010E66C void copyMemoryToOffset3(void* dest, const void* src, s32 size)
+func 0010E74C void moveMemory(void* dest, const void* src, u32 size)
+func 0010E8C0 void moveMemoryToOffset1(void* destEnd, const void* srcEnd, s32 size, u32 destOffset)
+func 0010E96C void moveMemoryToOffset2(void* destEnd, const void* srcEnd, s32 size)
+func 0010EA08 void moveMemoryToOffset3(void* destEnd, const void* srcEnd, s32 size)
+func 00110710 u64 __aeabi_uidivmod(u32 dividend, u32 divisor)

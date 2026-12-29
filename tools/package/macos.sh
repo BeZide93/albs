@@ -70,6 +70,7 @@ for f in "$c/MacOS/alinkbetweenscreens" "$c/Frameworks"/*.dylib; do
   if [ "$newest" != "$min" ]; then echo "$f is built for macOS $m, newer than $min" >&2; exit 1; fi
 done
 # the recompiler, where the launcher looks for it: Resources/recomp/tools/albw/recomp/build_module.py
+[ -f "$root/tools/albw/recomp/decomp.bin" ] || { echo "tools/albw/recomp/decomp.bin: missing, the decompiled game code (python3 tools/albw/decomp.py makes it, or copy it with its .sum)" >&2; exit 1; }
 grep -v '^#' "$root/tools/albw/recomp/bundle_files.txt" | tr -d '\r' | while read -r file; do
   [ -n "$file" ] || continue
   mkdir -p "$c/Resources/recomp/$(dirname "$file")"

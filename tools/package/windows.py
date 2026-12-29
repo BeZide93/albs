@@ -71,6 +71,8 @@ def main():
     # the recompiler, as the launcher looks for it: recomp/tools/albw/recomp/build_module.py
     bundle = ROOT / 'tools/albw/recomp/bundle_files.txt'
     files = [l.strip() for l in bundle.read_text().splitlines() if l.strip() and not l.startswith('#')]
+    if not (ROOT / 'tools/albw/recomp/decomp.bin').is_file():
+        sys.exit('tools/albw/recomp/decomp.bin: missing, the decompiled game code (python tools/albw/decomp.py makes it)')
     for f in files:
         d = out / 'recomp' / f
         d.parent.mkdir(parents=True, exist_ok=True)

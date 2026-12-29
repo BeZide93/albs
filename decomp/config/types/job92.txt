@@ -1,0 +1,575 @@
+class C_006ED930 EnemyAmos
+class C_006EDDB8 EnemyPopo
+class C_006EDEA0 EnemyRopa
+class C_006EE070 EnemyStal
+class C_006EE158 EnemyTail
+class C_006E4F2C DemoBgmStartCommand
+class C_006E5F60 DemoBgmFinishCommand
+class C_006E822C DemoChangeAlphaCommand
+class C_006EA764 DemoChangeLightParamCommand
+class C_006E913C DemoChangeGAParamCommand
+class C_006F80D8 SoundMgrDisposer
+class C_006F8154 FogMgrDisposer
+class C_006F8164 ModelResourceMgrDisposer
+class C_006F8128 LayoutAllocator
+class C_006D3C30 AreaChangeGroundBody
+class C_006F4C68 ObjArrowDelegate
+class C_006F4C74 ObjBombLDelegate
+class C_006F4C8C EnemyAmosDelegate
+class C_006F4CA4 EnemyPopoDelegate
+class C_006F4CB0 EnemyStalDelegate
+class C_006F4CBC EnemyTailDelegate
+class S_0050151C EnemyTailTrailPoint
+class S_00501C38 EnemyTailSegment
+class S_004F1C4C DemoLightFades
+same S_004E1798 ContactInfo
+same S_004E23AC_ ContactInfo
+same S_004E3780 ActorParam
+same S_ObjArrow_510 EasedValue
+same S_004E41C8 ObjBombL
+same S_004E4E1C ObjBombL
+same S_004E4E1C_ ContactInfo
+same S_004E55F8 ContactInfo
+same S_004E5504 ContactInfo
+same S_004E5710 ActorParam
+same S_004F31F8 EnemyAmos
+same S_004F3258 EnemyAmos
+same S_004F2AC4 EnemyAmos
+same S_00589F28 EnemyAmos
+same S_004F31F8_ ContactInfo
+same S_004F2AC4_ ContactInfo
+same S_004F3258_ ContactInfo
+same S_004F31F8__2C ColliderAttr
+same S_004F2AC4__2C ColliderAttr
+same S_004F3DBC ActorParam
+same S_004FF2D0 EnemyPopo
+same S_004FF57C ActorParam
+same S_00500E24 EnemyStal
+same S_00500E24_ ContactInfo
+same S_00500E24__2C ColliderAttr
+same S_004F0AD4 DemoActor
+same S_004F1C4C_ sead::Color4f
+same S_004F1998 sead::Color4f
+enum Actor/Object/ArrowReaction s32 { cArrowReaction_Stick = 0, cArrowReaction_PassThrough = 1, cArrowReaction_Erase = 2, cArrowReaction_Reflect = 3, cArrowReaction_Delete = 4, cArrowReaction_EraseStick = 5 }
+size ObjArrowDelegate 10
+size ObjBombLDelegate 10
+size EnemyAmosDelegate 10
+size EnemyPopoDelegate 10
+size EnemyStalDelegate 10
+size EnemyTailDelegate 10
+size EnemyTailSegment 18
+size EnemyTailTrailPoint 14
+file C_006ED930 Actor/Enemy/EnemyAmos
+file C_006EDDB8 Actor/Enemy/EnemyPopo
+file C_006EDEA0 Actor/Enemy/EnemyRopa
+file C_006EE070 Actor/Enemy/EnemyStal
+file C_006EE158 Actor/Enemy/EnemyTail
+file C_006EDA18 Actor/Enemy/EnemyBari
+file C_006EDBE8 Actor/Enemy/EnemyBiri
+file C_006EDF88 Actor/Enemy/EnemyRope
+file C_006EE240 Actor/Enemy/EnemyZora
+file C_006E4F2C Cutscene/DemoBgmStartCommand
+file C_006E5F60 Cutscene/DemoBgmFinishCommand
+file C_006E822C Cutscene/DemoChangeAlphaCommand
+file C_006EA764 Cutscene/DemoChangeLightParamCommand
+file C_006E913C Cutscene/DemoChangeGAParamCommand
+file C_006ED8BC Cutscene/DemoActor
+file C_006F80D8 Sound/SoundMgrDisposer
+file C_006F80E8 Camera/CameraMgrDisposer
+file C_006F8154 Gfx/FogMgrDisposer
+file C_006F8164 Resource/ModelResourceMgrDisposer
+file C_006F8128 Layout/LayoutAllocator
+file C_006D3C30 Actor/AreaChangeGroundBody
+file C_006F8108 Actor/Enemy/AttackCollider
+file C_006ED0D0 Actor/Object/ObjArrowContactThunk
+file ObjArrow Actor/Object/ObjArrow
+file ObjBombL Actor/Object/ObjBombL
+file ObjBombS Actor/Object/ObjBombS
+file ObjKokko Actor/Object/ObjKokko
+file ObjMaple Actor/Npc/ObjMaple
+file ObjPouch Actor/Object/ObjPouch
+file ObjRupee Actor/Object/ObjRupee
+file TagDummy Actor/Object/TagDummy
+file C_006F8118 Collision/HitChecker
+file F_004F1998 Library/Color4fConstructor
+file F_004F1D20 Cutscene/DemoLightFade
+file F_004F0930 Cutscene/DemoActorTransModel
+file F_004F076C Cutscene/DemoActorFade
+file F_004E97BC Sound/SoundMgrPlayEnvSound
+file F_004E9BEC Sound/SoundMgrPlayPlayerSE
+file F_004E9CD4 Sound/SoundMgrRestartBgm
+file F_004EA028 Sound/SoundMgrLoadData
+file F_004EA120 Sound/SoundMgrPrepareBgm
+file F_004EA174 Sound/SoundMgrAmbientParam
+file F_004EA868 Sound/SoundMgrStepSound
+file F_004EAA3C Sound/SoundMgrScreenBased
+file F_004EAA68 Sound/MediumGanonBgm
+file F_004EAB38 Sound/SoundMgrRiddleSound
+file F_004EAC54 Sound/SoundMgrHeapLevel
+file F_004EB254 Sound/SoundMgrCourseChange
+file F_004EB388 Sound/SoundMgrThrowSound
+file F_004EB524 Sound/SoundMgrLandingSound
+file F_004EB908 Sound/SoundMgrLocationBgm
+file F_004EBB28 Sound/SoundMgrBgmAfterEvent
+file F_004EBC10 Sound/SoundMgrMaterialName
+file F_004EBFFC Sound/SoundMgrVolume
+file F_004EC238 Sound/SoundMgrShadowLinkMaterialName
+file F_004EC4FC Sound/SoundMgrPlayLocationBgm
+file F_004EC66C Sound/SoundMgrTalkStart
+file F_004EC8E8 Sound/SoundMgrTalkEnd
+file F_004E2880 Actor/Object/ObjArrowShoot
+file F_004E4C00 Actor/Object/ObjBombLStates
+file F_004E6318 Actor/Object/ObjFairyCarry
+file F_004E859C Actor/Object/ObjHeartCarry
+file F_004E9534 Save/SaveFileConstruct
+file F_004ED46C Camera/CameraMgrShake
+file F_004ED4DC Camera/CameraMgrOffset
+file F_004ED5E4 Camera/CameraMgrFixedHeight
+file F_004ED71C Field/IsInCave
+file F_004ED868 Field/IsInField
+file F_004EF06C Scene/StageMgrPreload
+file F_004EFAF4 Scene/StageMgrWarp
+file F_004EFFF8 Net/ShadowLinkRewardRank
+file F_004F0460 Net/ShadowLinkItem
+file F_004F061C Net/ShadowLinkBottleItem
+file F_004F2218 Actor/Enemy/EnemyAmosStates1
+file F_004F2588 Actor/Enemy/EnemyAmosStates2
+file F_004F6D98 Actor/Boss/EnemyDeguRockHotBlast
+file F_004F707C Actor/Enemy/AttackColliderEnable
+file F_004F790C Collision/HitCheckerCheck
+file F_004F7A5C Actor/Enemy/EnemyBaseGuard
+file F_004F9434 Collision/ShapeMaterial
+file F_004F94F8 Actor/Enemy/EnemyPametWalk
+file F_004FA8A0 Actor/Enemy/HookShotReturn
+file F_004FAB30 Actor/Enemy/EnemyBasePulse
+file F_004FB220 Actor/Enemy/EnemyBasePassesWhenSmall
+file F_004FB370 Actor/Enemy/EnemyBaseAnim
+file F_004FC06C Actor/Enemy/EnemyGibdoSearch
+file F_004FCD5C Actor/Enemy/EnemyPartsShow
+file F_004FD238 Actor/Enemy/EnemyPartsBodies
+file F_004FDDE4 Actor/Enemy/EnemyPawnStates
+file F_004FEBBC Actor/Enemy/EnemyPopoAppear
+file F_004FECF8 Actor/Enemy/EnemyPopoStates
+file F_004FFC20 Actor/Enemy/EnemyRopaJump
+file F_00500C48 Actor/Enemy/EnemyStalStates
+file F_0050151C Actor/Enemy/EnemyTailTrailPoint
+file F_00503388 Layout/PaneBatchPicture
+file F_005036A0 Layout/PaneBatchDraw
+note ContactInfo.mHasCorrection The check asks for a correction, so the contact pushes instead of only being looked for.
+note ObjArrow An arrow in flight, stuck in something, falling after it bounced off, or sliding out of a wall that shoots.
+note ObjArrow.mPushOut From 0 to 1 while a waiting arrow comes out of the wall.
+note ObjArrow.mAcceleration What a bounced arrow's velocity grows by in each frame.
+note 004E23AC What the arrow does with what it touched: isBlocked becomes true when it can't go on.
+note ObjBombL The big bomb that follows the player and explodes when something hits it.
+note ObjBombL.mGroundY The height of the last ground, to explode after a fall of more than 2 in a dungeon.
+note ObjBombL.mExplosionCollider2 The same shape as mExplosionCollider with another HitAttr.
+note 004E53B0 A bomb that got left behind when the player changes rooms is put 2.5 units behind the player.
+note EnemyAmos A statue that comes to life when the player is near and hops after them: the Armos, and the Gimos of stone, fire and ice.
+note EnemyAmos.mModelY The height the model hops at, while the actor itself stays on the ground.
+note EnemyAmos.mStaysAwake After a fall it goes on with the chase instead of becoming a statue again.
+note 004F32A4 A cooled Fire Gimos shows its stone body instead of the lava.
+note 004FB1F8 How much bigger an enemy gets for each unit it is above the ground.
+note EnemyPopo A Popo or a red Popo: it creeps toward the player and rests now and then.
+note EnemyRopa A Ropa: it waits a little and then jumps toward the player.
+note EnemyRopa.mTiltStep In a jump: 0 it tilts to sEnemyRopaJumpTilt, 1 to sEnemyRopaFallTilt, 2 it gets upright again.
+note EnemyStal A skull that pretends to be an ordinary one until somebody touches it, then hops after the player.
+note EnemyTail A small Moldorm: a head whose two tail segments follow the way it took.
+note EnemyTailSegment One of the two parts behind an EnemyTail's head.
+note EnemyTailTrailPoint Where an EnemyTail's head was some frames ago.
+note EnemyTail.mTrailHeightIndex The heights go on while the enemy is stunned or thrown, when the rest of the trail stands still.
+note 004F0AD4 Fades the actor's alpha; without frames it changes at once, and a start below 0 means the alpha it has now.
+note S_004F1C4C The fades of a cutscene's lights: those of the six light slots and that of the light on the actors.
+note 004E9D3C Also gets the next piece of the archive ready if it is of the cutscene that follows.
+note DemoBgmStartCommand The command BgmStart of a cutscene.
+note DemoBgmFinishCommand The command BgmFinish of a cutscene.
+note DemoChangeAlphaCommand The command ChangeAlpha of a cutscene: fades an actor in or out.
+note DemoChangeLightParamCommand The command ChangeLightParam of a cutscene: starts to fade a light slot to other colors.
+note DemoChangeGAParamCommand The command ChangeGAParam of a cutscene: starts to fade the light on the actors to another color.
+note 004F04C4 How many rupees an item of a Shadow Link adds to the reward for it.
+note SoundMgr.mTalkStartSound What the flowchart wants for the next talk: -1 nothing, 0 no sound, 1 a sound.
+note SoundMgr.mTalkEndSound 0 if the talk ends without a sound.
+note SoundMgr.mIsTalkByAction The player started the talk with the A button, which has a longer sound.
+note SoundMgr.mLastWallStepSound The last step sound of the player in the wall, so that none comes twice in a row.
+note 004EA868 A sound of the player's or the Shadow Link's steps, each a little different in volume and pitch.
+note LayoutAllocator Gives nw::lyt memory from the current heap of the game.
+note AreaChangeGroundBody The ground before a door or on stairs: only what is above its top can stand on it.
+note HitChecker::check Looks for hits at the place of the last setPosition; true if there was one.
+note ModelResourceMgr.mModelFactory For .bch files.
+note ModelResourceMgr.mTextureFactory For .ctpk files.
+field ObjArrowDelegate 4 ObjArrow* mOwner
+field ObjArrowDelegate 8 s32 mFunction[2]
+field ObjBombLDelegate 4 ObjBombL* mOwner
+field ObjBombLDelegate 8 s32 mFunction[2]
+field EnemyAmosDelegate 4 EnemyAmos* mOwner
+field EnemyAmosDelegate 8 s32 mFunction[2]
+field EnemyPopoDelegate 4 EnemyPopo* mOwner
+field EnemyPopoDelegate 8 s32 mFunction[2]
+field EnemyStalDelegate 4 EnemyStal* mOwner
+field EnemyStalDelegate 8 s32 mFunction[2]
+field EnemyTailDelegate 4 EnemyTail* mOwner
+field EnemyTailDelegate 8 s32 mFunction[2]
+field ContactInfo 38 bool mHasCorrection
+field ObjArrow 410 ContactListenerDelegate mListenerDelegate
+field ObjArrow 444 ObjArrowDelegate mHitDelegate
+field ObjArrow 454 ActorModel* mModel
+field ObjArrow 458 Shadow* mShadow
+field ObjArrow 45C CollisionShapeCapsule* mShape
+field ObjArrow 460 Collider mCollider
+field ObjArrow 4C4 s32 mHitActorId
+field ObjArrow 4C8 sead::Vector3f mHitActorPosition
+field ObjArrow 4D4 sead::Vector3f mStickPosition
+field ObjArrow 4E0 bool mIsSpinReversed
+field ObjArrow 4E4 Timer mFallTimer
+field ObjArrow 4F0 sead::Vector3f mAcceleration
+field ObjArrow 4FC xlink::HandleELink mHitEffect
+field ObjArrow 504 f32 mSpinSpeed
+field ObjArrow 508 f32 mModelOffsetZ
+field ObjArrow 50C s32 mStickAngle
+field ObjArrow 510 EasedValue* mPushOut
+field ObjArrow 514 Timer mEraseTimer
+field ObjArrow 520 sead::Vector3f mWaitPosition
+field ObjArrow 52C bool mHasHitEffect
+field ObjArrow 530 sead::Vector3f mShapeSize
+field ObjArrow 53C bool mWasInLava
+field ObjArrow 53D bool mIsInLava
+field ObjArrow 540 sead::Vector3f mLavaNormal
+field ObjArrow 54C sead::Vector3f mLavaPosition
+field ObjArrow 558 bool mSkipsCollision
+field ObjPouch 478 ActorModel* mModel
+field ObjPouch 47C Shadow* mShadow
+field ObjRupee 558 Animator* mColorAnimator
+field ObjBombL 478 ActorModel* mModel
+field ObjBombL 47C Animator* mAnimator
+field ObjBombL 480 Animator* mMaterialAnimator
+field ObjBombL 4A8 Timer mTimer
+field ObjBombL 4B4 Timer unk4B4
+field ObjBombL 4C0 Timer mTurnTimer
+field ObjBombL 4CC Shadow* mShadow
+field ObjBombL 4D4 sead::Vector3f mRestPosition
+field ObjBombL 4E0 sead::Vector3f mBaseScale
+field ObjBombL 4EC sead::Vector3f mContactNormal
+field ObjBombL 4F8 sead::Vector3f mFloorMove
+field ObjBombL 510 f32 mGravity
+field ObjBombL 514 f32 mBodyHalfHeight
+field ObjBombL 518 f32 mExplosionHalfHeight
+field ObjBombL 51C f32 mBlockHalfHeight
+field ObjBombL 520 f32 mSpeed
+field ObjBombL 524 f32 mGroundY
+field ObjBombL 528 f32 mBlockRadius
+field ObjBombL 52C FallMotion mFallMotion
+field ObjBombL 540 CollisionShape* mBodyShape
+field ObjBombL 544 CollisionShape* mWeaponShape
+field ObjBombL 548 Collider mExplosionCollider
+field ObjBombL 5AC Collider mExplosionCollider2
+field ObjBombL 610 Collider mBlockCollider
+field ObjBombL 674 HitInfo* mHitInfo
+field ObjBombL 678 ObjBombLDelegate mHitDelegate
+field ObjBombL 688 ObjBombLDelegate mHitFilterDelegate
+field ObjBombL 698 ObjBombLDelegate mMoveDelegate
+field ObjBombL 6A8 ObjBombLDelegate mExplosionDelegate
+field ObjBombL 6B8 ObjBombLDelegate mBlockDelegate
+field ObjBombL 6C9 bool mIsInDungeon
+field ObjBombL 6CA bool mIsCrossBattle
+field ObjBombL 6CB bool mIsHit
+field ObjBombL 6CC bool mHasPlayedMoveSound
+field EnemyAmos 8BC Animator* mLavaAnimator
+field EnemyAmos 8C0 CollisionShape* mBlockShape
+field EnemyAmos 8C4 CollisionShape* mUpperBlockShape
+field EnemyAmos 8C8 CollisionShape* mMeltShape
+field EnemyAmos 8CC CollisionBody* mCollisionBody
+field EnemyAmos 8D0 CollisionBody* mUpperCollisionBody
+field EnemyAmos 8F8 HitAttr* mWaitHitAttr
+field EnemyAmos 8FC xlink::HandleELink mFireEffect
+field EnemyAmos 904 f32 mGravity
+field EnemyAmos 908 f32 mStartHeight
+field EnemyAmos 90C f32 mMinVelocityY
+field EnemyAmos 910 f32 mModelY
+field EnemyAmos 914 f32 mModelVelocityY
+field EnemyAmos 918 s16 mRecoilTimer
+field EnemyAmos 91A bool mIsSlopeAhead
+field EnemyAmos 91B bool mStaysAwake
+field EnemyAmos 91C bool mIsHitByFire
+field EnemyAmos 920 EnemyAmosDelegate mFilterDelegate
+field EnemyAmos 930 EnemyAmosDelegate mWeaponDelegate
+field EnemyAmos 940 EnemyAmosDelegate mMeltDelegate
+field EnemyAmos 950 EnemyAmosDelegate mGroundDelegate
+field EnemyPopo 8E0 s32 mMoveAngle
+field EnemyPopo 8E4 s32 mWallAngle
+field EnemyPopo 8E8 Timer mWalkTimer
+field EnemyPopo 8F4 Timer mWaitTimer
+field EnemyPopo 900 EnemyPopoDelegate mCollideDelegate
+field EnemyPopo 910 bool mHitsWall
+field EnemyRopa 8E0 f32 mSpeed
+field EnemyRopa 8E4 f32 mBaseChaseRadius
+field EnemyRopa 8E8 f32 mChaseRadius
+field EnemyRopa 8EC s32 mMoveAngle
+field EnemyRopa 920 s32 mTiltStep
+field EnemyRopa 924 Timer mJumpTimer
+field EnemyRopa 930 s32 mWaitLoopNum
+field EnemyStal 8E0 EnemyStalDelegate mWakeDelegate
+field EnemyStal 8F0 f32 mSpeed
+field EnemyTailSegment 0 sead::Vector3f mPosition
+field EnemyTailSegment C ActorModel* mModel
+field EnemyTailSegment 10 Shadow* mShadow
+field EnemyTailSegment 14 s32 mAngle
+field EnemyTailTrailPoint 0 sead::Vector3f mPosition
+field EnemyTailTrailPoint C s32 mAngle
+field EnemyTailTrailPoint 10 f32 mHeight
+field EnemyTail 8E0 EnemyTailDelegate mCollideDelegate
+field EnemyTail 8F0 Shadow* mHeadShadow
+field EnemyTail 8F4 EnemyTailSegment mSegments[2]
+field EnemyTail 924 EnemyTailTrailPoint mTrail[16]
+field EnemyTail A64 s32 mWallAngleSum
+field EnemyTail A68 u8 mWallContactNum
+field EnemyTail A6C s32 mTrailIndex
+field EnemyTail A70 s32 mTrailHeightIndex
+field EnemyTail A74 bool mWasKnockedBack
+field EnemyTail A78 sead::Vector3f mLastPosition
+field EnemyTail A84 s32 mTurnSpeed
+field EnemyTail A88 s32 mTurnFrames
+field S_004F1C4C 0 DemoLightFade mFades[6]
+field S_004F1C4C 180 sead::Color4f mActorLightStart
+field S_004F1C4C 190 sead::Color4f mActorLightEnd
+field S_004F1C4C 1A0 s32 mActorLightFrameNum
+field S_004F1C4C 1A4 s32 mActorLightFrame
+field S_004F1C4C 1A8 bool mIsActorLightFading
+field C_006ED8BC 38 ShadowVolume* mShadowVolume
+field C_006ED8BC 3C SoundSource* mSoundSource
+field C_006ED8BC 40 ActorModel* mTransModel
+field C_006ED8BC 44 Animator* mTransAnimator
+field C_006ED8BC 48 sead::Vector3f mPosition
+field C_006ED8BC AC EventPlayer mEventPlayer
+field C_006ED8BC EC xlink::HandleELink mAfterImage
+field DemoActor F4 SoundSourceFactory mSoundSourceFactory
+field C_006ED8BC 110 u32 mTransAnimMask
+field C_006ED8BC 114 s32 mTransNode
+field C_006ED8BC 118 f32 mScale
+field C_006ED8BC 11C bool mIsTransPlaying
+field C_006ED8BC 11D bool mFollowsTransNode
+field C_006ED8BC 120 f32 mFadeStart
+field C_006ED8BC 124 f32 mFadeEnd
+field C_006ED8BC 128 f32 mFade
+field C_006ED8BC 12C s32 mFadeFrameNum
+field C_006ED8BC 130 s32 mFadeFrame
+field C_006ED8BC 134 bool mIsFading
+field SoundMgr 70 s32 mLastWallStepSound
+field SoundMgr 74 s16 mTalkStartSound
+field SoundMgr 76 s16 mTalkEndSound
+field SoundMgr 7C bool mIsTalkByAction
+field SoundMgr 7D bool mWaitsForEventBgm
+field SoundMgr 81 bool mIsGoingToFileSelect
+field LayoutArchiveMgr 16C LayoutAllocator mAllocator
+field HitChecker 30 s32 mLayerMask
+field ModelResourceMgr 18 sead::ResourceFactory mModelFactory
+field ModelResourceMgr 64 sead::ResourceFactory mTextureFactory
+slot ObjArrowDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjBombLDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyAmosDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyPopoDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyStalDelegate 0 bool invoke(ContactInfo* contact)
+slot EnemyTailDelegate 0 bool invoke(ContactInfo* contact)
+slot ObjArrow_40C 0 bool onContact(ContactInfo* contact)
+slot ObjArrow 4C bool onContact(ContactInfo* contact)
+slot LayoutAllocator 08 void* alloc(s32 size, s32 alignment)
+slot LayoutAllocator 0C void free(void* memory)
+func 004E1798 bool ObjArrow::onMaterialContact(ContactInfo* contact)
+func 004E1DDC void ObjArrow::updateStickVibration()
+func 004E1EB4 void ObjArrow::updateShape(sead::Vector3f* position)
+func 004E2030 void ObjArrow::updateModel()
+func 004E25B8 void ObjArrow::updateFall()
+func 004E2668 void ObjArrow::startReflect(sead::Vector3f* normal)
+func 004E2D30 void ObjArrow::checkCollision()
+func 004E31DC bool ObjArrow::onHit(ContactInfo* contact)
+func 004E3780 ObjArrow::ObjArrow(ActorParam* param)
+func 004E23AC void ObjArrow::react(bool* isBlocked, ArrowReaction reaction, ContactInfo* contact)
+func 004E41C8 bool ObjBombL::onHit(ContactInfo* contact)
+func 004E4388 void ObjBombL::updateShapes()
+func 004E4788 void ObjBombL::updateMove()
+func 004E4E1C bool ObjBombL::onBlockContact(ContactInfo* contact)
+func 004E51AC void ObjBombL::updateModel()
+func 004E53B0 void ObjBombL::moveNearPlayer()
+func 004E54D4 bool ObjBombL::onMoveContact(ContactInfo* contact)
+func 004E5504 bool ObjBombL::filterHit(ContactInfo* contact)
+func 004E55F8 bool ObjBombL::onExplosionContact(ContactInfo* contact)
+func 004E5710 ObjBombL::ObjBombL(ActorParam* param)
+func 004F2AC4 bool EnemyAmos::onWeaponContact(ContactInfo* contact)
+func 004F3158 void EnemyAmos::playLandEffect()
+func 004F31F8 bool EnemyAmos::onMeltContact(ContactInfo* contact)
+func 004F3254 bool EnemyAmos::onFilterHit(ContactInfo* contact)
+func 004F3258 bool EnemyAmos::onGroundContact(ContactInfo* contact)
+func 004F32A4 void EnemyAmos::setCooled(bool isCooled)
+func 004F3574 void EnemyAmos::updateShapes()
+func 004F3DBC EnemyAmos::EnemyAmos(ActorParam* param)
+func 00589F28 bool EnemyAmos::isPlayerOutOfRange(f32 height)
+func 004FB1F8 f32 getHopScaleRate()
+func 004FF2D0 bool EnemyPopo::onCollide(ContactInfo* contact)
+func 004FF57C EnemyPopo::EnemyPopo(ActorParam* param)
+func 0060B064 void createEnemyPopo(ActorParam* param)
+func 00500540 EnemyRopa::EnemyRopa(ActorParam* param)
+func 0060B090 void createEnemyRopa(ActorParam* param)
+func 00500E24 bool EnemyStal::onWakeContact(ContactInfo* contact)
+func 0050109C EnemyStal::EnemyStal(ActorParam* param)
+func 0060B0F4 void createEnemyStal(ActorParam* param)
+func 00501544 void EnemyTail::exitDie(s32 next)
+func 00501548 void EnemyTail::enterDie()
+func 00501568 void EnemyTail::createSegments()
+func 00501784 void EnemyTail::exitMove(s32 next)
+func 00501788 void EnemyTail::enterMove()
+func 00501798 void EnemyTail::executeReaction()
+func 005017EC void EnemyTail::updateSegments(bool isStill)
+func 00501C24 void EnemyTail::exitReaction(s32 next)
+func 00501C28 void EnemyTail::enterReaction()
+func 00501D40 void EnemyTail::executeDie()
+func 00501D50 bool EnemyTail::onCollide(ContactInfo* contact)
+func 00501F2C void EnemyTail::executeMove()
+func 00502204 EnemyTail::EnemyTail(ActorParam* param)
+func 0060B120 void createEnemyTail(ActorParam* param)
+func 0060AF90 void createEnemyAmos(ActorParam* param)
+func 0060ADD0 void createObjBombL(ActorParam* param)
+func 0060AF00 void createObjPouch(ActorParam* param)
+func 0060AF28 void createObjRupee(ActorParam* param)
+func 004E912C ObjPouch::ObjPouch(ActorParam* param)
+func 004E9234 ObjRupee::ObjRupee(ActorParam* param)
+func 004F0AD4 void DemoActor::startFade(s32 frameNum, f32 start, f32 end)
+func 004F1C4C void DemoLightFades::startActorLight(const sead::Color4f* color, s32 frameNum)
+func 004F1998 sead::Color4f::Color4f(f32 red, f32 green, f32 blue)
+func 004E99DC void SoundMgr::stopDemoBgm(s32 fadeFrames)
+func 004E9D3C void SoundMgr::playDemoBgm(const sead::SafeString& name, s32 fadeFrames)
+func 004F196C C_006ED8BC::~C_006ED8BC()
+func 004F04C4 s32 getShadowLinkItemReward(s32 level, ShadowLinkItem item)
+func 004ED71C bool isInCave()
+func 004FB370 void EnemyBase::bindAnim(s32 anim, ActorModel* model)
+func 004FB384 void EnemyBase::setAnimEndFrame(f32 frame)
+func 004F7A5C bool EnemyBase::onGuardContactThunk(ContactInfo* contact)
+func 004EBA20 void SoundMgr::setTalkByAction()
+func 004EA17C s32 SoundMgr::playShadowLinkSE2(const sead::SafeString& name, SoundHandle* outHandle)
+func 004EA868 s32 SoundMgr::playStepSound(const sead::SafeString& name, SoundHandle* outHandle, s32 isShadowLink, f32 volume)
+func 004EB970 void SoundMgr::restoreStageSoundVolume(f32 frames)
+func 004EBD0C s32 SoundMgr::playWallFootstep(f32 volume)
+var 00782588 sead::Vector3f sObjArrowShapeSize
+var 00782594 sead::Vector3f sObjArrowEnemyShapeSize
+var 0070F328 s32 sObjBombLTurnSpeed
+var 0073682C sead::Vector3f sEnemyAmosSphereOffset
+var 00736838 EnemyParam sEnemyAmosParam
+var 00736880 EnemyParam sEnemyIceGimosParam
+var 007455C0 sead::Vector3f sEnemyPopoSphereOffset
+var 007455CC EnemyParam sEnemyPopoParam
+var 0070AF04 s32 sEnemyRopaJumpTilt
+var 0070AF08 s32 sEnemyRopaFallTilt
+var 007458DC sead::Vector3f sEnemyRopaSphereOffset
+var 007458E8 EnemyParam sEnemyRopaParam
+var 0070B444 s32 sEnemyStalTurnSpeed
+var 0074BCC4 EnemyParam sEnemyStalParam
+var 0074C7C4 EnemyParam sEnemyTailParam
+local 004E1798 isBlocked=b20 reaction=2c,0.0.r2 isCode1=0,0.1.r4 attribute=0,0.4.r6 material=0,0.6.r1
+local 004E18A0 newEffect=b18
+local 004E19C8 kind=0,0.1.r4 flySound=b88
+local 004E1C2C newEffect=b18
+local 004E1D6C lastTime=7,0.4.F0 framesLeft=d,0.2.s0
+local 004E1DDC swing=4,0.4.r12 swingRate=4,0.14.s1 amplitude=4,0.23.s0 rising=4,0.28.r3 falling=4,0.33.r12
+local 004E1EB4 tail=b50 head=b44 sum=b2c center=b102c
+local 004E2030 matrix=b70 rotation=b40 position=b1c
+local 004E224C newEffect=b18
+local 004E2390 result=0,0.1.r0
+local 004E23AC sound=b1090 newPosition=b1078 pushBack=b78 direction=b6c kind=68,1.0.r0
+local 004E25B8 spinSpeed=0,0.6.s0 spinStep=0,0.2.s2 velocityY=15,0.5.s0
+local 004E2668 wallNormal=b6c direction=b58 reflected=b4c pushBack=b40 slowed=b2040 newVelocity=b3040 newAcceleration=b4040 turnRate=0,0.31.s2 power=2a,0.2.s0 normalSpeed=34,0.8.s0
+local 004E2964 isBlocked=b38 pushBack=b2c reaction=aa,0.0.r2 material=8d,0.1.r0 normalY=e,0.2.s2 accelerationSize=17,0.8.s0 speed=17,0.13.s1
+local 004E2D30 blankQuery=b6c query=ba8 query2=b10a8 backOffset=b40
+local 004E2F64 inward=b10a0 front=b84 up=b48 sideCross=b90 side=b3c upCross=b1090 effectUp=b2c effectMatrix=b78 newEffect=ba0 dot=49,0.8.s0
+local 004E31DC isBlocked=b18 reaction=35,0.0.r2
+local 004E33B8 shadowScale=b20 shrunkShadowScale=b1020 scaleRate=15,0.6.s0
+local 004E350C kind=0,0.1.r0 offsetX=2e,0.8.s0 offsetZ=2e,0.9.s1
+local 004E369C direction=b30 pushed=b24 offset=b1024 newPosition=b2024
+local 004E3780 createArg=b98 ownerId=b4c backOffset=b48 backOffset2=b1048 kind=a2,0.142.r5 modelIndex=1ea,0.0.r0 pushOut=a2,0.144.r0
+local 004E422C action=b,1.0.r0
+local 004E427C radius=b,0.2.s0 framesLeft=b,0.3.r1 newRadius=11,0.6.s0 diameter=11,0.9.s1
+local 004E45D0 toPlayer=b20 distance=0,0.13.s16 newSpeed=3e,0.3.s0 newSpeed2=32,0.3.s2 length=3e,0.10.s4 rate=4d,0.0.s3
+local 004E4788 groundNormal=b2098 sphereOffset=b208c moveSound=b98 angleToPlayer=0,0.2.r7 animSpeed=1d,0.2.s0 walkRequest=b1098 lastTime=88,0.2.F0 framesLeft=8c,0.0.r2 velocityY=b1,0.2.s0
+local 004E4CA0 request=b70
+local 004E4D80 diameter=5,0.4.s1
+local 004E4E1C isPlayer=b,0.1.r0
+local 004E4E80 request=b80
+local 004E5128 time=11,0.3.r0
+local 004E51AC scale=b20
+local 004E52B4 request=b80
+local 004E53B0 newPosition=b30 fromPlayer=b24 sinCos=14,0.10.r1
+local 004E55F8 result=4,0.1.r0
+local 004E5620 param=b2e0 found=0,0.12.r0
+local 004E5710 request=b300 hitInfo=0,0.107.r0 animator=93,0.14.r0 materialAnimator=b6,0.18.r0 ownerId=b12f4 ownerId2=b22f4 ownerId3=b32f4 found=285,0.13.r0
+local 004E624C flag=0,0.3.F0
+local 004E912C newY=0,0.46.s0
+local 004E9234 request=bc0 eventPlayerArg=b50 animator=0,0.10.r0 colorAnimator=49,0.4.r0 kind=57,0.39.r0 rupeeNum=87,1.0.r3 colorFrame=8d,0.2.s16
+local 004E9CD4 bgmName=b58
+local 004E9D3C nameText=d,0.8.r4 nextId=d,0.13.r4 nextName=bc0 demoName=b60 demoNameBuffer=b54 demoNameLength=d,0.21.r9 nextText=d,0.49.r0 demoText=4b,0.4.r1 lastStart=5a,0.0.r10 tail=b68 length=73,1.0.r5 tailText=5d,0.14.r8 demoText2=5d,0.18.r1 isEqual=89,0.0.r0 tailChar=7a,0.0.r2 demoChar=81,0.0.r12
+local 004EA028 isLoaded=f,1.0.r0 nameText=0,0.7.r4
+local 004EA17C ownHandle=b70 result=c,0.7.r4
+local 004EA868 shadowHandle=b88 isPlayed=17,0.7.r4 ownHandle=be8 strength=2b,0.14.s17
+local 004EABB8 ownHandle=b70 result=c,0.7.r4
+local 004EAC54 savedLevel=2,0.1.r4 saved=16,0.1.r0 savedState=1c,0.1.r0 levelsLeft=26,1.1.r3 nextLevel=29,0.0.r12 nextState=29,0.2.r2
+local 004EADBC heapState=2,0.3.r6 levelsLeft=12,0.1.r3 nextLevel=15,0.0.r12 nextState=15,0.2.r2
+local 004EB4C8 bgmName=b58
+local 004EB524 bgmName=b58
+local 004EB578 soundName=b60
+local 004EB5E8 soundName=b60
+local 004EB658 handle=b70 result=8,0.10.r4
+local 004EB908 bgmName=b5c
+local 004EBC10 materialName=7,0.5.r4 fullName=b70 fullText=e,0.17.r5
+local 004EBD0C soundName=b78 soundText=2d,0.5.r4 firstId=2d,0.11.r6 variant=2d,0.16.r0
+local 004EC238 materialName=7,0.2.r4 fullName=b70 fullText=b,0.17.r5
+local 004EC4FC bgmName=b5c
+local 004ED4DC id=1,0.1.r3 id2=7,0.1.r3 freeId=11,0.1.r0
+local 004EF06C loadArg=b17c path=b140 isStageScrolling=0,0.3.r0
+local 004F0460 isConsumable=15,1.0.r0
+local 004F076C rate=11,0.4.s1 frame=5,0.3.r0 frameNum=5,0.8.s0
+local 004F0810 shadowVolume=0,0.4.r0
+local 004F0930 modelName=b70 nameBuffer=b64 createArg=b60 node=4f,0.5.r0
+local 0055DA24 slot=0,0.6.r0 actor=8,0.1.r0
+local 004F19B0 light=24,1.1.r12 diffuse=27,0.15.r5 ambient=27,0.31.r6 specular0=27,0.50.r7 specular1=27,0.63.r12 lightNum=27,0.65.F0 near=6c,0.0.s0 far=9a,0.1.s2 light2=6d,1.1.r4
+local 004F1C4C red=1d,0.2.s0 green=1d,0.2.s1 blue=1d,0.2.s2 alpha=1d,0.2.s3 transition=12,1.1.r5 startColor=1d,0.1.r3
+local 004F1D20 diffuse=b20 ambient=b1020 specular0=b2020 specular1=b3020 rate=d,0.1.s16 lightSlot=24,0.0.r0 lightColors=38,1.0.r5 frame=7,0.2.r0
+local 004F2218 mesh=d,0.6.r0 scale=1f,0.9.s1
+local 004F23D4 mesh=c,0.6.r0
+local 004F2634 mesh=11,0.14.r0
+local 004F2854 mesh=d,0.17.r0 material=4d,1.0.r5
+local 004F2A04 staysAwake=26,1.0.r0
+local 004F2B9C lineQuery=b1080 difference=b80 toPlayer=b24 ahead=b50 below=b30 angleToPlayer=0,0.19.r6
+local 004F2D50 material=24,1.0.r5
+local 004F2E68 rate=1c,1.0.s0
+local 004F2F68 mesh=9,0.15.r0
+local 004F3050 newEffect=b18
+local 004F3158 newEffect=b10
+local 004F3258 isSlope=4,1.2.r0
+local 004F327C isInBaseRange=0,0.2.r5 result=7,1.0.r0
+local 004F32A4 lavaMesh=0,0.9.r0 stoneMesh=0,0.19.r0
+local 004F3320 newEffect=b30
+local 004F3574 halfHeight=0,0.6.s0 halfHeight2=0,0.23.s0 upperY=0,0.28.s1 blockSize=0,0.44.r1
+local 004F3668 newReaction=25,0.4.r0 attackAngle=33,0.1.r0
+local 004F37A8 recoilTimer=0,0.4.r0 velocityY=6b,1.0.s0 modelVelocityY=6c,0.4.s0 offsetY=74,0.9.s0
+local 004F3AC8 lavaMesh=1c,0.4.r0 stoneMesh=13,0.4.r0 scale=24,0.8.s1 nextState=3d,0.0.r1
+local 004F3BF0 framesLeft=0,0.3.r1 newScale=8,0.10.s0
+local 004F3C60 mesh=d,0.6.r0 isWoken=47,0.2.r0 playerHeight=2a,0.7.s0 minHeight=33,1.0.s1
+local 004F3DBC request=bc8 ownerId=b58 body=c,0.24.r0 upperBody=26,0.2.r0 isKilled=2c,0.67.r0
+local 004F790C center=b38 size=b2c centerSum=b20
+local 004F7A00 isHit=11,1.0.r0
+local 004F9554 attribute=2,0.4.r1
+local 004FA8A0 isReturned=27,1.0.r0
+local 004FB220 canPass=11,0.0.r1 isBlocked=12,1.0.r2
+local 004FF2D0 wallAngle=12,1.0.r0
+local 004FF430 isInHeight=b,0.3.r5 isNear=14,1.0.r0
+local 004FF4DC cosine=b10 sine=bc
+local 004FECF8 param=b2d0
+local 004FEDAC frame=23,0.2.s16 waitFrames=b,0.10.r0
+local 004FEE78 cosine=b20 sine=b1c frame=2f,0.2.s16 random=c,0.5.r0 random2=23,0.3.r0
+local 004FFC28 target=b38 toTarget=b2c angleToTarget=6b,0.1.r0 radius=1f,0.15.s16 randomAngle=1f,0.17.r0 sinCos=1f,0.24.r1 playerX=0,0.3.s2 offsetX=0,0.6.s0 offsetZ=0,0.8.s1 directionX=52,0.9.s1
+local 00500070 tiltDirection=2f,0.3.r6
+local 0050023C newEffect=b18 nextStep=77,0.12.r0 isLanding=0,0.1.r5 jumpPhase=1d,0.9.s0 newSpeed=1d,0.16.s0 newSpeed2=53,0.4.s0
+local 00500540 joint=0,0.50.r0
+local 00500C48 jumpPhase=1a,0.9.s1
+local 00500E24 isWoken=d,0.0.r0
+local 00501568 shadowScale=0,0.3.s16 newHeadShadow=0,0.4.r0 newShadow=29,0.35.r0 segmentIndex=d,0.27.r7 trailPoint=6d,0.2.r0
+local 005017EC movement=b44 moveX=7e,0.5.s1 moveZ=7e,0.6.s2 delay=9c,1.1.s0 isReacting=3e,0.1.r7 movesRigidly=41,1.0.r6 hasMoved=7b,1.0.r8 pointIndex=9f,0.2.r0 delayFrames=a3,0.2.r1 newZ=bb,0.3.s3 segmentScale=d1,0.1.s17 segmentIndex=d1,0.6.r7 scaleZ=e5,0.11.s0
+local 00501D50 wallAngle=1c,1.0.r0 angleDifference=59,0.6.s0
+local 00501F2C newAngle=0,0.6.r0 sinCos=0,0.12.r1 wallAngle=2f,0.16.r5 turnsAlongWall=2f,0.19.r0 difference=46,0.6.s0 difference2=50,0.8.s0 random=63,0.4.s0 newTurnSpeed=6f,0.5.r0 newTurnSpeed2=87,0.17.r0
+local 005036A0 visitor=b30 isAccepted=18,1.0.r0 pane=22,0.1.r4 isAccepted2=2e,1.0.r0 nextPane=38,0.1.r0 listEnd=3d,0.2.r1 nextNode=42,0.0.r0 listEnd2=49,0.2.r1 nextNode2=4e,0.0.r0
+local 00503970 index=32,0.1.r2 archiveSlot=2,0.1.r2 loadedIndex=15,1.0.r5 archiveSlot2=41,0.1.r0 slot=17,0.3.r12 nextIndex=29,0.1.r12 destination=29,0.3.r4 source=2f,0.0.r12

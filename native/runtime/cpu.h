@@ -70,6 +70,8 @@ int rt_interpret_step(CPU *c);                 /* interp_full.c: one ARM/Thumb i
 int rt_module_load(const char *path, const uint8_t text_sha256[32]);   /* 0 when loaded, it fits this runtime and it was
                                                                            made from this code (the dump's text) */
 int rt_has_code(uint32_t pc);                  /* an entry point for pc (bit 0: Thumb) */
+void rt_decomp_range(uint32_t *lo, uint32_t *hi);   /* the decompiled functions' own addresses, not the game's memory */
+uint32_t rt_decomp_code_at(uint32_t pc);       /* which code a return address there goes back to (0: none) */
 /* a game mod changed the code at base (as the dump had it, as the mod left it): the recompiled functions covering the
    changed words are turned off, so the fallback interpreter runs them */
 void rt_code_changed(uint32_t base, const uint8_t *original, uint32_t original_size, const uint8_t *modded, uint32_t modded_size);

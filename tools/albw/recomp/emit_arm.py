@@ -332,10 +332,21 @@ class Arm:
         wb = 'c.r[%d] = base %s off;' % (rn, sign) if writeback else None
         return lines, wb
 
+    def literal(self, offset):
+        """The word at PC + offset when nothing can change it (the decompiled code's constants: decomp_code.py), or None."""
+        known = getattr(self.flow, 'literal', None)
+        return known(((self.pc + 8) & ~3) + offset & 0xFFFFFFFF) if known else None
+
     def single_transfer(self):
         raw, pc = self.raw, self.pc
         i, p, u, b, w, l = bit(raw, 25), bit(raw, 24), bit(raw, 23), bit(raw, 22), bit(raw, 21), bit(raw, 20)
         rn, rt = bits(raw, 19, 16), bits(raw, 15, 12)
+        if rn == 15 and l and p and not (i or b or w):
+            value = self.literal(bits(raw, 11, 0) * (1 if u else -1))
+            if value is not None:
+                if rt == 15:
+                    return ['{', '    BranchX(c, %s);' % hexu(value), '    ' + self.flow.exit(), '}']
+                return ['c.r[%d] = %s;' % (rt, hexu(value))]
         if i:
             rm = bits(raw, 3, 0)
             if rm == 15:
@@ -732,6 +743,9 @@ class Arm:
         if p and not w:  # FLDS/FSTS/FLDD/FSTD
             addr = '%s %s 0x%Xu' % (base, '+' if u else '-', imm8 * 4)
             words = 2 if double else 1
+            known = [self.literal(imm8 * (4 if u else -4) + 4 * k) for k in range(words)] if rn == 15 and load else [None]
+            if None not in known:
+                return ['c.s[%d] = %s;' % (first + k, hexu(v)) for k, v in enumerate(known)]
             lines = ['const u32 a = %s;' % addr]
             for k in range(words):
                 if load:

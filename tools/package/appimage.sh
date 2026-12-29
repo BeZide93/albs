@@ -38,6 +38,7 @@ mkdir -p "$appdir/usr/bin" "$appdir/usr/share/alinkbetweenscreens" "$appdir/usr/
 cp "$build/alinkbetweenscreens" "$appdir/usr/bin/alinkbetweenscreens"
 strip -s "$appdir/usr/bin/alinkbetweenscreens"
 # the recompiler, where the launcher looks for it: usr/share/alinkbetweenscreens/recomp/tools/albw/recomp/build_module.py
+[ -f "$root/tools/albw/recomp/decomp.bin" ] || { echo "tools/albw/recomp/decomp.bin: missing, the decompiled game code (python3 tools/albw/decomp.py makes it, or copy it with its .sum)" >&2; exit 1; }
 grep -v '^#' "$root/tools/albw/recomp/bundle_files.txt" | tr -d '\r' | while read -r file; do
   [ -n "$file" ] || continue
   mkdir -p "$appdir/usr/share/alinkbetweenscreens/recomp/$(dirname "$file")"

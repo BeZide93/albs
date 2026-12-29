@@ -1,0 +1,42 @@
+#pragma once
+
+#include "Types.hpp"
+
+enum EnemyMediumGanonState
+{
+    cEnemyMediumGanonState_Appear1st = 0,
+    cEnemyMediumGanonState_Appear2nd = 1,
+    cEnemyMediumGanonState_Wait = 2,
+    cEnemyMediumGanonState_Walk = 3,
+    cEnemyMediumGanonState_Guard = 4,
+    cEnemyMediumGanonState_AttackTsuki = 5,
+    cEnemyMediumGanonState_AttackLongTsuki = 6,
+    cEnemyMediumGanonState_AttackHarai = 7,
+    cEnemyMediumGanonState_WarpToPlayer = 8,
+    cEnemyMediumGanonState_WarpAway = 9,
+    cEnemyMediumGanonState_WarpAway2nd = 10,
+    cEnemyMediumGanonState_WarpAwayDark = 11,
+    cEnemyMediumGanonState_ThrowTrident = 12,
+    cEnemyMediumGanonState_RallyWait = 13,
+    cEnemyMediumGanonState_ShootBall = 14,
+    cEnemyMediumGanonState_PreHitBall = 15,
+    cEnemyMediumGanonState_HitBall = 16,
+    cEnemyMediumGanonState_ShootMBall = 17,
+    cEnemyMediumGanonState_RallyMBall = 18,
+    cEnemyMediumGanonState_ToWall = 19,
+    cEnemyMediumGanonState_WallIn = 20,
+    cEnemyMediumGanonState_WallWaitFirst = 21,
+    cEnemyMediumGanonState_WallWait2 = 22,
+    cEnemyMediumGanonState_WallWaitLast = 23,
+    cEnemyMediumGanonState_WallSummons = 24,
+    cEnemyMediumGanonState_WallAttack = 25,
+    cEnemyMediumGanonState_WallJump = 26,
+    cEnemyMediumGanonState_WallOut = 27,
+    cEnemyMediumGanonState_WallOutLast = 28,
+    cEnemyMediumGanonState_WallArrowEvent = 29,
+    cEnemyMediumGanonState_Stun = 30,
+    cEnemyMediumGanonState_StunLast = 31,
+    cEnemyMediumGanonState_AttackMagic = 32,
+    cEnemyMediumGanonState_Reaction = 33,
+    cEnemyMediumGanonState_Die = 34,
+};

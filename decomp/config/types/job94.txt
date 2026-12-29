@@ -1,0 +1,821 @@
+class C_006E4F38 DemoFogSetupCommand
+class C_006E4F50 DemoSetScaleCommand
+class C_006E5F6C DemoStartFadeCommand
+class C_006E7440 DemoCameraStopCommand
+class C_006E744C DemoSetBasePosCommand
+class C_006E7458 DemoSetFlatDirCommand
+class C_006E7464 DemoSetItemPosCommand
+class C_006E8238 DemoChangeUseTRCommand
+class C_006E8244 DemoSetFlatAnimCommand
+class C_006E8250 DemoSetItemAnimCommand
+class C_006E8268 DemoStartEffectCommand
+class C_006E8AE4 DemoAngleSettingCommand
+class C_006E8AFC DemoForceCullingCommand
+class C_006E8B08 DemoMessageCloseCommand
+class C_006E8B14 DemoSetAnimSpeedCommand
+class C_006E8B20 DemoSetFlatParamCommand
+class C_006E99EC DemoChangeFogColorCommand
+class C_006E99F8 DemoSetStereoParamCommand
+class C_006EA77C DemoSetFlatAnimSpeedCommand
+class C_006EA788 DemoSetFlatMoveSpeedCommand
+class C_006EA794 DemoSetItemConstrainCommand
+class C_006EA7AC DemoSetShadowVisibleCommand
+class S_00560CC8 ByamlHashIter
+class S_00560D54 ByamlArrayIter
+class S_00560DF0 ByamlStringTableIter
+class S_00560CC8_ ByamlData
+class S_00522FA4_ ModelBounds
+class S_00522FA4 ModelVisibleRuns
+class S_0056A58C nw::snd::internal::WaveSoundNoteRecord
+class S_0056B62C_ nw::snd::internal::SoundArchiveStringBlock
+class S_00564ABC_4 NameTreeNode
+same S_00560E5C ByamlStringTableIter
+same S_005611C0 ByamlIter
+same S_00560D54_ ByamlData
+same S_005612B8 nn::fs::FileInputStream
+same S_005399F8 nw::lyt::Pane
+same S_0053FF38 PlayerStateMgr
+same S_005401E0 PlayerMgr
+same S_005401E8 PlayerStateMgr
+same S_005471AC SoundMgr
+same S_00549C1C Light
+same S_00559268 PlayerStateHookShot
+same S_005594D0 PlayerStatePushPull
+same S_0010BAF0 nn::fnd::DateTimeParameters
+same S_00564908 nw::eft::Resource
+same S_00566D08 H3dBuildResult
+same S_0056AED8 nw::snd::internal::PlayerInfoRecord
+same S_0056B458 nw::snd::internal::SoundArchiveInfoBlock
+same S_0056B47C nw::snd::internal::SoundArchiveInfoBlock
+same S_0056A2B0 nw::snd::internal::WaveSoundFileInfoBlock
+same S_0056B884 nw::snd::internal::SoundInfoRecord
+same S_0056B904 nw::snd::internal::SoundInfoRecord
+same S_0056B94C nw::snd::internal::SoundInfoRecord
+same S_0056B970 nw::snd::internal::SoundInfoRecord
+same S_0056BD08 nw::snd::internal::SoundArchiveLoader
+same S_0056C508_ nw::snd::internal::SoundArchiveLoader
+same S_0056CAC0 nw::snd::internal::SoundArchiveFileReader
+same S_0056CD10 nw::snd::internal::SoundArchiveFileReader
+same S_0056D5AC nw::snd::internal::driver::StreamSoundPlayer
+same S_0056D620 nw::snd::internal::driver::StreamSoundPlayer
+enum Gfx/LightType u8 { cLightType_Directional = 9, cLightType_Point = 10, cLightType_Spot = 11 }
+enum Gfx/TextureFilter u8 { cTextureFilter_Nearest = 0, cTextureFilter_NearestMipmapNearest = 1, cTextureFilter_NearestMipmapLinear = 2, cTextureFilter_Linear = 3, cTextureFilter_LinearMipmapNearest = 4, cTextureFilter_LinearMipmapLinear = 5 }
+enum Gfx/TextureType u8 { cTextureType_2D = 0, cTextureType_Cube = 1, cTextureType_Shadow = 2, cTextureType_Projection = 3, cTextureType_ShadowCube = 4, cTextureType_Disabled = 5 }
+enum Sound/StageSoundKind s32 { cStageSoundKind_None = 0, cStageSoundKind_LinkHouse = 1, cStageSoundKind_Charch = 2, cStageSoundKind_Kakariko = 3, cStageSoundKind_Forest = 4, cStageSoundKind_ForestTrick = 5, cStageSoundKind_ForestSword = 6, cStageSoundKind_Cave = 7, cStageSoundKind_Fairy = 8, cStageSoundKind_FairyBig = 9, cStageSoundKind_CastleHyrule = 10, cStageSoundKind_Mountain = 11, cStageSoundKind_FortuneTeller = 12, cStageSoundKind_ZoraSpring = 13, cStageSoundKind_MiniGame = 14, cStageSoundKind_MilkBar = 15, cStageSoundKind_IndoorKakariko = 16, cStageSoundKind_SagePlace = 17, cStageSoundKind_HolyPlace = 18, cStageSoundKind_Stadium = 19, cStageSoundKind_HideAndSeek = 20, cStageSoundKind_KinSta = 21, cStageSoundKind_WalkwayHyrule = 22, cStageSoundKind_WalkwayLowrule = 23, cStageSoundKind_WaterFallPre = 24, cStageSoundKind_WaterFall = 25, cStageSoundKind_ForestSwordEpilogue = 26, cStageSoundKind_Volcano = 27, cStageSoundKind_CharchFront = 28, cStageSoundKind_Boneyard = 29, cStageSoundKind_FieldCastleHyrule = 30, cStageSoundKind_BlacksmithDark = 31, cStageSoundKind_FieldGiriGiriGame = 32, cStageSoundKind_UnderBridge = 33, cStageSoundKind_MedicineShop = 34, cStageSoundKind_SahasrahlaHouse = 35, cStageSoundKind_BlacksmithLight = 36 }
+enum Resource/ByamlType u8 { cByamlType_String = 0xA0, cByamlType_Array = 0xC0, cByamlType_Hash = 0xC1, cByamlType_StringTable = 0xC2, cByamlType_Bool = 0xD0, cByamlType_Int = 0xD1, cByamlType_Float = 0xD2, cByamlType_Null = 0xFF }
+struct nn::fnd::DateTimeParameters C
+struct H3dCullingNode 8
+struct nn::gr::SmallTextureUnit 24
+struct nw::snd::internal::PlayerInfoRecord C
+struct nw::snd::internal::WaveSoundNoteInfo 18
+struct nw::snd::internal::Sound3DInfoRecord C
+struct RenderLightSet 278
+struct H3dTexCoord 18
+struct ByamlNode 4
+size DemoFogSetupCommand 48
+size DemoSetScaleCommand 14
+size DemoStartFadeCommand 1C
+size DemoCameraStopCommand 10
+size DemoSetBasePosCommand 18
+size DemoSetFlatDirCommand 14
+size DemoSetItemPosCommand 1C
+size DemoChangeUseTRCommand 14
+size DemoSetFlatAnimCommand 20
+size DemoSetItemAnimCommand 20
+size DemoStartEffectCommand 3C
+size DemoAngleSettingCommand 18
+size DemoForceCullingCommand C
+size DemoMessageCloseCommand C
+size DemoSetAnimSpeedCommand 14
+size DemoSetFlatParamCommand 28
+size DemoChangeFogColorCommand 14
+size DemoSetStereoParamCommand 18
+size DemoSetFlatAnimSpeedCommand 14
+size DemoSetFlatMoveSpeedCommand 14
+size DemoSetItemConstrainCommand 14
+size DemoSetShadowVisibleCommand 14
+size ByamlData 8
+size ModelVisibleRuns 8
+size ModelBounds 8
+size NameTreeNode C
+file C_006E4F38 Cutscene/DemoFogSetupCommand
+file C_006E4F50 Cutscene/DemoSetScaleCommand
+file C_006E5F6C Cutscene/DemoStartFadeCommand
+file C_006E7440 Cutscene/DemoCameraStopCommand
+file C_006E744C Cutscene/DemoSetBasePosCommand
+file C_006E7458 Cutscene/DemoSetFlatDirCommand
+file C_006E7464 Cutscene/DemoSetItemPosCommand
+file C_006E8238 Cutscene/DemoChangeUseTRCommand
+file C_006E8244 Cutscene/DemoSetFlatAnimCommand
+file C_006E8250 Cutscene/DemoSetItemAnimCommand
+file C_006E8268 Cutscene/DemoStartEffectCommand
+file C_006E8AE4 Cutscene/DemoAngleSettingCommand
+file C_006E8AFC Cutscene/DemoForceCullingCommand
+file C_006E8B08 Cutscene/DemoMessageCloseCommand
+file C_006E8B14 Cutscene/DemoSetAnimSpeedCommand
+file C_006E8B20 Cutscene/DemoSetFlatParamCommand
+file C_006E99EC Cutscene/DemoChangeFogColorCommand
+file C_006E99F8 Cutscene/DemoSetStereoParamCommand
+file C_006EA77C Cutscene/DemoSetFlatAnimSpeedCommand
+file C_006EA788 Cutscene/DemoSetFlatMoveSpeedCommand
+file C_006EA794 Cutscene/DemoSetItemConstrainCommand
+file C_006EA7AC Cutscene/DemoSetShadowVisibleCommand
+file C_006E11B8 Cutscene/DemoFinishCommand
+file C_006E11C4 Cutscene/DemoSetPosCommand
+file C_006E11DC Cutscene/DemoToFlatCommand
+file C_006E34B8 Cutscene/DemoEndFlatCommand
+file C_006E34D0 Cutscene/DemoSetAnimCommand
+file C_006E34DC Cutscene/DemoStartSeCommand
+file C_006E5F78 Cutscene/DemoWaitCommand
+file F_0052FBA0 Actor/ActorTableFind
+file F_00530280 Actor/Object/PullSwitchBasePull
+file F_00530780 Camera/CameraStackView
+file F_00532554 Actor/Boss/EnemyWirtBodyShield
+file F_00532858 Actor/Player/BellPlace
+file F_00533060 Layout/LayoutWidgetHoldSE
+file F_00533090 Resource/ModelResourceIndex
+file F_00533304 Resource/ModelResourceFind
+file F_00537270 Actor/Object/ObjSandPillarStanding
+file F_005373A0 Actor/Object/ObjSandPillarContains
+file F_00537AD4 Actor/Player/PlayerItemsFairies
+file F_00537B38 Actor/Player/PlayerItemsSword
+file F_00537B90 Actor/Player/PlayerItemsBottles
+file F_00537C60 Actor/Player/PlayerItemsHasBottle
+file F_00537D70 Sound/EnvSoundMgrBgm
+file C_006F0D6C Hud/LiverNumberCounter
+file F_0053AD64 Gfx/LightSetName
+file F_0053B098 Field/RailMoverTransform
+file F_0053ED74 Actor/Player/PlayerModelRightHand
+file F_0053EFC4 Actor/Player/PlayerStateGetDemoSwim
+file F_0053F090 Actor/Player/PlayerMgrQueries
+file F_0053F408 Actor/Player/PlayerStateMgrCurrent
+file F_0053F930 Actor/Player/PlayerMgrHookShot
+file F_0053FA18 Actor/Player/PlayerMgrHookShotLetGo
+file F_0053FADC Actor/Player/PlayerStateMgrTurnBack
+file F_0053FB2C Actor/Player/PlayerStateMgrSwimming
+file F_0053FD24 Actor/Player/PlayerMgrCanLeave
+file F_0053FEF0 Actor/Player/PlayerStateMgrFissure
+file F_0053FF38 Actor/Player/PlayerStateMgrFlags
+file F_00540198 Actor/Player/PlayerMgrHookShotPull
+file F_00540288 Sound/BgmMgrIsPlaying
+file F_005403D4 Sound/BgmMgrInterrupted
+file F_0054050C Sound/BgmMgrFind
+file F_005406CC Sound/BgmMgrIsStarting
+file F_00540A70 Sound/BgmMgrIsPlayingName
+file F_005416A0 Actor/AreaChangeSceneRequest
+file F_00542D5C Actor/Enemy/EnemyShadowLinkAim
+file F_005438EC Layout/TouchAreaTouchable
+file F_005445F8 Actor/Object/MojBeltConveyorMove
+file F_005452D4 Menu/EmptyFunction
+file F_00546244 Camera/PlayerCameraTargetInfo
+file F_00546264 Actor/Player/PlayerMagicRate
+file F_005471AC Sound/SndObjPoolPlaying
+file F_005474CC Actor/ActorParamFlags
+file F_00547AC4 Actor/ActorParamSpawn
+file C_006E1144 Hud/ShadowLinkLifeGauge
+file F_00548798 Minigame/ShadowLinkPacketReward
+file F_00549C10 Gfx/MosaicCaptureFrames
+file F_0054C21C Actor/Object/ObjHookShotPosition
+file F_0054C850 Menu/ItemIconVisible
+file F_0054CE94 Actor/Player/PlayerInputBoomerang
+file F_0054D224 Save/SaveFileNew
+file F_0054D884 Actor/ActorShapeTableGet
+file F_0054F764 Actor/Boss/WallRingRay
+file F_0054FC84 Actor/Boss/WallRingAway
+file F_00550244 Actor/Boss/WallRingGap
+file F_00552C88 Actor/Object/ObjFlatLightArrowSpeed
+file F_00552FC0 Actor/Player/PlayerMoverOnGround
+file F_0055326C Actor/Player/PlayerAnimResource
+file F_00554EB0 Minigame/ShadowLinkMedalsStore
+file C_006E3FF0 Message/KokkoTalker
+file F_00556764 Actor/Boss/ObjMediumGanonBallRate
+file F_005568A4 Actor/Player/PlayerMgrLife
+file F_005568D4 Actor/Player/PlayerMgrStatus
+file F_0055696C Actor/Player/PlayerMgrItemLevel
+file F_00556A74 Actor/Player/PlayerMgrAction
+file F_00556AF8 Actor/Player/PlayerMgrGameOver
+file F_00556B7C Actor/Player/PlayerMgrSwordRoll
+file F_00556C48 Actor/Player/PlayerMgrCameraEvent
+file F_00556CA8 Actor/Player/PlayerMgrSwordReach
+file F_00556D04 Actor/Player/PlayerMgrRoomChange
+file F_00556E20 Actor/Player/PlayerMgrWarp
+file F_00556EA0 Actor/Player/PlayerMgrGround
+file F_005583F8 Minigame/ShadowLinkEntryReward
+file F_00559268 Actor/Player/PlayerStateHookShotHeld
+file F_005593E4 Actor/Player/PlayerStateHookShotPull
+file F_005594B8 Actor/Player/PlayerStatePushPullStart
+file F_00559B54 Actor/Item/ItemStopVelocity
+file C_006E6944 Message/ShopTalker
+file F_0055BF20 Menu/SRCResultGaugeDone
+file F_0055C4AC Actor/Enemy/ShadowLinkAIFront
+file F_0055DC98 Actor/Enemy/ShadowLinkWeaponsItems
+file F_0055DDB4 Actor/Enemy/ShadowLinkWeaponsFar
+file F_0056137C Library/FileBaseSize
+file F_00561B30 Gfx/RenderStateCommands
+file F_00562060 Gfx/WBufferCommands
+file F_00562488 Gfx/DepthTestCommands
+file F_00563170 Gfx/TextureUnitCommands
+file F_00564398 Library/DateTimeParameters
+file F_00564678 Library/SndVoicePlayPosition
+file C_006EFE5C Library/EffectLibraryConfig
+file F_005648EC Library/EffectEmitterSetFind
+file F_00564A78 Gfx/NameTree
+file F_00566508 Gfx/H3dMaterialStateInit
+file F_00566750 Gfx/H3dPose
+file F_00566D08 Gfx/H3dCurve
+file F_00567904 Gfx/LightWrite
+file F_005688C0 Layout/AnimResourceGroups
+file F_00568B68 Library/PaneVtxPos
+file F_00569310 Layout/TextDrawRect
+file F_00569578 Sound/SoundArchiveBankInfo
+file F_00569710 Sound/SoundArchiveSoundInfo
+file F_00569884 Sound/SoundArchiveUserParam
+file F_00569A3C Sound/SoundMgrStreamInfo
+file F_00569AB8 Sound/SoundArchiveWaveArchiveInfo
+file F_0056A120 Sound/BasicSoundPause
+file F_0056A1A4 Sound/StreamSoundInfo
+file F_0056A2B0 Sound/WaveSoundFileWaveIds
+file F_0056A2F0 Sound/WaveSoundFileNote
+file F_0056A58C Sound/WaveSoundNoteRecord
+file F_0056AA80 Sound/GroupFileItem
+file F_0056AC94 Sound/WaveArchiveFileHeader
+file F_0056ADA8 Sound/SoundArchiveFileBlocks
+file F_0056B164 Sound/SoundArchivePlayerRecord
+file F_0056B458 Sound/SoundArchiveFileTable
+file F_0056B47C Sound/SoundArchiveInfoTables
+file F_0056B544 Sound/SoundArchiveStringBlock
+file F_0056B884 Sound/SoundInfoRecord
+file F_0056B9D0 Sound/SoundInfoRecordPriority
+file F_0056BAF8 Sound/SequenceLabelTable
+file F_0056BD08 Sound/SoundArchiveLoaderIsLoaded
+file F_0056C5EC Sound/WaveSoundFileReaderNote
+file F_0056CAB8 Sound/SoundArchiveItems
+file F_0056CC94 Sound/SoundArchiveFileReaderInfo
+file F_0056CE68 Sound/SoundArchiveFileReaderUserParam
+file F_0056CEA0 Sound/SoundArchiveFileReaderWaveArchives
+file F_0056D3E4 Sound/SoundArchiveItemId
+file F_0056D488 Sound/MultiVoicePlaying
+file F_0056D4D0 Sound/HardwareManagerVolume
+file F_0056D550 Sound/StreamSoundPlayerInfo
+note DemoFogSetupCommand Loads a file of fog settings, or turns the fog off if there is no name, at its frame of a cutscene.
+note DemoSetScaleCommand Changes the size of an actor at its frame of a cutscene.
+note DemoStartFadeCommand Covers the screen with black or white for a while, from its frame of a cutscene on.
+note DemoCameraStopCommand Stops the camera animation, or lets it go on, at its frame of a cutscene.
+note DemoSetBasePosCommand Moves the place all positions of a cutscene start from.
+note DemoSetFlatDirCommand Mirrors a painting at its frame of a cutscene.
+note DemoSetItemPosCommand Moves a prop at its frame of a cutscene.
+note DemoChangeUseTRCommand Says whether an actor follows the node that its animation moves, at its frame of a cutscene.
+note DemoSetFlatAnimCommand Plays a painting's animation, and names the one after it, at its frame of a cutscene.
+note DemoSetItemAnimCommand Plays a prop's animation, and names the one after it, at its frame of a cutscene.
+note DemoStartEffectCommand Starts an effect of an actor at its frame of a cutscene.
+note DemoAngleSettingCommand Sets how far an actor is tilted when the camera is steep, at its frame of a cutscene.
+note DemoMessageCloseCommand Closes the message at its frame of a cutscene.
+note DemoSetAnimSpeedCommand Sets the speed of an actor's animation at its frame of a cutscene.
+note DemoSetFlatParamCommand Sets the part of the texture that a painting shows, and how big it is, at its frame of a cutscene.
+note DemoChangeFogColorCommand Starts to fade the fog to another color at its frame of a cutscene.
+note DemoSetStereoParamCommand Sets the camera animation's depth effect at its frame of a cutscene.
+note DemoSetFlatAnimSpeedCommand Sets the speed of a painting's animation at its frame of a cutscene.
+note DemoSetFlatMoveSpeedCommand Sets how fast a painting moves at its frame of a cutscene.
+note DemoSetItemConstrainCommand Fixes a prop to the hand of its actor or lets it go at its frame of a cutscene.
+note DemoSetShadowVisibleCommand Shows or hides an actor's shadow at its frame of a cutscene.
+note ByamlData A value of a byaml file and its type, which is the first byte of the file's node.
+note ByamlHashIter The entries are sorted by the number of their key in the table of keys.
+note ByamlArrayIter A node with a list of values: first the types, then the values.
+note ByamlStringTableIter A table of strings of a byaml file, in alphabetical order.
+note 0053FF0C State 0xB2, which is none, stands for the current one.
+note 005401E8 For Like Likes; also true while one of them has the player.
+note 00549C1C Only point lights and spotlights get weaker with the distance.
+note 00564398 The time counts from the year 2000; 0xB2407 is the number of days before it.
+note 00564538 Divides by a fixed number: multiplies by its inverse and takes the high half.
+note MeshBoxes The boxes of one mesh in the world, one for each node of its H3dMeshCulling.
+note H3dCullingNode The next node is the one to look at when this one is out of view or was drawn whole; the last node names itself.
+note nn::gr::SmallTextureUnit Texture unit 1 or 2; only unit 0 can show cube maps and shadows.
+note 0056B1A0 The number of the name in the string block; every kind of item has it as option 0.
+note nw::snd::internal::WaveSoundNoteRecord How one wave of a wave sound is played; what the file leaves out has a default.
+note 0056A644 Option 3, which is a float; the options lie one after the other, so the ones before it are counted.
+note nw::snd::internal::SoundArchiveStringBlock The names of the items of a sound archive, and a tree to find a name by its bits.
+note 0056B544 Goes down the tree: each step looks at one bit of the name, and only the name at the end is compared.
+note 0056C1B4 waveIndex -1: all waves; only matters for archives whose waves are loaded one by one.
+note 0056C508 Only an archive that lies in memory as a whole has an address.
+note StageSoundKind What a stage sounds like: its music and the sounds of its surroundings; the names are from the game's own table.
+note StageInfo.mSoundKind Decides the music (sStageBgmNames), the sound group that is loaded, and the state of the EnvSoundMgr.
+note 005382AC Which music a stage has now: depends on what has happened in the story, on the sword the player has, and on what already plays; the string stays empty if there is none.
+note 00537D70 True while the start delay runs.
+note 00530280 Whether the player just began to pull, not only at this switch.
+note NameTreeNode.mBit The bit of the name that decides between left and right; a node whose bit is not smaller than its parent's ends the search.
+note AnimKeyCache.mLoop How often the curve has repeated since its range, negative before it.
+note nw::snd::internal::SoundArchiveFileReader.mBlocks The type is 0x2000 for the strings, 0x2001 for the information and 0x2002 for the files.
+note RenderLightSet A set of eight lights as the graphics library needs it.
+note H3dTexCoord How a texture is laid over a model: moved, turned and scaled, or projected by a camera.
+note ByamlNode The start of a list, table or list of strings: its type in the first byte and the number of entries in the other three.
+note Light.mFlags Bit 1 lights both sides, bit 2 weakens the light with the distance.
+note Light.mAngleLutSettings The low four bits say what the table of a spot light is looked up with, the high four its scale.
+note nn::gr::TextureUnit.mUsesTexCoord1ForUnit2 The third unit then takes the coordinates of the second.
+note RailMover::calcTransform Missing scale, rotation or position pointers are left out.
+note nn::gr::SmallTextureUnit.mUsesTexCoord1 Counts for the third unit only, which then takes the coordinates of the second.
+field DemoFogSetupCommand 4 s32 mFrame
+field DemoFogSetupCommand 8 DemoCommandKind mKind
+field DemoFogSetupCommand C sead::FixedSafeString<48> mName
+field DemoSetScaleCommand 4 s32 mFrame
+field DemoSetScaleCommand 8 DemoCommandKind mKind
+field DemoSetScaleCommand C s32 mActorIndex
+field DemoSetScaleCommand 10 f32 mScale
+field DemoStartFadeCommand 4 s32 mFrame
+field DemoStartFadeCommand 8 DemoCommandKind mKind
+field DemoStartFadeCommand C s32 mFadeInFrames
+field DemoStartFadeCommand 10 s32 mHoldFrames
+field DemoStartFadeCommand 14 s32 mFadeOutFrames
+field DemoStartFadeCommand 18 bool mIsBlack
+field DemoCameraStopCommand 4 s32 mFrame
+field DemoCameraStopCommand 8 DemoCommandKind mKind
+field DemoCameraStopCommand C bool mIsStop
+field DemoSetBasePosCommand 4 s32 mFrame
+field DemoSetBasePosCommand 8 DemoCommandKind mKind
+field DemoSetBasePosCommand C sead::Vector3f mPosition
+field DemoSetFlatDirCommand 4 s32 mFrame
+field DemoSetFlatDirCommand 8 DemoCommandKind mKind
+field DemoSetFlatDirCommand C s32 mPaintingIndex
+field DemoSetFlatDirCommand 10 bool mIsMirrored
+field DemoSetItemPosCommand 4 s32 mFrame
+field DemoSetItemPosCommand 8 DemoCommandKind mKind
+field DemoSetItemPosCommand C s32 mPropIndex
+field DemoSetItemPosCommand 10 sead::Vector3f mPosition
+field DemoChangeUseTRCommand 4 s32 mFrame
+field DemoChangeUseTRCommand 8 DemoCommandKind mKind
+field DemoChangeUseTRCommand C s32 mActorIndex
+field DemoChangeUseTRCommand 10 bool mFollowsTransNode
+field DemoSetFlatAnimCommand 4 s32 mFrame
+field DemoSetFlatAnimCommand 8 DemoCommandKind mKind
+field DemoSetFlatAnimCommand C s32 mPaintingIndex
+field DemoSetFlatAnimCommand 10 s32 mAnim
+field DemoSetFlatAnimCommand 14 s32 mBlendFrame
+field DemoSetFlatAnimCommand 18 s32 mNextAnim
+field DemoSetFlatAnimCommand 1C s32 mNextBlendFrame
+field DemoSetItemAnimCommand 4 s32 mFrame
+field DemoSetItemAnimCommand 8 DemoCommandKind mKind
+field DemoSetItemAnimCommand C s32 mPropIndex
+field DemoSetItemAnimCommand 10 s32 mAnim
+field DemoSetItemAnimCommand 14 s32 mBlendFrame
+field DemoSetItemAnimCommand 18 s32 mNextAnim
+field DemoSetItemAnimCommand 1C s32 mNextBlendFrame
+field DemoStartEffectCommand 4 s32 mFrame
+field DemoStartEffectCommand 8 DemoCommandKind mKind
+field DemoStartEffectCommand C s32 mActorIndex
+field DemoStartEffectCommand 10 sead::FixedSafeString<32> mName
+field DemoAngleSettingCommand 4 s32 mFrame
+field DemoAngleSettingCommand 8 DemoCommandKind mKind
+field DemoAngleSettingCommand C s32 mActorIndex
+field DemoAngleSettingCommand 10 s32 mFrontTilt
+field DemoAngleSettingCommand 14 s32 mBackTilt
+field DemoForceCullingCommand 4 s32 mFrame
+field DemoForceCullingCommand 8 DemoCommandKind mKind
+field DemoMessageCloseCommand 4 s32 mFrame
+field DemoMessageCloseCommand 8 DemoCommandKind mKind
+field DemoSetAnimSpeedCommand 4 s32 mFrame
+field DemoSetAnimSpeedCommand 8 DemoCommandKind mKind
+field DemoSetAnimSpeedCommand C s32 mActorIndex
+field DemoSetAnimSpeedCommand 10 f32 mSpeed
+field DemoSetFlatParamCommand 4 s32 mFrame
+field DemoSetFlatParamCommand 8 DemoCommandKind mKind
+field DemoSetFlatParamCommand C s32 mPaintingIndex
+field DemoSetFlatParamCommand 10 sead::Vector3f mTextureCenter
+field DemoSetFlatParamCommand 1C f32 mTextureScale
+field DemoSetFlatParamCommand 20 f32 mWidth
+field DemoSetFlatParamCommand 24 f32 mHeight
+field DemoChangeFogColorCommand 4 s32 mFrame
+field DemoChangeFogColorCommand 8 DemoCommandKind mKind
+field DemoChangeFogColorCommand C s32 mFrameNum
+field DemoChangeFogColorCommand 10 sead::Color4u8 mColor
+field DemoSetStereoParamCommand 4 s32 mFrame
+field DemoSetStereoParamCommand 8 DemoCommandKind mKind
+field DemoSetStereoParamCommand C f32 mLevelDistance
+field DemoSetStereoParamCommand 10 f32 mFactor
+field DemoSetFlatAnimSpeedCommand 4 s32 mFrame
+field DemoSetFlatAnimSpeedCommand 8 DemoCommandKind mKind
+field DemoSetFlatAnimSpeedCommand C s32 mPaintingIndex
+field DemoSetFlatAnimSpeedCommand 10 f32 mSpeed
+field DemoSetFlatMoveSpeedCommand 4 s32 mFrame
+field DemoSetFlatMoveSpeedCommand 8 DemoCommandKind mKind
+field DemoSetFlatMoveSpeedCommand C s32 mPaintingIndex
+field DemoSetFlatMoveSpeedCommand 10 f32 mSpeed
+field DemoSetItemConstrainCommand 4 s32 mFrame
+field DemoSetItemConstrainCommand 8 DemoCommandKind mKind
+field DemoSetItemConstrainCommand C s32 mPropIndex
+field DemoSetItemConstrainCommand 10 bool mIsAttached
+field DemoSetItemConstrainCommand 11 bool mIsMoved
+field DemoSetShadowVisibleCommand 4 s32 mFrame
+field DemoSetShadowVisibleCommand 8 DemoCommandKind mKind
+field DemoSetShadowVisibleCommand C s32 mActorIndex
+field DemoSetShadowVisibleCommand 10 bool mIsVisible
+field ByamlData 0 s32 mValue
+field ByamlData 4 ByamlType mType
+field Light 28 LightType mType
+field nn::fnd::DateTimeParameters 0 s32 mYear
+field nn::fnd::DateTimeParameters 4 s8 mMonth
+field nn::fnd::DateTimeParameters 5 s8 mDay
+field nn::fnd::DateTimeParameters 6 s8 mWeekday
+field nn::fnd::DateTimeParameters 7 s8 mHour
+field nn::fnd::DateTimeParameters 8 s8 mMinute
+field nn::fnd::DateTimeParameters 9 s8 mSecond
+field nn::fnd::DateTimeParameters A s16 mMilliSecond
+field H3dCullingNode 0 u8 mFirstChild
+field H3dCullingNode 1 u8 mSecondChild
+field H3dCullingNode 2 u8 mNext
+field H3dCullingNode 3 u8 mRun
+field H3dCullingNode 4 u8 mRunNum
+field H3dMeshCulling 0 H3dCullingNode* mNodes
+field H3dMeshCulling 8 sead::BoundBox3f* mNodeBounds
+field H3dModelBufferSizes 10 s32 mBoundsBufferSize
+field H3dModelBufferSizes 14 s32 mRunsBufferSize
+field H3dModelBufferSizes 58 s32 mVisibleRunsNum
+field H3dModelBufferSizes 5C s32 mVisibleRunsSize
+field nn::gr::SmallTextureUnit 0 s32 mAddress
+field nn::gr::SmallTextureUnit 4 u16 mWidth
+field nn::gr::SmallTextureUnit 6 u16 mHeight
+field nn::gr::SmallTextureUnit 8 u8 mFormat
+field nn::gr::SmallTextureUnit 9 u8 mWrapT
+field nn::gr::SmallTextureUnit A u8 mWrapS
+field nn::gr::SmallTextureUnit B u8 mMagFilter
+field nn::gr::SmallTextureUnit C TextureFilter mMinFilter
+field nn::gr::SmallTextureUnit 10 f32 mLodBias
+field nn::gr::SmallTextureUnit 14 u8 mMinLod
+field nn::gr::SmallTextureUnit 15 u8 mMaxLod
+field nn::gr::SmallTextureUnit 16 u8 mBorderColor[4]
+field nn::gr::SmallTextureUnit 1C bool mIsEnabled
+field nn::gr::SmallTextureUnit 20 nn::gr::TextureUnit* mParent
+field nn::gr::TextureUnit C TextureFilter mMinFilter
+field nn::gr::TextureUnit 1C TextureType mType
+field nn::gr::TextureUnit 20 s32 mCubeAddresses[6]
+field nn::gr::TextureUnit 38 nn::gr::TextureUnit* mParent
+field nn::gr::TextureUnit 3C nn::gr::SmallTextureUnit mUnits[2]
+field nn::gr::TextureUnit A0 bool mIsProceduralEnabled
+field nn::gr::TextureUnit A1 u8 mProceduralTexCoord
+field ModelBounds 0 PartBounds* mParts
+field ModelBounds 4 s32 mPartNum
+field ModelVisibleRuns 0 VisibleRuns* mParts
+field ModelVisibleRuns 4 s32 mPartNum
+field PartBounds 4 s32 mBoxNum
+field nw::snd::internal::PlayerInfoRecord 0 s32 mPlayableSoundCount
+field nw::snd::internal::PlayerInfoRecord 4 nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::WaveSoundFileInfoBlock 4 s32 mWaveIdTableOffset
+field nw::snd::internal::WaveSoundNoteRecord 0 s32 mWaveIdIndex
+field nw::snd::internal::WaveSoundNoteRecord 4 nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::WaveSoundNoteInfo 0 u32 mWaveArchiveId
+field nw::snd::internal::WaveSoundNoteInfo 4 s32 mWaveIndex
+field nw::snd::internal::WaveSoundNoteInfo 8 nw::snd::internal::AdshrCurve mAdshrCurve
+field nw::snd::internal::WaveSoundNoteInfo D u8 mOriginalKey
+field nw::snd::internal::WaveSoundNoteInfo E u8 mPan
+field nw::snd::internal::WaveSoundNoteInfo F u8 mSurroundPan
+field nw::snd::internal::WaveSoundNoteInfo 10 u8 mVolume
+field nw::snd::internal::WaveSoundNoteInfo 14 f32 mPitch
+field nw::snd::internal::SoundInfoRecord 0 u32 mFileId
+field nw::snd::internal::SoundInfoRecord 4 u32 mPlayerId
+field nw::snd::internal::SoundInfoRecord 8 u8 mVolume
+field nw::snd::internal::SoundInfoRecord 14 nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::Sound3DInfoRecord 0 s32 mFlags
+field nw::snd::internal::Sound3DInfoRecord 4 f32 mDecayRatio
+field nw::snd::internal::Sound3DInfoRecord 8 u8 mDecayCurve
+field nw::snd::internal::Sound3DInfoRecord 9 u8 mDopplerFactor
+field nw::snd::internal::SoundArchiveStringBlock 4 s32 mStringTableOffset
+field nw::snd::internal::SoundArchiveStringBlock C s32 mTreeOffset
+field nw::snd::internal::SoundArchiveFileReader 38 nw::snd::internal::SoundArchiveStringBlock* mStringBlock
+field nw::snd::internal::SoundArchiveLoader 4 nw::snd::SoundArchive* mSoundArchive
+field StageInfo 0 StageSoundKind mSoundKind
+field EnvSoundMgr 3C StageSoundKind mKind
+field EnvSoundMgr 40 StageSoundKind mPrevKind
+field NameTreeNode 0 u32 mBit
+field NameTreeNode 4 u16 mLeft
+field NameTreeNode 6 u16 mRight
+field NameTreeNode 8 const char* mName
+field AnimKeyCache 0 void* mKey
+field AnimKeyCache 4 s32 mLoop
+field nw::snd::internal::SoundArchiveFileReader 14 nw::snd::internal::BlockReference mBlocks[3]
+field RenderLightSet 0 u8 mFlags
+field RenderLightSet 4 nn::gr::FragmentLight mLight
+field RenderLightSet 1B4 LightColors mColors[8]
+field RenderLightSet 234 u32 mAmbientColor
+field RenderLightSet 238 H3dLutSampler* mAngleSamplers[8]
+field RenderLightSet 258 H3dLutSampler* mDistanceSamplers[8]
+field RenderEnvironment 0 RenderLightSet* mLightSets
+field LightCommands 0 RecordedLight* mLights
+field H3dTexCoord 0 u8 mFlags
+field H3dTexCoord 1 u8 mTransformKind
+field H3dTexCoord 2 u8 mMapping
+field H3dTexCoord 3 s8 mCameraIndex
+field H3dTexCoord 4 sead::Vector2f mScale
+field H3dTexCoord C f32 mRotation
+field H3dTexCoord 10 sead::Vector2f mTranslation
+field H3dMaterialParams C H3dTexCoord mTexCoords[3]
+field ByamlNode 0 ByamlType mType
+field ByamlIter 0 ByamlHeader* mRoot
+field ByamlIter 4 ByamlNode* mNode
+field ByamlHashIter 0 ByamlNode* mNode
+field ByamlArrayIter 0 ByamlNode* mNode
+field ByamlStringTableIter 0 ByamlNode* mTable
+field DemoSetStereoParamCommand 14 bool mIsReal
+field Light 2A u8 mFlags
+field Light 2B u8 mAngleLutSettings
+field nn::gr::SmallTextureUnit 1D bool mUsesTexCoord1
+slot DemoFogSetupCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetScaleCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoStartFadeCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoCameraStopCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetBasePosCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetFlatDirCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetItemPosCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoChangeUseTRCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetFlatAnimCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetItemAnimCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoStartEffectCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoAngleSettingCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoForceCullingCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoMessageCloseCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetAnimSpeedCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetFlatParamCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoChangeFogColorCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetStereoParamCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetFlatAnimSpeedCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetFlatMoveSpeedCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetItemConstrainCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetShadowVisibleCommand 00 void execute(DemoMgr* demoMgr)
+func 00560CC8 bool ByamlHashIter::getDataByKey(ByamlData* out, s32 key)
+func 00560D54 bool ByamlHashIter::getDataByIndex(ByamlData* out, s32 index)
+func 00560D98 bool ByamlArrayIter::getDataByIndex(ByamlData* out, s32 index)
+func 00560DF0 s32 ByamlStringTableIter::findStringIndex(const char* string)
+func 00560E5C const char* ByamlStringTableIter::getString(s32 index)
+func 00560FDC bool ByamlIter::getByamlDataByKey(ByamlData* out, const char* key)
+func 005611C0 bool ByamlIter::getByamlDataByIndex(ByamlData* out, s32 index)
+func 005612B8 s32 nn::fs::FileInputStream::getSize()
+func 00530844 f32 MainCamera::getDistance()
+func 00537F50 bool EnvSoundMgr::keepsBgm(StageLocation* location)
+func 0053918C bool EnvSoundMgr::isIndoors(StageLocation* location)
+func 005399F8 void LiverNumberCounter::playEndSEAtPane(s32 soundId, nw::lyt::Pane* pane)
+func 00587EB4 bool SoundMgr::playSEAtPane(s32 soundId, nw::lyt::Pane* pane, SoundHandle* handle)
+func 0053AD64 sead::SafeString* LightSet::getName()
+func 0053F408 s32 PlayerStateMgr::getStateAngle()
+func 0053FF0C bool PlayerStateMgr::isGetDemoState(s32 state)
+func 0053FF38 bool PlayerStateMgr::keepsHeldButtons()
+func 005401E0 bool PlayerMgr::canBeEaten()
+func 005401E8 bool PlayerStateMgr::canBeEaten()
+func 005471AC bool SoundMgr::isPlayingAnyWith(const sead::SafeString& text)
+func 00547224 bool SoundMgr::isSoundPlaying(s32 soundId)
+func 00547B0C bool ActorParam::hasShapeTable()
+func 0054875C s32 ShadowLinkBattle::getShadowLinkLife()
+func 00584798 s32 ShadowLinkMgr::getOpponentLife()
+func 00549C1C bool Light::getAttenuationStart(f32* out)
+func 0054C21C bool ObjHookShot::getPosition(sead::Vector3f* out)
+func 005569EC u8* PlayerMgr::getGroundMaterial()
+func 00556EA0 bool PlayerMgr::isOnGroundCode4()
+func 00559268 s32 PlayerStateHookShot::getHeldActorId()
+func 005593EC bool PlayerStateHookShot::isPullStarting()
+func 005594B8 bool PlayerStatePushPull::isPullStarting()
+func 005594D0 bool PlayerStatePushPull::isPushStarting()
+func 00564398 static void nn::fnd::DateTime::getParameters(nn::fnd::DateTimeParameters* out, nn::fnd::DateTime* dateTime)
+func 00564538 s64 nn::fnd::divideByConstant(nn::fnd::TimeSpan* value, s32 unused, s32 multiplierLow, s32 multiplierHigh, s32 shift)
+func 005648E4 nw::eft::Heap* nw::eft::Config::getHeap()
+func 005648EC s32 nw::eft::System::findEmitterSet(const char* name, s32 resource)
+func 00564908 s32 nw::eft::Resource::findEmitterSet(const char* name)
+func 00522FA4 void createPartArrays(ModelData* model, ModelBounds* bounds, ModelVisibleRuns* runs, sead::Heap* heap, sead::Heap* secondHeap)
+func 00566D08 void initModelBounds(H3dBuildResult* out, H3dModel* model, ModelBounds* bounds, s32 buffer, H3dModelBufferSizes* sizes)
+func 00566E28 void initModelVisibleRuns(H3dBuildResult* out, H3dModel* model, ModelVisibleRuns* runs, s32 buffer, H3dModelBufferSizes* sizes)
+func 00567904 void Light::writeSettings(RenderEnvironment* environment, s32 lightSet, s32 light)
+func 00567AFC void Light::writePositions(RenderEnvironment* environment, s32 lightSet, s32 light, sead::Matrix34f* view, sead::Matrix34f* secondView)
+func 00563220 u32* nn::gr::TextureUnit::makeEnableCommand(u32* command, bool isDummyIncluded)
+func 005632B0 u32* nn::gr::TextureUnit::makeUnit0Command(u32* command, bool isEnableIncluded)
+func 00563548 u32* nn::gr::SmallTextureUnit::makeUnit1Command(u32* command, bool isEnableIncluded)
+func 00563750 u32* nn::gr::SmallTextureUnit::makeUnit2Command(u32* command, bool isEnableIncluded)
+func 00561C34 u32* writeRenderState(nn::gr::RenderState* state, u32* commands, bool isFlushing)
+func 00561EB4 u32* writeBlend(nn::gr::RenderState* state, u32* commands, bool isWritingAccess)
+func 0056AED8 u32 nw::snd::internal::PlayerInfoRecord::getHeapSize()
+func 0056B164 nw::snd::internal::PlayerInfoRecord* nw::snd::internal::SoundArchiveInfoBlock::getPlayerInfo(u32 playerId)
+func 0056B1A0 s32 nw::snd::internal::SoundArchiveInfoBlock::getItemStringId(u32 itemId)
+func 0056B458 nw::snd::internal::InfoTable* nw::snd::internal::SoundArchiveInfoBlock::getFileInfoTable()
+func 0056B47C nw::snd::internal::InfoTable* nw::snd::internal::SoundArchiveInfoBlock::getPlayerInfoTable()
+func 0056B494 nw::snd::internal::InfoTable* nw::snd::internal::SoundArchiveInfoBlock::getWaveArchiveInfoTable()
+func 0056A2B0 nw::snd::internal::WaveIdTable* nw::snd::internal::WaveSoundFileInfoBlock::getWaveIdTable()
+func 0056A2F0 nw::snd::internal::WaveSoundNoteRecord* nw::snd::internal::WaveSoundDataRecord::getNote(s32 index)
+func 0056A58C nw::snd::internal::AdshrCurve* nw::snd::internal::WaveSoundNoteRecord::getAdshrCurve()
+func 0056A5C8 u8 nw::snd::internal::WaveSoundNoteRecord::getOriginalKey()
+func 0056A5F0 u8 nw::snd::internal::WaveSoundNoteRecord::getSurroundPan()
+func 0056A61C u8 nw::snd::internal::WaveSoundNoteRecord::getPan()
+func 0056A644 f32 nw::snd::internal::WaveSoundNoteRecord::getPitch()
+func 0056A6B8 u8 nw::snd::internal::WaveSoundNoteRecord::getVolume()
+func 0056C5EC bool nw::snd::internal::WaveSoundFileReader::readNoteInfo(nw::snd::internal::WaveSoundNoteInfo* info, s32 waveSoundIndex, s32 noteIndex)
+func 0056B884 u8 nw::snd::internal::SoundInfoRecord::getPanMode()
+func 0056B8A8 u8 nw::snd::internal::SoundInfoRecord::getPanCurve()
+func 0056B904 u32 nw::snd::internal::SoundInfoRecord::getUserParam()
+func 0056B928 bool nw::snd::internal::SoundInfoRecord::isFrontBypass()
+func 0056B94C bool nw::snd::internal::SoundInfoRecord::readUserParam(s32 index, u32* out)
+func 0056B970 nw::snd::internal::Sound3DInfoRecord* nw::snd::internal::SoundInfoRecord::getSound3DInfo()
+func 0056B998 s32 nw::snd::internal::SoundInfoRecord::getActorPlayerId()
+func 0056B9D0 s32 nw::snd::internal::SoundInfoRecord::getPlayerPriority()
+func 0056B544 s32 nw::snd::internal::SoundArchiveStringBlock::getItemId(s32 section, const char* name)
+func 0056B62C const char* nw::snd::internal::SoundArchiveStringBlock::getString(s32 index)
+func 0056BD08 bool nw::snd::internal::SoundArchiveLoader::isAvailable()
+func 0056BD28 bool nw::snd::internal::SoundArchiveLoader::isDataLoaded(const char* name, u32 loadFlags)
+func 0056BD50 bool nw::snd::internal::SoundArchiveLoader::isDataLoaded(u32 itemId, u32 loadFlags)
+func 0056BE60 bool nw::snd::internal::SoundArchiveLoader::isBankDataLoaded(u32 bankId, u32 loadFlags)
+func 0056BF30 bool nw::snd::internal::SoundArchiveLoader::isWaveSoundDataLoaded(u32 soundId, u32 loadFlags)
+func 0056C018 bool nw::snd::internal::SoundArchiveLoader::isSoundGroupDataLoaded(u32 groupId, u32 loadFlags)
+func 0056C1B4 bool nw::snd::internal::SoundArchiveLoader::isWaveArchiveDataLoaded(u32 waveArchiveId, s32 waveIndex)
+func 0056C2B8 bool nw::snd::internal::SoundArchiveLoader::isSequenceSoundDataLoaded(u32 soundId, u32 loadFlags)
+func 0056C508 void* nw::snd::internal::SoundArchiveLoader::getFileAddressInArchive(u32 fileId)
+func 0056CAC0 u32 nw::snd::internal::SoundArchiveFileReader::getFileCount()
+func 0056CADC const char* nw::snd::internal::SoundArchiveFileReader::getItemLabel(u32 itemId)
+func 0056CB20 s32 nw::snd::internal::SoundArchiveFileReader::getSoundType(u32 soundId)
+func 0056CB40 bool nw::snd::internal::SoundArchiveFileReader::readBankInfo(u32 bankId, u32* outFileId)
+func 0056CC94 bool nw::snd::internal::SoundArchiveFileReader::readSoundInfo(u32 soundId, nw::snd::SoundInfo* info)
+func 0056CD10 u32 nw::snd::internal::SoundArchiveFileReader::getPlayerCount()
+func 0056CD24 bool nw::snd::internal::SoundArchiveFileReader::readPlayerInfo(u32 playerId, nw::snd::PlayerInfo* info)
+func 0056CD54 bool nw::snd::internal::SoundArchiveFileReader::readSound3DInfo(u32 soundId, nw::snd::Sound3DInfo* info)
+func 0056CDA0 u32 nw::snd::internal::SoundArchiveFileReader::getSoundUserParam(u32 soundId)
+func 0056CE68 bool nw::snd::internal::SoundArchiveFileReader::readSoundUserParam(u32 soundId, s32 index, u32* out)
+func 0056D3EC s32 nw::snd::internal::SoundArchiveFileReader::getItemId(const char* name)
+func 00569884 u32 nw::snd::SoundArchive::getSoundUserParam(u32 soundId)
+func 0056D5AC bool nw::snd::internal::driver::StreamSoundPlayer::readStreamDataInfo(nw::snd::StreamDataInfo* info)
+func 0056D620 s32 nw::snd::internal::driver::StreamSoundPlayer::getPlaySamplePosition()
+func 00588398 bool SoundMgr::wasEnvSoundKind(StageSoundKind kind)
+func 00588090 bool SoundMgr::isEnvSoundKind(StageSoundKind kind)
+var 006BB3D8 s32 sUserParamOptions[4]
+var 00712240 const char* sStageSoundKindNames[37]
+var 007122D4 const char* sStageBgmNames[37]
+var 00712390 const char* sDungeonBgmNames[13]
+var 007121C0 const char* sLocationBgmFieldLight
+var 007121C4 const char* sLocationBgmFieldLightIntro
+var 007121C8 const char* sLocationBgmFieldLightFirst
+var 007121CC const char* sLocationBgmFieldLightMaster
+var 00712368 u8 sEnvSoundStates[37]
+local 0052FCA4 last=6,1.0.F0 current=16,0.1.r4 actor=a,0.0.r1
+local 00530780 hasView=3,1.0.r0 index=a,1.0.r3 stereoIndex=20,0.5.r1 view=b,0.2.r3 stereoParam=1e,1.0.r0 allStereoParams=20,0.4.r0
+local 00532554 slot=0,0.3.r2 positionIndex=5,0.1.r1 position=5,0.2.r0
+local 00532858 isEnemyAttack=14,0.0.r1 canRing=19,1.0.r0
+local 005330BC end=0,0.5.r9 current=0,0.4.r5 modelName=b,0.3.r1 isFound=2d,0.0.r0
+local 00533304 end=0,0.5.r9 current=0,0.4.r5 anim=a,0.1.r0 animName=f,0.0.r0 isFound=30,0.0.r0
+local 00533400 end=0,0.4.r8 current=0,0.3.r5 modelName=b,0.3.r1 isFound=2d,0.0.r0
+local 00537AD4 fairyNum=0,0.0.r2 item=0,0.1.r1 slot=5,0.0.r3
+local 00537C14 slot=3,0.0.r0 content=6,1.0.r0
+local 00537D70 result=d,1.0.r0
+local 00537DB4 result=0,0.3.r0
+local 00537E04 result=0,0.3.r0 playingId=a,1.0.r0
+local 00537E40 result=0,0.3.r0 nameBuffer=b68
+local 00537F54 bgmName=b68 hasBgm=a,0.16.r5 result=30,1.0.r0 isKept=5b,0.1.r0
+local 005382AC isLightField=f,0.5.k-88 isDarkField=f,0.6.k-84 isBlacksmith=f,0.7.k-72 isLowruleWalkway=f,0.8.k-68 awaitsTelepathy=84,1.0.r0 awaitsTelepathy2=1d6,1.0.r0 isFinal=2a1,0.0.r0 isIntro=2c3,0.0.r0 level=2d3,0.1.r5 result=27,0.0.r0
+local 00538F00 locationName=b60 buffer=b54 hasBgm=0,0.16.r0
+local 005399F8 handle=b70
+local 005702BC isHeldFlag=0,0.4.r0
+local 00587EB4 ownHandle=b88 info=b28 isPanned=0,0.5.r6 result=2b,0.2.r0 isPlaying=1e,1.0.r5 usedHandle=0,0.4.r4
+local 0053B0D0 startRotation=1e,0.4.r0 startScaleX=b,0.3.s1 startScaleY=28,0.0.G0 startScaleZ=b,0.12.s1 endAngleX=1e,0.5.s6 startAngleX=1e,0.7.s0 startAngleY=1e,0.7.s1 startAngleZ=1e,0.7.s2 endAngleY=1e,0.8.s4 endAngleZ=1e,0.8.s5 startY=4c,0.2.G0 endY=4c,0.2.G1 startZ=50,0.1.G0 endZ=50,0.1.G1 startY2=28,0.2.G0 endY2=28,0.2.G1 startZ2=2c,0.1.G0 endZ2=2c,0.1.G1 startPositionX=63,0.2.s1 startPositionY=63,0.7.s1 startPositionZ=63,0.12.s1
+local 0053B348 startX=a,0.0.s1 startY=a,0.6.s1 startZ=a,0.11.s1
+local 0053B3E8 roomOffset=c,0.1.r7 bounds=c,0.3.r12 roomData=29,0.2.r12 positionX=8,0.0.s0 positionY=17,0.1.s1 positionZ=20,0.1.s1 diffX=8,0.1.s3 diffZ=29,0.14.s1 diffX=29,0.13.s4
+local 0053B538 points=b,1.0.r1 result=10,1.0.r0 railData=8,0.1.r0
+local 0053F098 item=f,0.3.r0 item2=1e,0.4.r0
+local 0053F164 group=c,0.2.r0
+local 0053F268 result=7,1.0.r0
+local 0053F29C actorId=4,1.1.r0 group=0,0.2.r1
+local 0053F2D4 angleDiff=b10 result=45,1.0.r0
+local 0053FF38 result=0,0.4.r0
+local 00540288 bgm=18,0.2.r4 end=5,0.5.r6
+local 0054030C bgm=e,0.2.r1 end=3,0.5.r0
+local 00540370 bgm=10,0.2.r2 end=3,0.5.r0
+local 005403D4 end=6,0.5.r6
+local 00540488 bgm=18,0.2.r4 end=5,0.5.r6
+local 0054050C bgm=10,0.2.r1 end=3,0.5.r0
+local 00540568 end=6,0.2.r6
+local 005405D4 end=6,0.2.r6
+local 00540654 end=6,0.5.r6
+local 005406CC end=6,0.5.r1 result=13,0.7.r0
+local 00540784 end=9,0.2.r6 end2=1d,0.2.r6
+local 00540850 end=11,0.2.r6 bgm=11,0.3.r4 end2=2e,0.2.r6 bgm2=2e,0.3.r4
+local 00540988 end=9,0.2.r6 bgm=17,0.2.r4 end2=20,0.2.r6 bgm2=20,0.3.r4
+local 00540A78 end=6,0.5.r6
+local 005416A0 destination=b30 result=0,0.0.r6 preloadResult=38,0.2.r0 faderKind=3f,0.1.r5 changeKind=3f,0.2.r1 areaLoadId=c,0.0.r1 actor=10,0.6.r5
+local 00542D84 toPlayer=b14 aim=b24
+local 00546264 maxAmount=5,0.0.s0
+local 005471B4 end=5,0.5.r6
+local 0054722C end=5,0.5.r6
+local 00547578 isHidden=b,1.0.r0 isAppearing=26,1.0.r0
+local 00547B6C stageNum=0,0.2.F0 flag=a,1.0.r0
+local 0054875C clampedLife=c,1.0.r0
+local 00548798 entry=b48
+local 00549C1C result=3,1.2.r0
+local 0054C850 pane=0,0.1.F0 isVisible=0,0.0.r0
+local 0054CE94 mask=0,0.3.F0 isPressed=0,0.2.r0
+local 0054F518 slot=0,0.2.r1 actor=5,0.0.r1
+local 0054F764 hitX=0,0.3.s0 hitY=0,0.3.s1 hitZ=0,0.3.s2
+local 0054F774 wallStartSide=34,0.26.s6 rayStartSide=57,0.18.s6 wall=0,0.38.r4
+local 0054FA10 segment=4,0.1.r0
+local 0054FAC0 segment=4,0.1.r0 normal=a,0.0.r0
+local 0054FBB0 prev=0,0.1.r0
+local 0054FC84 next=0,0.1.r0
+local 0054FC98 positionX=c,1.0.s3 positionZ=c,1.1.s4 wallX=34,0.1.r1 wallY=34,0.1.r2 positionZ2=56,0.14.s6 targetDiffX=69,0.5.s3 targetDiffY=69,0.6.s0 targetDiffZ=34,0.0.s17 positionX2=69,0.11.s0 positionY=69,0.11.s1 segment=f,0.1.r1 wall=0,0.7.r0 wallNormal=43,0.0.r2 targetDiffZ=69,0.7.s1
+local 0054FF8C normalX=0,0.6.s3 otherNormalX=0,0.8.s4 determinant=0,0.10.s1 absDeterminant=0,0.13.s2 crossZ=12,0.4.s3 absNormalX=12,0.6.s1 ownNormalX=12,0.7.s2 otherNormalX2=26,0.0.s1 otherSizeBits=29,1.0.r0
+local 00554EB0 word=3,0.1.r4 bit=3,0.4.r5 medal=0,0.0.r12
+local 00554F70 slot=0,0.8.r0 actor=c,0.0.r4
+local 00555008 handle=b18 slot=0,0.3.r0 actor=7,0.0.r0 name=b,0.7.r0 soundName=b,0.9.r2 eventPlayer=b,0.3.r5
+local 00556764 rallyNum=0,0.3.s16
+local 00556EA0 result=a,1.0.r0
+local 005583F8 reward=4,1.0.r0 sum=a,1.0.r4 lifeBonus=16,0.2.r0 sumWithX=37,0.3.r4
+local 00558530 name=9,0.4.r0
+local 00558600 slot=0,0.2.r0 actor=5,0.0.r0
+local 0055A288 color=5,1.0.r4 green=7,0.2.s1 blue=7,0.2.s2 alpha=7,0.2.s3
+local 0055C448 slot=0,0.4.r0 painting=6,0.0.r0
+local 0055C4AC toPlayer=b20 facing=0,0.13.r0
+local 0055DA5C slot=0,0.4.r0 actor=6,0.0.r0
+local 0055DA84 slot=0,0.8.r0 painting=c,0.0.r4
+local 0055DB98 handle=b18 slot=0,0.3.r0 actor=7,0.0.r0 name=b,0.7.r0 effectName=b,0.9.r2 eventPlayer=b,0.3.r5
+local 0055EBE0 slot=0,0.6.r0 actor=7,0.0.r0
+local 0055EC48 slot=0,0.4.r0 actor=6,0.0.r0
+local 0055EC74 slot=0,0.2.r1 painting=6,0.1.r1 textureCenterY=a,0.2.s4 textureCenterZ=a,0.2.s5
+local 0055FB24 color=0,0.2.s1 fogColor=f,0.1.r0 fog=0,0.12.r0
+local 005605A0 slot=0,0.4.r0 painting=6,0.0.r0
+local 005605CC slot=0,0.2.r0 painting=5,0.0.r0
+local 00560624 slot=0,0.5.r0 actor=7,0.0.r0
+local 00560CC8 high=12,1.0.r0 low=11,1.0.r12 middle=a,0.2.r3 difference=a,0.6.F0 entry=19,0.0.r0
+local 00560DF0 low=0,0.0.r6 high=0,0.6.r5 middle=9,0.2.r4 difference=9,0.7.r0 searched=0,0.2.r9
+local 00560E74 data=b10 isFound=0,0.2.r0
+local 00560EB0 data=b10 isFound=0,0.2.r0 isTrue=b,0.0.r0
+local 00560EF8 data=b18 node=d,1.1.r1
+local 00560F64 data=b10 isFound=0,0.2.r0
+local 00560FA0 data=b10 isFound=0,0.2.r0
+local 00560FDC keyTable=b14 hash=b18 keyIndex=a,0.7.r0
+local 00561060 data=b10 isFound=0,0.2.r0 isTrue=b,0.0.r0
+local 005610A8 data=b18 node=d,1.1.r1
+local 00561114 data=b18 stringTable=b10 isFound=0,0.3.r0
+local 00561184 data=b10 isFound=0,0.2.r0
+local 005611C0 array=b10 hash=b1010
+local 0056122C data=b18 stringTable=b10 isFound=0,0.3.r0
+local 0056128C size=6,1.1.r0
+local 005612B8 size=b10 result=0,0.2.r0
+local 0056137C size=b18 result=0,0.5.r0 sizeLow=b,0.0.r0 sizeHigh=b,0.0.r2
+local 00561B30 last=1d,0.10.r5
+local 00561C34 culling=0,0.4.r0 next=15,0.6.r0 next2=28,0.4.r0 isDepthTested=3f,0.21.F0 depthTest=52,0.0.r2 redMask=52,0.2.r3
+local 00561EB4 isBlending=0,0.4.F0 last=20,0.3.r1 next=23,0.1.r1
+local 00562060 offset=0,0.2.s1 scaleBits=44,0.7.r2 scaleExponent=44,0.8.r5 scaleValue=50,1.1.r2 offsetBits=72,0.4.r0 offsetExponent=68,0.2.r2 offsetValue=6c,0.4.r0 nearValue=81,0.1.r0 rangeBits=b,0.7.r2 rangeExponent=b,0.8.r5 rangeValue=17,1.1.r2 nearBits=31,0.0.r0 nearExponent=31,0.1.r2 next=1f,0.2.r1
+local 00562280 colorWriteHeader=8,0.3.r5 colorRead=41,0.0.r2 colorWrite=44,0.4.r2 depthRead=49,0.2.r2 depthWrite=49,0.6.r4 next=44,0.2.r1
+local 00562488 isTested=0,0.3.F0 test=6,0.0.r12 redMask=6,0.2.r4
+local 00562530 next=c,0.7.r1 penumbraCommands=27,0.5.r1 biasValue=1f,1.1.r0 scaledBias=1a,0.2.s0 sumBits=27,0.9.r0 sumExponent=27,0.10.r3 sumValue=35,1.1.r14 penumbraExponent=3e,0.2.r3 penumbraValue=46,1.1.r0
+local 00563170 bottom=0,0.8.r4 right=0,0.9.r12 left=e,0.4.r2 top=17,0.0.r3 topValue=19,1.0.r0 endValue=22,1.0.r0
+local 00563220 isUnit0Enabled=a,1.0.r3 bits=e,0.0.r3 bits2=12,0.2.r3
+local 005632B0 next=0,0.2.r0 parameters=8,0.16.r0 address=91,0.0.r0 last=6e,0.4.r0 isShadow=1b,1.0.r3 magFilterBit=8,0.19.r12 lod=2d,0.13.r1 lodBiasValue=46,0.5.s0
+local 00563548 next=0,0.2.r0 lodCommands=28,0.10.r0 addressCommands=58,0.6.r0 lod=28,0.7.r2 lodBiasValue=3f,0.5.s0
+local 00563750 next=0,0.2.r0 lodCommands=28,0.10.r0 addressCommands=58,0.6.r0 lod=28,0.7.r2 lodBiasValue=3f,0.5.s0
+local 00563918 index=0,0.0.r3 offset=2,0.0.r2 stage=2,0.2.r2
+local 00563A5C halfWidthBits=0,0.6.r2 halfWidthExponent=0,0.7.r12 halfWidthValue=e,1.1.r12 inverseWidthBits=16,0.4.r2 inverseWidthExponent=16,0.5.r0 inverseWidthMantissa=1c,1.1.r4 inverseWidth=25,1.1.r0 inverseWidthValue=2b,0.0.r5 halfHeightBits=2b,0.5.r2 halfHeightExponent=2b,0.6.r4 halfHeightValue=37,1.1.r4 inverseHeightBits=3f,0.3.r2 inverseHeightExponent=3f,0.4.r0 inverseHeightMantissa=44,1.1.r6 inverseHeight=4d,1.1.r2
+local 00564398 year=b28 month=b24 day=b20 low=0,0.2.r0 high=0,0.6.r1 milliSeconds=0,0.11.r4 days=0,0.13.r5 yearValue=0,0.34.r0 weeks=0,0.36.r5 weekdayBase=0,0.40.r12 weekdayWeeks=0,0.45.r3 date=0,0.57.r3 minutes=0,0.60.r2 hours=0,0.65.r5 seconds=0,0.74.r2 secondsMinutes=0,0.79.r1
+local 00564538 low=0,0.4.r12 high=0,0.4.r14 sign=21,0.3.r2 quotientLow=21,0.1.r0 quotientHigh=21,0.1.r1
+local 00564A78 jointName=0,0.7.r6
+local 00564ABC node=0,0.6.r4 parent=d,0.1.r3 firstIndex=0,0.3.r0 leftIndex=1b,0.0.r0 rightIndex=17,0.0.r0 foundName=22,0.0.r0
+local 00566508 materialOffset=0,0.2.r4 params=0,0.3.r1 color=16,0.3.r3 target=16,0.1.r5 constantColor=16,0.2.r12 scaleU0=1d,0.8.s1 scaleV0=1d,0.8.s2 rotation0=1d,0.8.s3 translationU0=1d,0.8.s4 translationV0=1d,0.8.s5 scaleU1=1d,0.17.s1 scaleV1=1d,0.17.s2 rotation1=1d,0.17.s3 translationU1=1d,0.17.s4 translationV1=1d,0.17.s5 scaleU2=1d,0.25.s1 scaleV2=1d,0.25.s2 rotation2=1d,0.25.s3 translationU2=1d,0.25.s4 translationV2=1d,0.25.s5 materialData=34,0.1.r1 materialData2=34,0.12.r1 texture0=34,0.13.r0 format0=44,0.2.F0 isEtc1Texture0=4a,1.0.r3 texture1=50,0.0.r0 commandNum1=53,0.3.r12 isEtc1Texture1=57,1.0.r0 texture2=60,0.0.r0 commands2=63,0.3.r3 isEtc1Texture2=68,1.0.r0
+local 00566750 index=0,0.1.r5 transform=c,0.5.r6 bone=c,0.6.r4 transform2=75,0.52.r0 angleX=c,0.17.s0 angleY=c,0.18.s2 angleZ=c,0.19.s1 absX=c,0.23.s0 absY=25,0.2.s2 absZ=2b,0.1.s3 isNegativeX=23,1.0.r12 isNegativeY=29,1.0.r14 isNegativeZ=2d,1.0.r11 sampleX=43,0.15.r1 sampleZ=43,0.22.r8 sampleY=43,0.25.r12 fractionX=43,0.24.s14 fractionY=43,0.26.s2 fractionZ=43,0.28.s0 sinX=43,0.37.s10 sinY=43,0.10.s11 sinZ=43,0.38.s12 cosX=43,0.40.s9 cosY=43,0.41.s10 cosZ=43,0.42.s15 translation=b78 sinX=6f,1.0.s6 sinY=71,1.0.s1 sinZ=74,1.0.s7
+local 00566A28 work=b48 block=b40 commandPosition=0,0.6.r8 state=1b,0.3.r0 end=4a,0.4.r6 commandBlock=51,0.2.r0 commandSize=51,0.4.r1 commands=60,1.0.r2 side=65,0.0.r12 currentState=5a,0.1.r14 material=6b,0.6.r5
+local 00566D08 work=b28 block=b20 index=0,0.21.r1 part=19,0.1.r0 current=21,0.0.r1 end=21,0.2.r12 boxes=2d,1.0.r0 boxNum=34,0.3.r8 mesh=21,0.1.r3
+local 00566E28 work=b28 block=b20 count=0,0.19.r1 index=0,0.23.r0 part=1a,0.2.r1 current=25,0.1.r1 end=25,0.4.r4 current2=40,0.0.r3 nodeNum=2c,0.3.r0 size=34,0.1.r3 indexRuns=36,1.0.r2 runNum=40,0.3.r2 mesh=25,0.2.r12
+local 00566F70 wrapped=10,0.7.s16 mirrorSum=24,1.0.s0 length=10,0.2.s17 loop=37,0.5.r0 loop2=19,0.6.r0
+local 005670D8 cache=0,0.3.r4 time=22,0.3.s1
+local 00567198 result=d3,0.2.r0 isFound=e0,0.3.k-48 current=11,0.2.r5 isInside=68,1.0.r6 side=6c,0.0.F0 current2=73,0.3.r8 isInside2=99,0.1.r5 side2=d1,0.0.F0 maxX=3a,0.0.s0 maxY=3a,0.2.s2 maxZ=3a,0.4.s4 minX=3a,0.1.s1 minY=3a,0.3.s3 minZ=3a,0.5.s5 nearX=40,0.2.s8 farX=40,0.7.s7 normalX=40,0.3.s12 normalY=40,0.6.s13 normalZ=4a,0.3.s14 nearY=9,0.7.s6 farY=4a,0.4.s9 nearZ=51,0.0.s10 nearDotY=51,0.3.s16 maxX2=9e,0.0.s0 minX2=bb,0.0.s11 maxY2=9e,0.2.s3 maxZ2=9e,0.3.s1 minY2=9e,0.5.s4 minZ2=9e,0.5.s5 nearX2=a4,0.2.s8 farX2=a4,0.7.s7 normalX2=a4,0.3.s12 normalY2=a4,0.6.s13 normalZ2=ae,0.3.s14 nearY2=ae,0.0.s15 farY2=ae,0.4.s9 nearZ2=b5,0.0.s10 nearDotY2=b5,0.3.s16 cullingNode=11,0.3.r8 lastNode=73,0.5.r7 box=11,0.4.r12 box2=73,0.6.r12 nearY=4a,0.0.s15 minX2=9e,0.1.s2
+local 00567588 context=b28
+local 005675BC index=0,0.0.r7 materialIndex=6,0.3.r3 element=6,0.4.r12 stateOffset=d,0.0.r3 state=d,0.4.r3 assignment=34,0.1.r5 constantColor=34,0.2.r12 color=38,1.0.r4 flags=47,0.1.r12 stage=3a,0.0.r12
+local 00567904 setOffset=0,0.4.r5 lightOffset=18,0.2.r7 fragmentLight=0,0.7.r4 source=62,0.2.r2 source2=1d,0.6.r8 scale=1d,0.7.s0 scaleExponent=1d,0.10.r12 scaleValue=2d,1.1.r2 biasBits=35,0.0.r12 biasExponent=39,0.2.r2
+local 00567AFC viewPosition=b80 secondViewPosition=b74 recordedOffset=15,0.8.r9 sourceOffset=15,0.9.k-132 spotX=5d,0.6.s2 spotY=5d,0.13.s1 spotZ=5d,0.28.s0 spotY2=5d,0.24.s2 viewSpotX=5d,0.35.s18 viewSpotY=5d,0.36.s16 viewSpotZ=5d,0.37.s17 secondSpotX=5d,0.46.s20 secondSpotY=5d,0.47.s19 secondSpotZ=5d,0.48.s21 recordedSpot=5d,0.45.r8 spotValueX=5d,0.52.r11 secondSpotValueX=5d,0.59.r11 source=5d,0.72.r11 sourceSpotX=5d,0.75.r8 directionX=b1,0.1.s2 directionY=b1,0.6.s1 directionZ=b1,0.12.s0 directionX2=b1,0.19.s1 directionY2=b1,0.31.s4 viewZ=b1,0.24.s18 viewY=b1,0.30.s17 viewX=b1,0.32.s16 secondViewY=b1,0.46.s20 secondViewX=b1,0.47.s21 secondViewZ=b1,0.48.s22 recordedDirection=b1,0.41.r4 viewValueX=b1,0.51.r5 secondViewValueX=b1,0.58.r5 source2=b1,0.76.r4 sourceValueX=b1,0.79.r6 positionY=29,0.10.s16 positionZ=29,0.11.s20 recordedPosition=29,0.12.r4 secondPositionX=29,0.13.s17 secondPositionY=29,0.13.s18 secondPositionZ=29,0.13.s19 positionValueX=29,0.16.r5 secondPositionValueX=29,0.23.r5 source3=29,0.37.r4 sourcePositionX=29,0.39.r6
+local 005688C0 iterator=b28 meshOffset=0,0.7.r0 quotient=0,0.10.r0 culling=0,0.14.r5 lastRun=21,0.8.r0 meshRuns=21,0.2.r3 firstBuffer=21,0.9.r1 lastBuffer=21,0.10.r3
+local 00568B68 offsetX=0,0.0.s0 offsetY=0,0.2.s1 vertical=c,0.1.r1
+local 00569310 writer=b90 textSize=b38 rect=b30 paneX=24,0.16.s0 paneY=24,0.16.s1 boxOffsetX=24,0.22.s0 boxOffsetY=24,0.22.s1 textOffsetX=24,0.27.s0 textOffsetY=24,0.27.s1 height=24,0.13.s1 top=24,0.32.s1 left=24,0.33.s0 right=24,0.38.k-40 bottom=24,0.41.k-36
+local 00569578 anim=0,0.4.r0 link=15,0.3.r0 animMaterialNum=1b,0.4.r1 boundNum=23,0.0.r7 contentSlot=26,0.0.r6
+local 00569668 isRead=0,0.5.r1 result=13,0.0.r0
+local 00569710 isRead=0,0.5.r1 result=13,0.0.r0
+local 00569764 isRead=0,0.5.r1 result=13,0.0.r0
+local 005697E0 isRead=0,0.5.r1 result=13,0.0.r0
+local 005698CC fullPath=b138 filePath=0,0.1.r4 pathLength=c,0.2.r6 rootLength=c,0.4.r0 stream=13,1.0.r0 target=15,0.3.r2 root=15,0.5.r1 nextCharacter=20,0.4.r8 length=15,0.6.r3 limit=27,1.0.r8 copyLength=2b,0.2.r4 usedLength=2b,0.5.r0
+local 00569AB8 isRead=0,0.5.r1 result=13,0.0.r0
+local 0056A148 value=3,0.1.s0
+local 0056A2F0 noteTable=0,0.1.r0 reference=6,0.0.r1 note=c,0.0.r0
+local 0056A58C offset=b10 reference=9,0.1.r0
+local 0056A5C8 option=b8 key=6,1.1.r0
+local 0056A5F0 option=b8
+local 0056A61C option=b8 pan=6,1.1.r0
+local 0056A644 hasPitch=0,0.1.r12 word=0,0.4.r0 option=0,0.5.r1 optionsLeft=0,0.6.r3
+local 0056A6B8 option=b8 volume=6,1.1.r0
+local 0056AA80 itemOffset=5,0.1.r2 dataOffset=9,0.2.r2
+local 0056AED8 option=b8
+local 0056AEF8 table=3,0.2.r0
+local 0056B164 table=3,0.2.r0
+local 0056B1A0 option=b10 stringId=0,0.3.r2 soundTable=11,0.2.r0 soundOffset=17,0.1.r1 soundGroupTable=50,0.2.r0 soundGroupOffset=56,0.1.r1 bankTable=26,0.2.r0 bankOffset=2c,0.1.r1 playerTable=7a,0.2.r0 playerOffset=80,0.1.r1 waveArchiveTable=3b,0.2.r0 waveArchiveOffset=41,0.1.r1 groupTable=65,0.2.r0 groupOffset=6b,0.1.r1
+local 0056B544 tree=4,1.0.r5 nodeName=2e,0.3.r8 nodeFlags=d,0.5.r1 rootIndex=9,0.1.r0 node=d,0.2.r4 bit=16,0.0.r2 leftIndex=20,0.0.r1 leftNode=21,0.1.r4 rightIndex=1e,1.0.r1 rightNode=21,0.1.r4 leftIndex2=20,0.0.r1 leftNode2=21,0.1.r4 leaf=26,0.0.r4 stringIndex=28,0.0.r1 difference=32,0.2.r0 itemId=36,1.0.r0
+local 0056B62C string=1,1.0.r0
+local 0056B884 option=b8
+local 0056B8A8 option=b8
+local 0056B8D4 type=0,0.2.r0
+local 0056B904 option=b8 userParam=6,1.0.r0
+local 0056B928 option=b8
+local 0056B970 option=b10
+local 0056B998 option=b8
+local 0056B9D0 option=b8 priority=6,1.1.r0
+local 0056BAF8 labelLength=0,0.5.r9 entry=c,1.0.r5 difference=11,0.3.r0 index=0,0.7.r4
+local 0056BD50 isLoaded=34,0.7.r0
+local 0056BE60 reader=b20 file=0,0.10.r1 result=24,0.2.r0
+local 0056BF30 note=b38 reader=b20 file=0,0.11.r6 result=10,1.0.r0
+local 0056C018 group=b50 waveSoundInfo=b44 note=b40 reader=b28 file=2a,0.10.r8 result=0,0.9.r0 soundId=16,0.1.r4 waveSoundId=26,0.1.r6 waveArchiveId=44,0.0.r10
+local 0056C1B4 info=b20 reader=b30 file=0,0.10.r6 result=e,0.7.r0 index=2f,0.2.r1
+local 0056C2B8 info=b48 reader=b2c file=28,0.8.r1 result=12,0.13.r0 bankId=24,0.1.r1
+local 0056C424 info=b28 address=31,0.4.r5
+local 0056D550 voiceNum=0,0.6.r5 channelNum=a,0.0.r1 node=0,0.4.r0

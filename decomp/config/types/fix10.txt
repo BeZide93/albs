@@ -1,0 +1,67 @@
+struct SceneMgr 1144
+file SceneMgr Scene/SceneMgr
+field SceneMgr 0 u32 mDisposer[4]
+field SceneMgr 10EC sead::AssertEventSlot mAssertSlot
+struct StageMgr 200
+file StageMgr Scene/StageMgr
+field StageMgr 0 u32 mDisposer[4]
+field ShadowLinkMgr 504 u32 mDisposer[4]
+size AnimLayout 74
+field TagActivateChecker 338 u8 mTargetBuffer[1536]
+field TagHolocaustChecker 338 u8 mNodeBuffer[1152]
+class 006F7AB8 SceneAssertDelegate
+file C_006F7AB8 Scene/SceneAssertDelegate
+note SceneAssertDelegate What a failed assertion calls: a function of SceneMgr, which does nothing.
+field SceneAssertDelegate 4 SceneMgr* mOwner
+field SceneAssertDelegate 8 s32 mFunction[2]
+field sead::AssertEventSlot 18 sead::AssertEventSlot* mSelf
+field sead::AssertEventSlot 20 SceneAssertDelegate* mDelegate
+field sead::AssertEventSlot 24 SceneAssertDelegate mDefaultDelegate
+field sead::TaskDelegateSlot 18 sead::TaskDelegateSlot* mSelf
+func 0014A830 void SceneMgr::onAssert()
+field SceneMgr 1134 void* mProfanityFilterWork
+same S_00270E38_3D7C AreaSceneEnv
+file C_006DE878 Scene/AreaSceneEnv
+func 00300BE4 AreaSceneEnv::AreaSceneEnv()
+field SceneEnvMgr 7CC4 s16 mOrderBuffer[10]
+size TouchArea 20
+func 003B5E14 void ShadowLinkItemButton::create(AnimLayout* parent, const sead::SafeString& name, bool isShoulderButton, u8 priority)
+struct EventSoundCommands 110
+file EventSoundCommands Sound/EventSoundCommands
+note EventSoundCommands Calls one of its 17 functions that play or stop a sound by its number in a list.
+field EventSoundCommands 0 SoundCommandDelegate mCommands[17]
+func 00107D38 EventSoundCommands::EventSoundCommands()
+func 00321794 void EventSoundCommands::run(s32 kind, s32 param)
+field SoundMgr 54 EventSoundCommands* mEventSoundCommands
+func 003217B0 void EventSoundCommands::playSE(s32 index)
+func 00321738 void EventSoundCommands::stopSE(s32 index)
+func 0032181C void EventSoundCommands::playBgm(s32 index)
+func 00321800 void EventSoundCommands::stopBgm(s32 fadeFrames)
+func 0032140C void EventSoundCommands::prepareBgm(s32 index)
+func 00321610 void EventSoundCommands::setTalkStartSound(s32 isPlayed)
+func 0032153C void EventSoundCommands::setTalkEndSound(s32 isPlayed)
+func 00321690 void EventSoundCommands::playBgmAfterEvent(s32 index)
+func 00321634 void EventSoundCommands::playLocationBgm(s32 fadeFrames)
+func 00321560 void EventSoundCommands::stopStageBgm(s32 param)
+func 00321570 void EventSoundCommands::addBgmFlag100(s32 index)
+func 00321650 void EventSoundCommands::keepBgmVolumeInTalk(s32 param)
+func 003213FC void EventSoundCommands::runBgmEvent(s32 event)
+func 003214AC void EventSoundCommands::interruptBgm(s32 index)
+func 003214F4 void EventSoundCommands::prepareInterruptingBgm(s32 index)
+func 00321678 void EventSoundCommands::disableSwordPutInSound(s32 param)
+func 00321660 void EventSoundCommands::enableSwordPutInSound(s32 param)
+class 006EF5D8 SceneMgrDisposer
+file C_006EF5D8 Scene/SceneMgrDisposer
+class 006F80F8 StageMgrDisposer
+file C_006F80F8 Scene/StageMgrDisposer
+func 00168434 AnimLayout::AnimLayout()
+class 006DE878 AreaSceneEnv
+same S_00321794 EventSoundCommands
+func 003B6698 void getItemIconLevels(ItemIconLevels* outLevels)
+func 0029C760 FileSelectBackground::FileSelectBackground(TaskFileSelect* task)
+field TagSoundPlayer 454 u8 mMoverNodeBuffer[96]
+field TagSoundPlayer 4CC u8 mRoomNodeBuffer[48]
+struct sead::SystemMgrTaskArg 80 sead::TaskCreateArg
+file sead::SystemMgrTaskArg System/SystemMgrTaskArg
+note sead::SystemMgrTaskArg For a task that belongs to the system: it shrinks its heaps and takes only the primary one.
+func 0049F920 sead::SystemMgrTaskArg::SystemMgrTaskArg(const sead::TaskClassId* classId)

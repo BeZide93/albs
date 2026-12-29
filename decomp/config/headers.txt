@@ -1,0 +1,14 @@
+# The headers written by hand, which the tools read. tools/sources.py makes all others from config/types.
+Actor/ActorHeap.hpp
+Actor/EventPlayer.hpp
+Camera/CameraRequest.hpp
+Math/Angle.hpp
+Math/Vector.hpp
+Raw.hpp
+System/Container.hpp
+System/Heap.hpp
+System/Random.hpp
+System/RuntimeTypeInfo.hpp
+System/SafeString.hpp
+System/StateMachine.hpp
+Types.hpp

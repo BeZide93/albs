@@ -48,6 +48,25 @@ struct RegionSpan {
 extern const RegionSpan kRegionSpans[];
 extern const u32 kRegionSpanCount;
 
+/// The decompiled functions among the recompiled ones (tools/albw/recomp/decomp_code.py): called at the game's addresses,
+/// their code at addresses of its own ([base, base + size)), where return addresses in the game's stack then point.
+struct DecompRun {
+    u32 address, count; ///< words
+};
+struct DecompPiece {
+    u32 address, size, hash; ///< one function's code, for save states: the same address and hash, the same code
+};
+struct Decomp {
+    u32 base, size;
+    const u32* words; ///< constants the code reads through pointers (texts, tables), run after run
+    const DecompRun* runs;
+    u32 run_count;
+    const DecompPiece* pieces; ///< by address
+    u32 piece_count;
+    u32 functions; ///< how many of the game's functions
+};
+extern const Decomp kDecomp;
+
 /// Changes when Module's layout changes.
 inline constexpr u32 kModuleVersion = 1;
 

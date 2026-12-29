@@ -1,0 +1,627 @@
+class C_006F4AA0 MojPushPullDelegate
+class C_006F4B18 MojWaterMoveStatueDelegate
+class C_006F4A70 MojTreasureBoxDelegate
+class S_0036161C AreaWallList
+class S_00327D4C AreaWall
+class 006E11E8 EnemyBlackShueyes
+class 006E7254 EnemyBlackShueyesBossEvent
+class C_006F4A7C EnemyBlackShueyesDelegate
+class C_006F4B60 ObjBlackShueyesBallDelegate
+class S_0032CE78 BlackShueyesBallGroup
+class S_0036DF60 BlackShueyesBallFormation
+class C_006F7B48 AreaNoCalcWallNrmDelegate
+same S_0033507C ContactInfo
+same S_0033507C_2C ColliderAttr
+same S_00335224 ContactInfo
+same S_003353A0 ContactInfo
+same S_00335DA4 ActorParam
+same S_0035D078 ActorParam
+same S_0035C9B4 ContactInfo
+same S_0035C9B4_2C ColliderAttr
+same S_004F9F40 EnemyBase
+same S_0054E460 sead::Vector3f
+same S_0054DF14_ sead::Vector3f
+same S_0054EA0C PushPullActor
+same S_00327978 AreaDisableWallIn
+same S_0032DB20 ActorParam
+same S_0032CE78_ EnemyBlackShueyes
+same S_00328984 EnemyBlackShueyes
+same S_00375430 EnemyBlackShueyes
+same S_00328A88 EnemyBlackShueyes
+same S_00328B20 EnemyBlackShueyes
+same S_00328BA4 EnemyBlackShueyes
+same S_00328E30 EnemyBlackShueyes
+same S_00328FFC EnemyBlackShueyes
+same S_003292DC EnemyBlackShueyes
+same S_003298E4 EnemyBlackShueyes
+same S_00329940 EnemyBlackShueyes
+same S_00329994 EnemyBlackShueyes
+same S_003299A4 EnemyBlackShueyes
+same S_00329BE8 EnemyBlackShueyes
+same S_00329C70 EnemyBlackShueyes
+same S_00329F74 EnemyBlackShueyes
+same S_00329FB4 EnemyBlackShueyes
+same S_0032A2C0 EnemyBlackShueyes
+same S_0032A498 EnemyBlackShueyes
+same S_0032A52C_ EnemyBlackShueyes
+same S_0032A590 EnemyBlackShueyes
+same S_0032A7E8 EnemyBlackShueyes
+same S_0032A8E8 EnemyBlackShueyes
+same S_0032AA44 EnemyBlackShueyes
+same S_0032AA6C EnemyBlackShueyes
+same S_0032ABD0 EnemyBlackShueyes
+same S_0032AC00 EnemyBlackShueyes
+same S_0032B23C_ EnemyBlackShueyes
+same S_0032B5B0 EnemyBlackShueyes
+same S_0032B6CC EnemyBlackShueyes
+same S_0032B6D8 EnemyBlackShueyes
+same S_0032B7D8 EnemyBlackShueyes
+same S_0032B90C EnemyBlackShueyes
+same S_0032B9E0 EnemyBlackShueyes
+same S_0032B9F4 EnemyBlackShueyes
+same S_0032BA20 EnemyBlackShueyes
+same S_0032BCF8 EnemyBlackShueyes
+same S_0032BE50 EnemyBlackShueyes
+same S_0032BFEC_ EnemyBlackShueyes
+same S_0032C0AC EnemyBlackShueyes
+same S_0032C108 EnemyBlackShueyes
+same S_0032C174 EnemyBlackShueyes
+same S_0032C384 EnemyBlackShueyes
+same S_0032C3DC EnemyBlackShueyes
+same S_0032C42C EnemyBlackShueyes
+same S_0032C6D0 EnemyBlackShueyes
+same S_0032C6E8 EnemyBlackShueyes
+same S_0032C7CC EnemyBlackShueyes
+same S_0036DF60_ EnemyBlackShueyes
+same S_0036F070_ EnemyBlackShueyes
+same S_0036ED40 EnemyBlackShueyes
+same S_0036E740 EnemyBlackShueyes
+same S_0036E418 EnemyBlackShueyes
+same S_0032D554 EnemyBlackShueyes
+same S_0032D634 EnemyBlackShueyes
+same S_0032D874 EnemyBlackShueyes
+same S_0032DABC EnemyBlackShueyes
+same S_0036BDF4 EnemyBlackShueyes
+same S_0032CCC4 BlackShueyesBallGroup
+same S_0032CBB8 BlackShueyesBallGroup
+same S_0032CD88 BlackShueyesBallGroup
+same S_0032C7F8 BlackShueyesBallGroup
+same S_0032C750 BlackShueyesBallGroup
+same S_0032C84C BlackShueyesBallGroup
+same S_0036F48C BlackShueyesBallFormation
+same S_0036DEC8 BlackShueyesBallFormation
+same S_00328E1C BlackShueyesBallFormation
+same S_0032BFEC BlackShueyesBallFormation
+same S_0032A52C BlackShueyesBallFormation
+same S_0036F038 BlackShueyesBallFormation
+same S_0036F070 BlackShueyesBallFormation
+same S_0036F408 BlackShueyesBallFormation
+same S_0036F42C BlackShueyesBallFormation
+same S_0036E93C BlackShueyesBallFormation
+same S_0036E9B8 BlackShueyesBallFormation
+same S_0036EA04 BlackShueyesBallFormation
+same S_0036EAB4 BlackShueyesBallFormation
+same S_0036F3F4 BlackShueyesBallFormation
+same S_0036E9E0 BlackShueyesBallFormation
+same S_0036F3DC BlackShueyesBallFormation
+same S_0036EB28 BlackShueyesBallFormation
+same S_0032A590_A94 Rail
+same S_0032BA20_A94 Rail
+same S_00329C70_A94 Rail
+same S_00328BA4_A98 Rail
+same S_003299A4_A98 Rail
+same S_0032BE50_A94 Rail
+same S_0032A590_A94_28_0 RailPoint
+same S_0032BA20_A94_28_0 RailPoint
+same S_00329C70_A94_28_0 RailPoint
+same S_00328BA4_A98_28_0 RailPoint
+same S_003299A4_A98_28_0 RailPoint
+same S_0032BE50_A94_28_0 RailPoint
+same S_00665670_ StateMachine<EnemyBlackShueyes>
+same S_0037591C ActorParam
+same S_00374FA0 ObjBlackShueyesBall
+same S_00375288 ObjBlackShueyesBall
+same S_003752F8 ObjBlackShueyesBall
+same S_004AAD4C CollisionMgr
+same S_004AAD4C_ sead::Vector3f
+enum Actor/Object/TreasureBoxState u8 { cTreasureBoxState_Hidden = 0, cTreasureBoxState_Fall = 1, cTreasureBoxState_OnActor = 2, cTreasureBoxState_Land = 3, cTreasureBoxState_Wait = 4, cTreasureBoxState_Buried = 5, cTreasureBoxState_PlacedInSand = 6, cTreasureBoxState_MiniGame = 7 }
+enum Actor/Boss/BlackShueyesFormationState u8 { cBlackShueyesFormationState_Ring = 0, cBlackShueyesFormationState_Stop = 1, cBlackShueyesFormationState_Appear = 2, cBlackShueyesFormationState_Reappear = 3, cBlackShueyesFormationState_ReturnToBoss = 4, cBlackShueyesFormationState_TriangleAttackStart = 5, cBlackShueyesFormationState_TriangleAttack = 6, cBlackShueyesFormationState_TriangleAttackReturn = 7, cBlackShueyesFormationState_TriangleAttackEnd = 8, cBlackShueyesFormationState_LineUp = 9, cBlackShueyesFormationState_Line = 10, cBlackShueyesFormationState_BackToRing = 11 }
+enum Actor/Boss/BlackShueyesBallEffect u8 { cBlackShueyesBallEffect_Wait = 0, cBlackShueyesBallEffect_Attack = 1, cBlackShueyesBallEffect_Triangle = 2, cBlackShueyesBallEffect_None = 3 }
+size MojPushPullDelegate 10
+size MojWaterMoveStatueDelegate 10
+size MojTreasureBoxDelegate 10
+size AreaWallList C
+size AreaWall 70
+size EnemyBlackShueyes CA0
+size EnemyBlackShueyesDelegate 10
+size ObjBlackShueyesBallDelegate 10
+size BlackShueyesBallGroup D8
+size BlackShueyesBallFormation 70
+file C_006E0BE4 Actor/Object/PushPullActor
+file F_00325294 Actor/Object/MojPushPullRevert
+file MojPushPull Actor/Object/MojPushPull
+file F_003253F0 Actor/Object/PushPullActorTurnBack
+file MojWaterMoveStatue Actor/Object/MojWaterMoveStatue
+file C_006E0CD8 Actor/Object/MojTreasureBoxBase
+file F_00327978 Actor/Object/AreaDisableWallInBox
+file AreaDisableWallIn Actor/Object/AreaDisableWallIn
+file AreaDropFairyTree Actor/Object/AreaDropFairyTree
+file AreaDropRupeeTree Actor/Object/AreaDropRupeeTree
+file AreaNoCalcWallNrm Actor/Object/AreaNoCalcWallNrm
+file C_006EF7CC Camera/SceneCameraParamMgrDisposer
+file F_00328738 Minigame/ShadowLinkResultCameraUpdate
+file C_006E119C Minigame/ShadowLinkResultCamera
+file C_006E11E8 Actor/Boss/EnemyBlackShueyes
+file F_00328984 Actor/Boss/EnemyBlackShueyesBalls
+file F_003292DC Actor/Boss/EnemyBlackShueyesBoxHit
+file F_0032A498 Actor/Boss/EnemyBlackShueyesBodyAttack
+file F_0032AC00 Actor/Boss/EnemyBlackShueyesRecover
+file F_0032BE20 Actor/Boss/EnemyBlackShueyesAppear
+file F_0032C6D0 Actor/Boss/EnemyBlackShueyesContact
+file F_0032C7CC Actor/Boss/BlackShueyesBallGroup
+file ObjBlackShueyesBall Actor/Boss/ObjBlackShueyesBall
+note PushPullActor.mMinFacingDot How well the player has to look at it to take hold of it, as the cosine of the angle.
+note PushPullActor.mMaxAxisAngle How far the player may stand off its four sides to take hold of it.
+note PushPullActor.mMovesFreely The velocity alone moves it in this frame, not the target position.
+note PushPullActor.mCanPushByWalking The player can push it without taking hold of it, by walking against it for mWaitFrames.
+note PushPullActor::turnBack Goes back to where the move started, because something is in the way.
+note PushPullActor::updatePushByWalking Counts down while the player walks against it; true once that took long enough for a push.
+note PushPullActor::getHoldPosition Where the player stands to hold it: one field away on the side that the player is on, looking at it.
+note PushPullActor::findAppearDirection Where it can come back: 4 at its start position, 0 to 3 on the field beside it, -1 nowhere or while the player is nearer than playerDistance.
+note PushPullActor::isMoveBlocked For a pull it checks the field behind the target, where the player goes.
+note EnemyBase::requestFall Falls at once if a reaction is running, else with the next check for reactions.
+note MojPushPull A statue that can be pushed and pulled; one that falls into a chasm comes back at its start position.
+note MojPushPull::onHit Weapons bounce off it.
+note MojPushPull::onSweepContact Sand pillars right above or below don't stop it.
+note MojPushPull::onBodyContact Slides off a slope, off a moving statue and off the floating rooms of the dungeons.
+note MojPushPull.mCurrentRoom The room that the player is in; only the statue MojPushPullLowralStatue follows it, which stays hidden until room 4.
+note MojPushPull.mTopShape The same shape once more, right above the statue.
+note MojWaterMoveStatue A statue that can be pushed and pulled and that flowing water carries along; it comes back when it is lost.
+note MojWaterMoveStatue::onHit In a water flow it takes the speed of the flow and drifts toward the middle of it.
+note MojTreasureBoxBase A treasure box. unk475, mIsTalkRequested and unk477 are its own members in the padding of InteractActor: whether it is open, whether it belongs to the treasure mini-game, and how far the event of its fall is (0 to 3).
+note MojTreasureBoxBase::findBaseActor Moves the box down until it stands on an actor, which then carries it along (ARG 1).
+note MojTreasureBoxBase::executeLand After the bump comes the sound of a solved riddle; then the box can be opened.
+note MojTreasureBoxBase::executeMiniGame Comes back while the screen is dark; the boxes that nobody chose open by themselves at the end and show what was in them.
+note MojTreasureBoxBase.mState Hidden waits for a flag, Buried and PlacedInSand for a sand pillar.
+note SandDiver::startInSand For an owner that is placed below the sand already; it isn't moved.
+note AreaWallList The walls near an area, collected once so that a WallTracer doesn't have to look for them.
+note AreaNoCalcWallNrm While the player is in it, the painting takes its walls from a list made at the start (ARG 0 = 1) and doesn't look again for the normals of the walls beside it.
+note AreaNoCalcWallNrm::addWall Only steep triangles are walls.
+note WallTraceArg.mAreaWalls If set, only these walls of the ground count and no others are looked for.
+note EnemyBlackShueyes The boss of the Ice Ruins: a big eye in a block of ice, which fire melts, with three balls that circle around it, and three more below 0x60 life.
+note EnemyBlackShueyes.mSubBalls Only there in the second phase, on the other side of the ring.
+note EnemyBlackShueyes.mBrakeStart With mBrakeStep worked out so that the spin ends at mTargetAngle after 90 frames.
+note EnemyBlackShueyes.mGoalPoint The point of mMoveRail farthest from the player, where it flees to from fire.
+note EnemyBlackShueyes.mRecoverLife Below this life it stops fleeing and makes its ice again.
+note EnemyBlackShueyes.mAttackTarget Where the main triangle attack went; the other three balls take a place beside it.
+note EnemyBlackShueyes.unkC92 Only ever cleared, as is unkC91; nothing reads them.
+note EnemyBlackShueyes::onBoxHit Fire makes the ice smaller until the eye falls out of it, ice makes it bigger again; everything else bounces off.
+note EnemyBlackShueyes::updateRecoverIce Spins faster and faster while the ice comes back in three steps; true when it stands still again.
+note EnemyBlackShueyes::findEscapePoint Looks for the nearest point in the direction away from the player and allows more directions until it finds one.
+note EnemyBlackShueyes::onPush Its own balls, fire, tornados and bombs don't push it.
+note BlackShueyesBallGroup Three balls of the boss and the triangle of light between them.
+note BlackShueyesBallGroup.mCalculatedMask Which of mPositions are from this frame.
+note BlackShueyesBallGroup::calcTrianglePoint The player's position if inside the triangle, else the nearest point on the edge toward the player.
+note BlackShueyesBallFormation How three balls are arranged around the boss: in a ring, in a row in front of it, or as a triangle around the player.
+note BlackShueyesBallFormation.mAlignsWithMain Still has to turn until it is opposite the main balls.
+note BlackShueyesBallFormation.mTurnsForTriangle Nothing reads it.
+note ObjBlackShueyesBall::create index is 0 to 2 for the main balls and 3 to 5 for the others.
+field MojPushPullDelegate 4 MojPushPull* mOwner
+field MojPushPullDelegate 8 s32 mFunction[2]
+field MojWaterMoveStatueDelegate 4 MojWaterMoveStatue* mOwner
+field MojWaterMoveStatueDelegate 8 s32 mFunction[2]
+field PushPullActor 4A8 f32 mMoveSpeed
+field PushPullActor 4B0 f32 mMinFacingDot
+field PushPullActor 4B4 s32 mMaxAxisAngle
+field PushPullActor 4CD bool mMovesFreely
+field PushPullActor 4EA bool mCanPushByWalking
+field EnemyBase 78C sead::Vector3f mFallPosition
+field MojPushPull 4F0 ActorModel* mModel
+field MojPushPull 4F4 Animator* mAnimator
+field MojPushPull 4F8 Shadow* mShadow
+field MojPushPull 4FC CollisionBody* mTopBody
+field MojPushPull 500 CollisionShape* mTopShape
+field MojPushPull 528 s32 mCurrentRoom
+field MojPushPull 52C s16 mHitCooldown
+field MojPushPull 52E bool mIsFalling
+field MojPushPull 52F bool mHasAppeared
+field MojPushPull 530 bool mIsFallSoundPending
+field MojPushPull 531 bool mIsFallSoundPlayed
+field MojPushPull 534 MojPushPullDelegate mHitDelegate
+field MojPushPull 544 MojPushPullDelegate mBodyDelegate
+field MojPushPull 554 MojPushPullDelegate mOwnSweepDelegate
+field MojWaterMoveStatue 4F0 ActorModel* mModel
+field MojWaterMoveStatue 4F4 Shadow* mShadow
+field MojWaterMoveStatue 51C s16 mHitCooldown
+field MojWaterMoveStatue 520 sead::Vector3f mFlowVelocity
+field MojWaterMoveStatue 52C Timer mTimer
+field MojWaterMoveStatue 538 MojWaterMoveStatueDelegate mHitDelegate
+field MojTreasureBoxDelegate 4 MojTreasureBoxBase* mOwner
+field MojTreasureBoxDelegate 8 s32 mFunction[2]
+field MojTreasureBoxBase 478 u8 mLandTimer
+field MojTreasureBoxBase 479 bool mHasLight
+field MojTreasureBoxBase 47A bool mIsAlwaysInRange
+field MojTreasureBoxBase 480 sead::Vector3f mBaseOffset
+field MojTreasureBoxBase 48C TreasureBoxState mState
+field MojTreasureBoxBase 490 ActorModel* mModel
+field MojTreasureBoxBase 494 Animator* mAnimator
+field MojTreasureBoxBase 498 f32 mHalfHeight
+field MojTreasureBoxBase 49C CollisionBody* mCollisionBody
+field MojTreasureBoxBase 4A0 CameraEvent* mCameraEvent
+field MojTreasureBoxBase 4A4 s32 mBaseActorId
+field MojTreasureBoxBase 4A8 MojTreasureBoxDelegate mBodyDelegate
+field MojTreasureBoxBase 4B8 MojTreasureBoxSandDiver mSandDiver
+field MojTreasureBoxBase 534 u16 mCameraEndFrames
+field MojTreasureBoxBase 538 Shadow* mShadow
+field AreaDisableWallIn 40C sead::BoundBox3f mBox
+field AreaWall 0 CollisionTriangle mTriangle
+field AreaWall 68 s32 mOwnerId
+field AreaWall 6C s32 mLayer
+field AreaWallList 0 s32 mNum
+field AreaWallList 4 s32 mNumMax
+field AreaWallList 8 AreaWall* mWalls
+field AreaNoCalcWallNrm 424 AreaWallList* mWallList
+field AreaNoCalcWallNrm 428 sead::Vector3f mCenter
+field AreaNoCalcWallNrm 434 f32 mRadius
+field PlayerMover 30 AreaWallList* mAreaWalls
+field PlayerMover 52E bool mKeepsSideNormals
+field WallTraceArg 90 AreaWallList* mAreaWalls
+field EnemyBlackShueyesDelegate 4 EnemyBlackShueyes* mOwner
+field EnemyBlackShueyesDelegate 8 s32 mFunction[2]
+field EnemyBlackShueyesBossEvent 100 s32 mDieFunction[2]
+field EnemyBlackShueyes 8BC ActorHeap mTriangleHeap
+field EnemyBlackShueyes 8C0 ActorHeap mAnimHeap
+field EnemyBlackShueyes 8C4 BlackShueyesBallGroup mMainBalls
+field EnemyBlackShueyes 99C BlackShueyesBallGroup mSubBalls
+field EnemyBlackShueyes A74 s32 mBrakeTimer
+field EnemyBlackShueyes A78 s32 mBrakeStart
+field EnemyBlackShueyes A7C s32 mBrakeStep
+field EnemyBlackShueyes A80 ActorModel* mShadowModel
+field EnemyBlackShueyes A84 Shadow* mBoxShadow
+field EnemyBlackShueyes A88 ActorModel* mBoxModel
+field EnemyBlackShueyes A8C CollisionShape* mBoxShape
+field EnemyBlackShueyes A90 HitAttr* mBoxHitAttr
+field EnemyBlackShueyes A94 Rail* mMoveRail
+field EnemyBlackShueyes A98 Rail* mEscapeRail
+field EnemyBlackShueyes A9C CameraEvent* mCameraEvent
+field EnemyBlackShueyes BA8 StateMachine<EnemyBlackShueyes> mStateMachine
+field EnemyBlackShueyes BCC EnemyBlackShueyesDelegate mPushDelegate
+field EnemyBlackShueyes BDC EnemyBlackShueyesDelegate mOwnAttackDelegate
+field EnemyBlackShueyes BEC EnemyBlackShueyesDelegate mBoxHitDelegate
+field EnemyBlackShueyes BFC EnemyBlackShueyesDelegate mBodyDelegate
+field EnemyBlackShueyes C1C xlink::HandleELink mMeltEffect
+field EnemyBlackShueyes C24 sead::Vector3f mTargetPosition
+field EnemyBlackShueyes C30 sead::Vector3f mAttackTarget
+field EnemyBlackShueyes C3C s32 mSpinSpeed
+field EnemyBlackShueyes C40 s32 mTargetAngle
+field EnemyBlackShueyes C44 f32 mBoxRadius
+field EnemyBlackShueyes C48 f32 mSpeed
+field EnemyBlackShueyes C50 f32 mBodyScale
+field EnemyBlackShueyes C54 f32 mBoxShadowScale
+field EnemyBlackShueyes C58 s32 mRailPoint
+field EnemyBlackShueyes C5C s32 mPrevRailPoint
+field EnemyBlackShueyes C60 s32 mTimer
+field EnemyBlackShueyes C64 s32 mJumpCount
+field EnemyBlackShueyes C68 s32 mRecoverLife
+field EnemyBlackShueyes C6C s32 mMoveCount
+field EnemyBlackShueyes C70 s32 mGoalPoint
+field EnemyBlackShueyes C74 s32 mShotCount
+field EnemyBlackShueyes C78 s32 mPulseLife
+field EnemyBlackShueyes C7C s32 mFastPulseLife
+field EnemyBlackShueyes C80 s32 mBounceTimer
+field EnemyBlackShueyes C84 s32 mIdleAnim
+field EnemyBlackShueyes C88 s32 mRootJoint
+field EnemyBlackShueyes C8C s32 mFireInvincibleTimer
+field EnemyBlackShueyes C90 u8 mStep
+field EnemyBlackShueyes C93 bool mTiltsWithGround
+field EnemyBlackShueyes C94 bool mHasShownRecoverEvent
+field EnemyBlackShueyes C95 bool mIsMelting
+field EnemyBlackShueyes C96 bool mIsSecondPhase
+field EnemyBlackShueyes C97 bool mIsTriangleAttackNext
+field EnemyBlackShueyes C98 bool mIsBounceBig
+field EnemyBlackShueyes C99 bool mIsTransforming
+field EnemyBlackShueyes C9A bool mIsSpinInterrupted
+field EnemyBlackShueyes C9B bool mIsDamageAnimB
+field EnemyBlackShueyes C9C bool mIsModelUpdated
+field BlackShueyesBallFormation 0 BlackShueyesFormationState mState
+field BlackShueyesBallFormation 4 sead::Vector3f mCenter
+field BlackShueyesBallFormation 10 sead::Vector3f mTarget
+field BlackShueyesBallFormation 1C sead::Vector3f mLinePositions[3]
+field BlackShueyesBallFormation 40 s32 mStartTurnSpeed
+field BlackShueyesBallFormation 44 s32 mAngle
+field BlackShueyesBallFormation 48 s32 mAngleStep
+field BlackShueyesBallFormation 4C s32 mTargetAngle
+field BlackShueyesBallFormation 50 s32 mSavedAngle
+field BlackShueyesBallFormation 54 s32 mTurnSpeed
+field BlackShueyesBallFormation 58 s32 mTargetTurnSpeed
+field BlackShueyesBallFormation 5C f32 mRadius
+field BlackShueyesBallFormation 60 f32 mTargetRadius
+field BlackShueyesBallFormation 64 s32 mTimer
+field BlackShueyesBallFormation 68 bool mTurnsToTarget
+field BlackShueyesBallFormation 6A bool mIsMain
+field BlackShueyesBallFormation 6B bool mIsActive
+field BlackShueyesBallFormation 6C bool mIsDone
+field BlackShueyesBallFormation 6D bool mIsCanceled
+field BlackShueyesBallFormation 6E bool mAlignsWithMain
+field BlackShueyesBallGroup 0 EnemyBlackShueyes* mOwner
+field BlackShueyesBallGroup 4 sead::Vector3f mPositions[3]
+field BlackShueyesBallGroup 28 s32 mBallIds[3]
+field BlackShueyesBallGroup 34 BlackShueyesBallFormation mFormation
+field BlackShueyesBallGroup A4 CollisionShape* mTriangleShape
+field BlackShueyesBallGroup A8 Collider* mTriangleCollider
+field BlackShueyesBallGroup AC ActorModel* mTriangleModel
+field BlackShueyesBallGroup C8 s32 mCalculatedMask
+field BlackShueyesBallGroup CC s32 mTriangleTimer
+field BlackShueyesBallGroup D0 s32 mShotBallNum
+field BlackShueyesBallGroup D4 bool mIsMain
+field ObjBlackShueyesBallDelegate 4 ObjBlackShueyesBall* mOwner
+field ObjBlackShueyesBallDelegate 8 s32 mFunction[2]
+field ObjBlackShueyesBall 430 ObjBlackShueyesBallDelegate mAttackDelegate
+field ObjBlackShueyesBall 440 ObjBlackShueyesBallDelegate mHitDelegate
+field ObjBlackShueyesBall 450 Collider* mCollider
+field ObjBlackShueyesBall 454 CollisionShape* mShape
+field ObjBlackShueyesBall 458 ActorModel* mModel
+field ObjBlackShueyesBall 45C Shadow* mShadow
+field ObjBlackShueyesBall 460 sead::Vector3f mShotTarget
+field ObjBlackShueyesBall 46C sead::Vector3f mShotStart
+field ObjBlackShueyesBall 478 xlink::HandleELink mWaitEffect
+field ObjBlackShueyesBall 480 xlink::HandleELink mAttackEffect
+field ObjBlackShueyesBall 488 xlink::HandleELink mTriangleEffect
+field ObjBlackShueyesBall 490 f32 mScaleRate
+field ObjBlackShueyesBall 494 s32 mShotDelay
+field ObjBlackShueyesBall 498 s32 mWarpTimer
+field ObjBlackShueyesBall 49C s32 mWarpFrames
+field ObjBlackShueyesBall 4A0 BlackShueyesBallEffect mEffectKind
+field ObjBlackShueyesBall 4A1 bool mIsShot
+field ObjBlackShueyesBall 4A2 bool mIsReturning
+field ObjBlackShueyesBall 4A3 bool mIsShrinking
+field ObjBlackShueyesBall 4A4 bool mReturnsToRing
+field ObjBlackShueyesBall 4A5 bool mIsNew
+field BlackShueyesBallFormation 69 bool mTurnsForTriangle
+slot AreaDisableWallIn 4C void onPlayerInside()
+slot EnemyBlackShueyesBossEvent 08 void onDie()
+func 003261DC PushPullActor::PushPullActor(ActorParam* param)
+func 003252B8 void PushPullActor::setMoveVelocity(s32 direction, f32 speed)
+func 003253F0 void PushPullActor::turnBack()
+func 00325428 bool PushPullActor::isMoveBlocked()
+func 00325C70 bool PushPullActor::updatePushByWalking()
+func 0054E3D8 void PushPullActor::getNextPosition(sead::Vector3f* outPosition, s32 direction, f32 distance)
+func 0054E460 f32 PushPullActor::findGroundHeight(sead::Vector3f* position, s32 mask, f32 above, f32 below)
+func 0054E67C static bool PushPullActor::isPlayerPushingOrPulling()
+func 0054E6B0 void PushPullActor::getHoldPosition(sead::Vector3f* outPosition, s32* outAngle)
+func 0054E778 s32 PushPullActor::findAppearDirection(f32 playerDistance)
+func 0054EA0C bool PushPullActor::isPlayerHeightWrong()
+func 0054EA70 bool isHigher(f32 height, f32 otherHeight, f32 tolerance)
+func 004F9F40 void EnemyBase::requestFall(sead::Vector3f* position)
+func 00335DA4 MojPushPull::MojPushPull(ActorParam* param)
+func 0033507C bool MojPushPull::onHit(ContactInfo* contact)
+func 00335224 bool MojPushPull::onSweepContact(ContactInfo* contact)
+func 003353A0 bool MojPushPull::onBodyContact(ContactInfo* contact)
+func 0035D078 MojWaterMoveStatue::MojWaterMoveStatue(ActorParam* param)
+func 0035C9B4 bool MojWaterMoveStatue::onHit(ContactInfo* contact)
+func 0032740C MojTreasureBoxBase::MojTreasureBoxBase(ActorParam* param, const char* animName)
+func 0032651C void MojTreasureBoxBase::changeState(TreasureBoxState state)
+func 003267DC void MojTreasureBoxBase::executeFall()
+func 003268D0 void MojTreasureBoxBase::executeLand()
+func 003269DC void MojTreasureBoxBase::findBaseActor()
+func 00326DAC void MojTreasureBoxBase::updateModel()
+func 00326EC8 void MojTreasureBoxBase::executeMiniGame()
+func 003272D4 bool MojTreasureBoxBase::onBodyContact(ContactInfo* contact)
+func 003C2808 void SandDiver::startInSand()
+func 005238E4 s32 MiniGameMgr::getTreasureItem(s32 index)
+func 00327978 void AreaDisableWallIn::calcBox()
+func 00361774 void PlayerMgr::disableWallIn()
+func 00327C50 void AreaNoCalcWallNrm::collectWalls()
+func 00327D4C void AreaNoCalcWallNrm::addWall(KclShape* shape, s32 a2, s32 a3)
+func 0036161C void PlayerMgr::setAreaWalls(AreaWallList* walls)
+func 003288A0 ShadowLinkResultCamera::ShadowLinkResultCamera(ShadowLinkResultEvent* event)
+func 0032DB20 EnemyBlackShueyes::EnemyBlackShueyes(ActorParam* param)
+func 00329BE8 void EnemyBlackShueyes::enterHide()
+func 0032D848 void EnemyBlackShueyes::executeHide()
+func 0032A7E8 void EnemyBlackShueyes::enterAppear()
+func 00328A88 void EnemyBlackShueyes::executeAppear()
+func 0032C42C void EnemyBlackShueyes::enterAppearCreateBox()
+func 0032BE20 void EnemyBlackShueyes::executeAppearCreateBox()
+func 0032C514 void EnemyBlackShueyes::enterAppearCreateBall()
+func 0032C0AC void EnemyBlackShueyes::executeAppearCreateBall()
+func 0032B9E0 void EnemyBlackShueyes::enterAppearWait()
+func 0036BDF4 void EnemyBlackShueyes::executeAppearWait()
+func 00329F74 void EnemyBlackShueyes::enterWait()
+func 0032DABC void EnemyBlackShueyes::executeWait()
+func 00329C70 void EnemyBlackShueyes::enterMove()
+func 0032D874 void EnemyBlackShueyes::executeMove()
+func 0032C384 void EnemyBlackShueyes::enterBodyAttackSt()
+func 0032B5B0 void EnemyBlackShueyes::executeBodyAttackSt()
+func 0032C174 void EnemyBlackShueyes::exitBodyAttackSt(s32 nextState)
+func 0032B9F4 void EnemyBlackShueyes::enterBodyAttack()
+func 0032A498 void EnemyBlackShueyes::executeBodyAttack()
+func 0036E418 void EnemyBlackShueyes::exitBodyAttack(s32 nextState)
+func 0032C1EC void EnemyBlackShueyes::enterBodyAttackEd()
+func 0032B23C void EnemyBlackShueyes::executeBodyAttackEd()
+func 0032C108 void EnemyBlackShueyes::exitBodyAttackEd(s32 nextState)
+func 0032B6D8 void EnemyBlackShueyes::enterAttackSt()
+func 00329940 void EnemyBlackShueyes::executeAttackSt()
+func 0032C7CC void EnemyBlackShueyes::exitAttackSt(s32 nextState)
+func 0032A8E8 void EnemyBlackShueyes::enterAttack()
+func 00328B20 void EnemyBlackShueyes::executeAttack()
+func 0032A52C void EnemyBlackShueyes::exitAttack(s32 nextState)
+func 0032B6CC void EnemyBlackShueyes::enterAttackEd()
+func 003298E4 void EnemyBlackShueyes::executeAttackEd()
+func 003299A4 void EnemyBlackShueyes::enterFall()
+func 0032D6FC void EnemyBlackShueyes::executeFall()
+func 00329994 void EnemyBlackShueyes::exitFall(s32 nextState)
+func 0032A918 void EnemyBlackShueyes::enterEscape()
+func 00328BA4 void EnemyBlackShueyes::executeEscape()
+func 0032BA20 void EnemyBlackShueyes::enterFireEscape()
+func 0032A590 void EnemyBlackShueyes::executeFireEscape()
+func 0032BE50 void EnemyBlackShueyes::enterRecoverMove()
+func 0032AC00 void EnemyBlackShueyes::executeRecoverMove()
+func 0032BCF8 void EnemyBlackShueyes::enterRecoverIce()
+func 0032AA44 void EnemyBlackShueyes::executeRecoverIce()
+func 0032C408 void EnemyBlackShueyes::enterRecoverCreate()
+func 0032B90C void EnemyBlackShueyes::executeRecoverCreate()
+func 0032C3DC void EnemyBlackShueyes::exitRecoverCreate(s32 nextState)
+func 0032B7D8 void EnemyBlackShueyes::enterReaction()
+func 00329FB4 void EnemyBlackShueyes::executeReaction()
+func 00328FFC void EnemyBlackShueyes::enterDie()
+func 0032D554 void EnemyBlackShueyes::executeDie()
+func 00328984 void EnemyBlackShueyes::createBalls()
+func 00328E30 void EnemyBlackShueyes::setBallEffect(bool isMain, BlackShueyesBallEffect kind)
+func 00328FC8 void EnemyBlackShueyes::setBallId(s32* id, s32 ball)
+func 00329078 void EnemyBlackShueyes::updateBoxModel()
+func 003292DC bool EnemyBlackShueyes::onBoxHit(ContactInfo* contact)
+func 0032A0A8 void EnemyBlackShueyes::updateBoxShape()
+func 0032A210 void EnemyBlackShueyes::updateBoxShadow()
+func 0032A2C0 void EnemyBlackShueyes::warpBalls(bool isMain, bool isShrinking)
+func 0032AA6C void EnemyBlackShueyes::returnBalls(bool isMain)
+func 0032ABD0 void EnemyBlackShueyes::onBallReturn(s32 ball)
+func 0032AD60 bool EnemyBlackShueyes::findEscapePoint()
+func 0032AFC8 bool EnemyBlackShueyes::updateRecoverIce()
+func 0032BD84 void EnemyBlackShueyes::updateShadowOffset()
+func 0032C6D0 void EnemyBlackShueyes::onDie()
+func 0032C6E8 bool EnemyBlackShueyes::onBodyContact(ContactInfo* contact)
+func 0032C72C void EnemyBlackShueyes::getBallPosition(sead::Vector3f* outPosition, s32 ball)
+func 0032D634 bool EnemyBlackShueyes::onAttackContact(ContactInfo* contact)
+func 0032D678 bool EnemyBlackShueyes::onPush(ContactInfo* contact)
+func 004F9458 void EnemyBase::updateAttackDirection(sead::Vector3f* velocity)
+func 0032CE78 BlackShueyesBallGroup::BlackShueyesBallGroup(EnemyBlackShueyes* owner, bool isMain)
+func 0032CBB8 void BlackShueyesBallGroup::shootBalls()
+func 0032CCC4 void BlackShueyesBallGroup::updateTriangle()
+func 0032CD88 void BlackShueyesBallGroup::destroyBalls()
+func 0032C750 void BlackShueyesBallGroup::getBallPosition(sead::Vector3f* outPosition, s32 ball)
+func 0032C7F8 void BlackShueyesBallGroup::cancelAttack()
+func 0032C84C void BlackShueyesBallGroup::startTriangleAttack()
+func 0032C920 void BlackShueyesBallGroup::calcTrianglePoint(sead::Vector3f* outPoint)
+func 0036F48C BlackShueyesBallFormation::BlackShueyesBallFormation(EnemyBlackShueyes* boss, bool isMain)
+func 0036E490 void BlackShueyesBallFormation::changeState(BlackShueyesFormationState state, EnemyBlackShueyes* boss)
+func 0036DEC8 void BlackShueyesBallFormation::calcBallPosition(sead::Vector3f* outPosition, s32 ball)
+func 0036F2A0 void BlackShueyesBallFormation::startLineUp(EnemyBlackShueyes* boss)
+func 0036E9B8 void BlackShueyesBallFormation::enterRing(EnemyBlackShueyes* boss)
+func 0036DF60 void BlackShueyesBallFormation::executeRing(EnemyBlackShueyes* boss)
+func 0036E91C void BlackShueyesBallFormation::enterStop(EnemyBlackShueyes* boss)
+func 0036F488 void BlackShueyesBallFormation::executeStop(EnemyBlackShueyes* boss)
+func 0036EA04 void BlackShueyesBallFormation::enterAppear(EnemyBlackShueyes* boss)
+func 0036E2F4 void BlackShueyesBallFormation::executeAppear(EnemyBlackShueyes* boss)
+func 0036EAB4 void BlackShueyesBallFormation::enterReappear(EnemyBlackShueyes* boss)
+func 0036E560 void BlackShueyesBallFormation::executeReappear(EnemyBlackShueyes* boss)
+func 0036F3F4 void BlackShueyesBallFormation::enterReturnToBoss(EnemyBlackShueyes* boss)
+func 0036E93C void BlackShueyesBallFormation::executeReturnToBoss(EnemyBlackShueyes* boss)
+func 0036F070 void BlackShueyesBallFormation::enterTriangleAttackStart(EnemyBlackShueyes* boss)
+func 0036E824 void BlackShueyesBallFormation::executeTriangleAttackStart(EnemyBlackShueyes* boss)
+func 0036E9E0 void BlackShueyesBallFormation::enterTriangleAttack(EnemyBlackShueyes* boss)
+func 0036E0EC void BlackShueyesBallFormation::executeTriangleAttack(EnemyBlackShueyes* boss)
+func 0036F038 void BlackShueyesBallFormation::enterTriangleAttackReturn(EnemyBlackShueyes* boss)
+func 0036E740 void BlackShueyesBallFormation::executeTriangleAttackReturn(EnemyBlackShueyes* boss)
+func 0036F408 void BlackShueyesBallFormation::enterTriangleAttackEnd(EnemyBlackShueyes* boss)
+func 0036EA58 void BlackShueyesBallFormation::executeTriangleAttackEnd(EnemyBlackShueyes* boss)
+func 00328E1C void BlackShueyesBallFormation::enterLineUp(EnemyBlackShueyes* boss)
+func 0036ED40 void BlackShueyesBallFormation::executeLineUp(EnemyBlackShueyes* boss)
+func 0036F3DC void BlackShueyesBallFormation::enterLine(EnemyBlackShueyes* boss)
+func 0036E920 void BlackShueyesBallFormation::executeLine(EnemyBlackShueyes* boss)
+func 0036F42C void BlackShueyesBallFormation::enterBackToRing(EnemyBlackShueyes* boss)
+func 0036EB28 void BlackShueyesBallFormation::executeBackToRing(EnemyBlackShueyes* boss)
+func 0037591C ObjBlackShueyesBall::ObjBlackShueyesBall(ActorParam* param)
+func 003758F4 bool ObjBlackShueyesBall::onAttackContact(ContactInfo* contact)
+func 00374EF4 bool ObjBlackShueyesBall::onHit(ContactInfo* contact)
+func 00374FA0 void ObjBlackShueyesBall::setEffect(BlackShueyesBallEffect kind)
+func 00375288 void ObjBlackShueyesBall::startWarp(bool isShrinking, s32 frames)
+func 003752C4 void ObjBlackShueyesBall::shoot(s32 delay)
+func 003752F8 void ObjBlackShueyesBall::returnToRing()
+func 00375314 void ObjBlackShueyesBall::startShot()
+func 0032BFEC void BlackShueyesBallFormation::exitTriangleAttack(BlackShueyesFormationState nextState, EnemyBlackShueyes* boss)
+func 0036EAF8 f32 BlackShueyesBallFormation::getRingRadius(EnemyBlackShueyes* boss)
+func 00375430 static void ObjBlackShueyesBall::create(s16 index, EnemyBlackShueyes* boss, bool isMain, bool isReappearing)
+func 0032C004 void EnemyBlackShueyes::flashTriangle(bool isMain, s32 frames, bool isAttack)
+func 004D08B8 void ActorModel::setScale(f32 scale)
+template 00665670 StateMachine<EnemyBlackShueyes>::change(s32 state)
+var 007381B4 EnemyParam sEnemyBlackShueyesParam
+var 0070A63C s32 sBlackShueyesTurnStep
+var 0070A640 s32 sBlackShueyesMinPointAngle
+var 0070A644 s32 sBlackShueyesRingSpeed
+var 0070A648 s32 sBlackShueyesRingSpeedFast
+var 0070A64C s32 sBlackShueyesRingAcceleration
+var 0070A65C s32 sBlackShueyesSpinSpeedMax
+var 0070A660 s32 sBlackShueyesSpinAcceleration
+var 0070A664 s32 sBlackShueyesEscapeTurnMax
+var 0070A668 s32 sBlackShueyesRecoverSpinMax
+var 0070A66C s32 sBlackShueyesRecoverSpinAcceleration
+var 00738190 sead::Vector3f sBlackShueyesAppearCameraOffset
+var 007381A8 sead::Vector3f sBlackShueyesDieCameraOffset
+var 0072ACA4 sead::Vector3f sMojTreasureBoxLightOffset
+var 0073819C sead::Vector3f sBlackShueyesRecoverCameraOffset
+var 0070A654 s32 sBlackShueyesBounceStep
+var 0070A658 s32 sBlackShueyesBounceStepBig
+var 0070F310 s32 sBlackShueyesBallTurnStep
+var 0070F314 s32 sBlackShueyesBallTurnStepShot
+local 003252B8 velocityZ=a,1.0.s0 velocityX=d,1.0.s0
+local 00325308 direction=0,0.14.r6 isPullStart=0,0.15.r0 nextZ=23,1.1.s0 nextX=27,1.1.s0
+local 00325664 ownerId=b10 body=0,0.3.r0
+local 003256E4 isUnmoved=59,1.0.r0 wasUnmoved=75,1.0.r0 enemyAngle=a9,0.14.r0 difference=b40 enemyOffset=b34 angleDiff=b28 absAngleDiff=bc,0.4.r0 pushedPosition=b1040 playerOffset=b2040 playerDirection=19,0.4.r5 playerSide=19,0.18.r0 pushDirection=2f,1.1.r0 groundHeight=c4,0.15.s0 playerPosition=19,0.6.r7
+local 00325AB0 halfHeight=0,0.10.s0 radius=0,0.17.s0
+local 00325CF4 nextPosition=b20 nextZ=e,1.1.s0 nextX=12,1.1.s0 playerDirection=21,0.6.r0 pullDirection=2c,1.1.r0
+local 00325DE0 playerY=c,0.10.G2 ownY=c,0.6.s0 eyeBall=1d,0.9.r1 eyeBallActor=2c,0.0.r0 distanceX=2f,0.5.s0 distanceZ=2f,0.6.s1 playerTarget=b50 difference=b38 moveOffset=b44 moveAngle=86,0.20.r0 offsetZ=9b,1.1.s0 offsetX=9f,1.1.s0 eyeBall2=ae,0.11.r1 eyeBallActor2=bf,0.0.r0 playerDistanceX=c2,0.5.s0 playerDistanceZ=c2,0.6.s1 codeMask=6e,0.4.r5
+local 00325428 pullCorrectionX=6a,0.0.r0 pullCorrectionY=3d,0.2.s16 pullCorrectionZ=7c,0.0.s0 correctionX=21,0.0.s0 correctionY=28,0.0.s0 correctionZ=30,0.0.s0 nextZ=4c,1.1.s0 nextX=50,1.1.s0
+local 0054E06C playerOffset=b28 playerAngle=0,0.16.r0 result=1d,1.0.r0
+local 0054E0F8 offset=b30 angle=a,0.15.r0
+local 0054E228 playerDirection=b38 offset=b2c directionToObject=b50 directionFromObject=b44 angle=31,0.7.r0 angleDiff=b1020 absAngleDiff=31,0.15.r0 action=43,1.0.r0
+local 0054E3D8 nextZ=d,1.1.s0 nextX=11,1.1.s0
+local 0054E460 start=b20 end=b14 groundHeight=5,1.0.s0
+local 0054E4C4 start=b50 end=b44 lowerStart=b1050 lowerEnd=b1044 groundHeight=1c,1.0.s0 height=2e,0.0.s1 heightDiff=4b,0.2.s1
+local 0054E6B0 playerOffset=b30 side=0,0.22.r5 holdOffset=b3c
+local 0054E778 distanceX=0,0.7.s0 distanceZ=0,0.8.s1 freeDirection=20,0.0.r6 direction=23,0.1.r1 position=b28 nextZ=2a,1.1.s0 nextX=36,0.2.s0 result=11,1.0.r0
+local 0054EA0C playerY=0,0.2.s16 ownY=0,0.8.s1
+local 00335798 hitCooldown=0,0.8.r0 isShown=2e,1.0.r8 isGrounded=53,0.2.r0 fallSpeed=70,0.4.s1 topY=79,0.10.s16 hasCollided=79,0.29.r0 correctionY=99,1.0.s0 isGroundedNow=a8,0.1.r0 hasLanded=c6,0.1.r0 groundHeight=ad,0.5.s0 correction=b40 topPosition=79,0.11.r0
+local 00335BB8 releasesPlayer=a,0.0.r1
+local 00551970 heightDiff=0,0.5.s0 holdAngle=b1c holdPosition=b38 middlePosition=b1038
+local 003353A0 normalX=18,0.0.s0 absNormalX=21,1.1.s2 normalZ=24,0.0.s1 absNormalZ=24,0.3.s3 slopeDirection=2e,1.0.r6 isHeld=34,0.1.r0 roomX=ae,0.1.s2 isRoomStill=a9,1.0.r1 heightDiff=ae,0.3.s0 roomOffset=bb,1.0.s0 direction=7e,1.0.r0 signedNormalX=63,0.1.s1 signedNormalZ=6b,0.1.s1 statueState=74,0.1.r0 statueState2=84,0.1.r1
+local 0035CD60 hitCooldown=0,0.6.r0 fallSpeed=3c,0.3.s0 correction=b18 correctionY=58,0.0.s0
+local 0035C9B4 flowVelocity=b54 flowEnd=b8c flowStart=b7c lineRate=b80 flowLine=b48 rate=4d,0.66.s0 nearestPoint=b30 offset=b24
+local 00555CFC velocityX=0,0.5.G2 velocityZ=1e,0.2.G2
+local 003264D0 isReady=0,0.2.r5 result=b,1.0.r0
+local 0032651C lightPosition=b3c lightOffset=b24
+local 003267DC fallSpeed=e,0.4.s0 offset=b20
+local 003269DC offset=b38 movedHeight=35,0.4.s16 isFirstTry=3f,0.6.r6 startX=3f,0.1.s0 startZ=3f,0.2.s1 startY=3f,0.3.s2
+local 00326B48 lightPosition=b40 lightOffset=b28
+local 00326DAC isShadowVisible=23,1.0.r1
+local 00326EC8 param=b12d8 demonPosition=b2d8 rupeeKind=57,1.0.r0 demonKind=6f,1.0.r0 isOpen=0,0.5.r0
+local 003271A4 cameraParam=b50 cameraTarget=b24
+local 00327280 isNear=6,0.2.r5 result=13,0.0.r0
+local 003272D4 isSolid=3d,0.4.r0
+local 005238E4 itemNum=2,1.1.F0 item=4,1.0.r0
+local 00327978 halfWidth=0,0.4.s1 halfDepth=0,0.6.s2
+local 00327A78 playerX=6,0.4.s1 playerZ=6,0.5.s0 playerY=6,0.8.s2
+local 00327B30 position=b18 angle=bc
+local 00327BC0 wallList=6,0.1.r0 walls=e,0.6.r0
+local 00327C50 centerY=0,0.21.s2 centerZ=0,0.22.s3 radiusX=0,0.34.s0 radiusZ=0,0.35.s1 delegate=b18
+local 00327D4C offsetX=38,0.9.s2 offsetY=38,0.13.s0 offsetZ=38,0.13.s1 normalX=63,0.0.s5 normalY=63,0.3.s3 normalZ=63,0.3.s4 distance=63,0.6.s0 normalUp=74,0.7.s0
+local 00328984 firstBall=8,1.0.r6 firstSubBall=24,1.0.r6
+local 00328BA4 jumpCount=13,0.8.r0
+local 00329078 pitchAxis=b50 pitchRotation=b98 pitchMatrix=b44 rootMatrix=b80 bounceFrames=2f,0.4.r0 bounceAngle=38,0.2.r0 bounceRate=38,0.15.s1 horizontalScale=38,0.22.s0 inverseScale=52,0.11.s0
+local 003292DC meltStep=26,0.1.s16 boxScale=31,0.7.s17 effectX=9e,0.2.r1 distanceX=9e,0.11.s0 distanceZ=9e,0.12.s1 distanceSq=9e,0.15.s0 boxRadius=9e,0.20.s2 restoredScale=da,0.5.s16
+local 003299A4 direction=b30 ownDistanceSqMin=0,0.29.s2 nearestDistanceSq=0,0.32.s1 secondDistanceSq=0,0.38.s0 nearestPoint=0,0.33.r7 secondPoint=0,0.36.r6 targetPoint=69,1.1.r8 distanceX=35,0.5.s4 distanceZ=35,0.6.s3 distanceSq=35,0.9.s3 ownDistanceX=5d,0.5.s1 ownDistanceZ=5d,0.6.s0 ownDistanceSq=5d,0.9.s0
+local 00329C70 playerAngle=0,0.16.k-56 candidateNum=0,0.19.r8 newPoint=0,0.20.r7 point=0,0.23.r4 pointOffset=b48 pointAngle=67,0.2.r0 offsetX=30,0.10.s2 offsetZ=30,0.9.s1 angleDiff=b34 absAngleDiff=7c,0.5.r0
+local 00329F74 randomFrames=0,0.4.r0
+local 0032A0A8 radius=0,0.2.s2 diameter=14,0.5.s0 boxDiameter=23,0.0.s0 query=b48
+local 0032A210 shadowPosition=b18
+local 0032A590 newPosition=b30 nextPoint=4f,1.0.r2 prevPoint=4f,1.1.r1 distanceX=12,0.11.s0 distanceZ=12,0.13.s1 speedMax=6e,1.0.s1 acceleration=6e,1.1.s3 escapeSpeedMax=72,0.0.s1 newSpeed=76,0.0.s0
+local 0032AC00 frames=37,0.1.r0
+local 0032AD60 angleDiff=b40 point=b3c nearestPoint=0,0.1.r8 angleMin=0,0.2.r7 distanceSqMin=0,0.7.s16 playerAngle=0,0.12.r9 pointX=1d,0.1.r2 pointZ=1d,0.2.r0 absAngleDiff=1d,0.13.r0 distanceX=2e,0.4.s1 distanceZ=2e,0.5.s0 distanceSq=2e,0.8.s0 targetX=50,0.2.s1 targetZ=50,0.3.s2 targetY=50,0.4.s4 targetDistanceX=50,0.5.s3 targetDistanceZ=50,0.6.s0 nextDistanceSq=69,0.7.s0 prevDistanceSq=79,0.7.s2 nextPoint=65,0.1.r2 prevPoint=73,1.0.r1
+local 0032AFC8 newSpinSpeed=1a,0.1.r1 framesLeft=2b,0.1.r0 turnStep=72,0.10.r0 shadowScale=64,0.0.s0
+local 0032B23C hasArrived=72,1.0.r1 brakeTimer=3b,0.3.r2 turnStep=7f,0.6.r8
+local 0032B5B0 newSpinSpeed=14,0.2.r3
+local 0032B7E4 cameraTarget=b48 cameraParam=b3c
+local 0032B90C frames=20,0.1.r1
+local 0032BA20 angleDiff=b50 ownOffset=b44 neighborOffset=b38 playerDistanceSqMax=0,0.8.s5 distanceSqMin=0,0.10.s4 nearestPoint=0,0.11.r5 pointX=1e,0.1.s1 pointZ=1e,0.3.s0 playerDistanceX=1e,0.4.s2 playerDistanceZ=1e,0.5.s3 playerDistanceSq=1e,0.7.s2 distanceSq=2c,0.3.s3 nextPoint=95,1.0.r6 prevPoint=43,1.1.r7 prevDistanceSq=67,0.19.G2 nextDistanceSq=67,0.19.G3 isPrevNearer=7d,1.0.r8 ownAngle=7f,0.9.r9 absAngleDiff=7f,0.16.r0 neighborPosition=67,0.6.r1 nearestPosition=67,0.9.r9
+local 0032BD84 height=0,0.4.s1 boxScale=14,0.6.s4
+local 0032C1EC angle=0,0.11.s0 targetAngle=0,0.12.s3 spinSpeed=15,0.0.s1 isInterrupted=0,0.17.F0 turnAngleMin=15,0.4.s4 frameNum=1d,0.6.s6 turnAngle=26,0.1.s0 brakeAngle=26,0.2.s2 brakeStart=36,0.6.r1
+local 0032C84C point=b20 filter=b28
+local 0032CBB8 delays=b30
+local 0032CCC4 alpha=1c,1.0.s0 framesLeft=11,0.5.s2
+local 0032CE78 topJoint=54,0.22.r5 leftJoint=54,0.29.r6 rightJoint=54,0.35.r0 ownerId=b2c
+local 0032D154 direction=b38 pulseKind=e5,0.1.r1 stateFrames=5a,0.5.r0 mainStateEntry=68,0.7.r6 subStateEntry=88,0.7.r6
+local 004F9458 direction=b20 direction2=b1020
+local 004F9F40 status=11,1.1.r0
+local 00374FA0 effectName=54,0.1.r2
+local 003754D8 pitch=9f,0.0.r6 hasArrived=54,0.5.r0 shapeY=78,0.3.s1 warpRate=2d,0.1.s18 frameNum=a6,0.7.s1 scale=bf,0.4.s1 boss=a,0.10.r7
+local 00375314 ownY=0,0.17.r0
+local 00375430 param=b2d8

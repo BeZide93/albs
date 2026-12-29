@@ -1,0 +1,40 @@
+#pragma once
+
+#include "Types.hpp"
+
+enum EnemyDeguRockAnim
+{
+    cEnemyDeguRockAnim_SwimWait = 0,
+    cEnemyDeguRockAnim_Swim = 1,
+    cEnemyDeguRockAnim_SwimEruption = 2,
+    cEnemyDeguRockAnim_OpeningSwimUp = 3,
+    cEnemyDeguRockAnim_OpeningSwimExplosionStart = 4,
+    cEnemyDeguRockAnim_OpeningSwimExplosionMiddle = 5,
+    cEnemyDeguRockAnim_OpeningSwimExplosionEnd = 6,
+    cEnemyDeguRockAnim_TransformSwimDown = 7,
+    cEnemyDeguRockAnim_TransformFly = 8,
+    cEnemyDeguRockAnim_TransformTouchdown = 9,
+    cEnemyDeguRockAnim_Wait = 10,
+    cEnemyDeguRockAnim_Walk = 11,
+    cEnemyDeguRockAnim_SwimDamage = 12,
+    cEnemyDeguRockAnim_JumpStart = 13,
+    cEnemyDeguRockAnim_JumpMiddle = 14,
+    cEnemyDeguRockAnim_JumpEnd = 15,
+    cEnemyDeguRockAnim_AttackShellStart = 16,
+    cEnemyDeguRockAnim_AttackShellMiddle = 17,
+    cEnemyDeguRockAnim_AttackShellEnd = 18,
+    cEnemyDeguRockAnim_AttackStart = 19,
+    cEnemyDeguRockAnim_AttackMiddle = 20,
+    cEnemyDeguRockAnim_AttackEnd = 21,
+    cEnemyDeguRockAnim_ExplosionStart = 22,
+    cEnemyDeguRockAnim_ExplosionLoop = 23,
+    cEnemyDeguRockAnim_ExplosionMiddle = 24,
+    cEnemyDeguRockAnim_ExplosionEnd = 25,
+    cEnemyDeguRockAnim_PiyopiyoStart = 26,
+    cEnemyDeguRockAnim_PiyopiyoMiddle = 27,
+    cEnemyDeguRockAnim_PiyopiyoEnd = 28,
+    cEnemyDeguRockAnim_Turn45L = 29,
+    cEnemyDeguRockAnim_Turn45R = 30,
+    cEnemyDeguRockAnim_EndStart = 31,
+    cEnemyDeguRockAnim_EndEnd = 32,
+};

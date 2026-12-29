@@ -1,0 +1,611 @@
+class 006EDB00 EnemyBase
+class S_002AAD94 EnemyReaction
+class S_00110D44 EnemyDamage
+class S_00125A18 HitInfo
+class S_00202014 EnemyParam
+class S_0027EA34 Timer
+class S_004FD414 EnemyPart
+class S_004FC798_ EnemyParts
+class S_004F9A2C EnemyShapeIndices
+class S_002AC790 EnemyDieKnockBack
+class S_004F7DFC EnemyExtraSphere
+class S_003248BC GuardContact
+file C_006EDB00 Actor/Enemy/EnemyBase
+note EnemyBase What all enemies share: model, shapes, hits, reactions and the way they die.
+note EnemyReaction What an enemy does after a hit, a fall or an attack that was blocked: a state machine next to the enemy's own.
+note EnemyDamage A hit that an enemy has taken, ready for its reaction.
+note HitInfo What the strongest attack of this frame has done to a body.
+note EnemyParam What a kind of enemy tells the constructor of EnemyBase.
+note Timer Counts frames up to a length; it runs while mTime is less than mDuration.
+note EnemyParts Further models, shadows and shapes of an enemy that has more than one body.
+note EnemyDieKnockBack The last knock back of an enemy that has no life left, or how it is flattened.
+note 002AB1CC Makes a knock back bigger or smaller by some sizes.
+note 002AB248 What is below: 0 a pit, 1 water, 2 lava, 3 sinking sand, 4 ground.
+note 002AD0E4 Starts the fall that fits the pit, water, lava or sand below; it moves the enemy away from the rim.
+note 002AED24 A hit during a stun ends in a comeback.
+note 002AB2D8 The masks for turning have an order of their own for the kinds of attack.
+note GuardContact The deepest thing that an attack of an enemy ran into in a frame: the player's shield, mostly.
+note 0014F5A8 The same code as Actor::moveAndCollide, for fast moves.
+note 0014FFEC Like moveAndCollide, but the contacts of the move before are kept.
+note 001503F4 The same code as moveAndCollideMore, for fast moves.
+note 004FAE78 The foul fruit, which the game calls Dalian (durian), makes the enemies around faint; without a position it is the player's.
+note 004FAF00 The purple potion hurts the enemies around; without a position it is the player's.
+note 0058ACC8 The animation came past the frame since the last update.
+note 004FC244 The effect, the sound and the blinking of a hit, for enemies that go on with what they do.
+note 0058A204 The blow goes the way the enemy looks, give or take some degrees (0 stands for 70).
+note 004F70A8 False when the enemy is dead and has only to go; children stop their update then.
+note 004F8998 Starts the reaction that a hit, a hole or a sand pillar asks for; children go to their state Reaction then.
+note 004F5BD8 Color, place, animation and shadow; the replaceable steps of a child come in between.
+note 004F5588 Pushes the enemy out of others, then out of the walls and the ground, and notes what it stands on.
+field Timer 0 u32 mTime
+field Timer 4 u32 mDuration
+field Timer 8 f32 mRate
+field EnemyPart 4 u8 mFlags
+field EnemyPart 8 f32 mAlpha
+field EnemyParts 0 EnemyPart mModels[7]
+field EnemyParts A8 u8 mModelNum
+field EnemyParts A9 u8 mShadowNum
+field EnemyParts AA u8 mAttackNum
+field EnemyReaction 24 u8 mStep
+field EnemyReaction 28 Timer mTimer
+field EnemyReaction 34 EnemyBase* mEnemy
+field EnemyReaction 38 u16 mFlags
+field EnemyReaction 3C sead::Vector3f mVelocity
+field EnemyReaction 48 sead::Vector3f mScale
+field EnemyReaction 54 s32 mFlatAngle
+field EnemyReaction 58 sead::Vector3f mFlatScale
+field EnemyReaction 64 bool mIsFlat
+field EnemyReaction 68 s32 mAngleOffset
+field EnemyReaction 6C s32 mAngleSpeed
+field EnemyReaction 70 sead::Vector3f mOffset
+field EnemyReaction 90 s32 mStartAngle
+field EnemyReaction 94 sead::Vector3f mStartPlayerPosition
+field EnemyReaction A8 EnemyDamage mNextDamage
+field EnemyReaction EC EnemyDamage mDamage
+field EnemyReaction 130 Timer mTurnTimer
+field EnemyReaction 148 Timer mKnockBackTimer
+field EnemyReaction 154 s32 mTurnAngle
+field EnemyReaction 158 u8 mTurnFrames
+field EnemyReaction 15C s32 mKnockBackAnim
+field EnemyReaction 160 u16 mTurnMask
+field EnemyReaction 164 f32 mFaintKnockBackRate
+field EnemyReaction 18C s16 mLaunchAnim
+field EnemyReaction 18E s8 mLaunchRotation
+field EnemyReaction 1B4 sead::Vector3f mFallPosition
+field EnemyReaction 1C4 u8 mFallKind
+field EnemyReaction 1E0 u16 mFallFrames
+field EnemyReaction 1E2 s16 mFallAnim
+field EnemyReaction 2A4 u16 mFreezeFrames
+field EnemyReaction 2A6 u16 mComebackFrames
+field EnemyReaction 2C0 u16 mFrame
+field EnemyDamage 0 sead::Vector3f mPosition
+field EnemyDamage C sead::Vector3f mDirection
+field EnemyDamage 18 sead::Vector3f mAttackDirection
+field EnemyDamage 24 s8 mKind
+field EnemyDamage 25 u8 mElement
+field EnemyDamage 27 u8 mDamage
+field EnemyDamage 28 u8 mSwordKind
+field EnemyDamage 29 u8 mSwordLevel
+field EnemyDamage 2C f32 mEffectHeight
+field EnemyDamage 30 s32 mAttackerId
+field EnemyDamage 34 s32 mAngle
+field EnemyDamage 38 sead::Vector3f mAttackerPosition
+field HitInfo 0 s32 mKindMask
+field HitInfo 4 s32 mAttackerId
+field HitInfo 8 sead::Vector3f mDirection
+field HitInfo 14 sead::Vector3f mPosition
+field HitInfo 21 s8 mKind
+field HitInfo 23 u8 mElement
+field HitInfo 24 sead::Vector3f mAttackDirection
+field HitInfo 30 u16 mDamage
+field HitInfo 38 s32 mSwordBits
+field EnemyParam 0 s32 mFlags
+field EnemyParam 4 s32 mModelFlags
+field EnemyParam 8 s32 mModelIndex
+field EnemyParam C s32 mResourceIndex
+field EnemyParam 44 s32 mPartFlags
+field EnemyShapeIndices 0 s8 mAttack
+field EnemyShapeIndices 1 s8 mBody
+field EnemyShapeIndices 2 s8 mCollision
+field EnemyShapeIndices 3 s8 mAttack2
+field EnemyShapeIndices 4 s8 mBody2
+field EnemyBase 420 C_006ED898* mAttack
+field EnemyBase 424 C_006F0F64* mAttackShape
+field EnemyBase 428 C_006ED898* mAttack2
+field EnemyBase 42C C_006F0F64* mAttack2Shape
+field EnemyBase 430 C_006F0F64* mBodyShape
+field EnemyBase 434 C_006F0F64* mBody2Shape
+field EnemyBase 438 S_003248BC* mGuardContact
+field EnemyBase 43C HitInfo* mHit
+field EnemyBase 41C S_00151148* mShadow
+field EnemyBase 44C sead::Vector3f mAttackOffset
+field EnemyBase 458 sead::Vector3f mAttackSize
+field EnemyBase 464 sead::Vector3f mBodyOffset
+field EnemyBase 470 sead::Vector3f mBodySize
+field EnemyBase 47C sead::Vector3f mAttack2Offset
+field EnemyBase 488 sead::Vector3f mAttack2Size
+field EnemyBase 494 sead::Vector3f mBody2Offset
+field EnemyBase 4A0 sead::Vector3f mBody2Size
+field EnemyBase 4B8 sead::Vector3f mCollisionOffset
+field EnemyBase 4C4 f32 mCollisionRadius
+field EnemyBase 4C8 f32 mCurrentCollisionRadius
+field EnemyBase 4CC f32 mPushRate
+field EnemyBase 4DC u8 mDeathKind
+field EnemyBase 4E0 C_006D3BC8* mResource
+field EnemyBase 4E4 sead::Vector3f mModelScale
+field EnemyBase 4F0 f32 mScale
+field EnemyBase 4F4 f32 mCurrentScale
+field EnemyBase 4F8 f32 mShadowScale
+field EnemyBase 4FC s32 mAngleSpeed
+field EnemyBase 500 s32 mPitch
+field EnemyBase 504 s32 mPitchSpeed
+field EnemyBase 508 s16 mLife
+field EnemyBase 50A s16 mLifeMax
+field EnemyBase 50C s16 mPrevLife
+field EnemyBase 510 EnemyReaction* mReaction
+field EnemyBase 564 sead::Vector3f mShadowOffset
+field EnemyBase 570 sead::Vector3f mModelOffset
+field EnemyBase 57C f32 mSinkOffset
+field EnemyBase 580 f32 mTargetSinkOffset
+field EnemyBase 584 s32 mBodyMask
+field EnemyBase 588 s32 mPushMask
+field EnemyBase 590 sead::Vector3f mWallNormal
+field EnemyBase 5A0 s32 mStatus
+field EnemyBase 5A4 s32 mPrevStatus
+field EnemyBase 5A8 EnemyParts mParts
+field EnemyBase 654 u8 mDefaultAnimBlend
+field EnemyBase 655 u8 mAnimBlend
+field EnemyBase 7A8 sead::Vector3f mPushVelocity
+field EnemyBase 7B4 HitInfo mNewHit
+field EnemyBase 7FC u8 mMoveKind
+field EnemyBase 410 S_00133870* mAnim
+field EnemyBase 798 f32 mEffectHeight
+field EnemyDieKnockBack 0 Timer mTimer
+field EnemyDieKnockBack C Timer mTurnTimer
+field EnemyDieKnockBack 18 sead::Vector3f mEndVelocity
+field EnemyDieKnockBack 24 s32 mTurnAngle
+field EnemyDieKnockBack 28 Timer mFlatEndTimer
+field EnemyDieKnockBack 34 bool mIsFlatEnd
+field EnemyDieKnockBack 38 Timer mFlattenTimer
+field EnemyDieKnockBack 44 sead::Vector3f mFlatOffset
+field EnemyDieKnockBack 50 s8 mCurrentAnim
+field EnemyDieKnockBack 51 s8 mAnim
+field EnemyDieKnockBack 52 s8 mLandAnim
+field EnemyDieKnockBack 53 u8 mFrames
+field EnemyDieKnockBack 54 u8 mTurnFrames
+field EnemyDieKnockBack 55 u8 mAnimBlend
+field EnemyDieKnockBack 56 bool mTurnsAway
+field EnemyDieKnockBack 58 f32 mSpeed
+field EnemyDieKnockBack 5C f32 mEndSpeed
+field EnemyDieKnockBack 60 u16 mTurnMask
+field EnemyReaction 7C Timer mBlinkTimer
+field EnemyReaction 88 f32 mSavedPushRate
+field EnemyReaction 8C s32 mSavedCollisionMask
+field EnemyReaction A0 f32 mSavedScale
+field EnemyReaction A4 bool mWasStunned
+field EnemyReaction 13C Timer mAnimTimer
+field EnemyReaction 159 u8 mKnockBackAnimBlend
+field EnemyReaction 168 Timer mLaunchEndTimer
+field EnemyReaction 174 s32 mLaunchPitch
+field EnemyReaction 178 f32 mLaunchHeight
+field EnemyReaction 180 Timer mLaunchLandTimer
+field EnemyReaction 190 f32 mHammerShockGravity
+field EnemyReaction 194 Timer mTornadoEndTimer
+field EnemyReaction 1A0 u16 mTornadoFrames
+field EnemyReaction 1A2 u16 mTornadoFrame
+field EnemyReaction 1A4 bool mIsTornadoStun
+field EnemyReaction 1A8 f32 mTornadoGravity
+field EnemyReaction 1AC s32 mFallPitch
+field EnemyReaction 1B0 f32 mFallStartHeight
+field EnemyReaction 1C0 f32 mFallGroundHeight
+field EnemyReaction 1C8 Timer mFallMoveTimer
+field EnemyReaction 1D4 Timer mFallShrinkTimer
+field EnemyReaction 1E4 f32 mFallCheckHeight
+field EnemyReaction 1E8 bool mIsFallChecked
+field EnemyReaction 1EC s32 mShakeAngle
+field EnemyReaction 1F0 f32 mShakeRate
+field EnemyReaction 1F4 EnemyDieKnockBack mDieKnockBack
+field EnemyReaction 258 sead::Vector3f mSandPillarPosition
+field EnemyReaction 264 s8 mSandPillarAnim
+field EnemyReaction 265 s8 mSandPillarEndAnim
+field EnemyReaction 266 bool mIsSandPillarEnd
+field EnemyReaction 268 Timer mStunTimer
+field EnemyReaction 274 f32 mStunSwingRate
+field EnemyReaction 278 s32 mStunSwingAngle
+field EnemyReaction 27C s32 mStunSwingSize
+field EnemyReaction 280 Timer mIceBreakTimer
+field EnemyReaction 28C Timer mIceReactTimer
+field EnemyReaction 298 Timer mIceColorTimer
+field EnemyReaction 2A8 S_00110848* mStunEffect
+field EnemyReaction 2AC s32 mStunEffectId
+field EnemyReaction 2B0 S_00110848* mFireEffect
+field EnemyReaction 2B4 s32 mFireEffectId
+field EnemyReaction 2B8 S_00110848* mDeathEffect
+field EnemyReaction 2BC s32 mDeathEffectId
+field EnemyExtraSphere 0 f32 mRadius
+field EnemyExtraSphere 4 sead::Vector3f mOffset
+field GuardContact 0 s32 mActorId
+field GuardContact 4 f32 mDepth
+field GuardContact 8 s32 mIgnoredLayers
+field EnemyPart 0 ActorModel* mModel
+field EnemyParts 54 Shadow* mShadows[7]
+field EnemyParts 70 Collider* mAttacks[7]
+field EnemyParts 8C Collider* mBodies[7]
+field EnemyParts AB u8 mBodyNum
+field EnemyBase 40C ActorModel* mModel
+field EnemyBase 414 s32 mAnimTime
+field EnemyBase 418 Animator* mMaterialAnim
+field EnemyBase 440 C_006F4C98* mHitCallback
+field EnemyBase 444 C_006F4C98* mHitFilter
+field EnemyBase 448 C_006F4C98* mPushFilter
+field EnemyBase 4AC HitAttr* mBody2HitAttr
+field EnemyBase 4B0 HitAttr* mCheckedHitAttr
+field EnemyBase 4B4 u8 mCheckedBody
+field EnemyBase 4B5 u8 mHitBody
+field EnemyBase 4D0 sead::Vector3f mUncorrectedPosition
+field EnemyBase 50E u16 mLifeBeforeFall
+field EnemyBase 514 C_006F4C98 mGuardDelegate
+field EnemyBase 524 C_006F4C98 mHitDelegate
+field EnemyBase 534 C_006F4C98 mHitFilterDelegate
+field EnemyBase 544 C_006F4C98 mPushFilterDelegate
+field EnemyBase 554 C_006F4C98 mCollisionDelegate
+field EnemyBase 656 bool mWasCollisionSmall
+field EnemyBase 657 bool mIsCollisionSmall
+field EnemyBase 658 Timer mHitEffectTimer
+field EnemyBase 664 Timer mBlinkTimer
+field EnemyBase 670 Timer mInvincibleTimer
+field EnemyBase 67C Timer mSpinInvincible
+field EnemyBase 688 Timer mCutInvincible
+field EnemyBase 694 Timer mStabInvincible
+field EnemyBase 6A0 Timer mDashInvincible
+field EnemyBase 6AC Timer mSwordBeamInvincible
+field EnemyBase 6B8 Timer mFireInvincible
+field EnemyBase 6C4 Timer mIceInvincible
+field EnemyBase 6D0 Timer mTornadoInvincible
+field EnemyBase 6DC Timer mLanternInvincible
+field EnemyBase 6E8 Timer mShockWaveInvincible
+field EnemyBase 6F4 Timer mHammerInvincible
+field EnemyBase 700 Timer mHookShotInvincible
+field EnemyBase 70C Timer mBoomerangInvincible
+field EnemyBase 718 Timer mNetInvincible
+field EnemyBase 724 Timer mSandRodInvincible
+field EnemyBase 73C Timer mStunTimer
+field EnemyBase 748 EnemyExtraSphere mExtraSpheres[2]
+field EnemyBase 768 u8 mExtraSphereMask
+field EnemyBase 76C u8 mSandPillarFrames
+field EnemyBase 770 sead::Vector3f mSandPillarPosition
+field EnemyBase 77C s8 mHasNormalColor
+field EnemyBase 77D s8 mStunAnim
+field EnemyBase 77E s8 mStunSwing
+field EnemyBase 77F bool mFloatsWhileStunned
+field EnemyBase 780 s8 mDropItem
+field EnemyBase 782 u16 mFaintFrames
+field EnemyBase 784 u16 mFaintFramesLeft
+field EnemyBase 786 s16 mCutInvincibleFrames
+field EnemyBase 788 s16 mStabInvincibleFrames
+field EnemyBase 79C s32 mHookShotId
+field EnemyBase 7A0 s32 mPullingHookShotId
+field EnemyBase 7A4 s32 mAttackerId
+field EnemyBase 800 void* mOwnUpdateCollision
+field EnemyBase 804 void* mOwnUpdateModel
+field EnemyBase 808 void* mOwnModelPosition
+field EnemyBase 80C void* mOwnBodyShape
+field EnemyBase 810 void* mOwnBody2Shape
+field EnemyBase 814 void* mOwnAttackShape
+field EnemyBase 818 void* mOwnAttack2Shape
+field EnemyBase 81C void* mOwnPlayAnim
+field EnemyBase 820 void* mAfterAnim
+field EnemyBase 824 s32 mNormalColor
+field EnemyBase 828 bool mIsColorDirty
+field EnemyBase 829 bool mKeepsCameraFocus
+field EnemyBase 82A bool mIsAnimStarted
+field EnemyBase 82C sead::Vector3f mStunPosition
+field EnemyBase 838 u16 mPotionDamage
+field EnemyBase 83C sead::Vector3f mItemPosition
+field EnemyBase 848 bool mIsBoss
+field EnemyBase 849 bool mIsCheckingExtraSpheres
+field EnemyBase 84A bool mIsInitialized
+field EnemyBase 84C f32 mLookDistanceSq
+field EnemyBase 850 u8 mLookKind
+field EnemyBase 852 bool mIgnoresSameKind
+field EnemyBase 853 bool mStaysStunned
+field EnemyBase 854 f32 mDropHeight
+field EnemyBase 858 bool mHasDeathEffect
+field EnemyBase 859 u8 mPulseKind
+field EnemyBase 85A u8 mCurrentPulseKind
+field EnemyBase 85B bool mIsPulsing
+field EnemyBase 85C Timer mPulseIntervalTimer
+field EnemyBase 868 Timer mPulseTimer
+field EnemyBase 874 s32 mPulseBaseColor
+field EnemyBase 878 s32 mPulseColor
+field EnemyBase 87C u8 mPulseRiseFrames
+field EnemyBase 87D u8 mPulseFallFrames
+field EnemyBase 87E u8 mPulsePauseFrames
+field EnemyBase 87F u8 mFastPulseRiseFrames
+field EnemyBase 880 u8 mFastPulseFallFrames
+field EnemyBase 881 u8 mFastPulsePauseFrames
+field EnemyBase 894 u8 mBreakMaterial
+field EnemyBase 895 u8 mIceReaction
+field EnemyBase 896 bool mIsBeeTarget
+field EnemyBase 897 u8 mReactionNum
+field EnemyBase 89C bool mIsDying
+field EnemyBase 8A0 s32 mLastShockWaveId
+field EnemyBase 8A4 s32 mLastTornadoId
+field EnemyBase 8A8 sead::Vector3f mMovement
+field EnemyBase 8B4 bool mIsCheckingMainSphere
+field EnemyBase 8B7 bool mIsItemUsedByPlayer
+field EnemyParam 10 EnemyShapeIndices mShapes
+field EnemyParam 18 sead::FixedSafeString<32> mResourceName
+slot EnemyBase 4C void onBound()
+slot EnemyBase 50 f32 getAttackRate(bool isFirst)
+slot EnemyBase 54 f32 getDamageRate(HitInfo* hit)
+slot EnemyBase 5C s32 selectReaction(s32 reaction, EnemyDamage* damage)
+slot EnemyBase 60 void onReactionStart(bool reaction, EnemyDamage* damage)
+slot EnemyBase 68 f32 getKnockBackRate(s32 reaction, EnemyDamage* damage, s32* frames)
+slot EnemyBase 58 f32 getKnockBackDirection(s32 reaction, EnemyDamage* damage)
+slot EnemyBase 64 void onReactionEnd(s32 reaction, EnemyDamage* damage)
+slot EnemyBase 6C void onFocusStart()
+slot EnemyBase 70 void onFocusEnd()
+slot EnemyBase 74 EnemyBase* onFocusPrepare()
+slot EnemyBase 78 bool kill(s32 dropsItem, u8 deathKind)
+func 006624F4 void EnemyReaction::change(s32 state)
+func 002B2018 bool EnemyReaction::update()
+func 002B2590 EnemyReaction::EnemyReaction(EnemyBase* enemy)
+func 00542B24 bool EnemyReaction::canReact()
+func 00542A9C bool EnemyReaction::isStunned()
+func 002AE780 void EnemyReaction::begin()
+func 002AD550 void EnemyReaction::startStun(s32 frames, s32 a2)
+func 002AB3E0 void EnemyReaction::updateStun()
+func 002ABD44 void EnemyReaction::enterNone()
+func 002AB3DC void EnemyReaction::executeNone()
+func 002AF688 void EnemyReaction::enterSandPillarLiftUp()
+func 002AEB10 void EnemyReaction::executeSandPillarLiftUp()
+func 002AF644 void EnemyReaction::exitSandPillarLiftUp(s32 next)
+func 002ADF60 void EnemyReaction::enterAttackBack()
+func 002ADF54 void EnemyReaction::exitAttackBack(s32 next)
+func 002ACBAC void EnemyReaction::enterBoyoyon()
+func 002AD758 void EnemyReaction::enterIceFreeze()
+func 002ABFDC void EnemyReaction::executeIceFreeze()
+func 002AD6C0 void EnemyReaction::exitIceFreeze(s32 next)
+func 002AF894 void EnemyReaction::enterHammerShockFreeze()
+func 002AEEB4 void EnemyReaction::executeHammerShockFreeze()
+func 002AF84C void EnemyReaction::exitHammerShockFreeze(s32 next)
+func 002AF168 void EnemyReaction::enterTornadoFreeze()
+func 002AD8FC void EnemyReaction::executeTornadoFreeze()
+func 002AEDC0 void EnemyReaction::exitTornadoFreeze(s32 next)
+func 002B1710 void EnemyReaction::enterBoomerangHookshotFreeze()
+func 002B0514 void EnemyReaction::executeBoomerangHookshotFreeze()
+func 002AF4DC void EnemyReaction::enterZeroKnockBack()
+func 002ADDA0 void EnemyReaction::executeZeroKnockBack()
+func 002AEE8C void EnemyReaction::exitZeroKnockBack(s32 next)
+func 002AF59C void EnemyReaction::enterSmallKnockBack()
+func 002ADF78 void EnemyReaction::executeSmallKnockBack()
+func 002AF570 void EnemyReaction::exitSmallKnockBack(s32 next)
+func 002AD8A0 void EnemyReaction::enterKnockBack()
+func 002AC268 void EnemyReaction::executeKnockBack()
+func 002AD730 void EnemyReaction::exitKnockBack(s32 next)
+func 002AE9F8 void EnemyReaction::enterBigKnockBack()
+func 002ACE08 void EnemyReaction::executeBigKnockBack()
+func 002AE9B8 void EnemyReaction::exitBigKnockBack(s32 next)
+func 002AEA54 void EnemyReaction::enterIceKnockBack()
+func 002AE9E0 void EnemyReaction::exitIceKnockBack(s32 next)
+func 002AC514 void EnemyReaction::enterLaunch()
+func 002AAD94 void EnemyReaction::executeLaunch()
+func 002AC420 void EnemyReaction::exitLaunch(s32 next)
+func 002AE460 void EnemyReaction::enterSinkingSand()
+func 002ACBC4 void EnemyReaction::executeSinkingSand()
+func 002AE14C void EnemyReaction::exitSinkingSand(s32 next)
+func 002AB978 void EnemyReaction::enterFall()
+func 002B20B0 void EnemyReaction::executeFall()
+func 002AB828 void EnemyReaction::exitFall(s32 next)
+func 002ACF44 void EnemyReaction::enterComeback()
+func 002AB61C void EnemyReaction::executeComeback()
+func 002ACE74 void EnemyReaction::exitComeback(s32 next)
+func 002AE1BC void EnemyReaction::enterDalianFaint()
+func 002AC924 void EnemyReaction::executeDalianFaint()
+func 002AE0B0 void EnemyReaction::exitDalianFaint(s32 next)
+func 002AE214 void EnemyReaction::enterDrinkPurple()
+func 002AC998 void EnemyReaction::executeDrinkPurple()
+func 002AE0BC void EnemyReaction::exitDrinkPurple(s32 next)
+func 002B0584 void EnemyReaction::enterSpecialDieKnockBack()
+func 002AF63C void EnemyReaction::executeSpecialDieKnockBack()
+func 002AEA9C void EnemyReaction::enterSandRodFaint()
+func 002AD088 void EnemyReaction::executeSandRodFaint()
+func 002AE9EC void EnemyReaction::exitSandRodFaint(s32 next)
+func 002AF624 void EnemyReaction::enterShadowLinkFaint()
+func 002AE550 void EnemyReaction::executeShadowLinkFaint()
+func 002AF618 void EnemyReaction::exitShadowLinkFaint(s32 next)
+func 004FB274 void EnemyReaction::enterIceBreak()
+func 002AB948 void EnemyReaction::executeIceBreak()
+func 002ACEE4 void EnemyReaction::exitIceBreak(s32 next)
+func 002AE274 void EnemyReaction::enterHammerBreak()
+func 002ACA04 void EnemyReaction::executeHammerBreak()
+func 002AE0E8 void EnemyReaction::exitHammerBreak(s32 next)
+func 002AF108 void EnemyReaction::enterHammerFlatDie()
+func 002B074C void EnemyReaction::executeHammerFlatDie()
+func 002AED7C void EnemyReaction::exitHammerFlatDie(s32 next)
+func 004F5494 void EnemyDamage::clear()
+func 004F5520 EnemyDamage::EnemyDamage()
+func 0034CAA0 HitInfo::HitInfo()
+func 0034CA24 void HitInfo::clear()
+func 0034C8F0 bool HitInfo::add(HitAttr* attr, ContactInfo* contact)
+func 0058A378 sead::Vector3f* EnemyDamage::getPosition()
+func 004FC78C void EnemyBase::setLife(s32 life)
+func 0058A404 f32 EnemyBase::getLifeRate()
+func 0058A468 s32 EnemyBase::getLifeMax()
+func 004FAFDC void EnemyBase::setEffectHeight(f32 height)
+func 0058AB74 s32 EnemyBase::getAnim()
+func 0058AA40 f32 EnemyBase::getAnimFrame()
+func 0058AC38 f32 EnemyBase::getAnimFrameMax()
+func 004FB4E0 void EnemyBase::setAnimSpeed(f32 speed)
+func 004FB0A4 void EnemyBase::setAnimFrame(f32 frame)
+func 004FC5EC void EnemyBase::setAnimBlend(u8 frames)
+func 004F87F8 void EnemyBase::setMoveKind(u8 kind)
+func 004FC570 void EnemyBase::enableAttack()
+func 004FAD90 void EnemyBase::disableAttack()
+func 004FC178 void EnemyBase::enablePush()
+func 004FB024 void EnemyBase::disablePush()
+func 002AC790 EnemyDieKnockBack::EnemyDieKnockBack()
+func 002ADE0C void EnemyReaction::end(s32 next)
+func 002ADFE4 void EnemyReaction::notifyStart(s32 reaction, s8 kind, s32 element, s32 a4)
+func 002AD658 void EnemyReaction::notifyEnd(s32 reaction, s32 next, s8 kind, u8 element, s32 clearColor)
+func 002AFEF0 void EnemyReaction::updateKnockBack(s32 shakeFrames, s32 stunFrames, s32 comesBack, f32 wallRate, s32 wasStunned)
+func 002B0D7C void EnemyReaction::startKnockBack(s32 reaction, s32 frames, s32 wasStunned, f32 speed)
+func 002B1470 bool EnemyReaction::tryFallWhileStunned()
+func 002AD0E4 bool EnemyReaction::tryFall(s32 struggles, sead::Vector3f* position, bool a3, s32 checksAround)
+func 002ABDB0 void EnemyReaction::clearStun(s32 restoresAttack)
+func 002ABDE8 bool EnemyReaction::start(s32 reaction, HitInfo* hit, sead::Vector3f* direction, u8 damage, s32 angle, s32 force)
+func 002AC2D4 void EnemyReaction::endEffects()
+func 002AFA70 void EnemyReaction::startEffect(EnemyDamage* damage, s32 a2, s32 a3)
+func 002AC858 void EnemyReaction::slowAtWall(f32 rate)
+func 002AED24 void EnemyReaction::checkStunned()
+func 002ACD14 void EnemyReaction::finishFrame(s32 checksFall, s32 comesBack)
+func 002AED70 void EnemyReaction::setFallAnim(s16 anim)
+func 002AF604 void EnemyReaction::setLaunchAnim(s16 anim, s8 rotation)
+func 002AFECC void EnemyReaction::setFreezeFrames(s32 freezeFrames, s32 comebackFrames)
+func 002B06B8 void EnemyReaction::setDieKnockBack(s8 anim, s8 landAnim, s32 turnFrames, f32 speed, f32 endSpeed, s32 frames, bool turnsAway, s32 turnMask)
+func 002B1448 void EnemyReaction::setDieTurn(s32 frames, s32 mask, bool turnsAway)
+func 002B1FBC void EnemyReaction::setKnockBackTurn(s32 frames, s32 mask)
+func 002B1FE4 void EnemyReaction::setDieAnimBlend(u8 frames)
+func 002B1FFC void EnemyReaction::setKnockBackAnimBlend(u8 frames)
+func 002AED68 void EnemyBase::setFallAnim(s16 anim)
+func 002AF5FC EnemyReaction* EnemyBase::setLaunchAnim(s16 anim, s8 rotation)
+func 002AFEC4 void EnemyBase::setFreezeFrames(s32 freezeFrames, s32 comebackFrames)
+func 004FBA18 EnemyReaction* EnemyBase::setDieKnockBack(s8 anim, s8 landAnim, s32 turnFrames, f32 speed, f32 endSpeed, s32 frames, bool turnsAway, s32 turnMask)
+func 002B1440 EnemyReaction* EnemyBase::setDieTurn(s32 frames, s32 mask, bool turnsAway)
+func 002B1FB4 void EnemyBase::setKnockBackTurn(s32 frames, s32 mask)
+func 002B1FDC EnemyReaction* EnemyBase::setDieAnimBlend(u8 frames)
+func 002B1FF4 EnemyReaction* EnemyBase::setKnockBackAnimBlend(u8 frames)
+func 002AB1CC s32 shiftKnockBack(s32 reaction, s32 steps, s32 allowsZero)
+func 002AB248 s32 getGroundKind(sead::Vector3f* position, f32* height, bool a2)
+func 002ACC68 bool isWithoutGround(sead::Vector3f* position)
+func 002AB2D8 bool isKindInMask(u16* mask, s32 kind)
+func 002ABEC8 void playDamageSound(Actor* actor, EnemyDamage* damage)
+func 002AE594 void startStabEffect(Actor* actor, EnemyDamage* damage)
+func 002AE620 void startCutEffect(Actor* actor, EnemyDamage* damage, sead::Vector3f* position)
+func 0058A43C bool EnemyBase::wasFrozen()
+func 0058A1F4 bool EnemyBase::isFrozen()
+func 00521060 bool EnemyBase::isOnGround()
+func 0058A8F0 bool EnemyBase::isAnimEnd()
+func 004FABDC bool EnemyBase::playAnim(s32 anim, s32 blend, s32 force)
+func 004FC07C bool EnemyBase::changeAnim(s32 anim, s32 blend, s32 force)
+func 004F7DFC EnemyExtraSphere::EnemyExtraSphere()
+func 0032493C GuardContact::GuardContact()
+func 003248BC bool GuardContact::set(ContactInfo* contact)
+func 003248F8 bool GuardContact::add(ContactInfo* contact)
+func 0054D758 bool GuardContact::accepts(ContactInfo* contact)
+func 0014EE44 void EnemyBase::changeHitAttr(Collider* collider, HitAttr* hitAttr)
+func 004F88A0 void EnemyBase::changeHitAttr(HitAttr* hitAttr)
+func 002AF530 void EnemyBase::startInvalidEffect(sead::Vector3f* position, s32 attackKind)
+func 004F9FC4 void EnemyBase::startInvalidEffect(HitInfo* hit)
+func 004F48F0 void EnemyBase::move()
+func 004F499C void EnemyBase::vanish(s32 dropsItem)
+func 004F4A68 bool EnemyBase::onCollide(ContactInfo* contact)
+func 004F5150 void EnemyBase::reduceLife(s32 damage)
+func 004F5174 void EnemyBase::updateVisibility(s32 isInRange)
+func 004F5390 void EnemyDamage::set(HitInfo* hit, sead::Vector3f* direction, s32 damage, f32 effectHeight, s32 angle)
+func 004F5588 void EnemyBase::updateCollision()
+func 004F5BD8 void EnemyBase::updateModel(s32* angle, s32 isForced)
+func 004F6B28 void EnemyBase::updateTimers()
+func 004F70A8 bool EnemyBase::updateDamage()
+func 004F7A60 bool EnemyBase::onGuardContact(ContactInfo* contact)
+func 004F7BB8 bool EnemyBase::filterPush(ContactInfo* contact)
+func 004F7CE4 void EnemyBase::updateOwnModel()
+func 004F7D3C void EnemyBase::updateCollisionRadius()
+func 004F7E8C bool EnemyBase::onHit(ContactInfo* contact)
+func 004F8184 f32 getJumpSpeed(s32 frames, f32 gravity, f32 startHeight, f32 endHeight)
+func 004F8254 bool EnemyBase::filterHit(ContactInfo* contact)
+func 004F8638 void EnemyBase::die(s8 dropItem)
+func 004F8660 bool EnemyBase::die(s32 vanishes, s32 dropsItem, s32 isForced)
+func 004F86FC void EnemyBase::setPlayerLook(u8 kind, f32 distance)
+func 004F871C void EnemyBase::setAttackDelegate(ContactDelegate* delegate)
+func 004F8774 void EnemyBase::createModel(s32 modelFlags, s32 modelIndex, s32 resourceIndex, s32 partFlags)
+func 004F8864 void EnemyBase::setExtraSphere(sead::Vector3f* offset, s32 index, f32 radius)
+func 004F8998 bool EnemyBase::checkReaction(s32 isReacting, u8* hasStarted)
+func 004F8DF4 bool EnemyBase::startReaction(s32 reaction)
+func 004F8EA8 bool EnemyBase::startReaction(s32 reaction, sead::Vector3f* hitPosition)
+func 004F95A0 void EnemyBase::setColor(s8 isNormal)
+func 004FA000 u8* getFlashColor(s32 isBoss)
+func 004F9728 s32 EnemyBase::startDeathEffect(s32 deathKind, s32 material)
+func 004F9880 s32 playReflectSound(s32 attackKind, Actor* actor, sead::Vector3f* position, s32 isThrown)
+func 004FA124 s32 EnemyBase::playReflectSound(s32 attackKind, s32 isThrown)
+func 004F9A2C void EnemyBase::createShapes(EnemyShapeIndices* shapes)
+func 004FAB60 bool EnemyBase::playMaterialAnim(s32 anim, s32 isForced)
+func 004FAC70 void EnemyBase::addMaterialAnim(s32 index, const sead::SafeString& name)
+func 004FACA4 void EnemyBase::addAnim(s32 index, const sead::SafeString& name)
+func 004FACD4 void EnemyBase::updateMaterialAnim(s32 a1)
+func 004FAD10 void EnemyBase::updateAnim()
+func 004FAE78 void EnemyBase::takeDalian(sead::Vector3f* position, f32 range)
+func 004FAF00 void EnemyBase::takePotion(s32 damage, sead::Vector3f* position, f32 range)
+func 004FAFA0 void EnemyBase::setPulseColor(S_004FAFA0_* color)
+func 004FAFAC void EnemyBase::setFastPulseFrames(u8 rise, u8 fall, u8 pause)
+func 004FB064 void EnemyBase::shrinkCollision()
+func 004FB070 void EnemyBase::setMaterialAnimFrame(f32 frame)
+func 004FB4C4 void EnemyBase::setMaterialAnimSpeed(f32 speed)
+func 0058AC14 f32 EnemyBase::getMaterialAnimFrameMax()
+func 0058AA1C f32 EnemyBase::getMaterialAnimFrame()
+func 0058A880 bool EnemyBase::isMaterialAnimEnd()
+func 0058ACC8 bool EnemyBase::isAnimFrame(f32 frame)
+func 004FB0D8 bool EnemyBase::stopFall(f32* speed)
+func 004FB148 void EnemyBase::setSandPillarAnims(s8 anim, s8 endAnim)
+func 004FB19C void fallIntoWater(Actor* actor)
+func 004FB2F0 void EnemyBase::pauseAttack()
+func 004FBCC0 void EnemyBase::resumeAttack()
+func 004FB30C void EnemyBase::createMaterialAnim(s32 num)
+func 004FB344 void EnemyBase::createAnim(u16 num)
+func 004FB35C void EnemyBase::bindMaterialAnim(s32 index, ActorModel* model)
+func 004FB408 void EnemyBase::startMaterialAnim()
+func 004FB468 void EnemyBase::startAnim()
+func 004FB4FC s32 EnemyBase::chooseReaction(HitInfo* hit)
+func 004FBA3C void EnemyBase::setInvincible(s32 attackKind, s32 element)
+func 004FBD44 void EnemyBase::makeItemHit(HitInfo* hit, s32 hurts, s32 isPotion)
+func 004FC244 void EnemyBase::showHit(HitInfo* hit, s32 frames, s32 a3, s32 onlyKnockBacks)
+func 004FC168 void EnemyBase::setFaintKnockBackRate(f32 rate)
+func 004FC18C void EnemyBase::setTornadoInvincible(s32 frames)
+func 004FC510 void EnemyBase::setFireInvincible(s32 frames)
+func 004FC218 void EnemyBase::setKnockBackAnim(s32 anim, s32 turnFrames, s32 turnMask)
+func 004FC5F8 EnemyParam::EnemyParam(const sead::SafeString& resourceName, s32 flags, s32 modelFlags, s32 modelIndex, s32 shapes, s32 partFlags)
+func 004FC6FC EnemyParam::EnemyParam(s32 flags, s32 modelFlags, s32 modelIndex, s32 resourceIndex, s32 shapes, s32 partFlags)
+func 004FC798 bool EnemyParts::addModel(ActorModel* model, u8* flags, f32 alpha)
+func 004FC8D8 bool EnemyParts::addShadow(Shadow* shadow)
+func 004FCF20 bool EnemyParts::addBody(Collider* body)
+func 004FCD5C void EnemyParts::showModels(bool isShown)
+func 004FCDF4 void EnemyParts::showShadows(bool isShown)
+func 004FD038 void EnemyParts::enableAttacks(u8 isEnabled)
+func 004FCEDC void EnemyParts::setTiltBackRate(f32 rate)
+func 004FD068 void EnemyParts::clearIceColor()
+func 004FD0B4 void EnemyBase::clearIceColor()
+func 004FD268 void EnemyBase::setIceColor()
+func 004FD130 void EnemyParts::clearColor(s32 isPulse)
+func 004FD348 void EnemyParts::setColor(S_004FD348* color, s32 isPulse)
+func 0058ADE0 u8* EnemyParts::getColor(s32 index)
+func 005210AC bool EnemyBase::isInOwnRoom(s32* room)
+func 00521100 bool EnemyBase::isPlayerInHeight(f32 offset)
+func 0052114C bool EnemyBase::isInHeight(f32 height, f32 offset)
+func 00542AB4 bool EnemyReaction::getStunSwing(s32* size, s32* angle)
+func 0058A168 bool EnemyBase::isBeeTarget()
+func 0058A204 bool EnemyDamage::isFromBehind(s32 degrees)
+func 0058A44C bool EnemyBase::isModelVisible()
+func 0058A474 bool EnemyBase::checkChance(s32 percent)
+func 0058A6B0 void EnemyBase::applyAttackRate(Collider* attack)
+func 0058A77C f32 EnemyBase::getEffectHeight(s32 attackKind)
+func 0058AD80 bool EnemyBase::isInView(f32 margin)
+func 0051E6D0 bool isSphereInView(C_006C63F4* view, sead::Vector3f* center, f32 radius)
+func 002ACDFC s32 Actor::getFreezeFrames()
+func 002AF83C u8* getIceColor(s32 a0)
+func 0058A9D8 bool EnemyBase::isHitBodyPlain()
+func 0058A7F4 s32* EnemyBase::getHitBodyFlags()
+func 002ACC88 void startHitLight(EnemyDamage* damage)
+func 002ACE00 s32 getFreezeFrames()
+func 004F898C f32 getGravity()
+func 004FD414 EnemyPart::EnemyPart()
+func 00581B58 f32 MapMgr::getRoomHeightDiff(s32 room, s32 otherRoom)
+func 004F766C void moveCapsule(S_004F766C* a0, sead::Vector3f* start, sead::Vector3f* end, f32 radius)
+local 004F70A8 hasChecked=9f,0.0.r6 wasDead=2c,1.0.r7 scaledDamage=cc,0.10.r0 newLife=dc,0.4.r0 isInRoom=ee,0.5.r0 isOverValley=121,0.1.r0 isReacting=14e,0.1.r0
+local 004F8998 chosenReaction=ca,0.3.r1 started=0,0.4.r5
+local 004FB4FC chosenReaction=6c,0.0.r4 swordKind=b2,0.1.r4 knockBack=d3,0.1.r0 steps=d7,0.1.r1 bodyMaterial=74,0.2.r0 center=b20
+local 004F4A68 material=12,0.6.r7 isGround=8f,0.3.r0 wasOnWall=13f,0.2.r7 isGround2=156,0.3.r0 wasOnWall2=39,0.2.r6
+local 004FC244 duration=0,0.2.r6 chosenReaction=5,0.1.r7 hurts=1c,1.0.r0 direction=b50 damageInfo=ba4 effectHeight=1f,0.3.s16
+local 004F5588 hasMoved=0,0.23.r7 isPushed=34,0.11.r0 isPushed2=4d,0.11.r0 move=b44 offset=b50
+local 002B0D7C knockBackSpeed=2b,0.10.s16 oldAnim=114,0.2.r9 oldAnimFrame=114,0.5.s17 newAnim=173,0.2.r5 animFrames=17f,0.3.r0 animFrames2=195,0.8.r0 turns=14a,0.2.r0 knockBackFrames=b2c
+local 002AFEF0 isFrozen=21,1.0.r9 isOnWall=41,0.6.r0 shake=68,0.14.s0 shake2=e2,0.14.s0 groundHeight=b3c framesLeft=12e,0.3.r0

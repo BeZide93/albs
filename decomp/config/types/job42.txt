@@ -1,0 +1,458 @@
+class C_006DE82C MosaicCapture
+class S_C_006D3B20_70 CaptureTexture
+class C_006C7C18 GameResource
+class C_006D68CC ArchiveResource
+class C_006EF66C BackgroundThreadMgrDisposer
+class S_001E1064 GameLoadArg
+class S_003AE7F4 BackgroundLoadRequest
+class S_C_006E8FB0_108 BackgroundLoadCallback
+class C_006D20A0 PullSwitchBase
+class S_MassTree_620 MassTreeUnit
+class S_00437988 FloorKindContact
+same S_C_006D3B20_74 CaptureTexture
+same S_C_006D3B20_78 CaptureTexture
+same S_C_006D3B20_7C CaptureTexture
+same S_002FE3E8 CaptureTexture
+same S_002FE3E8_ CaptureTexture
+same S_00231C00_0 CaptureTexture
+same S_00325004 ArchiveResource
+same S_001E06AC ArchiveResource
+same S_001E14F8 ArchiveResource
+same S_001E1064_20 sead::ResourceFactory
+same S_0048B814_ sead::ResourceMgr
+same S_0048BAB8 sead::ResourceMgr
+same S_00437144 GameResource
+same S_004D74E0 MassTreeUnit
+same S_004D74C4 MassTreeUnit
+same S_00548068 AreaDropBase
+same S_00547B6C MassRemovedFlags
+same S_002DFFF4 MassRemovedFlags
+same S_00437988_ ContactInfo
+same S_0010F8B8_1D8 ModelResource
+same S_0010F8B8_1DC ModelResource
+same S_0010F8B8_1E0 ModelResource
+same S_0010F8B8_1E4 ModelResource
+same S_0010F8B8_1E8 ModelResource
+same S_0010F8B8_1EC ModelResource
+same S_0010F8B8_1F0 ModelResource
+same S_0010F8B8_1F4 ModelResource
+same S_0010F8B8_1F8 ModelResource
+same S_0010F8B8_1FC ModelResource
+same S_0010F8B8_204 ModelResource
+same S_0010F8B8_208 ModelResource
+same S_0010F8B8_20C ModelResource
+same S_0010F8B8_210 ModelResource
+same S_0010F8B8_218 ModelResource
+same S_0048FAF8 sead::DirectResource
+enum Resource/BackgroundLoadState u8 { cBackgroundLoadState_Idle = 0, cBackgroundLoadState_Requested = 1, cBackgroundLoadState_Loading = 2 }
+enum Actor/Object/TagItemEventKind u8 { cTagItemEventKind_Hammer = 0, cTagItemEventKind_Fire = 1, cTagItemEventKind_Tornade = 2 }
+enum Actor/Object/TagItemEventState u8 { cTagItemEventState_Wait = 0, cTagItemEventState_Delay = 1, cTagItemEventState_Talk = 2 }
+enum Actor/Object/ObjRockState u8 { cObjRockState_Wait = 0, cObjRockState_Lifted = 1, cObjRockState_Thrown = 2, cObjRockState_Fall = 3, cObjRockState_WaterDrop = 4, cObjRockState_SinkSand = 5 }
+size GameLoadArg 3C
+file C_006DE82C Gfx/MosaicCapture
+file F_001E0F00 Resource/GameResourceMgrHeaps
+file F_001E1064 Resource/GameResourceMgrFind
+file F_001E1A88 Resource/GameResourceMgrStage
+file C_006E493C Actor/Player/GetItemModel
+file C_006E3024 Actor/Player/PlayerModelResources
+file C_006E8FB0 Resource/BackgroundLoadThread
+file C_006EF66C System/BackgroundThreadMgrDisposer
+file F_001E26CC System/BackgroundThreadMgr
+file TagEnvEffect Actor/Object/TagEnvEffect
+file F_001E2804 Actor/Object/TagEventTalkExecute
+file TagEventTalk Actor/Object/TagEventTalk
+file TagItemEvent Actor/Object/TagItemEvent
+file F_001E3270 Hud/CounterDisplayStates
+file F_001E3688 Hud/CounterDisplayItemOut
+file C_006F27F0 Minigame/Stadium
+file F_001E405C Actor/Object/DoorBaseAnims
+file MojDoorChurch Actor/Object/MojDoorChurch
+file MojDoorBossGanon Actor/Object/MojDoorBossGanon
+file ObjRock Actor/Object/ObjRock
+file F_001E4BE4 Actor/Object/MassReach
+file MassTree Actor/Object/MassTree
+file F_001E5810 Actor/ActorTable
+file C_006D20A0 Actor/Object/PullSwitchBase
+file F_001E5B38 Actor/Object/PullSwitchBaseIsReturned
+file MojSwitchWater Actor/Object/MojSwitchWater
+file F_001E5DA8 Actor/Object/PullSwitchBaseMoveBack
+note MosaicCapture Shows the captured world as a mosaic whose cells grow or shrink while it fades to black or to white.
+note CaptureTexture A picture of a capture, 16 bits a pixel.
+note WorldCapture.mTextures For each eye two: the lines as they were copied, and the picture in blocks that is drawn.
+note MosaicCapture.mStripsLeft A step of the mosaic is made in eight strips, one a frame.
+note GameResource A resource that the game's resource manager keeps by its name in one of its levels.
+note GameResource.mArchive The archive it was looked for in, -1 when it came from its own file.
+note ArchiveResource A compressed archive that was unpacked, with a file device for what is inside.
+note 001E1064 With level -1 it starts at the current level and goes on with those below.
+note GameLoadArg How GameResourceMgr is to load a resource: the usual load argument, then the folder, the level (7: the current one) and the archive.
+note GameLoadArg.mCopiesData Reads the data out of the archive instead of using it in place.
+note GameLoadArg.mIsUnlisted The resource is neither looked for among the loaded ones nor added to them.
+note 00345C54 Some animations are only loaded in certain stages; without a location it says whether this is one of them.
+note 001E14F8 Reads and unpacks piece by piece, so that it can stop while less than 30% are done.
+note ModelLoadArg A GameLoadArg with the name of the model.
+note BackgroundLoadCallback Gets the load argument when it is the thread's turn, and does the loading.
+note BackgroundLoadThread Loads one thing at a time (the archive of the next stage, the pictures of the menu) while the game goes on.
+note TagEnvEffect A place with an effect of its own; the effect has a variation for the player's small size.
+note TagEventTalk Starts a talk by itself as soon as its flag allows.
+note TagItemEvent Starts a talk a moment after the player has used an item: the hammer, something with fire, or the tornado rod.
+note Stadium The display of the rupee ball game: the balls left, the rupees won so far, and at the end how they go to the player's own.
+note Stadium.mClothesAnim Colors the picture of the player by the tunic.
+note MojDoorChurch The church's door; a closed one answers that it is locked.
+note MojDoorBossGanon.mUnlockedKey The lock that opens now, 4 for none.
+note MojDoorBossGanon The big door in Lorule Castle with four locks; each opens when its part of the castle is done.
+note ObjRock A rock or a pot that was taken out of a MassRock or MassPot: carried, thrown, broken.
+note ObjRock.mFloorBelow What it falls into: 1 a valley, 2 water, 3 something else.
+note 001E36CC Lets the counters forget what they showed last.
+note PullSwitchBase Base of the handles that the player takes hold of and pulls toward +z.
+note PullSwitchBase.mKind 1 is the water switch, which is held at its left or right end.
+note MojSwitchWater Lever with two handles that raises or lowers the water by one of three levels: the right one raises it, the left one lowers it.
+note MojSwitchWater.mWaterLevel 0 to 2.
+note MassTree All trees of one kind. In the fights against Shadow Links there are apple trees that drop their apples when they are struck.
+note MassTreeUnit.mDropAreaId The AreaDropBase around the tree that still has something to drop.
+note 004C66D8 Sets its event flag as soon as the player has come close to the tree.
+note 001E4BE4 A cut reaches no farther than the nearest thing it has hit; the kinds 2 to 4 reach everything.
+note FloorKindContact Collects the floor that getFloorKind finds.
+note 001E5B90 Kind 1 is the water switch, which is held at its left or right end.
+note BackgroundThreadMgr.mWaitingThreads The threads that wait for the next frame.
+note CourseActorWork What the actors of a course remember while the player is in it.
+note ActorMgr.mCourseWork Made anew for each course: four MassRemovedFlags (the last one for the trees) and, at 30 and 32, the water levels of the two groups of water switches.
+field CaptureTexture 0 s32 mWidth
+field CaptureTexture 4 s32 mHeight
+field CaptureTexture 8 u16* mPixels
+field WorldCapture 70 CaptureTexture* mTextures[4]
+field MosaicCapture 84 CaptureTexture* mMosaicTextures[2]
+field MosaicCapture 8C sead::Heap* mMosaicHeap
+field MosaicCapture 90 u8 mStep
+field MosaicCapture 91 s8 mStripsLeft
+field MosaicCapture 92 u8 mStepNum
+field MosaicCapture 93 bool mIsFadeIn
+field MosaicCapture 94 bool mFadesToBlack
+field GameResource 24 sead::FixedSafeString<128> mName
+field GameResource B0 u8 mLevel
+field GameResource B1 s8 mArchive
+field ArchiveResource E0 u8 mLevel
+field ArchiveResource E1 u8 mKind
+field ResourceLevel 4 sead::Heap* mSubHeap
+field ResourceLevel 8 sead::Heap* mArchiveHeap
+field GameResourceMgr 10 ResourceLevel mLevels[7]
+field GameResourceMgr 1628 ResourceLevel mGetItemLevel
+field GameResourceMgr 1950 ResourceLevel mPlayerItemLevel
+field GameResourceMgr 1C78 ResourceLevel mLinkAnimLevel
+field GameResourceMgr 1FAC sead::PtrArrayImpl* mCurrentResources
+field GameResourceMgr 1FB0 VramHeapSet* mVramHeaps
+field GameResourceMgr 1FB4 sead::CriticalSection mCriticalSection
+field GameResourceMgr 1FD4 ArchiveResource* mArchives[7]
+field GameLoadArg 0 sead::SafeString mPath
+field GameLoadArg 8 sead::Heap* mInstanceHeap
+field GameLoadArg C sead::Heap* mLoadDataHeap
+field GameLoadArg 10 s32 mInstanceAlignment
+field GameLoadArg 14 s32 mLoadDataAlignment
+field GameLoadArg 18 u8* mLoadDataBuffer
+field GameLoadArg 1C u32 mLoadDataBufferSize
+field GameLoadArg 20 sead::ResourceFactory* mFactory
+field GameLoadArg 24 sead::FileDevice* mDevice
+field GameLoadArg 28 u32 mDivSize
+field GameLoadArg 2C sead::SafeString mFolder
+field GameLoadArg 34 s8 mLevel
+field GameLoadArg 35 s8 mArchive
+field GameLoadArg 37 bool mCopiesData
+field GameLoadArg 38 bool mIsUnlisted
+field PlayerModelResources 3D8 s32 mItemLevels[11]
+field PlayerModelResources 404 ModelResource* mItemResources[11]
+field BackgroundLoadThread B0 sead::CriticalSection mCriticalSection
+field BackgroundLoadThread CC GameLoadArg mLoadArg
+field WorldCapture 8 nngx::Cmdlist mCmdlist
+field BackgroundLoadRequest 0 GameLoadArg mLoadArg
+field BackgroundLoadRequest 3C BackgroundLoadCallback* mCallback
+field BackgroundLoadThread 108 BackgroundLoadCallback* mCallback
+field PlayerModelResources 3D0 u8* mGetItemByaml
+field TagItemEvent 40C Talker mTalker
+field TagItemEvent 434 TalkEvent mTalkEvent
+field TagItemEvent 71C u16 mWaitFrames
+field TagItemEvent 71E TagItemEventKind mKind
+field TagItemEvent 71F TagItemEventState mState
+field CounterDisplay 0 LayoutAnim mItemAnim
+field Stadium 98 LayoutAnim mResultAnim
+field Stadium A4 LayoutAnim mClothesAnim
+field Stadium B0 DoButton* mDoButton
+field Stadium B4 C_006E327C* mScoreCounter
+field Stadium B8 C_006E327C* mRupeeCounter
+field Stadium BC MessageWriter* mMessageWriter
+field Stadium C0 nw::lyt::Pane* mBallNumPane
+field Stadium C4 s32 mScore
+field Stadium C8 s32 mRupeeNum
+field Stadium CC s8 mBallNum
+field MojDoorBossGanon 4BC Animator* mKeyAnimators[4]
+field MojDoorBossGanon 4CC CameraEvent* mCameraEvent
+field MojDoorBossGanon 4D0 CollisionBody* mOpenBody
+field MojDoorBossGanon 4D4 u8 mUnlockedKey
+field MojDoorBossGanon 4D8 Timer mEraseTimer
+field MojDoorBossGanon 4E4 s32 mDoorRoom
+field MojDoorBossGanon 4E8 bool mIsAllUnlocked
+field MojDoorBossGanon 4E9 bool mIsEventRequested
+field ObjRock 4F4 ActorModel* mRockModel
+field ObjRock 4F8 ObjRockState mState
+field ObjRock 4FC CollisionShape* mShape
+field ObjRock 500 Collider mCollider
+field ObjRock 564 Shadow* mShadow
+field ObjRock 568 bool mIsBroken
+field ObjRock 569 bool mIsFloorChecked
+field ObjRock 56A u8 mFloorBelow
+field ObjRock 56B bool mIsLarge
+field ObjRock 56C bool mIsOnSand
+field ObjRock 570 f32 mGroundY
+field ObjRock 574 f32 mHeightScale
+field ObjRock 578 f32 mShapeOffsetY
+field ObjRock 57C f32 mGravity
+field ObjRock 580 f32 mThrowStartY
+field ObjRock 584 f32 mFloorY
+field ObjRock 588 Timer mTimer
+field ObjRock 594 sead::Vector3f mScale
+field ObjRock 5A0 FallMotion mFallMotion
+field ObjRock 5B4 ContactDelegate mGroundDelegate
+field ObjRock 5C4 ContactDelegate mThrownDelegate
+field PullSwitchBase 478 sead::Vector3f mHandlePosition
+field PullSwitchBase 484 sead::Vector3f mPrevHandlePosition
+field PullSwitchBase 49C sead::Vector3f mEndPosition
+field PullSwitchBase 4A8 f32 mMinFacingCos
+field PullSwitchBase 4AC bool mIsFixed
+field MojSwitchWater 4B0 ActorModel* mModel
+field MojSwitchWater 4B4 Animator* mAnimator
+field MojSwitchWater 4B8 Animator* mLevelAnimator
+field MojSwitchWater 4E0 CollisionBody* mBody
+field MojSwitchWater 4E4 CollisionBody* mHandleBody
+field MojSwitchWater 4E8 CollisionShape* mBodyShape
+field MojSwitchWater 4EC s32 mWaterLevel
+field MojSwitchWater 4F0 s32 mShownWaterLevel
+field MojSwitchWater 4F5 bool mIsAtLimit
+field MojSwitchWater 4F6 bool mIsRaising
+field MojSwitchWater 4F8 Timer mLevelTimer
+field MojSwitchWater 504 s32 mRightHandleJoint
+field MojSwitchWater 508 s32 mLeftHandleJoint
+field MojSwitchWater 50C f32 mHandleRestZ
+field MojSwitchWater 510 bool mIsEventRequested
+field MojSwitchWater 514 WaitEvent* mWaitEvent
+field MassTree 61C s32 mTreeNum
+field MassTree 620 MassTreeUnit* mTrees
+field MassTree 624 f32 mShapeOffsetY
+field MassTree 628 sead::Random mRandom
+field MassTree 638 bool mAreApplesDropped
+field MassTree 639 bool mIsAppleTree
+field MassTree 63A bool mIsCrossBattle
+field MassTree 63B bool mIsDropRequested
+field MassTreeUnit 0 u8 mState
+field MassTreeUnit 4 ActorModel* mModel
+field MassTreeUnit 8 CollisionShape* mShape
+field MassTreeUnit C HitInfo* mHitInfo
+field MassTreeUnit 10 CollisionBody* mTrunkBody
+field MassTreeUnit 14 CollisionBody* mCrownBody
+field MassTreeUnit 18 CollisionBody* mCrownBody2
+field MassTreeUnit 1C ContactDelegate mHitDelegate
+field MassTreeUnit 30 s32 mDropAreaId
+field MassTreeUnit 34 s16 mCheckTimer
+field MassRemovedFlags 0 s32 mStage
+field PlayerObject 6CC f32 mSwordReach
+field FloorKindContact 0 ContactDelegate mDelegate
+field FloorKindContact 10 f32 mGroundY
+field FloorKindContact 14 f32 mHighestY
+field FloorKindContact 18 u16 mAttribute
+field FloorKindContact 1A bool mIsValley
+field FloorKindContact 1B bool mTouchesValley
+field FloorKindContact 1C bool mIsValleyOnly
+field ContactDelegate 8 s32 mFunction[2]
+field ActorProfile 1C8 ModelResource* mModelResources[32]
+field ArchiveResource 54 sead::FixedSafeString<128> mName
+field BackgroundThreadMgr 10 sead::ListImpl mWaitingThreads
+field ActorMgr 3DBE4 void* mCourseWork
+slot WorldCapture 4 void enterSleep()
+slot WorldCapture 8 void executeSleep()
+slot WorldCapture C void enterReady()
+slot WorldCapture 10 void executeReady()
+slot MosaicCapture 0 sead::ExpHeap* start(s32 a1, u8 kind, bool allocates)
+slot MosaicCapture 4 void enterSleep()
+slot MosaicCapture 8 void executeSleep()
+slot MosaicCapture C void enterReady()
+slot MosaicCapture 10 void executeReady()
+slot PlayerModelResources 8 bool loadItemModels()
+slot PullSwitchBase 54 s32 getHoldFrames()
+slot PullSwitchBase 58 bool isAtStart()
+func 00231C00 void WorldCapture::convertTextures(CaptureTexture** textures)
+func 001E0EB0 sead::Heap* GameResourceMgr::getOtherStageHeap()
+func 001E1040 sead::Heap* GameResourceMgr::resetGetItemHeap()
+func 001E1E84 sead::Heap* GameResourceMgr::resetLinkAnimHeap()
+func 001E1EA8 sead::Heap* GameResourceMgr::resetPlayerItemHeap()
+func 001E1ECC sead::Heap* GameResourceMgr::getPlayerItemHeap()
+func 001E14F8 ArchiveResource* GameResourceMgr::loadArchiveCancelable(GameLoadArg* arg)
+func 00345C54 bool PlayerModelResources::isStageAnim(s32 anim, StageLocation* location)
+func 0025D598 void BackgroundLoadThread::waitForFrame()
+func 001E1EDC GameResource* GameResourceMgr::load(GameLoadArg* arg)
+func 001E1228 ArchiveResource* GameResourceMgr::loadArchive(GameLoadArg* arg, sead::Heap* workHeap)
+func 001E1A88 ArchiveResource* GameResourceMgr::loadStageArchive(GameLoadArg* arg, bool isCancelable)
+func 004EF628 void StageMgr::loadArchive(GameLoadArg* arg)
+func 0048BB48 sead::Resource* sead::ResourceMgr::tryLoad(GameLoadArg* arg, const sead::SafeString& factoryName, sead::Decompressor* decompressor)
+func 0048BA30 sead::Resource* sead::ResourceMgr::tryCreate(GameLoadArg* arg)
+func 0048B814 sead::ResourceFactory* sead::ResourceMgr::findFactory(const sead::SafeString& name)
+func 0048BB30 void sead::ResourceMgr::unload(sead::Resource* resource)
+func 003AE7F4 void BackgroundLoadThread::request(BackgroundLoadRequest* request)
+func 003AE8B8 BackgroundLoadThread::BackgroundLoadThread(sead::Heap* heap)
+func 003AE9AC BackgroundLoadThread::BackgroundLoadThread(sead::Heap* heap, s32 priority, s32 core)
+func 001E29C0 TagEventTalk::TagEventTalk(ActorParam* param)
+func 001E3270 void CounterDisplay::executeItemIn()
+func 001E3338 void CounterDisplay::enterItemIn()
+func 001E3304 void CounterDisplay::executeItemOut()
+func 001E3688 void CounterDisplay::enterItemOut()
+func 001E36CC void CounterDisplay::resetIdleCounters()
+func 001E405C void DoorBase::playSubAnim(s32 index)
+func 001E43DC void DoorBase::setSubAnimSpeed(f32 speed)
+func 001E4190 void DoorBase::setAnimFrame(f32 frame)
+func 0023F1E4 MojDoorChurch::MojDoorChurch(ActorParam* param)
+func 003030CC void MojDoorBossGanon::createKeyAnimators()
+func 00303420 void MojDoorBossGanon::updateKeyAnims()
+func 0030372C MojDoorBossGanon::MojDoorBossGanon(ActorParam* param)
+func 004C2328 void ObjRock::setState(ObjRockState state)
+func 004C2554 void ObjRock::updateModel()
+func 004C2650 void ObjRock::updateThrown()
+func 004C2E98 bool ObjRock::onGroundContact(ContactInfo* info)
+func 004C32C0 bool ObjRock::onThrownContact(ContactInfo* info)
+func 004C33C8 ObjRock::ObjRock(ActorParam* param)
+func 001E48F8 void CarryObject::setLiftAction(u8 action)
+func 00392C04 void FallMotion::startSinkSand()
+func 00392DBC bool FallMotion::updateSinkSand()
+func 001E5F14 PullSwitchBase::PullSwitchBase(ActorParam* param)
+func 001E5B90 void PullSwitchBase::setup(u8 kind, f32 x, f32 y, f32 z, f32 length, f32 speed)
+func 001E5CEC void PullSwitchBase::moveToEnd()
+func 0052FDCC void PullSwitchBase::getHandlePosition(sead::Vector3f* out)
+func 0052FDE8 bool PullSwitchBase::isHeldByPlayer()
+func 001E5B38 bool PullSwitchBase::isReturned()
+func 001E5DA8 void PullSwitchBase::moveBack()
+func 001E5BE4 void PullSwitchBase::moveForward()
+func 001E5B70 void PullSwitchBase::setPullSpeed(f32 speed)
+func 001E5EAC void PullSwitchBase::setHandleZ(f32 z)
+func 0052FE5C bool PullSwitchBase::isPlayerLeft()
+func 0052FE18 void PullSwitchBase::getMove(sead::Vector3f* out)
+func 0027F1E0 void MojSwitchWater::updateWaterLevel()
+func 0027F4D8 void MojSwitchWater::initLevelAnim()
+func 0027F56C void MojSwitchWater::updateModel()
+func 0027F674 void MojSwitchWater::createCollisionBodies()
+func 0027FB10 void MojSwitchWater::stopLevelAnim()
+func 0027FF60 MojSwitchWater::MojSwitchWater(ActorParam* param)
+func 001E5518 void MassBase::randomizeAngles(s32 range, sead::Random* random)
+func 004D6AA8 void MassTree::spawnApples()
+func 004D6E6C void MassTree::createTrees()
+func 004D6A94 void MassTree::requestDrop()
+func 004D74C4 bool MassTreeUnit::onHit(ContactInfo* contact)
+func 004D74E0 MassTreeUnit::MassTreeUnit()
+func 004E0490 void spawnTreeApple(sead::Vector3f* position, s32* parentId, s16 treeIndex, s16 joint, bool isGreen)
+func 004E0CA4 void dropApplesByHit()
+func 004E0CC8 void dropApplesByDash()
+func 004C66D8 void ShadowLinkMgr::checkAppleTreeSeen(sead::Vector3f* position)
+func 00548068 bool AreaDropBase::contains(sead::Vector3f* position)
+func 00584488 static bool ShadowLinkMgr::hasAppleTree()
+func 002DFFF4 void MassRemovedFlags::setRemoved(s32 index)
+func 00547B6C bool MassRemovedFlags::isRemoved(s32 index)
+func 002E0064 void MassRemovedFlags::initStage(ActorParam* param)
+func 0053F1CC bool PlayerMgr::hasDashedInto(s32* actorId)
+func 0053F1D4 bool PlayerStateMgr::hasDashedInto(s32* actorId)
+func 001E4BE4 bool isInSwordReach(s32 swordKind, sead::Vector3f* position)
+func 00556CA8 f32 PlayerMgr::getSwordReach()
+func 003616C4 void PlayerMgr::setSwordReach(f32 reach)
+func 004EAE58 void SoundMgr::playLargeLiftSound(s32 delay, bool hasVoice)
+func 004EB388 void SoundMgr::playLargeThrowSound(Actor* actor, bool hasVoice)
+func 00437988 bool FloorKindContact::onContact(ContactInfo* contact)
+func 00392E48 FloorKind getFloorKind(sead::Vector3f* position, bool isNear, f32* floorY, bool isValleyOnly)
+func 003A56A8 GetItemParam* createGetItemParams(GetItemParam* params, PlayerModelResources* resources, u8* byaml)
+func 0048FAF8 void sead::DirectResource::create(u8* buffer, u32 size, u32 allocSize, bool isAllocated, sead::Heap* heap)
+func 0048BAB8 void sead::ResourceMgr::unregisterDecompressor(sead::Decompressor* decompressor)
+func 0049BCF4 static void sead::Thread::sleep(u32 spanLow, s32 spanHigh)
+func 004D7BB8 MassTree::MassTree(ActorParam* param)
+var 0070B79C s32 sMosaicStripLines
+var 007125B4 BackgroundThreadMgrDisposer* sBackgroundThreadMgrDisposer
+var 0069C4C0 s32 sMosaicCellSizes[7]
+var 0070C308 sead::SafeString sMojSwitchWaterLeftJointName
+var 0070C310 sead::SafeString sMojSwitchWaterRightJointName
+var 0070D568 s32 sMassTreeJointNamesGuard
+local 00231C00 heapSize=0,0.6.r4 ownTextures=12,0.1.r6 texture=12,0.5.r0
+local 002FE0A4 stripsLeft=3a,0.2.r0 newStripsLeft=32,0.1.r0 isFadeIn=9,0.5.F0 startLine=9,0.6.r8 stripLines=9,0.3.r2 cellSize=15,0.0.r6 total=17,0.3.s0 shown=17,0.4.s1 brightness=22,0.1.s16 eye=22,0.0.r4
+local 002FE1B4 heapMgr=1b,0.0.r11 usedHeap=1b,0.2.r1 previousHeap=1e,1.0.r9 stageHeap=a,0.3.r4 freeSize=f,0.6.F1 texture=24,0.1.r0 pixels=2c,0.8.r0 oldHeap=3b,0.1.r1 eye=23,0.0.r4 zero=1b,0.1.r10
+local 002FE2DC textures=b28 shown=10,0.2.s1 cellSize=10,0.3.r6 total=10,0.4.s0 brightness=15,0.2.s16 eye=15,0.0.r4
+local 002FE3E8 cellX=0,0.9.k-88 tintRate=0,0.19.s16 cellY=0,0.20.k-84 lastLine=1b,0.4.r0 endCellLine=22,0.1.k0 readY=2a,0.2.r1 pixelNum=2a,0.3.r2 cellEndX=2a,0.4.r7 red=2a,0.6.r3 green=2a,0.7.r12 blue=2a,0.8.r9 cellEndY=2a,0.9.r8 readX=35,0.5.r0 readIndex=35,0.3.r11 pixelNum2=4e,0.1.s1 outBlue=88,0.7.r10 outGreen=6d,1.0.r1 outRed=6e,0.3.r2 scale=88,0.1.s2 blueValue=88,0.6.s3 greenValue=98,0.3.s1 redValue=a6,0.2.s1 scale2=53,0.1.s1 blueValue2=53,0.4.s2 greenValue2=62,0.1.s2 redValue2=6e,0.1.s1 writeY=7a,0.6.r1 color=7a,0.7.r3 writeX=85,1.0.r2 writeX2=bd,0.0.r0
+local 00601D98 transferFlags=17,0.5.r0 finalFlags=3a,0.1.r0
+local 001E0EB0 level=5,0.3.r1
+local 001E0F00 index=10,0.5.r0 index2=18,0.0.F0
+local 00362860 wobbleScale=e,0.13.s19 sinCos=e,0.7.r0 scale=1f,0.3.s17 angleX=1f,0.56.r7 angleY=1f,0.62.r6 angleZ=1f,0.65.r0 positionMatrix=b110 modelMatrix=b140 position=be0 offsetMatrix=bd0 matrix=ba0 rotationZ=b70 atOffset=b38
+local 0036365C newWobble=3,0.3.s1 step=12,1.0.s0 target=3,0.14.s3 nextWobble=3,0.5.s4
+local 001E1064 searchedLevel=1,0.3.r7 resource=2a,0.0.r0 difference=20,0.3.r0 difference2=4d,0.3.r0 levelIndex=b,1.0.r7
+local 001E1228 loadContext=b108 previousHeap=65,1.0.r6 archive=8a,1.0.r4 workBuffer=35,0.3.r0 usedBuffer=35,0.4.r9 workSize=0,0.7.r6 freeSize=2b,0.7.r0 instanceHeap=40,0.35.r1 oldHeap=8d,0.3.r1
+local 001E14F8 fileHandle=b90 decompContext=b3c readBuffer=15,0.3.r0 archive=75,1.0.r9 readSize=64,0.4.r7 rawSize=15,0.14.r6 allocSize=37,0.1.r0 rawData=37,0.5.r0 totalRead=64,0.6.r5 bytesLeft=50,0.4.F0 newArchive=70,0.3.r0
+local 001E1A88 otherLevel=0,0.6.r6 loadArg=b74 newArchiveHeap=1e,0.5.r0 newSubHeap=99,0.5.r1 archive=5f,0.0.r7
+local 001E1D44 newLevel=0,0.7.r1 oldResources=2f,0.0.r5 resource=3b,1.1.r0 reloadHeap=2f,0.2.r7 oldSide=0,0.4.r2
+local 001E1EDC loadContext=b1c4 archiveDevice=67,0.6.r7 previousHeap=e4,1.0.r9 isAlwaysNew=0,0.38.F0 path=33,0.6.r7 archiveIndex=7a,0.0.r4 usedLevel=88,0.2.r4 needsLock=88,0.3.r7 argLevel=88,0.5.r1 instanceHeap=e1,0.0.r1 oldHeap=106,0.1.r1 loadedResource=fc,0.1000.r0 usedArchive=133,0.10.r0 archiveSlot=85,0.0.r0 resources=14b,0.1.r0
+local 001E2444 path=b128 exists=b1c needsLock=0,0.13.r0 doesExist=2d,1.0.r0 archiveResource=11,0.3.r1 archiveResource2=17,0.2.r1
+local 00345F20 isChanged=0,0.0.r5 itemIndex=0,0.2.r4 item=16,0.0.r1 item2=40,0.0.r1 clothes2=5c,0.3.r0 result=69,1.0.r0 item3=88,0.0.r1 modelIndex=6b,0.10.r4 modelName=a3,0.2.s16 path=b1bc loadArg=bb0
+local 00346538 itemIndex=0,0.13.r0 itemsLeft=0,0.14.r1 loadArg=b60 modelIndex=138,0.0.r7 animIndex=70,0.1.r4 isInStage=72,0.4.r0 animSlot=7a,0.8.r6 params=13b,0.36.r0 byamlResource=13b,0.31.r0
+local 003A56A8 demoKind=b68 entry=b60 modelName=b4c materialAnimName1=b48 materialAnimName0=b44 root=b40 skeletalAnimName=b30 itemName=b2c param=26,0.3.r4 zero=10,0.2.r9
+local 001E256C waitingNode=9,0.2.r0 ticksPerSecond=19,0.2.r3
+local 001E2778 offset=b18 variation=a,1.0.r1
+local 001E2850 option=b10
+local 001E28B8 newTimer=10,0.3.r1
+local 001E2F24 option=b10
+local 001E2F74 newWaitFrames=a,1.0.r0
+local 001E3294 isCrossBattle=a,1.0.r2 end=e,0.3.r5
+local 001E36CC end=0,0.3.r5
+local 0046CBD4 newTimer=f,0.3.r0
+local 0046CC4C ballNumText=b40 text=e,0.10.r0
+local 0046CD44 isScoreDone=0,0.3.r5
+local 0046CEB4 message=b30 typeInfo=e,0.3.r0 gainedRupeeNum=1d,0.17.r0
+local 0046D074 newBallNum=0,0.5.r2 oldBallNum=0,0.6.F1 ballNumText=b40 text=e,0.9.r0 oldScore=25,0.0.r5 newScore=25,0.2.r0
+local 0046D150 scoreCounter=0,0.32.r0 rupeeCounter=22,0.2.r0 messageWriter=29,0.2.r0 doButton=149,0.2.r0 typeInfo=13f,0.3.r0
+local 001E405C request=b68
+local 0023F1E4 messageEvent=0,0.31.r0
+local 00303038 cameraParam=b40 position=b14
+local 003030CC request=b78 newAnimator0=0,0.15.r0 animator0=15,1.0.r12 newAnimator1=3e,0.4.r0 animator1=46,1.0.r12 newAnimator2=6d,0.4.r0 animator2=75,1.0.r12 newAnimator3=9d,0.4.r0 animator3=a5,1.0.r12
+local 003034B4 newTimer=11,0.3.r0
+local 0030372C doorRotation=bec path=bc0 bodyRotation=b70 ownerId=b38 closedBody=28,0.17.r0 openBody=9b,0.1.r0 cameraEvent=275,0.30.r0 newCameraEvent=275,0.31.r12
+local 003929C4 isDone=3,1.0.r0 oldScale=7,0.6.s0 newScale=7,0.8.s0 speedY=1c,1.0.s0 newFramesLeft=1d,0.12.r1
+local 00392C20 isDone=2,1.0.r0 oldScale=6,0.6.s0 newScale=6,0.8.s0 speedY=6,0.2.s3
+local 00392DBC isDone=2,1.0.r0 scaleX=4,0.4.r1 speedY=4,0.2.s2
+local 00392E48 lineEnd=ba8 lineStart=b9c query=b90 contact=b60 resultY=a4,0.0.r0 startOffset=0,0.12.s16 kind=0,0.23.r4 wasHit=62,0.40.r0 attribute=91,0.0.r0 startY=1c,0.3.s0 wasHit2=23,0.39.r0 attribute2=52,0.0.r1
+local 00437988 isAccepted=12,1.0.r0 isGround=18,0.4.F0
+local 004C2328 ownerId=b24 isVisible=13,0.2.r1 ownActorId=2e,0.20.F0 skullActorId=2e,0.20.F1
+local 004C2554 shadowPosition=b20 position=a,0.1.r2 matrix=a,0.6.r0 modelScale=19,0.6.s0 shapeX=19,0.17.r1 shapeY=19,0.18.G0 shapeZ=19,0.19.r2
+local 004C2650 dropOffset=b70 soundHandle=bd0 hitQuery=bc8 correction=b50 checkOffset=b44 duration=0,0.8.F1 isTimeUp=11,1.0.r8 speedStep=13,0.0.s18 newSpeedY=23,0.0.s2 newHeightScale=37,0.9.s0 rawHeightScale=37,0.17.r0 gravityStep=52,0.6.s17 newGravity=67,0.0.s2 newSpeedZ=8f,0.4.s0 offsetY=96,0.5.s1 isBlocked=a2,0.6.r0 inWater=135,0.1.r0 overValley=14e,0.1.r0 floorKind2=170,0.2.r0 floorKind3=197,0.4.r0 isOut=1a5,0.1.r0 wasHit=1ac,0.20.r0 overValley2=ae,0.9.r0 inWater2=c1,0.1.r0 inShallowWater=101,0.1.r0
+local 004C2E98 isAccepted=13,1.0.r0
+local 004C2EF4 hitQuery=b60 newHeightScale=76,0.17.s0 rawHeightScale=76,0.23.r0 playerY=76,0.13.s0
+local 004C3250 isThrown=0,0.2.r0 speedX=6,0.0.s0 speedZ=6,0.1.s1
+local 004C33A0 isLifted=0,0.1.r0
+local 004C33C8 shapeY=87,0.18.s0 shapePosition=87,0.19.r0 boxShape=1e,0.1000.r0
+local 004EAE58 handle=b80
+local 004EAF8C voiceName=b50 baseLabel=0,0.20.r6 firstLabel=0,0.39.r7 itemId=0,0.25.r6 variation=32,0.5.r0
+local 00583E90 speedRate=c,1.0.s0
+local 001E4BE4 isInReach=1a,1.0.r0 diffX=e,0.4.s1 diffZ=e,0.6.s2 distanceSq=e,0.9.s1
+local 001E5518 end=0,0.3.r9 block=a,0.1.r5
+local 004C66D8 diffX=9,0.8.s0 diffZ=9,0.9.s1
+local 004D6AA8 applePosition=b34 parentId=b28 wasDropped=6,0.7.r0 applesPerTree=66,1.0.r7 treeIndex=67,0.4.k-64 lastTreeNo=67,0.12.k-60 treeNo=74,0.6.r1 joint=80,0.3.r0 isGreen=80,0.6.r5 nextTreeIndex=a4,0.3.F0 trees=67,0.3.k-68 jointMatrix=80,0.9.r0
+local 004D6E6C isBigTree=31,1.0.r0 attribute=b70 ownerId=b54 newTrees=e,0.5.r0 end=34,0.4.r1 newTrunkBody=14a,0.6.r0 newTrunkBody2=69,1.2.r0 newCrownBody=7e,0.34.r0 newCrownBody2=b1,0.38.r0 newHitInfo=107,0.1.r0 trunkShape=14a,0.4.r10 trunkShape2=56,0.4.r10 crownShape=7e,0.27.r0 crownShape2=b1,0.31.r0 block=162,0.0.r0 block2=b1,0.0.r0 blockPosition=70,0.4.r0 blockPosition2=e8,0.2.r0 trunkX=44,0.5.s17 trunkZ=44,0.1.s18 trunkY=44,0.2.s19 trunkX2=70,0.6.s2 trunkY2=70,0.9.s1 trunkZ2=7e,0.1.s0 crownX=b1,0.2.s1 crownZ=b1,0.4.s2 crownY=b1,0.6.s0 crownX2=e8,0.3.s0 crownZ2=e8,0.3.s2 crownY2=e8,0.5.s1 tree=119,1.0.r10
+local 004D7538 tree=f,0.2.r0 treeState=f,0.4.r2 treeModel=f,0.5.r9 checkTimer=29,0.3.F0 isInArea=76,0.2.r0 hitMask=ef,1.0.r3 treeShape=20,0.0.r0 predicate=b48 found=3a,0.23.r1 found2=7c,0.21.r0 dropArea=3a,0.25.r0 dropArea2=91,1.0.r9 hasDashed=105,0.3.r0 treeShape2=16a,0.2.r0 block=36,0.1.r9 block2=5a,0.1.r0 block3=98,0.1.r0 block4=18f,0.1.r0 hitTree=f2,0.1.r1
+local 004D7BB8 actorId=0,0.25.r6 isAppleTree=1d,1.0.r0 seed=4c,0.6.s0
+local 004E0490 param=b2e0
+local 004E0550 front=b3c fromTree=b30 newHangRate=0,0.35.s0 newSpeedY=0,0.45.s0 diffX=38,0.6.s0 distance=38,0.7.s17 clampedSpeedY=6f,1.0.s0 length=89,0.15.s1 inverseLength=9c,0.0.s0 appleQueue=c7,0.1.r0 queuedNum=e8,0.2.r1 capacity=cd,0.3.r3 queueIndex=cd,0.4.r1 queuedNum2=c7,0.2.r1
+local 004E0948 direction=b28 startY=0,0.13.s2 diffX=0,0.27.s0 diffZ=0,0.28.s1 jumpSpeed=0,0.49.s0 airFrames=0,0.50.s2 groundSpeed=40,0.5.s3 speedX=40,0.8.s1 speedZ=40,0.9.s2
+local 004E0AF4 dropVelocity=b28 randomRate=26,0.31.s0 groundSpeed=26,0.33.s1 length=26,0.36.s4 scale=4a,0.0.s3 jumpSpeed=50,0.9.s0 treeBlock=22,0.1.r0 tree=16,0.5.r0
+local 00548068 maxCorner=b30 minCorner=b24 size=b18 sizeX=10,0.2.r1 sizeY=10,0.2.r2 isInside=31,1.0.r0 positionX=10,0.17.s0 positionZ=29,0.0.s0
+local 00584368 appleNum=e,0.9.r0 recordThird=e,0.7.r0
+local 001E5810 index=0,0.3.r1 newEnd=14,0.0.r1
+local 001E5D38 startX=0,0.2.r2 startY=0,0.2.r4 startZ=0,0.2.r12 oldEndZ=0,0.4.s1 speed=0,0.7.s2
+local 0052FDE8 isHeld=6,1.0.r0
+local 0052FE8C facing=b38 direction=b28 toHandle=b1c action=47,1.0.r0 directionX=2b,0.0.s0 directionZ=2b,0.1.s1 directionY=33,0.5.s0
+local 001E5BE4 endX=6,0.11.s2 endZ=6,0.13.s3 diffX=6,0.14.s0 diffZ=6,0.16.s1 speedZ=6,0.15.s4 speedX=6,0.19.s1 minZ=25,0.0.s2 newZ=25,0.1.s0 maxZ=25,0.2.s1 newPrevZ=30,0.1.s0
+local 001E5DA8 startX=6,0.10.s2 startZ=6,0.12.s3 diffX=6,0.13.s0 diffZ=6,0.15.s1 speedZ=6,0.14.s4 speedX=6,0.18.s1 minZ=24,0.0.s2 newZ=24,0.1.s0 maxZ=24,0.2.s1 newPrevZ=2f,0.1.s0
+local 0027F1E0 linkedActor=23,0.0.r5 waterSurface=1a,0.1000.r0 surfaceLevel=26,0.2.r0 newFrame=69,0.1.s0 levelDiff=31,0.6.r3
+local 0027F434 isLeft=0,0.1.r0
+local 0027F4D8 newFrame=a,0.0.s2
+local 0027F674 bodyShape=0,0.2.r0 newBody=0,0.35.r0 newHandleBody=27,0.20.r0 shapeY=0,0.22.s2
+local 0027F7F8 preRequest=b80 moveRequest=b88 isLeft=33,0.6.r0 newWaterLevel=77,0.1.r0 clampedLevel=79,0.10.r0
+local 0027FA98 foundActor=5,0.9.r0 hookShot=5,0.10.r0
+local 0027FB74 distanceX=0,0.5.s0
+local 0027FBE4 handlePosition=b40 linkedActor=a,0.6.r0 waterSurface=1f,0.1000.r0 isLeft=7c,0.1.r0 joint=7c,0.4.r0
+local 0027FF60 request=bb8 jointMatrix=bb0 newAnimator=45,0.18.r0 materialAnimator=5b,1.0.r12 startWaterLevel=172,1.0.r0 newWaitEvent=174,0.31.r0
+local 004C32C0 dropOffset=b18

@@ -1,0 +1,30 @@
+func 003CF2D4 s32 nn::cec::MessageBox::writeMessage(nn::cec::Message* message, u8 isOutbox, nn::cec::MessageId* outMessageId)
+func 003CF8C4 void nn::cec::MessageBox::deleteMessage(u8 isOutbox, nn::cec::MessageId* messageId)
+func 0017A7AC void NpcBardBase::signalBoth(s32 signal, bool isForced)
+file F_00107D38 Event/EventSoundCommands
+file F_0010BE38 System/BitFlag32Constructor
+file F_0026F0F0 Gfx/ModelColorTransitionConstructor
+file F_00352B0C Actor/Boss/EnemyKnuckleMasterAppear
+file F_003CB5F0 Gfx/RenderBuffer
+file F_00560CC8 System/Byaml
+inside CameraLimitRail void limitLookAround(sead::Vector3f* offset, sead::Vector3f* cameraPosition, sead::Vector3f* playerPosition, sead::Vector3f* baseCameraPosition) { limitCamera(offset, cameraPosition, playerPosition); }
+func 004CF600 s32 ActorModel::isInFrustum(const sead::Matrix34f* matrix, const Frustum* frustum)
+note 004CF600 Whether it can be seen: 0 if not. Models without a place in CullingMgr always can.
+func 006531E8 void NpcShopManMagicCommon::updateNpc()
+slot MassBase 5C void playOnSw0()
+slot MassBase 60 void playOnSw1()
+slot MassBase 64 void playOffSw0()
+slot MassBase 68 void playOffSw1()
+func 0058BABC bool TalkEvent::isActorActive(ActorBase* actor)
+func 00550710 sead::SafeString MassYukaByunGanon::getMaterialAnimName()
+func 00549CC0 sead::SafeString MassYukaByunHera::getMaterialAnimName()
+func 00549DA0 sead::SafeString MassYukaByunSand::getMaterialAnimName()
+func 00549F04 sead::SafeString MassYukaPeraDark::getMaterialAnimName()
+func 004F0864 void DemoActor::playAnim(s32 index, s32 blendFrame)
+func 004F1308 EventPlayer* DemoActor::getEventPlayer()
+func 0014AFE0 void sead::DirectResource::unbind()
+func 0014AFE4 void sead::DirectResource::reload(sead::Heap* heap)
+func 00405810 void nw::lyt::TextBox::makeTextCommands(nw::font::StringDrawer* drawer)
+func 0041FFA0 nngx::Command* nw::lyt::Drawer::drawEnd(nngx::Command* command, s32 flags)
+func 00420028 nngx::Command* nw::lyt::Drawer::drawBegin(nngx::Command* command, s32 flags)
+func 00232478 void LayoutWidget::startIn()

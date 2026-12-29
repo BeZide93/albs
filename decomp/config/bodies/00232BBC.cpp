@@ -1,0 +1,3 @@
+LayoutResource::~LayoutResource()
+{
+}

@@ -1,0 +1,644 @@
+class S_004B0DB4__ sead::TokenIterator
+class S_004B0DB4_ DemoScript
+class S_00691E50 DemoPaintingNames
+class S_004B55CC DemoAnimSetting
+class C_006E11B8 DemoFinishCommand
+class C_006E11C4 DemoSetPosCommand
+class C_006E11D0 DemoStopSeCommand
+class C_006E11DC DemoToFlatCommand
+class C_006E34B8 DemoEndFlatCommand
+class C_006E34C4 DemoMessageCommand
+class C_006E34D0 DemoSetAnimCommand
+class C_006E34DC DemoStartSeCommand
+class C_006E7470 DemoStopEffectCommand
+class C_006E5F78 DemoWaitCommand
+class C_006F7200 sead::AudioArchive
+class C_006F7100 sead::RomAudioArchive
+class C_006F7024 sead::MemoryLoadedAudioArchive
+class C_006F7338 sead::RomAudioArchiveBase
+class C_006F72F8 sead::MemoryLoadedAudioArchiveBase
+class S_C_006F5930_48 sead::PauseEventDelegate
+class S_0049CEC8 sead::HeapArray
+class C_006F7A30 sead::AudioTask
+class C_006F761C sead::AudioSystemDisposer
+class C_006F7E10 sead::ThreadMgrDisposer
+class C_006F7E4C SRCRecordTextSearcher
+class C_006F8000 PauseMenuMgrDisposer
+class C_006F8020 MessageMgrDisposer
+class S_004AAF44_ CollisionShapeDelegate
+parent C_006F7E4C LayoutTextSearcher
+same S_004B1C20_ sead::TokenIterator
+same S_004B1C34__ sead::TokenIterator
+same S_004B0F04__ sead::TokenIterator
+same S_00691D84 DemoScript
+same S_004B0F04_ DemoScript
+same S_004B144C_ DemoScript
+same S_004B1580_ DemoScript
+same S_004B1700_ DemoScript
+same S_004B18A0_ DemoScript
+same S_004B1B28_ DemoScript
+same S_004B1C34_ DemoScript
+same S_004B1E7C_ DemoScript
+same S_004B0730 DemoMgr
+same S_0054F554 DemoMgr
+same S_004B250C_ DemoMgr
+same S_0054F504 DemoMgr
+same S_0054F518 DemoMgr
+same S_00554F70 DemoMgr
+same S_00555008 DemoMgr
+same S_0055A2F8 DemoMgr
+same S_004B0B3C DemoMgr
+same S_004B0F04 DemoMgr
+same S_004B5024 DemoScript
+same S_004B37A8_ DemoScript
+same S_C_006F6C94_220 sead::AudioArchive
+same S_0049BBCC sead::Thread
+same S_00676500 sead::MessageQueue
+same S_0049C1D4 sead::Color4f
+same S_0049EE00 sead::Color4u8
+same S_0049D060 sead::TaskBase
+same S_0049D060_14 sead::TreeNode
+same S_0049D0D8_4_8 sead::TaskBase
+same S_004A07BC sead::AudioTask
+same S_0049FCA8 sead::TreeNode
+same S_004A034C sead::UnitHeap
+same S_004A19EC xlink::ActionSlotELink
+same S_004A19EC_0 xlink::ResActionELink
+same S_00581048 EffectNameTable
+same S_005817F0 EffectNameTable
+same S_004A25C8 xlink::UserResourceELink
+same S_004A2704 xlink::ResourceBuffer
+same S_004A6D24 xlink::ResourceBuffer
+same S_C_006F7E40_14 xlink::EventELink
+same S_C_006F7FE4_14 xlink::EventSLink
+same S_004A3734 xlink::EventELink
+same S_0010F9AC_10 SoundSourceFactory
+same S_004A7020 xlink::EventSLink
+same S_004A7020_ xlink::LocatorSLink
+same S_004A72B4 xlink::EventSLink
+same S_005819C8 xlink::LocatorSLink
+same S_004A74D8 xlink::SystemSLink
+same S_004A7480 xlink::UserInstanceSLink
+same S_004A7480_C xlink::UserResourceNodeSLink
+same S_004F0810_ DemoActor
+same S_004F0930 DemoActor
+same S_004A99FC CollisionLists
+same S_004A97F8 CollisionMgr
+same S_004AAF44 CollisionMgr
+same S_004D15E8 MapField
+same S_004AF178 FlowFileEntry
+same S_0073463C CollisionShape
+enum Cutscene/DemoAnimKind s32 { cDemoAnimKind_Base = 0, cDemoAnimKind_NT = 1, cDemoAnimKind_Visibility = 2, cDemoAnimKind_Material = 3 }
+enum Cutscene/DemoCommandKind s32 { cDemoCommandKind_Create = 0, cDemoCommandKind_CreateItem = 1, cDemoCommandKind_CreateFlatActor = 2, cDemoCommandKind_SetScale = 3, cDemoCommandKind_Camera = 4, cDemoCommandKind_CameraStop = 5, cDemoCommandKind_SetStereoParam = 6, cDemoCommandKind_SetNearParam = 7, cDemoCommandKind_SetAnim = 8, cDemoCommandKind_SetItemAnim = 9, cDemoCommandKind_SetFlatAnim = 10, cDemoCommandKind_SetAnimSpeed = 11, cDemoCommandKind_ChangeUseTR = 12, cDemoCommandKind_SetLinkEquipment = 13, cDemoCommandKind_SetShadowVisible = 14, cDemoCommandKind_SetItemConstrain = 15, cDemoCommandKind_ChangeAlpha = 16, cDemoCommandKind_StartEffect = 17, cDemoCommandKind_StopEffect = 18, cDemoCommandKind_StartSe = 19, cDemoCommandKind_StopSe = 20, cDemoCommandKind_ToFlat = 21, cDemoCommandKind_EndFlat = 22, cDemoCommandKind_SetFlatParam = 23, cDemoCommandKind_SetFlatDir = 24, cDemoCommandKind_SetFlatAnimSpeed = 25, cDemoCommandKind_SetFlatMoveSpeed = 26, cDemoCommandKind_Message = 27, cDemoCommandKind_MessageWait = 28, cDemoCommandKind_MessageClose = 29, cDemoCommandKind_SetPushA = 30, cDemoCommandKind_SetPos = 31, cDemoCommandKind_SetItemPos = 32, cDemoCommandKind_AngleSetting = 33, cDemoCommandKind_ChangeLightParam = 34, cDemoCommandKind_SetLightPos = 35, cDemoCommandKind_SetLightPosChar = 36, cDemoCommandKind_SetLightPosBg = 37, cDemoCommandKind_SetLightDirection = 38, cDemoCommandKind_ChangeGAParam = 39, cDemoCommandKind_BgmStart = 40, cDemoCommandKind_BgmFinish = 41, cDemoCommandKind_ChangeVolume = 42, cDemoCommandKind_ChangeTrackVolume = 43, cDemoCommandKind_StartFade = 44, cDemoCommandKind_SetEventFlag = 45, cDemoCommandKind_SetBasePos = 46, cDemoCommandKind_ChangeMapVisible = 47, cDemoCommandKind_SkyColorChange = 48, cDemoCommandKind_FogSetup = 49, cDemoCommandKind_ChangeFogColor = 50, cDemoCommandKind_WaitFrame = 51, cDemoCommandKind_ForceCulling = 52, cDemoCommandKind_Finish = 53 }
+enum Cutscene/DemoMessagePosition s32 { cDemoMessagePosition_Lower = 0, cDemoMessagePosition_Upper = 1, cDemoMessagePosition_Middle = 2 }
+enum System/MethodType s32 { cMethodType_SysCalc = 0, cMethodType_AppCalc = 1, cMethodType_SysDraw = 2, cMethodType_AppDraw = 3, cMethodType_AppDrawFinal = 4, cMethodType_TopSysDraw = 5, cMethodType_TopAppDraw = 6, cMethodType_TopAppDrawFinal = 7, cMethodType_BtmSysDraw = 8, cMethodType_BtmAppDraw = 9, cMethodType_BtmAppDrawFinal = 10 }
+enum Sound/SoundEventState u8 { cSoundEventState_Free = 0, cSoundEventState_Delayed = 1, cSoundEventState_Prepared = 2, cSoundEventState_Playing = 3, cSoundEventState_Ended = 4 }
+struct xlink::BoneELink 8
+struct xlink::BoneSLink 8
+struct xlink::EventArgSLink 10
+struct CollisionLists 10C
+struct CollisionCell 48
+size sead::TokenIterator 14
+size DemoScript 19C38
+size DemoPaintingNames 74
+size DemoAnimSetting 1C
+size DemoFinishCommand C
+size DemoSetPosCommand 1C
+size DemoStopSeCommand 3C
+size DemoStartSeCommand 3C
+size DemoStopEffectCommand 3C
+size DemoToFlatCommand 20
+size DemoEndFlatCommand 10
+size DemoMessageCommand 74
+size DemoSetAnimCommand 20
+size DemoWaitCommand C
+size sead::HeapArray 18
+size xlink::ResUserHeaderELink 1C
+file C_006E11D0 Cutscene/DemoStopSeCommand
+file C_006E34C4 Cutscene/DemoMessageCommand
+file C_006E7470 Cutscene/DemoStopEffectCommand
+file F_004B06FC Collision/MaterialTable
+file F_004B0730 Cutscene/DemoMgrMessage
+file F_004B0CD8 Cutscene/DemoMgrRead
+file F_004B1B28 Cutscene/DemoMgrRead2
+file C_006F7100 Sound/RomAudioArchive
+file C_006F7338 Sound/RomAudioArchiveBase
+file C_006F7200 Sound/AudioArchive
+file C_006F71BC System/MethodTreeMgrCtr
+file F_0049AFD0 Math/Matrix44RowSwap
+file F_0049B1BC Resource/Path
+file F_0049BA90 Library/Arena
+file F_0049BB30 Math/RandomInit
+file F_0049BBCC System/ThreadFunc
+file F_0049BCB8 System/ThreadRun
+file F_0049C154 Gfx/Color4f
+file F_0049ED20 Gfx/Color4u8
+file C_006F75FC System/TaskMgrStub
+file F_0049CEC8 System/TaskMgrHeap
+file F_0049D1E8 System/TaskMgrCreation
+file F_0049D4A8 System/TaskMgrCreateSync
+file F_0049D884 System/TaskMgrDestruction
+file C_006F7A30 Sound/AudioTask
+file F_004A07BC Sound/AudioTaskInstance
+file C_006F761C Sound/AudioSystemDisposer
+file C_006F762C Sound/AudioSystem
+file F_0049EF80 Math/SegmentDistance
+file C_006F7860 Gfx/Graphics
+file F_0049F434 Library/ListSort
+file F_0049F634 Library/ListPop
+file F_0049F7B8 System/TaskCreateArg
+file F_0049FCA8 Library/TreeNodeDetachAll
+file C_006F7A20 Gfx/Viewport
+file F_004A143C Library/Crc32
+file C_006F7E10 System/ThreadMgrDisposer
+file F_004A19EC Effect/ActionSlotELink
+file F_004A1AE0 Effect/ActionSlotELinkCreate
+file F_004A1B00 Effect/UserInstanceELink
+file F_004A20EC Effect/UserResourceELink
+file F_004A26B0 Effect/ResourceBufferRemove
+file C_006F7E40 Effect/SystemELink
+file F_004A2754 Effect/UserResourceNodeELink
+file F_004A2E80 Effect/EventELinkMatrix
+file F_004A3138 Effect/EventELinkPositionScale
+file F_004A3700 Effect/EventELink
+file F_004A3948 Effect/SystemELinkCreateUser
+file F_004A3C5C Effect/ErrorMgrClear
+file F_004A6354 Sound/ActionSlotSLink
+file F_004A6784 Sound/UserInstanceSLink
+file F_004A6CD4 Sound/ResourceBufferAddForSound
+file C_006F7FE4 Sound/SystemSLink
+file F_004A6D68 Sound/EventSLink
+file F_004A7058 Sound/EventSLinkStart
+file F_004A74D8 Sound/SystemSLinkDestroyUser
+file F_004A7600 Sound/LocatorSLink
+file F_004A7544 System/EmptyFunction
+file F_004A7F00 Collision/CollisionMgrAddBody
+file F_004A8610 Collision/CollisionMgrRoom
+file F_004A8BFC Collision/CollisionMgrAddCollider
+file F_004A8F40 Collision/CollisionMgrCheckHitInRoom
+file F_004A9120 Collision/CollisionMgrRemoveCollider
+file F_004A9640 Collision/CollisionMgrCheckHit
+file C_006F7FF0 Collision/CollisionMgrDisposer
+file F_004A99FC Collision/CollisionMgrCheckLists
+file F_004AAD4C Collision/CollisionMgrVisit
+file F_004A5290 Menu/KimoSelectorCount
+file C_006F7EEC Hud/HeartEffect
+file F_004A432C Menu/SRCRecordPanelStates
+file C_006F7E60 Menu/SRCRecordPanel
+file C_006F7E4C Menu/SRCRecordTextSearcher
+file C_006F8000 Menu/PauseMenuMgrDisposer
+file C_006F8020 Message/MessageMgrDisposer
+file F_004ACC38 Field/MapMgrFindCurrentRoom
+file C_006F8010 Field/MapMgrDisposer
+file F_004AD1F4 Field/MapMgrRecentStages
+file C_006EBFD8 Field/MapField
+file F_004AD670 Field/MapMgrAnim
+file F_004AF178 Message/FlowFileEntryCreate
+file F_004A17A4 Math/Orthonormalize
+note sead::TokenIterator Walks through a string from delimiter to delimiter (sead::SafeString::token_iterator).
+note 006875AC A base of 0 or less: as the number's prefix says.
+note DemoScript What is known while DemoMgr::loadScript reads a cutscene's script: the names so far, every actor's animations and the line's frame.
+note DemoPaintingNames The last place is Link's.
+note DemoScript.mActorNames The last place is Link's.
+note DemoAnimKind A name in the script ends with :NT, :VI or :MT, or with nothing for the first.
+note 00582DD4 Tells an animation's kind by the end of its name in the script and cuts that end off.
+note DemoCommandKind The names are the words of the script.
+note DemoFinishCommand The last command of a cutscene, which allows the change to the next stage.
+note DemoSetPosCommand Moves an actor at its frame of a cutscene.
+note DemoStopSeCommand Stops one of an actor's sounds at its frame of a cutscene.
+note DemoStartSeCommand Starts a sound of an actor at its frame of a cutscene.
+note DemoStopEffectCommand Lets one of an actor's effects fade at its frame of a cutscene.
+note DemoToFlatCommand Turns an actor into a painting at its frame of a cutscene.
+note DemoEndFlatCommand Turns a painting back into its actor at its frame of a cutscene.
+note DemoMessageCommand Shows a message at its frame of a cutscene.
+note DemoSetAnimCommand Plays an actor's animation, and names the one after it, at its frame of a cutscene.
+note DemoWaitCommand Holds the cutscene until the message that is shown has been read.
+note 004B0F04 A line "Create name, model archive, model, shadow shape, its size": makes one of the cutscene's actors.
+note 004B55CC What the animation commands have in common after the first animation: the next one and how many frames each blends in.
+note 004B5024 The speaker follows from the message's label; with pausing the script waits until the message is closed.
+note 004F0930 Finds the model TR in the cutscene's resource and its joint Trans_Rotate, which this actor follows.
+note sead::AudioArchive A sound archive of nw::snd with the memory for its header; kind 0 reads from the game's card, 1 lies in memory, 2 is loaded into it.
+note sead::RomAudioArchive A sound archive that is read from the game's card as needed.
+note sead::MethodTreeMgrCtr Nintendo's sead::MethodTreeMgrCtr: the roots of what is calculated and of what is drawn on each screen in a frame.
+note sead::MethodTreeMgrCtr.mSysDrawScreen 0 the upper screen, 1 the lower one.
+note 0049BCB8 Hands each message to calc until the quit message comes.
+note 0049D060 Whether the task and everything below it waits for its end.
+note sead::AudioTask Nintendo's sead::AudioTask: runs the sound system once per frame.
+note sead::UnitHeap Nintendo's sead::UnitHeap: hands out pieces of one size; the free ones form a list.
+note sead::FrameHeap Nintendo's sead::FrameHeap: hands out memory from both ends and gives it back only all at once.
+note 0049BBCC What the thread starts with: sets itself as the current thread, runs until the quit message and is then terminated.
+note 004A19EC Kills the effects that the slot's action has made and forgets the action.
+note 004A1D58 Finds the joints that the effects and triggers name; without a name they are at the root.
+note 004A21F8 Turns the offsets in the user's data into pointers and looks up the emitter sets by their names.
+note 004A693C Turns the offsets in the user's data into pointers and looks up the sounds by their names.
+note CollisionLists The colliders and bodies of one room, or those that belong to none, each layer in a list of its own.
+note CollisionCell The small bodies that never move in one cell of the grid, by layer.
+note CollisionMgr.mActiveLists The lists of the current room and of those that are shown with it.
+note CollisionMgr.mCells 26 in a row.
+note SRCRecordTextSearcher Gives the record's text box a buffer that is long enough for the text of every record.
+note 004AD1F4 The last stages are kept in memory: this one becomes the newest and the oldest is forgotten, or this one's floor is forgotten at once.
+note 004D15E8 The low-detail map is shown only while neither the current nor the previous area is this one.
+note CollisionShapeDelegate Is called with each shape that CollisionMgr::visitShapes finds.
+note 004A17A4 Keeps the direction of the first of the three axes and makes the others square to it.
+note 004A17E4 Keeps the direction of the third of the three axes and makes the others square to it.
+note 004B3948 Once the cutscene is over and no event runs, goes to the stage or scene that comes after it.
+field sead::TokenIterator 4 const sead::SafeString* mString
+field sead::TokenIterator 8 s32 mIndex
+field sead::TokenIterator C sead::SafeString mDelimiter
+field DemoPaintingNames 0 sead::FixedSafeString<16> mNames[4]
+field DemoPaintingNames 70 s32 mNum
+field DemoScript 0 sead::FixedSafeString<16> mActorNames[16]
+field DemoScript 1C0 s32 mActorNum
+field DemoScript 1C4 sead::FixedSafeString<16> mPropNames[6]
+field DemoScript 26C s32 mPropNum
+field DemoScript 270 DemoPaintingNames mPaintingNames
+field DemoScript 2E4 DemoAnimList mActorAnims[16]
+field DemoScript 5B64 DemoAnimList mActorVisibilityAnims[16]
+field DemoScript B3E4 DemoAnimList mActorMaterialAnims[16]
+field DemoScript 10C64 DemoAnimList mPropAnims[6]
+field DemoScript 12D94 DemoAnimList mPropVisibilityAnims[6]
+field DemoScript 14EC4 DemoAnimList mPropMaterialAnims[6]
+field DemoScript 16FF4 DemoAnimList mPaintingAnims[4]
+field DemoScript 18614 DemoAnimList mPaintingMaterialAnims[4]
+field DemoScript 19C34 s32 mFrame
+field DemoAnimSetting 0 DemoAnimList* mAnims
+field DemoAnimSetting 4 DemoAnimKind mKind
+field DemoAnimSetting 8 DemoAnimKind mNextKind
+field DemoAnimSetting C s32 mBlendFrame
+field DemoAnimSetting 10 s32 mNextBlendFrame
+field DemoAnimSetting 14 s32 mAnim
+field DemoAnimSetting 18 s32 mNextAnim
+field DemoFinishCommand 4 s32 mFrame
+field DemoFinishCommand 8 DemoCommandKind mKind
+field DemoSetPosCommand 4 s32 mFrame
+field DemoSetPosCommand 8 DemoCommandKind mKind
+field DemoSetPosCommand C s32 mActorIndex
+field DemoSetPosCommand 10 sead::Vector3f mPosition
+field DemoStopSeCommand 4 s32 mFrame
+field DemoStopSeCommand 8 DemoCommandKind mKind
+field DemoStopSeCommand C s32 mActorIndex
+field DemoStopSeCommand 10 sead::FixedSafeString<32> mName
+field DemoStartSeCommand 4 s32 mFrame
+field DemoStartSeCommand 8 DemoCommandKind mKind
+field DemoStartSeCommand C s32 mActorIndex
+field DemoStartSeCommand 10 sead::FixedSafeString<32> mName
+field DemoStopEffectCommand 4 s32 mFrame
+field DemoStopEffectCommand 8 DemoCommandKind mKind
+field DemoStopEffectCommand C s32 mActorIndex
+field DemoStopEffectCommand 10 sead::FixedSafeString<32> mName
+field DemoToFlatCommand 4 s32 mFrame
+field DemoToFlatCommand 8 DemoCommandKind mKind
+field DemoToFlatCommand C sead::Vector3f mPosition
+field DemoToFlatCommand 18 s32 mPaintingIndex
+field DemoToFlatCommand 1C bool mHasPosition
+field DemoEndFlatCommand 4 s32 mFrame
+field DemoEndFlatCommand 8 DemoCommandKind mKind
+field DemoEndFlatCommand C s32 mPaintingIndex
+field DemoMessageCommand 4 s32 mFrame
+field DemoMessageCommand 8 DemoCommandKind mKind
+field DemoMessageCommand C sead::FixedSafeString<32> mFile
+field DemoMessageCommand 38 sead::FixedSafeString<32> mLabel
+field DemoMessageCommand 64 DemoMessagePosition mPosition
+field DemoMessageCommand 68 s32 mFrameNum
+field DemoMessageCommand 6C s32 mSpeaker
+field DemoMessageCommand 70 bool mIsPausing
+field DemoSetAnimCommand 4 s32 mFrame
+field DemoSetAnimCommand 8 DemoCommandKind mKind
+field DemoSetAnimCommand C s32 mActorIndex
+field DemoSetAnimCommand 10 s32 mAnim
+field DemoSetAnimCommand 14 s32 mBlendFrame
+field DemoSetAnimCommand 18 s32 mNextAnim
+field DemoSetAnimCommand 1C s32 mNextBlendFrame
+field DemoWaitCommand 4 s32 mFrame
+field DemoWaitCommand 8 DemoCommandKind mKind
+field DemoMgr 23DC s32 mActorNum
+field DemoMgr 23E4 s32 mPaintingNum
+field DemoMgr 23E8 s32 mNextCourse
+field DemoMgr 23EC s32 mNextStage
+field DemoMgr 23F0 s32 mNextEntrance
+field DemoMgr 2402 bool mIsFinished
+field sead::AudioArchive 4 u8 mKind
+field sead::AudioDataMgr 220 sead::AudioArchive* mArchive
+field sead::MethodTreeMgrCtr 4 sead::CriticalSection mCriticalSection
+field sead::MethodTreeMgrCtr 20 sead::MethodTreeNode mRootCalc
+field sead::MethodTreeMgrCtr 70 sead::MethodTreeNode mSysCalc
+field sead::MethodTreeMgrCtr C0 sead::MethodTreeNode mAppCalc
+field sead::MethodTreeMgrCtr 110 sead::MethodTreeNode mTopRootDraw
+field sead::MethodTreeMgrCtr 160 sead::MethodTreeNode mTopSysDraw
+field sead::MethodTreeMgrCtr 1B0 sead::MethodTreeNode mTopAppDraw
+field sead::MethodTreeMgrCtr 200 sead::MethodTreeNode mTopAppDrawFinal
+field sead::MethodTreeMgrCtr 250 sead::MethodTreeNode mBtmRootDraw
+field sead::MethodTreeMgrCtr 2A0 sead::MethodTreeNode mBtmSysDraw
+field sead::MethodTreeMgrCtr 2F0 sead::MethodTreeNode mBtmAppDraw
+field sead::MethodTreeMgrCtr 340 sead::MethodTreeNode mBtmAppDrawFinal
+field sead::MethodTreeMgrCtr 390 u8 mSysDrawScreen
+field sead::MethodTreeMgrCtr 391 u8 mAppDrawScreen
+field sead::MethodTreeNode 48 S_C_006F5930_48* mPauseEventDelegate
+field sead::Arena 8 bool mIsInitialized
+field sead::HeapArray 14 s32 mPrimaryIndex
+field sead::TaskMgr 28 sead::FaderTaskBase* mDefaultFader
+field sead::AudioTask BC bool mIsInstance
+field sead::AudioTask C0 sead::SafeString* mInstanceName
+field sead::UnitHeap 74 u32 mUnitSize
+field sead::UnitHeap 78 void* mUnitStart
+field sead::UnitHeap 7C u32 mUnitAreaSize
+field sead::UnitHeap 80 u32 mFreeSize
+field sead::UnitHeap 84 void* mFreeList
+field sead::UnitHeap 88 void* mFirstUnit
+field sead::FrameHeap 74 void* mFreeStart
+field sead::FrameHeap 78 void* mFreeEnd
+field sead::AudioSystem 18 C_006F52C8* unk18
+field xlink::BoneELink 0 sead::Matrix34f* mMatrix
+field xlink::BoneELink 4 sead::Vector3f* mPosition
+field xlink::UserInstanceELink 54 xlink::BoneELink* mBones
+field xlink::UserInstanceELink 0 sead::ListNode mListNode
+field xlink::UserInstanceELink 1C sead::Vector3f* mRootTranslation
+field xlink::UserInstanceELink 10 EventPlayerHost* mHost
+field xlink::UserResourceELink 20 xlink::UserResourceNodeELink* mNode
+field xlink::ResUserHeaderELink 0 s32 mVersion
+field xlink::ResUserHeaderELink 14 s32 mNameOffset
+field xlink::SystemELink 4 sead::ListImpl mUserResources
+field xlink::SystemELink 10 s32 mUserResourcesOffset
+field xlink::UserResourceNodeELink 0 sead::ListNode mListNode
+field xlink::UserResourceNodeELink 10 sead::ListImpl mUsers
+field xlink::UserResourceNodeELink 1C s32 mUsersOffset
+field xlink::UserResourceNodeELink 20 EffectNameTable* mConditionNames[3]
+field xlink::UserResourceNodeELink 2C sead::Heap* mHeap
+field xlink::BoneSLink 0 s32 mAssetIndex
+field xlink::BoneSLink 4 sead::Matrix34f* mMatrix
+field xlink::UserInstanceSLink 0 sead::ListNode mListNode
+field xlink::UserInstanceSLink 14 sead::Matrix34f* mRootMatrix
+field xlink::UserInstanceSLink 18 sead::Vector3f* mRootPosition
+field xlink::UserInstanceSLink 2C xlink::BoneSLink* mBones
+field xlink::UserInstanceSLink 30 s32 mBoneNum
+field xlink::UserResourceSLink 18 const char* mNames
+field xlink::UserResourceSLink 1C xlink::UserResourceNodeSLink* mNode
+field xlink::UserResourceSLink 20 xlink::SystemSLink* mSystem
+field xlink::ResUserHeaderSLink 14 s32 mAssetNum
+field xlink::ResUserHeaderSLink 18 s32 mTriggerNum
+field xlink::ResUserHeaderSLink 1C const char* mNames
+field xlink::ResAssetSLink 0 s32 mIndex
+field xlink::ResAssetSLink 4 xlink::ResAssetSetSLink* mSet
+field xlink::ResAssetSLink 3C s32 mBoneName
+field xlink::ResTriggerSLink 4 xlink::ResActionSLink* mAction
+field xlink::SystemSLink 4 sead::ListImpl mUserResources
+field xlink::SystemSLink 10 s32 mUserResourcesOffset
+field xlink::UserResourceNodeSLink 0 sead::ListNode mListNode
+field xlink::UserResourceNodeSLink 10 sead::ListImpl mUsers
+field xlink::UserResourceNodeSLink 1C s32 mUsersOffset
+field xlink::UserResourceNodeSLink 20 EffectNameTable* mConditionNames[2]
+field xlink::UserResourceNodeSLink 28 sead::Heap* mHeap
+field xlink::EventSLink 24 SoundEventState mState
+field xlink::EventSLink 0 sead::ListNode mListNode
+field xlink::EventSLink 20 SoundSource* mSoundSource
+field xlink::EventSLink 38 s32 mIsHeld
+field xlink::ResAssetSLink 41 u8 mIsFollow
+field xlink::ResAssetSLink 8 s32 mConditionName0
+field xlink::ResAssetSLink 10 s32 mConditionName1
+field xlink::ResAssetSLink 18 s32 mSoundName
+field xlink::ResAssetELink 8 s32 mConditionName0
+field xlink::ResAssetELink 10 s32 mConditionName1
+field xlink::ResAssetELink 18 s32 mConditionName2
+field xlink::ResAssetSetELink 0 s32 mNameOffset
+field xlink::ResAssetSetSLink 0 s32 mNameOffset
+field xlink::ResActionELink 0 s32 mNameOffset
+field xlink::ResActionSLink 0 s32 mNameOffset
+field xlink::EventArgSLink 0 xlink::LocatorSLink* mLocator
+field xlink::EventArgSLink 4 xlink::UserInstanceSLink* mUser
+field xlink::EventArgSLink 8 nw::snd::SoundHandle* mSoundHandle
+field xlink::EventArgSLink C xlink::EventSLink* mEvent
+field DemoActor 38 ShadowVolume* mShadowVolume
+field CollisionLists 0 sead::ListImpl mColliders[15]
+field CollisionLists B4 sead::ListImpl mBodies[6]
+field CollisionLists 104 sead::ListNode mListNode
+field CollisionCell 0 sead::ListImpl mBodies[6]
+field CollisionMgr 10 CollisionLists mGlobalLists
+field CollisionMgr 11C CollisionCell mCells[676]
+field CollisionMgr BF3C sead::ListImpl mActiveLists
+field CollisionMgr BF48 s32 mActiveListsOffset
+field CollisionMgr BF4C bool mIsCheckStopped
+field MapRoom 400 CollisionLists mCollisionLists
+field CollisionLists FC s32 mRoom
+field Collider 40 sead::ListNode mListNode
+field Collider 48 Collider* mListObject
+field Collider 4C sead::ListImpl* mList
+field KimoSelector 78 LayoutAnim unk78
+field C_006F7E60 44 LayoutAnim mOpenAnim
+field C_006F7E60 50 LayoutAnim mLoopAnim
+field C_006F7E60 5C LayoutAnim mOnesAnim
+field C_006F7E60 68 LayoutAnim mTensAnim
+field C_006F7E60 74 LayoutAnim mDigitNumAnim
+field C_006F7E60 80 nw::lyt::Pane* mText
+field CollisionShapeDelegate 4 void* mOwner
+slot DemoFinishCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetPosCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoStopSeCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoToFlatCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoEndFlatCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoMessageCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetAnimCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoStartSeCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoStopEffectCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoWaitCommand 00 void execute(DemoMgr* demoMgr)
+slot sead::RomAudioArchive 10 bool open(const char* path)
+slot sead::MemoryLoadedAudioArchive 10 bool open(const char* path)
+slot sead::MethodTreeMgrCtr 10 void attachMethod(MethodType methodType, sead::MethodTreeNode* node)
+slot sead::MethodTreeMgrCtr 14 sead::MethodTreeNode* getRootMethodTreeNode(MethodType methodType)
+slot sead::MethodTreeMgrCtr 18 void pauseAll(bool isPaused)
+slot sead::Thread 3C void calc(s32 message)
+slot SoundSource 00 s32 startSound(nw::snd::SoundHandle* handle, s32 soundId, s32* outKind)
+slot SoundSource 04 s32 holdSound(nw::snd::SoundHandle* handle, s32 soundId, s32* outKind)
+slot SoundSource 08 void setPosition(sead::Vector3f* position)
+slot SoundSource 14 void stopByLocator(xlink::LocatorSLink* locator)
+slot SoundSource 28 void fadeByLocator(xlink::LocatorSLink* locator)
+slot SoundSourceFactory 08 sead::Matrix34f* getMatrix(const char* boneName)
+func 00688CA0 s32 sead::TokenIterator::getAndForward(sead::BufferedSafeString* out)
+func 00687AF0 bool parseF32(f32* out, const sead::SafeString& text)
+func 006875AC bool parseS32(s32* out, const sead::SafeString& text, s32 base)
+func 00691D84 s32 DemoScript::findActor(const sead::SafeString& name)
+func 00691E50 s32 DemoPaintingNames::find(const sead::SafeString& name)
+func 00582DD4 DemoAnimKind DemoMgr::cutAnimKind(sead::BufferedSafeString* name)
+func 004B0DB4 void DemoMgr::readCamera(DemoScript* script, sead::TokenIterator* token)
+func 004B0F04 void DemoMgr::readCreate(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B144C void DemoMgr::readFinish(DemoScript* script, sead::TokenIterator* token)
+func 004B1580 void DemoMgr::readSetPos(DemoScript* script, sead::TokenIterator* token)
+func 004B1700 void DemoMgr::readStopSe(DemoScript* script, sead::TokenIterator* token)
+func 004B18A0 void DemoMgr::readToFlat(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B1B28 void DemoMgr::readEndFlat(DemoScript* script, sead::TokenIterator* token)
+func 004B1C20 void DemoMgr::readMessage(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B1C34 void DemoMgr::readSetAnim(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B1E7C void DemoMgr::readStartSe(DemoScript* script, sead::TokenIterator* token)
+func 004B5024 void DemoMgr::readMessageCommon(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end, bool isPausing)
+func 004B55CC void DemoMgr::readAnimEnd(DemoAnimSetting* setting, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B37A8 void DemoMgr::readStopEffect(DemoScript* script, sead::TokenIterator* token)
+func 004B0730 void DemoMgr::fadeActorEffect(s32 actorIndex, const sead::SafeString& name)
+func 004B0B3C void DemoMgr::showMessage(const sead::SafeString& file, const sead::SafeString& label, s32 speaker, DemoMessagePosition position, s32 frameNum, bool isPausing)
+func 004B3948 void DemoMgr::onEventCalc(Event* event)
+func 00490AB8 void sead::MethodTreeNode::pushFrontChild(sead::MethodTreeNode* child)
+func 00490B60 void sead::MethodTreeNode::call()
+func 0049A020 static void sead::MethodTreeMgrCtr::callDrawTop(sead::MethodTreeMgrCtr* mgr)
+func 0049AFD0 void swapFirstRows(sead::Matrix44f* matrix)
+func 0049B1BC bool sead::Path::getDriveName(sead::BufferedSafeString* out, const sead::SafeString& path)
+func 0049B2D0 void sead::Path::getPathExceptDrive(sead::BufferedSafeString* out, const sead::SafeString& path)
+func 0049B570 bool sead::Path::getExt(sead::BufferedSafeString* out, const sead::SafeString& path)
+func 0049BA90 sead::Arena::Arena()
+func 0049BAA4 sead::Arena::~Arena()
+func 0049BCB8 void sead::Thread::run()
+func 00676500 s32 sead::MessageQueue::pop(s32 blockType)
+func 0049C154 void sead::Color4f::setLerp(const sead::Color4f& from, const sead::Color4f& to, f32 t)
+func 0049C1D4 sead::Color4f::Color4f()
+func 0049ED20 void sead::Color4u8::setLerp(const sead::Color4u8& from, const sead::Color4u8& to, f32 ratio)
+func 0049EE00 sead::Color4u8::Color4u8()
+func 0049CEC8 void sead::TaskMgr::createHeap(sead::HeapArray* out, sead::TaskCreateArg* arg)
+func 0049D060 bool sead::TaskMgr::isDestroyable(sead::TaskBase* task)
+func 0049D1E8 void sead::TaskMgr::beforeCalc()
+func 0049D1EC void sead::TaskMgr::calcCreation()
+func 0049D3D8 sead::TaskBase* sead::TaskMgr::doCreateTask(sead::TaskCreateArg* arg, sead::HeapArray* heaps)
+func 0049D8E0 void sead::TaskMgr::afterCalc()
+func 0049D8E4 void sead::TaskMgr::calcDestruction()
+func 004A07BC void sead::AudioTask::setInstance()
+func 0049E800 static void sead::AudioSystem::deleteInstance()
+func 0049FCA8 void sead::TreeNode::clearChildLinksRecursively()
+func 004A034C void sead::UnitHeap::initialize(s32 alignment, bool isUnitAligned)
+func 004A05A0 void sead::Viewport::setByFrameBuffer(sead::FrameBuffer* frameBuffer)
+func 0049E92C void sead::AudioSystem::finalize()
+func 0049BBCC s32 sead::Thread::threadFunc(s32 a1, s32 a2, s32 a3)
+func 004A19EC void xlink::ActionSlotELink::reset(xlink::UserInstanceELink* user)
+func 004A1AE0 xlink::ActionSlotELink::ActionSlotELink()
+func 004A1B00 void xlink::UserInstanceELink::killAll()
+func 004A1CDC void xlink::UserInstanceELink::fadeAll()
+func 004A1D4C xlink::TriggerStateELink::TriggerStateELink()
+func 004A1D58 void xlink::UserInstanceELink::setUpBones()
+func 004A21F8 void xlink::UserResourceELink::setUp()
+func 00581048 s32 EffectNameTable::find(const char* name)
+func 005817F0 s32 EffectNameTable::findForSound(const char* name)
+func 004A25C8 xlink::UserResourceELink::UserResourceELink(xlink::UserResourceNodeELink* node, xlink::SystemELink* system)
+func 004A3B28 xlink::SystemELink::SystemELink(nw::eft::System* effectSystem, sead::Heap* heap, s32 a3, s32 eventNum)
+func 004A2704 xlink::ResourceBuffer* xlink::ResourceBuffer::initialize(xlink::SystemELink* system, sead::Heap* heap, s32 resourceNum)
+func 004A6D24 xlink::ResourceBuffer* xlink::ResourceBuffer::initializeForSound(xlink::SystemSLink* system, sead::Heap* heap, s32 resourceNum)
+func 004A27A4 xlink::UserResourceNodeELink::UserResourceNodeELink(const char* name, sead::Heap* heap, xlink::SystemELink* system)
+func 004A3734 xlink::EventELink::EventELink()
+func 004A3954 void xlink::SystemELink::clearError(xlink::UserResourceNodeELink* user)
+func 004A3C5C void xlink::ErrorMgr::clear(xlink::UserResourceNodeELink* user)
+func 004A6354 void xlink::ActionSlotSLink::calc(xlink::UserInstanceSLink* user)
+func 004A6510 xlink::ActionSlotSLink::ActionSlotSLink()
+func 004A6568 void xlink::UserInstanceSLink::setUpBones(sead::Heap* heap)
+func 004A6710 void xlink::UserInstanceSLink::stop(xlink::LocatorSLink* locator)
+func 004A7020 void xlink::EventSLink::stop(xlink::LocatorSLink* locator)
+func 004A6784 void xlink::UserInstanceSLink::calc()
+func 004A67CC void xlink::UserInstanceSLink::calcEvents()
+func 004A693C void xlink::UserResourceSLink::setUp()
+func 004A6B60 const char* xlink::UserResourceSLink::getBoneName(s32 asset)
+func 004A6B8C s32 xlink::UserResourceSLink::countBones()
+func 004A6C38 xlink::UserResourceSLink::UserResourceSLink(xlink::UserResourceNodeSLink* node, xlink::SystemSLink* system)
+func 004A7548 xlink::SystemSLink::SystemSLink(sead::Heap* heap)
+func 004A6D68 xlink::UserResourceNodeSLink::UserResourceNodeSLink(const char* name, sead::Heap* heap, xlink::SystemSLink* system)
+func 004A6DE0 void xlink::EventSLink::free(bool isStopping)
+func 004A6E40 SoundEventState xlink::EventSLink::calc()
+func 004A7058 SoundEventState xlink::EventSLink::start()
+func 004A71C4 void xlink::EventSLink::updatePosition()
+func 004A72B4 xlink::EventSLink::EventSLink()
+func 004A74D8 void xlink::SystemSLink::destroyUser(xlink::UserInstanceSLink* user)
+func 00581924 s32 xlink::SystemSLink::findSoundId(const char* name)
+func 005819C8 bool xlink::LocatorSLink::isFollow()
+func 004F0810 void DemoActor::createShadowVolume(s32 shape, sead::Vector3f* size)
+func 004F0930 bool DemoActor::createTransModel(ModelResource* resource)
+func 004A8610 void CollisionMgr::addRoom(MapRooms* rooms)
+func 004A872C void CollisionMgr::enterStage(MapRooms* rooms)
+func 004A9178 void CollisionMgr::visitBodyPolygons(CollisionBody* body, sead::Vector3f* center, KclPolygonDelegate* delegate, f32 radius, f32 reach, s32 attributeMask, bool isCacheUsed)
+func 004A97F8 void CollisionMgr::collectCells(sead::Vector3f* start, sead::Vector3f* end, sead::PtrArrayImpl* out, s32 layer)
+func 004A99FC bool CollisionMgr::checkLists(CollisionLists* lists, sead::BoundBox3f* correction, s32 layer, HitQuery* query)
+func 004A9ADC bool CollisionMgr::checkGlobalList(sead::BoundBox3f* correction, s32 layer, HitQuery* query)
+func 004AAD4C void CollisionMgr::visitPolygons(sead::Vector3f* center, KclPolygonDelegate* delegate, s32 attributeMask, f32 radius, f32 reach, s32 layerMask, bool isCacheUsed)
+func 00581A18 s32 CollisionMgr::getCellIndex(sead::Vector3f* position, s32 room)
+func 004A5DD8 KimoSelector::KimoSelector(AnimLayout* parent, const sead::SafeString& name)
+func 004A47CC SRCRecordPanel::SRCRecordPanel()
+func 004AD1F4 void MapMgr::updateRecentStages(s32 stage, bool isForgotten)
+func 004D15E8 void MapField::updateLowVisibility()
+func 004AD5F0 static void MapField::updateAllLowVisibilities()
+func 004AD758 void MapMgr::loadCourseFlags()
+func 004AD77C void MapMgr::saveCourseFlags()
+func 004AF178 FlowFileEntry::FlowFileEntry()
+func 004AAF44 void CollisionMgr::visitShapes(sead::Vector3f* center, S_004AAF44_* delegate, s32 attributeMask, f32 radius, f32 a5, s32 layerMask)
+func 004A17A4 void orthonormalizeFromX(sead::Vector3f* axes)
+func 004A17E4 void orthonormalizeFromZ(sead::Vector3f* axes)
+var 00694F04 s32 sDemoAnimKindFlags[4]
+var 006A8B40 f32 cColorElementMax
+var 006A8B44 f32 cColorElementMin
+var 00714E58 sead::AudioTask* sAudioTask
+var 007165A4 sead::AudioSystemDisposer* sAudioSystemDisposer
+var 00715164 u8 sDefaultDevicePosture
+var 00714588 sead::SafeString sKimoSelectorNumberName
+var 00714590 const char* sKimoSelectorGroupNames[8]
+var 00734498 sead::PtrArrayImpl sPolygonCells
+var 007344A4 void* sPolygonCellBuffer[100]
+var 00734634 sead::PtrArrayImpl sShapeCells
+var 00734640 void* sShapeCellBuffer[100]
+var 007344A0 void** sPolygonCellPtrs
+local 004B0CD8 amount=0,0.5.s0 outRate=22,0.6.s2 inRate=a,0.2.s1 frame=0,0.3.r2 isFading=1f,1.1.r0
+local 004B0DB4 name=b48 nameBuffer=b3c cameraAnim=0,0.30.r5 prevHeap=2c,1.0.r6 nameTop=0,0.22.r6 cameraAnims=0,0.23.r5 command=31,0.3.r0 restoredHeap=40,0.5.r1
+local 004B0F04 shape=b20c8 modelName=b138 resourceName=b114 value=bac shapeSize=b90 name=b7c actor=86,1.0.r4 shapeKind=fa,1.0.r5 isLinkName=0,0.25.r0 isLinkCreated=1c,1.7.r0 isCreated=36,0.1.r0 last=73,0.0.r0 isLink=7b,0.6.r5 actorIndex=7b,0.9.r0 isCone=f3,0.5.r0 isPyramid=12e,0.5.r0 isCube=137,0.5.r0 isCylinder=140,0.5.r0 modelNameTop=4a,0.26.r1 lastChar=76,0.0.r2 actors=d2,0.1.r0 index=2c,0.1.r4 length=6b,0.0.r0
+local 004B144C value=b40 valueBuffer=b34 prevHeap=2a,1.0.r5 command=2f,0.3.r0 restoredHeap=3f,0.5.r1
+local 004B1580 actorIndex=0,0.17.r0 prevHeap=36,1.0.r6 command=3b,0.3.r0 restoredHeap=50,0.5.r1
+local 004B1700 seName=b70 seNameBuffer=b64 actorName=b40 actorNameBuffer=b34 actorIndex=0,0.17.r0 prevHeap=32,1.0.r6 seNameTop=17,0.15.r1 command=37,0.3.r0 commandSeName=3f,0.16.r4 restoredHeap=56,0.5.r1 length=17,0.16.r0
+local 004B18A0 position=b7c value=b70 valueBuffer=b64 paintingName=b44 paintingNameBuffer=b38 paintingIndex=0,0.17.r0 hasPosition=17,0.0.r4 prevHeap=48,1.0.r8 command=4d,0.3.r0 restoredHeap=62,0.5.r1
+local 004B1B28 paintingName=b38 paintingNameBuffer=b2c paintingIndex=0,0.17.r0 prevHeap=1a,1.0.r7 command=1f,0.3.r0 restoredHeap=30,0.5.r1
+local 004B1C34 setting=b9c animName=b80 animNameBuffer=b74 actorName=b54 actorNameBuffer=b48 actorIndex=0,0.19.r4 animLists=25,0.0.r6 kind=25,0.3.r0 anims=31,0.1.r0 actors=3a,0.2.r1 actor=3d,1.0.r2 command=61,0.3.r0 prevHeap=5c,1.0.r6 anim=69,0.8.r1 nextAnim=69,0.9.r2 restoredHeap=81,0.5.r1
+local 004B1E7C seName=b70 seNameBuffer=b64 actorName=b40 actorNameBuffer=b34 actorIndex=0,0.17.r0 prevHeap=32,1.0.r6 seNameTop=17,0.15.r1 command=37,0.3.r0 commandSeName=3f,0.16.r4 restoredHeap=56,0.5.r1 length=17,0.16.r0
+local 004B5024 file=bc0 label=b12c positionName=b158 value=bec waitFrame=bf4 frameNum=b7c doesPause=0,0.6.r10 position=0,0.28.r9 isUpper=44,0.5.r0 isMiddle=6c,0.0.r0 firstChar=82,0.6.r0 prevWaitHeap=97,1.0.r11 waitCommand=9d,0.2.r0 speaker=b9,0.1.r5 isZelda=c1,1.0.r0 isHilda=d7,1.0.r0 isMediumGanon=ec,1.0.r0 isRent=f9,1.0.r0 isSister=105,1.0.r0 prevHeap=10b,1.0.r11 command=111,0.4.r0 restoredWaitHeap=b2,0.2.r1 restoredHeap=15b,0.5.r1
+local 004B55CC value=b98 valueBuffer=b8c blendFrame=b6c nextAnimName=b68 nextAnimNameBuffer=b5c nextBlendFrame=b3c clothesFrame=95,1.0.r0 nextAnimNameTop=17,0.7.r1 length=17,0.8.r0 last=64,0.1.r0 lastChar=2e,0.0.r2 valueTop=4d,0.14.r1 valueLength=4d,0.15.r0 lastValue=6d,0.0.r0 lastValueChar=70,0.0.r2
+local 004A21F8 params=16,0.5.r1 sets=16,0.10.r1 triggers=16,0.14.r1 nextSetIndex=c4,0.3.r0 setIndex=c4,0.5.k-60 groupNames=16,0.26.k-44 conditionNames0=16,0.28.k-56 conditionNames1=16,0.30.k-52 conditionNames2=16,0.32.k-48 assetSet=3c,0.3.r11 assetIndex=c0,0.1.r10 asset=4a,0.5.r6 condition0=51,1.0.r0 condition1=5b,1.0.r0 condition2=65,1.0.r0 groupId=72,0.4.r0 resourceNum=79,0.7.r8 resourceId=79,0.6.r4 emitterSetId=88,0.3.r0 emitterSetOffset=8f,0.4.r3 emitterNum=8f,0.9.r2 emitters=9c,0.2.r3 emitter=9f,0.1.r0 actionOffset=d0,0.1.r2 action=d0,0.3.r1 triggerIndex=d0,0.7.r0 trigger=da,0.3.r2
+local 004A693C setIndex=0,0.2.r8 actions=0,0.10.r1 assets=0,0.14.r1 triggers=0,0.18.r1 names=0,0.22.r1 conditionNames=1c,0.2.r1 conditionNames0=1c,0.4.r9 conditionNames1=1c,0.4.r10 assetSet=23,0.3.r7 assetIndex=23,0.8.r6 asset=2e,0.2.r4 condition0=36,1.0.r0 condition1=3f,1.0.r0 actionIndex=82,0.1.r8 action=5e,0.3.r7 triggerIndex=78,0.3.r6 trigger=69,0.2.r4
+local 004A1D58 needsPosition=0,0.4.r10 assetIndex=0,0.6.r6 asset=f,0.4.r8 bone=f,0.7.r7 boneName=f,0.8.r9 triggerState=4e,0.6.r8 triggerBoneName=4e,0.7.r7 triggerMatrix=5a,0.4.r0
+local 004A6568 maxBoneNum=0,0.4.r0 boneNum=1e,0.9.r6 assetIndex=2a,0.1.r5 boneName=17,0.4.r1 bone=1e,0.8.r0
+local 004A6E40 callbackArg=b20
+local 004A7058 startResult=b1c callbackArg=b18 isStarted=1b,0.3.r0 nextState=2b,1.0.r0
+local 004A6354 triggerIndex=66,0.1.r4 trigger=13,0.2.r5 isHold=28,0.1.r0 currentFrame=13,0.3.r0
+local 004A6B8C boneNum=0,0.1.r0 setIndex=0,0.2.r3 assetSet=9,0.1.r1 assetIndex=11,0.1.r1 boneName=11,0.4.r2
+local 004A3138 matrix=ba8 offset=b74 scales=b60 scaledOffset=b54 localMatrix=b48 assetScale=7,0.3.s1
+local 004A2E80 offset=ba4 scales=b90 scaledOffset=b84 localMatrix=b78 worldMatrix=b48 assetScale=7,0.3.s1
+local 004A2F38 matrix=b88 scales=b4c localMatrix=b40
+local 004A71C4 position=b20
+local 004A19EC event=0,0.6.r5 nextEvent=8,0.3.r7 triggerState=2f,0.0.r1 triggerIndex=2a,0.1.r0
+local 004A3968 resourceNode=d,0.3.r4 newNode=23,0.3.r0 userMemory=37,0.3.r0 user=3c,1.0.r5 userHeap=0,0.1.r7
+local 004A72F4 resourceNode=17,0.2.r4 newNode=1f,0.3.r0 userMemory=37,0.3.r0 user=40,1.0.r5 userHeap=0,0.1.r7
+local 0049CEC8 direction=29,1.0.r11 parentTask=1d,0.0.r0 keptSize=45,0.5.r1 newHeap=25,0.1.r10
+local 0049D1EC heapArray=b40 contextNum=7,0.2.F0 context=e,1.0.r7 task=13,0.0.r6 newTask=1b,0.11.r1 taskHeap=2c,0.1.r0 outTask=3c,0.4.r0 createEvent=3c,0.5.r5 node=44,0.0.r0 nextNode=4f,0.1.r4 delegate=46,0.2.r0 event=53,0.4.r6 slotNode=53,0.9.r5 slot=5e,0.0.r4 slotList=63,0.0.r8
+local 0049D3D8 classId=b38 constructArg=b30 prevHeap=10,1.0.r8 primaryHeap=0,0.13.r1 task=15,0.9.r4 restoredHeap=15,0.10.r1
+local 0049D4A8 prevHeap=2b,1.0.r4 task=0,0.16.r5 taskHeap=17,0.1.r2 primaryHeap=24,0.5.r1 restoredHeap=30,0.5.r1 node=78,0.9.r0 nextNode=8d,0.1.r4 delegate=84,0.2.r0 slotNode=91,0.1.r6 connectedSlot=96,0.0.r4 slotList=9b,0.0.r9
+local 0049B1BC separator=17,0.6.r0 isFound=1f,1.0.r0 length=21,0.1.r4
+local 0049B570 dot=17,0.6.r0 pathLength=21,0.5.r0 ext=38,0.5.r1 extChar=3f,0.0.r2 hasSlash=44,0.0.r0
+local 0049B2D0 separator=17,0.6.r0 outTop=6f,0.1.r9 outLength=30,0.6.r10 length=41,0.5.r4 bufferSize=51,0.1.r0 end=96,0.9.r0 rest=6c,1.1.r0 clearedLength=6f,0.6.r10 restLength=80,0.5.r4 restBufferSize=90,0.1.r0
+local 004A97F8 startCell=0,0.11.r6 endCell=0,0.18.r0 firstCell=0,0.24.r0 rowNum=1b,0.1.r2 columnNum=1b,0.7.r2 rowEnd=1b,0.8.r9 columnEnd=29,1.1.r7 rowCell=2c,0.2.r2 cell=35,0.0.r8 foundNum=1b,0.12.r6 row=1b,0.13.r12 column=32,0.1.r1
+local 004A99FC isHit=0,0.8.r8 collider=15,0.0.r0 isColliderHit=21,0.1.r0 colliderCorrection=1c,0.1.r1 node=10,0.0.r4
+local 004A9ADC isHit=0,0.4.r8 collider=12,0.0.r0 isColliderHit=1e,0.1.r0 colliderCorrection=19,0.1.r1 node=e,0.0.r4
+local 004A9640 totalCorrection=b48 isHit=0,0.13.r5 node=43,1.0.r0 lists=46,0.0.r4
+local 004A8F40 totalCorrection=b40 isHit=0,0.13.r5
+local 004A8610 mapRoom=0,0.10.r1 listsNode=0,0.14.r0 shownRoomNum=1c,0.0.r8 shownListsNode=26,0.6.r0
+local 004A8BFC actorRoom=21,0.0.r0 oldList=3c,0.0.r5 newList=3c,0.1.r6
+local 004A9178 localBox=b3078 localPoint=b3084 localCenter=b2084 localRadius=b88 box=b68 corner=b78 cornerZ=b1078 localCorner=b1060 localCornerZ=b2060 boxMin=b50 boxMax=b84 shapeCenter=b1084
+local 004AAF44 extent=b70 rangeMin=b60 rangeMax=b54 sphere=bcc layer=23,0.12.k-100 shape=91,0.0.r1 endNode=4c,1.0.r8 cell=4c,1.1.r0 node=94,0.0.r4 body=54,0.0.r5 lists=9a,0.2.r9 layerOffset=9a,0.5.k-208 listsEndNode=a1,0.1.r8 listsNode=a9,0.0.r4 listsBody=ac,0.0.r5
+local 004AAD4C extent=b70 rangeMin=b64 rangeMax=b58 layer=74,0.0.r10 cellIndex=2d,0.10.r7 foundNum=3a,0.2.F0 cell=3d,1.1.r6 node=44,0.0.r4 listsOffset=55,0.1.r9 layerOffset=55,0.2.r11 lists=6d,0.2.r7 endNode=5d,0.0.r6 listsNode=5d,0.1.r4
+local 004995A4 alignment=0,0.3.r6 address=24,0.1.r0
+local 0054F554 locator=b20 actors=0,0.3.r0 actor=7,0.0.r0 eventPlayer=b,0.3.r5 name=b,0.9.r2
+local 004B0730 actors=0,0.2.r0 actor=5,0.0.r0 eventPlayer=a,0.3.r5 assetName=a,0.9.r1 events=16,0.4.r0 nodeOffset=16,0.5.r5 event=16,0.8.r4 emitterSet=2c,0.0.r0 effect=2c,0.1.r1
+local 004A028C isLocked=0,0.5.r1 unitNum=c,0.7.r0 wordIndex=c,0.13.r0 unitWords=c,0.17.r2 leftNum=1e,1.1.r3
+local 00580EC4 absAlignment=0,0.2.r0 extraBits=0,0.4.F0 isLocked=b,1.0.r1 start=10,0.2.r0
+local 00580E64 isLocked=0,0.4.r1 freeSize=b,0.1.r5
+local 004A034C isLocked=0,0.5.r1 unitStart=e,0.4.r0 units=1b,0.1.r7 unitSize=1b,0.6.r6 areaSize=1b,0.7.r0 lastUnit=1b,0.16.r12 wordIndex=1b,0.17.r0 unitWords=1b,0.20.r1 leftNum=30,1.1.r2
+local 004A0E58 allocFailedArg=b38 alignedSize=7,0.3.r7 absAlignment=7,0.5.r0 extraBits=7,0.7.F0 isLocked=1d,0.3.r1 directedAlignment=26,0.1.r0 address=6b,0.2.r10 end=2a,0.4.r1
+local 004A107C heapSize=0,0.0.r6 alignedSize=1a,0.1.r6 memory=1e,0.5.r0 created=2e,1.0.r0 frameHeap=4c,0.0.r4 heapAtEnd=30,0.6.r0 isLocked=4c,0.4.r1 freeStart=56,0.2.r0 heapStart=5d,1.1.r1 usableSize=5d,1.2.r0
+local 004A0038 unitAlignment=0,0.0.r4 absAlignment=13,0.1.r0 heapSize=1f,0.5.r8 memory=1f,0.11.r0
+local 004A143C entry=e,1.0.r2 halfEntry=b,1.0.r3 crc=18,0.2.r2 bytes=1c,0.1.r0 firstByte=1f,0.0.r12 pairNum=24,0.0.r1 tableIndex=26,0.4.r4 secondByte=26,0.5.r12 halfCrc=26,0.8.r2
+local 00499800 isOpened=0,0.2.r0 infoBlock=6,0.5.r0 stringBlock=19,0.5.r0 isLoaded=28,0.0.r6
+local 004B0B3C speakerName=b60 message=b40
+local 004AD670 animNumMax=1e,0.1.F1 isLoop=27,0.7.r1 newAnim=20,1.0.r0
+local 004AD5F0 actorPtr=14,0.4.r4 actor=11,0.0.r0
+local 004AD7A0 column=0,0.6.r1 row=f,0.2.r0 columnPos=0,0.5.s2 rowPos=f,0.0.s0
+local 004AD1F4 clampedStage=0,0.2.r0 newStage=14,0.4.r7 offset=97,0.1.r2 index=21,0.1.r1 firstStage=35,0.1.r1 secondStage=4b,0.1.r2 newIndex=c5,0.4.r0
+local 004D1630 effectName=b7c length=1c,0.0.r4 nameLength=3f,0.10.r8 suffixLength=67,0.0.r4 restSize=68,0.1.r0 end=6e,0.10.r0
+local 004D15E8 isElsewhere=7,0.2.r0
+local 0049E9DC newRenderer=2f,0.3.r0 newPlayer=3b,0.3.r0 newStopper=47,0.3.r0 module=78,0.1.r5
+local 004A5DD8 newNumberWidget=0,0.14.r0 newLayout=e4,0.0.r7 newTouchArea=12a,0.6.r0
+local 004A4388 message=b78 messageLabel=b68 isRecordText=34,0.0.r0 length=43,0.28.r0 number=3d,0.1.r4
+local 004B3948 location=b28 isLastDemo=9,0.13.r0 entrance=46,0.7.r2 course=46,0.8.r1 stage=46,0.10.r3 isRequested=5e,0.0.r0

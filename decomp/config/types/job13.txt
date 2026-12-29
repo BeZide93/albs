@@ -1,0 +1,599 @@
+class 006C5AC4 EnemyGibdo
+class 006C5BAC EnemyGiibo
+class 006DB340 EnemyJellyGiibo
+class 006C5C94 EnemyGooze
+class 006C5D7C EnemyHinox
+class 006C5E64 EnemyHover
+class 006C5F4C EnemyKeese
+class 006C6034 EnemyLynel
+class 006C611C EnemyPamet
+class 006C6204 EnemyPeace
+class C_006F4410 EnemyGibdoDelegate
+class C_006F441C EnemyGiiboDelegate
+class C_006F4944 EnemyJellyGiiboDelegate
+class C_006F4428 EnemyKeeseDelegate
+class C_006F4434 EnemyLynelDelegate
+class C_006E3714 EnemyLynelJointCallback
+class C_006F4440 EnemyPametDelegate
+class C_006E0AA8 LoadingFader
+class C_006F5CAC sead::GraphicsContext
+class C_006EF598 LayoutMgrDisposer
+class C_006EF5A8 WorldRendererDisposer
+class C_006C632C ButtonWidget
+class C_006E8138 SRCRecordList
+class C_006F3530 SRCRecordCompleteWindow
+class C_006F3938 SRCMedalWindow
+class C_006C6380 GameTextBox
+class S_0012F08C_ TextSpan
+class C_006DE7F0 RoomChangeEvent
+class S_002923B0_ RoomExit
+class S_C_006C63F4_54 ActorModelNode
+class C_006F7E60 SRCRecordPanel
+same S_004A42B8 C_006F7E60
+same S_00124A4C EnemyGibdo
+same S_00124D94 EnemyGibdo
+same S_00124A4C_ ContactInfo
+same S_00124D94_ ContactInfo
+same S_00123EC4 EnemyGibdo
+same S_00123EC4_ ContactInfo
+same S_002AA6D4 ActorParam
+same S_00126088 EnemyGiibo
+same S_002AA3F4 EnemyJellyGiibo
+same S_004F9554 CollisionShape
+same S_00128CEC ActorParam
+same S_001289E0 EnemyKeese
+same S_001289E0_ ContactInfo
+same S_0012ABB8 ActorParam
+same S_0012A868 EnemyLynel
+same S_0012BDAC EnemyPamet
+same S_00323BFC FaderDrawInfo
+same S_0034B520 FaderDrawInfo
+same S_00539418 sead::Viewport
+same S_00480C60 SRCMedalWindow
+same S_0048C320 sead::PtrArrayImpl
+same S_0060B5C4 LayoutWindow
+same S_0060B5C4_ LayoutWindow
+same S_0012F08C GameTextBox
+same S_00580160 sead::Vector3f
+same S_00580170 sead::Vector3f
+same S_00580180 sead::Vector3f
+same S_001329C4 ActorModel
+same S_002769DC MapRooms
+same S_00276D80 MapRooms
+same S_0053B3E8 MapRooms
+same S_004A8610 MapRooms
+same S_002761A0 MapRooms
+same S_00276ED4 MapRooms
+same S_0016E8A8 MapRoom
+same S_0016E8A8_30C_0 MapRoom
+same S_00581C5C_30C_0 MapRoom
+same S_0016E87C MapRoom
+same S_0016E898 MapRoom
+same S_0016E8F8 MapRoom
+same S_0016E930 MapRoom
+same S_0016E95C MapRoom
+same S_0016E9D4_ MapRoom
+same S_0016EA5C MapRoom
+same S_0016E7AC MapRoom
+same S_0016E820 MapRoom
+same S_0016E834 MapRoom
+same S_002FD59C RoomChangeEvent
+same S_002FD5E4 RoomExit
+same S_004CE008 ActorModel
+same S_005478B0 ActorParam
+same S_0019AD50 PadMgr
+same S_0058124C SRCRecordPanel
+same S_001E8B28 CameraStack
+enum Actor/Enemy/GibdoMode s32 { cGibdoMode_Chase = 0, cGibdoMode_GoHome = 1, cGibdoMode_Wander = 2 }
+file C_006C5AC4 Actor/Enemy/EnemyGibdo
+file C_006C5BAC Actor/Enemy/EnemyGiibo
+file C_006DB340 Actor/Enemy/EnemyJellyGiibo
+file C_006C5C94 Actor/Enemy/EnemyGooze
+file C_006C5D7C Actor/Enemy/EnemyHinox
+file C_006C5E64 Actor/Enemy/EnemyHover
+file F_0012799C Actor/Enemy/EnemyKeeseStates
+file F_00129460 Actor/Enemy/EnemyLynelStates
+file F_0012B444 Actor/Enemy/EnemyPametStates
+file C_006C6204 Actor/Enemy/EnemyPeace
+file F_00125828 Actor/Enemy/EnemyGiiboDie
+file C_006C5F4C Actor/Enemy/EnemyKeese
+file C_006C6034 Actor/Enemy/EnemyLynel
+file C_006C611C Actor/Enemy/EnemyPamet
+file C_006E3714 Actor/Enemy/EnemyLynelJointCallback
+file C_006E0AA8 Scene/LoadingFader
+file F_0012E708 Layout/LayoutMgrShowCapture
+file F_0012E794 Layout/LayoutMgrHideCapture
+file C_006EF598 Layout/LayoutMgrDisposer
+file C_006EF5A8 Gfx/WorldRendererDisposer
+file C_006C632C Layout/ButtonWidget
+file F_0012CA7C Layout/ButtonWidgetExecute
+file F_0012CBC4 Layout/ButtonWidgetEnter
+file ItemIcon Layout/ItemIcon
+file C_006F3938 Menu/SRCMedalWindow
+file C_006C6380 Layout/AutoScaleTextBox
+file F_0012F08C Layout/AutoScaleTextBoxFit
+file F_0012F60C Gfx/WorldRendererSetFar
+file F_0012F75C Gfx/WorldRendererSetNear
+file F_0012FC20 Gfx/WorldRendererCamera
+file F_0012FDD0 Gfx/WorldRendererTilt
+file F_00130334 Gfx/WorldRendererSelectList
+file F_001329C4 Gfx/WorldRendererAddModel
+file C_006DE7F0 Event/RoomChangeEvent
+file BootLoadFader Scene/BootLoadFader
+note EnemyGibdo A Gibdo, the mummy in bandages: walks in steps of a quarter turn after the player, and fire turns it into a Stalfos.
+note EnemyGibdo::isWayBlocked Whether the wall is still in the way of the direction that the Gibdo really wants to go.
+note 00124A4C A wall ahead makes it turn aside and walk along the wall until there is a way through.
+note EnemyGiibo The nucleus of a Giibo (Gibo): its jelly swims ahead and it follows; it can only be hurt outside of the jelly.
+note 0051D960 Whether the nucleus is where its jelly is.
+note 00126088 Bounces off the walls.
+note 00125A6C The jelly was destroyed with the nucleus frozen in it.
+note EnemyJellyGiibo The jelly of a Giibo, made by its nucleus.
+note 002A9934 The nucleus was destroyed.
+note 001258CC The jelly was frozen while the nucleus was inside.
+note 001257AC The nucleus always looks to the camera.
+note 002A9AB8 The jelly always looks to the camera.
+note 004D80A4 Leaves the height as it is.
+note 0058A960 The player's shield stopped the attack in this frame.
+note EnemyHover A Hover, which glides over the water in one of eight directions: toward the player when near, else by chance or away from a wall.
+note 0012710C Directions are eighths of a turn, from 0 at 45 degrees.
+note EnemyKeese A Keese or a Chasupa: rests on the ground until the player comes near (or a flag wakes it), then flies at the player.
+note 001289E0 A needle roller wakes it instead of being an attack that was blocked.
+note EnemyLynelJointCallback Turns the head of a Lynel: 70 percent of the angle in the head's joint, the rest in the chest's.
+note EnemyLynel A Lynel: looks around, walks near its home and breathes fire at the player; one kind throws fire balls, too.
+note 00129460 Something solid lies between the Lynel and the target.
+note 00129D60 Turns the head to one side, waits, turns it to the other and at last to the front.
+note 00129EE4 Near: a blaze. Farther away: a fire ball. Out of sight: back to waiting.
+note 0012A868 Turns around at a wall.
+note EnemyPamet A Pamet (Terrorpin), a turtle: only when a hammer has turned it over, it can be hurt until it gets up again.
+note 0012B9E0 A shock wave turns the Pamet over, or back when it lies already.
+note LoadingFader The fader with the loading window over black.
+note BootLoadFader The fader of the start: waits until the load icon has closed.
+note sead::FaderTaskBase::onFadeChange 0 fade-in starts, 1 it is over, 3 fade-out is over.
+note ButtonWidget A button of a menu, for pen and pad: Stanby (waits), Select (under the pen or chosen with the pad), Decide (pressed).
+note 004826A0 updateWait of two of the children; a flag of theirs at A8 presses the button without a touch.
+note 004827A0 startIn of the same two children.
+note 002317C0 mMode: 0 plays forward, 1 shows the first frame, 2 plays backward, 3 shows the last frame, 4 starts at mFrame.
+note ItemIcon The picture of an item in a menu.
+note SRCRecordList The list of the 50 StreetPass medals (SRC, surechigai): six panels that scroll, and how many there are.
+note 003A06F0 Puts the medal into the middle of the list.
+note 003A0C98 Counts the medals when num is negative.
+note SRCMedalWindow Shows the medals just earned for StreetPass, one after the other: scrolls to it, turns it over, counts it.
+note 00480C60 Opens only when there is a new medal.
+note GameTextBox The game's text box: with AutoScale in its user data it makes the text narrower (to 80 percent at most) so that it fits.
+note 00583678 The width of the longest line, as a part of the given width.
+note 0012FDD0 The models lean back, so that more than their heads is seen from above: how much depends on the pitch of the camera.
+note 0051E8AC Something that faces away from the camera leans by frontRate less.
+note MapRoom One room (area) of a map. Its states: Sleep, FadeIn, Active, FadeOut, Destroy.
+note RoomChangeEvent While the player goes into another room: moves the camera there and wakes the actors of that room.
+note 002FDCEC mKind: 1 a room next to this one, 2 a room above or below, 3 a room of another stage, 4 like 2 with a player who is not of normal size, 5 the menu does it.
+note 0053B3E8 The room whose center is nearest, of those around the position; tells whether it is another one than now.
+note 001303C8 For the models of a room that is just being left through the floor or the ceiling.
+note 003A0990 Goes through the panels and does nothing with them.
+field EnemyGibdoDelegate 4 EnemyGibdo* mOwner
+field EnemyGibdoDelegate 8 s32 mFunction[2]
+field EnemyGibdo 8E0 sead::Vector3f mToTarget
+field EnemyGibdo 8EC s32 mTargetAngle
+field EnemyGibdo 8F0 f32 mTurnSpeed
+field EnemyGibdo 8F8 f32 mWalkFrames
+field EnemyGibdo 8FC s32 mStalfosId
+field EnemyGibdo 930 sead::Vector3f mBlockedForward
+field EnemyGibdo 93C u8 mBlockedDirection
+field EnemyGibdo 940 s32 mBranchCheckFrames
+field EnemyGibdo 944 Timer mIgnoreHitTimer
+field EnemyGibdo 950 xlink::EventELink* mTransformEffect
+field EnemyGibdo 954 s32 mTransformEffectId
+field EnemyGibdo 958 bool mIsBlockedAgain
+field EnemyGibdo 959 bool mIgnoresHits
+field EnemyGibdo 95A bool mWillTransform
+field EnemyGibdo 8F4 GibdoMode mMode
+field EnemyGiiboDelegate 4 EnemyGiibo* mOwner
+field EnemyGiiboDelegate 8 s32 mFunction[2]
+field EnemyJellyGiiboDelegate 4 EnemyJellyGiibo* mOwner
+field EnemyJellyGiiboDelegate 8 s32 mFunction[2]
+field EnemyGiibo 8E0 s32 mJellyId
+field EnemyGiibo 8E4 s32 mMoveAngle
+field EnemyGiibo 8E8 s32 mWaitFrames
+field EnemyGiibo 8EC s32 mMoveFrames
+field EnemyGiibo 8F0 bool mIsUnited
+field EnemyGiibo 8F1 bool mWasInJelly
+field EnemyJellyGiibo 8E0 s32 mNucleusId
+field EnemyJellyGiibo 8E4 Timer mWaitTimer
+field EnemyJellyGiibo 8F0 s32 mTargetAngle
+field EnemyJellyGiibo 8F4 s32 mMoveAngle
+field EnemyJellyGiibo 8F8 s32 mMoveFrames
+field EnemyJellyGiibo 8FC bool mWasHurt
+field EnemyJellyGiibo 8FD bool mIsUnited
+field EnemyJellyGiibo 8FE bool mHadNucleus
+field EnemyJellyGiibo 8FF bool mIsNucleusFrozen
+field EnemyHover 8E0 s32 mTargetAngle
+field EnemyHover 8E4 f32 mSpeed
+field EnemyHover 8E8 s32 mWaitFrames
+field EnemyHover 8EC u8 mDirection
+field EnemyHover 8ED bool mHitWall
+field EnemyKeeseDelegate 4 EnemyKeese* mOwner
+field EnemyKeeseDelegate 8 s32 mFunction[2]
+field EnemyKeese 8E0 Timer mTimer
+field EnemyKeese 8EC s32 mFlyStep
+field EnemyKeese 8F0 f32 mFlySpeed
+field EnemyKeese 8F4 s32 mFlyAngle
+field EnemyKeese 8F8 sead::Vector3f mTargetPosition
+field EnemyKeese 904 f32 mRestHeight
+field EnemyKeese 908 s32 mTurnFrames
+field EnemyKeese 90C u8 mBehavior
+field EnemyKeese 910 EnemyKeeseDelegate mGuardContactDelegate
+field EnemyKeese 920 bool mIsDisturbed
+field EnemyKeese 924 s32 mNoReactionFrames
+field EnemyKeese 928 bool mRestsAtHome
+field EnemyLynelDelegate 4 EnemyLynel* mOwner
+field EnemyLynelDelegate 8 s32 mFunction[2]
+field EnemyLynelJointCallback 4 EnemyLynel* mOwner
+field EnemyLynelJointCallback 8 s32 mHeadJoint
+field EnemyLynelJointCallback C s32 mChestJoint
+field EnemyLynelJointCallback 14 s32 mAngle
+field EnemyLynelJointCallback 18 s32 unk18
+field EnemyLynel 8F0 EnemyLynelJointCallback mJointCallback
+field EnemyLynel 90C sead::Vector3f mMouthPosition
+field EnemyLynel 918 sead::Vector3f mHomePosition
+field EnemyLynel 924 s32 mNoseJoint
+field EnemyLynel 928 s32 mMouthJoint
+field EnemyLynel 92C f32 mSpeed
+field EnemyLynel 930 s32 mTargetAngle
+field EnemyLynel 934 s32 mFirePitch
+field EnemyLynel 938 s32 mTargetHeadAngle
+field EnemyLynel 93C s32 mFireAngle
+field EnemyLynel 944 Timer unk944
+field EnemyLynel 950 Timer mBlazeTimer
+field EnemyLynel 95C Timer mLookTimer
+field EnemyLynel 968 Timer mStateTimer
+field EnemyLynel 974 u8 mLookStep
+field EnemyLynel 975 u8 mBlazeStep
+field EnemyLynel 977 bool mSeesPlayer
+field EnemyLynel 979 bool mHasFired
+field EnemyLynel 97A bool mHasTurnedAtWall
+field EnemyLynel 97B bool mIsReacting
+field EnemyLynel 97C bool mThrowsFireBalls
+field EnemyPametDelegate 4 EnemyPamet* mOwner
+field EnemyPametDelegate 8 s32 mFunction[2]
+field EnemyPamet 8E0 HitAttr* mLyingHitAttr
+field EnemyPamet 8F4 s32 mTargetAngle
+field EnemyPamet 8F8 sead::Vector3f* mTarget
+field EnemyPamet 8FC sead::Vector3f unk8FC
+field EnemyPamet 908 s32 mWalkStep
+field EnemyPamet 90C f32 mJumpHeight
+field EnemyPamet 910 bool mIsWallAhead
+field LoadingFader 1EC LayoutWindow* mWindow
+field LoadingFader 1F0 sead::GraphicsContext mGraphicsContext
+field LoadingFader 2D8 s32 mFadeOutFrames
+field LoadingFader 2DC s32 mWaitFrames
+field LoadingFader 2E0 s32 mFadeInFrames
+field BootLoadFader 1EC sead::GraphicsContext mGraphicsContext
+field sead::GraphicsContext 4 bool mDepthTestEnable
+field sead::GraphicsContext 5 bool mDepthWriteEnable
+field sead::GraphicsContext 8 s32 mDepthFunc
+field sead::GraphicsContext C s32 mCullingMode
+field sead::GraphicsContext 10 bool mBlendEnable
+field sead::GraphicsContext 14 s32 mBlendFactorSrcRGB
+field sead::GraphicsContext 18 s32 mBlendFactorSrcA
+field sead::GraphicsContext 1C s32 mBlendFactorDstRGB
+field sead::GraphicsContext 20 s32 mBlendFactorDstA
+field sead::GraphicsContext 24 s32 mBlendEquationRGB
+field sead::GraphicsContext 28 s32 mBlendEquationA
+field sead::GraphicsContext 2C sead::Color4f mBlendConstantColor
+field sead::GraphicsContext 3C bool mAlphaTestEnable
+field sead::GraphicsContext 40 s32 mAlphaTestFunc
+field sead::GraphicsContext 44 f32 mAlphaTestRef
+field sead::GraphicsContext 48 bool mColorMaskR
+field sead::GraphicsContext 49 bool mColorMaskG
+field sead::GraphicsContext 4A bool mColorMaskB
+field sead::GraphicsContext 4B bool mColorMaskA
+field sead::GraphicsContext 4C bool mStencilTestEnable
+field ButtonWidget 38 LayoutAnim mReleaseAnim
+field ButtonWidget 44 LayoutAnim mTouchAnim
+field ButtonWidget 50 LayoutAnim mSelectAnim
+field ButtonWidget 5C LayoutAnim mDecideAnim
+field ButtonWidget 8C bool mIsDecided
+field TouchArea 0 LayoutWidget* mWidget
+field ItemIcon 30 LayoutAnim mItemAnim
+field ItemIcon 3C LayoutAnim mOnOffAnim
+field ItemIcon 48 nw::lyt::Pane* mItemPane
+field ItemIcon 4C s32 mItemFrame
+field SRCRecordList 1C AnimLayout* mCountLayout
+field SRCRecordList 20 AnimLayout* mListLayout
+field SRCRecordList 24 LayoutAnim mCompleteAnim
+field SRCRecordList 30 LayoutAnim mScrollAnim
+field SRCRecordList 3C LayoutAnim mCountAnim
+field SRCRecordList 388 u32 mMedals[2]
+field SRCRecordList 390 s32 mMedalNum
+field SRCRecordList 394 s32 mFirstMedal
+field SRCRecordList 398 s32 mTargetFirstMedal
+field SRCRecordList 39C s32 mFrame
+field SRCRecordList 3A0 f32 mScrollRate
+field SRCMedalWindow 98 LayoutWindow mCountWindow
+field SRCMedalWindow 10C SRCRecordList* mList
+field SRCMedalWindow 110 SRCRecordCompleteWindow* mCompleteWindow
+field SRCMedalWindow 114 u32 mNewMedals[2]
+field SRCMedalWindow 11C s32 mMedal
+field GameTextBox 148 bool mAutoScale
+field TextSpan 0 const char* mText
+field TextSpan 8 s32 mSize
+field nw::lyt::DrawInfo 74 sead::Matrix34f mModelViewMtx
+field nw::lyt::DrawInfo A4 sead::Vector2f mLocationAdjustScale
+field WorldRenderer 2B68 sead::Vector3f mTiltAxis
+field WorldRenderer 2B74 sead::Vector3f mTiltFront
+field WorldRenderer 2B80 s32 mTiltAngle
+field WorldRenderer 2B84 sead::Matrix33f mTiltMatrix
+field WorldRenderer 2C18 bool mIsTilted
+field MapRooms 183C MapRoom mRooms[64]
+field MapRooms 15B42 s16 mPrevRoom
+field MapRoom 1C ActorParam mParam
+field MapRoom 304 sead::PtrArrayImpl mShownRooms
+field MapRoom 3C0 s32 mIndex
+field MapRoom 3C4 sead::Vector3f mCenter
+field MapRoom 3F8 f32 mFade
+field MapRoom 3FE bool mHasActors
+field RoomExit 0 sead::Vector3f mPosition
+field RoomExit 18 s32 mAngle
+field RoomExit 1E s16 mRoom
+field RoomChangeEvent 30 CameraRequest mCameraRequest
+field RoomChangeEvent 38 sead::Vector3f mCameraAt
+field RoomChangeEvent 44 CameraParam mCameraParam
+field RoomChangeEvent 70 s32 mRoom
+field RoomChangeEvent 74 s32 mPrevRoom
+field RoomChangeEvent 78 s32 mFrame
+field RoomChangeEvent 7C u8 mKind
+field RoomChangeEvent 7D bool mIsEnding
+field RoomChangeEvent 7E bool mReleasesCamera
+field RoomChangeEvent 7F bool mHasUraTextures
+field RoomChangeEvent 80 bool mIsPlayerScaled
+field MapRoom 4 f32 mMinX
+field MapRoom C f32 mMinZ
+field MapRoom 10 sead::Vector3f mMax
+field MapRoom 2E0 StateMachine<C_006C8914> mStateMachine
+field ActorModelNode 4 ActorModelNode* mNext
+field ActorModelNode 8 ActorModel* mModel
+field WorldRenderer 50 ActorModelNode mActorModels
+slot EnemyLynelJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot sead::FaderTaskBase 58 void updateFade()
+slot sead::FaderTaskBase 5C void onFadeChange(s32* change)
+slot LoadingFader 68 void startFade()
+slot LoadingFader 6C void drawFade(FaderDrawInfo* info)
+slot C_006EFF40 08 s32 getRuntimeTypeInfo()
+slot GameTextBox 5C void setString(const char* string, s32 offset)
+slot GameTextBox 60 void setString(const char* string, s32 offset, s32 length)
+func 00124A4C bool EnemyGibdo::onCollide(ContactInfo* contact)
+func 00124D94 bool EnemyGibdo::filterPush(ContactInfo* contact)
+func 00123EC4 bool EnemyGibdo::onHit(ContactInfo* contact)
+func 00123DF8 bool EnemyGibdo::isWayBlocked()
+func 0012507C EnemyGibdo::EnemyGibdo(ActorParam* param)
+func 0012665C EnemyGiibo::EnemyGiibo(ActorParam* param)
+func 0051D960 bool EnemyGiibo::isInJelly(bool checksHeight)
+func 0051DA04 bool EnemyGiibo::isJellyMoving()
+func 0051DAA4 sead::Vector3f* EnemyGiibo::getJellyPosition()
+func 00125A6C void EnemyGiibo::dieWithJelly()
+func 001258CC void EnemyGiibo::freezeWithJelly()
+func 00125BD0 bool EnemyGiibo::filterPush(ContactInfo* contact)
+func 00126088 bool EnemyGiibo::onCollide(ContactInfo* contact)
+func 002AA6D4 EnemyJellyGiibo::EnemyJellyGiibo(ActorParam* param)
+func 005427C4 bool EnemyJellyGiibo::hasNucleus(bool checksHeight)
+func 00542868 void EnemyJellyGiibo::getNucleusPosition(sead::Vector3f* position)
+func 002AA08C static void EnemyJellyGiibo::spawn(sead::Vector3f* position, s32* nucleusId)
+func 002A9E28 bool EnemyJellyGiibo::filterPush(ContactInfo* contact)
+func 002AA3F4 bool EnemyJellyGiibo::onCollide(ContactInfo* contact)
+func 002A9934 void EnemyJellyGiibo::dieWithNucleus()
+func 00520FC0 static sead::Vector3f* Actor::getPlayerPosition()
+func 00520FD4 static bool Actor::isPlayerScaled()
+func 00521040 static sead::Vector3f* EnemyBase::getPlayerPosition()
+func 00521298 f32 Actor::getPlayerDistanceSq()
+func 004D7F70 void rotateY(sead::Vector3f* vector, s32 angleY)
+func 004D838C bool chaseRate(sead::Vector3f* value, const sead::Vector3f& target, f32 rate, f32 min, f32 max)
+func 0058E2B8 s32 absAngle(s32* angle)
+func 0051D37C void clampAngle(s32* angle, s32 min, s32 max)
+func 004F9594 f32 getMaxFallSpeed()
+func 0058AC78 f32 EnemyBase::getAnimSpeed()
+func 0058A960 bool EnemyBase::isAttackBlocked()
+func 0058A3E0 bool EnemyDamage::isFire()
+func 004FB208 bool EnemyBase::tryFall(s32 struggles, sead::Vector3f* position, bool a3, s32 checksAround)
+func 004FB220 bool EnemyBase::passesWhenSmall(s32 code, s32 material)
+func 004F9554 void setShapeAttribute(CollisionShape* shape, s32 material, s32 code, s32 a3)
+func 001273A4 EnemyHover::EnemyHover(ActorParam* param)
+func 00127004 void EnemyHover::placeOnWater(s32 a1)
+func 0012710C s32 EnemyHover::getDirectionAngle(s32 direction)
+func 00128CEC EnemyKeese::EnemyKeese(ActorParam* param)
+func 001282AC void EnemyKeese::startFlight(sead::Vector3f* target)
+func 001283A8 void EnemyKeese::updateFlight()
+func 001289E0 bool EnemyKeese::onGuardContact(ContactInfo* contact)
+func 0012ABB8 EnemyLynel::EnemyLynel(ActorParam* param)
+func 00129460 bool EnemyLynel::isWayBlocked(sead::Vector3f* target, sead::Vector3f* a2, s32 a3)
+func 00129D60 void EnemyLynel::lookAround()
+func 00129EE4 void EnemyLynel::chooseState(s32 a1, s32 a2, s32 a3)
+func 0012A134 bool EnemyLynel::findPlayer()
+func 0012A4C4 bool EnemyLynel::turnToTarget(bool isFast)
+func 0012A868 bool EnemyLynel::onCollide(ContactInfo* contact)
+func 0012C140 EnemyPamet::EnemyPamet(ActorParam* param)
+func 0012BDAC bool EnemyPamet::onCollide(ContactInfo* contact)
+func 00491E80 sead::Matrix34f* makeRotation(sead::Matrix34f* out, s32 angleX, s32 angleY, s32 angleZ)
+func 0057EAC0 void sead::GraphicsContext::apply()
+func 0048E128 void sead::FaderTaskBase::setFadeFrames(s32 fadeOut, s32 wait, s32 fadeIn)
+func 00539418 void sead::FaderTaskBase::drawFill(sead::Viewport* viewport, sead::Color4f* color)
+func 0012E7BC void LayoutMgr::removeLoadIcon()
+func 0012E85C void LayoutMgr::closeLoadIcon()
+func 0051E548 bool LayoutMgr::isLoadIconHidden()
+func 0051E57C bool LayoutMgr::isLoadIconShown()
+func 0012E708 void LayoutMgr::showCapture(bool a1)
+func 0012E794 void LayoutMgr::hideCapture()
+func 0012DEC8 void LayoutMgr::removeDirtyLayout(AnimLayout* layout, s32 isOverlay)
+func 0012CBA4 void ButtonWidget::connectTouchArea()
+func 002C00D4 void TouchArea::connect(LayoutWidget* widget, AnimLayout* layout)
+func 002C0294 TouchArea::TouchArea()
+func 0031B220 void ItemIcon::create(AnimLayout* parent, const sead::SafeString& name)
+func 0031B348 void ItemIcon::setItemVisible(s32 isVisible)
+func 00168100 void AnimLayout::createPart(AnimLayout* parent, const sead::SafeString& name)
+func 0016773C void AnimLayout::createTracks(s32 num)
+func 00166C20 void AnimLayout::addTrack(s32 index, const sead::SafeString& name, nw::lyt::Pane* pane)
+func 003A06F0 void SRCRecordList::scrollTo(s32 medal)
+func 003A0960 void SRCRecordList::countUp()
+func 003A09BC void SRCRecordList::finishScroll()
+func 003A0B1C void SRCRecordList::turnMedal(s32 medal)
+func 003A0BBC void SRCRecordList::setMedals(const u32* medals)
+func 003A0C04 void SRCRecordList::updatePanels()
+func 003A0C98 void SRCRecordList::showMedalNum(s32 num)
+func 0055D680 bool SRCRecordList::isTurnDone()
+func 00480C60 void SRCMedalWindow::open(const u32* medals, const u32* newMedals)
+func 00480DE4 SRCMedalWindow::SRCMedalWindow()
+func 0012EA38 void LayoutMgr::sortWindows()
+func 00532BA0 bool LayoutAnim::isDone()
+func 0048AC68 s32 sead::BitFlagUtil::countOnBit(u32 bits)
+func 0048ACAC s32 sead::BitFlagUtil::countRightOnBit(u32 bits, s32 bit)
+func 0060B5C4 s32 compareWindowPriority(LayoutWindow* a, LayoutWindow* b)
+func 0012F08C void GameTextBox::fitText(TextSpan* text)
+func 0012F0E0 void GameTextBox::scaleText(TextSpan* text)
+func 0012F1DC void GameTextBox::readUserData()
+func 00568B3C s32 GameTextBox::getUserDataNum()
+func 00568B58 s32 GameTextBox::getUserData()
+func 00583678 f32 getTextWidthRate(TextSpan* text, S_00583678* font, f32 width)
+func 00405F20 nw::lyt::DrawInfo::DrawInfo()
+func 00580160 void sead::Camera::getUpVectorByMatrix(sead::Vector3f* out)
+func 00580170 void sead::Camera::getLookVectorByMatrix(sead::Vector3f* out)
+func 00580180 void sead::Camera::getRightVectorByMatrix(sead::Vector3f* out)
+func 0012FDD0 void WorldRenderer::updateTilt(sead::LookAtCamera* camera)
+func 0051E5F8 sead::Matrix33f* WorldRenderer::makeTiltMatrix(sead::Matrix33f* out, sead::Vector3f* front, f32 backRate, f32 frontRate)
+func 0051E84C s32 WorldRenderer::getTiltAngle(sead::Vector3f* front, f32 backRate, f32 frontRate)
+func 0051E8AC f32 WorldRenderer::getTiltRate(sead::Vector3f* front, f32 backRate, f32 frontRate)
+func 0048B5D4 void makeQuat(sead::Quatf* out, sead::Vector3f* axis, s32 angle)
+func 00491404 void makeMatrix(sead::Matrix33f* out, sead::Quatf* quat)
+func 004905E0 s32 atanTable(f32 ratio)
+func 0016BC34 void LightMgr::copyCommands(s32 a1)
+func 0012F62C void WorldRenderer::destroyUraTextures()
+func 0012F8E8 void WorldRenderer::addOffscreenDrawable(Drawable* drawable)
+func 001329C4 void WorldRenderer::addModel(ActorModel* model)
+func 002FDFE8 RoomChangeEvent::RoomChangeEvent()
+func 002FD2CC void RoomChangeEvent::calcCamera()
+func 002FD59C bool RoomChangeEvent::requestByMenu()
+func 002FD5E4 bool RoomChangeEvent::requestFloor(RoomExit* exit, bool showsOldRooms)
+func 002FD784 bool RoomChangeEvent::requestNext(RoomExit* exit, sead::Vector3f* direction, bool isSameStage)
+func 002FDB40 bool RoomChangeEvent::requestFloorScaled(RoomExit* exit)
+func 002FD11C bool RoomChangeEvent::finish(bool isForced)
+func 001303C8 void WorldRenderer::drawRoomOffscreen(s32 room)
+func 0016E8A8 void MapRoom::markVisited()
+func 0016E87C void MapRoom::startCameraLimit()
+func 00276664 bool MapRooms::isShownWith(s32 room, s32 otherRoom)
+func 00276D80 bool MapRooms::showOldRooms(s32 room)
+func 0053B3E8 bool MapRooms::findRoom(s32* room, sead::Vector3f* position)
+func 0051E520 bool LayoutMgr::isCaptureHidden()
+func 004EF004 void StageMgr::freeOldStage()
+func 00588FD4 void CameraMgr::getCurrentParam(CameraParam* param)
+func 002724E0 void SceneEnvMgr::enterRoom(s16 placementId, s16 room)
+func 004CE008 void ActorModel::drawOffscreen(bool isOffscreen)
+func 005478B0 bool ActorParam::isInRoom(s32 room)
+func 002769DC void MapRooms::enterRoom(s16 room, bool fadesIn)
+func 0019AD50 void PadMgr::resetPad(s32 pad)
+func 004A4744 void SRCRecordPanel::open()
+func 0058124C bool SRCRecordPanel::isFinished()
+func 001E8B28 void CameraStack::resetFollowRate()
+func 001E8B20 void MainCamera::resetFollowRate()
+func 00297534 void SoundMgr::enableAllSources()
+func 0012FDB4 void WorldRenderer::copyLightCommands(s32 a1)
+template 006623B0 StateMachine<EnemyJellyGiibo>::change(s32 state)
+var 0073C040 EnemyParam sEnemyGibdoParam
+var 0073C034 sead::Vector3f sEnemyGibdoExtraOffset
+var 0070A89C s32 sEnemyGibdoTurnStep
+var 0073C338 EnemyParam sEnemyGiiboParam
+var 0073FB58 EnemyParam sEnemyJellyGiiboParam
+var 0070AB14 s32 sEnemyJellyGiiboTurnStep
+var 0073EA38 EnemyParam sEnemyHoverParam
+var 00740620 EnemyParam sEnemyKeeseParam
+var 00740614 sead::Vector3f sEnemyKeeseExtraOffset
+var 0070ABB8 s32 sEnemyKeeseTurnMax
+var 0070ABBC s32 sEnemyKeeseStartAngle
+var 0070ABC0 s32 sEnemyKeeseFlyTurnMin
+var 0070ABC4 s32 sEnemyKeeseFlyTurnMax
+var 00741DCC EnemyParam sEnemyLynelParam
+var 00741DC0 sead::Vector3f sEnemyLynelFireOffset
+var 0070ACB4 s32 sEnemyLynelSightAngle
+var 0070ACB8 s32 sEnemyLynelTurnMin
+var 0070ACBC s32 sEnemyLynelTurnMax
+var 0070ACC0 s32 sEnemyLynelHeadAngleMax
+var 0070ACC4 s32 sEnemyLynelFastTurnMin
+var 0070ACC8 s32 sEnemyLynelFastTurnMax
+var 0070ACCC s32 sEnemyLynelBlazeTurnMin
+var 0070ACD0 s32 sEnemyLynelBlazeTurnMax
+var 00743BA8 EnemyParam sEnemyPametParam
+var 0070AE44 s32 sEnemyPametTurnStep
+var 007AF2D4 sead::Matrix44f sIdentityMtx44
+var 007AF2A4 sead::Matrix34f sIdentityMtx34
+var 0070B970 s32 sTiltAngleMax
+var 0070B974 s32 sTiltStartPitch
+var 0070B978 s32 sTiltEndPitch
+var 0074F50C u8* sRoomChangeBlendKind
+var 0074F510 u16* sRoomChangeFrames
+var 0074F514 u16* sRoomChangeReleaseFrames
+local 00124780 effectName=94,0.9.r6 effect=94,0.10.r5 oldEffect=a1,0.0.r0
+local 00124EE8 toHomeX=11,0.4.s2 toHomeZ=11,0.6.s0 toHomeX2=38,0.4.s0 toHomeZ2=38,0.5.s1
+local 0012615C jellyPosition2=6b,0.1.r0 targetHeight=2d,0.0.s0 height=32,0.0.s2 heightStep=0,0.4.s16 toJellyX=9,0.20.s0 toJellyZ=9,0.21.s1 framesLeft=9,0.27.s1 heightDiff=26,0.2.s0
+local 001263A0 isJellyFrozen=0,0.15.r5 flags=91,0.9.r0 nucleusPosition=b38
+local 00125C80 actors=5,0.7.r4 jelly=15,0.0.r5 isInside=6f,0.3.r4
+local 001258F0 angle=11,0.2.r0 toJelly=b28
+local 0051D960 isInside=11,1.0.r1
+local 002AA4C8 heightDiff=0,0.5.s0 toPlayer=b28 angle=e,0.10.r0 targetHeight=23,0.0.s0 height=29,0.0.s2
+local 002A9BD8 heightDiff=0,0.6.r1 angle=14,0.10.r0 toPlayer=b28
+local 00126D4C turns=31,1.0.r1 choice=27,0.5.r0 newDirection=45,0.0.r1 newAngle=64,0.0.r0 heightDiff=0,0.10.s0
+local 00127004 start=b14 end=b58 correction=b4c query=b40
+local 0012799C heightDiff=0,0.5.r0 toStart=b20
+local 00127B50 toTarget=b18 angle=0,0.12.r0 hasArrived=0,0.25.r0
+local 00127CB4 toPlayer=b20 angle=0,0.11.r0 heightDiff=2a,0.4.s0
+local 00127F48 target=b28
+local 001281C0 groundHeight=b18 fallHeight=1d,0.5.s0 frames=27,0.2.r0
+local 001282AC toTarget=b28 angle=0,0.12.r7 targetHeight=1c,0.12.s0 height=1c,0.15.G0 speedY=2d,1.0.s0
+local 001283A8 toTarget=b28 angle=0,0.15.r0 speedY=45,0.2.G0 height=45,0.0.s1 targetHeight=45,0.1.s0 speedY2=4a,0.0.s3
+local 00128788 function=39,0.5.r0 object=39,0.8.r2 timer=46,0.5.r0
+local 00129460 start=b48 end=b3c query=b30
+local 0012953C garbage=4d,0.1.r1 toPlayer=b38 nosePosition=b2c headAngle=b20 toLeft=b1c toRight=b18 heightDiff=5a,0.4.s0 playerAngle=86,0.35.r0
+local 0012994C toPlayer=b18
+local 001299C8 toPlayer=b20 headAngle=b14
+local 00129A64 target=b20 frames=42,0.17.r0 homeX=0,0.20.s0 homeZ=0,0.22.s1
+local 00129C28 frames=a,0.17.r0
+local 00129EE4 toMouth=b30 angleDiff=b24 range=0,0.1.r5 isBlocked=34,0.3.r0 isSeen=5d,0.1.r0 absDiff=42,0.18.r0
+local 0012A134 toPlayer=b30 angleDiff=b24 range=13,0.1.s16 heightDiff=31,0.4.s0 absDiff=64,0.16.r0 isSeen=87,1.0.r0
+local 0012A4C4 min=0,0.6.r2 max=0,0.6.r3 rate=0,0.3.s0 isDone=c,0.5.r7 angleDiff=b28 headAngle=c,0.6.r0
+local 0012A57C buffer=b68 heightDiff=81,0.5.s0
+local 0012A868 normalDiff=b18 turnDiff=b14 normalY=0,0.5.G0 opposite=10,0.4.r6
+local 0012A924 isDone=0,0.8.r5 garbage=0,0.10.r1
+local 0012A978 param=bc garbage=6,0.1.r1
+local 0012AA00 toHome=b20 angle=30,0.3.r5 speedY=30,0.6.s16 minSpeedY=30,0.8.s0 newSpeed=42,0.3.s0
+local 00359794 matrix=b78 rotation=b48 angleX=a,0.4.r8
+local 0012B608 speedY=f,1.0.s0
+local 0012B9E0 result=41,0.0.r0
+local 0012BC9C checksAround=b18 height=0,0.16.G0
+local 0012BDAC forward=b18 upDot=d,0.10.s0
+local 0031B6A0 iconKind=8,0.2.r5 level=11,0.2.r7 entry=20,0.2.r6 levels=20,0.6.r0 picture=28,1.0.r5 firstPicture=30,0.1.s16 pictureFrame=37,0.5.r5
+local 0012DEC8 arrays=0,0.1.r0 array=0,0.3.r5 num=9,0.1.r4 oddNum=c,1.0.r12
+local 0012CA7C index=0,0.1.r0
+local 0012F914 isPossible=0,0.3.r0 heaps=b3c texture=2a,0.1.r0 texture2=3e,0.1.r5
+local 001303C8 playerId=b,0.2.r7 actorId=1a,1.0.r1
+local 0016E8A8 visitedFlag=6,0.1.r0 visitedFlags=6,0.7.r1 bits=6,0.8.r2
+local 00276664 shownRoom=b,1.1.r3
+local 002769DC state=0,0.29.r0 newState=27,1.0.r5 shownRoom=76,1.1.r1 shownState=79,0.0.r0 newState2=80,1.0.r7
+local 00276D80 isPossible=0,0.4.r0 shownRoom=23,1.1.r3
+local 0053B3E8 minDistance=0,0.4.s2 distance=29,0.16.s4 nearest=0,0.1.r6
+local 002FD2CC player=b98 at=b64 offset=b50 position=b44 turnsDown=0,0.37.r6 toPosition=b2c
+local 002FD5E4 releaseFrames=37,0.4.r0 shownRoom=31,1.1.r3 isPossible=50,0.4.r0
+local 002FD784 isScaled=12,0.2.r0 position=b70 at=b64 alongDirection=b58 offset=b4c toExit=b34 releaseFrames=bf,0.4.r1 isLimited=82,0.14.r0 height=5e,0.30.s17
+local 002FDBC4 room=b18
+local 002FDCEC limit=b14
+local 002FDE84 room=b18 currentRoom=3b,0.1.r1 isReleased=15,0.1.r5
+local 004EF004 oldHeap=0,0.10.r1
+local 0012BEA4 keepsTarget=6e,0.8.r0 newAngle=38,0.5.r0 speed=0,0.7.s16 toTargetX=16,0.4.s0 toTargetZ=16,0.6.s2 distanceX=16,0.7.s1 distanceZ=22,0.0.s3 direction=16,0.5.r7 isDone=51,0.5.r0 speedY=65,1.0.s0 isPlayerNear=7c,0.3.r0 homeX=88,0.4.s0 homeZ=88,0.6.s1 targetX=6e,0.4.s0 targetZ=6e,0.5.s1
+local 004809EC widget=a,0.2.r0
+local 00480C60 newNum=0,0.0.r5 index=0,0.4.r4 num=6,0.1.r0
+local 0012F0E0 scaleX=0,0.2.s17 scaleY=0,0.3.s16 rate=10,0.2.s1 normalScaleX=10,0.3.s0 percent=17,0.2.s0 wholePercent=17,0.4.r0 isSame=2f,1.0.r0 widthRate=0,0.10.s0
+local 0012F1DC num=1c,0.2.r9 list=1c,0.6.r11 entry=25,0.2.r0 nameOffset=25,0.3.r1 name=2b,1.0.r0 isEqual=2e,0.14.r0
+local 0012F464 span=b28
+local 0012F388 text=b38 span=b30 length=a,0.13.r0
+local 003A0B1C panel=c,1.1.r0
+local 003A06F0 first=0,0.0.r1
+local 0016BC34 to=17,1.0.r5 from=17,1.2.r1 lastBuffer=5,1.0.r12 buffer=e,0.1.r0 size=e,0.3.r1 size2=e,0.3.r3
+local 0012FDD0 buffer=b48 pitch=14,1.0.r0 isTilted=0,0.2.r6 lookX=0,0.6.s0 lookY=0,0.10.s1 lookZ=0,0.10.s2 lookXZ=0,0.12.s2 angle=51,0.7.r1 startPitch=51,0.3.r2 angleMax=51,0.4.r3 endPitch=51,0.5.r12
+local 00323BFC color=b20 alpha=0,0.9.s0
+local 0034B520 color=b20 rate=0,0.8.s1 alpha=0,0.9.s0
+local 00583678 result=19,0.0.s0 pos=0,0.3.r4 tag=25,1.0.r0 width2=21,0.0.s16 maxWidth=18,1.0.s17 size=f,0.2.r1 letter=f,0.1.r0
+local 001E8B28 index=0,0.2.r4 controller=22,0.0.r5

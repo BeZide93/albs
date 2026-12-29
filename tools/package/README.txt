@@ -3,7 +3,7 @@ A Link Between Screens - The Legend of Zelda: A Link Between Worlds on PC, on on
 
 The game's code runs as native code that is built on your PC from your own copy of the
 game. A small 3DS runtime of its own stands in for the console: no emulator is involved.
-Nothing of the game comes with this program. The game runs on one screen: the 3DS's top
+None of the game's data comes with this program. The game runs on one screen: the 3DS's top
 screen fills yours, and the touch screen's menus are drawn over it.
 
 You need
