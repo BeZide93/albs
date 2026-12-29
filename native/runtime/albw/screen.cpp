@@ -1285,7 +1285,7 @@ extern "C" void albw_hud_anchor(int group, const float ref[4], float h, float wy
 
 // ---- the touch screen's controls on buttons (input.c, each VBlank) ----
 // - ZL (the pad's Back, the keyboard's M) pulls the touch screen up over the view in play (the map, the pins, the zoom,
-//   Gear and Items), and puts it away, as it is let go without another button (Back + RB, Back + LB, Back + Start are
+//   Gear and Items), and puts it away, as it is pressed and not with another button (Back + RB, Back + LB, Back + Start are
 //   the port's); B puts it away too. While it is up the game gets no buttons: the sticks move the pointer, A or ZR (L3,
 //   C) touches where it points (held: a finger held, to drag a pin), and L and R (LB, RB) touch Gear and Items.
 // - Gear (the pad's LT, the keyboard's N) touches the touch screen's Gear button in play; the game's own Select (RT,
@@ -1303,6 +1303,8 @@ constexpr uint32_t kDpad = 0xF0u, kCircle = 0xF0000000u;
 std::atomic<bool> zl_chord_note{false};
 }
 extern "C" void albw_pad_combo_fired(void) { zl_chord_note = true; }
+extern "C" int albw_quick_menu_press(int which);   // quick_menus.cpp: Gear (1) or Items (2) pressed; 0: not here
+extern "C" void albw_touch_note(int x, int y);
 extern "C" int albw_footer_input(uint32_t*, uint32_t, int*, int*, int*, int*, int*) { return 0; }
 extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
     static bool zl_was = true, b_was = true, b_held, zl_chord, gear_was = true;
@@ -1321,13 +1323,20 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
         albw_minimap_switch();
     }
     minimap_was = minimap;
-    // ZL (the pad's Back) acts as it is let go, unless another button came with it: Back + RB and Back + LB save and load
-    // states, Back + Start opens the settings, and none of them pulls the map up
-    if (zl && !zl_was) zl_chord = false;
+    // ZL (the pad's Back) acts as it is pressed (2026-12-29, the user: at once; until then as it was let go). Back + RB and
+    // Back + LB save and load states, Back + Start opens the settings: another button coming while it is held makes it one of
+    // those, and the map goes back to what it was
+    static bool zl_acted, zl_before;   // (the map changed by this press; what it was before it)
+    if (zl && !zl_was) zl_chord = zl_acted = false;
+    const bool chord_was = zl_chord;
     if (zl && ((b & kChord) || settings)) zl_chord = true;
     if (zl_chord_note.exchange(false)) zl_chord = true;
-    const bool zl_tap = !zl && zl_was && !zl_chord;
+    const bool zl_tap = zl && !zl_was && !zl_chord, zl_undo = zl_chord && !chord_was && zl_acted;
     // the map pulled up / put away
+    if (zl_undo) {
+        map_panel = zl_before;
+        std::fprintf(stderr, "[input] the touch screen as before (Back with another button)\n");
+    }
     bool shown = map_panel.load(std::memory_order_relaxed);
     if (kind != FramePlay || original || settings) {
         if (shown && kind != FramePlay && kind != FrameNone) {
@@ -1339,6 +1348,8 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
         if (zl_tap && !shown && Dimmed()) {   // (someone talking, or the game paused: the map came up dark over it, 2026-12-12)
             std::fprintf(stderr, "[input] the touch screen left alone (ZL: the pad's Back): a dialog or the pause\n");
         } else if (zl_tap) {
+            zl_before = shown;
+            zl_acted = true;
             shown = !shown;
             std::fprintf(stderr, "[input] the touch screen %s (ZL: the pad's Back)\n", shown ? "pulled up" : "put away");
         } else if (shown && back && !b_was && MapRow()) {
@@ -1365,9 +1376,11 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
     if (map_up) *buttons &= ~kSelect;
     if (gear && !gear_was && map_up) std::fprintf(stderr, "[input] the Gear control (LT) left alone: the map is up\n");
     if (gear && !gear_was && kind == FramePlay && !original && !settings && !shown) {
-        tap_x = 112;
-        tap_y = 225;
-        tap_until = now + 0.12;
+        if (!albw_quick_menu_press(1)) {   // (quick_menus.cpp: its button as pressed on a pad; a touch counts as it is let go)
+            tap_x = 112;
+            tap_y = 225;
+            tap_until = now + 0.12;
+        }
         std::fprintf(stderr, "[input] the touch screen's Gear (the Gear control: LT)\n");
     }
     gear_was = gear;
@@ -1420,7 +1433,8 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
     if (modal && own_map && ((l && !l_was) || (r && !r_was))) {
         tap_x = l && !l_was ? 112 : 240;
         tap_y = 225;
-        tap_until = now + 0.12;
+        if (albw_quick_menu_press(tap_x == 112 ? 1 : 2)) albw_touch_note(tap_x, tap_y);   // (the game goes on first, as for a touch there)
+        else tap_until = now + 0.12;
         std::fprintf(stderr, "[input] the touch screen's %s (%s)\n", tap_x == 112 ? "Gear" : "Items", tap_x == 112 ? "L" : "R");
     }
     l_was = l; r_was = r;
@@ -1455,7 +1469,8 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
 // room (the others play on). A touch on the touch screen's row of buttons or its slots (Gear, Items, the bell: each the
 // game's own, some answered by the world) lets it go first.
 namespace {
-const GameAddr kWalk{0x00490BD8u}, kWorldUpdate{0x001E30D0u};
+const GameAddr kWalk{0x00490BD8u}, kWorldUpdate{0x001E30D0u}, kScenes{0x00712468u};
+constexpr uint32_t kGamePaused = 0x22;      // (SceneMgr: play stopped by the game itself, for Items, Gear or the pause)
 constexpr uint32_t kStopped = 3u, kOurs = 1u << 30;
 uint32_t world_node;                        // (the game's thread: the hooks')
 std::atomic<double> stop_not_until{0.0};    // (a touch lets it go for so long)
@@ -1473,7 +1488,9 @@ void WalkHook(CPU* c) {
         wr32(node + 0x44, flags | kStopped | kOurs);
         std::fprintf(stderr, "[state] the game stopped: the map is up\n");
     } else if (flags & kOurs) {
-        const bool menu = FrameKind() == FrameMenu;   // (Items or Gear open: the stop is the game's by now)
+        const uint32_t scenes = kScenes ? rd32(kScenes) : 0;
+        const bool menu = FrameKind() == FrameMenu ||   // (Items or Gear open: the stop is the game's by now, maybe not yet drawn)
+                          (scenes >= 0x00100000u && k_region_state(scenes) && rd8(scenes + kGamePaused));
         wr32(node + 0x44, flags & ~(kOurs | (menu ? 0u : kStopped)));
         std::fprintf(stderr, "[state] the game goes on%s\n", menu ? " to its menu" : "");
     }
@@ -1780,6 +1797,7 @@ extern "C" void albw_sm3dl_fixes_install(void) {
     { extern void albw_neighbours_install(void); albw_neighbours_install(); }   // (neighbours.cpp: the terrain past the area)
     { extern void albw_coop_install(void); albw_coop_install(); }   // (coop.cpp: the other players' Links)
     { extern void albw_messages_install(void); albw_messages_install(); }   // (font_glyphs.cpp: the delete prompt's buttons)
+    { extern void albw_quick_menus_install(void); albw_quick_menus_install(); }   // (quick_menus.cpp: Items and Gear up at once)
     InstallMapStop();
     // (the function's first instructions as this game has them: push {r4-r7, lr}; mov r4, r0)
     const char* cull = std::getenv("PWR_ALBW_WIDE_CULLING");
