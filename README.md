@@ -5,14 +5,20 @@
 [![Discord](https://img.shields.io/discord/1580835287947411479?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/BYpJfTREwv)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/rengar)
 
-*The Legend of Zelda: A Link Between Worlds* (Nintendo 3DS) on PC, made to play on a single
-screen, without an emulator: the game's own code, recompiled from your copy into a native
-program. The 3DS's top screen fills your display at its shape (16:9, 16:10, 21:9 or 32:9), and
-the touch screen is never shown as such: its menus are drawn over the game when they open, the
-rupees sit in a corner of the view, and the map comes up over the view on a button.
+A PC port of ***The Legend of Zelda: A Link Between Worlds*** (Nintendo 3DS), built on a decompilation of
+the game and made to play on a single screen, without an emulator. The 3DS's top screen fills your
+display at its shape (16:9, 16:10, 21:9 or 32:9), and the touch screen is never shown as such: its
+menus are drawn over the game when they open, the rupees sit in a corner of the view, and the map
+comes up over the view on a button.
 
-A Link Between Screens holds nothing from the game. You supply your own decrypted dump of
-*A Link Between Worlds*; the launcher builds the native code from it once.
+The game's code is in [`decomp/`](decomp) as C++, written from the original function by function, and
+runs on a native runtime that stands in for the console's hardware. That is the **USA release**:
+24,003 of its 26,068 functions run from the decompiled source, and the launcher recompiles the rest
+from your copy. The **European and Japanese releases** still run recompiled code: all of it is
+translated from your copy's machine code.
+
+**A Link Between Screens does not include any copyrighted assets.** You need your own copy of the
+game: a decrypted dump of *A Link Between Worlds*, from which the launcher builds the native code once.
 
 **Status: early.** The game plays from the title to Lorule Castle, on one screen, at up to
 144 FPS and 4K, in 16:9, 16:10, 21:9 and 32:9.
@@ -329,8 +335,12 @@ instead, where others can upvote them; if someone asked already, upvote theirs.
 
 ## How it works
 
-`tools/albw/recomp/` translates the game's ARM code (its `code.bin`, from your dump) into C++,
-built into a library the program loads. `native/` runs it: the 3DS's operating system
+`decomp/` is the game's code as C++: `tools/albw/decomp.py` compiles it for the 3DS's processor
+when the program is built, into `decomp.bin`. On the player's computer, `tools/albw/recomp/` translates that and what
+it lacks of the game's ARM code (its `code.bin`, from your dump) into code for the computer's own processor,
+built into a library the program loads. A decompiled function calls the others at their addresses in the
+game and keeps its variables where the game has them, so mods, cheats, save states and the port's
+changes work with either kind. `native/` runs it: the 3DS's operating system
 services, the graphics chip (PICA200) on Vulkan or OpenGL, the DSP's audio, the touch screen
 and buttons, all in the program, with no 3DS system files. The touch screen's draws are
 recorded and drawn again over the top screen when they hold a menu, and the game's frames are
@@ -338,9 +348,14 @@ blended for the faster frame rates.
 
 ## Build
 
-No dump is needed to build: the program holds nothing from the game. It needs CMake, Ninja,
+No dump is needed to build: the program holds none of the game's data. It needs CMake, Ninja,
 GCC or Clang, SDL2, the Vulkan headers and loader, glslc (or glslangValidator), zstd, and
 libpng with zlib. The version is `ALBW_NATIVE_VERSION` in `native/CMakeLists.txt`.
+
+**The decompiled code.** The build turns [`decomp/`](decomp) into `tools/albw/recomp/decomp.bin`, which needs
+Python 3 and a recent clang with the ARM target (23 works). Without them it says so, and all of the game's
+code is recompiled from the dump. CMake's `ALBW_DECOMP=ON` makes that an error, and `ALBW_DECOMP=OFF` leaves the decompiled code out.
+`decomp.bin` is the same for every system: made on one computer, it can be copied to another together with `decomp.bin.sum`.
 
 Online co-op's room codes need libdatachannel: `tools/build_netdeps.sh <folder>` builds it (pinned sources), and
 `-DALBW_NETDEPS=<folder>` gives it to CMake. Without it, co-op connects by address only.
@@ -348,7 +363,7 @@ Online co-op's room codes need libdatachannel: `tools/build_netdeps.sh <folder>`
 ### Windows (MSYS2 UCRT64)
 
 ```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,SDL2,zstd,libpng,vulkan-headers,vulkan-loader,shaderc}
+pacman -S --needed mingw-w64-ucrt-x86_64-{gcc,clang,python,cmake,ninja,SDL2,zstd,libpng,vulkan-headers,vulkan-loader,shaderc}
 cmake -S native -B build -G Ninja && cmake --build build -j 8
 build/albs.exe                      # from the UCRT64 shell; its user folder is build/user
 python tools/package/windows.py build    # -> dist/alinkbetweenscreens-<version>-windows-x64.zip
@@ -391,9 +406,14 @@ python tools/albw/recomp/build_module.py --dump <dump.cci> --user <user folder> 
 ```
 
 It needs Python 3 with capstone, and a C++ compiler. The library goes into
-`<user>/albw/recomp/`. It is code translated from the game: keep it for your own use.
+`<user>/albw/recomp/`. It is code translated from the game: keep it for your own use. Without
+`decomp.bin` beside the script, or for the European and Japanese releases, all of it comes from the dump.
 
 ## Credits
+
+The decompilation began with [albw-decomp-ai](https://github.com/7akeem0/albw-decomp-ai) by 7akeem0, matthis
+(mmaupas), Zamanax and contributors (MIT), a matching decompilation: many names in `decomp/` are theirs. Its license is in
+`decomp/upstream/`.
 
 A Link Between Screens is built on [3DNewLand](https://github.com/gminustwo/3DNewLand) and
 [msr2ds](https://github.com/gminustwo/msr2ds), the native *Super Mario 3D Land* and *Metroid:
@@ -412,6 +432,6 @@ logic are for its page; problems with running it here are for ours. Archipelago 
 
 `native/` is GPL-3.0-or-later (`native/LICENSE`); `src/` and `tools/` are GPL-2.0-or-later
 (`license.txt`). Dear ImGui, AMD FidelityFX FSR 1 and albw-native's rumble
-(`native/third_party/albw-native/LICENSE`) are MIT. *The Legend of Zelda: A Link Between Worlds*
-belongs to Nintendo; this project contains none of it and is not affiliated with
+(`native/third_party/albw-native/LICENSE`) are MIT. These licenses cover the port, not the game code in `decomp/`: *The Legend of Zelda: A Link
+Between Worlds* belongs to Nintendo. This project includes no assets of the game and is not affiliated with
 Nintendo.

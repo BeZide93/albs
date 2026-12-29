@@ -72,6 +72,34 @@ resumes at:
 - The recompiled code is used only when the loaded program's text matches the SHA-256 it was
   generated from. Any other program runs on the JIT.
 
+## The decompiled source
+
+The USA release's functions come from [`decomp/`](../../../decomp), the game's code as C++, where it has them:
+
+```
+decomp/src, decomp/include, decomp/config
+  -> ../decomp.py       clang, for the 3DS's own processor (ARMv6K); each function linked at a place that depends only on
+                        its address in the game: 0x01000000 + 2 * (address - 0x100000), larger ones after 0x01B24238.
+                        Everything else it refers to (functions, variables, tables) is at the game's own addresses
+  -> decomp.bin         code and the table of functions; made when the program is built, part of its package
+  -> decomp_code.py     build_module.py puts it in place of those functions of code.bin
+  -> generate.py        translated with the rest. The game's address of such a function leads to the decompiled one
+```
+
+- `decomp.py` leaves out what didn't pass `decomp/tools/check.py`, what refers to something without an address, the callers in
+  `decomp/config/callers.tsv` that use registers in a way C++ can't say, and `../decomp_keep.txt`: functions the port looks into.
+  Those are recompiled from `code.bin`, as are the European and Japanese releases (`decomp.bin` names the one it fits).
+- A hook (`rt_add_call_hook`) works on a function's entry in either kind. A hook inside a function, one that reads more than the
+  arguments, or that knows its caller by the return address needs that function in `../decomp_keep.txt`.
+- Save states hold return addresses. A state is refused when the code of a decompiled function on one of its stacks has changed
+  since (`native/runtime/state.c`, "FRMS"). States from before the decompiled code load: a function that was under way ends in the
+  interpreter.
+- `--no-decomp` recompiles everything. Two libraries, one with and one without, make the test that counts: `PWR_SHADOW=<the one
+  without>[,<results>]` plays on the recompiled code, runs each decompiled function next to it on the same memory, and writes
+  down what differs (`native/runtime/shadow_check.h`). `PWR_DECOMP_OFF=<from>-<to>,...` runs those functions in the interpreter, to
+  halve the way to a culprit.
+- `../decomp_*.py` look for mistakes that `check.py` can't see; `decomp/GUIDE.md` says which.
+
 ## Verification
 
 `verify.py` compiles a sample of generated functions into a harness. It runs each one from

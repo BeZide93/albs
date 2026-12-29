@@ -7,7 +7,7 @@ indirect branch, system call, an instruction left to the interpreter, or code ou
 address, registers, flags, VFP state, memory changes and faults must all match.
 
 Usage: python tools/albw/recomp/verify.py <dir from ctr.py> [--regions N] [--cases K]
-       [--seed S] [--thumb-share F]
+       [--seed S] [--thumb-share F] [--decomp]
 Needs capstone, unicorn, numpy and MSYS2's g++. Works in <dir>/verify/.
 """
 import argparse
@@ -29,6 +29,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import analyze  # noqa: E402
+import decomp_code  # noqa: E402
 import generate  # noqa: E402
 
 RAM_BASE = 0x08000000
@@ -61,6 +62,7 @@ STEP_LIMIT = 100_000
 FLOW_EXITS = ('call', 'icall', 'return', 'ijump')
 
 HARNESS = r'''
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -187,8 +189,12 @@ int main(int argc, char** argv) {
         std::fwrite(&flags, 4, 1, out); std::fwrite(&c.fpscr, 4, 1, out); std::fwrite(c.s, 4, 32, out);
         std::vector<std::pair<u32, u32>> changed;
         for (u32 i = 0; i < ram.size(); ++i) if (ram[i] != ram_before[i]) changed.push_back({ram_base + i, ram[i]});
-        for (u32 i = 0; i < code_image.size(); ++i)
-            if (code_image[i] != pristine[i]) { changed.push_back({code_base + i, code_image[i]}); code_image[i] = pristine[i]; }
+        for (size_t p = 0; p < code_image.size(); p += 0x1000) {
+            const size_t n = std::min<size_t>(0x1000, code_image.size() - p);
+            if (!std::memcmp(&code_image[p], &pristine[p], n)) continue;
+            for (size_t i = p; i < p + n; ++i)
+                if (code_image[i] != pristine[i]) { changed.push_back({u32(code_base + i), code_image[i]}); code_image[i] = pristine[i]; }
+        }
         const u32 n = u32(changed.size());
         std::fwrite(&n, 4, 1, out);
         for (auto& [a, v] : changed) { std::fwrite(&a, 4, 1, out); std::fwrite(&v, 4, 1, out); }
@@ -312,17 +318,29 @@ def main():
     parser.add_argument('--thumb-share', type=float, default=0.15)
     parser.add_argument('--max-region', type=int, default=400, help='skip larger regions')
     parser.add_argument('--runtime', help='alternative runtime header directory (mutation tests)')
+    parser.add_argument('--decomp', action='store_true', help="the decompiled functions (decomp.bin) instead of the game's")
+    parser.add_argument('--work', help='the folder to work in, for runs side by side')
     args = parser.parse_args()
     directory = pathlib.Path(args.directory)
-    work = directory / 'verify'
+    work = pathlib.Path(args.work) if args.work else directory / 'verify'
+    work.mkdir(parents=True, exist_ok=True)
     gen_dir = work / 'gen'
     code = (directory / 'code.bin').read_bytes()
     layout = json.loads((directory / 'layout.json').read_text())
-    an = analyze.Analyzer(code, layout)
-    an.run()
+    if args.decomp:
+        an = decomp_code.Code(*decomp_code.header())
+    else:
+        an = analyze.Analyzer(code, layout)
+        an.run()
     an.ticks = generate.instruction_ticks(an, work / 'ticks')
     rng = random.Random(args.seed)
-    regions = [r for r in generate.all_regions(an) if len(r.insns) <= args.max_region]
+    if args.decomp:   # each where it was linked; no decompiled region needs its game address here
+        regions = [generate.build_region(an, a, False) for a in rng.sample(sorted(an.starts), args.regions * 2)]
+        for r in regions:
+            r.an, r.game = an, r.entry
+        regions = [r for r in regions if len(r.insns) <= args.max_region]
+    else:
+        regions = [r for r in generate.all_regions(an) if len(r.insns) <= args.max_region]
     sample = sorted(pick_regions(regions, args.regions, args.thumb_share, rng), key=lambda r: (r.entry, r.thumb))
     stats = generate.generate(an, sample, gen_dir, shard_size=3000)
     (work / 'harness.cpp').write_text(HARNESS)
@@ -348,9 +366,12 @@ def main():
     if build.returncode != 0:
         sys.exit('harness link failed:\n' + build.stderr[-6000:])
 
-    image = code + bytes((layout['bss_size'] + 0xFFF) & ~0xFFF)
+    image, base = code + bytes((layout['bss_size'] + 0xFFF) & ~0xFFF), an.base
+    if args.decomp:   # the game's memory below it: its functions, texts and variables
+        base = 0x100000
+        image = image.ljust(an.base - base, b'\0') + an.code.ljust(len(an.code) + 0xFFF & ~0xFFF, b'\0')
     (work / 'image.bin').write_bytes(image)
-    ref = Reference(image, an.base)
+    ref = Reference(image, base)
     cases, expected = [], []
     timeouts = 0
     for region in sample:
@@ -382,7 +403,7 @@ def main():
             f.write(struct.pack('<32I', *c['vfp']))
             f.write(struct.pack('<I', c['tls']))
     run = subprocess.run([str(exe), str(work / 'image.bin'), str(work / 'cases.bin'), str(work / 'results.bin'),
-                          hex(an.base), hex(RAM_BASE), str(RAM_WORDS)], capture_output=True, text=True, timeout=1200)
+                          hex(base), hex(RAM_BASE), str(RAM_WORDS)], capture_output=True, text=True, timeout=1200)
     if run.returncode != 0:
         sys.exit('harness failed (%d): %s' % (run.returncode, run.stderr[-2000:]))
 

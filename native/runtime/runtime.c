@@ -29,7 +29,8 @@ static LONG CALLBACK commit_on_touch(EXCEPTION_POINTERS *e) {
 
 int rt_mem_init(void) {
 #ifdef _WIN32
-    g_mem = VirtualAlloc(NULL, (SIZE_T)1 << 32, MEM_RESERVE, PAGE_READWRITE);
+    /* (PWR_SHADOW, a test: with a list of the written pages, shadow_check.h) */
+    g_mem = VirtualAlloc(NULL, (SIZE_T)1 << 32, MEM_RESERVE | (getenv("PWR_SHADOW") ? MEM_WRITE_WATCH : 0), PAGE_READWRITE);
     if (!g_mem) return -1;
     AddVectoredExceptionHandler(1, commit_on_touch);
     return 0;

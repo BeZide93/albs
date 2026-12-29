@@ -1325,7 +1325,8 @@ unsigned TunicColor(const Pose& s) {   // for his name
 void CalcHook(CPU*) { frame_no.fetch_add(1, std::memory_order_relaxed); }
 void ModelHook(CPU* c) {
     const bool on = CoopNet::Active();
-    if (!on && !AnyBlock() && !Share::On()) return;
+    static const bool tests = std::getenv("PWR_COOP_WARP") || std::getenv("PWR_COOP_LINK");   // (coop_objects.cpp: these work alone, too)
+    if (!on && !tests && !AnyBlock() && !Share::On()) return;
     const uint32_t frame = frame_no.load(std::memory_order_relaxed);
     static uint32_t done = ~0u;
     const Here_ h = Here();

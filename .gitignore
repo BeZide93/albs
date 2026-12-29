@@ -30,3 +30,6 @@ evtrace.txt
 /Play/
 # save states and anything else a test run leaves at the root
 /states/
+# the decompiled code, compiled (tools/albw/decomp.py)
+/tools/albw/recomp/decomp.bin
+/tools/albw/recomp/decomp.bin.sum

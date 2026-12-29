@@ -10,7 +10,8 @@ itself holds no code from the game. The steps, like Woohoo! Flight School's pipe
               and release_map_japan.inc); anything else is refused
   2. extract  the decompressed ExeFS .code and the ExHeader (ctr.py)
   3. analyze  find the code and recompile it to C++ (analyze.py, generate.py), with the timing
-              table built from the emulator's own ARM11 cycle model (ticks.cpp)
+              table built from the emulator's own ARM11 cycle model (ticks.cpp); the USA release's
+              functions come from the decompiled source where it has them (decomp.bin, decomp_code.py)
   4. compile  the generated C++ in parallel, then link albw_aot.dll / libalbw_aot.so /
               libalbw_aot.dylib (macOS)
   5. install  into <user>/albw/recomp/ with module.json; the game loads it at the next boot
@@ -29,6 +30,7 @@ Options:
   --extra FILE     more entry points (the game writes user/albw/recomp-jit-entries-core*.txt;
                    the launcher passes them on a rebuild)
   --port-version   recorded in module.json, so the launcher knows when to offer a rebuild
+  --no-decomp      recompile everything: none of the decompiled functions (decomp.bin, decomp_code.py)
   --keep-work      keep the generated code and objects (<user>/albw/recomp-build/) for faster
                    rebuilds; by default only the library stays
   --target T       host (default: this PC's alinkbetweenscreens), or android-arm64: libalbw_aot.so for the
@@ -140,7 +142,7 @@ def recipe_sha256(target='host'):
     """Everything besides the dump that decides the library's contents."""
     digest = hashlib.sha256()
     files = sorted(HERE.glob('*.py')) + sorted(HERE.glob('*.txt')) + [HERE / 'ticks.cpp'] + \
-        sorted(HERE.glob('*.inc')) + sorted(RUNTIME.glob('aot_*')) + (sorted(A64.glob('*.h')) if uses_a64(target) else [])
+        sorted(HERE.glob('*.inc')) + sorted(HERE.glob('*.bin')) + sorted(RUNTIME.glob('aot_*')) + (sorted(A64.glob('*.h')) if uses_a64(target) else [])
     for path in files:
         digest.update(path.name.encode() + b'\0' + path.read_bytes().replace(b'\r', b''))
     return digest.hexdigest()
@@ -320,9 +322,10 @@ def write_if_changed(path, data):
         path.write_bytes(data)
 
 
-def generate_code(work, code, exheader, layout, extras, compiler):
+def generate_code(work, code, exheader, layout, extras, compiler, args_no_decomp=False):
     import analyze
     import generate
+    import decomp_code
     inputs = work / 'input'
     inputs.mkdir(parents=True, exist_ok=True)
     write_if_changed(inputs / 'code.bin', code)
@@ -337,9 +340,15 @@ def generate_code(work, code, exheader, layout, extras, compiler):
     generate.TICKS_COMMAND = compiler.ticks_command()
     an.ticks = generate.instruction_ticks(an, work / 'ticks')
     an.patchable = generate.patchable_instructions(an)
-    log('Translating...')
     regions = generate.all_regions(an)
     text = code[:layout['text']['size']]
+    if not args_no_decomp:
+        regions, decomp = decomp_code.put_in(an, regions, hashlib.sha256(text).hexdigest())
+        if decomp:
+            decomp.ticks = generate.instruction_ticks(decomp, work / 'ticks')
+            log('%d of the functions from the decompiled source, %d recompiled' % (
+                decomp.used, sum(1 for r in regions if not r.an)))
+    log('Translating...')
     return generate.generate(an, regions, work / 'generated', 6000, hashlib.sha256(text).digest(), 0x4000)
 
 
@@ -407,6 +416,7 @@ def compile_all(work, compiler, jobs):
 
 
 def install(work, user, compiler, objects, stats, args, started):
+    import decomp_code
     out_dir = user / 'albw' / ('recomp-android' if compiler.android else 'recomp')
     library = 'libalbw_aot.so' if compiler.android else LIBRARY
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -436,6 +446,9 @@ def install(work, user, compiler, objects, stats, args, started):
         'instructions': stats.get('unique_instructions'),
         'interpreted_instructions': stats.get('interpreted_instructions'),
         'extra_entry_files': [str(p) for p in args.extra],
+        # the decompiled functions in it (decomp_code.py): how many, and which version of them ('' for a release without)
+        'decompiled': stats.get('decompiled'),
+        'decomp': decomp_code.identity() if stats.get('decompiled') else '',
     }
     (out_dir / 'module.json').write_text(json.dumps(info, indent=1))
     return info
@@ -471,7 +484,7 @@ def build(args):
     args.program_id = layout['program_id']   # (module.json: the launcher checks the game file is the same release)
     emit('step', 2, STEPS, 'Reading the game code')
     emit('step', 3, STEPS, 'Recompiling the game code')
-    stats = generate_code(work, code, exheader, layout, extras, compiler)
+    stats = generate_code(work, code, exheader, layout, extras, compiler, args.no_decomp)
     log(json.dumps({k: v for k, v in stats.items() if k != 'interpreted_by_reason'}))
     emit('step', 4, STEPS, 'Compiling')
     objects = compile_all(work, compiler, args.jobs)
@@ -555,6 +568,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 4)
     parser.add_argument('--extra', action='append', default=[])
     parser.add_argument('--port-version')
+    parser.add_argument('--no-decomp', action='store_true')
     parser.add_argument('--keep-work', action='store_true')
     parser.add_argument('--target', choices=['host', ANDROID], default='host')
     parser.add_argument('--setup-kit')
