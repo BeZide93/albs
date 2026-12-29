@@ -44,7 +44,7 @@ const char16* MessageWriter::eraseText(const char16* begin, const char16* end)
         s32 restSize = textSize - offset - size;
         if (v3 != v4) {
             if (restSize != 0) {
-                memcpy((void*)begin, (void*)next, restSize);
+                memmove((void*)begin, (void*)next, restSize);
                 __aeabi_memclr((u8*)begin + restSize, size);
                 mTextSize -= size;
                 return begin;
@@ -179,7 +179,7 @@ void MessageWriter::startNextPage()
     } while (lineNum != 0);
     s32 pageSize = (u16)(s32)((u8*)pageEnd + -(s32)text);
     s32 restSize = mTextSize - pageSize;
-    memcpy((void*)text, (u8*)text + pageSize, restSize);
+    memmove((void*)text, (u8*)text + pageSize, restSize);
     __aeabi_memclr((u8*)mText + restSize, pageSize);
     u16 readSize = mReadSize;
     s32 messageSize = mMessageSize;

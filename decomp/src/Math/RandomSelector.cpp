@@ -87,7 +87,7 @@ RandomSelector::RandomSelector(s32 numMax)
         s32 ptrNum = mEntries.mPtrNum;
         if (ptrNum > 0) {
             RandomSelectorEntry** p2 = mEntries.ptrs();
-            memcpy(&p2[numMax], p2, ptrNum << 2);
+            memmove(&p2[numMax], p2, ptrNum << 2);
         }
         s32 i = 0;
         if (numMax > 0) {

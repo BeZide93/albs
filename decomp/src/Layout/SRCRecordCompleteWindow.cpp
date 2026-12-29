@@ -187,7 +187,7 @@ const char16* MessageWriter::insertText(const char16* at, const char16* text, s3
 {
     if (size == 0) return at;
     s32 v = (s32)(mTextSize - (s32)((u8*)at + -(s32)mText));
-    if (v > 0) memcpy((u8*)at + size, (void*)at, v);
+    if (v > 0) memmove((u8*)at + size, (void*)at, v);
     memcpy((void*)at, (void*)text, size);
     mTextSize += size;
     return (const char16*)((u8*)at + size);

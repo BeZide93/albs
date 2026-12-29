@@ -129,7 +129,7 @@ SndObj::SndObj()
         s32 ptrNum = mParamFaders.mPtrNum;
         if (ptrNum > 0) {
             Fader** p3 = mParamFaders.ptrs();
-            memcpy(&p3[5], p3, ptrNum << 2);
+            memmove(&p3[5], p3, ptrNum << 2);
         }
         s32 j = 0;
         do {

@@ -142,7 +142,7 @@ struct ObjectArray : public sead::PtrArray<T> {
     bool makeRoom(s32 num)
     {
         if (!sead::isRoomInPtrArray(this, 0, num)) return false;
-        if (this->mPtrNum > 0) memcpy(&this->mPtrs[num], this->mPtrs, this->mPtrNum * sizeof(T*));
+        if (this->mPtrNum > 0) memmove(&this->mPtrs[num], this->mPtrs, this->mPtrNum * sizeof(T*));
         return true;
     }
 
@@ -269,7 +269,7 @@ SoundSourceMgr::SoundSourceMgr()
         s32 ptrNum = mSources.mPtrNum;
         if (ptrNum > 0) {
             SoundSource** p2 = mSources.ptrs();
-            memcpy(&p2[96], p2, ptrNum << 2);
+            memmove(&p2[96], p2, ptrNum << 2);
         }
         s32 j = 0;
         do {
@@ -338,7 +338,7 @@ SndObjPool::SndObjPool()
         s32 ptrNum = mObjects.mPtrNum;
         if (ptrNum > 0) {
             SndObj** p2 = mObjects.ptrs();
-            memcpy(&p2[128], p2, ptrNum << 2);
+            memmove(&p2[128], p2, ptrNum << 2);
         }
         s32 j = 0;
         do {

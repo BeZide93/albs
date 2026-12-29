@@ -51,7 +51,7 @@ void MessageWriter::expandCommands()
                             s32 restSize = (s32)((s32)(textSize - (s32)((u8*)p4 + -(s32)buffer)) - commandSize);
                             if (v4 != v5) {
                                 if (restSize != 0) {
-                                    memcpy((void*)begin, (void*)end, restSize);
+                                    memmove((void*)begin, (void*)end, restSize);
                                     __aeabi_memclr((u8*)begin + restSize, commandSize);
                                     end = begin;
                                     mTextSize -= commandSize;

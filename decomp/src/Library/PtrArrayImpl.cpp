@@ -67,7 +67,7 @@ void sead::PtrArrayImpl::erase(s32 index, s32 num)
     if (ptrNum >= index + num) {
         if (ptrNum > index + num) {
             void** ptrs = mPtrs;
-            memcpy(&ptrs[index], &ptrs[index + num], (ptrNum - (index + num)) * 4);
+            memmove(&ptrs[index], &ptrs[index + num], (ptrNum - (index + num)) * 4);
         }
         mPtrNum -= num;
     }
@@ -80,7 +80,7 @@ void sead::PtrArrayImpl::insert(s32 index, void* object)
     if (mPtrNumMax >= ptrNum + 1 && ptrNum >= index) {
         if (ptrNum > index) {
             void** ptrs = mPtrs;
-            memcpy(&ptrs[index + 1], &ptrs[index], (ptrNum - index) * 4);
+            memmove(&ptrs[index + 1], &ptrs[index], (ptrNum - index) * 4);
         }
         mPtrs[index] = object;
         mPtrNum++;

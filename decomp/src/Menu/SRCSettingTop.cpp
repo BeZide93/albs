@@ -374,10 +374,11 @@ void ShadowLinkPanel::createShoulderButtons(AnimLayout* layout, s32 num, sead::S
 void ShadowLinkPanel::createHearts(AnimLayout* layout, LayoutAnim* oneLineAnim, LayoutAnim* twoLinesAnim, sead::FixedSafeString<32>* paneNames, s32 isGauge, LayoutWindow* window)
 {
     s32 arguments[4];
-    LayoutAnim* anims[1];
+    LayoutAnim* anims[2];
     field<s32>(arguments, 0x8) = (s32)this;
     field<s32>(arguments, 0xC) = (s32)layout;
     anims[0] = oneLineAnim;
+    anims[1] = twoLinesAnim;
     if ((mCreatedParts & 1) == 0 && layout) {
         s32 i = 0;
         do {
@@ -1008,7 +1009,7 @@ void ShadowLinkItemButton::setItems(ItemIconLevels* levels)
                         if (sItemIconSortOrder[*p] > order) break;
                         i++;
                     }
-                    memcpy(&mItems[safeIndex(i + 1, 32)], &mItems[safeIndex(i, 32)], itemNum - i);
+                    memmove(&mItems[safeIndex(i + 1, 32)], &mItems[safeIndex(i, 32)], itemNum - i);
                     mItems[safeIndex(i, 32)] = itemIconKind;
                     mItemNum = (u8)mItemNum + 1;
                 }

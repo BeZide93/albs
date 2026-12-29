@@ -690,7 +690,7 @@ void GameAudioPlayer::createPlayerVolumes()
         s32 ptrNum = mVolumes.mPtrNum;
         if (ptrNum > 0) {
             void** ptrs = mVolumes.mPtrs;
-            memcpy(&ptrs[v], ptrs, ptrNum << 2);
+            memmove(&ptrs[v], ptrs, ptrNum << 2);
         }
         s32 i = 0;
         if ((s32)v > 0) {
@@ -733,7 +733,7 @@ void GameAudioPlayer::createPlayerVolumes()
             s32 v16 = j;
             if (ptrNum2 > v16) {
                 void** ptrs2 = mVolumePlayers.mPtrs;
-                memcpy(&ptrs2[v16 + 1], &ptrs2[j], (ptrNum2 - v16) * 4);
+                memmove(&ptrs2[v16 + 1], &ptrs2[j], (ptrNum2 - v16) * 4);
             }
             s32 v19 = unk18C;
             if (v19 != 0) {
@@ -778,7 +778,7 @@ void GameAudioPlayer::createPlayerVolumes()
                 s32 v26 = k;
                 if (ptrNum4 > v26) {
                     void** ptrs3 = mVolumeCallbacks.mPtrs;
-                    memcpy(&ptrs3[v26 + 1], &ptrs3[k], (ptrNum4 - v26) * 4);
+                    memmove(&ptrs3[v26 + 1], &ptrs3[k], (ptrNum4 - v26) * 4);
                 }
                 s32 v29 = unk1A0;
                 if (v29 != 0) {

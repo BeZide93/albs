@@ -6,6 +6,7 @@
 #include "Types.hpp"
 
 extern "C" void* memcpy(void* to, const void* from, size_t size);
+extern "C" void* memmove(void* to, const void* from, size_t size); // where the two areas overlap
 
 namespace sead {
 

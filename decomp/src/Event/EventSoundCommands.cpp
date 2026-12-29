@@ -80,7 +80,7 @@ SoundGroupMgr::SoundGroupMgr()
         s32 ptrNum = mGroups.mPtrNum;
         if (ptrNum > 0) {
             SoundGroup** p3 = mGroups.ptrs();
-            memcpy(&p3[32], p3, ptrNum << 2);
+            memmove(&p3[32], p3, ptrNum << 2);
         }
         s32 j = 0;
         do {

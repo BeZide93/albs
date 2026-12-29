@@ -293,7 +293,7 @@ class Linker:
         return a | 1 if f and f[1] else a
 
     def address(self, name):
-        a = self.src.symbols.get(name)
+        a = self.src.symbols.get({'memmove': '_Z10moveMemoryPvS_j', '__aeabi_memmove': '_Z10moveMemoryPvS_j'}.get(name, name))
         if a is not None:
             return self.thumbed(a)
         if name in HELPERS and HELPERS[name] in self.helpers:

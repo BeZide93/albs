@@ -106,6 +106,7 @@ write a function (in `../tools/albw/`, run on the compiled sources, are the tool
 - Something stored on the other side of a call than the game does (`decomp_order.py`). A member that is all zero before its
   constructor runs is `mMember()` with a class that declares no constructor of its own; cleared in the body, after the
   constructor, it loses what the constructor did (Ravio's fade took the heap's list with it, and the next area never loaded).
+- `memcpy` where the game calls `moveMemory` (0010E74C): the two areas overlap, and only `memmove` copies them right.
 - A comparison with a local that nothing sets: clang's `-Wuninitialized` names it.
 - A field set after a constructor that writes the same word; a store of the wrong width (`decomp_widths.py`); a value kept in a
   variable of an enumeration's type, which is one byte (`decomp_enums.py`).

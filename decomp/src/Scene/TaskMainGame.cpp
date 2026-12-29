@@ -1395,7 +1395,7 @@ void CounterDisplay::update()
                 } else {
                     RupeeCounter** p = mShownCounters.ptrs();
                     counter = *p;
-                    memcpy(p, &p[1], (shownNum2 << 2) - 4);
+                    memmove(p, &p[1], (shownNum2 << 2) - 4);
                     mShownCounters.mPtrNum--;
                 }
                 s32 ptrNum2 = mIdleCounters.mPtrNum;
