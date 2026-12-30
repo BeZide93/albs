@@ -117,6 +117,8 @@ inline std::atomic<bool> map_pauses{true};
 inline std::atomic<bool> straight_stick{false};
 /// A new file may be a Hero Mode one before the game was beaten (native/runtime/albw/hero_mode.cpp, #56).
 inline std::atomic<bool> hero_mode{false};
+/// Link walks from one overworld area into the next without the game's screen change (native/runtime/albw/seamless.cpp, #52).
+inline std::atomic<bool> seamless{false};
 
 /// Link's tunics' and their caps' colors (the green, the blue, the red one): 0 the game's own, else 0x1RRGGBB (albw/tunic_colors.h;
 /// native/runtime/albw/tunic_colors.cpp colors the cloth).

@@ -952,7 +952,7 @@ void FrameHook(CPU* c) {
     // with nothing round it but trees and the sky: Lorule Castle, the area north of the place it copies, stood in the middle
     // of it (2026-12-12, the user's zelda10.png, the 3DS's picture)
     const bool batting = have && course == 1 && static_cast<int32_t>(rd32(sm + SmScene)) == 37;
-    const bool on = have && (course == 0 || course == 1) && pending == -1 && (out > 1.01f || wide > 1.01f || tall > 1.01f) && !batting &&
+    const bool on = have && (course == 0 || course == 1) && pending == -1 && (out > 1.01f || wide > 1.01f || tall > 1.01f || P::seamless.load(std::memory_order_relaxed)) && !batting &&
                     !P::original.load(std::memory_order_relaxed);
     if (dbg > 0 && frame_no % 600 == 1)
         std::fprintf(stderr, "albw: neighbours: frame %u: course %d scene %d pending %d, view %.2f x %.2f wide x %.2f tall, areas %d\n", frame_no, course,
@@ -1084,6 +1084,23 @@ extern "C" int albw_neighbour_draw(uint32_t va) {
     return i < static_cast<uint32_t>(kSlots) && va >= rd32(TreesAddr(static_cast<int>(i))) && va < rd32(TreesAddr(static_cast<int>(i)) + 4) ? 2 : 1;
 }
 
+// seamless.cpp: an area of the map: its middle (x, z) and half its size
+bool albw_area_square(int course, int scene, float out[4]) {
+    if (areas_state.load() != 2) return false;
+    std::lock_guard<std::mutex> g(areas_lock);
+    if (!on_map.count({course, scene})) return false;
+    for (const Area& a : areas)
+        if (a.wood < 0 && a.course == course && a.scene == scene) { out[0] = a.x; out[1] = a.z; out[2] = a.hx; out[3] = a.hz; return true; }
+    return false;
+}
+// ... whether another area of the map is at a place
+bool albw_area_at(int course, int not_scene, float x, float z) {
+    if (areas_state.load() != 2) return false;
+    std::lock_guard<std::mutex> g(areas_lock);
+    for (const Area& a : areas)
+        if (a.wood < 0 && a.course == course && a.scene != not_scene && std::fabs(x - a.x) < a.hx && std::fabs(z - a.z) < a.hz) return true;
+    return false;
+}
 // screen.cpp (at the start): the frame hook, where the game's code is as albw-native knows it
 extern "C" void albw_neighbours_install(void) {
     for (const uint32_t pc : kCalls)

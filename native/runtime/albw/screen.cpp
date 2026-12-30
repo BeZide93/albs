@@ -1819,6 +1819,7 @@ extern "C" void albw_sm3dl_fixes_install(void) {
     { extern void albw_messages_install(void); albw_messages_install(); }   // (font_glyphs.cpp: the delete prompt's buttons)
     { extern void albw_quick_menus_install(void); albw_quick_menus_install(); }   // (quick_menus.cpp: Items and Gear up at once)
     { extern void albw_hero_mode_install(void); albw_hero_mode_install(); }   // (hero_mode.cpp: a new file's choice of Hero Mode)
+    { extern void albw_seamless_install(void); albw_seamless_install(); }   // (seamless.cpp: from one overworld area into the next)
     InstallMapStop();
     // (the function's first instructions as this game has them: push {r4-r7, lr}; mov r4, r0)
     const char* cull = std::getenv("PWR_ALBW_WIDE_CULLING");
