@@ -103,7 +103,8 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
 3. Start `albs.exe` (or the AppImage). On the start screen, press **Choose the game** and pick your
    decrypted dump of **The Legend of Zelda: A Link Between Worlds**, the USA, European or Japanese
    release: a `.3ds`, `.cci`, `.cxi` or `.zcci` file. The launcher checks it and builds the
-   game's code (a few minutes, once). On Android, **Choose the game** copies the game file into the
+   game's code (a few minutes, once; after an update that brings newer game code, it is built again
+   by itself). On Android, **Choose the game** copies the game file into the
    app; the game's code is built on a PC (**Game files**, **The game's code for Android**), and
    **Import the game's code** takes the `recomp-android` folder it makes.
 4. Press **Play**. `albs-direct.exe`, which the launcher writes beside the
@@ -313,7 +314,7 @@ browser and the logs folder beside it. Please check the open issues first, and r
 per issue. What to have at hand:
 
 - **The version**: at the bottom right of the start screen and on the log's first line, e.g.
-  "A Link Between Screens 0.1.3". Newer versions may already fix it: the launcher offers updates.
+  "A Link Between Screens 1.0.0". Newer versions may already fix it: the launcher offers updates.
 - **Your game**: the USA, European or Japanese release (the log's `game:` line names it).
 - **What happened and where**: Hyrule or Lorule, the area or dungeon and its floor (or a menu,
   a cutscene, the launcher) and the moment, whether it happens every time, and how to get there.
