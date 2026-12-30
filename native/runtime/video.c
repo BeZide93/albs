@@ -447,9 +447,9 @@ static VkPipeline pipe_ui, pipe_albw_ui;   /* the same into the HDR interface la
 static VkDescriptorSetLayout dsl_hdr; static VkPipelineLayout play_hdr; static VkPipeline pipe_hdr; static VkFormat pipe_hdr_fmt;
 static Img ui_layer;   /* HDR, stereo: the interface, over the game (premultiplied, gamma-encoded) */
 static VkPipelineLayout play_albw;   /* screens/overlay; FSR upscale into fsr_tmp; FSR sharpen; un-rotate into hi_scr */
-static Img fsr_tmp[3], hi_scr[3], tex_toast;   /* FSR intermediates (top, bottom, the right eye's top); the screens at the 3D
+static Img fsr_tmp[3], hi_scr[3];   /* FSR intermediates (top, bottom, the right eye's top); the screens at the 3D
                                                   internal resolution (pica_vk scan-out, screen-oriented; [2] the right eye's
-                                                  top screen); the layout label */
+                                                  top screen) */
 /* Stereoscopic 3D (#17): the game draws both eyes (gsp.c raises its 3D slider while video_stereo says so) and the
    presenter draws each eye's screens into an image of its own (target: the left eye, target_r: the right), the
    interface once into ui_layer at the same size, and hdr.frag each eye with the interface over it into its half of the
@@ -462,14 +462,7 @@ static int stereo_mode;   /* as the swapchain's images were made: 0 off, 1 half 
 static Img target_r;
 int pica_vk_scanout(uint32_t addr, VkImageView *view, uint32_t *w, uint32_t *h);
 void pica_vk_scan_lock(int on);
-static VkBuffer up_buf; static VkDeviceMemory up_mem; static uint8_t *up_ptr;   /* uploads: screens, then the layout label */
-/* the layout label, in 1x units: drawn at a whole-number scale k (1..4, font_ui.h) that suits the window and shown pixel
-   for pixel, so text stays sharp at any window size; the pixel buffer holds the largest scale */
-#define TOAST_W 240
-#define TOAST_H 22
-#define UI_KMAX 4
-static uint8_t toast_px[TOAST_W * TOAST_H * 4 * UI_KMAX * UI_KMAX];   /* layout label (next_layout) */
-#define UP_TOAST (sizeof top_px + sizeof bot_px)
+static VkBuffer up_buf; static VkDeviceMemory up_mem; static uint8_t *up_ptr;   /* uploads: the screens */
 static VkPushArena push_arena;   /* the stand-in descriptor sets of the frame (vk_push.c), reset at its fence */
 typedef struct { float dst[4], src[4]; int mode[4]; float extra[4]; } Push;
 typedef struct { float dst[4], src[4], style[4]; int flags[4]; float color[4]; } AlbwPush;   /* albw.vert / albw.frag */
@@ -544,7 +537,7 @@ static int gpu_init(void) {
     if (!vk_hw) return -1;
     if (img_make(&tex_top, TOP_W, SCR_H, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT) ||
         img_make(&tex_bot, BOT_W, SCR_H, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)) return -1;
-    VkBufferCreateInfo bi = { .sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, .size = UP_TOAST + sizeof toast_px, .usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT };
+    VkBufferCreateInfo bi = { .sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, .size = sizeof top_px + sizeof bot_px, .usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT };
     VK(vkCreateBuffer(dev, &bi, NULL, &up_buf));
     VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, up_buf, &mr);
     VkMemoryAllocateInfo mai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
@@ -604,7 +597,6 @@ static int gpu_init(void) {
         vk_push_layout(play_hdr, dsl_hdr);
     }
     if (!pipe_ui) return -1;
-    /* tex_toast: made at its first use, at the scale of that moment (ui_img) */
     return 0;
 }
 
@@ -1598,28 +1590,7 @@ static void barrier_img(VkImage img, VkImageLayout from, VkImageLayout to, VkAcc
     vkCmdPipelineBarrier(cmdbuf, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 0, NULL, 0, NULL, 1, &b);
 }
 
-/* ---------------- the settings overlay's display settings, the layout label ---------------- */
-#include "font_ui.h"
-/* text and boxes in pixels of a label drawn at scale k (cells of 8k x 16k) */
-static void text(uint8_t *px, int pw, int ph, int x, int y, const char *str, uint32_t rgb, int k) {
-    for (; *str; str++, x += 8 * k) {
-        int c = (unsigned char)*str; if (c < 32 || c > 126) c = '?';
-        const unsigned char *g = font_ui_glyph(k, c);
-        for (int gy = 0; gy < 16 * k; gy++) for (int gx = 0; gx < 8 * k; gx++) {
-            int X = x + gx, Y = y + gy; unsigned a = g[gy * 8 * k + gx];
-            if (!a || X < 0 || Y < 0 || X >= pw || Y >= ph) continue;
-            uint8_t *d = px + ((size_t)Y * (size_t)pw + (size_t)X) * 4;
-            for (int ch = 0; ch < 3; ch++) d[ch] = (uint8_t)((d[ch] * (255 - a) + ((rgb >> (16 - 8 * ch)) & 255) * a) / 255);
-            if (d[3] < a) d[3] = (uint8_t)a;
-        }
-    }
-}
-static void fill(uint8_t *px, int pw, int x0, int y0, int w, int h, uint32_t rgb, int a) {
-    for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) {
-        uint8_t *d = px + ((size_t)y * (size_t)pw + (size_t)x) * 4; d[0] = (uint8_t)(rgb >> 16); d[1] = (uint8_t)(rgb >> 8); d[2] = (uint8_t)rgb; d[3] = (uint8_t)a;
-    }
-}
-
+/* ---------------- the settings overlay's display settings ---------------- */
 void video_set_fullscreen(int on) { opt_fs = on ? fs_last : 0; apply_fullscreen(); }
 /* the Display row's choice while the game runs: its window goes there at once ("": it stays where it is) */
 void video_set_display(const char *name) {
@@ -1835,6 +1806,34 @@ static void test_pad_frame(void) {
     held = want;
 #endif
 }
+/* PWR_TEST_MOUSE=<s>:<x>/<y>[/down|/up|/wheel<n>],...: the pointer there from that run time on (fractions of the window),
+   the left button pressed or let go of, or the wheel turned, as SDL's own events: for testing without the real mouse */
+static void test_mouse_frame(void) {
+    static const char *p; static double t0; static int on = -1;
+    if (on < 0) { p = getenv("PWR_TEST_MOUSE"); on = p != NULL; t0 = now_s(); }
+    while (on && *p) {
+        double at, x, y; int n = 0;
+        if (sscanf(p, "%lf:%lf/%lf%n", &at, &x, &y, &n) < 3) { on = 0; return; }
+        if (at > now_s() - t0) return;
+        int w, h; SDL_GetWindowSize(win, &w, &h);
+        SDL_Event e; SDL_zero(e);
+        e.type = SDL_MOUSEMOTION; e.motion.windowID = SDL_GetWindowID(win); e.motion.x = (int)(x * w); e.motion.y = (int)(y * h);
+        SDL_PushEvent(&e);
+        const int down = !strncmp(p + n, "/down", 5), up = !strncmp(p + n, "/up", 3), wheel = !strncmp(p + n, "/wheel", 6);
+        if (down || up) {
+            const int mx = e.motion.x, my = e.motion.y; SDL_zero(e);
+            e.type = down ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP; e.button.windowID = SDL_GetWindowID(win);
+            e.button.button = SDL_BUTTON_LEFT; e.button.state = down ? SDL_PRESSED : SDL_RELEASED; e.button.clicks = 1; e.button.x = mx; e.button.y = my;
+            SDL_PushEvent(&e);
+        } else if (wheel) {
+            SDL_zero(e); e.type = SDL_MOUSEWHEEL; e.wheel.windowID = SDL_GetWindowID(win);
+            e.wheel.y = atoi(p + n + 6); e.wheel.preciseY = (float)e.wheel.y;
+            SDL_PushEvent(&e);
+        }
+        if (!(p = strchr(p, ','))) { on = 0; return; }
+        p++;
+    }
+}
 static int select_in_combo(int button) {   /* the Select button is in a combo with others: it acts when it comes up */
     const unsigned bit = input_combo_bit(button);
     for (int i = 0; i < COMBO_COUNT; i++) { const unsigned m = input_combo(i); if ((m & bit) && m != bit) return 1; }
@@ -1927,13 +1926,14 @@ static void pad_axes(void) {
 }
 
 /* next screen layout (F9, the gamepad's Back/Select): a label shows the new layout for 1.5 s, and the choice is saved */
-static double toast_until; static int toast_dirty; static const char *toast_text;
+/* a word over the game for a moment (the overlay draws it: albw_overlay_toast) */
+static double toast_until; static int toast_new;
 static double now_s(void);
+static void toast(const char *text, double seconds) { albw_overlay_toast(text, seconds); toast_until = now_s() + seconds; toast_new = 1; }
 static void next_layout(void) {
     static const char *nice[L_COUNT] = { "Layout: stacked", "Layout: side by side", "Layout: large top", "Layout: top only", "Layout: bottom only", "Layout: single screen", "Layout: auto" };
     opt_layout = (opt_layout + 1) % L_COUNT;
-    toast_text = nice[opt_layout];   /* drawn at the next present, at the UI scale */
-    toast_until = now_s() + 1.5; toast_dirty = 1;
+    toast(nice[opt_layout], 1.5);
     fprintf(stderr, "pwr: layout %s\n", layout_names[opt_layout]);
 }
 
@@ -2079,7 +2079,7 @@ static const Img *menu_panel(const Img *sb) {
 }
 /* The game's atlases (albw_gui_atlas: its sprites and fonts, the compositor's quads with source 3): each uploaded when it
    is new (once, and again when a texture pack's replacement arrives) from a staging buffer of its own, kept until the
-   next one (the frame that used it has finished by then, as for ui_img). Outside the passes. NULL until there is one. */
+   next one (the frame that used it has finished by then). Outside the passes. NULL until there is one. */
 static Img hud_atlas[ALBW_ATLAS_COUNT]; static unsigned hud_atlas_ver[ALBW_ATLAS_COUNT];
 static VkBuffer hud_stage[ALBW_ATLAS_COUNT]; static VkDeviceMemory hud_stage_mem[ALBW_ATLAS_COUNT];
 static const Img *hud_atlas_img(int a) {
@@ -2111,13 +2111,6 @@ static const Img *hud_atlas_img(int a) {
     return &hud_atlas[a];
 }
 
-static void upload(const Img *t, VkDeviceSize off);
-/* a UI panel image of exactly w x h (remade when the UI scale changes; the previous frame has finished with it) */
-static void ui_img(Img *t, int w, int h) {
-    if (t->img && t->w == (uint32_t)w && t->h == (uint32_t)h) return;
-    img_free(t);
-    if (img_make(t, (uint32_t)w, (uint32_t)h, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT)) memset(t, 0, sizeof *t);
-}
 static void upload(const Img *t, VkDeviceSize off) {   /* whole image from up_buf + off */
     barrier_img(t->img, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_TRANSFER_WRITE_BIT);
     VkBufferImageCopy cp = { .bufferOffset = off, .imageSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, .imageExtent = { t->w, t->h, 1 } };
@@ -2178,16 +2171,8 @@ static int gl_frame(int dw, int dh, const ScreenSource *top, const ScreenSource 
     if (single) { rt = (Rect){ mf.top[0], mf.top[1], mf.top[2], mf.top[3], 1 }; rb.on = 0; }
     else mf.count = 0;
     albw_overlay_panel(single ? mf.panel : NULL);   /* the control hints go beside the menus' panel */
-    int ks = dh / 480; ks = ks < 1 ? 1 : ks > UI_KMAX ? UI_KMAX : ks;   /* the layout label's scale: by window height */
     VglFrame f = { dw, dh, top_px, bot_px, { rt.x, rt.y, rt.w, rt.h, rt.on }, { rb.x, rb.y, rb.w, rb.h, rb.on }, opt_filter, opt_sharp, &mf,
-                   NULL, TOAST_W * ks, TOAST_H * ks, 0 };
-    static int toast_w;   /* the label's pixels are made again when it changes or the scale does */
-    if (toast_text && (toast_dirty || toast_w != f.toast_w)) {
-        fill(toast_px, f.toast_w, 0, 0, f.toast_w, f.toast_h, 0x101820, 210);
-        text(toast_px, f.toast_w, f.toast_h, (f.toast_w - 8 * ks * (int)strlen(toast_text)) / 2, 3 * ks, toast_text, 0xffffff, ks);
-        f.toast = toast_px; toast_dirty = 0; toast_w = f.toast_w;
-    }
-    f.toast_show = toast_w && !albw_overlay_visible() && now_s() < toast_until;
+                   0, 0 };
     f.scan_top = top->valid && scan_format(top->format) ? top->addr : 0;
     f.scan_bottom = bottom->valid && scan_format(bottom->format) ? bottom->addr : 0;
     vgl_frame(&f);
@@ -2309,10 +2294,10 @@ static int present_wanted(void) {
     static unsigned top, bottom; static double last; static int menus_were, toast_was;
     const unsigned t = __atomic_load_n(&g_gsp_top_frames, __ATOMIC_ACQUIRE), b = __atomic_load_n(&g_gsp_bottom_swaps, __ATOMIC_ACQUIRE);
     const double now = now_s();
-    const int menus = albw_overlay_visible() || albw_overlay_launcher_mode(), toast = toast_text && now < toast_until;
+    const int menus = albw_overlay_visible() || albw_overlay_launcher_mode(), toast = now < toast_until;
     extern volatile unsigned g_fi_pictures; static unsigned fi_seen;   /* frame interpolation's pictures (frame_interp.c) */
     const unsigned fi = g_fi_pictures;
-    if (!(every_tick || present_due || menus || menus != menus_were || toast != toast_was || toast_dirty || !t || t != top || (b != bottom && effective_layout() != L_SINGLE) ||
+    if (!(every_tick || present_due || menus || menus != menus_were || toast != toast_was || toast_new || !t || t != top || (b != bottom && effective_layout() != L_SINGLE) ||
           fi != fi_seen || now - last >= 0.1)) return 0;
     fi_seen = fi;
     if (last > 0) {
@@ -2320,7 +2305,7 @@ static int present_wanted(void) {
         if (!g_vid_gap_min || gap < g_vid_gap_min) g_vid_gap_min = gap;
         if (gap > g_vid_gap_max) g_vid_gap_max = gap;
     }
-    top = t; bottom = b; last = now; menus_were = menus; toast_was = toast; present_due = 0;
+    top = t; bottom = b; last = now; menus_were = menus; toast_was = toast; toast_new = 0; present_due = 0;
     return 1;
 }
 
@@ -2472,6 +2457,7 @@ static void bottom_draw(const Img *sb, const Img *st, uint32_t idx) {
 
 int video_frame(void) {
     test_pad_frame();
+    test_mouse_frame();
     {   /* PWR_TEST_STALL=<from s>,<every s>,<ms>: the main thread held that long now and then, from that run time on, as a
            controller scan after a Bluetooth reconnect held it (292 ms on 2026-11-19): the game's next frame then measures
            all of it */
@@ -2777,9 +2763,9 @@ int video_frame(void) {
     last_dw = dw; last_dh = dh;
     stage_set(STAGE_MAIN, "the settings overlay's actions");
     albw_overlay_frame();   /* the settings overlay's actions: before an image is acquired, as V-Sync rebuilds the swapchain */
-    {   /* save states: "Saved", "Loaded"... where the layout label goes */
+    {   /* save states: "Saved", "Loaded"... */
         const char *m = albw_state_message();
-        if (m) { static char shown[64]; snprintf(shown, sizeof shown, "%s", m); toast_text = shown; toast_until = now_s() + 2.0; toast_dirty = 1; }
+        if (m) toast(m, 2.0);
     }
 
 #ifdef __ANDROID__
@@ -2917,8 +2903,6 @@ int video_frame(void) {
         }
         static int bot_once;   /* (once in any case: its image's layout is then one it can be sampled in) */
         if (!bot_hi_now || !bot_once) { memcpy(up_ptr + sizeof top_px, bot_px, sizeof bot_px); upload(&tex_bot, sizeof top_px); bot_once = 1; }
-        /* the layout label's scale: by window height */
-        int ks = (int)(H / 480.0f); ks = ks < 1 ? 1 : ks > UI_KMAX ? UI_KMAX : ks;
         /* screens at the 3D internal resolution when pica_vk kept them (its scan-out images); the scan-out copies were submitted earlier */
         VkMemoryBarrier mb = { .sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER, .srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT, .dstAccessMask = VK_ACCESS_SHADER_READ_BIT };
         vkCmdPipelineBarrier(cmdbuf, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 1, &mb, 0, NULL, 0, NULL);
@@ -2932,12 +2916,6 @@ int video_frame(void) {
         const Img *smenu = single ? menu_panel(sb) : sb;    /* the menu as last seen */
         const Img *satlas[ALBW_ATLAS_COUNT];   /* the game's atlases (its sprites and fonts) */
         for (int a = 0; a < ALBW_ATLAS_COUNT; a++) satlas[a] = single ? hud_atlas_img(a) : NULL;
-        if (toast_text && (toast_dirty || tex_toast.w != (uint32_t)(TOAST_W * ks))) {
-            int w = TOAST_W * ks, h = TOAST_H * ks; ui_img(&tex_toast, w, h);
-            fill(toast_px, w, 0, 0, w, h, 0x101820, 210);
-            text(toast_px, w, h, (w - 8 * ks * (int)strlen(toast_text)) / 2, 3 * ks, toast_text, 0xffffff, ks);
-            memcpy(up_ptr + UP_TOAST, toast_px, (size_t)w * h * 4); upload(&tex_toast, UP_TOAST); toast_dirty = 0;
-        }
         const int fsr = opt_filter == F_FSR, layered = hdr_mode || stereo_mode, eyes = stereo_mode ? 2 : 1;
         Rect rt_r = rt;   /* (FSR rounds each to whole pixels) */
         if (fsr) {
@@ -2986,8 +2964,6 @@ int video_frame(void) {
                 albw_quad(&mf.quads[i], source == 1 ? sbeams : source == 2 ? smenu : source == 3 ? atlas : sb, W, H);
             }
         }
-        if (!albw_overlay_visible() && now_s() < toast_until && tex_toast.img)   /* layout label, top center (pixel for pixel), below the FPS counter (#9) */
-            gpu_quad(layered ? pipe_ui : pipe_present, &tex_toast, (Rect){ floorf((W - (float)tex_toast.w) / 2), fmaxf(12.f, ceilf(albw_overlay_fps_bottom()) + 6.f), (float)tex_toast.w, (float)tex_toast.h, 1 }, W, H, 0, 1, NULL);
         vk_mark(cmdbuf, VKM_MENU, frame_mark);
         albw_overlay_draw(cmdbuf, eye_w(), eye_h());   /* the settings, the FPS counter, the hints: last */
         end_pass();

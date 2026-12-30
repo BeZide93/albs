@@ -292,7 +292,7 @@ void Work() {
                 std::fprintf(stderr, "discord: %s\n", w.held ? "the game shows its own Rich Presence: the launcher's cleared"
                                                              : "Rich Presence turned off: cleared");
             } else if (!told_off && !w.held) {
-                std::fprintf(stderr, "discord: Rich Presence is off (the Game tab's Discord Rich Presence)\n");
+                std::fprintf(stderr, "discord: Rich Presence is off (the settings' Discord status)\n");
             }
             told_off = !w.held;
             shown.clear();

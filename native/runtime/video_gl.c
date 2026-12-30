@@ -58,7 +58,7 @@ int pica_gl_scanout(uint32_t addr, GLuint *tex, uint32_t *w, uint32_t *h, GLsync
 void pica_gl_scan_shown(GLsync shown);
 static GLuint vao, ubo, fbo_draw, fbo_read;
 static GLuint prog_present, prog_albw, prog_easu, prog_rcas;
-static Tex tex_top, tex_bot, tex_toast, target, fsr_tmp[2], hi_scr[2];
+static Tex tex_top, tex_bot, target, fsr_tmp[2], hi_scr[2];
 static GLint ubo_align = 256; static GLintptr ubo_off;
 #define UBO_SIZE (64 * 1024)
 
@@ -344,7 +344,6 @@ void vgl_frame(const VglFrame *f) {
     glDisable(GL_DEPTH_TEST); glDisable(GL_STENCIL_TEST); glDisable(GL_CULL_FACE); glDisable(GL_SCISSOR_TEST);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
     tex_upload(&tex_top, f->top); tex_upload(&tex_bot, f->bottom);
-    if (f->toast) { tex_size(&tex_toast, f->toast_w, f->toast_h); tex_upload(&tex_toast, f->toast); }
     const Tex *st = &tex_top, *sb = &tex_bot;
     glDisable(GL_BLEND);
     {   /* the screens at the internal resolution where the renderer made them; its next copies wait for this frame's use */
@@ -390,8 +389,6 @@ void vgl_frame(const VglFrame *f) {
             albw_quad(&f->mf->quads[i], source == 1 ? sbeams : source == 2 ? smenu : source == 3 ? atlas : sb, W, H);
         }
     }
-    if (f->toast_show && tex_toast.id)   /* the layout label, top center (pixel for pixel) */
-        quad(prog_present, &tex_toast, (VidRect){ floorf((W - (float)tex_toast.w) / 2), fmaxf(12.f, ceilf(albw_overlay_fps_bottom()) + 6.f), (float)tex_toast.w, (float)tex_toast.h, 1 }, W, H, 0, 1, NULL);
     /* into the window, turned over; then the settings, the FPS counter and the hints, on the window */
     glDisable(GL_BLEND);
     glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo_draw);
@@ -468,7 +465,7 @@ void vgl_shutdown(void) {
     /* the launcher's window closed, and the game opens its own in this same program (main.c): nothing of the last
        contexts' is kept */
     vao = ubo = fbo_draw = fbo_read = prog_present = prog_albw = prog_easu = prog_rcas = 0;
-    Tex *const all[] = { &tex_top, &tex_bot, &tex_toast, &target, &fsr_tmp[0], &fsr_tmp[1], &hi_scr[0], &hi_scr[1] };
+    Tex *const all[] = { &tex_top, &tex_bot, &target, &fsr_tmp[0], &fsr_tmp[1], &hi_scr[0], &hi_scr[1] };
     for (size_t i = 0; i < sizeof all / sizeof *all; i++) *all[i] = (Tex){ 0 };
     memset(hud_atlas, 0, sizeof hud_atlas); memset(hud_atlas_ver, 0, sizeof hud_atlas_ver);
     ubo_align = 256; ubo_off = 0; pica_bound = compile_bound = 0; egl_display = NULL; win = NULL;

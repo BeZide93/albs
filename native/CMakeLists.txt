@@ -4,7 +4,7 @@
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
 project(albw_native C CXX)
-set(ALBW_NATIVE_VERSION "0.1.3i")   # the launcher shows it; the native code's module.json records it
+set(ALBW_NATIVE_VERSION "0.1.3j")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp). A plain variable, not a cache entry: a build
 # folder configured under the project's first name kept that one, and the Windows releases through 0.0.3 asked GitHub for
@@ -210,6 +210,10 @@ if (ALBW_OPENGL)
     list(APPEND ALBW_GL_SOURCES runtime/video_gl.c runtime/gl_load.c runtime/pica_gl.c)
 endif()
 
+# The start screen's lettering, in the program (Inter, SIL Open Font License: externals/fonts/Inter/OFL.txt)
+set(ALBW_INTER ${CMAKE_CURRENT_SOURCE_DIR}/../externals/fonts/Inter)
+set_source_files_properties(runtime/albw/look_fonts.c PROPERTIES COMPILE_DEFINITIONS "ALBW_FONT_DIR=\"${ALBW_INTER}\""
+  OBJECT_DEPENDS "${ALBW_INTER}/Inter-Regular.ttf;${ALBW_INTER}/Inter-SemiBold.ttf;${ALBW_INTER}/Inter-Bold.ttf")
 set(ALBW_NATIVE_SOURCES
   runtime/main.c runtime/frame_interp.c runtime/kernel.c runtime/services.c runtime/sysdata.c runtime/fs.c runtime/dump.c runtime/gsp.c runtime/pica.c runtime/video.c
   runtime/dsp.c runtime/pica_sw.c runtime/input.c runtime/pica_vk.c runtime/pica_vsgen.c runtime/runtime.c
@@ -223,7 +227,8 @@ set(ALBW_NATIVE_SOURCES
   runtime/albw/music.cpp runtime/albw/music_decoders.c
   runtime/albw/launcher.cpp runtime/albw/discord.cpp
   runtime/albw/save_sync.cpp runtime/recomp_saves/recomp_saves_client.cpp runtime/recomp_saves/recomp_saves_sync.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/overlay.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/overlay.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/menu.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/start.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/rows.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/look.cpp runtime/albw/game_font.cpp runtime/albw/look_fonts.c
   ${SHO}/pica.vert.inc ${SHO}/pica_vs.vert.inc ${SHO}/pica.frag.inc
   ${SHO}/present.vert.inc ${SHO}/present.frag.inc
   ${SHO}/fsr_easu.frag.inc ${SHO}/fsr_rcas.frag.inc ${SHO}/pica_nd.frag.inc ${SHO}/albw.vert.inc ${SHO}/albw.frag.inc

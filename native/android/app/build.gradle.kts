@@ -140,6 +140,7 @@ android.applicationVariants.configureEach {
 // APK's assets/sysdata/: the game unpacks them into its user/sysdata/ at its start (native/runtime/sysdata.c)
 val sysdataAssets = tasks.register<Copy>("sysdataAssets") {
     from("../../../externals/open_source_archives") { include("*.romfs", "README.md", "OFL-Montserrat.txt") }
+    from("../../../externals/fonts/Inter") { include("OFL.txt"); rename { "OFL-Inter.txt" } }   // the start screen's font
     into(layout.buildDirectory.dir("generated/sysdata-assets/sysdata"))
 }
 tasks.named("preBuild") { dependsOn(sysdataAssets) }

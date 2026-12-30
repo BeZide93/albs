@@ -7,13 +7,13 @@ body:
       value: |
         Thanks for reporting! A few details make a problem much quicker to find and fix. One problem per issue, please.
         **Attach the session log of the play session where the problem happened**: a bug report can't be sent without it. "Session log" below says where it is.
-        The **REPORT** tab (in the launcher, or the game's menu: F1 or Back + Start) lists your session logs by date and time and opens this form.
+        The **Report** page (in the launcher, or the game's menu: F1 or Back + Start) lists your session logs by date and time and opens this form.
 
   - type: input
     id: version
     attributes:
       label: A Link Between Screens version
-      description: Shown at the bottom of the launcher's GAME tab, e.g. "A Link Between Screens 0.1.3", and on the log's first line.
+      description: Shown at the bottom right of the start screen (up to 0.1.3, at the bottom of the launcher's GAME tab), e.g. "A Link Between Screens 0.1.3", and on the log's first line.
       placeholder: "0.1.3"
     validations:
       required: true
