@@ -50,6 +50,7 @@ typedef struct KThread {
     int finished;
     int prio;             /* 0 = highest, as on the 3DS */
     int beside;           /* a game mod's thread on the 3DS's other core: below every game thread (kernel.c sched_prio) */
+    int core1;            /* one of the game's own for the 3DS's other core: gives way to its equals on the first (kernel.c sched_prio) */
     int ready;            /* runnable and waiting for the run token */
     int in_svc; uint32_t svc_num, svc_r[6], svc_lr, svc_cmd;   /* the svc it is in (k_hang_report) */
     const char *svc_ipc;          /* SendSyncRequest's service (k_frame_where) */

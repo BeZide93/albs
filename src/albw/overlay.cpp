@@ -278,10 +278,12 @@ void PlayerSettings::Publish() const {
     P::corner_map_opacity = s.corner_map_opacity;
     P::map_pauses = s.map_pauses;
     P::straight_stick = s.straight_stick;
+    P::hero_mode = s.hero_mode;
     P::touch_controls = s.touch_controls;
     P::touch_size = s.touch_size;
     P::touch_opacity = s.touch_opacity;
     for (std::size_t i = 0; i < s.hud_place.size(); i++) P::hud_place[i] = s.hud_place[i];
+    for (std::size_t i = 0; i < s.hud_order.size(); i++) P::hud_rank[static_cast<std::size_t>(s.hud_order[i])] = static_cast<int>(i);
     for (std::size_t i = 0; i < s.tunics.size(); i++) {
         P::tunic_color[i] = Tunic::Target(s.tunics[i], static_cast<int>(i));
         P::cap_color[i] = Tunic::CapTarget(s.caps[i], s.tunics[i], static_cast<int>(i));

@@ -132,17 +132,18 @@ std::string ComboPrompt(double until) {
 // ---- the board's pictures ----
 
 /// Where the HUD's pieces are (2026-12-10, the user: "the HUD element locations should be user defined ... make a grid in the
-/// launcher where you can define what goes where. the bottom right will always be the accept button"): the view in small, with
-/// its corners and the middles of its top and bottom edges, and a Hidden tray under it. A piece is picked up, then put down
-/// where it goes. The mouse does it straight on the board; the keys once the Move the pieces row gave them to it (`active`).
-/// Pieces in one place stack from its edge in HudPiece order. Whether a place changed.
+/// launcher where you can define what goes where"): the view in small, with its corners and the middles of its top and bottom
+/// edges, and a Hidden tray under it. A piece is picked up, then put down where it goes: into a place, and there before or
+/// after the others in it (#49), which make room for it as it is held over them. The mouse does it straight on the board; the
+/// keys once the Move the pieces row gave them to it (`active`). Whether something changed.
 struct Grid {
     bool active = false;
     int moving = -1;   // the piece picked up
-    int on = 0;        // the piece (or, moving one, the place: 6 the tray) the keys are on
+    int on = 0;        // the piece the keys are on
+    int cell = 0, at = 0;   // the piece picked up: the place it is held over (6: the tray), and how many of the others there come before it
 };
-bool HudGrid(Grid& grid, std::array<int, 5>& place, ImVec2 a, float w, float k, Rows::Keys& keys, bool enabled, float* bottom) {
-    static constexpr std::array<const char*, 5> names{"Hearts", "Rupees", "Items", "Counters", "Minimap"};
+bool HudGrid(Grid& grid, std::array<int, 6>& place, std::array<int, 6>& order, ImVec2 a, float w, float k, Rows::Keys& keys, bool enabled, float* bottom) {
+    static constexpr std::array<const char*, 6> names{"Hearts", "Rupees", "Items", "Counters", "Minimap", "A button"};
     constexpr int count = static_cast<int>(names.size()), Tray = 6;
     ImDrawList* const d = ImGui::GetWindowDrawList();
     const float line = std::max(1.f, 1.3f * k), pad = 8.f * k, gap = 5.f * k, h = std::round(w * .66f);
@@ -155,86 +156,132 @@ bool HudGrid(Grid& grid, std::array<int, 5>& place, ImVec2 a, float w, float k, 
         return {p, {p.x + cw, p.y + ch}};
     };
     *bottom = cell(Tray).Max.y;
-    // where each piece is
-    std::array<ImRect, 5> at;
-    for (int c = 0; c <= Tray; c++) {
+    if (!enabled) grid = {};
+    // the pieces in a place (its own number, or the tray), from its edge inward, the one picked up left out
+    const auto in = [&](int c) {
+        std::vector<int> v;
+        for (const int i : order) if (i != grid.moving && place[static_cast<std::size_t>(i)] == (c == Tray ? -1 : c)) v.push_back(i);
+        return v;
+    };
+    // the nth of `of` pieces in a place
+    const auto slot = [&](int c, int n, int of) -> ImRect {
         const ImRect r = cell(c);
-        int n = 0;
-        for (int i = 0; i < count; i++) {
-            if (place[static_cast<std::size_t>(i)] != (c == Tray ? -1 : c)) continue;
-            const float step = chip + gap;
-            ImVec2 p{r.Min.x + gap, c < 3 ? r.Min.y + gap + static_cast<float>(n) * step : r.Max.y - gap - chip - static_cast<float>(n) * step};
-            float width = cw - gap * 2.f;
-            if (c == Tray) width = (w - gap * 4.f) / 3.f, p = {r.Min.x + gap + static_cast<float>(n % 3) * (width + gap), r.Min.y + gap + static_cast<float>(n / 3) * step};
-            at[static_cast<std::size_t>(i)] = {p, {p.x + width, p.y + chip}};
-            n++;
+        if (c == Tray) {
+            const float width = (w - gap * 4.f) / 3.f;
+            const ImVec2 p{r.Min.x + gap + static_cast<float>(n % 3) * (width + gap), r.Min.y + gap + static_cast<float>(n / 3) * (chip + gap)};
+            return {p, {p.x + width, p.y + chip}};
         }
-    }
+        const float step = std::min(chip + gap, (ch - gap) / static_cast<float>(std::max(1, of))), tall = step - gap * std::min(1.f, step / (chip + gap));
+        const float y = c < 3 ? r.Min.y + gap + static_cast<float>(n) * step : r.Max.y - gap - tall - static_cast<float>(n) * step;
+        return {{r.Min.x + gap, y}, {r.Max.x - gap, y + tall}};
+    };
+    const auto pick = [&](int i) {
+        const int c = place[static_cast<std::size_t>(i)] < 0 ? Tray : place[static_cast<std::size_t>(i)];
+        const std::vector<int> v = in(c);
+        grid.at = static_cast<int>(std::find(v.begin(), v.end(), i) - v.begin());
+        grid.cell = c;
+        grid.on = grid.moving = i;
+    };
     bool changed = false;
-    const auto put = [&](int c) {
-        const int to = c == Tray ? -1 : c;
-        changed |= place[static_cast<std::size_t>(grid.moving)] != to;
-        place[static_cast<std::size_t>(grid.moving)] = to;
+    const auto put = [&] {
+        const auto was_place = place;
+        const auto was_order = order;
+        const std::vector<int> v = in(grid.cell);
+        std::vector<int> all;
+        for (const int i : order) if (i != grid.moving) all.push_back(i);
+        // before the piece it was put before, else after the last one there
+        auto to = all.end();
+        if (grid.at < static_cast<int>(v.size())) to = std::find(all.begin(), all.end(), v[static_cast<std::size_t>(std::max(0, grid.at))]);
+        else if (!v.empty()) to = std::find(all.begin(), all.end(), v.back()) + 1;
+        all.insert(to, grid.moving);
+        std::copy(all.begin(), all.end(), order.begin());
+        place[static_cast<std::size_t>(grid.moving)] = grid.cell == Tray ? -1 : grid.cell;
+        changed = place != was_place || order != was_order;
         grid.on = grid.moving;
         grid.moving = -1;
         Rows::Pop();
     };
-    if (!enabled) grid = {};
-    // the keys: to the nearest piece or place that way
+    // the keys: to the nearest piece that way, or to the nearest spot for the one picked up
     if (grid.active) {
-        const auto center = [&](int i) { return grid.moving < 0 ? at[static_cast<std::size_t>(i)].GetCenter() : cell(i).GetCenter(); };
         const float dx = static_cast<float>(keys.right) - static_cast<float>(keys.left), dy = static_cast<float>(keys.down) - static_cast<float>(keys.up);
         if (dx != 0.f || dy != 0.f) {
-            const ImVec2 from = center(grid.on);
             float best = 1e9f;
-            int to = grid.on;
-            for (int i = 0; i < (grid.moving < 0 ? count : Tray + 1); i++) {
-                if (i == grid.on || (grid.moving >= 0 && i == 5)) continue;   // (the lower right is the action prompt's)
-                const ImVec2 c = center(i);
+            const auto score = [&](ImVec2 from, ImVec2 c) {
                 const float along = (c.x - from.x) * dx + (c.y - from.y) * dy, off = std::fabs((c.x - from.x) * dy) + std::fabs((c.y - from.y) * dx);
-                if (along > 4.f * k && along + off * 2.f < best) best = along + off * 2.f, to = i;
+                if (along <= 4.f * k || along + off * 2.f >= best) return false;
+                best = along + off * 2.f;
+                return true;
+            };
+            if (grid.moving < 0) {
+                std::array<ImVec2, 6> center;
+                for (int c = 0; c <= Tray; c++) {
+                    const std::vector<int> v = in(c);
+                    for (std::size_t n = 0; n < v.size(); n++) center[static_cast<std::size_t>(v[n])] = slot(c, static_cast<int>(n), static_cast<int>(v.size())).GetCenter();
+                }
+                const ImVec2 from = center[static_cast<std::size_t>(grid.on)];
+                for (int i = 0; i < count; i++) if (i != grid.on && score(from, center[static_cast<std::size_t>(i)])) grid.on = i;
+            } else {
+                const ImVec2 from = slot(grid.cell, grid.at, static_cast<int>(in(grid.cell).size()) + 1).GetCenter();
+                int cell_to = grid.cell, at_to = grid.at;
+                for (int c = 0; c <= Tray; c++) {
+                    const int others = c == Tray ? 0 : static_cast<int>(in(c).size());   // (the tray has no order)
+                    for (int n = 0; n <= others; n++) if ((c != grid.cell || n != grid.at) && score(from, c == Tray ? cell(c).GetCenter() : slot(c, n, others + 1).GetCenter())) cell_to = c, at_to = n;
+                }
+                grid.cell = cell_to; grid.at = at_to;
             }
-            grid.on = to;
         }
         if (keys.accept) {
-            if (grid.moving < 0) {
-                grid.moving = grid.on;
-                grid.on = place[static_cast<std::size_t>(grid.moving)] < 0 ? Tray : place[static_cast<std::size_t>(grid.moving)];
-            } else {
-                put(grid.on);
-            }
+            if (grid.moving < 0) pick(grid.on);
+            else put();
         } else if (keys.back) {
-            if (grid.moving >= 0) grid.on = grid.moving, grid.moving = -1;
+            if (grid.moving >= 0) grid.moving = -1;
             else grid.active = false;
         }
         keys = {};
     }
     const bool click = enabled && Rows::Clicked();
     bool taken = false;
+    // the mouse, the piece picked up: the spot under it
+    if (grid.moving >= 0 && enabled && !Rows::Keyed()) {
+        for (int c = 0; c <= Tray; c++) {
+            const ImRect r = cell(c);
+            if (!Rows::Over(r.Min, r.Max)) continue;
+            const int others = static_cast<int>(in(c).size());
+            int at = others;
+            float near = 1e9f;
+            for (int n = 0; n <= others && c != Tray; n++) {
+                const float off = std::fabs(slot(c, n, others + 1).GetCenter().y - ImGui::GetIO().MousePos.y);
+                if (off < near) near = off, at = n;
+            }
+            grid.cell = c; grid.at = at;
+            if (click && !taken) put(), taken = true;
+            break;
+        }
+    }
     for (int c = 0; c <= Tray; c++) {
         const ImRect r = cell(c);
-        const bool target = grid.moving >= 0 && c != 5, over = target && Rows::Over(r.Min, r.Max), lit = target && (over || (grid.active && Rows::Keyed() && grid.on == c));
+        const bool target = grid.moving >= 0, lit = target && grid.cell == c;
         if (target) d->AddRectFilled(r.Min, r.Max, C(M::Green, lit ? .75f : .25f), 5.f * k);
         d->AddRect(r.Min, r.Max, C(lit ? M::Yellow : M::Line, target || c == Tray ? 1.f : .55f), 5.f * k, 0, lit ? line * 2.f : line);
-        if (over && click && !taken) put(c), taken = true;
     }
-    const auto label = [&](const ImRect& r, const char* text, bool lit, bool dim) {
-        if (lit) Look::Plate(d, r.Min, r.Max, 5.f * k, k * .7f);
-        else d->AddRectFilled(r.Min, r.Max, C(dim ? M::RowValue : M::Row), 5.f * k), d->AddRect(r.Min, r.Max, C(M::Line, dim ? .5f : 1.f), 5.f * k, 0, line);
-        const float px = 19.f * k;
-        Look::TextCentered(d, Face::Game, px, r.GetCenter().x, r.GetCenter().y - px * .5f, C(lit ? M::Ink : dim ? M::Dim : M::White), Look::Fit(Face::Game, px, text, r.GetWidth() - 6.f * k));
-    };
-    {
-        const ImRect r = cell(5);
-        label({{r.Min.x + gap, r.Max.y - gap - chip}, {r.Max.x - gap, r.Max.y - gap}}, "A button", false, true);
+    bool hidden = false;
+    for (int c = 0; c <= Tray; c++) {
+        std::vector<int> v = in(c);
+        if (grid.moving >= 0 && grid.cell == c) v.insert(v.begin() + std::clamp(grid.at, 0, static_cast<int>(v.size())), grid.moving);
+        for (std::size_t n = 0; n < v.size(); n++) {
+            const int i = v[n];
+            const ImRect r = slot(c, static_cast<int>(n), static_cast<int>(v.size()));
+            hidden |= c == Tray;
+            const bool over = enabled && grid.moving < 0 && Rows::Over(r.Min, r.Max);
+            const bool lit = over || grid.moving == i || (grid.active && grid.moving < 0 && Rows::Keyed() && grid.on == i);
+            if (lit) Look::Plate(d, r.Min, r.Max, 5.f * k, k * .7f);
+            else d->AddRectFilled(r.Min, r.Max, C(M::Row), 5.f * k), d->AddRect(r.Min, r.Max, C(M::Line), 5.f * k, 0, line);
+            const float px = std::min(19.f * k, r.GetHeight() * .9f);
+            Look::TextCentered(d, Face::Game, px, r.GetCenter().x, r.GetCenter().y - px * .5f, C(lit ? M::Ink : M::White), Look::Fit(Face::Game, px, names[static_cast<std::size_t>(i)], r.GetWidth() - 6.f * k));
+            if (over && click && !taken) pick(i), taken = true;
+        }
     }
-    for (int i = 0; i < count; i++) {
-        const ImRect& r = at[static_cast<std::size_t>(i)];
-        const bool over = enabled && grid.moving < 0 && Rows::Over(r.Min, r.Max);
-        label(r, names[static_cast<std::size_t>(i)], over || grid.moving == i || (grid.active && grid.moving < 0 && Rows::Keyed() && grid.on == i), false);
-        if (over && click && !taken) grid.moving = i, grid.on = place[static_cast<std::size_t>(i)] < 0 ? Tray : place[static_cast<std::size_t>(i)], taken = true;
-    }
-    if (std::none_of(place.begin(), place.end(), [](int p) { return p < 0; }) || grid.moving >= 0) {
+    if (!hidden) {
         const float px = 19.f * k;
         Look::TextCentered(d, Face::Game, px, cell(Tray).GetCenter().x, cell(Tray).GetCenter().y - px * .5f, C(M::Dim), "Hidden");
     }
@@ -454,7 +501,7 @@ void Overlay::DrawSettings(Edit& s, float k, Rows::Keys& keys) {
             float bottom = y;
             const float lit = Look::shown;
             if (own || (l.active && s.p.original_3ds)) Look::shown *= .45f;
-            if (HudGrid(grid, s.p.hud_place, {a.x + pad, y}, w, k, keys, !own && !(l.active && s.p.original_3ds), &bottom)) s.player = true;
+            if (HudGrid(grid, s.p.hud_place, s.p.hud_order, {a.x + pad, y}, w, k, keys, !own && !(l.active && s.p.original_3ds), &bottom)) s.player = true;
             Look::shown = lit;
             y = bottom + 18.f * k;
         }
@@ -466,7 +513,7 @@ void Overlay::DrawSettings(Edit& s, float k, Rows::Keys& keys) {
         std::string label = Rows::Selected().label, note = Rows::Selected().note;
         if (tab == TabHud && (grid.active || grid.moving >= 0)) {
             label = grid.moving >= 0 ? "Where does it go?" : "Move the pieces";
-            note = grid.moving >= 0 ? "Choose its place. Hidden leaves it out." : "Choose a piece, then the place it goes.";
+            note = grid.moving >= 0 ? "Choose its place, and there before or after what is in it: the first is nearest the edge. Hidden leaves it out." : "Choose a piece, then the place it goes.";
         }
         if (on_tabs) label = TabNames[tab], note = TabNotes[tab];
         if (!label.empty()) {
@@ -702,6 +749,9 @@ void Overlay::PageGameplay(Edit& s) {
     s.player |= Rows::Switch("Straight movement", &p.straight_stick);
     Rows::Note("Link walks exactly where you push. The 3DS game turns the stick about 5 degrees, so pushing straight up walks him up and a little to the left. On, up is "
                "straight up, with a controller or the keyboard.");
+    s.player |= Rows::Switch("Hero Mode from the start", &p.hero_mode);
+    Rows::Note("A new file asks for Normal or Hero Mode right away. The game itself offers Hero Mode, in which enemies do four times the damage, only after it has been "
+               "beaten once. Files you already have stay as they are.");
 #ifdef ALBW_NATIVE
     if (!s.l.active) Original3ds(s);
 #endif
@@ -1103,8 +1153,9 @@ void Overlay::PageHud(Edit& s) {
     s.player |= Rows::Switch("Show the HUD", &p.show_hud);
     Rows::Note("The hearts, the energy gauge, the rupees, the A button's prompt and the counters in play. Off: the picture alone; dialogs still show.");
     if (Rows::Action("Move the pieces")) grid.active = true, grid.moving = -1, grid.on = 0;
-    Rows::Note("Where each piece goes. The mouse moves them on the board above. The lower right is the A button's prompt.");
-    if (Rows::Action("Standard places")) p.hud_place = PlayerSettings{}.hud_place, s.player = true;
+    Rows::Note("Where each piece goes, and in which order those in one place come. The mouse moves them on the board above. The A button's prompt keeps its room "
+                   "when it isn't there.");
+    if (Rows::Action("Standard places")) p.hud_place = PlayerSettings{}.hud_place, p.hud_order = PlayerSettings{}.hud_order, s.player = true;
     Rows::Note("Every piece back where it goes by default.");
     s.player |= Rows::Percent("Hearts and energy size", &p.hearts_size, .5f, 1.f);
     Rows::Note("100%: as the game draws them.");

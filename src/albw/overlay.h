@@ -53,14 +53,16 @@ struct PlayerSettings {
     bool hud_within_16_9 = false; ///< Ultrawide: the HUD at the corners of the view's middle 16:9
     bool show_hud = true; ///< The HUD in play (hearts, energy, rupees, the action prompt, counters); off: left out
     float hearts_size = .7f; ///< The hearts and the energy gauge at this size (.5 to 1), toward their corner
-    /// The HUD's pieces in play, each in a place of the view (the HUD tab's grid): HudPiece order, a HudPlace each (the
-    /// lower right is the action prompt's alone). By default the hearts at the upper left, the rupees at the lower
-    /// left, the equipped items at the upper right, the counters at the top's middle, the minimap under the items.
-    std::array<int, 5> hud_place{0, 3, 2, 1, 2};
+    /// The HUD's pieces in play, each in a place of the view (the HUD tab's grid): HudPiece order, a HudPlace each. By
+    /// default the hearts at the upper left, the rupees at the lower left, the equipped items at the upper right, the
+    /// counters at the top's middle, the minimap under the items, the A button's prompt at the lower right.
+    std::array<int, 6> hud_place{0, 3, 2, 1, 2, 5};
+    std::array<int, 6> hud_order{0, 1, 2, 3, 4, 5};   ///< The pieces from the edge inward, for those in one place (#49)
     bool corner_map = false;          ///< The minimap in play (Presentation::corner_map), its size and opacity
     float corner_map_size = .4f, corner_map_opacity = .7f;
     bool touch_controls = true;       ///< Phones and tablets: the 3DS's buttons over the picture (#45), their size and opacity
     float touch_size = 1.f, touch_opacity = .75f;
+    bool hero_mode = false;           ///< Hero Mode offered to a new file from the start (Presentation::hero_mode, #56)
     bool straight_stick = false;      ///< Link goes exactly where the stick points (Presentation::straight_stick, #44)
     bool map_pauses = true;           ///< The game stopped while the map is up (Presentation::map_pauses)
     float panel_scale = 1.f;

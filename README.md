@@ -48,8 +48,8 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
   the chosen file. In play the energy gauge and the hearts run along the view's top at its left
   (70% size), the items on X and Y at the upper right, the rupees at the lower left, the game's
   counters (its own rupee count left out) at the top's middle (each can go to any corner, the
-  middle of the top or bottom edge, or be hidden: the **HUD** page), and its prompts keep the lower
-  right. A cutscene's **Skip** (Start brings it up) shows over the picture, and **A** or **Start**
+  middle of the top or bottom edge, or be hidden: the **HUD** page), and its prompts at the lower
+  right (they can be moved too). A cutscene's **Skip** (Start brings it up) shows over the picture, and **A** or **Start**
   takes it. **Back** pulls the touch screen up over the view (the map, its pins and zoom; Irene's
   bell in a ring beside it, the row of buttons under the map left out) and **Back** or **B** puts it
   away (on the weathervanes' map Irene's bell opens, **B** cancels it); **RT** opens Items and **LT** Gear (**RB** and **LB** with the map up). A pointer moved by the right stick touches
@@ -243,7 +243,8 @@ to the next, and the board at the right says what the chosen row does:
 - **Prelaunch** (on the start screen): the language, 3DS mode, skipping the start screen, the user folder; on Android, the
   GPU driver and where the user folder is.
 - **Gameplay**: volume, whether the game **pauses while the map is up** (on by default, not in online co-op), straight
-  movement, 3DS mode (from the next start), Discord Rich Presence, save sync.
+  movement, **Hero Mode from the start** (off by default: a new file asks for Normal or Hero
+  without the game having been beaten), 3DS mode (from the next start), Discord Rich Presence, save sync.
 - **Save states** (in the game): save, load, and the buttons that do it in play.
 - **Co-op**: [online co-op](#online-co-op-experimental).
 - **Video**: video presets, fullscreen, the display the game opens on (with two or more
@@ -254,9 +255,9 @@ to the next, and the board at the right says what the chosen row does:
   graphics API (Vulkan or OpenGL).
 - **HUD**: the HUD shown or hidden; where its pieces go, on a small picture of the view: the
   hearts and the energy gauge, the rupees, the equipped items (the touch screen's X and Y slots,
-  with their buttons' symbols) and the game's counters, each at a corner, the middle of the top or
-  bottom edge, or hidden (pieces in one place stack from the edge; the lower right stays the
-  action prompt's); a see-through **minimap** (off by default: the touch screen's map, small, under
+  with their buttons' symbols), the game's counters, the minimap and the action prompt, each at a
+  corner, the middle of the top or bottom edge, or hidden; pieces in one place
+  stack from the edge in the order you put them in; a see-through **minimap** (off by default: the touch screen's map, small, under
   the equipped items or wherever you put it; its size and opacity); the hearts' size; the HUD within the middle 16:9 on ultrawide screens; the
   size of the touch-screen menus drawn over the game, how much the picture behind the file
   select's menus is darkened and how dark the card under the title's "Press A" is (menus in play

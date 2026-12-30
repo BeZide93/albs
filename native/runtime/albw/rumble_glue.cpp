@@ -29,6 +29,7 @@ uint32_t k_region_state(uint32_t addr);   // kernel.c
 }
 
 namespace {
+constexpr GameAddr kSceneMgr{0x00712468u};   // *: +0x22 the world stopped by a menu (SceneMgr::setPaused: pause, Items, Gear, the map)
 constexpr GameAddr kSetupSound{0x0040A7ECu}, kItemLabel{0x0056CAD4u}, kSoundType{0x0056CB18u};   // (the running release's: release.h)
 std::mutex sfx_lock;
 std::deque<std::string> sfx;   // (sfx_lock) names started, for the main thread
@@ -62,6 +63,10 @@ void SoundHook(CPU* c) {
     if (!n) return;
     std::lock_guard<std::mutex> g(sfx_lock);
     if (sfx.size() < 64) sfx.emplace_back(name);
+}
+bool WorldStopped() {
+    const uint32_t scenes = kSceneMgr && k_region_state(kSceneMgr) ? rd32(kSceneMgr) : 0;
+    return scenes >= 0x00100000u && k_region_state(scenes) && k_region_state(scenes + 0x22) && g_mem[scenes + 0x22];
 }
 std::atomic<int> level{RUMBLE_HIGH};
 std::atomic<int> heartbeat{0};
@@ -109,10 +114,13 @@ extern "C" void albw_rumble_frame(void) {
     }
     static bool paused = false;
     static const bool trace = std::getenv("ALBW_RUMBLE_TRACE") != nullptr;   // (a test: the cues logged, a pad or not, in front or not)
-    const bool pause = !trace && (albw_overlay_visible() || SDL_GetKeyboardFocus() == nullptr);   // the settings, or another window in front
+    // the settings, or another window in front; and the world stopped: what shakes in it stays as it was, so the camera's quake
+    // of a dash into a wall rumbled on for as long as the game was paused (#54). It goes on when the world does.
+    const bool pause = (!trace && (albw_overlay_visible() || SDL_GetKeyboardFocus() == nullptr)) || WorldStopped();
     if (pause != paused) {
         paused = pause;
         rumble_set_paused(pause);
+        if (trace) std::fprintf(stderr, "rumble: %s\n", pause ? "held (paused)" : "goes on");
         if (!pause) dt = 16.6667f;
     }
     if (!rumble_is_active_target() && !trace) {

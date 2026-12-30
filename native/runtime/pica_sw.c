@@ -1653,6 +1653,12 @@ static int gauge_shown, gauge_seen_now, left_drawn_now, gauge_miss;
    (The big key was not known until 2026-12-19: it stood over the hearts, and they went a row down for it) */
 #define HUD_SMALL_KEY 0x76a51947u
 #define HUD_BIG_KEY 0x98cc5be1u
+/* ...and the action prompt (the A button's disc and what it does), always in this box of the game's clip units (up the
+   screen, then from its right edge): placed as a whole by it, whatever of it is drawn (it pops up about its middle) */
+#define HUD_PROMPT_LOW (-.955f)
+#define HUD_PROMPT_HIGH (-.523f)
+#define HUD_PROMPT_RIGHT (-.946f)
+#define HUD_PROMPT_LEFT (-.687f)
 /* ...and the star that flashes over a key's icon as it appears (64 x 64, half a second, 0.54 to 0.66 of the screen tall): it
    goes with the key and places nothing. As tall as a gauge at the left edge, it was taken for one: the two first hearts went
    down below it, the beating one stayed (2026-12-19, the user's state at the chest under the Sanctuary) */
@@ -2242,8 +2248,8 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
            gauge's, or the hearts' without the gauge) 4 pixels below the view's top; at the bottom its bottom where the
            game has it in play (also where the game has slid it up); at the right or in the middle, as far in from that
            edge as the game has it from the left, or about the middle. The game's counts at its upper right (the rupees
-           rolling, and the like) the same way, past what stacks before them in their place. The lower right (the action
-           prompt) keeps its place. */
+           rolling, and the like) the same way, past what stacks before them in their place, and the lower right (the
+           action prompt). */
         extern int g_fi_replaying;
         { extern float albw_hud_size_now(void); hud_layout_frame(sx * albw_hud_size_now()); }
         if (layout) {
@@ -2289,8 +2295,9 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
                 if (!key && ll_top > -1e8f && hh_top > -1e8f && fabsf(ll_top - hh_top) < .04f) at = ll_top > hh_top ? ll_top : hh_top;
                 /* (from here as placed, at the size they have now) */
                 const float bot = back ? ll_bot_held : ll_bot;
-                if (place < 3) { if (at > -1e8f) *mox = ex - margin - at * *msx; }
-                else if (bot < 1e8f) *mox = -ex + (.044f - bot) * *msx;   /* (the hearts' bottom in play: 0.956 of the way down) */
+                const float stack = albw_hud_stack(0);   /* (what the player put nearer the edge) */
+                if (place < 3) { if (at > -1e8f) *mox = ex - margin - at * *msx - stack; }
+                else if (bot < 1e8f) *mox = -ex + (.044f - bot) * *msx + stack;   /* (the hearts' bottom in play: 0.956 of the way down) */
                 /* its slide: down as the game has it, at the view's top up instead; none behind the Items and Gear screens (up there) */
                 if (kept_known) *mox += slide <= 0.f || place < 3 ? slide * *msx : 0.f;
                 if (kept_known && slide > 0.f && place < 3) *mox += slide * *msx;
@@ -2305,7 +2312,7 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
             } else if (sign) {   /* the floor's sign: clear of what the player has at the upper left */
                 extern float albw_hud_size_now(void); extern float albw_hud_height(int place);
                 const float k = albw_hud_size_now();
-                if (albw_hud_place(0) == 0 && ga_in > 0.f) {   /* the hearts and the gauge: below the hearts, beside the gauge */
+                if (albw_hud_place(0) == 0 && ga_in > 0.f && albw_hud_stack(0) <= 0.f) {   /* the hearts and the gauge: below the hearts, beside the gauge */
                     *mox = ex - margin - hh_high * sx * k - margin - HUD_SIGN_TOP * sx;
                     *moy = ey - ga_in * sy * k - margin * .6f - HUD_SIGN_LEFT * sy;
                 } else {   /* below it all */
@@ -2324,6 +2331,13 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
                 const float stack = albw_hud_stack(3);
                 *mox += place < 3 ? -stack : stack - (cn_t + cn_b);   /* (at the bottom as far up as the game has it down) */
                 if (place % 3 != 2) *moy -= place % 3 == 0 ? cn_l + cn_r : (cn_l + cn_r) * .5f;
+            } else if (ux < -1.f / 3 && cy < -1.f / 3) {   /* the lower right: the action prompt (#49) */
+                const int place = albw_hud_place(5);
+                if (place < 0) return 3;
+                const float stack = albw_hud_stack(5);
+                const float up = (HUD_PROMPT_LOW + HUD_PROMPT_HIGH) * *msx + 2.f * *mox, across = (HUD_PROMPT_LEFT + HUD_PROMPT_RIGHT) * *msy + 2.f * *moy;
+                *mox += place < 3 ? -up - stack : stack;   /* (at the top as far down as the game has it up) */
+                if (place % 3 != 2) *moy -= place % 3 == 0 ? across : across * .5f;
             }
         }
     }
