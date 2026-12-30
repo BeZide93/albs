@@ -27,6 +27,7 @@
 #include "../../native/runtime/albw/coop_share.h"
 
 extern "C" int albw_touchpad_here(void);   // the touch controls (native/runtime/albw/touch_controls.cpp, #45): on a phone or a tablet
+extern "C" void dsp_levels(float peak[2], float rms[2]);   // the sound going out since the last look (native/runtime/dsp.c)
 
 namespace ALBW {
 namespace {
@@ -737,12 +738,32 @@ void Overlay::SaveSync(const LauncherSnapshot& l) {
     }
 }
 
+/// Under the Volume row, while the game runs: what its sound is doing now, as Polterscreen's menu shows it. The left and
+/// right channels as heard (after the volume), each a bar to its loudness (RMS: up at once, down at 1.5 of the scale a
+/// second) with a mark at its loudest of the last 1.5 s, from -48 dB at the left to 0 at the right, gold
+/// from -6 dB.
+static void VolumeMeter() {
+    static float level[2], hold[2], held[2];
+    float peak[2], rms[2];
+    dsp_levels(peak, rms);
+    const float dt = std::clamp(ImGui::GetIO().DeltaTime, 0.f, .1f);
+    const auto scale = [](float v) { return v > 1e-5f ? std::clamp(1.f + 20.f * std::log10(v) / 48.f, 0.f, 1.f) : 0.f; };
+    for (int c = 0; c < 2; c++) {
+        const float r = scale(rms[c]), p = scale(peak[c]);
+        level[c] = r >= level[c] ? r : std::max(r, level[c] - dt * 1.5f);
+        if (p >= hold[c]) { hold[c] = p; held[c] = 1.5f; }
+        else if ((held[c] -= dt) <= 0.f) hold[c] = std::max(p, hold[c] - dt * .8f);
+    }
+    Rows::Levels(level, hold, 1.f - 6.f / 48.f);
+}
+
 void Overlay::PageGameplay(Edit& s) {
     PlayerSettings& p = s.p;
     SaveSync(s.l);
     Rows::Heading("Sound");
     s.emulator |= Rows::Number("Volume", &s.e.volume, 0, 100, 5, "%d%%");
     Rows::Note("The game's music and sounds.");
+    if (!s.l.active) VolumeMeter();
     Rows::Heading("Play");
     s.player |= Rows::Switch("Pause while the map is up", &p.map_pauses);
     Rows::Note("The game stops while the map is over the view, as it does for Items and Gear. Online co-op goes on.");

@@ -75,6 +75,9 @@ bool Entered();
 bool TextBox(const std::string& label, char* text, std::size_t size, int lines);
 /// How far something is, 0..1 (below 0: under way).
 void Bar(const std::string& label, float part, const std::string& text);
+/// Two thin bars under the row above, as wide as its value: how far each goes and a mark on it (0 to 1), and from where on
+/// it is colored as a lot.
+void Levels(const float level[2], const float mark[2], float lot);
 /// A mod or a texture pack: its name over what it is.
 struct Moved { bool toggled = false, up = false, down = false; };
 Moved Entry(const std::string& name, const std::string& detail, bool* on, bool first, bool last);
