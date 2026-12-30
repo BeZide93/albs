@@ -104,7 +104,38 @@ void fi_set_enabled(int enabled) {
 }
 int fi_enabled(void) { return on; }
 
+/* The frames so far are not run again: the game is about to put other things where their meshes and textures are (the areas'
+   memory switched at the edge of a field: what is read where it is, in VRAM and the large meshes, was the next area's by
+   then, and one picture between came out as a few stray planes on black, at 90 FPS, 2026-12-29). The last picture
+   stays until a frame is recorded from the start again. Waits for a picture under way. */
+static volatile int rec_held;   /* a recording under way began before that */
+static volatile double held_at = -1;   /* when that was last */
+void fi_hold(void) {
+    held_at = now_s();
+    static int off_ = -1; if (off_ < 0) off_ = getenv("PWR_FI_NO_HOLD") != NULL;   /* (a test) */
+    if (!on || off_) return;
+    pthread_mutex_lock(&L);
+    rec_held = 1;
+    if (cur_i >= 0) frames[cur_i].ok = 0;
+    pthread_mutex_unlock(&L);
+}
+
+/* gsp.c, as the top screen's left eye is sent out: whether the frame is the one an area comes in with (its loads: copies from
+   main memory into VRAM; 31 to 65 of them, none in play). The game draws the new area's things from the next frame on: off
+   its screen on the 3DS, but in a wide view, or walking back into an area still in sight, the signs, plants and logs were
+   gone for that frame; and each picture between made the copies again (2026-12-29). So it is neither run again nor shown:
+   the frame before stays for it. Two in a row at most.
+   (PWR_FI_LOADS=1: as before, a test) */
+static int loading_now;
+int fi_loading_frame(int loads) {
+    static int off_ = -1, in_a_row; if (off_ < 0) off_ = getenv("PWR_FI_LOADS") != NULL;
+    loading_now = !off_ && loads >= 12 && held_at >= 0 && now_s() - held_at < 0.5 && in_a_row < 2;
+    in_a_row = loading_now ? in_a_row + 1 : 0;
+    return loading_now;
+}
+
 static void frame_reset(FiFrame *f) {
+    rec_held = 0;
     f->ncmd = 0; f->narena = 0; f->ndraw = 0; f->start.n = 0; f->ok = 0; f->nmade = 0; f->vused = 0; f->njump = 0;
 }
 /* VRAM [lo, hi) written by the frame: run again, it goes to the shadow copy; what the frame does not write (the textures
@@ -372,7 +403,12 @@ static void match_frames(FiFrame *n, const FiFrame *p) {
     static FiCand *cand; static size_t capc;
     for (int i = 0; i < n->ndraw; i++) n->match[i] = -1;
     draw_kinds(n); cam_ok = 0;
-    if (!p) return;
+    if (!p) {   /* no camera to go back to: what this slot's older frame left there moved the draws in a first picture after a hold, the
+                   hearts and the energy gauge off their place or out of the view for it (2026-12-29) */
+        cam_smooth = 0; n->back_ok = 0;
+        for (int i = 0; i < n->ndraw; i++) n->draws[i].cam_here = n->draws[i].cam_second = 0;
+        return;
+    }
     find_camera(n, p);
     if (no_camera()) cam_ok = cam_smooth = 0;   /* (found for PWR_FI_AWAY alone) */
     if (capu < p->ndraw) {
@@ -566,7 +602,7 @@ void fi_note_transfer(uint32_t out_dim, int eye) {
     if (h == 400 && eye == 0 && phase == 1) {
         pthread_mutex_lock(&L);
         FiFrame *f = &frames[rec_i];
-        f->ok = f->ncmd > 0;
+        f->ok = f->ncmd > 0 && !rec_held && !loading_now;
         after_right = 0;
         if (f->ndraw) { memcpy(last_rec, f->draws[f->ndraw - 1].cf, sizeof last_rec); last_rec_ok = 1; }
         { extern int albw_overlay_menu_shown(void); f->menu = albw_overlay_menu_shown(); }
@@ -610,11 +646,14 @@ static int draw_key(uint32_t key[6]) {
     return 1;
 }
 /* PWR_FI_VBCHECK=<first>-<last>: those draws' index and vertex buffers hashed as recorded and again as run again, a
-   difference logged (the game writing its next frame's there meanwhile; a test) */
+   difference logged (the game writing its next frame's there meanwhile; a test). PWR_FI_VBCHECK_PLACE=1: only the draws read
+   where they are (not from a copy), their first 1,500 indices and 8 KB of vertices (at play's speed) */
+static unsigned vb_same, vb_diff;   /* of the picture being made (told by fi_replay_end when more than a tenth and 20 changed) */
+static int vb_place(void) { static int p = -1; if (p < 0) p = getenv("PWR_FI_VBCHECK_PLACE") != NULL; return p; }
 static int vb_lo = -2, vb_hi;
 static uint32_t vb_hash(uint32_t *ibh) {
     extern uint32_t pica_regs[];
-    const uint32_t base = (pica_regs[0x200] & 0x1fffffffu) << 3, ib = pica_regs[0x227], cnt = pica_regs[0x228];
+    const uint32_t base = (pica_regs[0x200] & 0x1fffffffu) << 3, ib = pica_regs[0x227], all = pica_regs[0x228], cnt = vb_place() && all > 1500 ? 1500 : all;
     const uint32_t iva = pa_to_va(base + (ib & 0x0fffffffu));
     uint32_t h = 2166136261u, top = 0;
     *ibh = 0;
@@ -623,7 +662,7 @@ static uint32_t vb_hash(uint32_t *ibh) {
     *ibh = h;
     const uint32_t vva = pa_to_va(base + (pica_regs[0x203] & 0x0fffffffu)), stride = (pica_regs[0x205] >> 16) & 0xff;
     uint32_t hv = 2166136261u;
-    if (vva && stride) for (uint32_t k = 0; k < (top + 1) * stride && k < 0x40000; k++) hv = (hv ^ rd8(vva + k)) * 16777619u;
+    if (vva && stride) for (uint32_t k = 0; k < (top + 1) * stride && k < (vb_place() ? 0x2000u : 0x40000u); k++) hv = (hv ^ rd8(vva + k)) * 16777619u;
     return hv;
 }
 /* A draw's vertex and index buffers in the linear heap (what the CPU writes) copied to at_pa (room bytes there): its
@@ -782,7 +821,7 @@ void fi_draw_pre(int indexed) {
         d->own[0] = d->own[1] = d->own[2] = ~0u;
         d->ibh = d->vbh = 0;
         vtx_copy(f, rec_i, d, indexed);
-        if (vb_lo >= 0 && f->ndraw - 1 >= vb_lo && f->ndraw - 1 <= vb_hi) d->vbh = vb_hash(&d->ibh);
+        if (vb_lo >= 0 && f->ndraw - 1 >= vb_lo && f->ndraw - 1 <= vb_hi && !(vb_place() && d->vbase)) d->vbh = vb_hash(&d->ibh);
         {   /* (the frame's first draw: against the last one recorded before it, the frame before's; what the effects of
                that frame left in its table counted as the first draw's own, and a mesh was taken for a batch) */
             const V4 *q = f->ndraw >= 2 ? f->draws[f->ndraw - 2].cf : last_rec_ok ? last_rec : NULL;
@@ -824,7 +863,7 @@ void fi_draw_pre(int indexed) {
         for (int l = 0; l < 12; l++) pica_regs[0x203 + 3 * l] = (vsaved[2 + l] & 0xf0000000u) | d->voff[l];
         vredirected = 1;
     }
-    if (vb_lo >= 0 && i >= vb_lo && i <= vb_hi && i < n->ndraw) {
+    if (vb_lo >= 0 && i >= vb_lo && i <= vb_hi && i < n->ndraw && !(vb_place() && n->draws[i].vbase)) {
         uint32_t ibh, vbh = vb_hash(&ibh);
         static int cnt;
         if ((ibh != n->draws[i].ibh || vbh != n->draws[i].vbh) && fi_trace(&cnt, 400)) {
@@ -837,6 +876,7 @@ void fi_draw_pre(int indexed) {
                     vredirected ? base + (vsaved[1] & 0x0fffffffu) : ((pica_regs[0x200] & 0x1fffffffu) << 3) + (pica_regs[0x227] & 0x0fffffffu),
                     n->draws[i].vbase ? "copied" : "not copied");
         }
+        if (ibh != n->draws[i].ibh || vbh != n->draws[i].vbh) vb_diff++; else vb_same++;
         static unsigned same, diff; if (ibh != n->draws[i].ibh || vbh != n->draws[i].vbh) diff++; else same++;
         if ((same + diff) % 500 == 0) fprintf(stderr, "fi buffers: %u draws run again with their buffers as recorded, %u changed\n", same, diff);
     }
@@ -1100,6 +1140,11 @@ int fi_replay_begin(double t, const uint8_t **arena, const FiCmd **cmds, int *nc
     return 1;   /* (L held until fi_replay_end: the frames stay put) */
 }
 void fi_replay_end(void) {
+    if (vb_lo >= 0) {
+        if (vb_diff > 20 && vb_diff * 10 > vb_same + vb_diff)
+            fprintf(stderr, "fi buffers: picture %u at %.2f: %u of %u draws with other bytes than recorded\n", g_fi_pictures, fi_t, vb_diff, vb_same + vb_diff);
+        vb_same = vb_diff = 0;
+    }
     {   /* PWR_FI_TRACE=1: each picture's moment, its draws blended and those with a jump (the first 400) */
         static int n;
         if (fi_trace(&n, 400)) {

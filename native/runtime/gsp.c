@@ -433,10 +433,20 @@ void gsp_vblank(void) {
     pthread_mutex_unlock(&G);
 }
 
+static int gx_loads;                    /* copies from main memory into VRAM since the last top screen's picture (the GX worker) */
+static volatile uint32_t loading_out;   /* the framebuffer that holds a frame an area comes in with (fi_loading_frame), 0 none */
 int gsp_screens(ScreenSource *top, ScreenSource *bottom) {
     g_lock();
     if (screen_from_regs) { screen_from_lcd_regs(0); screen_from_lcd_regs(1); }
     *top = screens[0]; *bottom = screens[1]; pthread_mutex_unlock(&G);
+    if (top->valid && !video_stereo()) {   /* the frame before, still in the other framebuffer, in that one's place (40 ms at most) */
+        static uint32_t shown; static uint64_t since;
+        if (top->addr != loading_out || !shown) { shown = top->addr; since = 0; }
+        else {
+            const uint64_t now = gxs_now(); if (!since) since = now;
+            if (now - since < 40000000u) top->addr = shown;
+        }
+    }
     if (top->valid && fi_has_picture() && !video_stereo()) top->addr = FI_OUT_VA;   /* frame interpolation's picture (frame_interp.c) */
     return top->valid || bottom->valid;
 }
@@ -719,7 +729,9 @@ static void gx_exec(const uint32_t *w_in, uint8_t *snap, int irqs[2]) {
     k_ev(0x10, w[0] & 0xff, w[2]);
     int irq = -1, irq2 = -1;
     switch (w[0] & 0xff) {
-    case 0x00: {   /* RequestDma: a render target's bytes onto another's are copied by the GPU too (pica_vk_dma, #30) */
+    case 0x00: {
+        if (!g_fi_replaying && (w[1] < 0x1F000000u || w[1] >= 0x1F600000u) && w[2] >= 0x1F000000u && w[2] < 0x1F600000u) gx_loads++;
+        /* RequestDma: a render target's bytes onto another's are copied by the GPU too (pica_vk_dma, #30) */
         const int gpu = pica_vk_dma(w[1], w[2], w[3]);
         pica_vk_sync_range(w[1], w[1] + w[3]); pica_vk_sync_range(w[2], w[2] + w[3]);
         memcpy(g_mem + w[2], g_mem + w[1], w[3]); rt_mem_written(w[2], w[2] + w[3]);
@@ -853,6 +865,10 @@ static void gx_exec(const uint32_t *w_in, uint8_t *snap, int irqs[2]) {
     irqs[0] = irq; irqs[1] = irq2;
     if (!g_fi_replaying && (w[0] & 0xff) == 0x03) {
         extern int g_pica_top_eye;
+        if ((w[4] >> 16) == 400 && g_pica_top_eye == 0) {
+            const int loading = fi_loading_frame(gx_loads); gx_loads = 0;
+            if (loading) loading_out = w[2]; else if (loading_out == w[2]) loading_out = 0;
+        }
         fi_note_transfer(w[4], g_pica_top_eye);
         { void pica_eye_transfer(uint32_t out_dim); pica_eye_transfer(w[4]); }   /* the right eye left out (pica.c) */
     }
