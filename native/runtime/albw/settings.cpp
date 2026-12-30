@@ -5,6 +5,7 @@
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <sstream>
 #include <string>
 #include "dump.h"
 #include "ini.h"
@@ -19,6 +20,7 @@
 std::string AlbwHideHome(const std::string& s);   // launcher.cpp: the home folder as ~ or %USERPROFILE% (launcher.log has no log writer to hide it)
 
 namespace ALBW {
+static constexpr const char* kHudNames[] = {"hearts", "rupees", "items", "counters", "minimap", "prompt"};   // (hud_hearts..., Presentation::HudPiece's order)
 
 void PlayerSettings::Load(const std::string& path) {
     const AlbwIni::File file(path);
@@ -68,14 +70,22 @@ void PlayerSettings::Load(const std::string& path) {
         using namespace Presentation;   // (HudTopLeft...)
         const bool top = file.Bool("General", "hearts_top", true), items = file.Bool("General", "show_items", true);
         const int counters = std::clamp(static_cast<int>(file.Number("General", "counters_place", 0)), 0, 2);
-        const std::array<int, 5> before{top ? HudTopLeft : HudBottomLeft, top ? HudBottomLeft : HudTopLeft,
+        const std::array<int, 6> before{top ? HudTopLeft : HudBottomLeft, top ? HudBottomLeft : HudTopLeft,
                                         items ? HudTopRight : HudHidden,
-                                        counters == 1 ? HudTopLeft : counters == 2 ? HudTopRight : HudTopMiddle, HudTopRight};
-        static const char* const keys[5] = {"hud_hearts", "hud_rupees", "hud_items", "hud_counters", "hud_minimap"};
-        for (int i = 0; i < 5; i++) {
-            const int v = static_cast<int>(file.Number("General", keys[i], before[static_cast<std::size_t>(i)]));
-            hud_place[static_cast<std::size_t>(i)] = v >= HudHidden && v < HudBottomRight ? v : before[static_cast<std::size_t>(i)];
+                                        counters == 1 ? HudTopLeft : counters == 2 ? HudTopRight : HudTopMiddle, HudTopRight, HudBottomRight};
+        for (int i = 0; i < HudPieces; i++) {
+            const int v = static_cast<int>(file.Number("General", (std::string("hud_") + kHudNames[i]).c_str(), before[static_cast<std::size_t>(i)]));
+            hud_place[static_cast<std::size_t>(i)] = v >= HudHidden && v <= HudBottomRight ? v : before[static_cast<std::size_t>(i)];
         }
+        // their order (#49), by name; one it lacks comes after the others
+        std::array<int, 6> order{};
+        std::size_t n = 0;
+        const auto add = [&](int piece) { if (std::find(order.begin(), order.begin() + n, piece) == order.begin() + n) order[n++] = piece; };
+        std::istringstream names(file.String("General", "hud_order", ""));
+        for (std::string name; names >> name;)
+            for (int i = 0; i < HudPieces; i++) if (name == kHudNames[i]) add(i);
+        for (int i = 0; i < HudPieces; i++) add(i);
+        hud_order = order;
     }
     for (std::size_t i = 0; i < tunics.size(); i++) {
         tunics[i] = Tunic::Parse(file.String("General", Tunic::Keys[i], "Default"));
@@ -188,8 +198,12 @@ void PlayerSettings::Save(const std::string& path) const {
     number("touch_opacity", touch_opacity);
     number("hearts_size", hearts_size);
     {
-        static const char* const keys[5] = {"hud_hearts", "hud_rupees", "hud_items", "hud_counters", "hud_minimap"};
-        for (int i = 0; i < 5; i++) file.SetNumber("General", keys[i], hud_place[static_cast<std::size_t>(i)]);
+        std::string order;
+        for (std::size_t i = 0; i < hud_place.size(); i++) {
+            file.SetNumber("General", (std::string("hud_") + kHudNames[i]).c_str(), hud_place[i]);
+            order += (i ? " " : "") + std::string(kHudNames[static_cast<std::size_t>(hud_order[i])]);
+        }
+        file.SetString("General", "hud_order", order);
     }
     number("panel_scale", panel_scale);
     flag("fit_pause", fit_pause);

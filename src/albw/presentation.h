@@ -98,10 +98,12 @@ inline std::atomic<bool> show_hud{true};
 inline std::atomic<float> hearts_size{.7f};
 /// The HUD's pieces in play and where each goes (the HUD tab's grid; albw/screen.cpp, pica_sw.c): HudPiece order, a
 /// HudPlace each.
-enum HudPiece : int { HudHearts, HudRupees, HudItems, HudCounters, HudMap, HudPieces };
+enum HudPiece : int { HudHearts, HudRupees, HudItems, HudCounters, HudMap, HudPrompt /* the A button's */, HudPieces };
 enum HudPlace : int { HudHidden = -1, HudTopLeft, HudTopMiddle, HudTopRight, HudBottomLeft, HudBottomMiddle,
-                      HudBottomRight /* the action prompt's alone */ };
-inline std::atomic<int> hud_place[HudPieces] = {HudTopLeft, HudBottomLeft, HudTopRight, HudTopMiddle, HudTopRight};
+                      HudBottomRight };
+inline std::atomic<int> hud_place[HudPieces] = {HudTopLeft, HudBottomLeft, HudTopRight, HudTopMiddle, HudTopRight, HudBottomRight};
+/// Of the pieces in one place, which is nearer its edge: the lower one here (#49).
+inline std::atomic<int> hud_rank[HudPieces] = {0, 1, 2, 3, 4, 5};
 /// The minimap in play (#35): the touch screen's map, small, in its place (HudMap); its size (of the touch screen's) and
 /// how solid its ground is.
 inline std::atomic<bool> corner_map{false};

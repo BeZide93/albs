@@ -1057,9 +1057,9 @@ extern "C" int albw_overlay_focus_ring(float ring[3]) {
 namespace {
 constexpr uint32_t kRupeeIcon = 0xf897ddec, kDim = 0xdc38d7a7;
 constexpr float kHudPx = 19.f, kHudBottom = 4.f, kHudSide = 9.f;   // the group's box (its glyphs' padding in it: the digits as tall as the hearts) and margins (top-screen pixels)
-// The HUD's places (the HUD tab's grid, P::hud_place): pieces in one place stack from the view's edge in HudPiece order,
+// The HUD's places (the HUD tab's grid, P::hud_place): pieces in one place stack from the view's edge in the player's order (P::hud_rank),
 // each by the height it last had (clip units, up the view), noted as it is placed (pica_sw.c the hearts and the
-// counters, albw_hud_anchor the rupees and the items); one not placed for a quarter second is not there (the counters
+// counters, albw_hud_anchor the rupees and the items); the action prompt, a disc that comes and goes, keeps its room; another not placed for a quarter second is not there (the counters
 // come and go; the items are not drawn behind the Items screen)
 constexpr float kStackGap = 5.f / 120.f;
 std::atomic<float> piece_h[P::HudPieces];
@@ -1067,15 +1067,31 @@ std::atomic<double> piece_at[P::HudPieces];
 int PieceAt(int piece) {
     if (piece < 0 || piece >= P::HudPieces) return P::HudHidden;
     const int v = P::hud_place[piece].load(std::memory_order_relaxed);
-    return v >= P::HudTopLeft && v < P::HudBottomRight ? v : P::HudHidden;
+    return v >= P::HudTopLeft && v <= P::HudBottomRight ? v : P::HudHidden;
 }
-bool PieceShown(int piece) { return Seconds() - piece_at[piece].load(std::memory_order_relaxed) < .25; }
+constexpr float kPromptHigh = .432f;   // (pica_sw.c HUD_PROMPT)
+float PieceHigh(int piece) { return piece == P::HudPrompt ? kPromptHigh : piece_h[piece].load(std::memory_order_relaxed); }
+bool Dimmed();
+// (Behind the Items and Gear screens and a dialog the touch screen's pieces aren't drawn, and the others stay where they are:
+// one that was there in play keeps its room until play has gone on for a moment without it.)
+std::atomic<bool> piece_was[P::HudPieces];
+std::atomic<double> not_playing_at{0.0};
+bool PieceShown(int piece) {
+    if (piece == P::HudPrompt) return true;
+    const double now = Seconds();
+    if (FrameKind() != FramePlay || EquipScreen() != Equip::None || equip_moving.load(std::memory_order_relaxed) || Dimmed()) not_playing_at = now;
+    bool there = now - piece_at[piece].load(std::memory_order_relaxed) < .25;
+    if (!there && now - not_playing_at.load(std::memory_order_relaxed) < .4) return piece_was[piece].load(std::memory_order_relaxed);
+    piece_was[piece] = there;
+    return there;
+}
 // how far from its place's edge a piece goes: the heights of those before it there, a gap after each
 float StackBefore(int piece) {
     const int at = PieceAt(piece);
     float d = 0.f;
-    for (int i = 0; i < piece; i++)
-        if (PieceAt(i) == at && PieceShown(i)) d += piece_h[i].load(std::memory_order_relaxed) + kStackGap;
+    const int rank = P::hud_rank[piece].load(std::memory_order_relaxed);
+    for (int i = 0; i < P::HudPieces; i++)
+        if (P::hud_rank[i].load(std::memory_order_relaxed) < rank && PieceAt(i) == at && PieceShown(i)) d += PieceHigh(i) + kStackGap;
     return d;
 }
 bool Dimmed() {
@@ -1098,7 +1114,7 @@ bool DialogNow(float* lo, float* hi) {
 float PlaceHeight(int place) {
     float d = 0.f;
     for (int i = 0; i < P::HudPieces; i++)
-        if (PieceAt(i) == place && PieceShown(i)) d += (d > 0.f ? kStackGap : 0.f) + piece_h[i].load(std::memory_order_relaxed);
+        if (PieceAt(i) == place && PieceShown(i)) d += (d > 0.f ? kStackGap : 0.f) + PieceHigh(i);
     return d;
 }
 }  // namespace
