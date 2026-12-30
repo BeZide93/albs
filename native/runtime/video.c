@@ -605,6 +605,12 @@ static int recreate_swapchain(void);
 static void match_resolution(int drawable_w, int drawable_h);
 /* the refresh rate of the display the window is on (whole hertz, as SDL has it; 0: not known). main.c's next_tick
    checks DWM's against it */
+#ifdef _WIN32
+void *video_window_handle(void) {   /* (display_clock.c: which display it is on) */
+    SDL_SysWMinfo wi; SDL_VERSION(&wi.version);
+    return win && SDL_GetWindowWMInfo(win, &wi) ? (void *)wi.info.win.window : NULL;
+}
+#endif
 double video_display_hz(void) {
     if (!win) return 0;
     SDL_DisplayMode m; const int i = SDL_GetWindowDisplayIndex(win);

@@ -215,7 +215,7 @@ set(ALBW_INTER ${CMAKE_CURRENT_SOURCE_DIR}/../externals/fonts/Inter)
 set_source_files_properties(runtime/albw/look_fonts.c PROPERTIES COMPILE_DEFINITIONS "ALBW_FONT_DIR=\"${ALBW_INTER}\""
   OBJECT_DEPENDS "${ALBW_INTER}/Inter-Regular.ttf;${ALBW_INTER}/Inter-SemiBold.ttf;${ALBW_INTER}/Inter-Bold.ttf")
 set(ALBW_NATIVE_SOURCES
-  runtime/main.c runtime/frame_interp.c runtime/kernel.c runtime/services.c runtime/sysdata.c runtime/fs.c runtime/dump.c runtime/gsp.c runtime/pica.c runtime/video.c
+  runtime/main.c runtime/display_clock.c runtime/frame_interp.c runtime/kernel.c runtime/services.c runtime/sysdata.c runtime/fs.c runtime/dump.c runtime/gsp.c runtime/pica.c runtime/video.c
   runtime/dsp.c runtime/pica_sw.c runtime/input.c runtime/pica_vk.c runtime/pica_vsgen.c runtime/runtime.c
   runtime/stubs.c runtime/interp.c runtime/interp_full.c runtime/dispatch.cpp runtime/state.c runtime/state_saves.cpp runtime/vk_push.c runtime/vk_rp.c runtime/vk_diag.c
   runtime/log.c runtime/release.c runtime/soc.c runtime/steam_pads.c runtime/steam_controller.c

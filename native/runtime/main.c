@@ -243,7 +243,10 @@ static double now_s(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t
    Windows (DWM) gives the refresh period and the time of the last vblank. PWR_NO_DISPLAY_SYNC=1: the host clock. */
 #ifdef _WIN32
 #include <dwmapi.h>
-static int display_timing(double *period, double *vblank) {
+int display_clock(double *period, double *vblank);   /* display_clock.c: the window's own display's */
+double video_display_hz(void);
+static const char *display_from = "";
+static int dwm_timing(double *period, double *vblank) {
     DWM_TIMING_INFO ti; memset(&ti, 0, sizeof ti); ti.cbSize = sizeof ti;
     if (DwmGetCompositionTimingInfo(NULL, &ti) != S_OK || !ti.qpcRefreshPeriod || !ti.qpcVBlank) return 0;
     LARGE_INTEGER f, c; QueryPerformanceFrequency(&f); QueryPerformanceCounter(&c);
@@ -252,28 +255,44 @@ static int display_timing(double *period, double *vblank) {
     *vblank = now - (double)(c.QuadPart - (LONGLONG)ti.qpcVBlank) / (double)f.QuadPart;
     return *period > 1.0 / 400 && *period < 1.0 / 20;
 }
+static int display_timing(double *period, double *vblank) {
+    static double test = -1; if (test < 0) { const char *e = getenv("PWR_TEST_DISPLAY_HZ"); test = e ? atof(e) : 0; }
+    if (test > 0) { *period = 1.0 / test; *vblank = floor(now_s() * test) / test; return 1; }   /* (a test: a display of that rate) */
+    static int own = -1; if (own < 0) own = getenv("PWR_OWN_VBLANKS") != NULL;
+    const double hz = video_display_hz();
+    if (!own && GetSystemMetrics(SM_CMONITORS) < 2) {
+        display_from = "";
+        const int ok = dwm_timing(period, vblank);
+        return ok && !(hz > 0 && fabs(1.0 / *period - hz) > 1.5 + hz * 0.01);
+    }
+    /* several displays: DWM's clock may be another one's (#48) */
+    display_from = ", its own vblanks";
+    return display_clock(period, vblank) && !(hz > 0 && fabs(1.0 / *period - hz) > 1.5 + hz * 0.01);   /* (a variable refresh follows the game) */
+}
 #else
+static const char *const display_from = "";
 static int display_timing(double *period, double *vblank) { (void)period; (void)vblank; return 0; }
 #endif
 /* the next VBlank tick after one at `next`: the frame period on the host clock, or the display's next vblank less 2 ms.
    The display is followed when the frame period is a whole number of its refresh periods (60 FPS on a 120 or 240 Hz
    display too: on the host clock that drifted across a vblank every few seconds, frames then 1 or 3 vblanks apart, a
-   judder that came and went, #49), and when DWM's clock is the window's display's: DWM times the desktop's composition,
-   which with several monitors (or VRR) need not be the one the game is on (its refresh from SDL, video.c). */
-double video_display_hz(void);
+   judder that came and went, #49), and when the clock is the window's display's: DWM times the desktop's composition,
+   which with several monitors (or VRR) need not be the one the game is on (its refresh from SDL, video.c; with several,
+   its own vblanks are asked for: display_clock.c). */
 static double next_tick(double next, int fps) {
     double step = fps > 60 ? 1.0 / fps : 1.0 / 60.0;
     static int off = -1; if (off < 0) off = getenv("PWR_NO_DISPLAY_SYNC") != NULL;
-    static double period, vblank, checked; static int ok, logged;
+    static double period, vblank, checked, logged; static int ok;
     double t = now_s();
     if (!off && t - checked > 0.5) {
         checked = t; ok = display_timing(&period, &vblank);
-        const double hz = video_display_hz();
-        if (ok && hz > 0 && fabs(1.0 / period - hz) > 1.5 + hz * 0.01) ok = 0;   /* another display's clock */
     }
     const double n = ok ? floor(step / period + 0.5) : 0;   /* vblanks a frame */
     if (off || !ok || n < 1 || fabs(n * period - step) > step * 0.015) return next + step;
-    if (!logged) { logged = 1; fprintf(stderr, "native: VBlank follows the display (%.3f Hz%s)\n", 1.0 / period, n > 1 ? ", every other vblank or more" : ""); }
+    if (fabs(logged - 1.0 / period) > .05) {   /* (once, and again on another display) */
+        logged = 1.0 / period;
+        fprintf(stderr, "native: VBlank follows the display (%.3f Hz%s%s): the game's 60 frames a second at %.3f\n", 1.0 / period, n > 1 ? ", every other vblank or more" : "", display_from, 1.0 / (n * period) * (fps > 60 ? 60.0 / fps : 1.0));
+    }
     const double lead = 0.002, want = next + step + lead;   /* the display vblank nearest to one frame on, less the lead */
     double k = floor((want - vblank) / period + 0.5);
     double tick = vblank + k * period - lead;
@@ -1126,7 +1145,7 @@ int main(int argc, char **argv) {
             prev = t;
         }
         fps = g_fps;
-        { extern double g_gsp_frame_period_ms; g_gsp_frame_period_ms = fps <= 30 ? 1000.0 / 30 : 1000.0 / fps; }   /* (gsp.c: frames that missed their VBlank) */
+        { extern double g_gsp_frame_period_ms; g_gsp_frame_period_ms = 1000.0 / 60; }   /* (gsp.c: frames that missed their VBlank) */
         extern double g_main_part_max[5]; double pt0 = now_s(), pt1, pt2, pt3, pt4;   /* PWR_HITCH: each part's longest */
         stage_set(STAGE_MAIN, "reading input");
         input_update(); pt1 = now_s();
