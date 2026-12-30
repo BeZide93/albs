@@ -20,6 +20,8 @@ extern volatile unsigned g_fi_pictures;
 /* gsp.c: the game's GX commands (before each runs; list: a command list's bytes) and its transfers (after) */
 void fi_note_cmd(const uint32_t w[8], const uint8_t *list);
 void fi_note_transfer(uint32_t out_dim, int eye);
+int  fi_loading_frame(int loads);   /* gsp.c: the frame an area comes in with, that many copies into VRAM: not shown */
+void fi_hold(void);   /* the game is about to put other things where the last frames' meshes and textures are */
 /* pica.c: around each draw; buffer address registers and GX addresses while running a frame again */
 void fi_draw_pre(int indexed);
 int  pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used, uint32_t loff[12], uint32_t *ioff);

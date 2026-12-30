@@ -279,6 +279,7 @@ void PlayerSettings::Publish() const {
     P::map_pauses = s.map_pauses;
     P::straight_stick = s.straight_stick;
     P::hero_mode = s.hero_mode;
+    P::seamless = s.seamless;
     P::touch_controls = s.touch_controls;
     P::touch_size = s.touch_size;
     P::touch_opacity = s.touch_opacity;
