@@ -1055,6 +1055,10 @@ uint32_t k_region_state(uint32_t addr) {
     k_lock();
     for (int i = 0; i < nregions; i++) if (addr >= regions[i].base && addr - regions[i].base < regions[i].size) { st = regions[i].state; break; }
     pthread_mutex_unlock(&K);
+    if (!st) {   /* the decompiled code's own constants: a name the game keeps a pointer to is one of its own there, or of these */
+        uint32_t lo, hi; rt_decomp_range(&lo, &hi);
+        if (addr >= lo && addr < hi) st = 4;
+    }
     return st;
 }
 int k_region_list(uint32_t *base, uint32_t *size, uint32_t *state, int max) {

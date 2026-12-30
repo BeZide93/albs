@@ -78,6 +78,9 @@ constexpr GameAddr kBchSetUp{0x0023387Cu};         // the set-up the area loader
 constexpr GameAddr kModelResource{0x00533400u};    // the model resource by name (res, SafeString*)
 constexpr GameAddr kModelCreate{0x002C2D00u};      // ModelFactory::create(arg)
 constexpr GameAddr kWorldMatrix{0x004CEAF0u};      // a model's world matrix from +0x80
+constexpr GameAddr kLightMgr{0x0070BB18u};         // *: LightMgr
+constexpr GameAddr kLandLights{0x00522DDCu};       // LightMgr::getSlot3Index(): the lights of the land where Link is
+constexpr GameAddr kSetLights{0x004CE804u};        // ActorModel::setLightSet(model, which, 0, 0); +0x15C: the ones it has
 const GameAddr kCalls[] = {kMainLoop, kExpHeapCreate, kSetCurrentHeap, kNew, kNewBchResource, kBchSetUp, kModelResource, kModelCreate, kWorldMatrix};
 enum : uint32_t {
     SmCourse = 0x18, SmScene = 0x1C, SmPending = 0x48,
@@ -924,6 +927,18 @@ void TrimPrepared(const std::vector<std::pair<float, int>>& wanted) {
 // pipes across it (2026-12-22, #40). All of that land, its trees too, goes behind the canyon there (pica.c)
 std::atomic<bool> deep{false};
 
+// The land round the area in the light of the area's own land. The game gives its land a set of lights apart from the one
+// for everything else (an actor's light type 1), and these models have no actor to ask: they kept the other set, which
+// comes from another side, and lay brighter than the game's own land with a line where the two met.
+void LightAsHere(const CPU& at) {
+    static const bool can = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_LIGHT"); return !(e && *e == '0') && rt_has_code(kLandLights) && rt_has_code(kSetLights); }();
+    const uint32_t mgr = can && kLightMgr ? rd32(kLightMgr) : 0;
+    if (mgr < 0x00100000u || !k_region_state(mgr)) return;
+    const uint32_t which = Call(at, kLandLights, mgr) & 0xFFFFu;
+    for (int i = 0; i < kSlots; i++)
+        if (const SlotRec s = ReadSlot(i); s.area >= 0 && s.model && rd32(s.model + 0x15C) != which) Call(at, kSetLights, s.model, which, 0, 0);
+}
+
 void FrameHook(CPU* c) {
     frame_no++;
     k_frame_thread_note();   // (kernel.c: the log's late frames)
@@ -1058,6 +1073,7 @@ void FrameHook(CPU* c) {
     for (const auto& w : cand) { Prepared p; bool loaded = false; for (int i = 0; i < kSlots; i++) loaded |= ReadSlot(i).area == w.second;
         if (!loaded) { std::lock_guard<std::mutex> g2(prep_lock); if (!prepared.count(w.second) && !prep_busy.count(w.second)) { prep_busy.insert(w.second); prep_queue.push_back(w.second); prep_cv.notify_one(); } } }
     TrimPrepared(cand);
+    LightAsHere(at);
 }
 
 // the main loop, entered once: its frame function (the framework's virtual +0x64) hooked
