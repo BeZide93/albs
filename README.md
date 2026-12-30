@@ -20,7 +20,7 @@ translated from your copy's machine code.
 **A Link Between Screens does not include any copyrighted assets.** You need your own copy of the
 game: a decrypted dump of *A Link Between Worlds*, from which the launcher builds the native code once.
 
-**Status: early.** The game plays from the title to Lorule Castle, on one screen, at up to
+**Status:** the game plays from the title to the ending, on one screen, at up to
 144 FPS and 4K, in 16:9, 16:10, 21:9 and 32:9.
 
 ## 3DNewLand
@@ -295,15 +295,14 @@ backup (Checkpoint, JKSM), a 3DS emulator's folder (Azahar, Citra, Lime3DS) or
 [albw-native](https://github.com/spacestate1/albw-native)'s; the saves it replaces go to
 `user/albw/save-backups/` first. When albw-native has saves on the PC (in
 `.local/share/albw-port/save` in your home folder), **Saves from albw-native** there finds them by itself;
-for its portable mode, use **Import** and choose its `albw-data` folder. Save states are in `user/states/` and load only
-into the build that made them.
+for its portable mode, use **Import** and choose its `albw-data` folder. Save states are in `user/states/`; those
+made in 1.0.0 or newer don't load in older versions.
 
 ## Known issues
 
 - In 21:9 and 32:9 the view shows everything the game draws beyond the 3DS's own view: in the
   places tried the land goes on to the edges. Something that appears late, or a gap, at the far
   left or right is worth a report.
-- The save import has not been tried yet.
 
 ## Reporting a problem
 
