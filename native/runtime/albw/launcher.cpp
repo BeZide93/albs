@@ -4445,6 +4445,21 @@ int Launcher() {
     Say("launcher: GPU driver for the game: %s\n", !S.gpu_driver_option ? "the system's (not an Adreno GPU)"
                  : S.gpu_driver.empty() ? "the system's" : S.gpu_driver.c_str());
 #endif
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
+    // The game's code was built for an earlier version (the program was just updated): built again at once from the game file
+    // already chosen, without being asked. The start screen shows how far it is, with its Cancel; RecompLauncher has a step for it
+    if (!UnderRecompLauncher()) {
+        bool again;
+        {
+            std::scoped_lock lock{S.lock};
+            again = S.code == Code::Outdated && !S.game.empty() && S.game_note.empty();
+        }
+        if (again) {
+            Say("launcher: the game's code is an earlier version's: building it again\n");
+            StartBuild(false);
+        }
+    }
+#endif
     Publish();
     // a newer release (the updates section); not under RecompLauncher, which brings each release itself
 #ifndef __SWITCH__   // (no updates of its own yet: a new alinkbetweenscreens.nro is copied over this one)
