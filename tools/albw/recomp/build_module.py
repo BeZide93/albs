@@ -46,6 +46,8 @@ Everything made from the dump is game code and stays in the player's user folder
 """
 import argparse
 import concurrent.futures
+import contextlib
+import ctypes
 import hashlib
 import json
 import os
@@ -148,6 +150,61 @@ def recipe_sha256(target='host'):
     return digest.hexdigest()
 
 
+# -- memory -------------------------------------------------------------------------------------
+
+COMPILE_MEMORY = 2750 << 20      # what one zig compile reserves on Windows: 2.0 to 2.6 GB, whatever the file's size
+SPARE_MEMORY = 2 << 30           # left for everything else on the PC
+OUT_OF_MEMORY = (0xC000012D, 0xC0000017, 0xC00000A1, 1455)   # Windows' codes for it (a program that couldn't start, too)
+
+
+def free_memory():
+    """How much more memory Windows would hand out (RAM and page file), in bytes; None where it isn't counted ahead."""
+    if not WINDOWS:
+        return None
+
+    class Status(ctypes.Structure):
+        _fields_ = [('length', ctypes.c_uint32), ('load', ctypes.c_uint32)] + \
+            [(name, ctypes.c_uint64) for name in ('ram', 'free_ram', 'most', 'free', 'space', 'free_space', 'extended')]
+    status = Status()
+    status.length = ctypes.sizeof(status)
+    return status.free if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)) else None
+
+
+class Room:
+    """Lets a compile start when there is memory for it. One per processor was too many for a PC with many of them: 32
+    compiles ask for 64 GB, and past what it has Windows starts no more programs (#53: zig.exe, error 0xc000012d)."""
+    NEW = 2.0       # a compile this young may not have asked for its memory yet (seconds)
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.started = {}
+        self.most = 0
+        self.waited = False
+
+    def __enter__(self):
+        me = threading.get_ident()
+        while True:
+            with self.lock:
+                free = free_memory()
+                young = sum(1 for t in self.started.values() if time.time() - t < self.NEW)
+                if not self.started or free is None or free - young * COMPILE_MEMORY >= COMPILE_MEMORY + SPARE_MEMORY:
+                    self.started[me] = time.time()
+                    self.most = max(self.most, len(self.started))
+                    return self
+                self.waited = True
+            time.sleep(0.2)
+
+    def __exit__(self, *problem):
+        with self.lock:
+            del self.started[threading.get_ident()]
+
+
+def no_error_windows():
+    """No window from Windows for a compiler that couldn't start: the build waited behind it, one for each file."""
+    if WINDOWS:
+        ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)   # (the programs started from here inherit it)
+
+
 # -- the compiler -------------------------------------------------------------------------------
 
 class Compiler:
@@ -161,6 +218,7 @@ class Compiler:
         # Each parallel compile gets its own Zig cache: many at once in one cache sometimes
         # failed with exit code 5 (access denied) and no message on Windows.
         self.slots = queue.Queue()
+        self.room = Room()
         if args.cxx:
             self.command = args.cxx.split()
         elif os.environ.get('ALBW_CXX'):
@@ -232,7 +290,8 @@ class Compiler:
                 slot = 'x%d' % threading.get_ident()
             env = dict(os.environ, ZIG_LOCAL_CACHE_DIR=str(self.cache / 'local' / str(slot)))
         try:
-            result = subprocess.run(cmd, capture_output=True, text=True, creationflags=NO_WINDOW, env=env)
+            with self.room if self.zig else contextlib.nullcontext():
+                result = subprocess.run(cmd, capture_output=True, text=True, creationflags=NO_WINDOW, env=env)
         finally:
             if slot is not None:
                 self.slots.put(slot)
@@ -240,7 +299,10 @@ class Compiler:
             return None
         if obj.exists():
             obj.unlink()
-        return 'exit code %d: %s' % (result.returncode, (result.stderr or result.stdout).strip()[-4000:])
+        said = (result.stderr or result.stdout).strip()[-4000:]
+        if result.returncode & 0xFFFFFFFF in OUT_OF_MEMORY or 'OutOfMemory' in said or 'out of memory' in said.lower():
+            said = 'the computer ran out of memory. Close other programs and build again. ' + said
+        return 'exit code %s: %s' % (hex(result.returncode & 0xFFFFFFFF) if WINDOWS else result.returncode, said)
 
     def link(self, objects, out, cwd):
         rsp = cwd / 'link.rsp'
@@ -402,6 +464,8 @@ def compile_all(work, compiler, jobs):
             for future in futures:
                 future.cancel()
             raise
+    if compiler.room.waited:
+        log('At most %d files at once: there was memory for no more' % compiler.room.most)
     # Zig sometimes fails under load on Windows with exit code 5 (access denied, likely a
     # virus scanner holding a fresh file) and no message: those get more tries on their own.
     for source, obj, extra in failed:
@@ -578,6 +642,7 @@ def main():
     parser.add_argument('--wheel')
     parser.add_argument('--info', action='store_true', help='print the runtime and recipe hashes')
     args = parser.parse_args()
+    no_error_windows()
     if args.kit and (pathlib.Path(args.kit) / 'site').is_dir():
         sys.path.insert(1, str(pathlib.Path(args.kit) / 'site'))
     try:
