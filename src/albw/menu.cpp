@@ -702,6 +702,9 @@ void Overlay::PageGameplay(Edit& s) {
     s.player |= Rows::Switch("Straight movement", &p.straight_stick);
     Rows::Note("Link walks exactly where you push. The 3DS game turns the stick about 5 degrees, so pushing straight up walks him up and a little to the left. On, up is "
                "straight up, with a controller or the keyboard.");
+    s.player |= Rows::Switch("Hero Mode from the start", &p.hero_mode);
+    Rows::Note("A new file asks for Normal or Hero Mode right away. The game itself offers Hero Mode, in which enemies do four times the damage, only after it has been "
+               "beaten once. Files you already have stay as they are.");
 #ifdef ALBW_NATIVE
     if (!s.l.active) Original3ds(s);
 #endif

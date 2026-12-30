@@ -35,6 +35,7 @@ void PlayerSettings::Load(const std::string& path) {
     flag("aspect_5_3", aspect_5_3);
     aspect_4_3 = aspect_4_3 && !aspect_5_3;   // one or the other
     flag("straight_stick", straight_stick);
+    flag("hero_mode", hero_mode);
     number("camera_zoom", camera_zoom);
     camera_zoom = std::clamp(camera_zoom, CameraZoomMin, CameraZoomMax);
     flag("wide_culling", wide_culling);
@@ -165,6 +166,7 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("aspect_4_3", aspect_4_3);
     flag("aspect_5_3", aspect_5_3);
     flag("straight_stick", straight_stick);
+    flag("hero_mode", hero_mode);
     number("camera_zoom", camera_zoom);
     flag("wide_culling", wide_culling);
     number("hud_scale", hud_scale);

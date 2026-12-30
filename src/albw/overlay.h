@@ -61,6 +61,7 @@ struct PlayerSettings {
     float corner_map_size = .4f, corner_map_opacity = .7f;
     bool touch_controls = true;       ///< Phones and tablets: the 3DS's buttons over the picture (#45), their size and opacity
     float touch_size = 1.f, touch_opacity = .75f;
+    bool hero_mode = false;           ///< Hero Mode offered to a new file from the start (Presentation::hero_mode, #56)
     bool straight_stick = false;      ///< Link goes exactly where the stick points (Presentation::straight_stick, #44)
     bool map_pauses = true;           ///< The game stopped while the map is up (Presentation::map_pauses)
     float panel_scale = 1.f;

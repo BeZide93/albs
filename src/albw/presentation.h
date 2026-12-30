@@ -113,6 +113,8 @@ inline std::atomic<float> touch_size{1.f}, touch_opacity{.75f};
 inline std::atomic<bool> map_pauses{true};
 /// The game turns the stick 5 degrees (up goes up and a little left); on, it doesn't (albw/screen.cpp StraightStick, #44).
 inline std::atomic<bool> straight_stick{false};
+/// A new file may be a Hero Mode one before the game was beaten (native/runtime/albw/hero_mode.cpp, #56).
+inline std::atomic<bool> hero_mode{false};
 
 /// Link's tunics' and their caps' colors (the green, the blue, the red one): 0 the game's own, else 0x1RRGGBB (albw/tunic_colors.h;
 /// native/runtime/albw/tunic_colors.cpp colors the cloth).
