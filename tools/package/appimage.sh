@@ -55,6 +55,7 @@ cp "$root/tools/package/README.txt" "$appdir/usr/share/doc/alinkbetweenscreens/R
 cp "$root/native/LICENSE" "$appdir/usr/share/doc/alinkbetweenscreens/LICENSE-GPL-3.0.txt"
 cp "$root/license.txt" "$appdir/usr/share/doc/alinkbetweenscreens/LICENSE-GPL-2.0.txt"
 cp "$root/externals/albw-imgui/LICENSE.txt" "$appdir/usr/share/doc/alinkbetweenscreens/LICENSE-Dear-ImGui.txt"
+cp "$root/externals/fonts/Inter/OFL.txt" "$appdir/usr/share/doc/alinkbetweenscreens/LICENSE-Inter.txt"
 cp "$root/native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt" "$appdir/usr/share/doc/alinkbetweenscreens/"
 cp "$root/native/runtime/drm_lease/LICENSE-MHGU-Recomp.txt" "$appdir/usr/share/doc/alinkbetweenscreens/"   # the leased second display, MIT
 for f in "$netdeps"/licenses/*; do cp "$f" "$appdir/usr/share/doc/alinkbetweenscreens/LICENSE-online-$(basename "$f")"; done   # online co-op's libraries

@@ -183,6 +183,11 @@ static void quick_path(char *out, size_t n) {   /* <user>/states/native-quick.st
 #endif
     snprintf(out, n, "%s/native-quick.state", dir);
 }
+long long state_quick_time(void) {   /* when the state was saved (seconds since 1970); 0: there is none (the menu's Save states page) */
+    char path[1100]; quick_path(path, sizeof path);
+    struct stat st;
+    return stat(path, &st) ? 0 : (long long)st.st_mtime;
+}
 
 typedef struct { SBuf body; uint32_t version; char path[1100]; } SaveJob;
 static pthread_t save_thread; static int save_running;

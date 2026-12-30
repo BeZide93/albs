@@ -9,6 +9,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cstdlib>
@@ -22,8 +23,10 @@
 #ifndef ALBW_NATIVE
 #include <QString>
 #endif
+#include "albw/look.h"
 #include "albw/overlay_hook.h"
 #include "albw/randomizer.h"
+#include "albw/rows.h"
 #include "albw/tunic_colors.h"
 
 struct ImGuiContext;
@@ -238,6 +241,7 @@ struct EmulatorSettings {
     int volume = 100;   ///< Percent
     int max_resolution = 10; ///< The largest factor offered
     bool quick_saves = true; ///< Quick save and load
+    std::string state_when;  ///< When the state that Load state goes back to was saved ("Today, 13:04"; empty: there is none)
     bool bloom_option = false; ///< The Bloom slider (alinkbetweenscreens)
     bool stereo_option = false; ///< The Stereoscopic 3D rows (alinkbetweenscreens; with Vulkan only: renderer_active)
     bool ultrawide_option = false; ///< The Ultrawide and HUD within 16:9 rows (alinkbetweenscreens)
@@ -342,6 +346,7 @@ struct LauncherSnapshot {
     enum class Update { None, Available, Working, Failed };
     Update update = Update::None;
     std::string update_version;      ///< "0.2.0"
+    std::vector<std::string> update_news; ///< What is new in it: its release notes' first points
     std::string update_note;         ///< Its size, the download's progress, or what failed
     float update_progress = -1.f;    ///< The download's progress, 0..1, or -1
     bool update_installable = false; ///< The launcher can put it in place (else: its download page)
@@ -472,6 +477,7 @@ struct OverlayAction {
         LauncherImportCode,       ///< alinkbetweenscreens (Android): the native code from a PC, its folder chosen with the system's file picker
         LauncherGpuDriverRemove,  ///< alinkbetweenscreens (Android): remove the GPU driver `text`
         LauncherDiscord,          ///< Open the project's Discord invite
+        LauncherCoffee,           ///< Open the project's Buy Me a Coffee page
         LauncherReportLogs,       ///< Look at the play sessions' logs again (the REPORT tab shown)
         LauncherReportSend,       ///< Sign in if needed, then send the report: `text` its fields, '\x1f' between them
         LauncherReportCancel,     ///< Stop signing in
@@ -525,11 +531,6 @@ public:
     bool Visible() const {
         return visible.load();
     }
-    /// alinkbetweenscreens: the FPS counter's lower edge in the drawable's pixels as last drawn, 0 when it isn't at the top's middle
-    /// (the save states' "Saved" and "Loaded" go below it: #9)
-    float FpsBottom() const {
-        return fps_bottom.load();
-    }
     void Toggle() {
         SetVisible(!Visible());
     }
@@ -538,6 +539,8 @@ public:
         return visible.load() && typing.load();
     }
     void ShowStartupHint();
+    /// A word over the game for a moment (a state saved or loaded)
+    void ShowToast(const std::string& text, double seconds);
     /// A Link Between Worlds' Rename: the 3DS's software keyboard, as a name box over the game (services.c answers the
     /// game with what it gives). Started with the name the game offers and its length; NamePromptResult: 0 open (or
     /// none), 1 confirmed (the name in *name), 2 canceled; each answer given once.
@@ -588,43 +591,64 @@ private:
 
     void Push(const Event& event);
     void Act(OverlayAction::Kind kind, int value = 0, std::string text = {});
-    /// The launcher's part of the Game tab: Play, the game file, the native code. after_play draws the rows that go
-    /// right under Play (how it starts the game).
-    void DrawLauncher(const LauncherSnapshot& launcher, float label_width,
-                      const std::function<void()>& default_focus, const std::function<void()>& after_play);
-    /// The launcher's REPORT tab: a bug report, sent to GitHub with a play session's log.
-    void DrawReport(const LauncherSnapshot& launcher, float label_width,
-                    const std::function<void()>& default_focus);
-    /// alinkbetweenscreens: the Save sync row (the launcher's Game tab and the game's), only while save sync is on.
-    void DrawSaveSync(const LauncherSnapshot& launcher, float label_width);
-    bool DrawControls(PlayerSettings& p, float scale, float label_width, const std::function<void()>& default_focus);   ///< true: changed
-    bool DrawTunics(PlayerSettings& p, float label_width, const std::function<void()>& default_focus);   ///< true: changed
-    void DrawRandomizer(float label_width);
-    void DrawGameMods(const std::function<void()>& default_focus);
-    void DrawTexturePacks(float label_width, const std::function<void()>& default_focus);
-    /// The rows of a mod list: enable each one, move it up or down. Returns how many there are.
-    int DrawModList(const ModsSnapshot& snapshot,
-                    std::vector<ModsSnapshot::Entry> ModsSnapshot::*list, OverlayAction::Kind toggle,
-                    OverlayAction::Kind up, OverlayAction::Kind down,
-                    const std::function<void()>& default_focus);
+    // ---- the settings (menu.cpp) ----
+public:
+    enum Tab { TabPrelaunch, TabGameplay, TabStates, TabCoop, TabVideo, TabHud, TabControls, TabMods, TabCheats, TabReport, TabQuit, TabCount };
+
+private:
+    enum class Screen { Start, Files, Browse, Update, Settings };
+    /// What a page reads and changes: copies of the settings, given back once it is drawn, and which of them changed
+    struct Edit {
+        PlayerSettings p;
+        EmulatorSettings e;
+        LauncherSnapshot l;
+        bool player = false, emulator = false;
+    };
+    void DrawMenu(float k, bool appearing);
+    void DrawSettings(Edit& s, float k, Rows::Keys& keys);
+    void DrawTabs(const LauncherSnapshot& launcher, float k, Rows::Keys& keys);
+    static bool Shows(int tab, const LauncherSnapshot& launcher);   ///< The tab is there: in the launcher, in the game
+    void OpenTab(int tab, bool on_bar);
+    void OfferRestart(const std::string& why);
+    void Original3ds(Edit& s);
+    void SaveSync(const LauncherSnapshot& launcher);
+    void PagePrelaunch(Edit& s);
+    void PageGameplay(Edit& s);
+    void PageStates(Edit& s, const ControlsSnapshot& controls);
+    void PageCoop(Edit& s);
+    void PageVideo(Edit& s);
+    void PageHud(Edit& s);
+    void PageControls(Edit& s, const ControlsSnapshot& controls);
+    void PageMods(Edit& s);
+    void PageCheats(Edit& s);
+    void PageReport(Edit& s);
+    void PageQuit(Edit& s);
+    static std::string FaceDoes(const ControlsSnapshot& controls, int control);
+    void Tunics(Edit& s);
+    void RandomizerRows();
+    void ModList(const ModsSnapshot& snapshot, std::vector<ModsSnapshot::Entry> ModsSnapshot::*list, OverlayAction::Kind toggle, OverlayAction::Kind up, OverlayAction::Kind down);
     /// A Mods change shows at once; the Qt thread applies it and sends a fresh snapshot.
-    void ChangeMods(OverlayAction::Kind kind, int value,
-                    const std::function<void(ModsSnapshot&)>& edit);
-    /// Below a mod list: the restart offer after a change, else `note`.
-    void DrawModsFooter(const ModsSnapshot& snapshot, const char* note);
+    void ChangeMods(OverlayAction::Kind kind, int value, const std::function<void(ModsSnapshot&)>& edit);
     ModsSnapshot ModsCopy();
+    // ---- the launcher's start screen and its pages (start.cpp) ----
+    static float StartScale(float width, float height) { return std::min(height / 720.f, width / 1100.f) * (SwitchMenu() ? 1.1f : 1.f); }
+    void DrawStart(Edit& s, Rows::Keys& keys);
+    void DrawHome(const LauncherSnapshot& launcher);
+    void DrawFiles(const LauncherSnapshot& launcher);
+    void DrawBrowser(const LauncherSnapshot& launcher);
+    void DrawUpdate(const LauncherSnapshot& launcher);
+    void Browse(const LauncherSnapshot& launcher, bool saves);   ///< Choose the game's file, or a folder with saves
+    // ---- over the game (overlay.cpp) ----
     /// Beside the pause menu and file select: the controls the game only offers by touch, and
     /// how to reach them with touch mode; in touch mode, its own controls.
     void DrawControlHints(float width, float height);
+    void DrawToast(float scale, float width);
     void DrawCoop(float scale, float width, float height);   ///< Online co-op over the game: the others' names, who came and went, the room's code
-    bool DrawCoopTab(PlayerSettings& p, const LauncherSnapshot& launcher, float label_width, float scale, const std::function<void()>& default_focus);
-    void DrawMenu(float scale, bool appearing);
     void DrawNamePrompt(float scale, bool appearing);
     void DrawHint(float scale, float width, float height);
-    void DrawFps(const PlayerSettings& p, float scale, float width, float height);
-    /// The fonts made at `size` pixels; made again at another size once the text has stayed at it for a moment
-    void LoadFonts(float size);
-    void FitFonts(float size);
+    void DrawFps(const PlayerSettings& p, float scale, float k, float width, float height);
+    /// The lettering made for rows of `row` pixels and the start screen's scale `start` (0: none); again once those have stayed for a moment
+    void FitFonts(float row, float start);
     /// One frame of the menu up to ImGui::Render, after the backend's `new_frame`; the backend then draws it.
     void BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_frame)());
     void PlayerChanged(bool layout);
@@ -654,27 +678,28 @@ private:
     ImGuiContext* context{};
     bool backend_ready = false;
     bool opengl = false; ///< The backend is OpenGL's (InitOpenGL), not Vulkan's
-    float font_size = 32.f;          ///< What the fonts are made at now (LoadFonts)
-    float font_wanted = 0.f;         ///< FitFonts: the size last asked for, for so many frames
+    float font_row = 38.f, font_start = 0.f;       ///< What the lettering is made for now (FitFonts)
+    float row_wanted = 0.f, start_wanted = 0.f;    ///< ...and what was last asked for, for so many frames
     int font_steady = 0;
     bool fonts_fitted = false;
     double previous_time = 0.0;
-    int tab = 0;
-    int requested_tab = -1;
+    int tab = TabGameplay;
+    Screen screen = Screen::Start, browse_from = Screen::Start;
+    bool on_tabs = false;            ///< The keys are on the tab bar, not in the page
+    double opened_at = 0.0;          ///< When the settings came up over the game
+    std::string toast;               ///< ShowToast's (under `mutex`)
+    double toast_since = 0.0, toast_until = 0.0;
     bool was_visible = false;
     float fps = 0.f;
-    std::atomic<float> fps_bottom{0.f};
+    float fps_bottom = 0.f;      ///< The FPS counter's lower edge where it is at the top's middle (DrawToast goes below it)
     std::deque<std::pair<double, std::string>> coop_notices;   ///< Online co-op's news and when each goes (the drawing thread's)
     int hint_set = -1;      ///< Control hints shown (or fading out), an index in the hint sets
     float hint_alpha = 0.f;
     std::uint64_t fps_frames = 0; ///< Game frames when the count started
     double fps_started = 0.0;
-    std::array<char, 1024> game_input{}; ///< The launcher's game file field
-    std::string game_input_from;         ///< The path it was last filled from
     int sync_confirm = 0;                ///< Save sync's conflict: the answer being asked again (1 keep, 2 the server's)
     // The REPORT tab's fields, kept while the launcher (or the game) is open
     std::string report_log;               ///< The chosen log's file name ("": the newest)
-    bool report_logs_pending = false;     ///< The tab opened before the logs were read: focus the list when they come
     std::array<char, 256> report_title{};
     std::array<char, 4096> report_what{};
     std::array<char, 4096> report_where{};

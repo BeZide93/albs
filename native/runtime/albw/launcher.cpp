@@ -49,6 +49,7 @@
 #include <map>
 #include <mutex>
 #include <set>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <thread>
@@ -84,6 +85,7 @@
 #include "archipelago.h"
 #include "randomizer_host.h"
 #include "albw.h"
+#include "albw/game_font.h"
 #include "albw/overlay.h"
 #include "recomp_saves/recomp_saves_c.h"
 #ifdef ALBW_HAVE_ZLIB
@@ -672,6 +674,7 @@ struct State {
     Snapshot::Update update = Snapshot::Update::None;
     std::string update_version, update_note, update_page, update_url, update_sha256;
     std::uint64_t update_size = 0;
+    std::vector<std::string> update_news;
     float update_progress = -1.f;
     bool update_installable = false;
     std::thread update_checker, update_worker;
@@ -1201,6 +1204,7 @@ void SetGame(const std::string& path) {
         std::scoped_lock lock{S.lock};
         S.game = p;
         S.game_note = CheckGame(p);
+        if (!p.empty() && S.game_note.empty()) ALBW::GameFont::ReadFrom(p);   // the settings' lettering
         S.dirty = true;
     }
     CheckCode();   // (the native code may be another release's)
@@ -2281,6 +2285,36 @@ bool Installable() {
 #endif
 }
 
+// The points of a release's notes (Markdown), each one's first sentence, for the launcher's update page
+std::vector<std::string> NewsOf(const std::string& notes) {
+    std::vector<std::string> news;
+    std::istringstream all(notes);
+    for (std::string line; std::getline(all, line) && news.size() < 10;) {
+        if (line.rfind("- ", 0) != 0 && line.rfind("* ", 0) != 0) continue;
+        std::string text;
+        for (std::size_t i = 2; i < line.size(); i++) {
+            const char c = line[i];
+            if (c == '*' || c == '`' || c == '\r') continue;
+            if (c == '[') {   // a link: its words
+                const std::size_t end = line.find("](", i), close = end == std::string::npos ? end : line.find(')', end);
+                if (close != std::string::npos) {
+                    text += line.substr(i + 1, end - i - 1);
+                    i = close;
+                    continue;
+                }
+            }
+            text += c;
+        }
+        for (std::size_t dot = text.find(". "); dot != std::string::npos; dot = text.find(". ", dot + 1))
+            if (dot > 12) {
+                text.resize(dot + 1);
+                break;
+            }
+        if (text = Trim(text); !text.empty()) news.push_back(text);
+    }
+    return news;
+}
+
 // A release list's newest release above this version with a package for here: offered (apply: the Game tab shows it),
 // or only looked for (UpdateWaiting). False when there is none.
 bool ReadOffer(const std::string& text, bool apply) {
@@ -2329,6 +2363,7 @@ bool ReadOffer(const std::string& text, bool apply) {
     S.update = Snapshot::Update::Available;
     S.update_version = version;
     S.update_page = best->Str("html_url");
+    S.update_news = NewsOf(best->Str("body"));
     S.update_url = best_asset->Str("browser_download_url");
     S.update_sha256 = sha256;
     S.update_size = static_cast<std::uint64_t>(best_asset->Num("size"));
@@ -2858,7 +2893,7 @@ std::string MakeSeed(const std::string& game, const std::string& number, const s
 #else
     namespace Rz = ALBW::Randomizer;
     std::error_code e;
-    if (game.empty()) return "Choose your game file first (the GAME tab).";
+    if (game.empty()) return "Choose your game file first (Game files, on the start screen).";
     if (const std::string why = CheckGame(game); !why.empty()) return why;
     if (g_release != ALBW_USA) return "The randomizer takes only the USA game.";
     const std::string ext = Lower(Utf8(FromUtf8(game).extension()));
@@ -2976,7 +3011,7 @@ void StartRandomizer(const std::string& typed) {
         } else {
             UseSeed(made);
             Say("launcher: randomizer: %s made in %ld s\n", made.c_str(), seconds);
-            RandomizerStatus(2, "Ready: press Play on the GAME tab and begin a new file. Where everything is: spoiler.json in its folder (Open the mods folder, below).");
+            RandomizerStatus(2, "Ready: press Play on the start screen and begin a new file. Where everything is: spoiler.json in its folder (Open the mods folder, above).");
         }
     });
 }
@@ -3017,7 +3052,7 @@ std::string TakeArchipelago(const fs::path& from, std::string& made) {
     return {};
 }
 void ArchipelagoStatus(int state, const std::string& note, float progress = -1.f) { RandomizerStatus(state, note, progress, true); }
-constexpr const char* ArchipelagoReady = "Ready: press Play on the GAME tab, begin a new file, and connect in Archipelago's client.";
+constexpr const char* ArchipelagoReady = "Ready: press Play on the start screen, begin a new file, and connect in Archipelago's client.";
 
 // The button: the zip the add-on made, unpacked on the randomizer's thread
 void AddArchipelago() {
@@ -3503,7 +3538,7 @@ std::string IssueBody(const ReportFields& f, const std::vector<std::string>& lin
             "- [x] I'm playing my own decrypted dump of The Legend of Zelda: A Link Between Worlds (USA, Europe or Japan)\n"
             "- [x] The log I attached is from the play session where the problem happened, not from a later start of "
             "the game (I checked its date and time)\n\n"
-            "<sub>Sent from A Link Between Screens' REPORT tab, in " + std::string(S.in_game ? "the game's menu" : "the launcher") +
+            "<sub>Sent from A Link Between Screens' Report page, in " + std::string(S.in_game ? "the game's menu" : "the launcher") +
             " (A Link Between Screens " ALBW_NATIVE_VERSION ").</sub>\n";
     return body;
 }
@@ -3904,6 +3939,7 @@ void Publish() {
         s.update = S.update;
         s.update_version = S.update_version;
         s.update_note = S.update_note;
+        s.update_news = S.update_news;
         s.update_progress = S.update_progress;
         s.update_installable = S.update_installable;
         s.updates_by_recomplauncher = UnderRecompLauncher();
@@ -4134,7 +4170,7 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
     }
     case Kind::LauncherGame: SetGame(text ? text : ""); break;
     case Kind::LauncherFolder: OpenFolder(S.user); break;
-    case Kind::LauncherImportSaves: ChooseSaves(); break;
+    case Kind::LauncherImportSaves: ChooseSaves(text && *text ? FromUtf8(text) : fs::path{}); break;   // (the folder chosen in the launcher, or asked for)
     case Kind::LauncherImportAlbwNative:
         if (const fs::path from = AlbwNativeSaves(); !from.empty()) ChooseSaves(from);
         break;
@@ -4169,6 +4205,7 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
         break;
     }
     case Kind::LauncherDiscord: OpenPage(ALBW_DISCORD_INVITE); break;
+    case Kind::LauncherCoffee: OpenPage("https://buymeacoffee.com/rengar"); break;
     case Kind::LauncherReportLogs: {
         auto logs = ScanLogs();
         std::scoped_lock lock{S.lock};
@@ -4361,8 +4398,9 @@ void ReadGame() {
     std::scoped_lock lock{S.lock};
     S.game = game;
     S.game_note = CheckGame(S.game);
+    if (!S.game.empty() && S.game_note.empty()) ALBW::GameFont::ReadFrom(S.game);   // the settings' lettering
 #ifdef __ANDROID__
-    if (S.game.empty()) S.game_note = "Choose your game file (a decrypted .3ds, .cci, .cxi or .zcci) with Browse..., or copy it into the user folder below.";
+    if (S.game.empty()) S.game_note = "Choose your game file (a decrypted .3ds, .cci, .cxi or .zcci), or copy it into the user folder.";
 #endif
 }
 

@@ -11,7 +11,7 @@ body:
     id: idea
     attributes:
       label: What would you like?
-      description: What it should do, and where you'd expect to find it (a launcher tab, the in-game menu, a button, a setting).
+      description: What it should do, and where you'd expect to find it (the start screen, a page of the settings, a button, a setting).
     validations:
       required: true
 
@@ -25,5 +25,5 @@ body:
     id: version
     attributes:
       label: A Link Between Screens version
-      description: Shown at the bottom of the launcher's GAME tab, e.g. "A Link Between Screens 0.1.3".
+      description: Shown at the bottom right of the start screen (up to 0.1.3, at the bottom of the launcher's GAME tab), e.g. "A Link Between Screens 0.1.3".
       placeholder: "0.1.3"

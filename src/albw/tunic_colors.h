@@ -31,7 +31,7 @@ inline constexpr std::array<const char*, 3> Names{"Green tunic", "Blue tunic", "
 inline constexpr std::array<std::uint32_t, 3> Own{0x1F8A1C, 0x1A5FE0, 0xD3203C};   // (the game's, about)
 
 inline const char* NameOf(int pick) {
-    return pick == Same ? "Same as the tunic" : pick == Default ? "Default" : pick == Random ? "Random" : pick == Custom ? "Custom" : Colors[static_cast<std::size_t>(pick - 1)].name;
+    return pick == Same ? "Same" : pick == Default ? "Default" : pick == Random ? "Random" : pick == Custom ? "Custom" : Colors[static_cast<std::size_t>(pick - 1)].name;
 }
 inline std::string Format(const Choice& c) {
     if (c.pick == Same) return "Same";

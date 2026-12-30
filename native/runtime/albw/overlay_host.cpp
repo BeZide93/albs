@@ -11,6 +11,8 @@
 #include <cmath>
 #include <condition_variable>
 #include <cstdio>
+#include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <mutex>
 #include <string>
@@ -79,6 +81,7 @@ void albw_launcher_action(int kind, const char* text);
 extern unsigned g_gsp_top_swaps, g_gsp_top_frames;
 }
 
+extern "C" long long state_quick_time(void);   // state.c
 extern "C" void apt_swkbd_finish(const char* utf8, int ok);   // services.c: the software keyboard's answer
 namespace {
 
@@ -362,6 +365,28 @@ int Renderer(const AlbwIni::File& file) {
 }
 const char* RendererName(int renderer) {
     return renderer == 1 ? "vulkan" : renderer == 2 ? "opengl" : "auto";
+}
+
+/// When the state was saved, as the menu says it; empty without one
+std::string StateWhen() {
+    const auto t = static_cast<std::time_t>(state_quick_time());
+    if (!t) return {};
+    const auto day = [](std::time_t at, char* out, std::size_t n, const char* format) {
+        std::tm tm{};
+#ifdef _WIN32
+        localtime_s(&tm, &at);
+#else
+        localtime_r(&at, &tm);
+#endif
+        std::strftime(out, n, format, &tm);
+    };
+    char date[32], clock[16], today[32], yesterday[32];
+    const std::time_t now = std::time(nullptr);
+    day(t, date, sizeof date, "%Y-%m-%d");
+    day(t, clock, sizeof clock, "%H:%M");
+    day(now, today, sizeof today, "%Y-%m-%d");
+    day(now - 24 * 60 * 60, yesterday, sizeof yesterday, "%Y-%m-%d");
+    return (!std::strcmp(date, today) ? std::string("Today") : !std::strcmp(date, yesterday) ? std::string("Yesterday") : date) + ", " + clock;
 }
 
 /// The displays connected, for the Display row; whether they changed (one plugged in or out)
@@ -652,8 +677,8 @@ extern "C" int albw_overlay_visible(void) {
     return O().Visible();
 }
 
-extern "C" float albw_overlay_fps_bottom(void) {
-    return O().FpsBottom();
+extern "C" void albw_overlay_toast(const char* text, double seconds) {
+    O().ShowToast(text ? text : "", seconds);
 }
 
 extern "C" int albw_overlay_capturing(void) {
@@ -890,7 +915,9 @@ extern "C" void albw_overlay_frame(void) {
         static double looked = -1;
         if ((launcher_mode || O().Visible()) && Now() - looked >= 1.0) {
             looked = Now();
-            if (RefreshDisplays(emulator)) O().SetEmulatorSettings(emulator);
+            bool changed = RefreshDisplays(emulator);
+            if (std::string when = launcher_mode ? std::string() : StateWhen(); when != emulator.state_when) emulator.state_when = std::move(when), changed = true;
+            if (changed) O().SetEmulatorSettings(emulator);
         }
     }
     if (minimap_switch.exchange(false)) {   // (the minimap's control in play: the HUD tab's setting, saved)
@@ -974,6 +1001,7 @@ extern "C" void albw_overlay_frame(void) {
         case Kind::LauncherImportCode:
         case Kind::LauncherGpuDriverRemove:
         case Kind::LauncherDiscord:
+        case Kind::LauncherCoffee:
         case Kind::LauncherReportLogs:
         case Kind::LauncherReportSend:
         case Kind::LauncherReportCancel:

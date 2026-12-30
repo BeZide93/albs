@@ -868,5 +868,5 @@ flashes show up there.
 
 The files in this folder that come from Woohoo! Flight School keep its license, GPL-3.0-or-later (`LICENSE`); the
 rest of `native/` is offered under the same terms. The files under `src/` and `tools/` come from the Azahar-based
-Samus Returns port and stay GPL-2.0-or-later (`../license.txt`); Dear ImGui (`externals/albw-imgui`) is MIT. Third-party parts: AMD FidelityFX FSR 1 (MIT, `runtime/shaders/fsr/`), the overlay font from DejaVu
-Sans Mono (Bitstream Vera license, `runtime/font_ui.h`). No game code or data is in this folder.
+Samus Returns port and stay GPL-2.0-or-later (`../license.txt`); Dear ImGui (`externals/albw-imgui`) is MIT. Third-party parts: AMD FidelityFX FSR 1 (MIT, `runtime/shaders/fsr/`), the start screen's font, Inter
+(SIL Open Font License, `externals/fonts/Inter/OFL.txt`; the menus' letters are read from the player's game file). No game code or data is in this folder.
