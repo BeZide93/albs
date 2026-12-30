@@ -1033,7 +1033,10 @@ int main(int argc, char **argv) {
 #endif
         module = module_path;
     }
-    if (!settings) settings = exists("user/albw/settings.ini") ? "user/albw/settings.ini" : "../albw/settings.ini";
+    /* user/albw's, also when there is none yet (a first start past the launcher): mods, save states and what the menu saves go
+       by its folder. ../albw's only for a start from user/native */
+    if (!settings) settings = !exists("user/albw/settings.ini") && !exists("user/albw/recomp") && exists("../albw/settings.ini")
+                              ? "../albw/settings.ini" : "user/albw/settings.ini";
     {   /* online co-op's own save, with the player's setting (albw/coop_share.cpp) */
         extern void albw_coop_save_start(const char *settings);
         albw_coop_save_start(settings);
