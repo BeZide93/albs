@@ -1304,6 +1304,7 @@ std::atomic<bool> zl_chord_note{false};
 }
 extern "C" void albw_pad_combo_fired(void) { zl_chord_note = true; }
 extern "C" int albw_quick_menu_press(int which);   // quick_menus.cpp: Gear (1) or Items (2) pressed; 0: not here
+extern "C" int albw_warp_map_cancel(void);   // quick_menus.cpp: the bell's map of the weathervanes given up; 0: not here
 extern "C" void albw_touch_note(int x, int y);
 extern "C" int albw_footer_input(uint32_t*, uint32_t, int*, int*, int*, int*, int*) { return 0; }
 extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
@@ -1348,7 +1349,10 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
         if (zl_tap && !shown && Dimmed()) {   // (someone talking, or the game paused: the map came up dark over it, 2026-12-12)
             std::fprintf(stderr, "[input] the touch screen left alone (ZL: the pad's Back): a dialog or the pause\n");
         } else if (zl_tap) {
-            zl_before = shown;
+            // the bell's map of the weathervanes: put away, it was still up in the game, and Link stood there looking at it until
+            // it was pulled up again and canceled (#55): canceled with it
+            const bool cancel = shown && WarpMap() && albw_warp_map_cancel();
+            zl_before = shown && !cancel;
             zl_acted = true;
             shown = !shown;
             std::fprintf(stderr, "[input] the touch screen %s (ZL: the pad's Back)\n", shown ? "pulled up" : "put away");

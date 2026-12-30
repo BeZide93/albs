@@ -30,6 +30,7 @@ constexpr GameAddr kUpdateWindows{0x0012E878u};   // LayoutMgr::updateWindows (t
 constexpr GameAddr kPadUpdate{0x0019ADE8u};       // PadMgr::update (the manager, which): PauseMenuMgr::calc's last call, with 2, right after the windows'
 constexpr GameAddr kShortcut{0x002C020Cu};        // TouchArea::updateShortcutButtons (the area, the pad): the focused window's areas in turn, until one says 1
 constexpr GameAddr kThreadQuit{0x0025D4F4u}, kThreadSleep{0x0049BCF4u};   // BackgroundThread::requestQuit; sead::Thread::sleep (nanoseconds)
+constexpr GameAddr kWarpCanceled{0x0058D954u};     // MenuMgr::isWarpMapCanceled: asked each frame by the bell's event (BellEvent::executeUI) while its map is up
 constexpr GameAddr kMenuMgr{0x007142C8u}, kLayoutMgr{0x0070B800u}, kSceneMgr{0x00712468u};
 constexpr uint32_t kPaused = 0x22;   // SceneMgr: the world stopped by a menu
 constexpr uint32_t kMainSystem = 0x80, kBottomWindow = 0x48 + 0xC;   // MenuMgr: the touch screen in play; the window over it (Gear)
@@ -164,7 +165,30 @@ void ShortcutHook(CPU* c) {
     c->r[0] = 1;
     c->r[15] = c->r[14];
 }
+
+// ---- the bell's map of the weathervanes given up by the port ----
+// The bell's event asks whether its map was canceled, and then closes it and ends itself: it is told yes, once the map is all
+// there (closed before that, the map stayed: MenuMgr::closeWarpMap leaves one that is still coming alone).
+constexpr uint32_t kBottomKind = 0x48 + 0x10, kWarpChoices = 2;   // MenuMgr's touch screen slot: which window is in it
+std::atomic<double> cancel_until{0.0};
+bool can_cancel;
+void CanceledHook(CPU* c) {
+    if (Seconds() > cancel_until.load(std::memory_order_relaxed)) return;
+    const uint32_t mgr = c->r[0], w = Mapped(mgr) ? rd32(mgr + kBottomWindow) : 0;
+    if (!Mapped(w) || rd16(mgr + kBottomKind) != kWarpChoices || rd8(w + kWidgetState) != 3 || rd8(w + kWidgetNext) != 3) return;
+    cancel_until = 0.0;
+    std::fprintf(stderr, "[input] the bell's map given up\n");
+    c->r[0] = 1;
+    c->r[15] = c->r[14];
+}
 }  // namespace
+
+// screen.cpp: Select on the bell's map (#55): Irene isn't called after all; 0: it can't be here
+extern "C" int albw_warp_map_cancel(void) {
+    if (!can_cancel) return 0;
+    cancel_until = Seconds() + 1.5;
+    return 1;
+}
 
 // screen.cpp: Gear's (1) or Items' (2) button pressed; 0: it can't be here, touch it
 extern "C" int albw_quick_menu_press(int which) {
@@ -174,6 +198,7 @@ extern "C" int albw_quick_menu_press(int which) {
     return 1;
 }
 extern "C" void albw_quick_menus_install(void) {
+    can_cancel = kWarpCanceled && kMenuMgr && rt_has_code(kWarpCanceled) && rt_add_call_hook(kWarpCanceled, CanceledHook);
     if (!kUpdateWindows || !kPadUpdate || !kMenuMgr || !kLayoutMgr || !kThreadSleep || !rt_has_code(kUpdateWindows) || !rt_add_call_hook(kPadUpdate, PadHook)) {
         std::fprintf(stderr, "albw: the menus are not updated where this game updates them: Items and Gear slide in\n");
         return;
