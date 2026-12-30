@@ -1104,6 +1104,9 @@ int main(int argc, char **argv) {
     { extern void albw_archipelago_start(void); albw_archipelago_start(); }   /* a multiworld's client may ask (albw/archipelago.cpp) */
     volatile int *done = k_start_main(0x100000);
     g_booted = 1;
+#ifdef _WIN32
+    k_game_thread();   /* (#43) the main thread too (the VBlank loop, the presentation) */
+#endif
 #ifdef __ANDROID__
     albw_android_perf_thread();   /* the main thread (the VBlank loop, the presentation): in the performance hints (#37) */
     /* (#37, 2.5.4) and at the game's threads' priority (nice -8, kernel.c k_game_thread), not SDL's display priority (-4):
