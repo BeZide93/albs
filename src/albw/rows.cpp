@@ -532,6 +532,21 @@ bool TextBox(const std::string& label, char* text, std::size_t size, int lines) 
     return Typed(r, text, size, "", 0, 0, static_cast<float>(lines));
 }
 
+void Levels(const float level[2], const float mark[2], float lot) {
+    const float k = page.k, wide = page.b.x - page.a.x, x0 = page.b.x - std::floor(wide * page.side) + 14.f * k, x1 = page.b.x - 14.f * k, bar = 5.f * k, gap = 3.f * k;
+    const float y0 = std::floor(page.a.y + cursor_y - mem->scroll) - 2.f * k;
+    for (int c = 0; c < 2; ++c) {
+        const float y = y0 + static_cast<float>(c) * (bar + gap), to = x0 + (x1 - x0) * level[c], split = x0 + (x1 - x0) * lot;
+        Draw()->AddRectFilled({x0, y}, {x1, y + bar}, C(M::RowValue), bar * .5f);
+        if (to > x0 + 1.f) Draw()->AddRectFilled({x0, y}, {std::min(to, split), y + bar}, C(M::Mark), bar * .5f);
+        if (to > split) Draw()->AddRectFilled({split, y}, {to, y + bar}, C(M::YellowLow), bar * .5f);
+        if (mark[c] > 0.f) {
+            const float mx = x0 + (x1 - x0) * mark[c], half = std::max(1.f, 1.3f * k);
+            Draw()->AddRectFilled({mx - half, y}, {mx + half, y + bar}, C(mark[c] >= lot ? M::Yellow : M::White));
+        }
+    }
+    cursor_y += bar * 2.f + gap + Gap * k;
+}
 void Bar(const std::string& label, float part, const std::string& text) {
     const float k = page.k;
     const Row r = Put(label, RowH * k, page.side, false);
