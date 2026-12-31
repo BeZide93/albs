@@ -960,6 +960,7 @@ int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used
 #define VTX_STILL 8
 static uint32_t still_gens[VTX_STILL]; static unsigned still_n;   /* the writes' generation at each of the last frames' starts */
 static unsigned st_vstill;
+static unsigned st_moved;   /* pictures drawn from a newer pair of frames than they were asked for (fi_replay_begin) */
 static void vtx_frame(void) { still_gens[still_n++ % VTX_STILL] = rt_mem_gen(); }
 static int vtx_copy(FiFrame *f, int slot, FiDraw *d, int indexed) {
     d->vbase = 0;
@@ -1589,15 +1590,16 @@ void fi_draw_pre(int indexed) {
     fi_why(n, p, i, blended && jumped ? "part blended, part as in N" : jumped ? "a jump, as in N" : blended ? "blended" : "the same");
 }
 /* PWR_FI_PATH=<index count, hex> (a test): where the first draw with that many is, in each picture, and when that picture was
-   asked for: something that stands still tells how evenly the camera moves. PWR_FI_PATH=1: the big ones' counts instead */
+   asked for: something that stands still tells how evenly the camera moves. PWR_FI_PATH=1: the big ones' counts instead;
+   PWR_FI_PATH=<x>,<y>,<z>: the first draw of a mesh whose place in the world that is (an area's land: some of it is always in the view) */
 static double path_at;
 static void fi_path(void) {
-    static long want = -1; static unsigned pic = ~0u; static int listed;
-    if (want < 0) { const char *e = getenv("PWR_FI_PATH"); want = e ? strtol(e, NULL, 16) : 0; }
+    static long want = -1; static unsigned pic = ~0u; static int listed; static float at[3];
+    if (want < 0) { const char *e = getenv("PWR_FI_PATH"); want = !e ? 0 : sscanf(e, "%f,%f,%f", &at[0], &at[1], &at[2]) == 3 ? 2 : strtol(e, NULL, 16); }
     if (!want || pica_overlay_replaying()) return;
     uint32_t key[6]; draw_key(key);
     if (want == 1) { static uint32_t known[256]; int k = 0; while (k < listed && known[k] != key[1]) k++; if (key[3] >= 0x300 && k == listed && k < 256) { known[listed++] = key[1]; fprintf(stderr, "fi big: %x vertices %08x texture %08x at %.0f %.0f %.0f\n", key[3], key[1], key[4], pica_vs_cf[25].w, pica_vs_cf[26].w, pica_vs_cf[27].w); } return; }
-    if (key[3] != (uint32_t)want || pic == g_fi_pictures * 2 + !g_fi_replaying) return;
+    if ((want == 2 ? key[3] < 0x60 || fabsf(pica_vs_cf[25].w - at[0]) + fabsf(pica_vs_cf[26].w - at[1]) + fabsf(pica_vs_cf[27].w - at[2]) > 1.f : key[3] != (uint32_t)want) || pic == g_fi_pictures * 2 + !g_fi_replaying) return;
     pic = g_fi_pictures * 2 + !g_fi_replaying;
     fprintf(stderr, "fi path: %s %u asked %.5f t %.3f at %.3f %.3f %.3f in the world %.3f %.3f %.3f\n", g_fi_replaying ? "picture" : "frame", g_fi_pictures, path_at, g_fi_replaying ? fi_t : 1.0, pica_vs_cf[3].w, pica_vs_cf[4].w, pica_vs_cf[5].w,
             pica_vs_cf[25].w, pica_vs_cf[26].w, pica_vs_cf[27].w);
@@ -1669,13 +1671,25 @@ void fi_forget(void) {
     phase = 0; cur_i = prev_i = -1; rec_i = 0; rec_held = 0;
     pthread_mutex_unlock(&L);
 }
-/* gsp.c gsp_fi_replay asks for the frame to run again and its moment */
-int fi_replay_begin(double t, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start) {
+/* the moment of a time on the way from N-1 to N, N done at `done`, its place on the steady timeline `anchor` (fi_moment) */
+static double moment_at(double at, double done, double anchor) {
+    static int raw = -1; if (raw < 0) raw = getenv("PWR_FI_RAW_TIMES") != NULL;
+    return (at - (raw || anchor > at ? done : anchor)) / period;
+}
+static FiAsked last_asked;   /* (main.c's thread alone: fi_moment, then gsp_fi_request) */
+FiAsked fi_asked_for(void) { return last_asked; }
+/* gsp.c gsp_fi_replay asks for the frame to run again and its moment.
+   The moment is worked out anew when another frame has become N since it was asked for: the GX thread was still at that frame's
+   last commands. The moment of the pair before on the new pair was a picture a whole step of the game's ahead, and the next one
+   was back in its place: walking at 90 to 240 FPS, 1 to 6 of 100 pictures, now none (2026-12-31; PWR_FI_OLD_PAIR=1: as before, a test) */
+int fi_replay_begin(double t, FiAsked asked, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start) {
     pthread_mutex_lock(&L);
     if (!on || cur_i < 0 || !frames[cur_i].ok) { pthread_mutex_unlock(&L); return 0; }
     const FiFrame *n = &frames[cur_i];
     *arena = n->arena; *cmds = n->cmds; *ncmd = n->ncmd; *start = &n->start;
     replay_f = n; replay_jump = 0;
+    static int old_pair = -1; if (old_pair < 0) old_pair = getenv("PWR_FI_OLD_PAIR") != NULL;
+    if (asked.at > 0 && n->done != asked.done) { st_moved++; if (!old_pair) t = moment_at(asked.at, n->done, n->anchor); }
     fi_t = t < 0 ? 0 : t > 1 ? 1 : t;
     if (prev_i < 0) fi_t = 1;
     replay_draw = 0;
@@ -1716,7 +1730,6 @@ void fi_replay_end(void) {
    pictures a frame has, and never goes back behind the one before it. (2026-12-30; PWR_FI_ASKED_TIMES=1: from when it is asked, as before) */
 static int behind(void);
 double fi_moment(double shown) {
-    static int raw = -1; if (raw < 0) raw = getenv("PWR_FI_RAW_TIMES") != NULL;
     pthread_mutex_lock(&L);
     const int ok = cur_i >= 0 && frames[cur_i].ok;
     const double own = ok ? frames[cur_i].done : -1, anchor = ok ? frames[cur_i].anchor : -1;
@@ -1729,11 +1742,11 @@ double fi_moment(double shown) {
     if (at < last_at && last_at - at < .05) at = last_at;
     last_at = at;
     path_at = at;
-    const double done = raw || anchor > at ? own : anchor;
-    const double t = (at - done) / period;
+    const double t = moment_at(at, own, anchor);
+    last_asked = (FiAsked){ at, own };
     {   /* PWR_FI_TRACE=1: each moment asked, the frame's age and the period (the first 400) */
         static int n;
-        if (fi_trace(&n, 400)) { fprintf(stderr, "fi: moment %.3f (frame %.1f ms old, period %.1f ms, frame %u, at %.5f, asked %.2f ms after it was due)\n", t, (at - done) * 1e3, period * 1e3, seq, at, (now - shown) * 1e3); }
+        if (fi_trace(&n, 400)) { fprintf(stderr, "fi: moment %.3f (frame %.1f ms old, period %.1f ms, frame %u, at %.5f, asked %.2f ms after it was due)\n", t, t * period * 1e3, period * 1e3, seq, at, (now - shown) * 1e3); }
     }
     if (behind()) return -1;   /* (none: the game's own frame) */
     return t < 0 ? 0 : t > 1 ? 1 : t;
@@ -1773,6 +1786,7 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     else fprintf(stderr, "[perf] frame interpolation: no pictures (%u asked)\n", requests);
     if (st_vcopies) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers copied for the runs again, %.0f KB a frame%s\n", st_vcopies,
                             st_frames ? st_vcopy / 1024.0 / st_frames : 0.0, st_vfull ? " (the area filled in some)" : "");
+    if (st_moved) fprintf(stderr, "[perf] frame interpolation: %u pictures drawn from a newer frame of the game's than they were asked for\n", st_moved);
     if (st_vstill) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers not copied, the game leaves them as they are; %u found no room\n", st_vstill, st_vfull);
     if (st_jruns) fprintf(stderr, "[perf] frame interpolation: %u jumps to other command buffers run again from their copies, %u of them changed by the game by then (0 without PWR_FI_JUMPDIFF=1)\n",
                           st_jruns, st_jdiff);
@@ -1792,6 +1806,6 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     if (g_fi_far_count) { fprintf(stderr, "[perf] frame interpolation: %u draws paired far out of line with their alike, drawn as in N\n", g_fi_far_count); g_fi_far_count = 0; }
     if (g_fi_part_count) { fprintf(stderr, "[perf] frame interpolation: %u draws matched with another part of their mesh in the frame before\n", g_fi_part_count); g_fi_part_count = 0; }
     st_jruns = st_jdiff = 0;
-    st_pictures = st_draws = st_blended = st_jumps = st_batches = st_frames = st_repeats = st_shifted = 0; st_vcopy = st_vcopies = st_vfull = st_vstill = 0; st_ms = st_t = 0;
+    st_pictures = st_draws = st_blended = st_jumps = st_batches = st_frames = st_repeats = st_shifted = 0; st_vcopy = st_vcopies = st_vfull = st_vstill = st_moved = 0; st_ms = st_t = 0;
     pthread_mutex_unlock(&L);
 }
