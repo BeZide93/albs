@@ -1136,8 +1136,14 @@ static void tex_replace(Tex *t) {
     BatchSet *bset = &sets[cur_set];
     if (bset->nsbuf == MAX_SBUF) return;   /* this batch has taken enough of them: the next batch */
     /* the face-button icon sheets get the device's icons drawn into their pixels: uploaded here; and a tunic its color (and
-       its own again at once: a prepared upload would come some frames later, the game's texture showing meanwhile) */
-    int r = albw_texture_take(t->rep_key, !t->glyph_sheet && !t->tunic_was, &staged, &px, &rw, &rh);
+       its own again at once: a prepared upload would come some frames later, the game's texture showing meanwhile). The
+       font's sheet is prepared like any other, ahead of the first text (albw_textures_font), and its cells go into that.
+       Made here whole, ALBW 4K's (4096 x 8192, 128 MB) stopped the title for 0.1 to 0.4 s (2026-12-31;
+       PWR_VK_FONT_WHOLE=1: as before) */
+    static int whole = -1; if (whole < 0) whole = getenv("PWR_VK_FONT_WHOLE") != NULL;
+    const int into = t->glyph_sheet && !whole && !albw_glyph_reads(t->glyph_sheet) && !t->tunic_was;
+    const double t0 = now_ms();
+    int r = albw_texture_take(t->rep_key, (!t->glyph_sheet || into) && !t->tunic_was, &staged, &px, &rw, &rh);
     if (r < 0) { t->rep_key = 0; return; }
     if (r == 0 || !rw || !rh) { stage_drop(staged); return; }
     int extra = 0; while (extra < 6 && (t->w << (extra + 1)) <= rw && (t->h << (extra + 1)) <= rh) extra++;
@@ -1146,6 +1152,15 @@ static void tex_replace(Tex *t) {
     if (staged) {
         Staged *st = staged; prepared = 1;
         if (levels > st->levels) levels = st->levels;
+        if (t->glyph_sheet) {   /* the characters the pack's font lacks and the device's face-button icons, into the pixels to be sent */
+            void *to;
+            if (!vkMapMemory(dev, st->bmem, 0, VK_WHOLE_SIZE, 0, &to)) {
+                const int filled = albw_texture_filled(t->rep_key);   /* (a worker has drawn the characters already) */
+                if (!filled) albw_glyph_fill(t->glyph_sheet, g_mem + t->addr, t->w, t->h, px, to, rw, rh);
+                albw_glyph_patch_font(filled ? px : to, to, rw, rh);
+                vkUnmapMemory(dev, st->bmem);
+            }
+        }
         VkImageViewCreateInfo vi = { .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO, .image = st->img, .viewType = VK_IMAGE_VIEW_TYPE_2D,
             .format = VK_FORMAT_R8G8B8A8_UNORM, .subresourceRange = { VK_IMAGE_ASPECT_COLOR_BIT, 0, levels, 0, 1 } };
         VkImageView view;
@@ -1193,6 +1208,9 @@ static void tex_replace(Tex *t) {
     t->rep_extra = extra;
     t->rep_w = rw; t->rep_h = rh; t->rep_levels = levels;   /* (glyph_cells_in_place) */
     g_vk_tex_uploads++;
+    if (t->glyph_sheet && rw >= 2048) {
+        static int told; if (told++ < 6) fprintf(stderr, "pica_vk: a pack's button and letter sheet, %ux%u: %.1f ms%s\n", rw, rh, now_ms() - t0, prepared ? " (prepared ahead)" : "");
+    }
     static int trace = -1; if (trace < 0) trace = getenv("PWR_TEXPACK_TRACE") != NULL;
     if (trace) fprintf(stderr, "texpack: %08x %ux%u fmt %d levels %d -> %ux%u (%u levels%s) key %016llX\n", t->addr, t->w, t->h, t->fmt, t->levels, rw, rh, levels,
                        prepared ? ", prepared" : "", (unsigned long long)t->rep_key);

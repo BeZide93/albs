@@ -42,6 +42,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+extern "C" void albw_textures_font(uint64_t key, const uint8_t* level0, uint32_t w, uint32_t h);   // textures.cpp
 extern "C" int* input_key_binds(void);   // input.c: each control's key (SDL keycode), -1 for none
 extern "C" int albw_shoulder_mark(int which, char* text, unsigned* symbol);   // glyphs.cpp: what L and R show
 #include "albw/button_glyphs.h"
@@ -53,6 +54,7 @@ namespace G = ALBW::ButtonGlyphs;
 struct Font {
     uint32_t a = 0, sheets = 0, sheet_size = 0, nsheets = 0, cols = 0, rows = 0, sw = 0, sh = 0, cmap = 0;
     int fmt = 0, cw = 0, ch = 0;
+    uint64_t hash = 0;   // of its first sheet
 };
 struct Rect {   // a glyph's cell in its sheet (pixels, the sheet's rows as the game keeps them)
     int x = 0, y = 0, w = 0, h = 0;
@@ -190,6 +192,7 @@ bool ReadFont(uint32_t a, Font& out) {
     if (dbg > 0) std::fprintf(stderr, "fontglyphs:   its buttons in the first sheet, hash %016llx%s\n", static_cast<unsigned long long>(h),
                               known ? " (drawn into)" : " (not one drawn into)");
     if (!known) return false;
+    f.hash = h;
     out = f;
     return true;
 }
@@ -547,7 +550,9 @@ extern "C" void albw_font_sheet_fill(const uint8_t* level0, uint32_t gw, uint32_
 
 // glyphs.cpp (albw_glyph_patch): the cells drawn into a whole upload of the sheet (RGBA, rows bottom first, the game's
 // size or a whole multiple: a pack's), the game's (or the pack's) cells saved first
-extern "C" void albw_font_sheet_patch(uint8_t* rgba, uint32_t w, uint32_t h) {
+// (from: the same pixels where they are quick to read; rgba may be the GPU's memory, where the cells' 2 MB took 40 ms)
+extern "C" void albw_font_sheet_patch(const uint8_t* from, uint8_t* rgba, uint32_t w, uint32_t h) {
+    uint8_t* const src = const_cast<uint8_t*>(from);   // (read only)
     std::lock_guard<std::mutex> g(lock);
     const Plan p = plan;
     if (!p.ok || !p.sw || w % p.sw || h % p.sh || w / p.sw != h / p.sh) return;
@@ -555,10 +560,10 @@ extern "C" void albw_font_sheet_patch(uint8_t* rgba, uint32_t w, uint32_t h) {
     Saved& s = saved[{w, h}];
     for (int i = 0; i < kCells; i++) {
         s.cell[i] = p.cell[i];
-        s.px[i] = p.cell[i].ok ? ReadBlock(rgba, w, h, p.cell[i], k).px : std::vector<uint8_t>{};
+        s.px[i] = p.cell[i].ok ? ReadBlock(src, w, h, p.cell[i], k).px : std::vector<uint8_t>{};
         for (int c = 0; c < 2; c++) {
             s.key[i][c] = p.key[i][c];
-            s.px[kCells + 2 * i + c] = p.key[i][c].ok ? ReadBlock(rgba, w, h, p.key[i][c], k).px : std::vector<uint8_t>{};
+            s.px[kCells + 2 * i + c] = p.key[i][c].ok ? ReadBlock(src, w, h, p.key[i][c], k).px : std::vector<uint8_t>{};
         }
     }
     Block cells[kCells];
@@ -618,6 +623,8 @@ extern "C" void albw_font_glyphs_frame(void) {
     std::lock_guard<std::mutex> g(lock);
     Plan p;
     if (have_font && std::memcmp(g_mem + font.a, "CFN", 3) && std::memcmp(g_mem + font.a, "FFNT", 4)) { have_font = false; glyph_of.clear(); }   // (gone)
+    static uint64_t told_font;   // a texture pack's workers make its sheet whole before a text is drawn (textures.cpp)
+    if (have_font && font.hash != told_font) { told_font = font.hash; albw_textures_font(font.hash, g_mem + font.sheets, font.sw, font.sh); }
     if (have_font) {
         p.ok = true;
         p.sw = font.sw; p.sh = font.sh;

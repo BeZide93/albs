@@ -322,7 +322,7 @@ constexpr int BadgeBase = 0x100;   // (albw_glyph_sheet's numbers for them: past
 // The game's font sheet (font_glyphs.cpp): its spare cells drawn with the PlayStation symbols and the keys
 constexpr int FontSheet = 0x80;
 extern "C" int albw_font_sheet(const uint8_t* level0, uint32_t w, uint32_t h, int fmt);
-extern "C" void albw_font_sheet_patch(uint8_t* rgba, uint32_t w, uint32_t h);
+extern "C" void albw_font_sheet_patch(const uint8_t* from, uint8_t* rgba, uint32_t w, uint32_t h);
 extern "C" void albw_font_sheet_fill(const uint8_t* level0, uint32_t gw, uint32_t gh, const uint8_t* pack, uint8_t* out, uint32_t w, uint32_t h);
 extern "C" unsigned albw_font_version(void);
 extern "C" int albw_font_sheet_cells(uint32_t w, uint32_t h, void (*emit)(void* ctx, int x, int y, int cw, int ch, const uint8_t* rgba), void* ctx);
@@ -687,7 +687,7 @@ extern "C" void albw_glyph_fill(int sheet, const uint8_t* level0, uint32_t gw, u
 }
 // the face cells of an upload of sheet (1-3), RGBA rows bottom first, the game's size or a whole multiple (a pack)
 extern "C" void albw_glyph_patch(int sheet, uint8_t* rgba, uint32_t w, uint32_t h) {
-    if (sheet == FontSheet) { albw_font_sheet_patch(rgba, w, h); return; }
+    if (sheet == FontSheet) { albw_font_sheet_patch(rgba, rgba, w, h); return; }
     if (sheet >= BadgeBase && sheet < BadgeBase + static_cast<int>(sizeof kBadges / sizeof kBadges[0])) {
         PatchBadge(kBadges[sheet - BadgeBase], rgba, w, h);
         return;
@@ -709,6 +709,8 @@ extern "C" void albw_glyph_patch(int sheet, uint8_t* rgba, uint32_t w, uint32_t 
     G::WriteShoulders(s, image, shoulders);
     G::WriteDpad(s, image, icons, dpad);
 }
+// ...the font sheet's into out, its cells read from the same pixels elsewhere (pica_vk.c: out is the upload's memory)
+extern "C" void albw_glyph_patch_font(const uint8_t* from, uint8_t* out, uint32_t w, uint32_t h) { albw_font_sheet_patch(from, out, w, h); }
 // whether drawing a sheet's icons reads its pixels again and again (pica_vk.c then has it done in ordinary memory; the
 // font's 128 MB are only written, its cells alone)
 extern "C" int albw_glyph_reads(int sheet) { return sheet != FontSheet; }
