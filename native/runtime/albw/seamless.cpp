@@ -25,11 +25,15 @@
 // save state from the middle of it goes on.
 #include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
+#include <utility>
+#include <vector>
 extern "C" {
 #include "../cpu.h"
 #include "../kernel.h"
@@ -54,6 +58,7 @@ constexpr GameAddr kStageEvents{0x004EF2E4u};    // StageMgr::onEventCalc, once 
 constexpr GameAddr kFreeOld{0x004EF004u};        // StageMgr::freeOldStage
 constexpr GameAddr kActorRuns{0x004ECEB0u};      // ActorBase::preCalc: whether an actor is updated in this frame
 constexpr GameAddr kLimitBox{0x0037DC1Cu};       // CameraLimitBox::limitCamera (the box, the push so far, the camera, Link)
+constexpr uint32_t kBoxRoom = 0x0C, kRoomCenter = 0x3C4;   // CameraLimitBox::mRoom, MapRoom::mCenter
 constexpr GameAddr kLimitSmooth{0x00581DACu};    // MapMgr::isCameraLimitSmooth
 constexpr GameAddr kSafePoint{0x00341A34u};      // PlayerMover::updateSafePoint (the mover, a place, 1, 1)
 constexpr GameAddr kPlayerLights{0x0016B8DCu};   // LightMgr::applyPlayerLights
@@ -72,6 +77,9 @@ constexpr uint32_t kLinks = 0x5E, kActorFlags = 0x2C4, kProfile = 0x2D0, kParity
 constexpr uint32_t kName = 0x10, kLeaves = 0x24;                                                                        // its kind's name; ActorBase::onRoomLeave in its table
 constexpr uint32_t kCullingThread = 0x2C1B;                                                                             // WorldRenderer: whether the next picture's models may be picked beside the game
 constexpr uint32_t kLoads = 0x424;                                                                                      // AreaLoad: the area
+constexpr GameAddr kActorsCalc{0x004C5100u};     // ActorMgr::calc: makes the actors asked for, then updates all
+constexpr GameAddr kCancelAsked{0x004C5070u};    // ActorMgr::cancelRequests
+constexpr uint32_t kAsked = 0x28, kAskedMost = 0x2C, kAskedFirst = 0x30, kAskedCount = 0x34, kAskedSize = 0x2C4;        // ActorMgr: the actors asked for, a ring
 constexpr int kZeldaScroll = 95;
 
 // the mark: 0x53 'S', 0x4D 'M', then the frames since the new area became the current one (0xFFFF: that is being done;
@@ -212,6 +220,22 @@ void Leave(uint32_t s, const char* why) {
     if (dbg) std::fprintf(stderr, "albw: seamless: area %d goes (%s)\n", static_cast<int32_t>(rd32(s + kBefore + 4)), why);
 }
 
+// the actors still to be made in the area Link came into (ActorsCalc below)
+constexpr uint32_t kWaitMark = 0x54494157u;   // "WAIT"
+int spread = 6;
+struct Waiting { uint32_t head = 0, list = 0, most = 0, count = 0, plants = 0; };   // (count: left; of those the first are plants)
+Waiting Waits(uint32_t m) {
+    Waiting w;
+    if (!Mapped(m)) return w;
+    w.list = rd32(m + kAsked); w.most = rd32(m + kAskedMost);
+    if (!Mapped(w.list) || w.most < 64 || w.most > 4096) return {};
+    w.head = w.list + (w.most - 1) * kAskedSize + 0x100;   // (among its links: written whole before the game reads them)
+    if (rd32(w.head) == kWaitMark) { w.count = std::min(rd32(w.head + 4), w.most / 2); w.plants = std::min(rd32(w.head + 8), w.count); }
+    return w;
+}
+void SetWaits(const Waiting& w) { wr32(w.head, w.count ? kWaitMark : 0u); wr32(w.head + 4, w.count); wr32(w.head + 8, w.plants); }
+uint32_t WaitsAt(const Waiting& w, uint32_t i) { return w.list + (w.most - 1 - w.count + i) * kAskedSize; }   // (the last is always the last asked for)
+
 // ... and the next area asked for: 2, without the state that would have him walk to it by himself
 void Request(CPU* c) {
     if (inside) return;
@@ -222,7 +246,7 @@ void Request(CPU* c) {
         Return(c, 0);
         return;
     }
-    if (rd8(s + kFreesOther)) { Return(c, 0); return; }
+    if (rd8(s + kFreesOther) || Waits(rd32(kActorMgr)).count) { Return(c, 0); return; }   // (... and so while its actors are being made)
     const uint32_t p = Player();
     if (!On() || !p || F(rd32(p + kWall) + 4) != 1.f || Brings(p) || Edge(*c, c->r[0], s) < 0) return;
     const uint32_t got = Own(c);
@@ -237,9 +261,109 @@ void ChangeState(CPU* c) {
     Return(c, c->r[0]);   // (only looked at for being one)
 }
 
+// PWR_ALBW_SEAMLESS_TIMES=1 (a test, 2026-12-30): what the frames of a change spend their time on. Each of these functions notes
+// when it is entered; the time to the next one's is counted as its own. Told frame by frame, 12 frames after the change
+struct Step { GameAddr at; const char* name; };
+constexpr Step kSteps[] = {
+    {{0x004EF2E4u}, "frame"}, {{0x004EF06Cu}, "preload"}, {{0x004EF7ECu}, "switchToPreloaded"}, {{0x006017F0u}, "nngxWaitCmdlistDone"},
+    {{0x002738C0u}, "SceneEnvMgr::exitStage"}, {{0x004AD918u}, "MapMgr::exitStage"}, {{0x0026110Cu}, "unloadModels"}, {{0x004C5070u}, "cancelRequests"},
+    {{0x0027170Cu}, "SceneEnvMgr::prepareStage"}, {{0x002714A4u}, "loadAreaEnvs"}, {{0x00270E38u}, "loadLightSets"}, {{0x003280C4u}, "selectStage"},
+    {{0x004ABA98u}, "MapMgr::load"}, {{0x0016B6F4u}, "startStageTransition"}, {{0x001DD34Cu}, "Player onStageSwitch"}, {{0x004ED4B0u}, "Camera onStageSwitch"},
+    {{0x002976F8u}, "Sound onStageSwitch"}, {{0x001E1D44u}, "switchStageHeap"}, {{0x0019B064u}, "loadModels"}, {{0x004C4884u}, "createActor"},
+    {{0x003FC460u}, "H3dModel::bind"}, {{0x004D1E9Cu}, "MapField"}, {{0x004C5100u}, "ActorMgr::calc"}, {{0x001312BCu}, "WorldRenderer::calc"},
+    {{0x001321B8u}, "drawWorld"}, {{0x00322BF0u}, "finishDrawing"}, {{0x00601390u}, "nngxRunCmdlist"}, {{0x00601658u}, "nngxSwapBuffers"}, {{0x004EF004u}, "freeOldStage"}};
+constexpr size_t kStepCount = sizeof kSteps / sizeof *kSteps;
+struct Entered { double at; uint32_t step, what; };   // (what: an actor's profile)
+std::vector<Entered> entered;
+bool times;
+double Now() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+constexpr size_t kMakes = 19;   // createActor
+template <size_t I> void Enter(CPU* c) { if (entered.size() < 200000) entered.push_back({Now(), static_cast<uint32_t>(I), I == kMakes ? rd32(c->r[1] + 0u /* its profile */) : 0u}); }
+static_assert(kSteps[kMakes].at.usa == 0x004C4884u);
+template <size_t... I> void AddSteps(std::index_sequence<I...>) { ((rt_has_code(kSteps[I].at) ? rt_add_call_hook(kSteps[I].at, Enter<I>) : 0), ...); }
+void TellTimes() {
+    double sum[kStepCount] = {}, from = 0.;
+    unsigned count[kStepCount] = {};
+    int frame = 0;
+    std::vector<std::pair<double, uint32_t>> made;
+    for (size_t i = 0; i + 1 < entered.size(); i++) {
+        const uint32_t s = entered[i].step;
+        if (s == kMakes) made.push_back({entered[i + 1].at - entered[i].at, entered[i].what});
+        if (s == 0) from = entered[i].at;
+        sum[s] += entered[i + 1].at - entered[i].at; count[s]++;
+        if (entered[i + 1].step != 0) continue;
+        std::string line;
+        for (size_t k = 0; k < kStepCount; k++) if (sum[k] >= .3) {
+            char t[96]; std::snprintf(t, sizeof t, ", %s %.1f (%u)", kSteps[k].name, sum[k], count[k]); line += t;
+        }
+        if (from > 0.) std::fprintf(stderr, "albw: seamless: times: frame %d: %.1f ms%s\n", frame, entered[i + 1].at - from, line.c_str());
+        std::sort(made.rbegin(), made.rend());
+        if (!made.empty() && made[0].first >= .5) {
+            line.clear();
+            for (size_t k = 0; k < made.size() && k < 8; k++) {
+                const uint32_t name = Mapped(made[k].second) ? rd32(made[k].second + kName) : 0;
+                char t[96]; std::snprintf(t, sizeof t, " %s %.1f", Mapped(name) ? reinterpret_cast<const char*>(g_mem + name) : "?", made[k].first); line += t;
+            }
+            std::fprintf(stderr, "albw: seamless: times: ... its %zu actors, the longest:%s\n", made.size(), line.c_str());
+        }
+        made.clear();
+        std::fill(sum, sum + kStepCount, 0.); std::fill(count, count + kStepCount, 0u); frame++;
+    }
+}
+
+// The new area's actors a few a frame. In its own scroll the game makes the plants first and then 8 actors a frame, as long as the
+// RoomChangeEvent goes on (ActorMgr::calc); without that event it made all 30 to 80 in the one frame after the change, which
+// took 40 to 70 ms: the view stood still for three or four pictures at each edge (2026-12-30). Here those left wait at the far
+// end of the game's own list of them, with how many there are in its last place, so a save state from the middle of it goes
+// on; the new area's actors stand still until all are there, as in the scroll.
+// PWR_ALBW_SEAMLESS_SPREAD=<how many a frame> (a test; 0: all at once, as before)
+void ActorsCalc(CPU* c) {
+    if (inside || spread <= 0) return;
+    const uint32_t m = c->r[0], s = Stage();
+    Waiting w = Waits(m);
+    if (!w.head) return;
+    uint32_t n = rd32(m + kAskedCount);
+    if (s && Mark(s) == 1 && since_change == 0 && !w.count && rd32(m + kAskedFirst) == 0 && n > static_cast<uint32_t>(spread) && 2 * n + 8 < w.most) {
+        std::vector<uint8_t> all;
+        for (int plants = 1; plants >= 0; plants--) {
+            for (uint32_t i = 0; i < n; i++) {
+                const uint32_t p = w.list + i * kAskedSize;
+                if ((static_cast<int16_t>(rd16(p + 0x56)) >= 0 && rd32(p + 0x48) == 9 ? 1 : 0) == plants)   // (ActorParam::isMass)
+                    all.insert(all.end(), g_mem + p, g_mem + p + kAskedSize);
+            }
+            if (plants) w.plants = static_cast<uint32_t>(all.size() / kAskedSize);
+        }
+        w.count = n;
+        std::memcpy(g_mem + WaitsAt(w, 0), all.data(), all.size());
+        SetWaits(w);
+        wr32(m + kAskedCount, n = 0);
+        if (dbg) std::fprintf(stderr, "albw: seamless: %u actors to make, %u of them plants, %d a frame\n", w.count, w.plants, spread);
+    }
+    if (!w.count) return;
+    if (rd32(m + kAskedFirst) != 0) return;   // (the game takes them from a list that goes on: a scroll of its own)
+    for (int k = 0; k < spread && w.count && n + w.count + 1 < w.most; k++) {
+        std::memcpy(g_mem + w.list + n * kAskedSize, g_mem + WaitsAt(w, 0), kAskedSize);
+        wr32(m + kAskedCount, ++n);
+        w.count--;
+        if (w.plants) w.plants--;
+    }
+    SetWaits(w);
+    if (dbg && !w.count) std::fprintf(stderr, "albw: seamless: all made, %d frames after the change\n", since_change);
+}
+// another place: those left are not made any more
+void CancelAsked(CPU* c) {
+    if (Waiting w = Waits(c->r[0]); w.count) { w.count = w.plants = 0; SetWaits(w); }
+}
+
 // 3. once a frame, among the event's receivers
 void StageEvents(CPU* c) {
     if (inside) return;
+    if (times) {   // (kept: this frame's and the six before; told once the change is 12 frames old)
+        if (since_change == 12) TellTimes();
+        size_t frames = 0, i = entered.size();
+        while (i && frames < 8) if (entered[--i].step == 0) frames++;
+        if (since_change > 12 && i) entered.erase(entered.begin(), entered.begin() + static_cast<std::ptrdiff_t>(i));
+    }
     taken = false;
     in_room = CoopNet::Active() && CoopNet::GetStatus().phase == CoopNet::InRoom;
     if (since_change < 1 << 20) since_change++;
@@ -324,9 +448,10 @@ void ExitStage(CPU* c) {
 void ActorRuns(CPU* c) {
     const uint32_t s = rd32(kStageMgr);
     if (s < 0x00100000u) return;
-    if (!Lingers(s)) return;
+    const bool made = !Waits(rd32(kActorMgr)).count;
+    if (made && !Lingers(s)) return;
     const uint32_t a = c->r[0], p = Player();
-    if (rd8(a + kParity) != (rd16(s + kHeapIndex) & 0xFF) && !(rd32(a + kActorFlags) & 1) && p && a != rd32(rd32(p + kStateMgr) + kPlayer)) Return(c, 0);
+    if ((!made || rd8(a + kParity) != (rd16(s + kHeapIndex) & 0xFF)) && !(rd32(a + kActorFlags) & 1) && p && a != rd32(rd32(p + kStateMgr) + kPlayer)) Return(c, 0);
 }
 
 // the camera's limits: none on a side where the map goes on
@@ -334,9 +459,20 @@ void LimitBox(CPU* c) {
     if (inside || !On()) return;
     const uint32_t s = Stage(), p = Player();
     if (!s || !p) return;
-    const int course = static_cast<int8_t>(rd8(s + kCourse)), scene = static_cast<int32_t>(rd32(s + kScene));
-    float a[4];
+    const int course = static_cast<int8_t>(rd8(s + kCourse));
+    int scene = static_cast<int32_t>(rd32(s + kScene));
+    float a[4], b[4];
     if ((course != 0 && course != 1) || !albw_area_square(course, scene, a)) return;
+    // Right after a change the box may still be the area's before (its room says where it is): then what lies beside that one
+    // counts. South from FieldLight28 into FieldLight35 its box pushed the view back north, and as south of FieldLight35 the
+    // world ends that push was let be: the view jumped 4 up and took a second to come back (2026-12-30)
+    const uint32_t room = rd32(c->r[0] + kBoxRoom);
+    const int before = static_cast<int32_t>(rd32(s + kBefore + 4));
+    if (Mapped(room) && static_cast<int8_t>(rd8(s + kBefore)) == course && before != scene && albw_area_square(course, before, b)) {
+        const float cx = F(room + kRoomCenter), cz = F(room + kRoomCenter + 8);
+        const auto in = [&](const float* q) { return std::fabs(cx - q[0]) < q[2] && std::fabs(cz - q[1]) < q[3]; };
+        if (in(b) && !in(a)) { scene = before; std::copy(b, b + 4, a); }
+    }
     const uint32_t push = c->r[1], place = rd32(p + kPlace);
     const float x0 = F(push), z0 = F(push + 8);
     Own(c);
@@ -350,9 +486,22 @@ void LimitSmooth(CPU* c) {
 }
 }  // namespace
 
+// neighbours.cpp: the area left, while its land, plants and people are still there
+extern "C" bool albw_seamless_before(int* course, int* scene) {
+    const uint32_t s = kStageMgr ? Stage() : 0;
+    if (!s || !Lingers(s)) return false;
+    *course = static_cast<int8_t>(rd8(s + kBefore));
+    *scene = static_cast<int32_t>(rd32(s + kBefore + 4));
+    return true;
+}
+/// Whether the plants of the area Link is in are still to be made (neighbours.cpp keeps its own there until then).
+extern "C" bool albw_seamless_plants_wait() { return spread > 0 && Waits(rd32(kActorMgr)).plants != 0; }
+
 extern "C" void albw_seamless_install(void) {
     const char* e = std::getenv("PWR_ALBW_SEAMLESS_LOG");
     dbg = e ? std::atoi(e) : 0;
+    times = (e = std::getenv("PWR_ALBW_SEAMLESS_TIMES")) && *e == '1';
+    if (times) AddSteps(std::make_index_sequence<kStepCount>{});
     if (kSwitchHeap && rt_has_code(kSwitchHeap)) rt_add_call_hook(kSwitchHeap, [](CPU*) { fi_hold(); });   // (in the game's own scroll too)
     for (const GameAddr& at : {kTouch, kDestination, kRequest, kChangeState, kStageEvents, kFreeOld, kActorRuns, kLimitBox, kLimitSmooth, kSafePoint, kPlayerLights, kReadAhead, kChange, kExitStage, kCanLeave, kModelKind})
         if (!at || !rt_has_code(at)) {
@@ -368,6 +517,11 @@ extern "C" void albw_seamless_install(void) {
     rt_add_call_hook(kCanLeave, CanLeave);
     rt_add_call_hook(kExitStage, ExitStage);
     rt_add_call_hook(kActorRuns, ActorRuns);
+    if (rt_has_code(kActorsCalc) && rt_has_code(kCancelAsked)) {
+        if (const char* n = std::getenv("PWR_ALBW_SEAMLESS_SPREAD")) spread = std::atoi(n);
+        rt_add_call_hook(kActorsCalc, ActorsCalc);
+        rt_add_call_hook(kCancelAsked, CancelAsked);
+    } else spread = 0;
     rt_add_call_hook(kLimitBox, LimitBox);
     rt_add_call_hook(kLimitSmooth, LimitSmooth);
 }
