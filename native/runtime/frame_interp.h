@@ -14,6 +14,7 @@
 typedef struct { uint32_t w[8]; uint32_t off, size; } FiCmd;
 
 void fi_set_enabled(int enabled);
+void fi_particles_install(void);   /* main.c, before the game runs */
 int  fi_enabled(void);
 extern int g_fi_replaying;
 extern volatile unsigned g_fi_pictures;
