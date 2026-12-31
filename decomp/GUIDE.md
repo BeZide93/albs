@@ -103,6 +103,8 @@ write a function (in `../tools/albw/`, run on the compiled sources, are the tool
   `WorldCapture::draw` set where its part of the picture starts and not how large it is, and Items and Gear were drawn twice.
 - Arguments missing at a call through a table or a pointer, or a 0 in place of the fifth and later ones; and functions that hand on
   arguments they don't look at, declared without them (`decomp_passes.py`).
+  `decomp_dropped.py` lists the calls through pointers where the game passes more than the source does; most are registers
+  left over: look at what the called functions read. `Curve::interpolateToF32` left out its value.
 - A result that the declaration lacks, of a function that is only called through a pointer: factories, delegates
   (`decomp_returns.py`). A caller that goes on using a register the callee leaves alone (`decomp_callers.py`; the port keeps
   such functions right by itself, or recompiles them).
