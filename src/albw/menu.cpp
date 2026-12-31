@@ -799,22 +799,40 @@ void Overlay::PageStates(Edit& s, const ControlsSnapshot& c) {
         Act(Kind::QuickSave);
         SetVisible(false);
     }
-    Rows::Note("Keeps the game exactly as it is at this moment, in place of the one before. Your saves in the game are apart from it.");
+    Rows::Note("Keeps the game exactly as it is at this moment, your three save files too, in place of the state before. It doesn't replace saving in the game.");
     Rows::BeginDisabled(s.e.state_when.empty());
     if (Rows::Action("Load state", s.e.state_when.empty() ? "None yet" : s.e.state_when)) {
         Act(Kind::QuickLoad);
         SetVisible(false);
     }
-    Rows::Note("Goes back to the moment you last saved a state.");
+    Rows::Note("Goes back to the moment you last saved a state. Your save files go back to that moment too.");
+    Rows::EndDisabled();
+    Rows::BeginDisabled(s.e.undo_when.empty());
+    if (Rows::Action("Undo the last load", s.e.undo_when.empty() ? "None yet" : s.e.undo_when)) {
+        Act(Kind::UndoLoad);
+        SetVisible(false);
+    }
+    Rows::Note("Goes back to the moment before a state was last loaded, with the save files you had then.");
     Rows::EndDisabled();
     Rows::Heading("Buttons");
     for (int i = 0; i < 2; i++) {
         const int row = ControlsSnapshot::ComboRow + i;
         const bool waits = c.capturing == row;
+        bool on = c.combo_on[static_cast<std::size_t>(i)];
+        if (Rows::Switch(i ? "Load state with buttons" : "Save state with buttons", &on)) {
+            {
+                std::scoped_lock lock{mutex};   // (shown at once; the host keeps it and refreshes)
+                controls.combo_on[static_cast<std::size_t>(i)] = on;
+            }
+            Act(Kind::ComboOn, i << 1 | (on ? 1 : 0));
+        }
+        Rows::Note(i ? "Off, no buttons load a state in play, so it can't happen by accident. Load state above still does." : "Off, no buttons save a state in play. Save state above still does.");
+        Rows::BeginDisabled(!on);
         if (Rows::Binding(i ? "Load state in play" : "Save state in play", waits ? ComboPrompt(c.combo_until) : c.combos[i].empty() ? "None" : c.combos[i], waits))
             Act(waits ? Kind::CancelBind : Kind::Bind, waits ? 0 : row);
         Rows::Note(waits ? "Hold two controller buttons or more until the count ends. Esc cancels."
                          : "Held together in play, they do it at once. Choose this row, then hold the new buttons for five seconds.");
+        Rows::EndDisabled();
     }
     Rows::EndDisabled();
 }

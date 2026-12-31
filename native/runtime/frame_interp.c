@@ -725,6 +725,7 @@ static int vtx_copy(FiFrame *f, int slot, FiDraw *d, int indexed) {
     st_vcopy += used; st_vcopies++;
     return 1;
 }
+static unsigned st_stood, st_stood_pics, stood_seen = ~0u;
 static uint32_t vsaved[14]; static int vredirected;   /* a run again's draw: its buffer registers as the list set them */
 const uint32_t *fi_draw_buffers(void) { return vredirected ? vsaved : NULL; }   /* (0x200, 0x227, 0x203 + 3 l; NULL: the draw's own registers hold them) */
 /* PWR_FI_WHY=<s>[,<pictures>] (a test): from that time on the test clock, every draw of that many pictures (2) with its
@@ -1062,7 +1063,18 @@ void fi_draw_pre(int indexed) {
                in neither: one picture each, a flicker over the scene at 120 FPS (2026-12-09, Lorule Castle's crystals).
                Motion and colors almost never land on such values in two frames running. (PWR_FI_BLEND_STEPS=1: blended) */
             static int steps_blend = -1; if (steps_blend < 0) steps_blend = getenv("PWR_FI_BLEND_STEPS") != NULL;
-            int steps = !steps_blend;
+            /* Never the camera's rows and a mesh's place in the world. A camera without a turn has a row of 1, 0, 0 and its
+               distance, which the rules below took for a texture's place while the distance was under 16, and that is so
+               in the whole view: this game's world is drawn a hundredth the size of Super Mario 3D Land's,
+               where it was found (its #85).
+               The mesh then went sideways as in N, at the game's own rate, whenever the camera's speed changed.
+               (PWR_FI_CAMERA_STEPS=1: as before) */
+            static int cam_steps = -1; if (cam_steps < 0) cam_steps = getenv("PWR_FI_CAMERA_STEPS") != NULL;
+            const FiDraw *dn = &n->draws[i];
+            const int in_world = n->back_ok && ((dn->cam_here && ((r >= ROW_CAM && r < ROW_CAM + 3) || (dn->placed && r >= ROW_PLACE && r < ROW_PLACE + 3))) ||
+                                                (dn->cam_second && r >= ROW_SECOND && r < ROW_SECOND + 3));
+            const int position = in_world && !cam_steps;
+            int steps = !steps_blend && !position;
             for (int c = 0; c < 4 && steps; c++) {
                 const float p = x[c] * 64.f, q = y[c] * 64.f;
                 steps = fabsf(x[c]) < 16.f && fabsf(y[c]) < 16.f && p == rintf(p) && q == rintf(q);
@@ -1071,7 +1083,7 @@ void fi_draw_pre(int indexed) {
                blended unless it moved as much the frame before, a scroll. The timer's and the counters' digits are one
                sheet, a tenth of it each: going from 390 to 389, the pictures between drew the last digit rolling from the
                0 to the 9 through the edges of both (2026-12-13). (PWR_FI_BLEND_STEPS=1: blended) */
-            if (!steps && !steps_blend && x[0] == y[0] && x[1] == y[1] && x[2] == y[2] && (x[0] == 1.f || x[1] == 1.f || x[2] == 1.f) && x[0] + x[1] + x[2] == 1.f) {
+            if (!steps && !steps_blend && !position && x[0] == y[0] && x[1] == y[1] && x[2] == y[2] && (x[0] == 1.f || x[1] == 1.f || x[2] == 1.f) && x[0] + x[1] + x[2] == 1.f) {
                 const float moved = y[3] - x[3], before = dp ? dp[r].w : 0.f;
                 steps = fabsf(y[3]) < 16.f && fabsf(moved) > .03f && fabsf(moved - before) > .01f;
             }
@@ -1081,6 +1093,7 @@ void fi_draw_pre(int indexed) {
                 for (int c = 0; c < 4 && part; c++) { const float p = x[c] * 256.f, q = y[c] * 256.f; part = fabsf(x[c]) <= 2.f && fabsf(y[c]) <= 2.f && p == rintf(p) && q == rintf(q); }
                 steps = part;
             }
+            if (steps && in_world) { st_stood++; if (stood_seen != g_fi_pictures) { stood_seen = g_fi_pictures; st_stood_pics++; } }   /* (only with PWR_FI_CAMERA_STEPS=1) */
             if (steps) { jumped++; continue; }
             for (int c = 0; c < 4; c++) o[c] = y[c] + (x[c] - y[c]) * k;
             blended++;
@@ -1094,7 +1107,22 @@ void fi_draw_pre(int indexed) {
     fi_why(n, p, i, blended && jumped ? "part blended, part as in N" : jumped ? "a jump, as in N" : blended ? "blended" : "the same");
     overridden = 1;
 }
+/* PWR_FI_PATH=<index count, hex> (a test): where the first draw with that many is, in each picture, and when that picture was
+   asked for: something that stands still tells how evenly the camera moves. PWR_FI_PATH=1: the big ones' counts instead */
+static double path_at;
+static void fi_path(void) {
+    static long want = -1; static unsigned pic = ~0u; static int listed;
+    if (want < 0) { const char *e = getenv("PWR_FI_PATH"); want = e ? strtol(e, NULL, 16) : 0; }
+    if (!want || pica_overlay_replaying()) return;
+    uint32_t key[6]; draw_key(key);
+    if (want == 1) { static uint32_t known[256]; int k = 0; while (k < listed && known[k] != key[1]) k++; if (key[3] >= 0x300 && k == listed && k < 256) { known[listed++] = key[1]; fprintf(stderr, "fi big: %x vertices %08x texture %08x at %.0f %.0f %.0f\n", key[3], key[1], key[4], pica_vs_cf[25].w, pica_vs_cf[26].w, pica_vs_cf[27].w); } return; }
+    if (key[3] != (uint32_t)want || pic == g_fi_pictures * 2 + !g_fi_replaying) return;
+    pic = g_fi_pictures * 2 + !g_fi_replaying;
+    fprintf(stderr, "fi path: %s %u asked %.5f t %.3f at %.3f %.3f %.3f in the world %.3f %.3f %.3f\n", g_fi_replaying ? "picture" : "frame", g_fi_pictures, path_at, g_fi_replaying ? fi_t : 1.0, pica_vs_cf[3].w, pica_vs_cf[4].w, pica_vs_cf[5].w,
+            pica_vs_cf[25].w, pica_vs_cf[26].w, pica_vs_cf[27].w);
+}
 void fi_draw_post(void) {
+    fi_path();
     if (g_fi_replaying && replay_draw) fi_away(replay_draw - 1);
     if (overridden) { memcpy(pica_vs_cf, saved_cf, sizeof saved_cf); overridden = 0; }
     if (vredirected) {
@@ -1175,6 +1203,7 @@ double fi_moment(void) {
     pthread_mutex_unlock(&L);
     if (own < 0) return -1;
     const double at = now_s();
+    path_at = at;
     const double done = raw || anchor > at ? own : anchor;
     const double t = (at - done) / period;
     {   /* PWR_FI_TRACE=1: each moment asked, the frame's age and the period (the first 400) */
@@ -1211,6 +1240,8 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
                             st_frames ? st_vcopy / 1024.0 / st_frames : 0.0, st_vfull ? " (the area filled in some)" : "");
     if (st_jruns) fprintf(stderr, "[perf] frame interpolation: %u jumps to other command buffers run again from their copies, %u of them changed by the game by then\n",
                           st_jruns, st_jdiff);
+    if (st_stood) fprintf(stderr, "[perf] frame interpolation: %u places in the world taken for steps, in %u pictures\n", st_stood, st_stood_pics);
+    st_stood = st_stood_pics = 0;
     if (aw_pics) {
         fprintf(stderr, "[perf] frame interpolation: %u pictures, %u with a draw away from its place; of %u draws of the world %u over 25, %u over 100, %u over 400\n", aw_pics, aw_bad, aw_draws, aw_n[0], aw_n[1], aw_n[2]);
         aw_pics = aw_bad = aw_draws = aw_n[0] = aw_n[1] = aw_n[2] = 0;

@@ -40,7 +40,7 @@ using Update = LauncherSnapshot::Update;
 
 // what the keys can be on, on every page of it
 enum Item { ItemPlay, ItemFiles, ItemMods, ItemReport, ItemSync, ItemUpdate, ItemDiscord, ItemCoffee, ItemSettings, ItemQuit, ItemBack,
-            ItemGame, ItemCode, ItemAndroid, ItemSaves, ItemSavesNo, ItemSavesFolder, ItemAlbwNative, ItemFolder, ItemInstall, ItemNews, ItemWindow, ItemList };
+            ItemGame, ItemCode, ItemAndroid, ItemSaves, ItemSavesNo, ItemSavesFolder, ItemStray, ItemAlbwNative, ItemFolder, ItemInstall, ItemNews, ItemWindow, ItemList };
 int item = ItemPlay;
 float S = 1.f;   // the scale
 Rows::Keys* keys = nullptr;
@@ -495,6 +495,10 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
             if (hit == ItemSavesFolder) Act(Kind::LauncherSavesFolder);
         }
     }
+    if (!l.stray_saves.empty() && l.saves != Saves::Confirm &&
+        card(Icon::Box, "Newer saves in the old folder", "Last saved " + l.stray_saves + ".", Bad, {{ItemStray, "Import", l.saves != Saves::Searching}},
+             "In version 1.0.0, loading an older save state made the game save in user/native-save/savedata, which it doesn't read. Import them to go on from there. You are asked before anything is replaced.") == ItemStray)
+        Act(Kind::LauncherImportStray), item = ItemSaves;
 #if !defined(__ANDROID__) && !defined(__SWITCH__)
     if (l.albw_native_saves && card(Icon::Box, "Saves from albw-native", "They are on this computer.", Plain, {{ItemAlbwNative, "Import", l.saves != Saves::Searching && l.saves != Saves::Confirm}},   // (#46)
                                     "The other PC port's saves, in place of the ones here. You are asked before anything is replaced.") == ItemAlbwNative)
@@ -680,6 +684,15 @@ void Overlay::DrawHome(const LauncherSnapshot& l) {
         const std::string text = l.sync == LauncherSnapshot::Sync::Conflict ? "Save sync: choose which save to keep" : "Save sync: " + l.sync_text;
         const float sw = std::min(size.x - 80.f * S, Look::Measure(Face::SemiBold, small, text).x + 36.f * S);
         if (Button(d, ItemSync, text, {cx - sw * .5f, y}, {sw, 32.f * S}, Look_::Secondary, Icon::None, small)) return OpenTab(TabGameplay, false);
+    }
+    if (!l.stray_saves.empty()) {   // newer saves than the game reads (LauncherSnapshot::stray_saves): said here, before Play
+        y += (sync ? 40.f : 30.f + 10.f) * S;
+        const std::string text = "Newer saves were found in the old folder (" + l.stray_saves + ")";
+        const float sw = std::min(size.x - 80.f * S, Look::Measure(Face::SemiBold, small, text).x + 36.f * S);
+        if (Button(d, ItemStray, text, {cx - sw * .5f, y}, {sw, 32.f * S}, Look_::Secondary, Icon::None, small)) {
+            screen = Screen::Files, item = ItemStray;
+            return;
+        }
     }
 
     const float bz = 36.f * S, by = 18.f * S;
