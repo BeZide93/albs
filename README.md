@@ -66,8 +66,8 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
 - Widescreen, 16:10 and ultrawide views, the whole view drawn (the game culls for it: no
   pop-in at the sides), the HUD kept at its shape in the corners or hidden; a camera zoom (pulled
   back to show more of the world, 0.7 by default and down to 0.5, or closer); past the edge of
-  the overworld area you're in, the land of the areas around it is drawn (their terrain: no
-  people or enemies), where the 3DS would never show it; a 5:3 mode
+  the overworld area you're in, the areas around it are drawn with their trees, bushes and rocks (no
+  people or enemies), where the 3DS would never show them; a 5:3 mode
   (the shape of the 3DS's top screen) and a 4:3 mode;
   stereoscopic 3D (side by side), V-Sync, an FPS counter. The new game's opening nightmare is shown
   at 16:9 at most: its backdrop doesn't reach further.
