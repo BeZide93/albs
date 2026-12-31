@@ -1021,12 +1021,12 @@ static void fi_err(const FiFrame *n, const FiFrame *p, int i, int indexed) {
     V4 now[96], A[12], B[12], C[12]; memcpy(now, pica_vs_cf, sizeof now);
     er_vertex(idx, ni, C);
     memcpy(pica_vs_cf, d->cf, sizeof now); er_vertex(idx, ni, B);
-    if (d->nparts && n->back_ok) {   /* the effects: each particle against itself */
+    if (d->nall && n->back_ok) {   /* the effects: each particle against itself (nall: with PWR_FI_NO_PARTICLES=1 too) */
         const double t = fi_t; fi_t = 0; V4 r[3];
         if (d->cam_here) { camera_rows(n, &d->cf[ROW_CAM], r); memcpy(&pica_vs_cf[ROW_CAM], r, sizeof r); }
         if (d->cam_second) { camera_rows(n, &d->cf[ROW_SECOND], r); memcpy(&pica_vs_cf[ROW_SECOND], r, sizeof r); }
         fi_t = t;
-        for (int s = 0; s < d->nparts; s++) { const V4 *b = part_before(n, p, i, s); if (b) memcpy(&pica_vs_cf[PART_ROW + PART_STEP * s], b, PART_STEP * sizeof *b); }
+        for (int s = 0; s < d->nall; s++) { const V4 *b = part_before(n, p, i, s); if (b) memcpy(&pica_vs_cf[PART_ROW + PART_STEP * s], b, PART_STEP * sizeof *b); }
         er_vertex(idx, ni, A);
     } else if (m >= 0) {
         const FiDraw *e = &p->draws[m]; uint32_t keep[14]; int moved = 0;
@@ -1666,9 +1666,14 @@ void fi_replay_end(void) {
 
 /* main.c, at each tick: where the picture is between N-1 and N now (by the time between the game's frames, from the
    frame's place on the steady timeline; its own time when that is still ahead): 0..1, -1 none.
-   PWR_FI_RAW_TIMES=1: from the frame's own time (as before, a test) */
+   PWR_FI_RAW_TIMES=1: from the frame's own time (as before, a test)
+   shown: the time the picture stands for on the clock of now_s: the one it is due at, all pictures the same while after it, never when
+   this happens to be asked. The caller's work before that (the input, the cheats, the camera) takes another time each time, up to 1.2 ms
+   at 144 and 3.6 at 240 pictures a second, and the steps between the pictures were as uneven: at 240 over a tenth off in 52 of 100, now
+   in none. The pictures may be any time apart, and that time may change with each: a moment depends on its time alone, never on how many
+   pictures a frame has, and never goes back behind the one before it. (2026-12-30; PWR_FI_ASKED_TIMES=1: from when it is asked, as before) */
 static int behind(void);
-double fi_moment(void) {
+double fi_moment(double shown) {
     static int raw = -1; if (raw < 0) raw = getenv("PWR_FI_RAW_TIMES") != NULL;
     pthread_mutex_lock(&L);
     const int ok = cur_i >= 0 && frames[cur_i].ok;
@@ -1676,13 +1681,17 @@ double fi_moment(void) {
     const unsigned seq = ok ? frames[cur_i].seq : 0;
     pthread_mutex_unlock(&L);
     if (own < 0) return -1;
-    const double at = now_s();
+    static int asked = -1; if (asked < 0) asked = getenv("PWR_FI_ASKED_TIMES") != NULL;
+    static double last_at; const double now = now_s();
+    double at = asked || !(shown > now - .05) || shown > now + .05 ? now : shown;   /* (long past: a stall) */
+    if (at < last_at && last_at - at < .05) at = last_at;
+    last_at = at;
     path_at = at;
     const double done = raw || anchor > at ? own : anchor;
     const double t = (at - done) / period;
     {   /* PWR_FI_TRACE=1: each moment asked, the frame's age and the period (the first 400) */
         static int n;
-        if (fi_trace(&n, 400)) { fprintf(stderr, "fi: moment %.3f (frame %.1f ms old, period %.1f ms, frame %u, at %.4f)\n", t, (at - done) * 1e3, period * 1e3, seq, at); }
+        if (fi_trace(&n, 400)) { fprintf(stderr, "fi: moment %.3f (frame %.1f ms old, period %.1f ms, frame %u, at %.5f, asked %.2f ms after it was due)\n", t, (at - done) * 1e3, period * 1e3, seq, at, (now - shown) * 1e3); }
     }
     if (behind()) return -1;   /* (none: the game's own frame) */
     return t < 0 ? 0 : t > 1 ? 1 : t;
