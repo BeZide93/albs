@@ -41,7 +41,10 @@ int input_face_pad(int nintendo_letters);
    0 for none; video.c sets them off in play */
 enum { COMBO_SAVE, COMBO_LOAD, COMBO_COUNT };
 unsigned input_combo_bit(int sdl_button);        /* an SDL_GameControllerButton or PAD_TRIGGER_*: its bit (0: none) */
-unsigned input_combo(int which);
+unsigned input_combo(int which);                /* 0 while it is off */
+unsigned input_combo_kept(int which);           /* its buttons, on or off */
+int input_combo_on(int which);
+void input_set_combo_on(int which, int on);
 void input_set_combo(int which, unsigned mask);  /* taken from the other one if it had the same */
 void input_combo_text(int which, char *buf, size_t n);   /* "Back + RB", "" for none */
 void input_set_trigger_press(int percent);       /* 10..90 */

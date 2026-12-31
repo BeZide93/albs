@@ -82,6 +82,7 @@ extern unsigned g_gsp_top_swaps, g_gsp_top_frames;
 }
 
 extern "C" long long state_quick_time(void);   // state.c
+extern "C" long long state_undo_time(void);
 extern "C" void apt_swkbd_finish(const char* utf8, int ok);   // services.c: the software keyboard's answer
 namespace {
 
@@ -127,6 +128,8 @@ void RefreshControls() {
     for (int i = 0; i < COMBO_COUNT; ++i) {
         input_combo_text(i, text, sizeof text);
         s.combos[i] = text;
+        s.combo_on[static_cast<std::size_t>(i)] = input_combo_on(i) != 0;
+        if (!input_combo_on(i)) text[0] = 0;
         s.rows.push_back({ComboRow + i, i == COMBO_SAVE ? "Quick save" : "Quick load",
                           std::string(i == COMBO_SAVE ? "Key F5" : "Key F8") + (text[0] ? std::string(", Gamepad ") + text : "")});
     }
@@ -160,8 +163,10 @@ void SaveControls() {
     file.SetNumber("native_controls", "stick_deadzone", input_stick_deadzone());
     file.SetNumber("native_controls", "rumble", albw_rumble_level());
     file.SetBool("native_controls", "rumble_heartbeat", albw_rumble_heartbeat() != 0);
-    file.SetNumber("native_controls", "quick_save_combo", input_combo(COMBO_SAVE));
-    file.SetNumber("native_controls", "quick_load_combo", input_combo(COMBO_LOAD));
+    file.SetNumber("native_controls", "quick_save_combo", input_combo_kept(COMBO_SAVE));
+    file.SetNumber("native_controls", "quick_load_combo", input_combo_kept(COMBO_LOAD));
+    file.SetBool("native_controls", "quick_save_combo_on", input_combo_on(COMBO_SAVE) != 0);
+    file.SetBool("native_controls", "quick_load_combo_on", input_combo_on(COMBO_LOAD) != 0);
     file.SetBool("native_controls", "triggers_bound", true);   // the triggers are bindings (2.0.3); LoadControls
     if (!file.Save()) std::fprintf(stderr, "albw: could not save the controls\n");
 }
@@ -176,8 +181,9 @@ void LoadControls() {
     for (int i = 0; i < COMBO_COUNT; ++i) {   // (none saved: Back + RB and Back + LB)
         const char* key = i == COMBO_SAVE ? "quick_save_combo" : "quick_load_combo";
         if (file.Raw("native_controls", key)) {
-            input_set_combo(i, static_cast<unsigned>(file.Number("native_controls", key, input_combo(i))));
+            input_set_combo(i, static_cast<unsigned>(file.Number("native_controls", key, input_combo_kept(i))));
         }
+        input_set_combo_on(i, file.Bool("native_controls", std::string(key) + "_on", true));
     }
     for (int c = 0; c < Controls; ++c) {
         const std::string key = input_control_key(c);
@@ -368,8 +374,8 @@ const char* RendererName(int renderer) {
 }
 
 /// When the state was saved, as the menu says it; empty without one
-std::string StateWhen() {
-    const auto t = static_cast<std::time_t>(state_quick_time());
+std::string StateWhen(long long when) {
+    const auto t = static_cast<std::time_t>(when);
     if (!t) return {};
     const auto day = [](std::time_t at, char* out, std::size_t n, const char* format) {
         std::tm tm{};
@@ -916,7 +922,8 @@ extern "C" void albw_overlay_frame(void) {
         if ((launcher_mode || O().Visible()) && Now() - looked >= 1.0) {
             looked = Now();
             bool changed = RefreshDisplays(emulator);
-            if (std::string when = launcher_mode ? std::string() : StateWhen(); when != emulator.state_when) emulator.state_when = std::move(when), changed = true;
+            if (std::string when = launcher_mode ? std::string() : StateWhen(state_quick_time()); when != emulator.state_when) emulator.state_when = std::move(when), changed = true;
+            if (std::string when = launcher_mode ? std::string() : StateWhen(state_undo_time()); when != emulator.undo_when) emulator.undo_when = std::move(when), changed = true;
             if (changed) O().SetEmulatorSettings(emulator);
         }
     }
@@ -948,6 +955,15 @@ extern "C" void albw_overlay_frame(void) {
             break;
         case Kind::QuickLoad:
             albw_state_quick_load();
+            break;
+        case Kind::UndoLoad:
+            albw_state_undo_load();
+            break;
+        case Kind::ComboOn:
+            input_set_combo_on(action.value >> 1, action.value & 1);
+            std::fprintf(stderr, "[settings] the %s state buttons: %s\n", action.value >> 1 == COMBO_SAVE ? "save" : "load", action.value & 1 ? "on" : "off");
+            SaveControls();
+            RefreshControls();
             break;
         case Kind::PreloadTextures: {
             AlbwIni::File file(albw_settings_file());
@@ -992,6 +1008,7 @@ extern "C" void albw_overlay_frame(void) {
         case Kind::LauncherUpdatePage:
         case Kind::LauncherImportSaves:
         case Kind::LauncherImportAlbwNative:
+        case Kind::LauncherImportStray:
         case Kind::LauncherImportConfirm:
         case Kind::LauncherImportCancel:
         case Kind::LauncherSavesFolder:

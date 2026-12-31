@@ -169,7 +169,7 @@ const char *albw_state_message(void) {   /* the newest message once, or NULL */
 /* ---- the file ---- */
 typedef struct { char magic[8]; uint32_t version, flags; uint64_t size, code_hash; } Header;
 
-static void quick_path(char *out, size_t n) {   /* <user>/states/native-quick.state, beside <user>/albw/settings.ini */
+static void state_path(char *out, size_t n, const char *name) {   /* <user>/states/<name>, beside <user>/albw/settings.ini */
     const char *s = albw_settings_file();
     const char *slash = strrchr(s, '/'), *bslash = strrchr(s, '\\');
     if (bslash && (!slash || bslash > slash)) slash = bslash;
@@ -181,7 +181,15 @@ static void quick_path(char *out, size_t n) {   /* <user>/states/native-quick.st
 #else
     mkdir(dir, 0755);
 #endif
-    snprintf(out, n, "%s/native-quick.state", dir);
+    snprintf(out, n, "%s/%s", dir, name);
+}
+static void quick_path(char *out, size_t n) { state_path(out, n, "native-quick.state"); }
+/* the moment before the last load, the game's saves with it: a load by accident can be taken back (2026-12-30) */
+static void undo_path(char *out, size_t n) { state_path(out, n, "native-before-load.state"); }
+long long state_undo_time(void) {   /* when that load was; 0: nothing to take back */
+    char path[1100]; undo_path(path, sizeof path);
+    struct stat st;
+    return stat(path, &st) ? 0 : (long long)st.st_mtime;
 }
 long long state_quick_time(void) {   /* when the state was saved (seconds since 1970); 0: there is none (the menu's Save states page) */
     char path[1100]; quick_path(path, sizeof path);
@@ -189,7 +197,7 @@ long long state_quick_time(void) {   /* when the state was saved (seconds since 
     return stat(path, &st) ? 0 : (long long)st.st_mtime;
 }
 
-typedef struct { SBuf body; uint32_t version; char path[1100]; } SaveJob;
+typedef struct { SBuf body; uint32_t version; int quiet; char path[1100]; } SaveJob;   /* quiet: said on the screen only when it fails (not at all, for the moment before a load) */
 static pthread_t save_thread; static int save_running;
 static void *save_job(void *p) {
     k_background_thread();   /* the game plays on while the state is compressed and written */
@@ -207,7 +215,8 @@ static void *save_job(void *p) {
     if (f) ok &= fclose(f) == 0;
     if (ok) ok = !rt_replace_file(tmp, j->path);
     if (!ok) remove(tmp);
-    say(ok ? "Saved" : "The state could not be written");
+    if (!j->quiet) say(ok ? "Saved" : "The state could not be written");
+    else if (!ok) fprintf(stderr, "state: the moment before the load could not be written\n");
     fprintf(stderr, "state: %s, %.1f MiB (%.1f MiB in memory)\n", j->path, size / 1048576.0, j->body.n / 1048576.0);
     free(packed); free(j->body.p); free(j);
     return NULL;
@@ -216,11 +225,9 @@ static void save_wait(void) { if (save_running) { pthread_join(save_thread, NULL
 
 /* the settings overlay's Quick save, on the main thread between frames */
 extern int pica_vk_starting(void);   /* (pica_vk.c: the renderer still being set up, its saved shaders being built) */
-void albw_state_quick_save(void) {
-    save_wait();
-    if (pica_vk_starting()) { say("Not saved yet: the shaders are still being built"); return; }
-    if (k_freeze(1000)) { say("Not saved: the game is busy, try again"); return; }
-    if (gsp_quiesce(1000)) { gsp_release(); k_thaw(); say("Not saved: the GPU is busy, try again"); return; }
+static int state_keep(const char *path, int quiet) {   /* this moment into `path`, written in the background; 0 when it was taken */
+    if (k_freeze(1000)) { if (!quiet) say("Not saved: the game is busy, try again"); return -1; }
+    if (gsp_quiesce(1000)) { gsp_release(); k_thaw(); if (!quiet) say("Not saved: the GPU is busy, try again"); return -1; }
     dsp_pause(1);
     SaveJob *j = calloc(1, sizeof *j);
     SBuf s = { 0 };
@@ -237,20 +244,26 @@ void albw_state_quick_save(void) {
     dsp_pause(0);
     gsp_release();
     k_thaw();
-    quick_path(j->path, sizeof j->path);
-    say("Saving...");
+    snprintf(j->path, sizeof j->path, "%s", path); j->quiet = quiet;
+    if (!quiet) say("Saving...");
     if (pthread_create(&save_thread, NULL, save_job, j) == 0) save_running = 1;
     else save_job(j);
+    return 0;
+}
+void albw_state_quick_save(void) {
+    save_wait();
+    if (pica_vk_starting()) { say("Not saved yet: the shaders are still being built"); return; }
+    char path[1100]; quick_path(path, sizeof path);
+    state_keep(path, 0);
 }
 
 extern void albw_archipelago_state(int begins);   /* albw/archipelago.cpp */
 /* the settings overlay's Quick load */
-void albw_state_quick_load(void) {
+static void state_load(const char *path, int undo) {
     save_wait();   /* a save still being written goes first */
     if (pica_vk_starting()) { say("Not loaded yet: the shaders are still being built"); return; }
-    char path[1100]; quick_path(path, sizeof path);
     FILE *f = fopen(path, "rb");
-    if (!f) { say("No quick save yet"); return; }
+    if (!f) { say(undo ? "No load to undo" : "No quick save yet"); return; }
     Header h; uint8_t *data = NULL; size_t n = 0;
     int ok = fread(&h, sizeof h, 1, f) == 1 && !memcmp(h.magic, "MSRNATST", 8) && h.version >= 1 && h.version <= STATE_VERSION && h.size < (4ull << 30);
     if (ok) {
@@ -285,6 +298,12 @@ void albw_state_quick_load(void) {
         }
     }
 
+    /* the moment it leaves, first, with the game's saves as they are: Undo the last load goes back there (and undoing that, here
+       again). The file to load is in memory by now. */
+    char before[1100]; undo_path(before, sizeof before);
+    const int kept = !state_keep(before, 1);
+    if (!kept) fprintf(stderr, "state: the moment before the load could not be kept: this load can't be undone\n");
+
     if (k_freeze(1000)) { free(data); say("Not loaded: the game is busy, try again"); return; }
     /* the threads leave first (one waiting in the GX enqueue hook needs the worker to go on), then the worker finishes */
     albw_archipelago_state(1);   /* (its client reads the memory: not while it changes) */
@@ -313,8 +332,12 @@ void albw_state_quick_load(void) {
     free(data);
     say(bad ? "Loaded, but the quick save was damaged"
         : saves_put < 0 ? "Loaded, but the saves could not be put back (see the log)"
-        : !has_saves ? "Loaded (an older quick save: the saves were left as they are)" : "Loaded");
+        : undo ? "Back to the moment before the load"
+        : !has_saves ? "Loaded (an older quick save: the saves were left as they are)"
+        : kept ? "Loaded. By accident? Settings > Save states > Undo the last load" : "Loaded");
 }
+void albw_state_quick_load(void) { char path[1100]; quick_path(path, sizeof path); state_load(path, 0); }
+void albw_state_undo_load(void) { char path[1100]; undo_path(path, sizeof path); state_load(path, 1); }
 
 /* the save states loaded so far (albw/screen.cpp: a cheat that learns the game's values learns them again) */
 unsigned albw_state_loads(void) { return state_loads; }
