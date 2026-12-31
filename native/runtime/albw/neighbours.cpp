@@ -70,6 +70,7 @@
 #include "cpu.h"
 #include "release.h"
 #include "albw/presentation.h"
+#include "living.h"
 extern "C" {
 #include "../third_party/albw-native/bch.h"
 uint8_t* albw_romfs_file(const char* path, size_t* size);   // layered_fs.cpp (malloc'd)
@@ -2366,6 +2367,32 @@ bool albw_area_square(int course, int scene, float out[4]) {
     for (const Area& a : areas)
         if (a.wood < 0 && a.course == course && a.scene == scene) { out[0] = a.x; out[1] = a.z; out[2] = a.hx; out[3] = a.hz; return true; }
     return false;
+}
+// living.cpp: an area's archive, unpacked
+std::vector<uint8_t> albw_area_archive(int course, int scene, const char** name) {
+    if (areas_state.load() != 2) return {};
+    for (const Area& a : areas)
+        if (a.wood < 0 && a.course == course && a.scene == scene) {
+            if (name) *name = a.archive.c_str();
+            const std::vector<uint8_t> szs = RomFile("Archive/" + a.archive + ".szs");
+            return Yaz0(szs.data(), szs.size());
+        }
+    return {};
+}
+// ... the areas that touch one, the nearest first
+int albw_areas_beside(int course, int scene, int* out, int most) {
+    float q[4];
+    if (!albw_area_square(course, scene, q)) return 0;
+    std::vector<std::pair<float, int>> found;
+    for (const Area& a : areas) {
+        if (a.wood >= 0 || a.course != course || a.scene == scene || !on_map.count({course, a.scene})) continue;
+        const float dx = std::fabs(a.x - q[0]) - a.hx - q[2], dz = std::fabs(a.z - q[1]) - a.hz - q[3];
+        if (dx < .5f && dz < .5f) found.push_back({std::hypot(a.x - q[0], a.z - q[1]), a.scene});
+    }
+    std::sort(found.begin(), found.end());
+    int n = 0;
+    for (const auto& f : found) if (n < most) out[n++] = f.second;
+    return n;
 }
 // ... where the map ends: {x and z of its corner, of the opposite one}
 bool albw_map_ends(int course, float out[4]) {
