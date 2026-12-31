@@ -41,7 +41,8 @@ phone or handheld with Vulkan 1.3; a controller, or the touch controls drawn ove
 on by default) builds the native code itself, on the device:
 1. Install the APK and start it.
 2. "Choose the game": your game file, copied into the app.
-3. "Build the game's code" (a few minutes; other apps can be used meanwhile). Then Play.
+3. "Build the game's code" (about 10 minutes on a fast phone; other apps can be used meanwhile).
+   Then Play.
 Texture packs and game mods: the start screen's Mods page adds them, from a .zip or a folder.
 A device that can't build the code takes it from a PC: there, with the same game file, "Game
 files", then "Build" at "The game's code for a Switch or a phone"; on the device, "Game files",

@@ -183,8 +183,12 @@ final class Packs {
         String name = wanted.replace('/', '_').replace('\\', '_').replace(':', '_').trim();
         while (name.startsWith(".")) name = name.substring(1);
         if (name.isEmpty()) name = "pack";
-        final File old = new File(root, ".replaced");
-        deleteTree(old);
+        File old = new File(root, ".replaced");
+        for (int n = 2; n < 100; ++n) {
+            deleteTree(old);
+            if (!old.exists()) break;   // (one of another app's can be moved aside, not always deleted)
+            old = new File(root, ".replaced " + n);
+        }
         for (int n = 1; n < 100; ++n) {
             final File to = new File(root, n == 1 ? name : name + " " + n);
             if (to.exists() && !to.renameTo(old)) continue;   // (another app's: Android doesn't let this one move it)

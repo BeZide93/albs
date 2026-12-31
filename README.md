@@ -106,7 +106,8 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
    release: a `.3ds`, `.cci`, `.cxi` or `.zcci` file. The launcher checks it and builds the
    game's code (a few minutes, once; after an update that brings newer game code, it is built again
    by itself). On Android, **Choose the game** copies the game file into the app, and the app
-   builds the game's code itself, on the phone, in a few minutes; other apps can be used meanwhile.
+   builds the game's code itself, on the phone: about 10 minutes on a fast one, and other apps can be used
+   meanwhile.
 4. Press **Play**. `albs-direct.exe`, which the launcher writes beside the
    program, starts the game without the launcher; so does **Skip the start screen** (the settings' **Prelaunch** page).
 

@@ -436,7 +436,7 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
         const bool building = l.code == Code::Building, ready = l.code == Code::Ready, copies = importing && l.import_what == 1;
         std::string line = states[static_cast<int>(l.code)], more = "The game's code, made into a program for this computer from your copy: once, a few minutes. It stays on this computer.";
 #ifdef __ANDROID__
-        more = "The game's code, made into a program for this device from your copy: once, in a few minutes, and again when a new version needs it. You can use other apps meanwhile.";
+        more = "The game's code, made into a program for this device from your copy: once, in about 10 minutes (longer on a slower one), and again when a new version needs it. You can use other apps meanwhile.";
 #endif
         std::vector<Button_> buttons;
         if (building) {
@@ -647,7 +647,11 @@ void Overlay::DrawHome(const LauncherSnapshot& l) {
     else if (l.code == Code::Failed && l.code_note == "Canceled.") say = "The build was canceled.";
     else if (l.code == Code::Failed) say = "The build failed. " + l.code_note, color = S_::Bad;
     else if (l.code != Code::Ready && !l.can_build) say = "The game's code comes from a PC: Game files says how.";
+#ifdef __ANDROID__
+    else if (l.code == Code::Missing) say = "The game's code is built once from your copy, in about 10 minutes. You can use other apps meanwhile.";
+#else
     else if (l.code == Code::Missing) say = "The game's code is built once from your copy, in a few minutes. Then you can play.";
+#endif
     else if (l.code != Code::Ready) say = "The game's code has to be built again for this version, in a few minutes.";
     else if (!seed.empty()) say = "Randomizer: " + seed, color = S_::Gold;
     else say = std::string("Running from your own copy (Nintendo 3DS, ") + ReleaseName() + ").";
