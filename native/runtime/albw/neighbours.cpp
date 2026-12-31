@@ -2367,6 +2367,30 @@ bool albw_area_square(int course, int scene, float out[4]) {
         if (a.wood < 0 && a.course == course && a.scene == scene) { out[0] = a.x; out[1] = a.z; out[2] = a.hx; out[3] = a.hz; return true; }
     return false;
 }
+// ... where the map ends: {x and z of its corner, of the opposite one}
+bool albw_map_ends(int course, float out[4]) {
+    if (areas_state.load() != 2) return false;
+    out[0] = out[1] = 1e9f; out[2] = out[3] = -1e9f;
+    for (const Area& a : areas)
+        if (a.wood < 0 && a.course == course) { out[0] = std::min(out[0], a.x - a.hx); out[1] = std::min(out[1], a.z - a.hz); out[2] = std::max(out[2], a.x + a.hx); out[3] = std::max(out[3], a.z + a.hz); }
+    return out[2] > out[0];
+}
+// ... how far the ground is seen from below the camera, that much over it: {west, north, east, south}. (The height is the
+// caller's: the last picture's camera rises as it is moved off Link, and the two would push each other)
+bool albw_ground_seen(float over, float out[4]) {
+    float m[12], cot = 0.f;
+    if (!albw_camera_view(m, &cot) || cot <= 0.f || P::ViewScale() <= 0.f || P::ViewScaleV() <= 0.f) return false;
+    const float tx = P::NativeAspect / (cot * P::ViewScale()), ty = 1.f / (cot * P::ViewScaleV());
+    out[0] = out[1] = 1e9f; out[2] = out[3] = -1e9f;
+    for (int k = 0; k < 4; k++) {
+        float d[3];
+        for (int q = 0; q < 3; q++) d[q] = (k & 1 ? tx : -tx) * m[4 * q] + (k & 2 ? ty : -ty) * m[4 * q + 1] - m[4 * q + 2];
+        const float t = -over / d[1];
+        if (!(t > 0.f && t < 1000.f)) return false;   // (a corner over the horizon)
+        out[0] = std::min(out[0], d[0] * t); out[1] = std::min(out[1], d[2] * t); out[2] = std::max(out[2], d[0] * t); out[3] = std::max(out[3], d[2] * t);
+    }
+    return true;
+}
 // ... whether another area of the map is at a place
 bool albw_area_at(int course, int not_scene, float x, float z) {
     if (areas_state.load() != 2) return false;

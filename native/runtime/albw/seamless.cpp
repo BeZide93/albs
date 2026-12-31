@@ -17,15 +17,19 @@
 // The edge counts where the areas' squares meet, not where its box begins, so he can turn round on it at any time.
 // With something in his hands or the big bomb behind him he goes the game's way, which knows how to bring them.
 //
-// The camera: the game keeps it inside an area (CameraLimitBox). Where an area of the map lies on that side it goes on.
+// The camera: the game keeps it inside an area (CameraLimitBox). Where an area of the map lies on that side it goes on. Where
+// the map ends the game stops it so that a 3DS's view does not reach over the edge; a wider one, or the camera pulled back, did,
+// and showed the sky's blue in up to a fifth of the picture. It stops for the view there is, then (EndOfMap, 2026-12-31).
 //
 // Only for edges the game scrolls over. Doors, caves, fades (the Lost Woods) and Link in a wall stay as they are, and so does
 // all of it in an online room.
 // What it has to know across frames is in the game's memory (4 bytes of StageMgr's that the game has no use for), so that a
 // save state from the middle of it goes on.
 // For tests: PWR_ALBW_SEAMLESS_LOG=1 to 3, PWR_ALBW_SEAMLESS_TIMES=1 (what a change's frames spend their time on),
-// PWR_ALBW_SEAMLESS_SPREAD=<n> (the new area's actors made in a frame), PWR_ALBW_SEAMLESS_SAVE=<n> (a state saved n frames after a change).
+// PWR_ALBW_SEAMLESS_SPREAD=<n> (the new area's actors made in a frame), PWR_ALBW_SEAMLESS_SAVE=<n> (a state saved n frames after a change),
+// PWR_ALBW_MAP_ENDS=0 (the camera as before where the map ends).
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -51,6 +55,8 @@ extern "C" {
 bool albw_area_square(int course, int scene, float out[4]);          // neighbours.cpp: an area's middle (x, z) and half its size
 bool albw_areas_reading(void);                             // ... the map is being read just now
 extern "C" unsigned albw_world_camera(float out[6]);                 // screen.cpp: the last picture's camera (its place, the way back from what it looks at)
+bool albw_map_ends(int course, float out[4]);                        // ... where the map ends: {x, z of its corner, of the opposite one}
+bool albw_ground_seen(float over, float out[4]);                     // ... how far the ground is seen from below the camera, that much over it: {west, north, east, south}
 bool albw_area_at(int course, int not_scene, float x, float z);      // ... whether another area of the map is at a place
 
 namespace {
@@ -489,9 +495,36 @@ void ActorRuns(CPU* c) {
     if ((!made || rd8(a + kParity) != (rd16(s + kHeapIndex) & 0xFF)) && !(rd32(a + kActorFlags) & 1) && p && a != rd32(rd32(p + kStateMgr) + kPlayer)) Return(c, 0);
 }
 
+// The camera stops where the view would reach past the land at the map's edge (its models go on for 5 to 9 units there west and
+// east, for 10 and more south). Link stays in the inner three quarters of the picture whatever that leaves to be seen.
+// Not on Death Mountain, whose sky goes on there
+void EndOfMap(int course, int scene, uint32_t push, uint32_t camera, uint32_t place) {
+    static const bool can = [] { const char* e = std::getenv("PWR_ALBW_MAP_ENDS"); return !(e && *e == '0'); }();
+    float end[4], seen[4];
+    if (!can || (scene >= 2 && scene <= 4) || !albw_map_ends(course, end) || !albw_ground_seen(F(camera + 4) + F(push + 4) - std::min(F(place + 4), 0.f), seen)) return;
+    for (int k = 0; k < 2; k++) {
+        const uint32_t at = push + 8 * k;
+        const float land = k ? 10.f : 5.f, from = F(camera + 8 * k) + F(at), link = F(place + 8 * k);
+        const float low = end[k] - land - (from + seen[k]), high = end[k + 2] + land - (from + seen[k + 2]);
+        if (low > 0.f && high < 0.f) continue;   // (a view wider than the map)
+        if (low > 0.f) SetF(at, F(at) + std::max(std::min(low, link - .75f * seen[k] - from), 0.f));
+        else if (high < 0.f) SetF(at, F(at) + std::min(std::max(high, link - .75f * seen[k + 2] - from), 0.f));
+    }
+    if (dbg > 2) std::fprintf(stderr, "albw: seamless: camera %.1f %.1f %.1f, Link %.1f %.1f %.1f, seen %.1f %.1f %.1f %.1f, push %.1f %.1f\n", F(camera), F(camera + 4), F(camera + 8), F(place), F(place + 4), F(place + 8), seen[0], seen[1], seen[2], seen[3], F(push), F(push + 8));
+}
 // the camera's limits: none on a side where the map goes on
 void LimitBox(CPU* c) {
-    if (inside || !On()) return;
+    if (inside) return;
+    if (!On()) {
+        const uint32_t s = Stage(), p = Player();
+        const int course = s ? static_cast<int8_t>(rd8(s + kCourse)) : -1;
+        if (!p || !ALBW::Presentation::around.load(std::memory_order_relaxed) || ALBW::Presentation::original.load(std::memory_order_relaxed) || (course != 0 && course != 1) || !albw_area_square(course, static_cast<int32_t>(rd32(s + kScene)), std::array<float, 4>{}.data())) return;
+        const uint32_t push = c->r[1], camera = c->r[2];
+        Own(c);
+        EndOfMap(course, static_cast<int32_t>(rd32(s + kScene)), push, camera, rd32(p + kPlace));
+        c->r[15] = c->r[14];
+        return;
+    }
     const uint32_t s = Stage(), p = Player();
     if (!s || !p) return;
     const int course = static_cast<int8_t>(rd8(s + kCourse));
@@ -508,12 +541,13 @@ void LimitBox(CPU* c) {
         const auto in = [&](const float* q) { return std::fabs(cx - q[0]) < q[2] && std::fabs(cz - q[1]) < q[3]; };
         if (in(b) && !in(a)) { scene = before; std::copy(b, b + 4, a); }
     }
-    const uint32_t push = c->r[1], place = rd32(p + kPlace);
+    const uint32_t push = c->r[1], camera = c->r[2], place = rd32(p + kPlace);
     const float x0 = F(push), z0 = F(push + 8);
     Own(c);
     const float dx = F(push) - x0, dz = F(push + 8) - z0, x = F(place), z = F(place + 8);
     if (dx != 0.f && albw_area_at(course, scene, a[0] + (dx > 0.f ? -a[2] - 4.f : a[2] + 4.f), z)) SetF(push, x0);
     if (dz != 0.f && albw_area_at(course, scene, x, a[1] + (dz > 0.f ? -a[3] - 4.f : a[3] + 4.f))) SetF(push + 8, z0);
+    if (ALBW::Presentation::around.load(std::memory_order_relaxed)) EndOfMap(course, scene, push, camera, place);
     c->r[15] = c->r[14];
 }
 void LimitSmooth(CPU* c) {
