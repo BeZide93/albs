@@ -78,7 +78,7 @@ void main_set_frame_rate(int fps);
 void main_set_power_saving(int on);
 void main_exit(int code);
 void albw_launcher_action(int kind, const char* text);
-extern unsigned g_gsp_top_swaps, g_gsp_top_frames;
+extern volatile unsigned g_shown_frames;
 }
 
 extern "C" long long state_quick_time(void);   // state.c
@@ -528,7 +528,6 @@ int TextureDetail(const AlbwIni::File& file) {
 
 } // namespace
 
-extern "C" volatile unsigned g_fi_pictures;   // frame_interp.c
 extern "C" int fi_enabled(void);
 extern "C" int video_stereo(void);   // video.c (frame interpolation stands aside with stereoscopic 3D: main.c)
 // video.c: the pad in use has other letters than the one before (#29): the game's A and B moved
@@ -861,8 +860,7 @@ extern "C" void albw_overlay_frame(void) {
     }
     using Kind = ALBW::OverlayAction::Kind;
     {   // the pictures shown: frame interpolation's while it makes them (frame_interp.c), else the game's frames
-        ALBW::FrameRate::game_frames.store(fi_enabled() && !video_stereo() ? g_fi_pictures : g_gsp_top_frames,
-                                         std::memory_order_relaxed);
+        ALBW::FrameRate::game_frames.store(g_shown_frames, std::memory_order_relaxed);   // (gsp.c: where the game has no time for them, its own)
     }
     if (!launcher_mode) albw_report_tick();   // the REPORT tab's state, as its worker left it (launcher.cpp)
     {   // the name box's answer to the game's software keyboard (services.c)

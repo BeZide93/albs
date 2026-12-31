@@ -290,6 +290,9 @@ int gsp_eye_of(uint32_t addr) {   /* 0 the left eye's, 1 the right one's, -1 nev
     return -1;
 }
 
+static void fib_game_frame(void);
+static int fi_asked_open(void);   /* a picture asked for and not done */
+static uint64_t gxl_done_at;      /* the game's last GX command done */
 static void take_fb_info(int screen) {
     for (int t = 0; t < nthreads; t++) {
         uint32_t base = sh() + 0x200u + 0x80u * (uint32_t)t + (screen ? 0x40u : 0u);
@@ -314,7 +317,7 @@ static void take_fb_info(int screen) {
         if (screen == 0) {
             g_gsp_top_swaps++; frame_time_note();
             static uint32_t shown;   /* a new frame: another framebuffer (this game swaps twice a frame, to the same one) */
-            if (screens[0].addr != shown) { shown = screens[0].addr; g_gsp_top_frames++; }
+            if (screens[0].addr != shown) { shown = screens[0].addr; g_gsp_top_frames++; fib_game_frame(); }
         } else g_gsp_bottom_swaps++;
     }
 }
@@ -359,6 +362,195 @@ void gsp_stats(void) {
 }
 static uint64_t gxs_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (uint64_t)t.tv_sec * 1000000000ull + (uint64_t)t.tv_nsec; }
 
+/* ---- the game's pace: one step a VBlank, 60 a second (2026-12-30) ----
+   A Link Between Worlds advances by one fixed step each time round its main loop, which ends in a wait (AppFramework's
+   waitForVSync) that goes straight on when a VBlank has passed since the last one, however many have: a step is lost
+   whenever a frame holds two VBlanks. The port lost far more of them than a 3DS: above 60 FPS its VBlanks came on the display
+   loop's ticks (13.9 or 20.8 ms apart at 144 FPS, 11.1 or 22.2 at 90), and one that came while the last was still held back
+   for the GX thread was lost in it: 45 to 59 steps a second on a PC with time for 60 (the user: "59hz").
+   So main.c gives the VBlanks on a clock of their own, and each of them is a step here: one that the game isn't ready for is
+   kept, and given as soon as the game comes to its wait, which then ends at once. A frame that took too long is made up for
+   by the next ones, as fast as they go, and the game's time stays with the real one. PACE_KEPT of them at most: a longer
+   stop (a load) is not made up for. The VBlank taken late also shows the late frame at once: given while the game was at
+   work, it left that frame to the next VBlank, where the next frame could take its place (44 of 60 frames seen at 90 FPS,
+   at the castle's gate). Only a game more than a step behind gets one at work: it then goes straight on, and leaves the
+   touch screen out of every other frame, as on a 3DS that is behind.
+   And it is given only once the game has noted its count of them (pace_arm_hook): it reads the count, finds that it has to
+   wait, and notes the count again, for the next one to differ from. One counted between the two was not seen: the game
+   waited for another, which was kept for it as it had gone on, as far as this knew (a step of 42 ms every few seconds).
+   All under G. PWR_VBLANK_OLD=1: as before (a test); PWR_PACE_LOG=1: each step's time. */
+#define PACE_KEPT 3
+static struct {
+    uint32_t upper, lower;   /* the game's own counts of the VBlanks (0: not found) */
+    int seen;                /* the game has come to its wait: its main loop runs */
+    int waiting;             /* VBlanks that the game, in its wait, still needs */
+    int armed, arms;         /* ...and it has noted its count: one given now ends its wait; this has been seen to work */
+    int thread;              /* the game's thread that waits */
+    uint32_t self, last;     /* its framework, and the count there as the wait began (another one once it is over) */
+    int need;                /* VBlanks a step takes (the game's mVSyncsPerFrame: 1) */
+    int given;               /* VBlanks given since it last came to its wait */
+    int kept;                /* VBlanks kept for it */
+    int late;                /* its step began with one kept still: a step or more behind */
+    int loaded;              /* a state was loaded: what it had been given is not known */
+    uint64_t given_at, went_at;   /* the last VBlank given; when the game's step began (it was let out of its wait) */
+} pace = { .need = 1 };
+/* the steps since the last stats (gsp_pace_line) */
+#define PACE_BINS 400   /* of 0.1 ms */
+static struct { unsigned steps, late, made_up, lost, overlooked, bins[PACE_BINS + 1]; uint64_t work_ns, work_max, gap_max, since; } pst;
+static int pace_old(void) { static int old = -1; if (old < 0) old = getenv("PWR_VBLANK_OLD") != NULL; return old; }
+static int pace_log(void) { static int on = -1; if (on < 0) on = getenv("PWR_PACE_LOG") != NULL; return on; }
+/* the game is a whole step behind, or more */
+static int pace_behind(void) { return pace.seen && (pace.late || pace.kept + pace.given > pace.need); }
+static void fib_begin(void);
+/* the game is let out of its wait: its next step begins */
+static void pace_step(uint64_t now) {
+    if (pace.went_at) {
+        const uint64_t gap = now - pace.went_at;
+        const uint64_t bin = gap / 100000u;
+        pst.steps++; pst.bins[bin < PACE_BINS ? bin : PACE_BINS]++;
+        if (gap > pst.gap_max) pst.gap_max = gap;
+    }
+    pace.went_at = now;
+    fib_begin();
+    if (pace_log()) fprintf(stderr, "pace: step at %.3f\n", now / 1e6);
+}
+/* The time for the pictures between two of the game's frames (2026-12-30). They are made on the GX thread, which the game
+   waits for in turn at each of its ~25 GX commands a frame: at the castle's gate 2.4 pictures a frame at 144 FPS took 9 ms
+   of it and the game fell to 45 steps a second. The game's own frames come first:
+   - when the game is a whole step behind, no picture but one a step, till it has caught up;
+   - and when that happens in more than a tenth of the steps, or more than a quarter are not done at their VBlank (those
+     that fit: under a fifth; that don't: a third and up, their steps 9 to 26 ms apart), a second long, fewer of them for
+     good, evenly, so that the motion stays regular: every other tick's (72 a second at 144 FPS), every third's (80 at 240)
+     and so on, as many as fit by what the game's steps and the pictures took of late, whatever their number; or, where
+     that would be 60 or fewer, none, and the game's own frames are shown. More again after 1.5 s without trouble; short
+     again within 30 s: twice as long until the next try, a minute at most.
+   Without a rate (FIB_FREE and up: as many pictures as there is time for, asked for one after another) the ticks say
+   nothing: there a picture is begun only in the pause after the last of a step's GX commands, never between two of them,
+   and only if it is done by the VBlank that brings the next ones (fib_room).
+   All under G but the reads. PWR_FI_ALL=1: a picture each tick whatever the game's pace (as before, a test);
+   PWR_FI_FREE=1: the rule without a rate at any rate (a test). */
+#define FIB_FREE 1000
+#define FIB_WAIT 3   /* good windows (of half a second) before more pictures are tried */
+#define FIB_SETTLE 2000   /* ms after a load, a state or another long stop in which the steps' times say nothing */
+static struct {
+    int fps, level, levels;      /* the ticks a second; every (level + 1)th tick's picture; level == levels: none */
+    volatile int every;          /* what main.c asks for: each every-th tick's, 0 none */
+    volatile int off;            /* the game's own frames are shown (no pictures made, or none yet) */
+    int making; uint64_t blocked_from;   /* a picture under way; since when a GX command of the game's waits behind it */
+    double picture_ms, share;    /* what a picture takes; how much of that the game waits for (0..1) */
+    double picture_dev;          /* (how far they are from that on average) */
+    double own_ms;               /* what a step of the game's takes without waiting for them */
+    int free;                    /* no rate */
+    unsigned commands;           /* GX commands of the game's done in this step */
+    double made_at;              /* the last one's end (ms) */
+    unsigned steps, behind, missed, long_ones, pictures; double work_ms, blocked_ms, blocked_then, began;   /* this window's */
+    int bad, good, wait; double lowered_at, changed_at, settle;
+    uint64_t wanted_at;          /* main.c last asked (atomic): not in fast-forward, stereoscopic 3D or at 60 FPS */
+    unsigned left_out;           /* (stats) */
+} fib = { .every = 1, .wait = FIB_WAIT, .share = 1, .own_ms = 5 };
+static void fib_begin(void) { fib.commands = 0; }   /* a step of the game's begins */
+/* whether the pictures of a level fit: a step's time with them, and each one in its ticks (3 ms, before one was made) */
+static double fib_with(int level) { return fib.own_ms + (level < fib.levels ? fib.fps / 60.0 * pace.need / (level + 1) : 0) * (fib.picture_ms > 0 ? fib.picture_ms : 3) * fib.share; }
+static int fib_fits(int level, double most) {   /* (most: of a step's time) */
+    return fib_with(level) < pace.need * 1000.0 / 60 * most && (fib.picture_ms > 0 ? fib.picture_ms : 3) * 1.1 < (level + 1) * 1000.0 / fib.fps;
+}
+volatile unsigned g_shown_frames;   /* the pictures shown: those between, or the game's own frames (the FPS counter) */
+static void fib_set(int level, double now_ms, const char *why) {
+    static unsigned told;
+    fib.level = level; fib.every = level < fib.levels ? level + 1 : 0;
+    if (!fib.every) fib.off = 1;
+    fib.bad = fib.good = 0; fib.changed_at = now_ms;
+    if (told++ < 40) {
+        char how[80];
+        if (!fib.every) snprintf(how, sizeof how, "none, the game's own 60 frames shown");
+        else if (fib.every == 1) snprintf(how, sizeof how, "%d a second", fib.fps);
+        else snprintf(how, sizeof how, "%d a second (of %d)", fib.fps / fib.every, fib.fps);
+        fprintf(stderr, "[perf] the pictures between two game frames: %s: %s\n", how, why);
+    }
+}
+/* each half second of the game's steps */
+static void fib_window(double now_ms) {
+    const double work = fib.work_ms / fib.steps;
+    if (fib.pictures) {   /* how much of the pictures' time the game waited for */
+        const double s = fib.blocked_ms / (fib.pictures * fib.picture_ms);
+        fib.share += ((s < 0.3 ? 0.3 : s > 1 ? 1 : s) - fib.share) * 0.25;
+    }
+    if (!fib.long_ones) {   /* (a load, a hitch: says nothing) */
+        const double own = (fib.work_ms - fib.blocked_ms) / fib.steps;
+        fib.own_ms += ((own > 0 ? own : 0) - fib.own_ms) * 0.5;
+        if (fib.behind * 10 > fib.steps || fib.missed * 4 > fib.steps) { fib.bad++; fib.good = 0; }
+        else { fib.bad = 0; fib.good = fib.behind ? 0 : fib.good + 1; }
+        if (fib.bad >= 2 && fib.level < fib.levels) {
+            if (fib.lowered_at > 0 && now_ms - fib.lowered_at < 30000) { fib.wait *= 2; if (fib.wait > 120) fib.wait = 120; }
+            char why[140]; snprintf(why, sizeof why, "%u of the game's last %u steps not done at their VBlank, %u a whole step behind (%.1f ms each, a picture %.1f)", fib.missed, fib.steps, fib.behind, work, fib.picture_ms);
+            int l = fib.level + 1;
+            while (l < fib.levels && !fib_fits(l, 0.8)) l++;
+            fib_set(l, now_ms, why);
+        } else if (fib.good >= fib.wait && fib.level > 0) {
+            /* (a rough count, a picture in a pause of the GX thread costs the game nothing: 12.4 ms a step at 72 a second,
+               13.4 at 144, where it said 16. So whatever isn't hopeless is tried, less and less often where it fails.) */
+            if (fib_fits(fib.level - 1, 1)) {
+                char why[120]; snprintf(why, sizeof why, "time for them again (a step %.1f ms, %.1f with them)", work, fib_with(fib.level - 1));
+                fib.lowered_at = now_ms;
+                fib_set(fib.level - 1, now_ms, why);
+            } else fib.good = fib.wait;
+        }
+        if (!fib.level && now_ms - fib.changed_at > 60000) fib.wait = FIB_WAIT;   /* (it held) */
+    }
+    fib.steps = fib.behind = fib.missed = fib.long_ones = fib.pictures = 0; fib.work_ms = fib.blocked_ms = fib.blocked_then = 0; fib.began = now_ms;
+}
+/* the game came to its wait after work_ms: `missed`, its VBlank was there already; `behind`, more than that one */
+static void fib_step(double work_ms, int behind, int missed, double now_ms) {
+    fib.steps++; fib.behind += behind != 0; fib.missed += missed != 0; fib.work_ms += work_ms;
+    if (work_ms - (fib.blocked_ms - fib.blocked_then) > 60) fib.settle = now_ms + FIB_SETTLE;   /* (long by itself, not for the pictures) */
+    if (now_ms - __atomic_load_n(&fib.wanted_at, __ATOMIC_RELAXED) / 1e6 > 100 && fib.settle < now_ms + 500) fib.settle = now_ms + 500;   /* (no pictures asked for: fast-forward) */
+    fib.blocked_then = fib.blocked_ms;
+    fib.long_ones += now_ms < fib.settle;   /* (the seconds after a load or a new area: slower than what follows, 2026-12-30) */
+    if (fib.steps >= 30 || (fib.steps >= 5 && now_ms - fib.began > 500)) fib_window(now_ms);
+}
+/* whether a picture begun now is done before the game needs the GX thread again */
+static int fib_room(uint64_t now) {
+    if (gx_busy || fi_asked_open()) return 0;
+    for (int q = 0; shmem && shmem->addr && q < nthreads; q++) if (rd8(sh() + 0x801u + 0x200u * (uint32_t)q)) return 0;
+    const double t = now / 1e6, since = t - fib.made_at;
+    if (!pace.seen || !pace.went_at) return since >= 1000.0 / 144;   /* (no main loop to go by: a load) */
+    if (pace_behind()) return since >= 1000.0 / 60;
+    /* among the step's commands: each follows the one before within ~0.1 ms (the worker looks again for 0.3: spin_ns), the
+       first one the VBlank */
+    if (fib.commands ? now - gxl_done_at < 400000u : now - pace.went_at < 3000000u) return 0;
+    return t + fib.picture_ms + 2 * fib.picture_dev + 0.3 <= pace.given_at / 1e6 + pace.need * 1000.0 / 60;
+}
+/* main.c, at each tick above 60 FPS, just before the picture's moment is taken: whether this one gets a picture. Without a
+   rate (fps FIB_FREE or more) it waits for the room for one, a step of the game's at most: 0, none came. */
+int gsp_fi_wanted(int fps) {
+    static int all = -1, any = -1; static unsigned tick;
+    if (all < 0) { all = getenv("PWR_FI_ALL") != NULL || pace_old(); any = getenv("PWR_FI_FREE") != NULL; }
+    if (all) return 1;
+    __atomic_store_n(&fib.wanted_at, gxs_now(), __ATOMIC_RELAXED);
+    if (fps != fib.fps) {   /* another frame rate: from the start */
+        g_lock();
+        fib.fps = fps; fib.free = any || fps >= FIB_FREE; fib.levels = !fib.free;
+        while (!fib.free && fps > (fib.levels + 1) * 66) fib.levels++;   /* (more than the game's own 60, else its frames as they are) */
+        fib.level = 0;
+        while (fib.level + 1 < fib.levels && !fib_fits(fib.level, 0.88)) fib.level++;   /* (240 FPS: not each tick's to begin with) */
+        fib.every = fib.level + 1; fib.bad = fib.good = 0; fib.wait = FIB_WAIT; fib.lowered_at = 0;
+        fib.steps = fib.behind = fib.missed = fib.long_ones = fib.pictures = 0; fib.work_ms = fib.blocked_ms = fib.blocked_then = 0; fib.began = gxs_now() / 1e6;
+        pthread_mutex_unlock(&G);
+    }
+    const int every = fib.every;
+    if (!fib.free) return every && ++tick % (unsigned)every == 0;
+    const unsigned shown = g_shown_frames;
+    for (const uint64_t end = gxs_now() + 17000000u;;) {
+        g_lock();
+        const uint64_t now = gxs_now();
+        const int room = fib_room(now);
+        if (!room && now / 1e6 - fib.made_at > 25) fib.off = 1;   /* (no room for any: the game's own frames, till there is) */
+        pthread_mutex_unlock(&G);
+        if (room) return 1;
+        if (now >= end || g_shown_frames != shown) return 0;   /* (a frame of the game's to show meanwhile) */
+        k_sleep_loose_ns(300000);
+    }
+}
 static int vblank_held;   /* a VBlank held back below: delivered once the worker has caught up (under G) */
 static uint64_t vblank_held_at;
 static uint64_t vblank_given_at; static unsigned vblanks_given;   /* (the hang report: were the VBlanks still given?) */
@@ -367,6 +559,9 @@ static void deliver_vblank(void) {   /* under G */
     vblank_held = 0;
     vblank_given_at = gxs_now(); vblanks_given++;
     if (vblank_held_at) { g_gsp_vblank_late_ns += gxs_now() - vblank_held_at; vblank_held_at = 0; }
+    pace.given_at = vblank_given_at;
+    if (pace.waiting > 0) { pace.armed = 0; if (--pace.waiting == 0) pace_step(vblank_given_at); }
+    else pace.given++;
     stereo_slider();
     if (shmem && shmem->addr) { take_fb_info(0); take_fb_info(1); }
     push_irq(GSP_IRQ_VBLANK_TOP); push_irq(GSP_IRQ_VBLANK_BOTTOM);
@@ -380,6 +575,8 @@ static void vb_hold_note(uint64_t h0, uint64_t land) {
     vb_hold_ns += d; vb_land_ns += land; vb_holds++;
     if (d > vb_hold_max_ns) vb_hold_max_ns = d;
 }
+/* a new frame of the game's on the top screen: a picture shown, where none are made between them */
+static void fib_game_frame(void) { if (fib.off || !fi_enabled() || video_stereo()) g_shown_frames++; }
 void gsp_vblank_hold_text(char *out, size_t n) {   /* (main.c's lock line) since the last call */
     g_lock();
     if (vb_holds) snprintf(out, n, "; the main thread held it at the VBlanks %.2f ms each (landing render targets %.2f), the longest %.1f ms",
@@ -389,6 +586,83 @@ void gsp_vblank_hold_text(char *out, size_t n) {   /* (main.c's lock line) since
     pthread_mutex_unlock(&G);
 }
 
+/* a VBlank kept for the game, now that it waits for one */
+static void pace_hand_over(void) {
+    if (pace.kept <= 0 || pace_old()) return;
+    GXT("vblank (kept, given)\n");
+    pace.kept--;
+    deliver_vblank();
+}
+/* any thread is about to wait for an interrupt (nn::gxlow's InterruptMgr::waitForInterrupt: one that comes from here on ends
+   that wait, also before it has begun): the game's, in its wait for the VBlank, has noted its count by now */
+static void pace_arm_hook(CPU *c) {
+    (void)c;
+    if (k_current_index() != __atomic_load_n(&pace.thread, __ATOMIC_RELAXED)) return;
+    g_lock();
+    if (pace.seen && pace.waiting > 0 && !pace.armed) { pace.armed = pace.arms = 1; pace_hand_over(); }
+    pthread_mutex_unlock(&G);
+}
+/* the game comes to its wait for the VBlank (AppFramework::waitForVSync, r0 the framework), on its own thread */
+static void pace_wait_hook(CPU *c) {
+    const uint32_t self = c->r[0];
+    if (self < 0x00100000u || !k_region_state(self)) return;
+    g_lock();
+    const uint64_t now = gxs_now();
+    const uint32_t last = rd32(self + 0xA0), up = rd32(pace.upper), lo = rd32(pace.lower), count = up < lo ? up : lo;
+    int passed = (int)(last <= count ? count - last : 0x7FFFFFFEu - last + count), need = (int)rd32(self + 0x70);
+    if (need < 1 || need > 4) need = 1;
+    if (passed < pace.given) {   /* one given that the game has not counted: on its way (its interrupt thread runs next)... */
+        if (now - pace.given_at < 3000000u) passed = pace.given;
+        else if (!pace.loaded && pace.kept < PACE_KEPT) pace.kept++;   /* ...or counted in the wait before: it gets another */
+    }
+    if (pace.went_at) {
+        const uint64_t work = now - pace.went_at;
+        pst.work_ns += work; if (work > pst.work_max) pst.work_max = work;
+        fib_step(work / 1e6, pace.waiting <= 0 && pace_behind(), passed >= need || pace.kept > 0, now / 1e6);
+    }
+    pace.seen = 1; pace.need = need; pace.given = 0; pace.loaded = 0;
+    pace.waiting = passed < need ? need - passed : 0;
+    pace.armed = 0; pace.thread = k_current_index(); pace.self = self; pace.last = last;
+    pace.late = pace.kept > pace.waiting;
+    if (!pace.waiting || pace.kept > 0) pst.late++;
+    if (!pace.waiting) pace_step(now);   /* (its VBlank has been: straight on) */
+    else if (!pace.arms) pace_hand_over();   /* (else as it has noted its count: below) */
+    if (pace_log()) fprintf(stderr, "pace: wait at %.3f, counted %d, still needs %d, kept %d\n", now / 1e6, passed, pace.waiting, pace.kept);
+    pthread_mutex_unlock(&G);
+}
+/* main.c, before the game runs */
+void gsp_pace_install(void) {
+    const uint32_t wait = albw_addr(0x00322880u), arm = albw_addr(0x003E3AB4u);
+    pace.upper = albw_addr(0x0079CC0Cu); pace.lower = albw_addr(0x0079CC10u);
+    /* (its first instructions, as this game has them: the framework's own wait, not another game's code) */
+    if (!wait || !pace.upper || !pace.lower || !rt_has_code(wait) || !rt_add_call_hook(wait, pace_wait_hook))
+        fprintf(stderr, "gsp: the game's wait for the VBlank was not found: a VBlank it misses is lost\n");
+    else if (!arm || !rt_has_code(arm) || !rt_add_call_hook(arm, pace_arm_hook))
+        fprintf(stderr, "gsp: the game's wait for an interrupt was not found: a VBlank given to it can be overlooked\n");
+}
+/* the stats: how many steps a second the game made, and how evenly */
+void gsp_pace_line(void) {
+    g_lock();
+    const uint64_t now = gxs_now(); const double s = pst.since ? (now - pst.since) / 1e9 : 0;
+    char line[400] = "";
+    if (pst.steps && s > 0) {
+        double lo = 0, hi = 0; unsigned n = 0;   /* 98 of 100 steps are this far apart */
+        const unsigned cut = pst.steps / 100;
+        for (int i = 0; i <= PACE_BINS; i++) { n += pst.bins[i]; if (n > cut) { lo = i * .1; break; } }
+        n = 0;
+        for (int i = PACE_BINS; i >= 0; i--) { n += pst.bins[i]; if (n > cut) { hi = (i + 1) * .1; break; } }
+        snprintf(line, sizeof line, "[perf] the game's steps: %.2f a second, %.1f to %.1f ms apart (98 of 100), the longest %.1f; its work %.1f ms a step, the longest %.1f; "
+                 "%u not done at their VBlank, %u more VBlanks came by then and were made up for, %u lost; %u pictures between left out for them\n", pst.steps / s, lo, hi, pst.gap_max / 1e6,
+                 pst.work_ns / 1e6 / pst.steps, pst.work_max / 1e6, pst.late, pst.made_up, pst.lost, fib.left_out);
+    }
+    const unsigned overlooked = pst.overlooked;
+    memset(&pst, 0, sizeof pst); pst.since = now; fib.left_out = 0;
+    pthread_mutex_unlock(&G);
+    if (line[0]) fputs(line, stderr);
+    if (overlooked) fprintf(stderr, "[perf] the game's steps: %u VBlanks overlooked in its wait, given again\n", overlooked);
+}
+
+/* a VBlank: main.c, 60 times a second (on its main thread at 60 FPS, above it on a thread of the VBlanks' own) */
 void gsp_vblank(void) {
     {   /* PWR_TRACE_WINDOW=<start s>,<length s>: PWR_TRACE output only in that window (counted in 60 Hz VBlanks) */
         extern int g_trace; static long n, a = -2, b;
@@ -398,27 +672,44 @@ void gsp_vblank(void) {
     }
     g_lock();
     const uint64_t h0 = gxs_now();
-    {   /* The GPU of a 3DS keeps up with the game; the host worker may not, and the game then runs several frames ahead of
+    /* the game's own pace: kept when the game is at work (above). With the most kept, given all the same, as before: a
+       load, whose other threads may wait for VBlanks */
+    int keep = 0, paced = pace.seen && !pace_old();
+    if (paced && pace.waiting <= 0 && rd32(pace.self + 0xA0) == pace.last && h0 - pace.given_at > 2000000u) {
+        pace.waiting = pace.armed = 1;   /* (still in its wait: it overlooked the last one) */
+        pst.overlooked++;
+    }
+    if (paced && (pace.waiting <= 0 || (pace.arms && !pace.armed))) {
+        const int had = pace.kept + pace.given;
+        if (pace.waiting > 0 || had == 0 || pace.given >= pace.need) {
+            if (pace.kept < PACE_KEPT) { pace.kept++; keep = 1; }
+            else paced = 0;
+        }
+        if (!paced) pst.lost++; else if (had >= pace.need) pst.made_up++;
+    }
+    if (!paced) {
+        /* The GPU of a 3DS keeps up with the game; the host worker may not, and the game then runs several frames ahead of
            it and reuses vertex/texture memory the worker has not read yet (garbled text and sky, wrong frames). Hold the
            tick back while more than PWR_GX_MAXLAG commands are queued or running (0: never), so the game paces to the GPU. */
         static int maxlag = -1; if (maxlag < 0) { const char *e = getenv("PWR_GX_MAXLAG"); maxlag = e ? atoi(e) : 1; }
         int lag = gx_busy;
         for (int q = 0; shmem && shmem->addr && q < nthreads; q++) lag += rd8(sh() + 0x801u + 0x200u * (uint32_t)q);
-        gxs_vb++; g_gsp_vblanks++;
         if (maxlag > 0 && lag > maxlag) {
+            gxs_vb++; g_gsp_vblanks++;
             GXT("vblank held (lag %d)\n", lag); vblank_held = 1; gxs_held++; g_gsp_vblanks_held++;
             if (!vblank_held_at) vblank_held_at = gxs_now();
             vb_hold_note(h0, 0);
             pthread_mutex_unlock(&G); return;
         }
     }
-    GXT("vblank\n");
+    gxs_vb++; g_gsp_vblanks++;
+    GXT("%s\n", keep ? "vblank kept" : "vblank");
     /* (#37, 2.5.4) the render targets land before the VBlank wakes the game's threads, not after: woken first, the game's
        frame thread asked for this lock at once and waited out the landing (a PC: 0.27 ms of the main thread's 0.29 ms
        hold, every frame; a phone's landing takes longer), and a woken thread could read a target that had not landed.
        PWR_LAND_AFTER_VBLANK=1: after, as before. */
     static int after = -1; if (after < 0) after = getenv("PWR_LAND_AFTER_VBLANK") != NULL;
-    if (after) deliver_vblank();
+    if (after && !keep) deliver_vblank();
     {   /* render targets' downloads still on their way land once a frame, while the worker is idle (the game's own code could
            read a target; on a 3DS the GPU has written it long before). PWR_VK_NO_VBLANK_WB=1: not here */
         static int off = -1; if (off < 0) off = getenv("PWR_VK_NO_VBLANK_WB") != NULL;
@@ -427,7 +718,7 @@ void gsp_vblank(void) {
         pica_vk_ask_vblank();   /* (OpenGL: the worker reads out what it put off, at its next wait: busy or not now) */
         if (pica_vk_owed_asked() && !gx_busy) gx_wake_up();
         const uint64_t land = gxs_now() - l0;
-        if (!after) deliver_vblank();
+        if (!after && !keep) deliver_vblank();
         vb_hold_note(h0, land);
     }
     pthread_mutex_unlock(&G);
@@ -447,7 +738,7 @@ int gsp_screens(ScreenSource *top, ScreenSource *bottom) {
             if (now - since < 40000000u) top->addr = shown;
         }
     }
-    if (top->valid && fi_has_picture() && !video_stereo()) top->addr = FI_OUT_VA;   /* frame interpolation's picture (frame_interp.c) */
+    if (top->valid && !fib.off && fi_has_picture() && !video_stereo()) top->addr = FI_OUT_VA;   /* frame interpolation's picture (frame_interp.c) */
     return top->valid || bottom->valid;
 }
 
@@ -881,6 +1172,11 @@ static pthread_cond_t fi_done_cv = PTHREAD_COND_INITIALIZER;
 static void gsp_fi_replay(double t) {
     const uint8_t *arena; const FiCmd *cmds; int ncmd; const SBuf *start;
     if (!fi_replay_begin(t, &arena, &cmds, &ncmd, &start)) return;
+    {   /* PWR_FI_SLOW_MS=<ms>[@<s>] (a test): each picture takes the GX thread that much longer (from that run time on) */
+        static double ms = -1, from; static uint64_t t0;
+        if (ms < 0) { const char *e = getenv("PWR_FI_SLOW_MS"), *a = e ? strchr(e, '@') : NULL; ms = e ? atof(e) : 0; from = a ? atof(a + 1) : 0; t0 = gxs_now(); }
+        if (ms > 0 && (double)(gxs_now() - t0) / 1e9 >= from) { const uint64_t end = gxs_now() + (uint64_t)(ms * 1e6); while (gxs_now() < end) sched_yield(); }
+    }
     SBuf live = { 0 };
     pica_state_save(&live);
     { SRd r = { start->p, start->n, 0, 0 }; pica_state_load(&r); }
@@ -919,8 +1215,16 @@ static void gsp_fi_replay(double t) {
    (more_ms, 2026-12-07: on a Steam Deck a picture takes 6-7 ms of the worker, and one asked while a command list of the
    game's ran began a few ms later and came after the half tick: shown a tick late, 92 of 241 pictures in a busy 1-1) */
 static unsigned fi_begun_seq;   /* the picture the worker is making (or made last) */
+static int fi_asked_open(void) { return fi_req_seq != fi_done_seq; }
 int gsp_fi_request(double t, int wait_ms, int more_ms) {
     g_lock();
+    static int all = -1; if (all < 0) all = getenv("PWR_FI_ALL") != NULL || pace_old();
+    if (!all && pace_behind() && gxs_now() / 1e6 - fib.made_at < 1000.0 / 60) {   /* the game is behind: it comes first (fib, above) */
+        GXT("fi left out\n");
+        fib.left_out++;
+        pthread_mutex_unlock(&G);
+        return -3;
+    }
     fi_req_t = t;
     const unsigned want = ++fi_req_seq;
     GXT("fi ask %u (worker %s)\n", want, gx_busy ? "busy" : "idle");
@@ -980,6 +1284,9 @@ static void *gx_worker(void *arg) {
                 const unsigned seq = fi_req_seq; const double t = fi_req_t;
                 gx_busy = 1; fi_begun_seq = seq;
                 GXT("fi begin %u\n", seq);
+                const uint64_t fi_t0 = gxs_now();
+                fib.making = 1; fib.blocked_from = 0;
+                for (int q = 0; shmem && shmem->addr && q < nthreads; q++) if (rd8(sh() + 0x801u + 0x200u * (uint32_t)q)) fib.blocked_from = fi_t0;
                 pthread_mutex_unlock(&G);
                 stage_set(STAGE_GX, "making a picture between two game frames (frame interpolation)");
                 gsp_fi_replay(t);
@@ -987,6 +1294,14 @@ static void *gx_worker(void *arg) {
                 g_lock();
                 gx_busy = 0; pthread_cond_broadcast(&gx_idle);
                 fi_done_seq = seq; pthread_cond_broadcast(&fi_done_cv);
+                {   /* (what it took, and how much of that the game waited: fib) */
+                    const uint64_t n = gxs_now(); const double ms = (n - fi_t0) / 1e6;
+                    fib.picture_dev += (fabs(ms - (fib.picture_ms > 0 ? fib.picture_ms : ms)) - fib.picture_dev) * 0.1;
+                    fib.picture_ms = fib.picture_ms > 0 ? fib.picture_ms * 0.9 + ms * 0.1 : ms;
+                    if (fib.blocked_from) fib.blocked_ms += (n - fib.blocked_from) / 1e6;
+                    fib.pictures++; fib.making = 0; fib.made_at = n / 1e6;
+                    if (fib.every) { fib.off = 0; g_shown_frames++; }
+                }
                 GXT("fi end %u\n", seq);
                 continue;
             }
@@ -1015,7 +1330,7 @@ static void *gx_worker(void *arg) {
         g_lock();
         gx_busy = 0; pthread_cond_broadcast(&gx_idle);
         gx_done(w, gxs_t0, irqs);
-        gxl_end = gxs_now();
+        gxl_end = gxl_done_at = gxs_now(); fib.commands++;
         spin_until = k_power_saving() ? 0 : gxl_end + spin_ns;   /* power-saving waits: straight to sleep (kernel.c) */
     }
     return NULL;
@@ -1127,6 +1442,7 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s) {
             }
         }
         GXT("trigger by k%d\n", k_current_index());
+        if (fib.making && !fib.blocked_from) fib.blocked_from = gxs_now();
         { uint64_t n = gxs_now(); if (gxl_end) { gxl_et += n - gxl_end; gxl_etn++; gxl_end = 0; } if (!gx_busy) gxl_trig = n; }
         {   /* PWR_GX_SYNC_MAX=<bytes>: the 3DS GPU finishes a small command list before the CPU gets far, and the game then reuses
                the vertex and texture memory (the face library builds a Mii face from many tiny lists in one work buffer). Our GPU
@@ -1280,4 +1596,5 @@ void gsp_state_load(SRd *r) {    /* under G (gsp_quiesce) */
     for (uint32_t k = 0; k < nz && !r->bad; k++) { uint32_t i = sr_u32(r), v = sr_u32(r); if (i < HWREG_SIZE / 4) hwregs[i] = v; }
     for (int t = 0; t < MAX_GSP_QUEUES; t++) for (int s = 0; s < 15; s++) { free(snaps[t][s].data); snaps[t][s].data = NULL; }
     snap_n = 0; irq_hold = 0; nheld = 0; gx_pending = 0; spin_until = 0;
+    pace.waiting = pace.armed = pace.given = pace.kept = pace.late = pace.seen = 0; pace.loaded = 1; pace.went_at = 0; fib.settle = gxs_now() / 1e6 + FIB_SETTLE;   /* (the VBlanks as they come till the game's next wait) */
 }
