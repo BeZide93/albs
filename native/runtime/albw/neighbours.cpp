@@ -78,6 +78,7 @@ void albw_coop_frame(CPU* c);   // coop.cpp
 bool albw_seamless_before(int* course, int* scene);   // seamless.cpp: the area left, while its things are still there
 bool albw_seamless_plants_wait(void);                 // ... whether the plants of the area Link came into are still to be made
 float pica_fade(void);             // pica.c: how far the game has faded the top screen to black
+int albw_camera_view(float m[12], float* cot);   // screen.cpp: the world camera's axes and place, as last culled with, and the cotangent of half its height
 unsigned albw_world_camera(float out[6]);   // screen.cpp: the world camera's place and the way back from what it looks at
 }
 
@@ -160,6 +161,16 @@ constexpr Kind kKinds[] = {
 };
 struct Thing { uint8_t kind, look; float x, y, z, ax, ay; };   // (look: grass has two; ax, ay: turned, in radians)
 std::map<std::pair<int, int>, std::vector<Thing>> things;
+// How far each kind reaches: the middle of its model's height and the way from there to its furthest corner (its file read: ReadTerrain)
+std::atomic<float> kind_up[std::size(kKinds)], kind_reach[std::size(kKinds)];
+// All that is in an area's land model, on the map: x, y, z from, x, y, z to (ReadAreas, in areas' order; as it is once read)
+using Box = std::array<float, 6>;
+std::vector<Box> boxes;
+std::map<std::pair<int, int>, Box> land_boxes;
+// ... and by columns of 8 units: a chasm in a corner (Lorule's go down to -59) is no reason to draw the whole area. With all of it first
+constexpr float kColumn = 8.f;
+std::vector<std::vector<Box>> columns;
+std::map<std::pair<int, int>, std::map<std::pair<int, int>, std::pair<float, float>>> land_columns;
 // The water of each area (course, scene), its triangles in the world (ReadAreas; as they are once read)
 using Tri = std::array<float, 9>;
 std::map<std::pair<int, int>, std::vector<Tri>> waters;
@@ -469,8 +480,34 @@ void ReadBare(const std::vector<uint8_t>& raw, const Area& a) {
             const BchMesh* m = &md->meshes[k];
             const BchAttrib* pa = bch_mesh_attr(m, BCH_ATTR_POSITION);
             if (const int what = Behind(md, m)) behind[{a.course, a.scene}] |= what;
-            if (!pa || !m->vertex_count || !IsLand(md, m)) continue;
+            if (!pa || !m->vertex_count) continue;
             MeshPoints(md, m, pa, bones, vx, vy, vz);
+            Box& box = land_boxes.try_emplace({a.course, a.scene}, Box{1e9f, 1e9f, 1e9f, -1e9f, -1e9f, -1e9f}).first->second;
+            for (uint32_t v = 0; v < m->vertex_count; v++) {
+                const float at[3] = {vx[v] + a.x, vy[v], vz[v] + a.z};
+                for (int q = 0; q < 3; q++) { box[q] = std::min(box[q], at[q]); box[q + 3] = std::max(box[q + 3], at[q]); }
+            }
+            auto& cols = land_columns[{a.course, a.scene}];
+            for (int si = 0; si < m->submesh_count; si++) {
+                const BchSubMesh* sm = &m->submeshes[si];
+                const uint32_t step = sm->primitive == 0 ? 3 : 1;   // (a strip or a fan: any three in a row, and a fan's first with them)
+                for (uint32_t t = 0; t + 2 < sm->index_count; t += step) {
+                    float lo[3] = {1e9f, 1e9f, 1e9f}, hi[3] = {-1e9f, -1e9f, -1e9f};
+                    for (int c = 0; c < (sm->primitive == 2 ? 4 : 3); c++) {
+                        const uint32_t e = c == 3 ? 0 : t + static_cast<uint32_t>(c), v0 = sm->index_16bit ? static_cast<uint32_t>(sm->indices[2 * e] | sm->indices[2 * e + 1] << 8) : sm->indices[e];
+                        const uint32_t v = v0 < m->vertex_count ? v0 : 0u;
+                        const float at[3] = {vx[v] + a.x, vy[v], vz[v] + a.z};
+                        for (int q = 0; q < 3; q++) { lo[q] = std::min(lo[q], at[q]); hi[q] = std::max(hi[q], at[q]); }
+                    }
+                    const auto cell = [](float v) { return static_cast<int>(std::floor(v / kColumn)); };
+                    for (int i = cell(lo[0]); i <= cell(hi[0]); i++)
+                        for (int j = cell(lo[2]); j <= cell(hi[2]); j++) {
+                            auto& y = cols.try_emplace({i, j}, std::pair<float, float>{1e9f, -1e9f}).first->second;
+                            y.first = std::min(y.first, lo[1]); y.second = std::max(y.second, hi[1]);
+                        }
+                }
+            }
+            if (!IsLand(md, m)) continue;
             for (int si = 0; si < m->submesh_count; si++) {
                 const BchSubMesh* sm = &m->submeshes[si];
                 if (sm->primitive != 0) continue;
@@ -710,6 +747,15 @@ void ReadAreas() {
             keep.push_back(a);
             break;
         }
+    }
+    for (const Area& a : keep) {   // (the forest: its trees are of kWoodFrom's height, and reach a little over its square)
+        Box b = {a.x - a.hx - 6.f, -1e3f, a.z - a.hz - 6.f, a.x + a.hx + 6.f, 1e3f, a.z + a.hz + 6.f};
+        for (const Area& f : keep) if (f.wood < 0 && f.course == a.course && f.archive == (a.wood < 0 ? a.archive : std::string(kWoodFrom[a.course])))
+            if (const auto it = land_boxes.find({f.course, f.scene}); it != land_boxes.end()) { if (a.wood < 0) b = it->second; else { b[1] = it->second[1]; b[4] = it->second[4]; } }
+        boxes.push_back(b);
+        columns.emplace_back();
+        if (const auto it = land_columns.find({a.course, a.scene}); a.wood < 0 && it != land_columns.end())
+            for (const auto& [at, y] : it->second) columns.back().push_back({static_cast<float>(at.first) * kColumn, y.first, static_cast<float>(at.second) * kColumn, static_cast<float>(at.first + 1) * kColumn, y.second, static_cast<float>(at.second + 1) * kColumn});
     }
     std::lock_guard<std::mutex> g(areas_lock);
     areas = std::move(keep);
@@ -1404,6 +1450,29 @@ bool OtherLook(std::vector<uint8_t>& raw) {
     bch_free(&bf);
     return ok;
 }
+// a plant's model: the middle of its height, and how far its furthest corner is from there
+bool PlantSize(const std::vector<uint8_t>& raw, float& up, float& reach) {
+    BchFile bf;
+    std::memset(&bf, 0, sizeof bf);
+    if (bch_load(&bf, raw.data(), raw.size()) != 0) { bch_free(&bf); return false; }
+    float lo = 1e9f, hi = -1e9f, wide = 0.f;
+    for (int mi = 0; mi < bf.model_count; mi++) {
+        const BchModel* md = &bf.models[mi];
+        std::vector<float> bones(static_cast<size_t>(md->bone_count + 1) * 12), vx, vy, vz;
+        bch_bone_world(md, reinterpret_cast<float(*)[12]>(bones.data()));
+        for (int k = 0; k < md->mesh_count; k++) {
+            const BchMesh* m = &md->meshes[k];
+            const BchAttrib* pa = bch_mesh_attr(m, BCH_ATTR_POSITION);
+            if (!pa || !m->vertex_count) continue;
+            MeshPoints(md, m, pa, bones, vx, vy, vz);
+            for (uint32_t v = 0; v < m->vertex_count; v++) { lo = std::min(lo, vy[v]); hi = std::max(hi, vy[v]); wide = std::max(wide, std::hypot(vx[v], vz[v])); }
+        }
+    }
+    bch_free(&bf);
+    if (hi < lo) return false;
+    up = (lo + hi) / 2; reach = std::hypot(wide, (hi - lo) / 2);
+    return true;
+}
 Prepared ReadTerrain(const Area& a) {
     Prepared r;
     const double t0 = Ms();
@@ -1427,6 +1496,10 @@ Prepared ReadTerrain(const Area& a) {
             if (r.files.size() >= kMaxFiles || std::any_of(r.files.begin(), r.files.end(), [&](const auto& f2) { return f2.first == key_of; })) continue;
             std::vector<uint8_t> b = PlantFile(kKinds[g.kind], arc, files, key);
             if (g.look && !OtherLook(b)) b.clear();
+            if (!b.empty() && kind_reach[g.kind].load(std::memory_order_relaxed) == 0.f) {
+                float up = 0.f, reach = 0.f;
+                if (PlantSize(b, up, reach)) { kind_up[g.kind] = up; kind_reach[g.kind] = reach; }
+            }
             r.files.push_back({key_of, std::move(b)});
         }
     r.ms = Ms() - t0;
@@ -1532,7 +1605,40 @@ bool ThingsMake(const CPU& at, int i) {
     return true;
 }
 // those in the view shown, the others not (on: any at all)
-float view_x = 0, view_z = 0, view_hx = 0, view_hz = 0;   // the ground the view shows: its middle and half its size (FrameHook)
+// What the world camera sees: whether a box on the map, a little larger, reaches into its view. The areas about Link were all
+// drawn once their square was somewhere near (half of the view's size again on every side): 13 at Lorule Castle's south gate
+// with the areas around, 4 of them in the picture, and each goes through the game's models, its lists and AnimateAsHere
+// (2026-12-31; PWR_ALBW_NEIGHBOUR_SEEN=0: as before). By their heights: from Death Mountain what lies below is seen further out
+// PWR_ALBW_NEIGHBOUR_TURNS=<frames> (a test of what costs what, within one run): every so many frames the next of: 0 all of it,
+// 1 without the plants, 2 without the animations, 3 as without the areas around, 4 as with PWR_ALBW_NEIGHBOUR_SEEN=0
+int turn = 0;
+struct Look {
+    float m[12], tan_x = 0.f, tan_y = 0.f;
+    bool known = false;
+    void Take() {
+        static const bool on = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_SEEN"); return !(e && *e == '0'); }();
+        float cot = 0.f;
+        known = on && turn != 4 && albw_camera_view(m, &cot) && cot > 0.f && P::ViewScale() > 0.f && P::ViewScaleV() > 0.f;
+        if (!known) return;
+        tan_x = 1.05f * P::NativeAspect / (cot * P::ViewScale());
+        tan_y = 1.05f / (cot * P::ViewScaleV());
+    }
+    bool Sees(const Box& b, float more) const {
+        if (!known) return true;
+        for (int side = 0; side < 5; side++) {
+            float far = 0.f, len = 0.f;
+            for (int q = 0; q < 3; q++) {
+                const float right = m[4 * q], up = m[4 * q + 1], ahead = -m[4 * q + 2], from = m[4 * q + 3];
+                const float n = side == 0 ? tan_x * ahead - right : side == 1 ? tan_x * ahead + right : side == 2 ? tan_y * ahead - up : side == 3 ? tan_y * ahead + up : ahead;
+                far += std::max(n * (b[q] - from), n * (b[q + 3] - from));
+                len += n * n;
+            }
+            if (far + more * std::sqrt(len) < 0.f) return false;
+        }
+        return true;
+    }
+} look;
+float view_x = 0, view_z = 0, view_hx = 0, view_hz = 0;   // (no camera known: the ground it shows at Link's height, its middle and half its size: FrameHook)
 int ThingsShow(const CPU& at, int i, bool on) {
     const SlotRec s = ReadSlot(i);
     if (!s.things || s.area < 0 || s.area >= static_cast<int>(areas.size())) return 0;
@@ -1544,7 +1650,9 @@ int ThingsShow(const CPU& at, int i, bool on) {
     for (uint32_t k = 0, n = std::min<uint32_t>(rd32(s.things + 8), rd32(s.things + 4)); k < n; k++) {
         const uint32_t e = s.things + kThingHead + 8 * k, model = rd32(e);
         const Thing& g = all->second[k];
-        const bool want = on && model && std::fabs(g.x - view_x) < view_hx + kAround && std::fabs(g.z - view_z) < view_hz + kAround;
+        const float up = g.y + kind_up[g.kind].load(std::memory_order_relaxed), reach = kind_reach[g.kind].load(std::memory_order_relaxed);
+        const bool want = on && model && (look.known ? look.Sees({g.x, up, g.z, g.x, up, g.z}, reach > 0.f ? reach + .5f : 5.f)
+                                                     : std::fabs(g.x - view_x) < view_hx + kAround && std::fabs(g.z - view_z) < view_hz + kAround);
         shown += want;
         if (!model || (rd32(e + 4) != 0) == want) continue;
         Call(at, kSetVisible, model, want);
@@ -1693,7 +1801,7 @@ void LightAsHere(const CPU& at) {
 // the cracks are hidden until Link can go into them, here they showed (2026-12-30; PWR_ALBW_NEIGHBOUR_ANIMS=0: as before)
 void AnimateAsHere(const CPU& at, int course) {
     static const bool can = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_ANIMS"); return !(e && *e == '0') && rt_has_code(kAddAnim) && rt_has_code(kBindAnim) && rt_has_code(kApplyAnim) && rt_has_code(kSlitMeshes); }();
-    const uint32_t mgr = can ? rd32(kMapMgr) : 0;
+    const uint32_t mgr = can && turn != 2 ? rd32(kMapMgr) : 0;
     if (mgr < 0x00100000u || !k_region_state(mgr)) return;
     const uint32_t shared = rd32(mgr + kSharedRes), slits = rd8(kSlitsOn) ? 2u : 1u;
     const double t0 = Ms();
@@ -1802,8 +1910,24 @@ void OtherAreaHook(CPU* c) {
     }
 }
 
+int plants_shown = 0;   // (for the times below)
+void Frame(CPU* c);
 void FrameHook(CPU* c) {
+    if (dbg < 2) { Frame(c); return; }
+    // what all of this costs the game's thread, and what is drawn for it, every 5 s
+    static double sum = 0, most = 0; static unsigned frames = 0, plants = 0, lands = 0;
+    const double t0 = Ms();
+    Frame(c);
+    const double t = Ms() - t0;
+    sum += t; most = std::max(most, t); plants += plants_shown;
+    if (rd32(kBlock) == kMagic) for (int i = 0; i < kSlots; i++) if (const SlotRec s = ReadSlot(i); s.area >= 0 && !s.hidden) lands++;
+    if (++frames < 300) return;
+    std::fprintf(stderr, "albw: neighbours: a frame's work here: %.3f ms, at most %.2f; %.1f areas and %.1f plants shown\n", sum / 300., most, lands / 300., plants / 300.);
+    sum = most = 0; frames = plants = lands = 0;
+}
+void Frame(CPU* c) {
     frame_no++;
+    plants_shown = 0;
     k_frame_thread_note();   // (kernel.c: the log's late frames)
     albw_coop_frame(c);   // (coop.cpp: the other players' swords and shields go before their area does)
     static const bool off = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOURS"); return e && *e == '0'; }();
@@ -1924,8 +2048,6 @@ void FrameHook(CPU* c) {
     if (const size_t most = around ? kSlots : kInView + (fresh ? 1 : 0); cand.size() > most) cand.resize(most);
     // what is no longer wanted goes: at once with the land only; with the areas around one a frame, once Link is well in the new
     // area (up to seven go at an edge, each with a hundred plants)
-    view_x = vx; view_z = vz;
-    view_hx = half_x > 0.f ? half_x : reach_x; view_hz = half_x > 0.f ? half_z : reach_z;
     bool freed = false;
     for (int i = 0; i < kSlots; i++) {
         const SlotRec s = ReadSlot(i);
@@ -1937,15 +2059,38 @@ void FrameHook(CPU* c) {
         SlotFree(at, i, "out of view");
         freed = true;
     }
-    for (int i = 0; i < kSlots; i++) if (const SlotRec s = ReadSlot(i); s.area >= 0) Show(at, i, shown.count(s.area) != 0);
+    view_x = vx; view_z = vz;
+    view_hx = half_x > 0.f ? half_x : reach_x; view_hz = half_x > 0.f ? half_z : reach_z;
+    look.known = false;
+    if (half_x > 0.f) look.Take();   // (the camera of a frame before: how far it goes in one is in the 2)
+    static unsigned seen_at[kSlots];
+    static const unsigned turns = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_TURNS"); return e ? static_cast<unsigned>(std::max(std::atoi(e), 0)) : 0u; }();
+    if (turns) {
+        static unsigned began = 0;
+        if (!began) began = frame_no;
+        if ((frame_no - began) % turns == 0) { turn = static_cast<int>((frame_no - began) / turns % 5); std::fprintf(stderr, "albw: neighbours: turn %d\n", turn); }
+        if (turn == 3) { shown.clear(); for (const auto& w : cand) if (shown.size() < kInView && w.first < 1e6f) shown.insert(w.second); }
+    }
+    for (int i = 0; i < kSlots; i++) {
+        const SlotRec s = ReadSlot(i);
+        if (s.area < 0) continue;
+        bool on_view = shown.count(s.area) != 0;
+        if (on_view && s.area < static_cast<int>(boxes.size())) {
+            const std::vector<Box>& parts = columns[s.area];
+            if (look.Sees(boxes[s.area], 2.f) && (parts.empty() || std::any_of(parts.begin(), parts.end(), [](const Box& b) { return look.Sees(b, 2.f); }))) seen_at[i] = frame_no;
+            on_view = frame_no - seen_at[i] < 30;   // (not on and off again at the view's edge)
+        }
+        Show(at, i, on_view);
+    }
     int plants = 0, before_course = -1, before_scene = -1;
     const bool before = albw_seamless_before(&before_course, &before_scene);
     for (int i = 0; i < kSlots; i++) {
         const SlotRec s = ReadSlot(i);
         if (s.area < 0 || s.area >= static_cast<int>(areas.size()) || !s.things) continue;
         if ((&areas[s.area] == here && !albw_seamless_plants_wait()) || (before && areas[s.area].course == before_course && areas[s.area].scene == before_scene)) Own(i, true);
-        plants += ThingsShow(at, i, around && !s.hidden && !ReadSlot(i).own);
+        plants += ThingsShow(at, i, around && shown.count(s.area) && !ReadSlot(i).own && ThingsCan() && turn != 1 && turn != 3);
     }
+    plants_shown = plants;
     if (dbg > 1) { static int told = -1; if (plants != told) { told = plants; std::fprintf(stderr, "albw: neighbours: frame %u: %d plants shown\n", frame_no, plants); } }
     // the nearest wanted area not loaded, one a frame, into a slot free for 3 frames (the game's last command list may
     // still read the bytes of one freed now). What does not show waits while the game is busy with a new area, and leaves
