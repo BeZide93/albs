@@ -24,6 +24,7 @@ uint32_t pica_vs_prog[4096 + 128], pica_vs_version;   /* program words, then the
 static uint32_t prog_ptr, swz_ptr;
 V4 pica_vs_cf[96];                      /* float uniforms */
 #define cf pica_vs_cf
+uint32_t pica_cf_set[3];                /* those set since frame_interp.c last looked: what a draw was given (its bones), and what an older one left */
 static uint32_t uni_idx, uni_buf[4], uni_n;
 static V4 fixed_attr[16];
 static uint32_t fixed_idx, fixed_buf[3], fixed_n;
@@ -68,8 +69,8 @@ void pica_sw_write(uint32_t id, uint32_t v) {
         if (getenv_sample()) { static int nn; uint32_t ex = (v >> 23) & 0xff;
             if (nn < 6 && (R(0x2C0) >> 31) && ex == 0xff) { nn++; fprintf(stderr, "sw: NaN uniform word %08x idx=%u n=%u mode=%08x reg=%03x\n", v, uni_idx, uni_n, R(0x2C0), id); } }
         if (R(0x2C0) >> 31) {   /* f32 mode: w, z, y, x */
-            if (uni_n == 4) { if (uni_idx < 96) cf[uni_idx] = (V4){ f32u(uni_buf[3]), f32u(uni_buf[2]), f32u(uni_buf[1]), f32u(uni_buf[0]) }; uni_idx++; uni_n = 0; }
-        } else if (uni_n == 3) { if (uni_idx < 96) cf[uni_idx] = unpack_f24x4(uni_buf); uni_idx++; uni_n = 0; }
+            if (uni_n == 4) { if (uni_idx < 96) cf[uni_idx] = (V4){ f32u(uni_buf[3]), f32u(uni_buf[2]), f32u(uni_buf[1]), f32u(uni_buf[0]) }; pica_cf_set[(uni_idx >> 5) % 3] |= 1u << (uni_idx & 31); uni_idx++; uni_n = 0; }
+        } else if (uni_n == 3) { if (uni_idx < 96) cf[uni_idx] = unpack_f24x4(uni_buf); pica_cf_set[(uni_idx >> 5) % 3] |= 1u << (uni_idx & 31); uni_idx++; uni_n = 0; }
         break;
     case 0x2CB: prog_ptr = v & 0xfff; break;
     case 0x2CC: case 0x2CD: case 0x2CE: case 0x2CF: case 0x2D0: case 0x2D1: case 0x2D2: case 0x2D3:
@@ -113,6 +114,7 @@ void pica_sw_uniforms(const void *words, uint32_t n) {
         if (!uni_n && n >= per) {   /* a whole register */
             uint32_t b[4]; memcpy(b, w, per * 4); w += per * 4; n -= per;
             if (uni_idx < 96) cf[uni_idx] = f32 ? (V4){ f32u(b[3]), f32u(b[2]), f32u(b[1]), f32u(b[0]) } : unpack_f24x4(b);
+            pica_cf_set[(uni_idx >> 5) % 3] |= 1u << (uni_idx & 31);
             uni_idx++; memcpy(uni_buf, b, per * 4);
             continue;
         }
@@ -882,6 +884,68 @@ static Vtx shade_vertex(uint32_t index) {
     v.quat = (V4){ sem[4], sem[5], sem[6], sem[7] };
     v.view[0] = sem[18]; v.view[1] = sem[19]; v.view[2] = sem[20];
     return v;
+}
+
+/* frame_interp.c PWR_FI_ERR (a test): where this draw's vertex is in clip space with the uniforms as they are now */
+void pica_vertex_at(uint32_t index, V4 *pos) { *pos = shade_vertex(index).pos; }
+
+/* The uniform vectors (c0-c95) the draw's vertex shader can read, from its entry point through every branch it can take (the ones on
+   its bool uniforms as these are now): reads[] by number, table[] those read by an address register, a table of matrices from its first
+   number on. What another draw left in the vectors a shader does not read says nothing about its draw (frame_interp.c).
+   (Here and not in pica_vsgen.c, whose text is the version of the players' shader caches.) */
+static uint32_t rd_mask[3], rd_table[3]; static int rd_left;
+static void rd_note(uint32_t reg, uint32_t rel) {
+    if (reg < 0x20) return;
+    const uint32_t c = reg - 0x20; if (c >= 96) return;
+    if (!rel) { rd_mask[c >> 5] |= 1u << (c & 31); return; }
+    for (uint32_t r = c; r < (c < 85 ? 85u : 96u); r++) { rd_table[r >> 5] |= 1u << (r & 31); rd_mask[r >> 5] |= 1u << (r & 31); }   /* (a table ends before c85 at the latest) */
+}
+static int rd_walk(uint32_t pc, uint32_t end, int depth) {   /* 1: the program ended on every way through */
+    if (depth > 10) { rd_left = 0; return 1; }
+    while (pc < end && pc < 4096) {
+        if (--rd_left <= 0) return 1;
+        const uint32_t ins = prog[pc], op = ins >> 26, to = (ins >> 10) & 0xfff, num = ins & 0xff;
+        const int yes = (int)(R(0x2B0) >> ((ins >> 22) & 15) & 1);
+        if (op >= 0x30) {   /* MAD, MADI */
+            const uint32_t rel = (ins >> 22) & 3;
+            if (op < 0x38) rd_note((ins >> 5) & 0x7f, rel); else rd_note((ins >> 10) & 0x7f, rel);
+            pc++; continue;
+        }
+        if (op < 0x20 || op >= 0x2e) {
+            const uint32_t rel = (ins >> 19) & 3;
+            if (op >= 0x18 && op <= 0x1b) rd_note((ins >> 7) & 0x7f, rel); else rd_note((ins >> 12) & 0x7f, rel);
+            pc++; continue;
+        }
+        switch (op) {   /* (as vs_run) */
+        case 0x22: return 1;
+        case 0x20: return 0;
+        case 0x24: if (rd_walk(to, to + num, depth + 1)) return 1; pc++; break;
+        case 0x25: rd_walk(to, to + num, depth + 1); pc++; break;
+        case 0x26: if (yes && rd_walk(to, to + num, depth + 1)) return 1; pc++; break;
+        case 0x27: if (yes ? rd_walk(pc + 1, to, depth + 1) : rd_walk(to, to + num, depth + 1)) return 1; pc = to + num; break;
+        case 0x28: { const int a = rd_walk(pc + 1, to, depth + 1), b = rd_walk(to, to + num, depth + 1); if (a && b) return 1; pc = to + num; break; }
+        case 0x29: rd_walk(pc + 1, to + 1, depth + 1); pc = to + 1; break;
+        case 0x2c: rd_walk(to, end, depth + 1); pc++; break;
+        case 0x2d: if (yes != (int)(num & 1)) pc = to; else pc++; break;
+        default: pc++; break;
+        }
+    }
+    return 0;
+}
+void pica_vs_reads(uint32_t reads[3], uint32_t table[3]) {
+    extern uint64_t pica_vsgen_key(void);
+    static struct { uint64_t key; uint32_t reads[3], table[3]; } known[1024];
+    const uint64_t key = (pica_vsgen_key() ^ (uint64_t)(R(0x2B0) & 0xffff) << 48) | 1;
+    const unsigned at = (unsigned)(key >> 1 ^ key >> 23 ^ key >> 45) & 1023;
+    if (known[at].key != key) {
+        memset(rd_mask, 0, sizeof rd_mask); memset(rd_table, 0, sizeof rd_table); rd_left = 200000;
+        rd_walk(R(0x2BA) & 0xffff, 4096, 0);
+        if (rd_left <= 0) memset(rd_mask, 0xff, sizeof rd_mask);   /* (too winding: any of them) */
+        known[at].key = key; memcpy(known[at].reads, rd_mask, sizeof rd_mask); memcpy(known[at].table, rd_table, sizeof rd_table);
+        static int lg = -1; if (lg < 0) lg = getenv("PWR_FI_READS") != NULL;   /* (PWR_FI_READS=1: each shader's, a test) */
+        if (lg) fprintf(stderr, "shader reads: entry %x bools %04x reads c %08x %08x %08x, tables %08x %08x %08x (%d steps)\n", R(0x2BA) & 0xffff, R(0x2B0) & 0xffff, rd_mask[0], rd_mask[1], rd_mask[2], rd_table[0], rd_table[1], rd_table[2], 200000 - rd_left);
+    }
+    memcpy(reads, known[at].reads, sizeof rd_mask); memcpy(table, known[at].table, sizeof rd_table);
 }
 
 /* ---------------- textures ---------------- */

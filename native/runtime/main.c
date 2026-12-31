@@ -1209,6 +1209,7 @@ int main(int argc, char **argv) {
     albw_textures_start();
     { extern void gsp_hook_enqueue(void); gsp_hook_enqueue(); }
     gsp_pace_install();
+    fi_particles_install();   /* (frame_interp.c: each particle of the effects says which it is) */
     { extern void albw_gx_trace_install(void); albw_gx_trace_install(); }   /* PWR_ALBW_GXQ_TRACE (albw/gx_trace.cpp) */
     { extern void albw_hooklog_install(void); albw_hooklog_install(); }   /* PWR_ALBW_HOOKLOG (albw/gx_trace.cpp) */
     { extern void albw_snd_trace_install(void); albw_snd_trace_install(); }   /* PWR_ALBW_SNDTRACE (albw/gx_trace.cpp) */
