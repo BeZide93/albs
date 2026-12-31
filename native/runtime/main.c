@@ -284,8 +284,9 @@ static int display_timing(double *period, double *vblank) { (void)period; (void)
 static struct { pthread_mutex_t lock; int ok; double period, vblank; } display_known = { .lock = PTHREAD_MUTEX_INITIALIZER };   /* the display's clock as last read, for vblank_next */
 static double next_tick(double next, int fps) {
     double step = fps > 60 ? 1.0 / fps : 1.0 / 60.0;
-    if (fps >= FPS_UNLIMITED) {   /* no fixed rate: a millisecond after the tick before, or at once; the game's VBlanks by the host clock */
+    if (fps >= FPS_UNLIMITED) {   /* no fixed rate: a millisecond after the tick before, or at once (as at 144 where the time is short: gsp.c); the game's VBlanks by the host clock */
         pthread_mutex_lock(&display_known.lock); display_known.ok = 0; pthread_mutex_unlock(&display_known.lock);
+        if (!gsp_fi_more()) return next + 1.0 / 144;
         const double t = now_s();
         return next + 0.001 > t ? next + 0.001 : t;
     }
@@ -1270,6 +1271,8 @@ int main(int argc, char **argv) {
         }
         rate_follow(now_s());
         fps = g_fps;
+        const int fps_set = fps;
+        if (fps >= FPS_UNLIMITED && !gsp_fi_more()) fps = 144;   /* (unlimited, and no time for more: this pass as at 144) */
         { extern double g_gsp_frame_period_ms; g_gsp_frame_period_ms = 1000.0 / 60; }   /* (gsp.c: frames that missed their VBlank) */
         extern double g_main_part_max[5]; double pt0 = now_s(), pt1, pt2, pt3, pt4;   /* PWR_HITCH: each part's longest */
         stage_set(STAGE_MAIN, "reading input");
@@ -1318,7 +1321,7 @@ int main(int argc, char **argv) {
         { extern void albw_coop_tick(void); albw_coop_tick(); }   /* online co-op: what the others are told while Link stands still (albw/coop.cpp) */
         albw_camera_frame(now_s());   /* the camera zoom: the game's field of view widened for it (albw/camera_fov.cpp) */
         pt3 = now_s();
-        if (fi_enabled() && !video_stereo() && !fast_forward && gsp_fi_wanted(fps)) {   /* frame interpolation: the picture for this moment, made by the GX worker
+        if (fi_enabled() && !video_stereo() && !fast_forward && gsp_fi_wanted(fps_set)) {   /* frame interpolation: the picture for this moment, made by the GX worker
                                                    (gsp.c); not with stereoscopic 3D (it makes the left eye's only) */
             stage_set(STAGE_MAIN, "waiting for frame interpolation's picture");
             /* (the picture's time: this tick's, unless the loop is more than a tick behind it; unlimited: now) */
@@ -1327,8 +1330,8 @@ int main(int argc, char **argv) {
             if (fps >= FPS_UNLIMITED) t = fi_moment_new(t);   /* (nothing between the last picture and this moment: none) */
             /* (waiting at most half a tick: a picture late is shown at the next, the game's VBlank never held up; one the
                GX worker has begun by then, up to 85% of the tick: a Steam Deck's take 6-7 ms, gsp.c) */
-            /* (unlimited: until it is made; gsp_fi_request itself gives up after a step of the game) */
-            const int wait_ms = fps >= FPS_UNLIMITED ? 17 : (int)(500.0 / (fps > 0 ? fps : 60)) + 1, more_ms = fps >= FPS_UNLIMITED ? 17 : (int)(850.0 / (fps > 0 ? fps : 60)) - wait_ms;
+            /* (unlimited: as at 144, so that it asks for no fewer than there, 2026-12-30) */
+            const int rate = fps >= FPS_UNLIMITED ? 144 : fps > 0 ? fps : 60, wait_ms = (int)(500.0 / rate) + 1, more_ms = (int)(850.0 / rate) - wait_ms;
             if (t >= 0) { fi_asked++; const int r = gsp_fi_request(t, wait_ms, more_ms); if (r == -3) fi_asked--; else if (r <= 0) fi_missed++; if (r == -1) fi_missed_begun++; if (r == -2) fi_missed_behind++; }
         }
         int present = 1;
@@ -1381,7 +1384,7 @@ int main(int argc, char **argv) {
         frames++;
         stage_set(STAGE_MAIN, "timing the next tick (the display's refresh, DWM)");
         next = fast_forward ? next + 1.0 / 180.0   /* fast-forward: the game's 60 Hz 3 times as fast */
-                            : next_tick(next, fps);   /* VBlank at the frame rate above 60 (the game waits for it); the display's when that is the rate */
+                            : next_tick(next, fps_set);   /* VBlank at the frame rate above 60 (the game waits for it); the display's when that is the rate */
         stage_set(STAGE_MAIN, NULL);
         double t = now_s();
         if (t - last_stat >= 2.0) {   /* (before the sleep: after it, the lines held the next VBlank up by a few milliseconds) */

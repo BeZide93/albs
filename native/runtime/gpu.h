@@ -22,6 +22,7 @@ void gsp_vblank(void);                                         /* host 60 Hz tic
 void gsp_pace_install(void);                                   /* the game's wait for the VBlank followed: each VBlank a step */
 void gsp_pace_line(void);                                      /* the stats: the game's steps a second */
 int gsp_fi_wanted(int fps);                                    /* main.c, each tick above 60 FPS: a picture between two game frames, if there is time */
+int  gsp_fi_more(void);                                        /* main.c, the unlimited frame rate: as fast as it can, or as at 144 */
 int  gsp_screens(ScreenSource *top, ScreenSource *bottom);     /* current scan-out sources; 0 before any setup */
 void gsp_handle(KThread *t, uint32_t *cmd, KObject *s);
 
