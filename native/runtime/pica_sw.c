@@ -864,6 +864,9 @@ static Vtx shade_vertex(uint32_t index) {
     return v;
 }
 
+/* frame_interp.c PWR_FI_ERR (a test): where this draw's vertex is in clip space with the uniforms as they are now */
+void pica_vertex_at(uint32_t index, V4 *pos) { *pos = shade_vertex(index).pos; }
+
 /* ---------------- textures ---------------- */
 static const uint8_t mx[8] = { 0, 1, 4, 5, 16, 17, 20, 21 }, my[8] = { 0, 2, 8, 10, 32, 34, 40, 42 };
 const int pica_tex_bpp[14] = { 32, 24, 16, 16, 16, 16, 16, 8, 8, 8, 4, 4, 4, 8 };

@@ -594,6 +594,15 @@ static void match_frames(FiFrame *n, const FiFrame *p) {
             fputc('\n', stderr);
         }
     }
+    {   /* PWR_FI_SHOW=<shader hex, or ffff for all> (with PWR_FI_TRACE=<s>): that shader's draws in the first 40 frames from then on, their values (a test) */
+        static long want = -1; static int cnt; if (want < 0) { const char *e = getenv("PWR_FI_SHOW"); want = e ? strtol(e, NULL, 16) : 0; }
+        if (want && fi_trace(&cnt, 40)) for (int i = 0; i < n->ndraw; i++) {
+            const FiDraw *d = &n->draws[i]; if (want != 0xffff && d->key[0] != (uint32_t)want) continue;
+            fprintf(stderr, "fi show: frame %u draw %d <- %d vertices %08x indices %08x count %u texture %08x depth %d own %08x %08x %08x:", st_frames, i, n->match[i], d->key[1], d->key[2], d->key[3], d->key[4], d->depth, d->own[0], d->own[1], d->own[2]);
+            for (int r = 0; r < 96; r++) fprintf(stderr, " c%d (%g %g %g %g)", r, d->cf[r].x, d->cf[r].y, d->cf[r].z, d->cf[r].w);
+            fputc('\n', stderr);
+        }
+    }
     if (p) {   /* the same draws with the same uniforms: the frame before drawn again (fi_stats) */
         int same = n->ndraw == p->ndraw && n->ndraw > 0;
         for (int i = 0; same && i < n->ndraw; i++)
@@ -737,12 +746,14 @@ static int vtx_copy(FiFrame *f, int slot, FiDraw *d, int indexed) {
     st_vcopy += used; st_vcopies++;
     return 1;
 }
+static const char *er_what;   /* (PWR_FI_ERR) */
 static unsigned st_stood, st_stood_pics, stood_seen = ~0u;
 static uint32_t vsaved[14]; static int vredirected;   /* a run again's draw: its buffer registers as the list set them */
 const uint32_t *fi_draw_buffers(void) { return vredirected ? vsaved : NULL; }   /* (0x200, 0x227, 0x203 + 3 l; NULL: the draw's own registers hold them) */
 /* PWR_FI_WHY=<s>[,<pictures>] (a test): from that time on the test clock, every draw of that many pictures (2) with its
    key, its depth, stencil and write bits, its match and what was done with it */
 static void fi_why(const FiFrame *n, const FiFrame *p, int i, const char *what) {
+    er_what = what;
     static double from = -2, t0; static int left = 2; static unsigned pic, shown;
     if (from == -2) { const char *e = getenv("PWR_FI_WHY"), *c = e ? strchr(e, ',') : NULL; from = e ? atof(e) : -1; if (c) left = atoi(c + 1); t0 = now_s(); }
     if (from < 0 || left <= 0) return;
@@ -752,6 +763,86 @@ static void fi_why(const FiFrame *n, const FiFrame *p, int i, const char *what) 
     const FiDraw *d = &n->draws[i]; const int m = n->match[i];
     fprintf(stderr, "fi why %d: key %x %x %x %x %x, 107 %04x 105 %08x, match %d (%.4g): %s\n", i, d->key[0], d->key[1], d->key[2], d->key[3], d->key[4], pica_regs[0x107] & 0xffff, pica_regs[0x105],
             m, m >= 0 && m < p->ndraw ? cf_distance_own(d, &p->draws[m]) : -1.f, what);
+}
+/* PWR_FI_ERR=<from s>,<seconds> (a test): for that long, a dozen vertices of every draw of the pictures between are put through the
+   vertex shader with the frame before's values, with this frame's and with the picture's: how far the draw is from where it would be on
+   its way between the two frames, and how far it goes in one, in pixels of a 2160-line view of the 3DS's framing; a table by
+   shader, texture and what was done with it, the worst first. The draws without a pair are measured against the camera alone. */
+static struct { uint32_t shader, tex, n, held[3], far; const char *what; double err, worst, move, x, y; uint32_t quads; } er_t[1024]; static int er_n;
+static uint32_t er_held[3]; static int er_on; static unsigned er_pics, er_seen = ~0u, er_draws;
+static double er_sum, er_from = -2, er_to; static int er_indexed;
+static struct { uint32_t shader, tex, n; int row; V4 a, b; } er_h[512]; static int er_hn;   /* the vectors held, by shader, texture and row, each with its last example */
+static void er_hold(const FiDraw *d, int r, const V4 *a, const V4 *b) {
+    er_held[r >> 5] |= 1u << (r & 31);
+    int e = 0; while (e < er_hn && !(er_h[e].shader == d->key[0] && er_h[e].tex == d->key[4] && er_h[e].row == r)) e++;
+    if (e == er_hn) { if (er_hn == 512) return; er_hn++; er_h[e].shader = d->key[0]; er_h[e].tex = d->key[4]; er_h[e].row = r; }
+    er_h[e].n++; er_h[e].a = *a; er_h[e].b = *b;
+}
+static void er_vertex(const uint32_t *idx, int n, V4 *out) { extern void pica_vertex_at(uint32_t index, V4 *pos); for (int i = 0; i < n; i++) pica_vertex_at(idx[i], &out[i]); }
+static int er_moment(void) {
+    static double t0; static int said;
+    if (er_from == -2) { const char *e = getenv("PWR_FI_ERR"), *c = e ? strchr(e, ',') : NULL; er_from = e ? atof(e) : -1; er_to = er_from + (c ? atof(c + 1) : 2); t0 = now_s(); }
+    if (er_from < 0) return 0;
+    extern double albw_test_clock(double t0);
+    const double t = albw_test_clock(t0);
+    if (t < er_from || said) return 0;
+    if (t < er_to) return 1;
+    said = 1;
+    for (int a = 0; a < er_n; a++) for (int b = a + 1; b < er_n; b++) if (er_t[b].err > er_t[a].err) { typeof(er_t[0]) x = er_t[a]; er_t[a] = er_t[b]; er_t[b] = x; }
+    fprintf(stderr, "fi err: %u pictures, %u draws measured, %.0f pixels off in all, %.1f a picture\n", er_pics, er_draws, er_sum, er_pics ? er_sum / er_pics : 0.0);
+    for (int a = 0; a < er_n && a < 160; a++)
+        fprintf(stderr, "fi err: shader %x texture %x: %.2f a picture (%.1f draws, %.2f px each, the worst %.1f, moving %.2f a frame), up to %u quads, near %.0f %.0f, held %08x %08x %08x: %s\n", er_t[a].shader, er_t[a].tex, er_t[a].err / er_pics,
+                (double)er_t[a].n / er_pics, er_t[a].err / er_t[a].n, er_t[a].worst, er_t[a].move / er_t[a].n, er_t[a].quads, er_t[a].x / er_t[a].n, er_t[a].y / er_t[a].n, er_t[a].held[0], er_t[a].held[1], er_t[a].held[2], er_t[a].what);
+    for (int a = 0; a < er_hn; a++) fprintf(stderr, "fi held: shader %x texture %x c%d, %u times: (%g %g %g %g) -> (%g %g %g %g)\n", er_h[a].shader, er_h[a].tex, er_h[a].row, er_h[a].n, er_h[a].a.x, er_h[a].a.y, er_h[a].a.z, er_h[a].a.w, er_h[a].b.x, er_h[a].b.y, er_h[a].b.z, er_h[a].b.w);
+    return 0;
+}
+static void camera_rows(const FiFrame *n, const V4 now[3], V4 out[3]);
+static void fi_err(const FiFrame *n, const FiFrame *p, int i, int indexed) {
+    extern uint32_t pica_regs[];
+    if (i >= n->ndraw || !er_what) return;
+    const FiDraw *d = &n->draws[i]; const int m = n->match[i] >= 0 && n->match[i] < p->ndraw ? n->match[i] : -1;
+    const uint32_t base = (pica_regs[0x200] & 0x1fffffffu) << 3, ib = pica_regs[0x227], cnt = pica_regs[0x228];
+    const uint32_t iva = indexed ? pa_to_va(base + (ib & 0x0fffffffu)) : 0;
+    if (!cnt || cnt > 65536 || (indexed && !iva)) return;
+    uint32_t idx[12]; int ni = 0;
+    for (int k = 0; k < 12; k++) { const uint32_t at = (uint32_t)((uint64_t)cnt * (uint32_t)k / 12); idx[ni++] = !indexed ? pica_regs[0x22A] + at : (ib >> 31) ? rd16(iva + 2 * at) : rd8(iva + at); }
+    V4 now[96], A[12], B[12], C[12]; memcpy(now, pica_vs_cf, sizeof now);
+    er_vertex(idx, ni, C);
+    memcpy(pica_vs_cf, d->cf, sizeof now); er_vertex(idx, ni, B);
+    if (m >= 0) {
+        const FiDraw *e = &p->draws[m]; uint32_t keep[14]; int moved = 0;
+        if (d->vbase && e->vbase && d->key[3] == e->key[3]) {   /* (its vertices of that frame: made by the processor, some of them) */
+            keep[0] = pica_regs[0x200]; keep[1] = pica_regs[0x227]; for (int l = 0; l < 12; l++) keep[2 + l] = pica_regs[0x203 + 3 * l];
+            pica_regs[0x200] = (keep[0] & ~0x1fffffffu) | (e->vbase >> 3); if (indexed) pica_regs[0x227] = (keep[1] & 0xf0000000u) | e->ioff;
+            for (int l = 0; l < 12; l++) pica_regs[0x203 + 3 * l] = (keep[2 + l] & 0xf0000000u) | e->voff[l];
+            moved = 1;
+        }
+        memcpy(pica_vs_cf, e->cf, sizeof now); er_vertex(idx, ni, A);
+        if (moved) { pica_regs[0x200] = keep[0]; pica_regs[0x227] = keep[1]; for (int l = 0; l < 12; l++) pica_regs[0x203 + 3 * l] = keep[2 + l]; }
+    } else {   /* no pair: as if it had stood there in the frame before */
+        const double t = fi_t; fi_t = 0;
+        if (n->back_ok && d->cam_here) { V4 r[3]; camera_rows(n, &d->cf[ROW_CAM], r); memcpy(&pica_vs_cf[ROW_CAM], r, sizeof r); }
+        if (n->back_ok && d->cam_second) { V4 r[3]; camera_rows(n, &d->cf[ROW_SECOND], r); memcpy(&pica_vs_cf[ROW_SECOND], r, sizeof r); }
+        fi_t = t; er_vertex(idx, ni, A);
+    }
+    memcpy(pica_vs_cf, now, sizeof now);
+    double err = 0, move = 0, mx = 0, my = 0; int seen = 0;
+    for (int k = 0; k < ni; k++) {
+        if (!(A[k].w > 1e-4f) || !(B[k].w > 1e-4f) || !(C[k].w > 1e-4f)) continue;
+        const double ax = -A[k].y / A[k].w * 1800, ay = A[k].x / A[k].w * 1080, bx = -B[k].y / B[k].w * 1800, by = B[k].x / B[k].w * 1080, cx = -C[k].y / C[k].w * 1800, cy = C[k].x / C[k].w * 1080;
+        if (!isfinite(ax + ay + bx + by + cx + cy) || fabs(bx) > 2600 || fabs(by) > 1100) continue;   /* (out of the view) */
+        const double ex = ax + (bx - ax) * fi_t, ey = ay + (by - ay) * fi_t;
+        err += hypot(cx - ex, cy - ey); move += hypot(bx - ax, by - ay); mx += bx; my += by; seen++;
+    }
+    if (!seen) return;
+    err /= seen; move /= seen; mx /= seen; my /= seen;
+    if (er_seen != g_fi_pictures) { er_seen = g_fi_pictures; er_pics++; }
+    er_draws++; er_sum += err;
+    int e = 0; while (e < er_n && !(er_t[e].shader == d->key[0] && er_t[e].tex == d->key[4] && er_t[e].what == er_what)) e++;
+    if (e == er_n) { if (er_n == 1024) return; er_n++; er_t[e].shader = d->key[0]; er_t[e].tex = d->key[4]; er_t[e].what = er_what; }
+    er_t[e].n++; er_t[e].err += err; er_t[e].worst = fmax(er_t[e].worst, err); er_t[e].move += move; er_t[e].x += mx; er_t[e].y += my;
+    if (cnt / 6 > er_t[e].quads) er_t[e].quads = cnt / 6;
+    if (err > .05) for (int w = 0; w < 3; w++) er_t[e].held[w] |= er_held[w];
 }
 /* A draw of the world drawn as in N (new in the view, a batch of objects, a place it was put in at once): everything of it
    but the camera. As in N with the camera too, it stood still on the screen while the world moved past, and jumped when
@@ -843,6 +934,7 @@ void fi_draw_pre(int indexed) {
     }
     const int i = replay_draw++;
     if (cur_i < 0 || prev_i < 0) return;
+    er_what = NULL; er_on = er_moment(); er_held[0] = er_held[1] = er_held[2] = 0; er_indexed = indexed;
     const FiFrame *n = &frames[cur_i], *p = &frames[prev_i];
     {   /* PWR_FI_ALIGNLOG=1 (a test): a run again's draw that is not the one recorded at its place (the first a picture) */
         static int al = -1; if (al < 0) al = getenv("PWR_FI_ALIGNLOG") != NULL;
@@ -1064,6 +1156,7 @@ void fi_draw_pre(int indexed) {
                 }
                 fputc('\n', stderr);
             } }
+        if (jump && er_on) for (int r = r0; r < r1; r++) er_hold(&n->draws[i], r, &a[r], &b[r]);
         if (jump) { jumped += r1 - r0; if ((r0 <= ROW_CAM && r1 > ROW_CAM + 2) || (r0 <= ROW_SECOND && r1 > ROW_SECOND + 2)) camera_only(n, i); }
         else for (int r = r0; r < r1; r++) {
             const float *x = &a[r].x, *y = &b[r].x; float *o = &pica_vs_cf[r].x;
@@ -1104,7 +1197,7 @@ void fi_draw_pre(int indexed) {
                 steps = part;
             }
             if (steps && in_world) { st_stood++; if (stood_seen != g_fi_pictures) { stood_seen = g_fi_pictures; st_stood_pics++; } }   /* (only with PWR_FI_CAMERA_STEPS=1) */
-            if (steps) { jumped++; continue; }
+            if (steps) { if (er_on) er_hold(&n->draws[i], r, &a[r], &b[r]); jumped++; continue; }
             row_save(r);
             for (int c = 0; c < 4; c++) o[c] = y[c] + (x[c] - y[c]) * k;
             blended++;
@@ -1134,6 +1227,8 @@ static void fi_path(void) {
 void fi_draw_post(void) {
     fi_path();
     if (g_fi_replaying && replay_draw) fi_away(replay_draw - 1);
+    if (er_on && g_fi_replaying && replay_draw && cur_i >= 0 && prev_i >= 0) fi_err(&frames[cur_i], &frames[prev_i], replay_draw - 1, er_indexed);
+    er_what = NULL;
     for (int w = 0; w < 3; w++) { for (uint32_t m = saved_rows[w]; m; m &= m - 1) { const int r = w * 32 + __builtin_ctz(m); pica_vs_cf[r] = saved_cf[r]; } saved_rows[w] = 0; }
     if (vredirected) {
         extern uint32_t pica_regs[];
