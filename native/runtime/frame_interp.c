@@ -964,7 +964,7 @@ int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used
     if (indexed) {
         const uint32_t ipa = base + (ib & 0x0fffffffu), iva = pa_to_va(ipa);
         ilen = cnt << (ib >> 31);
-        if (!iva || ipa < 0x20000000u || ipa + ilen > 0x28000000u) return 0;
+        if (!iva || ipa < LIVING_PA || ipa + ilen > 0x28000000u) return 0;
         for (uint32_t k = 0; k < cnt; k++) { const uint32_t v = (ib >> 31) ? rd16(iva + 2 * k) : rd8(iva + k); if (v > top) top = v; }
     } else top = pica_regs[0x22A] + cnt - 1;
     uint32_t lpa[12], llen[12], total = (ilen + 15) & ~15u;
@@ -973,7 +973,7 @@ int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used
         lpa[l] = llen[l] = 0;
         if (!(ch >> 28) || !stride) continue;
         lpa[l] = base + (pica_regs[0x203 + 3 * l] & 0x0fffffffu); llen[l] = (top + 1) * stride;
-        if (lpa[l] < 0x20000000u || lpa[l] + llen[l] > 0x28000000u) return 0;
+        if (lpa[l] < LIVING_PA || lpa[l] + llen[l] > 0x28000000u) return 0;
         total += (llen[l] + 15) & ~15u;
     }
     if (total > 0x40000u) return 0;

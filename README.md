@@ -66,8 +66,8 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
 - Widescreen, 16:10 and ultrawide views, the whole view drawn (the game culls for it: no
   pop-in at the sides), the HUD kept at its shape in the corners or hidden; a camera zoom (pulled
   back to show more of the world, 0.7 by default and down to 0.5, or closer); past the edge of
-  the overworld area you're in, the areas around it are drawn with their trees, bushes and rocks (no
-  people or enemies), where the 3DS would never show them; a 5:3 mode
+  the overworld area you're in, the areas around it are drawn with their trees, bushes and rocks (and,
+  with the seamless overworld, their people and enemies), where the 3DS would never show them; a 5:3 mode
   (the shape of the 3DS's top screen) and a 4:3 mode;
   stereoscopic 3D (side by side), V-Sync, an FPS counter. The new game's opening nightmare is shown
   at 16:9 at most: its backdrop doesn't reach further.
@@ -247,7 +247,9 @@ to the next, and the board at the right says what the chosen row does:
   movement, a **seamless overworld** (off by default: Link walks from one part of Hyrule or Lorule
   into the next without the stop while the screen scrolls over; not in 3DS mode or online co-op),
   **draw the areas around Link** (on by default: all the parts of the map around the one Link is in stay ready, with
-  their trees, bushes, grass, rocks and pots, and show past its edges; people and enemies are only in the part Link is in),
+  their trees, bushes, grass, rocks and pots, and show past its edges),
+  **life in the areas around Link** (on by default, off on Android; goes with the seamless overworld: the enemies, people
+  and things there are there before Link is, go on as you watch, and stay when he walks over; off, they come as he walks in),
   **Hero Mode from the start** (off by default: a new file asks for Normal or Hero
   without the game having been beaten), 3DS mode (from the next start), Discord Rich Presence, save sync.
 - **Save states** (in the game): save, load, undo the last load, and the buttons that save and load in play

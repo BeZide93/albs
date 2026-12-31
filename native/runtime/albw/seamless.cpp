@@ -51,6 +51,7 @@ extern "C" {
 #include "../runtime.h"
 #include "albw/presentation.h"
 #include "coop_net.h"
+#include "living.h"
 
 bool albw_area_square(int course, int scene, float out[4]);          // neighbours.cpp: an area's middle (x, z) and half its size
 bool albw_areas_reading(void);                             // ... the map is being read just now
@@ -194,6 +195,7 @@ float was[2], went[2];   // Link's place (x, z) at the last frame's start, and h
 
 // 1. the box touched: only once Link is at the line between the two squares
 void Touch(CPU* c) {
+    if (albw_living_pass()) { c->r[15] = c->r[14]; return; }   // (an area beside: Link is not in it)
     if (!On() || inside) return;
     const uint32_t s = Stage(), p = Player();
     if (!s || !p || Mark(s) == kStarted || F(rd32(p + kWall) + 4) != 1.f) return;   // (in a wall: the game's own)
@@ -254,8 +256,22 @@ uint32_t WaitsAt(const Waiting& w, uint32_t i) { return w.list + (w.most - 1 - w
 // ... and the next area asked for: 2, without the state that would have him walk to it by himself
 void Request(CPU* c) {
     if (inside) return;
+    if (albw_living_pass()) { Return(c, 0); return; }
     const uint32_t s = Stage();
     if (!s) return;
+    if (const int to = Edge(*c, c->r[0], s); to >= 0) {   // the areas around live: Link just goes over into that one
+        const uint32_t link = Player();
+        const int how = albw_living_cross(static_cast<int8_t>(rd8(s + kCourse)), to, On() && link && F(rd32(link + kWall) + 4) == 1.f);
+        if (how == 1) { Return(c, 0); return; }
+        if (how == 2) {
+            const uint32_t links = c->r[0] + kLinks, was_link = rd16(links);
+            wr16(links, 0);
+            const uint32_t got = Own(c);
+            wr16(links, was_link);
+            Return(c, got);
+            return;
+        }
+    }
     if (Lingers(s)) {   // the area before the last is still there: it goes first, this one is asked for again in the next frame
         Leave(s, "the next change");
         Return(c, 0);
@@ -333,7 +349,7 @@ void TellTimes() {
 // on; the new area's actors stand still until all are there, as in the scroll.
 // PWR_ALBW_SEAMLESS_SPREAD=<how many a frame> (a test; 0: all at once, as before)
 void ActorsCalc(CPU* c) {
-    if (inside || spread <= 0) return;
+    if (inside || spread <= 0 || albw_living_pass()) return;
     const uint32_t m = c->r[0], s = Stage();
     Waiting w = Waits(m);
     if (!w.head) return;
@@ -395,6 +411,13 @@ void CancelAsked(CPU* c) {
     if (Waiting w = Waits(c->r[0]); w.count) { w.count = w.plants = 0; SetWaits(w); }
 }
 
+/// Where Link comes back to after a fall: in this area.
+void SafePoint(CPU* c, uint32_t s, uint32_t p) {
+    if (const uint32_t mover = rd32(rd32(p + kStateMgr) + kMover); Mapped(mover) && rd32(mover + kSafeStage) != rd32(s + kScene) &&
+        ((rd8(mover + kGround) & 9) || rd8(mover + kOnGround)))
+        Call(*c, kSafePoint, mover, rd32(p + kPlace), 1, 1);
+}
+
 // 3. once a frame, among the event's receivers
 void StageEvents(CPU* c) {
     if (inside) return;
@@ -423,6 +446,7 @@ void StageEvents(CPU* c) {
         if (std::fabs(went[0]) > 1.f || std::fabs(went[1]) > 1.f) went[0] = went[1] = 0.f;   // (put somewhere else: a state loaded, a warp)
         was[0] = x; was[1] = z;
     }
+    if (!n && p && albw_living_in()) SafePoint(c, s, p);
     if (!n) return;
     if (n == kStarted || n == kGoing || n < 30) NoCullingThread();
     if (n == kGoing) {
@@ -447,10 +471,7 @@ void StageEvents(CPU* c) {
     }
     SetMark(s, n = n < kLast ? n + 1 : n);
     if (!p) return;
-    // where he comes back to after a fall: in this area
-    if (const uint32_t mover = rd32(rd32(p + kStateMgr) + kMover); Mapped(mover) && rd32(mover + kSafeStage) != rd32(s + kScene) &&
-        ((rd8(mover + kGround) & 9) || rd8(mover + kOnGround)))
-        Call(*c, kSafePoint, mover, rd32(p + kPlace), 1, 1);
+    SafePoint(c, s, p);
     if (n == 15) Call(*c, kPlayerLights, rd32(kLightMgr));
     // out of view: 48 past its square (the widest view with the camera pulled back shows less), and its land there as a neighbour's
     const int course = static_cast<int8_t>(rd8(s + kBefore)), scene = static_cast<int32_t>(rd32(s + kBefore + 4));
@@ -462,6 +483,7 @@ void StageEvents(CPU* c) {
 // The game asks from half an area away; the file takes some milliseconds, so with the old area in view it waits until Link is 6
 // from the edge (20 frames of a dash)
 void ReadAhead(CPU* c) {
+    if (albw_living_pass() || albw_living_on()) { Return(c, 0); return; }
     const uint32_t s = Stage(), to = c->r[0] + kLoads;
     if (!s || rd8(to) == 0xFF) return;
     if (dbg > 2) std::fprintf(stderr, "albw: seamless: read ahead %d, before %d, mark %d, lr %08x\n", static_cast<int32_t>(rd32(to + 4)), static_cast<int32_t>(rd32(s + kBefore + 4)), Mark(s), c->r[14]);
@@ -487,6 +509,7 @@ void ExitStage(CPU* c) {
 
 // the old area's actors stand still until it goes: their ground is not the current map's any more
 void ActorRuns(CPU* c) {
+    if (albw_living_pass()) return;
     const uint32_t s = rd32(kStageMgr);
     if (s < 0x00100000u) return;
     const bool made = !Waits(rd32(kActorMgr)).count;
@@ -554,6 +577,10 @@ void LimitSmooth(CPU* c) {
     if (since_change < 120 && On()) Return(c, 1);
 }
 }  // namespace
+
+// living.cpp
+void albw_seamless_changed() { since_change = 0; }
+bool albw_seamless_in_room() { return in_room; }
 
 // main.c: whether the test's state is to be saved now (once)
 extern "C" int albw_seamless_save_asked(void) { int one = 1; return save_asked.compare_exchange_strong(one, 2); }

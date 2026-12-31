@@ -64,7 +64,7 @@ static inline void wr32(uint32_t a, uint32_t v) { memcpy(g_mem + a, &v, 4); }
 /* dispatch.cpp: the recompiled code */
 void rt_set_entries_file(const char *path);    /* where code the module lacks is listed (build_module.py --extra) */
 void rt_quiet_range(uint32_t lo, uint32_t hi);
-int rt_add_call_hook(uint32_t pc, void (*fn)(CPU *c));   /* another one: up to 128 (0 when full) */
+int rt_add_call_hook(uint32_t pc, void (*fn)(CPU *c));   /* another one: up to 224 (0 when full) */
 void rt_set_call_hook(uint32_t pc, void (*fn)(CPU *c));   /* fn runs on entry to the ARM function at pc, before it */  /* code placed there on purpose: interpreted without being listed */
 int rt_interpret_step(CPU *c);                 /* interp_full.c: one ARM/Thumb instruction; 1 = SVC, -1 = unknown */
 int rt_module_load(const char *path, const uint8_t text_sha256[32]);   /* 0 when loaded, it fits this runtime and it was
@@ -85,6 +85,7 @@ void k_slice_end(void);                        /* kernel.c: a time slice ran out
 int k_preempt_take(void);                      /* kernel.c: a higher-priority thread asked to run (end the slice now) */
 int k_abandoned(void);                         /* kernel.c: a save state is loading: leave rt_run now */
 void k_nest(int d);                            /* kernel.c: rt_run entered (+1) or left (-1) on this thread */
+const CPU *k_deep(const CPU *c);               /* kernel.c: the registers this thread runs with now; the ones before */
 void k_ticks_note(uint64_t ticks);             /* kernel.c: the ARM11 cycles a slice ran (the frame thread's: gsp.c, #37) */
 #define EXIT_MAGIC 0xFFFFFFF0u
 

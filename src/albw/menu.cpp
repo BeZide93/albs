@@ -776,6 +776,11 @@ void Overlay::PageGameplay(Edit& s) {
     s.player |= Rows::Switch("Draw the areas around Link", &p.around);
     Rows::Note("All the parts of Hyrule or Lorule around the one Link is in stay ready, with their trees, bushes, grass, rocks and pots, and show as soon as the view reaches them. Off, only the "
                "land comes, read when it comes into view. On takes some more memory. Not in 3DS mode.");
+    Rows::BeginDisabled(!p.seamless);
+    s.player |= Rows::Switch("Life in the areas around Link", &p.living);
+    Rows::Note("The enemies, people and things in the areas around are there before Link is, go on as you watch, and stay when he walks over; the castle's look too. Only the music and the light "
+               "change on the way. Off, they come as Link walks in, as on the 3DS. Goes with Seamless overworld, and takes about 100 MB more memory. Not in 3DS mode or online co-op.");
+    Rows::EndDisabled();
     s.player |= Rows::Switch("Hero Mode from the start", &p.hero_mode);
     Rows::Note("A new file asks for Normal or Hero Mode right away. The game itself offers Hero Mode, in which enemies do four times the damage, only after it has been "
                "beaten once. Files you already have stay as they are.");

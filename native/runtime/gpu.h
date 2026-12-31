@@ -2,12 +2,14 @@
 #ifndef PWR_GPU_H
 #define PWR_GPU_H
 #include "kernel.h"
+#include "living_mem.h"
 
 /* physical <-> guest virtual (old-3DS application layout) */
 static inline uint32_t pa_to_va(uint32_t pa) {
     if (pa >= 0x18000000u && pa < 0x18E20000u) return pa - 0x18000000u + VA_VRAM;     /* VRAM (then frame_interp.c's shadow copy, picture and
                                                                                          buffer copies) */
     if (pa >= 0x19000000u && pa < 0x19600000u) return pa - 0x19000000u + 0x20000000u;   /* frame_interp.c's copy of VRAM (FI_KEEP_PA, FI_KEEP_VA) */
+    if (pa >= LIVING_PA && pa < LIVING_PA + LIVING_SIZE) return pa - LIVING_PA + LIVING_VA;
     if (pa >= 0x20000000u && pa < 0x28000000u) return pa - 0x20000000u + VA_LINEAR;   /* FCRAM, linear heap */
     return 0;
 }
