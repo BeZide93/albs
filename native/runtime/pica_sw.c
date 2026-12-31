@@ -121,6 +121,21 @@ void pica_sw_uniforms(const void *words, uint32_t n) {
     }
 }
 
+/* n words for one of the ports of the shader program (0x2CC-0x2D3), its swizzles (0x2D6-0x2DD), the light tables
+   (0x1C8-0x1CF) or the fog's (0x0E8-0x0EF), as pica_sw_write takes them one by one; 0 when id is none of these */
+int pica_sw_table(uint32_t id, const void *words, uint32_t n) {
+    uint32_t *to, *at, mask, *version; const uint8_t *w = words;
+    if (id - 0x2CCu < 8) { to = prog; at = &prog_ptr; mask = 4095; version = &pica_vs_version; }
+    else if (id - 0x2D6u < 8) { to = swz; at = &swz_ptr; mask = 127; version = &pica_vs_version; }
+    else if (id - 0x1C8u < 8) { if (lut_type >= 24) { lut_idx += n; return 1; } to = light_lut[lut_type]; at = &lut_idx; mask = 255; version = &light_lut_version; }
+    else if (id - 0x0E8u < 8) { to = fog_lut; at = &fog_idx; mask = 127; version = &light_lut_version; }
+    else return 0;
+    uint32_t changed = 0;
+    for (uint32_t i = 0; i < n; i++, w += 4) { uint32_t v; memcpy(&v, w, 4); uint32_t *const e = &to[(*at)++ & mask]; changed |= *e ^ v; *e = v; }
+    *version += changed != 0;
+    return 1;
+}
+
 /* ---------------- vertex shader interpreter ---------------- */
 typedef struct { V4 in[16], out[16], r[16]; int a0x, a0y, aL; int cx, cy; } VS;
 
