@@ -350,6 +350,7 @@ static void show_behind(void) {
         SetWindowLongPtrW(h, GWL_EXSTYLE, GetWindowLongPtrW(h, GWL_EXSTYLE) | WS_EX_NOACTIVATE);
         back_next = (WNDPROC)SetWindowLongPtrW(h, GWLP_WNDPROC, (LONG_PTR)back_proc);
     }
+    SetWindowPos(h, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);   /* (down while hidden, then shown: never up at its old place) */
     SetWindowPos(h, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
 }
 #else
