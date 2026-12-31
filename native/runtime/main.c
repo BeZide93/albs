@@ -1325,8 +1325,8 @@ int main(int argc, char **argv) {
             if (fps >= FPS_UNLIMITED) t = fi_moment_new(t);   /* (nothing between the last picture and this moment: none) */
             /* (waiting at most half a tick: a picture late is shown at the next, the game's VBlank never held up; one the
                GX worker has begun by then, up to 85% of the tick: a Steam Deck's take 6-7 ms, gsp.c) */
-            /* (unlimited: until it is made; gsp_fi_request itself gives up after a step of the game) */
-            const int wait_ms = fps >= FPS_UNLIMITED ? 17 : (int)(500.0 / (fps > 0 ? fps : 60)) + 1, more_ms = fps >= FPS_UNLIMITED ? 17 : (int)(850.0 / (fps > 0 ? fps : 60)) - wait_ms;
+            /* (unlimited: as at 144, so that it asks for no fewer than there, 2026-12-30) */
+            const int rate = fps >= FPS_UNLIMITED ? 144 : fps > 0 ? fps : 60, wait_ms = (int)(500.0 / rate) + 1, more_ms = (int)(850.0 / rate) - wait_ms;
             if (t >= 0) { fi_asked++; const int r = gsp_fi_request(t, wait_ms, more_ms); if (r == -3) fi_asked--; else if (r <= 0) fi_missed++; if (r == -1) fi_missed_begun++; if (r == -2) fi_missed_behind++; }
         }
         int present = 1;
