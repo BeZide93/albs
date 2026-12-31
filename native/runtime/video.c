@@ -306,11 +306,12 @@ static void display_line(void) {
 #endif
             ww, wh, dm.w, dm.h, dm.refresh_rate, d + 1, SDL_GetNumVideoDisplays(), name ? ": " : "", name ? name : "", dpi, layout_names[opt_layout], opt_window_aspect);
 }
+static int test_background(void);
 static void apply_fullscreen(void) {
 #if defined(__ANDROID__) || defined(__SWITCH__)
     return;   /* always the whole screen there (video_init) */
 #endif
-    SDL_SetWindowFullscreen(win, opt_fs == 1 ? SDL_WINDOW_FULLSCREEN_DESKTOP : opt_fs == 2 ? SDL_WINDOW_FULLSCREEN : 0);
+    SDL_SetWindowFullscreen(win, opt_fs == 1 || (opt_fs && test_background()) ? SDL_WINDOW_FULLSCREEN_DESKTOP : opt_fs == 2 ? SDL_WINDOW_FULLSCREEN : 0);
     if (display_told) display_line();   /* (the first comes once the graphics are open: the window is still being made here) */
 }
 /* A window to go fullscreen is made hidden and shown once it is: made at its windowed size, it showed for two frames
@@ -320,11 +321,45 @@ static Uint32 hidden_until_fullscreen(void) {
 #if defined(__ANDROID__) || defined(__SWITCH__)
     return 0;
 #else
-    return opt_fs ? SDL_WINDOW_HIDDEN : 0;
+    return opt_fs || test_background() ? SDL_WINDOW_HIDDEN : 0;
 #endif
 }
-static void show_fullscreen(void) {
+/* PWR_TEST_BACKGROUND=1 (tests on a PC somebody is using): the window is made hidden and stays below every other window from
+   the first moment it shows, whatever asks for it to come up; it never becomes the active one, nor shows on the taskbar.
+   (2026-12-30: sent there only once it was up, it lay in front of what the user was doing for up to seconds) */
+#ifdef _WIN32
+static int test_background(void) {
+    static int on = -1;
+    if (on < 0) { const char *e = getenv("PWR_TEST_BACKGROUND"); on = e && *e == '1'; }
+    return on;
+}
+static WNDPROC back_next;
+static LRESULT CALLBACK back_proc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
+    if (m == WM_WINDOWPOSCHANGING) {
+        WINDOWPOS *p = (WINDOWPOS *)lp;
+        p->hwndInsertAfter = HWND_BOTTOM; p->flags = (p->flags & ~(UINT)SWP_NOZORDER) | SWP_NOACTIVATE;
+    }
+    if (m == WM_MOUSEACTIVATE) return MA_NOACTIVATE;
+    return CallWindowProcW(back_next, h, m, wp, lp);
+}
+static void show_behind(void) {
+    SDL_SysWMinfo wi; SDL_VERSION(&wi.version);
+    if (!SDL_GetWindowWMInfo(win, &wi)) return;   /* (stays hidden) */
+    HWND h = wi.info.win.window;
+    if ((WNDPROC)GetWindowLongPtrW(h, GWLP_WNDPROC) != back_proc) {
+        SetWindowLongPtrW(h, GWL_EXSTYLE, GetWindowLongPtrW(h, GWL_EXSTYLE) | WS_EX_NOACTIVATE);
+        back_next = (WNDPROC)SetWindowLongPtrW(h, GWLP_WNDPROC, (LONG_PTR)back_proc);
+    }
+    SetWindowPos(h, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+}
+#else
+static int test_background(void) { return 0; }
+static void show_behind(void) {}
+#endif
+/* the window made hidden, or hidden since: up, and in front (but in a test) */
+static void show_window(void) {
 #if !defined(__ANDROID__) && !defined(__SWITCH__)
+    if (test_background()) { show_behind(); return; }
     SDL_ShowWindow(win);
     SDL_RaiseWindow(win);
 #endif
@@ -1088,7 +1123,8 @@ static int vk_open(int win_w, int win_h, int probe) {
         return -1;
     }
     SDL_SetWindowMinimumSize(win, BOT_W, SCR_H);
-    if (opt_fs) { apply_fullscreen(); show_fullscreen(); }
+    if (opt_fs) apply_fullscreen();
+    if (opt_fs || test_background()) show_window();
     unsigned ne = 0; SDL_Vulkan_GetInstanceExtensions(win, &ne, NULL);
     const char *exts[20]; if (ne > 16) ne = 16; SDL_Vulkan_GetInstanceExtensions(win, &ne, exts);
     int has_portability_enum = 0;
@@ -1401,7 +1437,8 @@ static int gl_open(int win_w, int win_h) {
 #endif
     if (!win) { snprintf(gl_error, sizeof gl_error, "%s", SDL_GetError()); fprintf(stderr, "video: OpenGL window: %s\n", gl_error); return -1; }
     SDL_SetWindowMinimumSize(win, BOT_W, SCR_H);
-    if (opt_fs) { apply_fullscreen(); show_fullscreen(); }
+    if (opt_fs) apply_fullscreen();
+    if (opt_fs || test_background()) show_window();
     if (vgl_init(win, gl_error, sizeof gl_error)) { fprintf(stderr, "video: OpenGL: %s\n", gl_error); return -1; }
     use_gl = 1;
     gl_interval();
@@ -1613,7 +1650,7 @@ void video_set_display(const char *name) {
 }
 /* the launcher (albw/launcher.cpp): its window hides while the game runs; the file dialog's owner */
 int video_gl(void) { return use_gl; }
-void video_show(int on) { if (!win) return; if (on) { SDL_ShowWindow(win); SDL_RaiseWindow(win); } else SDL_HideWindow(win); }
+void video_show(int on) { if (!win) return; if (on) show_window(); else SDL_HideWindow(win); }
 SDL_Window *video_window(void) { return win; }
 void video_set_vsync(int on) { opt_vsync = on != 0; gl_interval(); if (swap) recreate_swapchain(); }
 /* the 3D resolution: 1..10, or 0 to follow the window: the 240-line multiple nearest the top screen's height as shown
@@ -2195,6 +2232,12 @@ static int gl_frame(int dw, int dh, const ScreenSource *top, const ScreenSource 
    the paper white, peak, knee and desaturation it used: hdr_dump_<n>.txt, _game.rgba and _ui.rgba in the working folder.
    tools/dev/hdr_sim.py works out the HDR picture from them for any settings (2026-11-15: an HDR10 window's screen
    captures look washed out, so the output itself cannot be judged from one) */
+/* (memory the processor reads quickly, where there is some: read from the other kind, a picture of 1772x677 held the loop up for some
+   37 ms on an integrated GPU, and the pictures between came out as the game's own frames two and three times; 2026-12-30) */
+static uint32_t dump_mem_type(uint32_t bits) {
+    const uint32_t t = mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT | VK_MEMORY_PROPERTY_HOST_CACHED_BIT);
+    return t != UINT32_MAX ? t : mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+}
 static VkBuffer dump_buf; static VkDeviceMemory dump_mem; static uint8_t *dump_ptr; static VkDeviceSize dump_size;
 static float dump_paper, dump_peak = -1, dump_knee, dump_desat;   /* dump_peak >= 0: copies recorded this frame, written after it */
 static int dump_wanted(void) {   /* 1 when a dump time has come (each once) */
@@ -2220,7 +2263,7 @@ static int dump_record(void) {   /* the copies, into this frame's command buffer
         if (vkCreateBuffer(dev, &bi, NULL, &dump_buf) != VK_SUCCESS) return 0;
         VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, dump_buf, &mr);
         VkMemoryAllocateInfo ai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
-            .memoryTypeIndex = mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) };
+            .memoryTypeIndex = dump_mem_type(mr.memoryTypeBits) };
         if (vkAllocateMemory(dev, &ai, NULL, &dump_mem) != VK_SUCCESS) { vkDestroyBuffer(dev, dump_buf, NULL); dump_buf = VK_NULL_HANDLE; return 0; }
         vkBindBufferMemory(dev, dump_buf, dump_mem, 0);
         if (vkMapMemory(dev, dump_mem, 0, 2 * one, 0, (void **)&dump_ptr) != VK_SUCCESS) return 0;
@@ -2243,7 +2286,7 @@ static int dump_record_sdr(void) {
         if (vkCreateBuffer(dev, &bi, NULL, &dump_buf) != VK_SUCCESS) return 0;
         VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, dump_buf, &mr);
         VkMemoryAllocateInfo ai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
-            .memoryTypeIndex = mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) };
+            .memoryTypeIndex = dump_mem_type(mr.memoryTypeBits) };
         if (vkAllocateMemory(dev, &ai, NULL, &dump_mem) != VK_SUCCESS) { vkDestroyBuffer(dev, dump_buf, NULL); dump_buf = VK_NULL_HANDLE; return 0; }
         vkBindBufferMemory(dev, dump_buf, dump_mem, 0);
         if (vkMapMemory(dev, dump_mem, 0, 2 * one, 0, (void **)&dump_ptr) != VK_SUCCESS) return 0;
