@@ -216,7 +216,9 @@ static const FiFrame *replay_f; static int replay_jump;   /* the frame being run
 static unsigned st_jruns, st_jdiff;   /* jumps run again from their copies; of them, those the game had changed by then (fi_stats) */
 static const uint8_t *jump_copy(const FiFrame *f, int k) {
     const FiJump *j = &f->jumps[k];
-    st_jruns++; st_jdiff += memcmp(f->arena + j->off, g_mem + j->va, j->n) != 0;
+    /* (how many the game has changed by now: a test, PWR_FI_JUMPDIFF=1, for it reads each whole list twice) */
+    static int diff = -1; if (diff < 0) diff = getenv("PWR_FI_JUMPDIFF") != NULL;
+    st_jruns++; if (diff) st_jdiff += memcmp(f->arena + j->off, g_mem + j->va, j->n) != 0;
     return f->arena + j->off;
 }
 void fi_note_jump(uint32_t va, uint32_t n) {
@@ -1574,7 +1576,7 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     else fprintf(stderr, "[perf] frame interpolation: no pictures (%u asked)\n", requests);
     if (st_vcopies) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers copied for the runs again, %.0f KB a frame%s\n", st_vcopies,
                             st_frames ? st_vcopy / 1024.0 / st_frames : 0.0, st_vfull ? " (the area filled in some)" : "");
-    if (st_jruns) fprintf(stderr, "[perf] frame interpolation: %u jumps to other command buffers run again from their copies, %u of them changed by the game by then\n",
+    if (st_jruns) fprintf(stderr, "[perf] frame interpolation: %u jumps to other command buffers run again from their copies, %u of them changed by the game by then (0 without PWR_FI_JUMPDIFF=1)\n",
                           st_jruns, st_jdiff);
     if (st_stood) fprintf(stderr, "[perf] frame interpolation: %u places in the world taken for steps, in %u pictures\n", st_stood, st_stood_pics);
     st_stood = st_stood_pics = 0;
