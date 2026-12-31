@@ -20,6 +20,7 @@
 #include "pica_int.h"
 #include "gpu.h"
 #include "state.h"
+#include "runtime.h"
 #include "cpu.h"
 #include <math.h>
 #include <pthread.h>
@@ -153,9 +154,11 @@ int fi_loading_frame(int loads) {
     return loading_now;
 }
 
+static void vtx_frame(void);
 static void frame_reset(FiFrame *f) {
     rec_held = 0;
     f->ncmd = 0; f->narena = 0; f->ndraw = 0; f->start.n = 0; f->ok = 0; f->nmade = 0; f->vused = 0; f->njump = 0;
+    vtx_frame();
 }
 /* VRAM [lo, hi) written by the frame: run again, it goes to the shadow copy; what the frame does not write (the textures
    the game put in VRAM when the course loaded) is read where it is */
@@ -901,8 +904,11 @@ static uint32_t vb_hash(uint32_t *ibh) {
    loaders' and indices' offsets from at_pa in loff[] and *ioff (loaders it does not use keep theirs). The bytes taken in
    *used; 0 when there is nothing to copy, a buffer is elsewhere (VRAM), or it does not fit (over 256 KB: the course's own
    meshes, which do not change). frame_interp.c's runs again and pica.c's touch screen replays draw from such copies. */
+static uint32_t copy_still_gen; static int copy_still, copy_no_room;   /* (vtx_copy) */
 int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used, uint32_t loff[12], uint32_t *ioff) {
     extern uint32_t pica_regs[];
+    const uint32_t still_gen = copy_still_gen;
+    copy_still_gen = 0; copy_still = copy_no_room = 0;
     *used = 0;
     const uint32_t base = (pica_regs[0x200] & 0x1fffffffu) << 3, cnt = pica_regs[0x228], ib = pica_regs[0x227];
     if (!cnt || cnt > 65536) return 0;
@@ -922,7 +928,13 @@ int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used
         if (lpa[l] < 0x20000000u || lpa[l] + llen[l] > 0x28000000u) return 0;
         total += (llen[l] + 15) & ~15u;
     }
-    if (total > 0x40000u || total > room) return 0;
+    if (total > 0x40000u) return 0;
+    if (still_gen) {   /* (none of its pages written by the game since then: no copy) */
+        int w = ilen && rt_mem_game_written_since(pa_to_va(base + (ib & 0x0fffffffu)), pa_to_va(base + (ib & 0x0fffffffu)) + ilen, still_gen);
+        for (int l = 0; l < 12 && !w; l++) w = llen[l] && rt_mem_game_written_since(pa_to_va(lpa[l]), pa_to_va(lpa[l]) + llen[l], still_gen);
+        if (!w) { copy_still = 1; return 0; }
+    }
+    if (total > room) { copy_no_room = 1; return 0; }
     const uint32_t at_va = pa_to_va(at_pa);
     if (!at_va) return 0;
     uint32_t pos = 0;
@@ -941,15 +953,24 @@ int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used
    the copy. The game builds its next frame's effects in the same buffers while a frame is run again (13,476 of 30,500
    such draws of 1-1's effects found theirs changed, 2026-12-06), so the pictures between drew the effects from the next
    frame's vertices, part written, with this frame's uniforms. Buffers in VRAM, and draws over 256 KB (the course's own
-   meshes, which do not change), are read where they are. */
+   meshes, which do not change), are read where they are.
+   So are those the game has not written for VTX_STILL frames (it tells of its writes: runtime.c). They took the area (512 KB a
+   frame) first, and the draws after them, those of the effects among them, found it full: of the draws without a copy 4 of 100 on
+   the road and 1 at Lorule Castle were drawn from changed buffers. (2026-12-30; PWR_FI_COPY_ALL=1: all copied, as before) */
+#define VTX_STILL 8
+static uint32_t still_gens[VTX_STILL]; static unsigned still_n;   /* the writes' generation at each of the last frames' starts */
+static unsigned st_vstill;
+static void vtx_frame(void) { still_gens[still_n++ % VTX_STILL] = rt_mem_gen(); }
 static int vtx_copy(FiFrame *f, int slot, FiDraw *d, int indexed) {
     d->vbase = 0;
     static int off_ = -1; if (off_ < 0) off_ = getenv("PWR_FI_NO_VCOPY") != NULL;
     if (off_) return 0;
     const uint32_t at = FI_VTX_PA + (uint32_t)slot * FI_VTX_AREA + f->vused;
     uint32_t used;
+    static int all_ = -1; if (all_ < 0) all_ = getenv("PWR_FI_COPY_ALL") != NULL;
+    copy_still_gen = all_ || still_n < VTX_STILL ? 0 : still_gens[still_n % VTX_STILL];
     if (!pica_buffers_copy(indexed, at, FI_VTX_AREA - f->vused, &used, d->voff, &d->ioff)) {
-        if (used == 0 && f->vused > FI_VTX_AREA - 0x1000u) st_vfull++;
+        st_vfull += copy_no_room; st_vstill += copy_still;
         return 0;
     }
     f->vused += used;
@@ -1721,6 +1742,7 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     else fprintf(stderr, "[perf] frame interpolation: no pictures (%u asked)\n", requests);
     if (st_vcopies) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers copied for the runs again, %.0f KB a frame%s\n", st_vcopies,
                             st_frames ? st_vcopy / 1024.0 / st_frames : 0.0, st_vfull ? " (the area filled in some)" : "");
+    if (st_vstill) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers not copied, the game leaves them as they are; %u found no room\n", st_vstill, st_vfull);
     if (st_jruns) fprintf(stderr, "[perf] frame interpolation: %u jumps to other command buffers run again from their copies, %u of them changed by the game by then (0 without PWR_FI_JUMPDIFF=1)\n",
                           st_jruns, st_jdiff);
     if (st_stood) fprintf(stderr, "[perf] frame interpolation: %u places in the world taken for steps, in %u pictures\n", st_stood, st_stood_pics);
@@ -1739,6 +1761,6 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     if (g_fi_far_count) { fprintf(stderr, "[perf] frame interpolation: %u draws paired far out of line with their alike, drawn as in N\n", g_fi_far_count); g_fi_far_count = 0; }
     if (g_fi_part_count) { fprintf(stderr, "[perf] frame interpolation: %u draws matched with another part of their mesh in the frame before\n", g_fi_part_count); g_fi_part_count = 0; }
     st_jruns = st_jdiff = 0;
-    st_pictures = st_draws = st_blended = st_jumps = st_batches = st_frames = st_repeats = st_shifted = 0; st_vcopy = st_vcopies = st_vfull = 0; st_ms = st_t = 0;
+    st_pictures = st_draws = st_blended = st_jumps = st_batches = st_frames = st_repeats = st_shifted = 0; st_vcopy = st_vcopies = st_vfull = st_vstill = 0; st_ms = st_t = 0;
     pthread_mutex_unlock(&L);
 }
