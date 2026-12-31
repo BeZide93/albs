@@ -373,12 +373,18 @@ static uint64_t gxs_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC
    work, it left that frame to the next VBlank, where the next frame could take its place (44 of 60 frames seen at 90 FPS,
    at the castle's gate). Only a game more than a step behind gets one at work: it then goes straight on, and leaves the
    touch screen out of every other frame, as on a 3DS that is behind.
+   And it is given only once the game has noted its count of them (pace_arm_hook): it reads the count, finds that it has to
+   wait, and notes the count again, for the next one to differ from. One counted between the two was not seen: the game
+   waited for another, which was kept for it as it had gone on, as far as this knew (a step of 42 ms every few seconds).
    All under G. PWR_VBLANK_OLD=1: as before (a test); PWR_PACE_LOG=1: each step's time. */
 #define PACE_KEPT 3
 static struct {
     uint32_t upper, lower;   /* the game's own counts of the VBlanks (0: not found) */
     int seen;                /* the game has come to its wait: its main loop runs */
     int waiting;             /* VBlanks that the game, in its wait, still needs */
+    int armed, arms;         /* ...and it has noted its count: one given now ends its wait; this has been seen to work */
+    int thread;              /* the game's thread that waits */
+    uint32_t self, last;     /* its framework, and the count there as the wait began (another one once it is over) */
     int need;                /* VBlanks a step takes (the game's mVSyncsPerFrame: 1) */
     int given;               /* VBlanks given since it last came to its wait */
     int kept;                /* VBlanks kept for it */
@@ -388,7 +394,7 @@ static struct {
 } pace = { .need = 1 };
 /* the steps since the last stats (gsp_pace_line) */
 #define PACE_BINS 400   /* of 0.1 ms */
-static struct { unsigned steps, late, made_up, lost, bins[PACE_BINS + 1]; uint64_t work_ns, work_max, gap_max, since; } pst;
+static struct { unsigned steps, late, made_up, lost, overlooked, bins[PACE_BINS + 1]; uint64_t work_ns, work_max, gap_max, since; } pst;
 static int pace_old(void) { static int old = -1; if (old < 0) old = getenv("PWR_VBLANK_OLD") != NULL; return old; }
 static int pace_log(void) { static int on = -1; if (on < 0) on = getenv("PWR_PACE_LOG") != NULL; return on; }
 /* the game is a whole step behind, or more */
@@ -497,7 +503,7 @@ static void deliver_vblank(void) {   /* under G */
     vblank_given_at = gxs_now(); vblanks_given++;
     if (vblank_held_at) { g_gsp_vblank_late_ns += gxs_now() - vblank_held_at; vblank_held_at = 0; }
     pace.given_at = vblank_given_at;
-    if (pace.waiting > 0) { if (--pace.waiting == 0) pace_step(vblank_given_at); }
+    if (pace.waiting > 0) { pace.armed = 0; if (--pace.waiting == 0) pace_step(vblank_given_at); }
     else pace.given++;
     stereo_slider();
     if (shmem && shmem->addr) { take_fb_info(0); take_fb_info(1); }
@@ -523,6 +529,22 @@ void gsp_vblank_hold_text(char *out, size_t n) {   /* (main.c's lock line) since
     pthread_mutex_unlock(&G);
 }
 
+/* a VBlank kept for the game, now that it waits for one */
+static void pace_hand_over(void) {
+    if (pace.kept <= 0 || pace_old()) return;
+    GXT("vblank (kept, given)\n");
+    pace.kept--;
+    deliver_vblank();
+}
+/* any thread is about to wait for an interrupt (nn::gxlow's InterruptMgr::waitForInterrupt: one that comes from here on ends
+   that wait, also before it has begun): the game's, in its wait for the VBlank, has noted its count by now */
+static void pace_arm_hook(CPU *c) {
+    (void)c;
+    if (k_current_index() != __atomic_load_n(&pace.thread, __ATOMIC_RELAXED)) return;
+    g_lock();
+    if (pace.seen && pace.waiting > 0 && !pace.armed) { pace.armed = pace.arms = 1; pace_hand_over(); }
+    pthread_mutex_unlock(&G);
+}
 /* the game comes to its wait for the VBlank (AppFramework::waitForVSync, r0 the framework), on its own thread */
 static void pace_wait_hook(CPU *c) {
     const uint32_t self = c->r[0];
@@ -543,23 +565,23 @@ static void pace_wait_hook(CPU *c) {
     }
     pace.seen = 1; pace.need = need; pace.given = 0; pace.loaded = 0;
     pace.waiting = passed < need ? need - passed : 0;
-    if (!pace.waiting) { pst.late++; pace_step(now); }   /* (its VBlank has been: straight on) */
-    else if (pace.kept > 0 && !pace_old()) {
-        GXT("vblank (kept, given)\n");
-        pace.kept--; pst.late++;
-        deliver_vblank();
-    }
-    pace.late = pace.kept > 0;
+    pace.armed = 0; pace.thread = k_current_index(); pace.self = self; pace.last = last;
+    pace.late = pace.kept > pace.waiting;
+    if (!pace.waiting || pace.kept > 0) pst.late++;
+    if (!pace.waiting) pace_step(now);   /* (its VBlank has been: straight on) */
+    else if (!pace.arms) pace_hand_over();   /* (else as it has noted its count: below) */
     if (pace_log()) fprintf(stderr, "pace: wait at %.3f, counted %d, still needs %d, kept %d\n", now / 1e6, passed, pace.waiting, pace.kept);
     pthread_mutex_unlock(&G);
 }
 /* main.c, before the game runs */
 void gsp_pace_install(void) {
-    const uint32_t wait = albw_addr(0x00322880u);
+    const uint32_t wait = albw_addr(0x00322880u), arm = albw_addr(0x003E3AB4u);
     pace.upper = albw_addr(0x0079CC0Cu); pace.lower = albw_addr(0x0079CC10u);
     /* (its first instructions, as this game has them: the framework's own wait, not another game's code) */
     if (!wait || !pace.upper || !pace.lower || !rt_has_code(wait) || !rt_add_call_hook(wait, pace_wait_hook))
         fprintf(stderr, "gsp: the game's wait for the VBlank was not found: a VBlank it misses is lost\n");
+    else if (!arm || !rt_has_code(arm) || !rt_add_call_hook(arm, pace_arm_hook))
+        fprintf(stderr, "gsp: the game's wait for an interrupt was not found: a VBlank given to it can be overlooked\n");
 }
 /* the stats: how many steps a second the game made, and how evenly */
 void gsp_pace_line(void) {
@@ -576,9 +598,11 @@ void gsp_pace_line(void) {
                  "%u not done at their VBlank, %u more VBlanks came by then and were made up for, %u lost; %u pictures between left out for them\n", pst.steps / s, lo, hi, pst.gap_max / 1e6,
                  pst.work_ns / 1e6 / pst.steps, pst.work_max / 1e6, pst.late, pst.made_up, pst.lost, fib.left_out);
     }
+    const unsigned overlooked = pst.overlooked;
     memset(&pst, 0, sizeof pst); pst.since = now; fib.left_out = 0;
     pthread_mutex_unlock(&G);
     if (line[0]) fputs(line, stderr);
+    if (overlooked) fprintf(stderr, "[perf] the game's steps: %u VBlanks overlooked in its wait, given again\n", overlooked);
 }
 
 /* a VBlank: main.c, 60 times a second (on its main thread at 60 FPS, above it on a thread of the VBlanks' own) */
@@ -594,9 +618,13 @@ void gsp_vblank(void) {
     /* the game's own pace: kept when the game is at work (above). With the most kept, given all the same, as before: a
        load, whose other threads may wait for VBlanks */
     int keep = 0, paced = pace.seen && !pace_old();
-    if (paced && pace.waiting <= 0) {
+    if (paced && pace.waiting <= 0 && rd32(pace.self + 0xA0) == pace.last && h0 - pace.given_at > 2000000u) {
+        pace.waiting = pace.armed = 1;   /* (still in its wait: it overlooked the last one) */
+        pst.overlooked++;
+    }
+    if (paced && (pace.waiting <= 0 || (pace.arms && !pace.armed))) {
         const int had = pace.kept + pace.given;
-        if (had == 0 || pace.given >= pace.need) {
+        if (pace.waiting > 0 || had == 0 || pace.given >= pace.need) {
             if (pace.kept < PACE_KEPT) { pace.kept++; keep = 1; }
             else paced = 0;
         }
@@ -1509,5 +1537,5 @@ void gsp_state_load(SRd *r) {    /* under G (gsp_quiesce) */
     for (uint32_t k = 0; k < nz && !r->bad; k++) { uint32_t i = sr_u32(r), v = sr_u32(r); if (i < HWREG_SIZE / 4) hwregs[i] = v; }
     for (int t = 0; t < MAX_GSP_QUEUES; t++) for (int s = 0; s < 15; s++) { free(snaps[t][s].data); snaps[t][s].data = NULL; }
     snap_n = 0; irq_hold = 0; nheld = 0; gx_pending = 0; spin_until = 0;
-    pace.waiting = pace.given = pace.kept = pace.late = pace.seen = 0; pace.loaded = 1; pace.went_at = 0;   /* (the VBlanks as they come till the game's next wait) */
+    pace.waiting = pace.armed = pace.given = pace.kept = pace.late = pace.seen = 0; pace.loaded = 1; pace.went_at = 0;   /* (the VBlanks as they come till the game's next wait) */
 }
