@@ -13,7 +13,7 @@ extern "C" {
    publishes them: the single-screen presentation's options, the extras, the frame rate. Missing keys keep the main
    build's defaults. Returns 0 when the file was read. */
 int albw_settings_load(const char *path);
-/* Game frame rate the settings ask for (30, 60, 90, 120 or 144). */
+/* Game frame rate the settings ask for (60, 90, 120, 144, or 2000: unlimited). */
 int albw_settings_frame_rate(void);
 /* The game's language (a 3DS system language: 1 English, 2 French, 5 Spanish, 3 German, 4 Italian, 8 Dutch) and the
    console region it needs (1 USA, 2 Europe: the game shows German, Italian and Dutch only there) */

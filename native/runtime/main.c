@@ -16,7 +16,7 @@
  *   --module      the recompiled code (default user/albw/recomp/albw_aot.dll, libalbw_aot.so on Linux)
  *   --input=none  never open real input devices (headless runs)    --mute  no audio output
  *   --scale=N     initial window scale (default 2); display options as in video.c (--layout=..., --filter=...)
- *   --fps=N       30, 60, 90, 120 or 144 frames per second (default: the settings' frame rate)
+ *   --fps=N       60, 90, 120 or 144 frames per second, or unlimited (default: the settings' frame rate)
  *   --preload-shaders=off   do not build the shaders of earlier sessions at start-up (pwr_shaders.bin)
  *   --settings    the player's settings (default user/albw/settings.ini, or ../albw/settings.ini from user/native)
  *   --texture-pack <folder>   a texture pack to use (repeatable, highest priority first; the launcher passes the enabled ones)
@@ -227,11 +227,13 @@ static int exists(const char *p) { struct stat st; return stat(p, &st) == 0; }
    ticks. Returns the rate. */
 static int power_saving;
 static unsigned fi_asked, fi_missed, fi_missed_begun, fi_missed_behind;   /* frame interpolation's pictures asked for and not made in time (the stats) */
+#define FPS_UNLIMITED 2000   /* (albw/frame_rate.h Unlimited) no fixed rate: one picture after another (main()'s loop) */
 static int set_frame_rate(int fps) {
     fps = fps > 60 ? fps : 60;   /* (A Link Between Worlds draws 60 frames a second, one a VBlank) */
     static int interp = -1; if (interp < 0) interp = getenv("PWR_NO_INTERP") == NULL;   /* PWR_NO_INTERP=1: no pictures between */
     fi_set_enabled(interp && fps > 60);
-    fprintf(stderr, "native: %d FPS (the game's own 60%s)\n", fps, fps > 60 ? (interp ? ", the pictures between interpolated" : ", no interpolation: each frame shown longer") : "");
+    char rate[16]; if (fps >= FPS_UNLIMITED) snprintf(rate, sizeof rate, "unlimited"); else snprintf(rate, sizeof rate, "%d", fps);
+    fprintf(stderr, "native: %s FPS (the game's own 60%s)\n", rate, fps > 60 ? (interp ? ", the pictures between interpolated" : ", no interpolation: each frame shown longer") : "");
     return fps;
 }
 
@@ -282,6 +284,11 @@ static int display_timing(double *period, double *vblank) { (void)period; (void)
 static struct { pthread_mutex_t lock; int ok; double period, vblank; } display_known = { .lock = PTHREAD_MUTEX_INITIALIZER };   /* the display's clock as last read, for vblank_next */
 static double next_tick(double next, int fps) {
     double step = fps > 60 ? 1.0 / fps : 1.0 / 60.0;
+    if (fps >= FPS_UNLIMITED) {   /* no fixed rate: a millisecond after the tick before, or at once; the game's VBlanks by the host clock */
+        pthread_mutex_lock(&display_known.lock); display_known.ok = 0; pthread_mutex_unlock(&display_known.lock);
+        const double t = now_s();
+        return next + 0.001 > t ? next + 0.001 : t;
+    }
     static int off = -1; if (off < 0) off = getenv("PWR_NO_DISPLAY_SYNC") != NULL;
     static double period, vblank, checked, logged; static int ok;
     double t = now_s();
@@ -381,11 +388,36 @@ static void vblank_stop(void) {   /* before what a VBlank uses goes */
 
 /* the settings overlay: the frame rate while playing, Restart (ALBW_EXIT_RESTART: the launcher starts it again) and Quit */
 static volatile int g_fps = 60, g_exit = -1;
-static int fps_choice(int fps) { return fps >= 144 ? 144 : fps >= 120 ? 120 : fps >= 90 ? 90 : 60; }   /* (60: the game's own) */
+static int fps_asked = 60;   /* the rate chosen */
+static int fps_choice(int fps) { return fps >= FPS_UNLIMITED ? FPS_UNLIMITED : fps >= 144 ? 144 : fps >= 120 ? 120 : fps >= 90 ? 90 : 60; }   /* (60: the game's own) */
+/* The rate to run at for the one chosen (2026-12-30). With V-Sync never more than the display shows: 144 FPS on a 120 Hz
+   display made 24 pictures a second that never showed, those shown unevenly far apart in time. Unlimited is then the
+   display's own rate, whatever it is; without V-Sync it has no fixed rate, unless the driver holds every picture for the
+   display anyway (FIFO alone). PWR_TEST_FPS=<n>: that rate, as it is (a test). */
+static int rate_now(void) {
+    static int test = -1; if (test < 0) { const char *e = getenv("PWR_TEST_FPS"); test = e ? atoi(e) : 0; }
+    if (test > 0) return test;
+    extern int video_waits_for_display(int fps);
+    const int fps = fps_asked;
+    if (fps <= 60) return 60;
+    double hz = video_display_hz();
+    { static double t = -1; if (t < 0) { const char *e = getenv("PWR_TEST_DISPLAY_HZ"); t = e ? atof(e) : 0; } if (t > 0) hz = t; }
+    if (hz <= 0 || fps <= hz + 1 || !video_waits_for_display(fps)) return fps;
+    return hz < 60 ? 60 : hz > 500 ? 500 : (int)(hz + 0.5);
+}
 void main_set_frame_rate(int fps) {
-    fps = fps_choice(fps);
-    g_fps = set_frame_rate(fps);
+    fps_asked = fps_choice(fps);
+    g_fps = set_frame_rate(rate_now());
     video_set_fps(g_fps);
+}
+/* the window went to another display, or the display's rate or V-Sync changed: looked at twice a second */
+static void rate_follow(double t) {
+    static double at; if (t - at < 0.5) return;
+    at = t;
+    const int fps = rate_now();
+    if (fps == g_fps) return;
+    fprintf(stderr, "native: the frame rate follows the display (%.0f Hz) and V-Sync (%s)\n", video_display_hz(), video_vsync() ? "on" : "off");
+    g_fps = set_frame_rate(fps); video_set_fps(fps);
 }
 /* Power-saving waits: the GX worker (gsp.c) and every precise sleep (kernel.c k_sleep_ns) wait without spinning, and the
    frame limit leaves a millisecond more before the VBlank (set_frame_rate). By default with 4 processor threads or fewer. */
@@ -829,8 +861,11 @@ static void settings_line(int fps) {
     if (res) snprintf(res_text, sizeof res_text, "%dx internal resolution", res); else snprintf(res_text, sizeof res_text, "the window's internal resolution");
     char aniso_text[24];
     if (aniso > 1) snprintf(aniso_text, sizeof aniso_text, "%dx", aniso); else snprintf(aniso_text, sizeof aniso_text, "off");
-    fprintf(stderr, "native: running at %s, %d FPS, V-Sync %s, %s upscaling, anisotropic filtering %s, power-saving waits %s; "
-            "on %s, %d threads, %s, %.1f GB of memory (%.1f GB free)\n", res_text, fps, video_vsync() ? "on" : "off", video_filter_text(),
+    char rate[48];   /* the rate chosen, and the one it comes to here (rate_now) */
+    if (fps_asked >= FPS_UNLIMITED) snprintf(rate, sizeof rate, fps >= FPS_UNLIMITED ? "unlimited" : "unlimited (%d)", fps);
+    else snprintf(rate, sizeof rate, fps == fps_asked ? "%d" : "%d (%d chosen)", fps, fps_asked);
+    fprintf(stderr, "native: running at %s, %s FPS, V-Sync %s, %s upscaling, anisotropic filtering %s, power-saving waits %s; "
+            "on %s, %d threads, %s, %.1f GB of memory (%.1f GB free)\n", res_text, rate, video_vsync() ? "on" : "off", video_filter_text(),
             aniso_text, k_power_saving() ? "on" : "off", cpu, k_cpu_threads(), cpu_features(), memory_gb(), memory_free_gb());
 }
 volatile uint64_t g_main_tick_late_ns;   /* how late the main loop gave the VBlank ticks (gsp.c) */
@@ -1074,7 +1109,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--texture-pack") && i + 1 < argc) { albw_textures_add_pack(argv[++i]); packs_given = 1; }
         else if (!strncmp(argv[i], "--volume=", 9)) { volume = atoi(argv[i] + 9); volume = volume < 0 ? 0 : volume > 100 ? 100 : volume; }
         else if (!strncmp(argv[i], "--scale=", 8)) scale = atoi(argv[i] + 8) > 0 ? atoi(argv[i] + 8) : 2;
-        else if (!strncmp(argv[i], "--fps=", 6)) fps = atoi(argv[i] + 6);
+        else if (!strncmp(argv[i], "--fps=", 6)) fps = !strcmp(argv[i] + 6, "unlimited") ? FPS_UNLIMITED : atoi(argv[i] + 6);
         else if (!strcmp(argv[i], "--preload-shaders=off")) { extern void pica_vk_preload(int on); pica_vk_preload(0); }   /* the launcher's "Preload shaders" */
         else if (!strncmp(argv[i], "--power-saving=", 15)) saving = !strcmp(argv[i] + 15, "on") || !strcmp(argv[i] + 15, "1");
         else if (!strncmp(argv[i], "--", 2) && strchr(argv[i], '=')) {   /* display options: --name=value -> video_option */
@@ -1151,7 +1186,7 @@ int main(int argc, char **argv) {
         rt_set_entries_file(entries);
     }
     if (!fps) fps = albw_settings_frame_rate();
-    fps = fps_choice(fps);
+    fps_asked = fps_choice(fps); fps = rate_now();
     if (rt_mem_init()) { fprintf(stderr, "native: cannot reserve guest address space\n"); return 1; }
     if (load_dump(dump)) return 1;
     fps = g_fps = set_frame_rate(fps);
@@ -1226,6 +1261,7 @@ int main(int argc, char **argv) {
             if (prev > 0 && (t - prev) * 1e3 > g_main_iter_max_ms) g_main_iter_max_ms = (t - prev) * 1e3;
             prev = t;
         }
+        rate_follow(now_s());
         fps = g_fps;
         { extern double g_gsp_frame_period_ms; g_gsp_frame_period_ms = 1000.0 / 60; }   /* (gsp.c: frames that missed their VBlank) */
         extern double g_main_part_max[5]; double pt0 = now_s(), pt1, pt2, pt3, pt4;   /* PWR_HITCH: each part's longest */
@@ -1278,14 +1314,23 @@ int main(int argc, char **argv) {
         if (fi_enabled() && !video_stereo() && !fast_forward && gsp_fi_wanted(fps)) {   /* frame interpolation: the picture for this moment, made by the GX worker
                                                    (gsp.c); not with stereoscopic 3D (it makes the left eye's only) */
             stage_set(STAGE_MAIN, "waiting for frame interpolation's picture");
-            const double t = fi_moment();
+            double t = fi_moment();
+            if (fps >= FPS_UNLIMITED) t = fi_moment_new(t);   /* (nothing between the last picture and this moment: none) */
             /* (waiting at most half a tick: a picture late is shown at the next, the game's VBlank never held up; one the
                GX worker has begun by then, up to 85% of the tick: a Steam Deck's take 6-7 ms, gsp.c) */
-            const int wait_ms = (int)(500.0 / (fps > 0 ? fps : 60)) + 1, more_ms = (int)(850.0 / (fps > 0 ? fps : 60)) - wait_ms;
+            /* (unlimited: until it is made; gsp_fi_request itself gives up after a step of the game) */
+            const int wait_ms = fps >= FPS_UNLIMITED ? 17 : (int)(500.0 / (fps > 0 ? fps : 60)) + 1, more_ms = fps >= FPS_UNLIMITED ? 17 : (int)(850.0 / (fps > 0 ? fps : 60)) - wait_ms;
             if (t >= 0) { fi_asked++; const int r = gsp_fi_request(t, wait_ms, more_ms); if (r == -3) fi_asked--; else if (r <= 0) fi_missed++; if (r == -1) fi_missed_begun++; if (r == -2) fi_missed_behind++; }
         }
+        int present = 1;
+        if (fps >= FPS_UNLIMITED && !fast_forward) {   /* only what is new: a picture made, a frame of the game's; else 120 times a second (the menus) */
+            extern volatile unsigned g_shown_frames; static unsigned seen; static double at;
+            const unsigned s = g_shown_frames; const double t = now_s();
+            present = s != seen || t - at >= 1.0 / 120;
+            if (present) { seen = s; at = t; }
+        }
         stage_set(STAGE_MAIN, "presenting (video_frame)");
-        if (!video_frame()) break;
+        if (present && !video_frame()) break;
         stage_set(STAGE_MAIN, NULL);   /* (the wait for the next tick and the 2 s stats) */
 #ifdef __ANDROID__
         {   /* performance hints (#37, android.c): each game frame, the busiest of the game's thread (the frame less its time
@@ -1348,7 +1393,7 @@ int main(int argc, char **argv) {
             extern unsigned dsp_underruns(void);
             const unsigned underruns = dsp_underruns(), fails = g_vid_acquire_fail + g_vid_present_fail;
             const double window_fps = (g_gsp_top_swaps - last_swaps) / (t - last_stat);
-            const int dip = (g_gsp_top_swaps && window_fps < fps * 0.9) || g_frame_over[2] || underruns != told_underruns || fails != told_fails;
+            const int dip = (g_gsp_top_swaps && window_fps < 60 * 0.9) || g_frame_over[2] || underruns != told_underruns || fails != told_fails;
             dip_run = dip ? dip_run + 1 : 0;
             if (g_frame_max_ms > block_max_ms) block_max_ms = g_frame_max_ms;
             for (int i = 0; i < 3; i++) block_over[i] += g_frame_over[i];
@@ -1359,7 +1404,7 @@ int main(int argc, char **argv) {
                     "frame-max=%.1fms over10=%u over20=%u over50=%u (the last %.0f s%s)\n",
                     frames, lists, draws, g_vid_presented, g_vid_acquire_fail, g_vid_present_fail, g_vid_last_err, (g_gsp_top_swaps - block_swaps) / span,
                     block_max_ms, block_over[0], block_over[1], block_over[2], span, dip ? ", a dip in its last 2 s" : "");
-            load_line(span, g_gsp_top_swaps - block_swaps, block_max_ms, fps);
+            load_line(span, g_gsp_top_swaps - block_swaps, block_max_ms, 60);   /* (the game's own frames; it was the rate chosen, which called every block above 60 a dip) */
             {   /* the frames the game, behind, left its touch screen out of (pica.c top_frame_begins) */
                 extern unsigned g_frames_no_touch; static unsigned told;
                 if (g_frames_no_touch != told) fprintf(stderr, "native: behind: the game left its touch screen out of %u of %u frames\n", g_frames_no_touch - told, g_gsp_top_swaps - block_swaps);
