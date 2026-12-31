@@ -393,10 +393,16 @@ static int fps_choice(int fps) { return fps >= FPS_UNLIMITED ? FPS_UNLIMITED : f
 /* The rate to run at for the one chosen (2026-12-30). With V-Sync never more than the display shows: 144 FPS on a 120 Hz
    display made 24 pictures a second that never showed, those shown unevenly far apart in time. Unlimited is then the
    display's own rate, whatever it is; without V-Sync it has no fixed rate, unless the driver holds every picture for the
-   display anyway (FIFO alone). PWR_TEST_FPS=<n>: that rate, as it is (a test). */
+   display anyway (FIFO alone). PWR_TEST_FPS=<n>[,<n>@<s>...]: that rate, as it is, and others from
+   those run times on (tests: 2000 is unlimited). */
 static int rate_now(void) {
-    static int test = -1; if (test < 0) { const char *e = getenv("PWR_TEST_FPS"); test = e ? atoi(e) : 0; }
-    if (test > 0) return test;
+    static const char *test = NULL; static int asked; static double t0;
+    if (!asked) { asked = 1; test = getenv("PWR_TEST_FPS"); t0 = now_s(); }
+    if (test) {
+        int fps = atoi(test);
+        for (const char *c = strchr(test, ','); c; c = strchr(c + 1, ',')) { const char *at = strchr(c, '@'); if (at && now_s() - t0 >= atof(at + 1)) fps = atoi(c + 1); }
+        if (fps > 0) return fps;
+    }
     extern int video_waits_for_display(int fps);
     const int fps = fps_asked;
     if (fps <= 60) return 60;
