@@ -92,6 +92,7 @@ constexpr GameAddr kLandLights{0x00522DDCu};       // LightMgr::getSlot3Index():
 constexpr GameAddr kSetLights{0x004CE804u};        // ActorModel::setLightSet(model, which, 0, 0); +0x15C: the ones it has
 constexpr GameAddr kSetVisible{0x004CF478u};       // ActorModel::setVisible(model, on)
 constexpr GameAddr kSwitch{0x004EF7ECu};           // StageMgr::switchToPreloaded: over an edge, the area beside becomes the current one
+constexpr GameAddr kOtherArea{0x005821DCu};        // MapMgr::isOtherFieldArea(mgr, area): whether a simple model of it is shown (MapField, the "_low" ones)
 constexpr GameAddr kFreeSize{0x00580270u};         // ExpHeap::getFreeSize(heap)
 constexpr GameAddr kCullingMgr{0x0070B928u};       // *: CullingMgr: the models whose parts are culled one by one, 48 at most
 const GameAddr kCalls[] = {kMainLoop, kExpHeapCreate, kSetCurrentHeap, kNew, kNewBchResource, kBchSetUp, kModelResource, kModelCreate, kWorldMatrix, kSetVisible};
@@ -1034,6 +1035,36 @@ void SwitchHook(CPU* c) {
     }
 }
 
+// The simple models ("fld_o_1B_low") an area has of those beside it, for the 3DS's scroll: the game shows one unless Link is in
+// that area or has just left it. They lay over the land drawn here, which goes behind whatever is the game's own: the fence
+// south of the castle, flowers and more were not there until Link crossed into that area, and gone again for a picture as he
+// crossed back (the area he had left before is taken away then, and its simple model shown). None where this file's stands.
+void OtherAreaHook(CPU* c) {
+    if (rd32(kBlock) != kMagic || areas_state.load() != 2) return;
+    static std::map<uint32_t, std::string> names;   // (the game's own table: its places stay)
+    const uint32_t info = c->r[1];
+    if (info < 0x00100000u || !k_region_state(info)) return;
+    auto it = names.find(info);
+    if (it == names.end()) {
+        const uint32_t chars = rd32(info + 8);      // (FieldAreaInfo::mName: part of its model's name)
+        std::string name;
+        if (chars >= 0x00100000u && k_region_state(chars))
+            for (uint32_t k = 0; k < 32 && rd8(chars + k); k++) name.push_back(static_cast<char>(rd8(chars + k)));
+        it = names.emplace(info, name).first;
+    }
+    if (it->second.empty()) return;
+    std::lock_guard<std::mutex> g(areas_lock);
+    for (int i = 0; i < kSlots; i++) {
+        const SlotRec s = ReadSlot(i);
+        if (s.area < 0 || s.area >= static_cast<int>(areas.size()) || !s.model || s.hidden) continue;
+        const Area& a = areas[s.area];
+        if (a.wood >= 0 || a.course != was_course || a.model.find(it->second) == std::string::npos) continue;
+        c->r[0] = 0;
+        c->r[15] = c->r[14];
+        return;
+    }
+}
+
 void FrameHook(CPU* c) {
     frame_no++;
     k_frame_thread_note();   // (kernel.c: the log's late frames)
@@ -1243,5 +1274,6 @@ extern "C" void albw_neighbours_install(void) {
             return;
         }
     if (kSwitch && rt_has_code(kSwitch)) rt_add_call_hook(kSwitch, SwitchHook);
+    if (kOtherArea && rt_has_code(kOtherArea)) rt_add_call_hook(kOtherArea, OtherAreaHook);
     if (rt_add_call_hook(kMainLoop, MainLoopHook)) std::fprintf(stderr, "albw: neighbours: the terrain around the area drawn where the view reaches past it\n");
 }
