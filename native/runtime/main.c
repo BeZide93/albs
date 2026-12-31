@@ -1442,6 +1442,9 @@ int main(int argc, char **argv) {
                                 g_vid_wait_fence * 1e3 / np, g_vid_wait_acquire * 1e3 / np, g_vid_wait_present * 1e3 / np,
                                 g_vid_wait_queue_gx * 1e3 / np, (double)kept / np, np, span, g_vid_gap_min * 1e3, g_vid_gap_max * 1e3,
                                 g_vid_gpu_n ? g_vid_gpu_ms / g_vid_gpu_n : 0.0, g_vid_gpu_max);
+                extern unsigned g_vid_left_out; static unsigned last_left;
+                if (g_vid_left_out != last_left) fprintf(stderr, "native: %u pictures left out, the display's queue full (the game went on)\n", g_vid_left_out - last_left);
+                last_left = g_vid_left_out;
                 g_vid_gpu_ms = g_vid_gpu_max = 0; g_vid_gpu_n = 0;
                 g_vid_wait_fence = g_vid_wait_acquire = g_vid_wait_present = g_vid_wait_queue_gx = 0;
                 g_vid_gap_min = g_vid_gap_max = 0;

@@ -842,7 +842,16 @@ int g_main_prio = 0x30;
    share one with it, and one of the main thread's own priority kept it waiting to its end: the culling thread (prio 48, a
    part of a millisecond every frame; the game takes what it did last when it isn't done), up to 14 ms where Windows had put
    it aside meanwhile (#43). So such a thread gives way to its equals on the first core, wherever it is. */
-static int sched_prio(const KThread *t) { return (t->beside ? 0x40 + t->prio : t->prio) * 2 + t->core1; }
+/* The game's loading thread (BackgroundLoadThread: the other core, one priority above the main thread's; the only one there
+   with that priority) unpacks the next areas' files, 13-27 ms at a time on a Steam Deck. On the 3DS it did so beside the main
+   thread; here it kept that one waiting to its end (#43, found and first fixed by schakko2). It comes after the main thread and
+   the culling thread, and runs whenever they wait, as each frame they do; who needs its file at once sleeps until it is there
+   (BackgroundLoadThread::waitUntilIdle). PWR_LOADER_FIRST=1: as before (a test). */
+static int loader_first(void) { static int v = -1; if (v < 0) v = getenv("PWR_LOADER_FIRST") != NULL; return v; }
+static int sched_prio(const KThread *t) {
+    if (t->core1 && t->prio == g_main_prio - 1 && !loader_first()) return g_main_prio * 2 + 2;
+    return (t->beside ? 0x40 + t->prio : t->prio) * 2 + t->core1;
+}
 
 static int core1_off(void) { static int v = -1; if (v < 0) v = getenv("PWR_CORE1_EQUAL") != NULL; return v; }   /* (a test: as before) */
 
