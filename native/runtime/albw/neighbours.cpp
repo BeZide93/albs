@@ -927,11 +927,11 @@ uint32_t FindPlace(uint32_t size) {
 int CullingRoom() {
     const uint32_t mgr = kCullingMgr ? rd32(kCullingMgr) : 0;
     if (mgr < 0x00100000u || !k_region_state(mgr)) return 48;
-    const uint32_t parts = mgr + 0x10, n = std::min(rd32(parts + 0x80), 48u), entries = rd32(parts + 0x88);
+    const uint32_t parts = mgr + 0x10, most = std::min(rd32(parts + 0x84), 1024u), n = std::min(rd32(parts + 0x80), most), entries = rd32(parts + 0x88);   // (most: 48; more with the living areas)
     if (entries < 0x00100000u || !k_region_state(entries)) return 48;
     int used = 0;
     for (uint32_t i = 0; i < n; i++) used += rd8(entries + i * 0x70 + 0x6C) != 0;
-    return 48 - used;
+    return static_cast<int>(most) - used;
 }
 
 // ---- a terrain model cut to its area's square (albw-native's clip_to_square): a model reaches a few units past its

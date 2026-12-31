@@ -76,7 +76,7 @@ constexpr GameAddr kPhysical{0x001139F8u};        // nngxGetPhysicalAddr; from +
 constexpr GameAddr kExitStage{0x004EFCE8u};       // StageMgr::exitStage
 constexpr GameAddr kInsert{0x004C4C80u};          // ActorMgr::insertActor
 // what a change of area does beside the map (StageMgr::switchToPreloaded, 004EF7EC)
-constexpr GameAddr kEnvMgr{0x0070BC60u}, kSceneCameraMgr{0x00708A50u}, kLightMgr{0x0070BB18u}, kPlayerObjectMgr{0x00711010u}, kCameraMgr{0x00708998u}, kSoundMgr{0x00711F50u}, kLimitAreaMgr{0x00708974u}, kEffectMgr{0x0070A500u};
+constexpr GameAddr kEnvMgr{0x0070BC60u}, kSceneCameraMgr{0x00708A50u}, kLightMgr{0x0070BB18u}, kPlayerObjectMgr{0x00711010u}, kCameraMgr{0x00708998u}, kSoundMgr{0x00711F50u}, kLimitAreaMgr{0x00708974u}, kEffectMgr{0x0070A500u}, kCullingMgr{0x0070B928u}, kPartEntry{0x001B80C0u}, kModelEntry{0x003A40D0u};   // (the last two: constructors of the culler's entries)
 constexpr GameAddr kEnvExit{0x002738C0u}, kEnvPrepare{0x0027170Cu}, kEnvEnterRoom{0x002724E0u}, kCameraSelect{0x003280C4u}, kLightChange{0x0016B6F4u}, kPlayerChange{0x001DD34Cu},
     kCameraChange{0x004ED4B0u}, kMenuExit{0x0051C900u}, kMenuPrepare{0x00519594u}, kMusic{0x004EA1E4u}, kRecent{0x004AC884u}, kPlayerLights{0x0016B8DCu}, kItemsOff{0x00361580u};
 
@@ -97,9 +97,11 @@ constexpr uint32_t kStageHeaps = 0x6C, kHeapStart = 0x1C, kHeapSize = 0x20, kCre
 // The game's own memory ends far below; as the graphics card's it is 19800000 to 20000000, beside the video memory's copy
 // (gpu.h): a vertex buffer's place in a command counts from 18000000 in 28 bits, so nothing past 28000000 would do
 constexpr uint32_t kBlock = LIVING_VA, kBlockSize = LIVING_SIZE;
-constexpr uint32_t kMagic = 0x3156494Cu;          // "LIV1": this layout
+constexpr uint32_t kMagic = 0x3256494Cu;          // "LIV2": this layout
 enum : uint32_t { HMagic = 0, HRoot = 4, HNow = 8, HModels = 0xC, HTableMgr = 0x10, HTableOld = 0x14, HTableMost = 0x18, HAfter = 0x1C, HNative = 0x20, HStep = 0x24, HStepOld = 0x28 };
-constexpr uint32_t kStrings = kBlock + 0x100u, kContexts = kBlock + 0x1000u, kContextSize = 0x800u, kRing = kBlock + 0x9000u, kTableAt = kBlock + 0x48000u, kHeapsAt = kBlock + 0x80000u;
+constexpr uint32_t kStrings = kBlock + 0x100u, kContexts = kBlock + 0x1000u, kContextSize = 0x800u, kRing = kBlock + 0x9000u, kTableAt = kBlock + 0x48000u, kHeapsAt = kBlock + 0xC0000u;
+constexpr uint32_t kPartsAt = kBlock + 0x49000u, kModelsAt = kBlock + 0x54000u, kSeenAt = kBlock + 0x7E000u, kSeenList = kBlock + 0x81000u, kDrawList = kBlock + 0x83000u;   // (MoreToDraw)
+constexpr uint32_t kPartsMost = 192, kModelsMost = 1536, kSeenMost = 2048;
 constexpr int kMost = 16, kFirst = 2, kRingMost = 357, kTableMost = 1024, kOwnRing = 96;   // (contexts 0 and 1: the game's own two stage heaps')
 // a context: 0 none, 1 loaded, its actors still made, 2 all there, 3 taken down, its memory still to be let go, 4 the one Link is in
 // (0 for the game's own: only once Link has left it for one of ours is it one, HNative; its heaps stay till the stage ends)
@@ -201,6 +203,7 @@ struct In {
 };
 
 // ---- the block, and what of the game's is made larger ----
+bool MoreToDraw(const CPU& at);
 bool Ready(const CPU& at) {
     if (k_region_state(kBlock) == 0) k_add_region(kBlock, kBlockSize, 3, 7);   // (again after a state loaded without it)
     if (rd32(kBlock) != kMagic) {
@@ -231,6 +234,47 @@ bool Ready(const CPU& at) {
         wr32(table, kTableMost);
         wr32(table + 4, kTableAt);
         wr32(table + 0xC, kTableAt + (end - old));
+    }
+    return MoreToDraw(at);
+}
+/// The renderer's lists with room for the models of a dozen areas. The game's have 512 models seen, 320 that are culled whole
+/// and 48 by their parts; past them the last place is shared, and what hides one model hides another (the moat's foam was gone).
+bool MoreToDraw(const CPU& at) {
+    const uint32_t w = rd32(kWorldRenderer), cull = rd32(kCullingMgr);
+    if (!Mapped(w) || !Mapped(cull)) return false;
+    constexpr uint32_t kBuffer = 0x5C1C, kPart = 0x70, kModel = 0x38;
+    const uint32_t first = cull + 0x10;
+    if (rd32(first + 0x88) != kPartsAt) {
+        for (int k = 0; k < 2; k++) {   // (not while the culling thread is at one)
+            const uint32_t b = first + k * kBuffer;
+            if (!rd8(b + 0x7C) || rd8(b + 0x7D) || !rd8(b + 0x1608) || rd8(b + 0x1609)) return false;
+            if (rd32(b + 0x80) > 48 || rd32(b + 0x160C) > 320) return false;
+        }
+        for (int k = 0; k < 2; k++) {
+            const uint32_t b = first + k * kBuffer, parts = kPartsAt + k * kPartsMost * kPart, models = kModelsAt + k * kModelsMost * kModel, n = rd32(b + 0x80), m = rd32(b + 0x160C);
+            for (uint32_t i = 0; i < kPartsMost; i++) Call(at, kPartEntry, {parts + i * kPart});
+            for (uint32_t i = 0; i < kModelsMost; i++) Call(at, kModelEntry, {models + i * kModel});
+            std::memcpy(g_mem + parts, g_mem + rd32(b + 0x88), n * kPart);
+            std::memcpy(g_mem + models, g_mem + rd32(b + 0x1614), m * kModel);
+            wr32(b + 0x84, kPartsMost); wr32(b + 0x88, parts);
+            wr32(b + 0x1610, kModelsMost); wr32(b + 0x1614, models);
+        }
+    }
+    if (rd32(w + 0x64) != kSeenList) {
+        const uint32_t n = rd32(w + 0x5C), most = rd32(w + 0x60);
+        if (n > most || most > 512) return false;
+        std::memcpy(g_mem + kSeenList, g_mem + rd32(w + 0x64), 4 * n);
+        wr32(w + 0x60, kSeenMost); wr32(w + 0x64, kSeenList);
+        for (uint32_t i = 0; i < kSeenMost - most; i++) {   // (its free places: each points to the next)
+            wr32(kSeenAt + 8 * i, rd32(w + 0x68)); wr32(kSeenAt + 8 * i + 4, 0);
+            wr32(w + 0x68, kSeenAt + 8 * i);
+        }
+    }
+    if (rd32(w + 0x1878) != kDrawList) {
+        const uint32_t n = rd32(w + 0x1870);
+        if (n > 512) return false;
+        std::memcpy(g_mem + kDrawList, g_mem + rd32(w + 0x1878), 4 * n);
+        wr32(w + 0x1874, kSeenMost); wr32(w + 0x1878, kDrawList);
     }
     return true;
 }
@@ -291,6 +335,11 @@ template <class Each> void Lands(Each each) {
 /// An area's own land is drawn while Link is in it; from another, neighbours.cpp's copy of it is, cut where the areas meet.
 void LandShown(const CPU& at, bool on) {
     Lands([&](uint32_t actor, bool low) {
+        if (dbg > 1) {
+            const uint32_t m = rd32(kMapMgr), shared = rd32(m + 0x7728);
+            std::fprintf(stderr, "albw: living: land %08x low %d on %d: model %08x, animations %u of its own, %u of %u shared (file %08x with %u), %u running of %u\n", actor, low, on, rd32(actor + 0x530), rd32(actor + 0x538), rd32(actor + 0x544),
+                         rd32(actor + 0x548), shared, Mapped(shared) ? rd32(shared + 0xD4) : 0u, rd32(m + 0x7730), rd32(m + 0x7734));
+        }
         if (const uint32_t model = rd32(actor + 0x530); Mapped(model)) Call(at, kModelVisible, {model, on && !low});
         g_mem[actor + 0x566] = !on;   // (not to be shown again by itself)
     });
@@ -582,6 +631,7 @@ void Cross(const CPU& at, int to) {
 }
 
 // ---- a frame ----
+int test_area = 0, test_from = 0, test_to = 1 << 30;   // PWR_ALBW_LIVING_ONLY=<area>, PWR_ALBW_LIVING_ACTORS=<from>-<to>: to find what does something
 /// An area's turn: its rooms, a few more of its actors made, and all of them updated.
 void Pass(const CPU& at, int i, double until) {
     const uint32_t c = At(i), mgr = rd32(kActorMgr), map = rd32(kMapMgr);
@@ -592,7 +642,7 @@ void Pass(const CPU& at, int i, double until) {
         const uint32_t count = rd32(c + CWaitCount), from = rd32(c + CWaiting);
         uint32_t next = rd32(c + CWaitNext);
         int made = 0;
-        while (next < count && made < 24 && (!made || Ms() < until)) { Call(at, kActorsAsk, {mgr, from + next * kAskedSize}); next++; made++; }
+        while (next < count && made < 24 && (!made || Ms() < until)) { if (static_cast<int>(next) >= test_from && static_cast<int>(next) < test_to) Call(at, kActorsAsk, {mgr, from + next * kAskedSize}); next++; made++; }
         wr32(c + CWaitNext, next);
         if (next == count) wr32(c + CState, Living);
     }
@@ -687,7 +737,7 @@ void AfterActors(CPU* c) {
     for (int i = kFirst; i < kMost; i++) busy |= rd32(At(i) + CState) == Loading;
     if (const int free = FreePlace(); !busy && free >= 0)
         for (int k = 0; k < n; k++) {
-            if (Of(course, beside[k]) >= 0 || failed.count({course, beside[k]})) continue;
+            if (Of(course, beside[k]) >= 0 || failed.count({course, beside[k]}) || (test_area && beside[k] + 1 != test_area)) continue;
             if (const std::vector<uint8_t>* raw = Archive(course, beside[k])) Load(*c, free, course, beside[k], raw);
             break;
         }
@@ -711,7 +761,9 @@ void AfterActors(CPU* c) {
             const uint32_t table = rd32(kActorMgr) + kTable;
             int alive = 0;
             for (uint32_t p = rd32(table + 4); p < rd32(table + 0xC); p += 4) alive += rd32(p) != 0;
-            std::fprintf(stderr, "; %d actors in all, %u KB left\n", alive, Call(*c, kHeapFree, {rd32(kBlock + HRoot)}) >> 10);
+            const uint32_t w = rd32(kWorldRenderer), cull = rd32(kCullingMgr), side = Mapped(cull) ? cull + 0x10 + rd32(cull + 0xB848) * 0x5C1C : 0;
+            std::fprintf(stderr, "; %d actors in all, %u KB left; to draw: %u models and %u other things of %u, to cull: %u parts of %u, %u models of %u\n", alive, Call(*c, kHeapFree, {rd32(kBlock + HRoot)}) >> 10,
+                         rd32(w + 0x5C), rd32(w + 0x1870), rd32(w + 0x60), side ? rd32(side + 0x80) : 0u, side ? rd32(side + 0x84) : 0u, side ? rd32(side + 0x160C) : 0u, side ? rd32(side + 0x1610) : 0u);
             sum = worst = 0;
         }
     }
@@ -877,6 +929,8 @@ extern "C" void albw_living_install(void) {
     if (most_areas <= 0) return;
     dbg = (e = std::getenv("PWR_ALBW_LIVING_LOG")) ? std::max(std::atoi(e), 1) : 0;
     still = (e = std::getenv("PWR_ALBW_LIVING_STILL")) && *e == '1';
+    if ((e = std::getenv("PWR_ALBW_LIVING_ONLY"))) test_area = std::atoi(e);
+    if ((e = std::getenv("PWR_ALBW_LIVING_ACTORS"))) std::sscanf(e, "%d-%d", &test_from, &test_to);
     const GameAddr needed[] = {kExpHeapAt, kExpHeapIn, kUnitHeap, kHeapDestroy, kHeapFreeAll, kHeapFree, kHeapAdjust, kHeapGive, kSetCurrentHeap, kNew, kArchiveMake, kResourceCreate, kMapLoad, kRoomsUpdate, kActorsCalc,
         kActorsAsk, kActorSpawn, kActorsDead, kAfterActors, kProfileModels, kModelLoad, kModelVisible, kIsMass, kIsSmall, kFind, kNext, kCount, kAddReceiver, kForceReceiver, kPhysical, kExitStage,
         kInsert, kEnvExit, kEnvPrepare, kEnvEnterRoom, kCameraSelect, kLightChange, kPlayerChange, kCameraChange, kMenuExit, kMenuPrepare, kMusic, kRecent, kPlayerLights, kItemsOff};
