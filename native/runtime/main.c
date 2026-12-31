@@ -279,6 +279,7 @@ static int display_timing(double *period, double *vblank) { (void)period; (void)
    judder that came and went, #49), and when the clock is the window's display's: DWM times the desktop's composition,
    which with several monitors (or VRR) need not be the one the game is on (its refresh from SDL, video.c; with several,
    its own vblanks are asked for: display_clock.c). */
+static struct { pthread_mutex_t lock; int ok; double period, vblank; } display_known = { .lock = PTHREAD_MUTEX_INITIALIZER };   /* the display's clock as last read, for vblank_next */
 static double next_tick(double next, int fps) {
     double step = fps > 60 ? 1.0 / fps : 1.0 / 60.0;
     static int off = -1; if (off < 0) off = getenv("PWR_NO_DISPLAY_SYNC") != NULL;
@@ -286,6 +287,9 @@ static double next_tick(double next, int fps) {
     double t = now_s();
     if (!off && t - checked > 0.5) {
         checked = t; ok = display_timing(&period, &vblank);
+        pthread_mutex_lock(&display_known.lock);
+        display_known.ok = ok; display_known.period = period; display_known.vblank = vblank;
+        pthread_mutex_unlock(&display_known.lock);
     }
     const double n = ok ? floor(step / period + 0.5) : 0;   /* vblanks a frame */
     if (off || !ok || n < 1 || fabs(n * period - step) > step * 0.015) return next + step;
@@ -298,6 +302,80 @@ static double next_tick(double next, int fps) {
     double tick = vblank + k * period - lead;
     if (tick < next + step * 0.5) tick += period;   /* never two ticks within half a frame */
     return tick;
+}
+
+/* The game's VBlank above 60 FPS: on a clock and a thread of its own (2026-12-30, the user: "natively at 60hz instead of
+   59hz"). It came on the loop's ticks, those nearest to 60 a second: 13.9 or 20.8 ms apart at 144 FPS, 11.1 or 22.2 at 90,
+   so a frame of 15 ms missed every other one, the game's steps were as uneven as that at every rate but 120, and the
+   loop's waits (for a picture between two frames, for the presentation) held it up. Now a VBlank comes each 1/60 s: by the
+   display's vblanks where two or more of them are that long (a 119.996 Hz display: 59.998), else by the host clock, 60.000
+   (a 119.88 Hz one is 59.94: the pictures between, made for the moment they are shown at, need no such lock). At 60 FPS
+   the loop's tick is the VBlank, as before. gsp.c makes each one a step of the game. */
+static double vblank_next(double next) {
+    const double step = 1.0 / 60;
+    pthread_mutex_lock(&display_known.lock);
+    const int ok = display_known.ok; const double period = display_known.period, vblank = display_known.vblank;
+    pthread_mutex_unlock(&display_known.lock);
+    const double n = ok && period > 0 ? floor(step / period + 0.5) : 0;
+    if (n < 1 || fabs(n * period - step) > step * 0.0005) return next + step;
+    const double lead = 0.002;
+    double tick = vblank + floor((next + step + lead - vblank) / period + 0.5) * period - lead;
+    if (tick < next + step * 0.75) tick += period;
+    return tick;
+}
+/* one VBlank for the game, due at `due`: its tick for the game's frame timer (kernel.c, #73), then the VBlank */
+static void vblank_give(double due) {
+    extern void k_vblank_mark(uint64_t period_ns, uint64_t late_ns);
+    extern volatile uint64_t g_main_tick_late_ns;
+    const double late = now_s() - due;
+    k_vblank_mark((uint64_t)(1e9 / 60), late > 0 ? (uint64_t)(late * 1e9) : 0);
+    if (late > 0 && late < 0.25) __atomic_add_fetch(&g_main_tick_late_ns, (uint64_t)(late * 1e9), __ATOMIC_RELAXED);   /* (gsp.c: frames that missed their VBlank) */
+    gsp_vblank();
+}
+/* own: the thread gives the VBlanks (else the loop does); beat: the loop's last tick (one that stands still for longer than
+   a quarter of a second, as in the phone's background or behind a window being moved, gets the game no more VBlanks) */
+static struct { pthread_mutex_t lock; pthread_cond_t change; pthread_t thread; int started, own, stop; double beat, last; } vbt = { .lock = PTHREAD_MUTEX_INITIALIZER, .change = PTHREAD_COND_INITIALIZER };
+static void *vblank_thread(void *arg) {
+    (void)arg;
+    k_game_thread();
+    double next = 0;
+    pthread_mutex_lock(&vbt.lock);
+    for (;;) {
+        if (vbt.stop) break;
+        if (!vbt.own) { next = 0; pthread_cond_wait(&vbt.change, &vbt.lock); continue; }
+        const double beat = vbt.beat, last = vbt.last;
+        pthread_mutex_unlock(&vbt.lock);
+        double t = now_s();
+        next = vblank_next(next > 0 ? next : last > 0 ? last : t);
+        if (t - next > 0.25) next = t;   /* (the program stood still) */
+        if (next > t) k_sleep_ns((int64_t)((next - t) * 1e9));
+        t = now_s();
+        const int give = t - beat < 0.25 + 1.0 / 60;
+        pthread_mutex_lock(&vbt.lock);
+        if (!vbt.own || vbt.stop) continue;
+        vbt.last = next;
+        pthread_mutex_unlock(&vbt.lock);
+        if (give) vblank_give(next);
+        pthread_mutex_lock(&vbt.lock);
+    }
+    pthread_mutex_unlock(&vbt.lock);
+    return NULL;
+}
+/* the loop, at each tick: whether the thread gives the game its VBlanks from now on. Returns whether it does. */
+static int vblank_own(int own) {
+    static int old = -1; if (old < 0) old = getenv("PWR_VBLANK_OLD") != NULL;
+    pthread_mutex_lock(&vbt.lock);
+    vbt.beat = now_s();
+    if (own && !old && !vbt.started) vbt.started = pthread_create(&vbt.thread, NULL, vblank_thread, NULL) == 0;
+    own = own && !old && vbt.started;
+    if (own != vbt.own) { vbt.own = own; vbt.last = 0; pthread_cond_signal(&vbt.change); }
+    pthread_mutex_unlock(&vbt.lock);
+    return own;
+}
+static void vblank_stop(void) {   /* before what a VBlank uses goes */
+    if (!vbt.started) return;
+    pthread_mutex_lock(&vbt.lock); vbt.stop = 1; pthread_cond_signal(&vbt.change); pthread_mutex_unlock(&vbt.lock);
+    pthread_join(vbt.thread, NULL); vbt.started = 0;
 }
 
 
@@ -1095,6 +1173,7 @@ int main(int argc, char **argv) {
     }
     albw_textures_start();
     { extern void gsp_hook_enqueue(void); gsp_hook_enqueue(); }
+    gsp_pace_install();
     { extern void albw_gx_trace_install(void); albw_gx_trace_install(); }   /* PWR_ALBW_GXQ_TRACE (albw/gx_trace.cpp) */
     { extern void albw_hooklog_install(void); albw_hooklog_install(); }   /* PWR_ALBW_HOOKLOG (albw/gx_trace.cpp) */
     { extern void albw_snd_trace_install(void); albw_snd_trace_install(); }   /* PWR_ALBW_SNDTRACE (albw/gx_trace.cpp) */
@@ -1166,7 +1245,9 @@ int main(int argc, char **argv) {
             if (off < 0) off = getenv("PWR_VBLANK60") != NULL;
             int deliver = 1;
             static double vb_acc;   /* above 60 FPS the loop ticks faster than 60 Hz: the game's VBlank at 60 Hz still */
+            const int own = vblank_own(fps > 60 && !fast_forward);   /* (above 60 FPS: on a thread of its own, evenly) */
             if (fast_forward) vb_acc = 0;   /* (fast-forward: a VBlank every tick, the ticks 3 times as often: below) */
+            else if (own) deliver = 0;
             else if (fps > 60) { vb_acc += 60.0 / fps; deliver = vb_acc >= 1.0; if (deliver) vb_acc -= 1.0; }
             else vb_acc = 0;
             if (0 && fps <= 30 && !off) {   /* (Samus Returns' 30 Hz VBlank: this game takes two VBlanks a frame at 60 Hz) */
@@ -1182,14 +1263,7 @@ int main(int argc, char **argv) {
                 }
                 deliver = !keeping_up || (tick++ & 1) == 0;
             } else { window = 0; swaps = g_gsp_top_swaps; keeping_up = 1; }
-            if (deliver) {   /* its tick and the time to the next one for the game's frame timer (kernel.c, #73) */
-                extern void k_vblank_mark(uint64_t period_ns, uint64_t late_ns);
-                const double step = 1.0 / 60.0;
-                const double late = now_s() - next;
-                k_vblank_mark((uint64_t)(step * 1e9), late > 0 ? (uint64_t)(late * 1e9) : 0);
-                if (late > 0 && late < 0.25) g_main_tick_late_ns += (uint64_t)(late * 1e9);   /* (gsp.c: frames that missed their VBlank) */
-                gsp_vblank();
-            }
+            if (deliver) vblank_give(next);
         }
         pt2 = now_s();
         stage_set(STAGE_MAIN, "applying the cheats and the camera");
@@ -1201,14 +1275,14 @@ int main(int argc, char **argv) {
         { extern void albw_coop_tick(void); albw_coop_tick(); }   /* online co-op: what the others are told while Link stands still (albw/coop.cpp) */
         albw_camera_frame(now_s());   /* the camera zoom: the game's field of view widened for it (albw/camera_fov.cpp) */
         pt3 = now_s();
-        if (fi_enabled() && !video_stereo() && !fast_forward) {   /* frame interpolation: the picture for this moment, made by the GX worker
+        if (fi_enabled() && !video_stereo() && !fast_forward && gsp_fi_wanted(fps)) {   /* frame interpolation: the picture for this moment, made by the GX worker
                                                    (gsp.c); not with stereoscopic 3D (it makes the left eye's only) */
             stage_set(STAGE_MAIN, "waiting for frame interpolation's picture");
             const double t = fi_moment();
             /* (waiting at most half a tick: a picture late is shown at the next, the game's VBlank never held up; one the
                GX worker has begun by then, up to 85% of the tick: a Steam Deck's take 6-7 ms, gsp.c) */
             const int wait_ms = (int)(500.0 / (fps > 0 ? fps : 60)) + 1, more_ms = (int)(850.0 / (fps > 0 ? fps : 60)) - wait_ms;
-            if (t >= 0) { fi_asked++; const int r = gsp_fi_request(t, wait_ms, more_ms); if (r <= 0) fi_missed++; if (r == -1) fi_missed_begun++; if (r == -2) fi_missed_behind++; }
+            if (t >= 0) { fi_asked++; const int r = gsp_fi_request(t, wait_ms, more_ms); if (r == -3) fi_asked--; else if (r <= 0) fi_missed++; if (r == -1) fi_missed_begun++; if (r == -2) fi_missed_behind++; }
         }
         stage_set(STAGE_MAIN, "presenting (video_frame)");
         if (!video_frame()) break;
@@ -1256,9 +1330,7 @@ int main(int argc, char **argv) {
                             : next_tick(next, fps);   /* VBlank at the frame rate above 60 (the game waits for it); the display's when that is the rate */
         stage_set(STAGE_MAIN, NULL);
         double t = now_s();
-        if (next > t) k_sleep_ns((int64_t)((next - t) * 1e9));   /* to the microsecond: the game's frame limiter wakes just before it */
-        else if (t - next > 0.25) next = t;          /* fell behind: don't try to catch up */
-        if (t - last_stat >= 2.0) {
+        if (t - last_stat >= 2.0) {   /* (before the sleep: after it, the lines held the next VBlank up by a few milliseconds) */
             albw_discord_tick();   /* where the player is, for Discord Rich Presence */
             stage_set(STAGE_MAIN, "writing the stats and the log");
             uint32_t lists, draws; pica_stats(&lists, &draws);
@@ -1294,6 +1366,7 @@ int main(int argc, char **argv) {
                 told = g_frames_no_touch;
             }
             fi_stats(fi_asked, fi_missed, fi_missed_begun, fi_missed_behind); fi_asked = fi_missed = fi_missed_begun = fi_missed_behind = 0;
+            gsp_pace_line();
             missed_line();
             if (!video_gl()) gx_line(g_gsp_top_swaps - block_swaps);
             {   /* the main thread's waits in presenting, per presented frame (video.c) */
@@ -1403,8 +1476,12 @@ int main(int argc, char **argv) {
             last_swaps = g_gsp_top_swaps;
             last_stat = t;
             stage_set(STAGE_MAIN, NULL);
+            t = now_s();
         }
+        if (next > t) k_sleep_ns((int64_t)((next - t) * 1e9));   /* to the microsecond: the game's frame limiter wakes just before it */
+        else if (t - next > 0.25) next = t;          /* fell behind: don't try to catch up */
     }
+    vblank_stop();
     stage_set(STAGE_MAIN, "closing the game");
     /* the window open, its picture not to be shown again (video_frame): that, not "the window was closed" (#99) */
     const char *lost = !*done && g_exit < 0 ? video_end_reason() : NULL;
