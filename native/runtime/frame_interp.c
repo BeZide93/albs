@@ -37,6 +37,7 @@ typedef struct {
     uint32_t reads[3], table[3]; /* the vectors its shader reads; those of them in a table (the bones: pica_vs_reads) */
     int effect;                  /* the shader of the game's effects: quads, their values in a table from c1 on (find_particles) */
     int mesh, bones;             /* one of the game's models: its place or its bones from c25 on, three vectors each; how many vectors it was given */
+    int part0, nparts;           /* a draw of the effects: its particles in the frame's list (find_particles; nparts 0: another) */
     int depth;                   /* drawn with a depth test: in the world (the camera's: match_frames) */
     uint32_t khash; int alike, nth, placed;   /* its key, hashed; the frame's draws alike, which of them it is; whether any of them sets a place (c25-c27) */
     int cam_row;                 /* its camera rows (c3-c5) changed as the camera moved: never a jump */
@@ -47,6 +48,7 @@ typedef struct {
 } FiDraw;
 typedef struct { uint32_t va, n, off; } FiJump;   /* a command buffer a list jumped to (0x23C/0x23D): its bytes in the arena */
 typedef struct { double m[3][4]; } Aff;
+typedef struct { uint32_t tex, id; int draw, slot, from, next; float move[3]; } FiPart;   /* from: the same particle in N-1's list (-1 none), and how it moved since */
 typedef struct {
     Aff back; int back_ok;       /* the camera from this frame back to the one before (find_camera) */
     int votes, voters;           /* (PWR_FI_WHY: how many draws agreed on it, of how many) */
@@ -55,6 +57,7 @@ typedef struct {
     FiJump *jumps; int njump, capj;
     FiDraw *draws; int ndraw, capd;
     int *match; int capm;
+    FiPart *parts; int npart, cappt;
     SBuf start;
     double done;
     double anchor;   /* its place on a steady timeline of the game's frames (fi_note_transfer): pictures' moments count from it */
@@ -298,6 +301,7 @@ static int cand_order(const void *x, const void *y) {
 #define WORLD .01f     /* this game's world is drawn a hundredth the size of Super Mario 3D Land's, which the distances here are for */
 #define ROW_CAM 3
 #define ROW_PLACE 25
+#define TELEPORT (250.f * WORLD)   /* farther in one frame, a thing was put there at once */
 #define PART_ROW 1
 #define PART_STEP 10
 #define ROW_SECOND 90   /* the camera again: the meshes with bones are drawn by this one */
@@ -418,19 +422,124 @@ static float pair_distance(const FiDraw *a, const FiDraw *b) {
     if (!cam_ok || !a->cam_here || !b->cam_here) return own;   /* (the effects keep their places elsewhere) */
     return world_distance(a, b) + fminf(own, 4000.f * WORLD) * 1e-3f;
 }
-static void match_frames(FiFrame *n, const FiFrame *p) {
+/* ---- the effects' particles ----
+   The game draws its effects (flames, sparkles, dust, smoke, the light round a lamp) up to eight quads a draw, ten vectors a quad from c1
+   on: its color; its width, height and turn (an angle, last); its cell of the sheet (a corner, a size); a second texture's; its place in the
+   world; two whose use depends on the effect, what an older draw left there else; the emitter's matrix. The table is written anew every
+   frame, the oldest first: one gone, the rest move up, over the draws after too, and draws come and go with them. So by draws and
+   slots a particle was paired with its neighbor; such draws were kept as in N for that reason, the camera alone moving (the sparkles at
+   Lorule Castle's crystals), and flames, dust and sparkles stepped at the game's 60 a second while the scenery beside them went at 120:
+   twice, to the eye, 613 pixels of 2160 lines in all in a picture at Lorule Castle (2026-12-30).
+   But a particle says which it is: its seventh vector holds its turns about three axes, drawn at random as it appears, and they stay its
+   own as long as it lives, or two of them where it spins about the third: found again in the next frame for each of 1414 particles of the
+   crystals' that were in both. So each is paired with itself, by those and its texture, wherever it is in the tables; the few without
+   (all at 0, or alike) with the one likest it (its turn, its size, its color, where it was going), and never two of a draw crosswise:
+   the table keeps their order. (PWR_FI_NO_PARTICLES=1: as before) */
+static unsigned st_parts, st_parts_paired;   /* (fi_stats) */
+static const V4 *part_rows(const FiFrame *f, const FiPart *q) { return &f->draws[q->draw].cf[PART_ROW + PART_STEP * q->slot]; }
+static int is_particles(const FiDraw *d) {   /* how many quads; 0 for another draw */
+    const uint32_t cnt = d->key[3];
+    if (!d->effect || !cnt || cnt % 6 || cnt > 48) return 0;
+    if (d->cf[0].x != 0.f || d->cf[0].y != .5f || d->cf[0].z != 1.f || d->cf[0].w != 2.f) return 0;
+    const int q = (int)(cnt / 6);
+    for (int s = 0; s < q; s++) {
+        const V4 *v = &d->cf[PART_ROW + PART_STEP * s];
+        if (!(fabsf(v[4].x) < 1e5f && fabsf(v[4].y) < 1e5f && fabsf(v[4].z) < 1e5f) || !(fabsf(v[1].x) < 1e5f && fabsf(v[1].y) < 1e5f) || !isfinite(v[6].z)) return 0;
+    }
+    return q;
+}
+static void find_particles(FiFrame *n) {
+    static int off = -1; if (off < 0) off = getenv("PWR_FI_NO_PARTICLES") != NULL;
+    n->npart = 0;
+    for (int i = 0; i < n->ndraw; i++) {
+        FiDraw *d = &n->draws[i];
+        d->part0 = n->npart;
+        const int q = d->nparts = off ? 0 : is_particles(d);
+        if (n->npart + q > n->cappt) {
+            const int cap = n->cappt ? n->cappt * 2 : 512;
+            FiPart *np = realloc(n->parts, (size_t)cap * sizeof *np); if (!np) { d->nparts = 0; continue; }
+            n->parts = np; n->cappt = cap;
+        }
+        for (int s = 0; s < q; s++) {
+            FiPart *o = &n->parts[n->npart++];
+            o->tex = d->key[4]; o->draw = i; o->slot = s; o->from = o->next = -1; o->move[0] = o->move[1] = o->move[2] = 0.f;
+            uint32_t t[3]; memcpy(t, &d->cf[PART_ROW + PART_STEP * s + 6], 12);
+            o->id = ((t[0] * 16777619u ^ t[1]) * 16777619u ^ t[2]) * 16777619u;
+        }
+    }
+}
+/* how unlike two particles are, or -1 when the one cannot be the other a frame later */
+static float part_distance(const V4 *a, const V4 *b, const FiPart *q) {
+    const float x = a[4].x - b[4].x, y = a[4].y - b[4].y, z = a[4].z - b[4].z, ex = x - q->move[0], ey = y - q->move[1], ez = z - q->move[2];
+    const float still = x * x + y * y + z * z, on = ex * ex + ey * ey + ez * ez;
+    if (!(still < TELEPORT * TELEPORT)) return -1.f;
+    uint32_t t[3], u[3]; memcpy(t, &a[6], 12); memcpy(u, &b[6], 12);
+    float unlike = (float)((t[0] != u[0]) + (t[1] != u[1]) + (t[2] != u[2])) + (a[1].w != b[1].w ? 1.f : 0.f);
+    unlike += 2.f * (fabsf(a[1].x - b[1].x) + fabsf(a[1].y - b[1].y)) / (fabsf(a[1].x) + fabsf(a[1].y) + fabsf(b[1].x) + fabsf(b[1].y) + 1e-6f);
+    unlike += fabsf(a[0].x - b[0].x) + fabsf(a[0].y - b[0].y) + fabsf(a[0].z - b[0].z);
+    return unlike < 3.f ? .5f * unlike + sqrtf(fminf(still, on)) : -1.f;
+}
+static void part_pair(FiFrame *n, const FiFrame *p, int i, int k) {
+    FiPart *q = &n->parts[i]; const V4 *a = part_rows(n, q), *b = part_rows(p, &p->parts[k]);
+    q->from = k; q->move[0] = a[4].x - b[4].x; q->move[1] = a[4].y - b[4].y; q->move[2] = a[4].z - b[4].z;
+}
+static void match_particles(FiFrame *n, FiFrame *p) {
+    static int head[256]; static int *by; static int capb;   /* by: which of N's has it (-1 none) */
+    static FiCand *cand; static size_t capc; size_t nc = 0;
+    st_parts += (unsigned)n->npart;
+    if (!n->npart || !p->npart) return;
+    if (capb < p->npart) { int *u = realloc(by, (size_t)p->npart * sizeof *u); if (!u) return; by = u; capb = p->npart; }
+    #define PART_HASH(q) (((q)->id * 2654435761u ^ (q)->tex * 40503u) >> 24)
+    for (int k = 0; k < 256; k++) head[k] = -1;
+    for (int k = p->npart - 1; k >= 0; k--) { FiPart *q = &p->parts[k]; const uint32_t h = PART_HASH(q); by[k] = -1; q->next = head[h]; head[h] = k; }
+    for (int i = 0; i < n->npart; i++) {   /* those whose turns one of N-1's has, and no other of either */
+        FiPart *q = &n->parts[i]; int one = -1, many = 0;
+        for (int k = head[PART_HASH(q)]; k >= 0; k = p->parts[k].next) if (p->parts[k].id == q->id && p->parts[k].tex == q->tex) { many++; one = k; }
+        if (many != 1) continue;
+        if (by[one] != -1) { if (by[one] >= 0) n->parts[by[one]].from = -1; by[one] = -2; continue; }   /* (two of N's) */
+        if (part_distance(part_rows(n, q), part_rows(p, &p->parts[one]), &p->parts[one]) < 0.f) continue;
+        by[one] = i; q->from = one;
+    }
+    for (int k = 0; k < p->npart; k++) if (by[k] == -2) by[k] = -1;
+    for (int i = 0; i < n->npart; i++) {   /* the others: the likest */
+        const FiPart *q = &n->parts[i]; if (q->from >= 0) continue;
+        const V4 *a = part_rows(n, q);
+        for (int k = 0; k < p->npart && nc < 40000; k++) {
+            if (by[k] >= 0 || p->parts[k].tex != q->tex) continue;
+            const float d = part_distance(a, part_rows(p, &p->parts[k]), &p->parts[k]);
+            if (d < 0.f) continue;
+            if (nc == capc) { const size_t cap = capc ? capc * 2 : 1024; FiCand *c = realloc(cand, cap * sizeof *c); if (!c) return; cand = c; capc = cap; }
+            cand[nc++] = (FiCand){ i, k, d };
+        }
+    }
+    if (nc > 1) qsort(cand, nc, sizeof *cand, cand_order);
+    for (size_t c = 0; c < nc; c++) {
+        const int i = cand[c].i, k = cand[c].k; FiPart *q = &n->parts[i];
+        if (q->from >= 0 || by[k] >= 0) continue;
+        int cross = 0;
+        const FiDraw *d = &n->draws[q->draw];
+        for (int s = 0; s < d->nparts && !cross; s++) {
+            const int f = n->parts[d->part0 + s].from;
+            cross = f >= 0 && p->parts[f].draw == p->parts[k].draw && (s < q->slot) != (p->parts[f].slot < p->parts[k].slot);
+        }
+        if (cross) continue;
+        q->from = k; by[k] = i;
+    }
+    for (int i = 0; i < n->npart; i++) if (n->parts[i].from >= 0) { part_pair(n, p, i, n->parts[i].from); st_parts_paired++; }
+}
+static void match_frames(FiFrame *n, FiFrame *p) {
     if (n->capm < n->ndraw) { int *m = realloc(n->match, (size_t)n->ndraw * sizeof *m); if (!m) { n->ndraw = 0; return; } n->match = m; n->capm = n->ndraw; }
     static unsigned char *used; static int capu;
     static FiCand *cand; static size_t capc;
     for (int i = 0; i < n->ndraw; i++) n->match[i] = -1;
-    draw_kinds(n); cam_ok = 0;
+    draw_kinds(n); find_particles(n); cam_ok = 0;
     if (!p) {   /* no camera to go back to: what this slot's older frame left there moved the draws in a first picture after a hold, the
                    hearts and the energy gauge off their place or out of the view for it (2026-12-29) */
         cam_smooth = 0; n->back_ok = 0;
         for (int i = 0; i < n->ndraw; i++) n->draws[i].cam_here = n->draws[i].cam_second = 0;
         return;
     }
-    find_camera(n, p);
+    find_camera(n, p); match_particles(n, p);
     if (no_camera()) cam_ok = cam_smooth = 0;   /* (found for PWR_FI_AWAY alone) */
     if (capu < p->ndraw) {
         unsigned char *u = realloc(used, (size_t)p->ndraw);
@@ -756,6 +865,7 @@ static int vtx_copy(FiFrame *f, int slot, FiDraw *d, int indexed) {
     return 1;
 }
 static const char *er_what;   /* (PWR_FI_ERR) */
+static const V4 *part_before(const FiFrame *n, const FiFrame *p, int i, int s);
 static unsigned st_stood, st_stood_pics, stood_seen = ~0u;
 static uint32_t vsaved[14]; static int vredirected;   /* a run again's draw: its buffer registers as the list set them */
 const uint32_t *fi_draw_buffers(void) { return vredirected ? vsaved : NULL; }   /* (0x200, 0x227, 0x203 + 3 l; NULL: the draw's own registers hold them) */
@@ -818,7 +928,14 @@ static void fi_err(const FiFrame *n, const FiFrame *p, int i, int indexed) {
     V4 now[96], A[12], B[12], C[12]; memcpy(now, pica_vs_cf, sizeof now);
     er_vertex(idx, ni, C);
     memcpy(pica_vs_cf, d->cf, sizeof now); er_vertex(idx, ni, B);
-    if (m >= 0) {
+    if (d->nparts && n->back_ok) {   /* the effects: each particle against itself */
+        const double t = fi_t; fi_t = 0; V4 r[3];
+        if (d->cam_here) { camera_rows(n, &d->cf[ROW_CAM], r); memcpy(&pica_vs_cf[ROW_CAM], r, sizeof r); }
+        if (d->cam_second) { camera_rows(n, &d->cf[ROW_SECOND], r); memcpy(&pica_vs_cf[ROW_SECOND], r, sizeof r); }
+        fi_t = t;
+        for (int s = 0; s < d->nparts; s++) { const V4 *b = part_before(n, p, i, s); if (b) memcpy(&pica_vs_cf[PART_ROW + PART_STEP * s], b, PART_STEP * sizeof *b); }
+        er_vertex(idx, ni, A);
+    } else if (m >= 0) {
         const FiDraw *e = &p->draws[m]; uint32_t keep[14]; int moved = 0;
         if (d->vbase && e->vbase && d->key[3] == e->key[3]) {   /* (its vertices of that frame: made by the processor, some of them) */
             keep[0] = pica_regs[0x200]; keep[1] = pica_regs[0x227]; for (int l = 0; l < 12; l++) keep[2 + l] = pica_regs[0x203 + 3 * l];
@@ -906,7 +1023,6 @@ static void camera_only(const FiFrame *n, int i) {
    And a model's bones were taken for a table that had moved along (fi_draw_pre) when two of them went alike.
    Only a model put elsewhere at once (over 2.5 of the world's units in a frame, 250 to 300 pixels, and not the frame before) is as in N,
    with the camera; so is all of it after a cut. (PWR_FI_OLD_RUNS=1: as before) */
-#define TELEPORT (250.f * WORLD)
 static int blend_bones(const FiFrame *n, const FiFrame *p, int i, int *held) {
     const FiDraw *d = &n->draws[i], *e = &p->draws[n->match[i]];
     const V4 *a = e->cf, *b = d->cf;
@@ -939,6 +1055,42 @@ static int blend_bones(const FiFrame *n, const FiFrame *p, int i, int *held) {
         blended += 3;
     }
     return blended;
+}
+static inline int small4(const V4 *v) { return fabsf(v->x) < 1e4f && fabsf(v->y) < 1e4f && fabsf(v->z) < 1e4f && fabsf(v->w) < 1e4f; }   /* (a number, not what an older draw left) */
+/* a draw of the effects in a picture between: the camera where it is then, each particle between its two places. A sheet's cell is never
+   blended unless it slides (under a tenth of a cell), a turn past 70 degrees is as in N, and so is a new particle. a: the values of the frame
+   before of each (fi_err wants them too), NULL for a new one */
+static const V4 *part_before(const FiFrame *n, const FiFrame *p, int i, int s) {
+    const FiPart *q = &n->parts[n->draws[i].part0 + s];
+    return q->from >= 0 && q->from < p->npart ? part_rows(p, &p->parts[q->from]) : NULL;
+}
+static void draw_particles(const FiFrame *n, const FiFrame *p, int i) {
+    const float k = (float)(1.0 - fi_t);
+    const FiDraw *d = &n->draws[i];
+    camera_only(n, i);
+    for (int s = 0; s < d->nparts; s++) {
+        const int r0 = PART_ROW + PART_STEP * s;
+        const V4 *a = part_before(n, p, i, s), *b = &d->cf[r0]; V4 *o = &pica_vs_cf[r0];
+        if (!a) continue;
+        #define BETWEEN(r, c) o[r].c = b[r].c + (a[r].c - b[r].c) * k
+        #define BETWEEN4(r) do { row_save(r0 + (r)); BETWEEN(r, x); BETWEEN(r, y); BETWEEN(r, z); BETWEEN(r, w); } while (0)
+        if (!same16(&a[0], &b[0]) && small4(&a[0]) && small4(&b[0])) BETWEEN4(0);
+        if (!same16(&a[1], &b[1])) {
+            row_save(r0 + 1); BETWEEN(1, x); BETWEEN(1, y);
+            const float turn = remainderf(a[1].w - b[1].w, 6.28318531f);
+            if (fabsf(turn) < 1.2f) o[1].w = b[1].w + turn * k;
+        }
+        for (int r = 2; r < 4; r++) if (!same16(&a[r], &b[r]) && small4(&a[r]) && small4(&b[r]) && a[r].z == b[r].z && a[r].w == b[r].w && fabsf(a[r].x - b[r].x) < .1f && fabsf(a[r].y - b[r].y) < .1f
+                                      && (r == 3 || (fabsf(a[r].x - b[r].x) < .1f * fabsf(b[r].z) && fabsf(a[r].y - b[r].y) < .1f * fabsf(b[r].w)))) BETWEEN4(r);
+        row_save(r0 + 4); BETWEEN(4, x); BETWEEN(4, y); BETWEEN(4, z);
+        if (small4(&a[5]) && small4(&b[5])) {   /* the way it goes, for those drawn along it */
+            const float dot = a[5].x * b[5].x + a[5].y * b[5].y + a[5].z * b[5].z, la = a[5].x * a[5].x + a[5].y * a[5].y + a[5].z * a[5].z, lb = b[5].x * b[5].x + b[5].y * b[5].y + b[5].z * b[5].z;
+            if (dot > 0.f && dot * dot > .5f * la * lb && la < 4.f * lb && lb < 4.f * la) { row_save(r0 + 5); BETWEEN(5, x); BETWEEN(5, y); BETWEEN(5, z); }
+        }
+        if (!(same16(&a[7], &b[7]) && same16(&a[8], &b[8]) && same16(&a[9], &b[9])) && small4(&a[7]) && small4(&b[7]) && small4(&a[8]) && small4(&b[8]) && small4(&a[9]) && small4(&b[9]) &&
+            fabsf(a[7].w - b[7].w) + fabsf(a[8].w - b[8].w) + fabsf(a[9].w - b[9].w) < TELEPORT) { BETWEEN4(7); BETWEEN4(8); BETWEEN4(9); }
+    }
+    st_draws++; st_blended++; rp_draws++; rp_blended++;
 }
 void fi_draw_pre(int indexed) {
     saved_rows[0] = saved_rows[1] = saved_rows[2] = 0;
@@ -1061,6 +1213,7 @@ void fi_draw_pre(int indexed) {
         if (hs < 0) { hs = 0; const char *e = getenv("PWR_FI_HOLD_SHADER"); while (e && *e && nhs < 8) { hsh[nhs++] = (uint32_t)strtoul(e, (char **)&e, 16); if (*e == ',') e++; else break; } hs = nhs > 0; }
         if (hs && i < n->ndraw) for (int k = 0; k < nhs; k++) if (n->draws[i].key[0] == hsh[k]) return;
     }
+    if (i < n->ndraw && n->draws[i].nparts && n->back_ok && !no_camera()) { fi_why(n, p, i, "particles"); draw_particles(n, p, i); return; }
     if (i >= n->ndraw || n->match[i] < 0 || n->match[i] >= p->ndraw) {
         if (i < n->ndraw && !rp_unmatched++) memcpy(rp_key, n->draws[i].key, sizeof rp_key);   /* (PWR_FI_TRACE) */
         if (i < n->ndraw) { fi_why(n, p, i, n->back_ok && (n->draws[i].cam_here | n->draws[i].cam_second) ? "no match, the camera alone" : "no match"); camera_only(n, i); }
@@ -1430,6 +1583,7 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
         aw_pics = aw_bad = aw_draws = aw_n[0] = aw_n[1] = aw_n[2] = 0;
     }
     if (st_cam + st_nocam) { fprintf(stderr, "[perf] frame interpolation: the camera's move found in %u of %u frames\n", st_cam, st_cam + st_nocam); st_cam = st_nocam = 0; }
+    if (st_parts) { fprintf(stderr, "[perf] frame interpolation: %u of %u particles found in the frame before\n", st_parts_paired, st_parts); st_parts = st_parts_paired = 0; }
     if (g_fi_far_count) { fprintf(stderr, "[perf] frame interpolation: %u draws paired far out of line with their alike, drawn as in N\n", g_fi_far_count); g_fi_far_count = 0; }
     if (g_fi_part_count) { fprintf(stderr, "[perf] frame interpolation: %u draws matched with another part of their mesh in the frame before\n", g_fi_part_count); g_fi_part_count = 0; }
     st_jruns = st_jdiff = 0;
