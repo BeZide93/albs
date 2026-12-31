@@ -143,6 +143,7 @@ static int use_gl;   /* presenting with OpenGL (video_gl.c), not Vulkan */
 unsigned g_vid_acquire_fail, g_vid_present_fail, g_vid_presented; int g_vid_last_err;
 /* the main thread's waits in presenting (main.c's 2 s line): the last frame's fence, the next image, the present */
 double g_vid_wait_fence, g_vid_wait_acquire, g_vid_wait_present;
+unsigned g_vid_left_out;   /* pictures left out, none of the swapchain's images free (acquire_wait_ns; main.c's 2 s line) */
 /* the GPU's time on each presented frame's own work (the screens' scaling, the HUD, the menus, HDR, FXAA): two
    timestamps around its command buffer, read once its fence is done (main.c's 2 s line: the average and the longest) */
 double g_vid_gpu_ms, g_vid_gpu_max; unsigned g_vid_gpu_n;
@@ -918,6 +919,20 @@ static int create_swapchain(void) {
 }
 
 static int present_due = 1;   /* a picture wanted whether or not the game made a new one (present_wanted) */
+/* How long video_frame waits for a swapchain image. On Linux the loop has no display clock (main.c next_tick), it ticks by the
+   PC's; each refresh the compositor leaves out (gamescope, now and then; about one a second while it records) and a display a
+   little under 60 Hz put one more picture into the FIFO queue. At 60 FPS, where the loop's tick is the game's VBlank, a full
+   queue held that VBlank up for most of every tick, and each refresh left out from then on was a frame the game lost (#43,
+   found and first fixed by schakko2 on a Steam Deck). There a picture with no image free is left out and the game keeps its
+   60; the queue is one shorter after it. Above 60 the VBlanks have a thread of their own and the wait holds the loop to the
+   display, as wanted (present_mode_at; not in fast-forward); the launcher takes the display's pace here too. PWR_PRESENT_WAIT=1: waits (a test). */
+static uint64_t acquire_wait_ns(void) {
+#if defined(__linux__) && !defined(__ANDROID__)
+    static int wait = -1; if (wait < 0) wait = getenv("PWR_PRESENT_WAIT") != NULL;
+    if (!wait && (target_fps <= 60 || video_fast_forward()) && sc_present_mode == VK_PRESENT_MODE_FIFO_KHR && !albw_overlay_launcher_mode()) return 2000000;
+#endif
+    return UINT64_MAX;
+}
 static int recreate_surface(void);
 /* the swapchain again (a new size, V-Sync, HDR...); with a new window surface due, that surface first */
 static int recreate_swapchain(void) {
@@ -2898,7 +2913,8 @@ int video_frame(void) {
     vk_push_reset(&push_arena);   /* the last frame's sets are done with */
     uint32_t idx;
     stage_set(STAGE_MAIN, "waiting for the next swapchain image");
-    VkResult r = vkAcquireNextImageKHR(dev, swap, UINT64_MAX, sem_acquire, VK_NULL_HANDLE, &idx);
+    const uint64_t acquire_ns = acquire_wait_ns();
+    VkResult r = vkAcquireNextImageKHR(dev, swap, acquire_ns, sem_acquire, VK_NULL_HANDLE, &idx);
 #ifdef __APPLE__
     if (export_metal && (r == VK_SUCCESS || r == VK_SUBOPTIMAL_KHR)) {   /* MoltenVK: the drawable now, outside the queue (export_metal) */
         stage_set(STAGE_MAIN, "waiting for the window's next drawable (CAMetalLayer)");
@@ -2909,6 +2925,7 @@ int video_frame(void) {
 #endif
     stage_set(STAGE_MAIN, stage_was);
     g_vid_wait_acquire += wait_clock() - w1;
+    if (acquire_ns != UINT64_MAX && (r == VK_TIMEOUT || r == VK_NOT_READY)) { g_vid_left_out++; present_due = 1; return 1; }   /* (shown at the next tick; the fence stays signaled, sem_acquire unused) */
     if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) { g_vid_acquire_fail++; g_vid_last_err = r; }
     if (r == VK_ERROR_OUT_OF_DATE_KHR) return recreate_swapchain() ? frame_failed("a swapchain in place of one out of date") : 1;
     if (r == VK_ERROR_SURFACE_LOST_KHR) { surface_reset = 1; return 1; }
