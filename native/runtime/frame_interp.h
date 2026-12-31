@@ -10,6 +10,8 @@
 #define FI_VTX_PA  0x18C60000u   /* after the picture: the recorded frames' vertex and index buffers copied, 512 KB each of three
                                     (then pica.c's two for the touch screen's, 128 KB each) */
 #define FI_VTX_AREA 0x00080000u
+#define FI_KEEP_PA 0x19000000u
+#define FI_KEEP_VA 0x20000000u   /* VRAM (6 MB) as it was before the game overwrote it (fi_hold); nothing of the 3DS's is there */
 
 typedef struct { uint32_t w[8]; uint32_t off, size; } FiCmd;
 
