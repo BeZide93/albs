@@ -1020,10 +1020,11 @@ void pica_vk_dma_done(void) {
    so the Bloom setting missed a chain that never took the CPU's path (the right eye's glow stayed at full strength with
    Bloom at 0). The most recent BLOOM_OUTS, as the game's buffers can move between areas. */
 #define BLOOM_OUTS 16
-static uint32_t bloom_out[BLOOM_OUTS]; static int nbloom_out, bloom_next;
+static uint32_t bloom_out[BLOOM_OUTS]; static int nbloom_out, bloom_next; static unsigned bloom_gen;
 static void bloom_out_note(uint32_t out, uint32_t flags) {
     if (!((flags >> 24) & 3)) return;
     for (int k = 0; k < nbloom_out; k++) if (bloom_out[k] == out) return;
+    bloom_gen++;
     bloom_out[bloom_next] = out; bloom_next = (bloom_next + 1) % BLOOM_OUTS;
     if (nbloom_out < BLOOM_OUTS) nbloom_out++;
 }
@@ -1165,9 +1166,15 @@ static void tex_replace(Tex *t) {
             uint8_t *c = malloc((size_t)n);
             if (c) { albw_tunic_tint(t->tunic, t->addr, t->w, t->h, t->fmt, px, c, rw, rh); memcpy(dst, c, (size_t)n); free(c); }
             else memcpy(dst, px, (size_t)n);
+        } else if (t->glyph_sheet && albw_glyph_reads(t->glyph_sheet)) {   /* (the same) */
+            uint8_t *c = malloc((size_t)n), *to = c ? c : dst;
+            memcpy(to, px, (size_t)n);
+            albw_glyph_fill(t->glyph_sheet, g_mem + t->addr, t->w, t->h, px, to, rw, rh);
+            albw_glyph_patch(t->glyph_sheet, to, rw, rh);
+            if (c) { memcpy(dst, c, (size_t)n); free(c); }
         } else
         memcpy(dst, px, (size_t)n);
-        if (t->glyph_sheet) {   /* the characters the pack's font lacks; the device's face-button icons, at the pack's size */
+        if (t->glyph_sheet && (t->tunic_ver || !albw_glyph_reads(t->glyph_sheet))) {   /* the characters the pack's font lacks; the device's face-button icons, at the pack's size */
             albw_glyph_fill(t->glyph_sheet, g_mem + t->addr, t->w, t->h, px, dst, rw, rh);
             albw_glyph_patch(t->glyph_sheet, dst, rw, rh);
         }
@@ -2098,20 +2105,35 @@ static void replay(const DrawRec *r, VkPipeline *bound) {
         if (!st_valid || lscm != r->scmask) { vkCmdSetStencilCompareMask(cb_draw, VK_STENCIL_FACE_FRONT_AND_BACK, r->scmask); lscm = r->scmask; }
         if (!st_valid || lswm != r->swmask) { vkCmdSetStencilWriteMask(cb_draw, VK_STENCIL_FACE_FRONT_AND_BACK, r->swmask); lswm = r->swmask; }
     }
+    const int fresh = !st_valid;
     st_valid = 1;
-    VkWriteDescriptorSet w[8];
+    /* the draw's buffers and textures: only those that changed since the draw before (what was pushed stays for the rest of
+       the command buffer), all eight where the device has no push descriptors, whose stand-in is a new set each time.
+       PWR_VK_PUSH_ALL=1: all, always (A/B) */
+    static VkDescriptorBufferInfo lb[5]; static VkDescriptorImageInfo li[3]; static uint32_t have; static int push_all = -1;
+    if (push_all < 0) push_all = getenv("PWR_VK_PUSH_ALL") != NULL || !vk_push_native();
+    if (fresh || push_all) have = 0;
+    VkWriteDescriptorSet w[8]; uint32_t nw = 0;
     static const uint32_t bind[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
     static const VkDescriptorType ty[8] = { VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
         VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
         VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER };
-    for (int i = 0; i < 8; i++) {
-        w[i] = (VkWriteDescriptorSet){ .sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = bind[i], .descriptorCount = 1, .descriptorType = ty[i] };
-        if (i < 2) w[i].pBufferInfo = &r->b[i]; else if (i < 5) w[i].pImageInfo = &r->ii[i - 2]; else w[i].pBufferInfo = &r->b[i - 3];
+    for (int i = 0; i < (r->gpu ? 8 : 5); i++) {
+        const int img = i >= 2 && i < 5, k = img ? i - 2 : i < 2 ? i : i - 3;
+        if (have >> i & 1) {
+            if (img ? li[k].sampler == r->ii[k].sampler && li[k].imageView == r->ii[k].imageView && li[k].imageLayout == r->ii[k].imageLayout
+                    : lb[k].buffer == r->b[k].buffer && lb[k].offset == r->b[k].offset && lb[k].range == r->b[k].range) continue;
+        }
+        have |= 1u << i;
+        if (img) li[k] = r->ii[k]; else lb[k] = r->b[k];
+        w[nw] = (VkWriteDescriptorSet){ .sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = bind[i], .descriptorCount = 1, .descriptorType = ty[i] };
+        if (img) w[nw].pImageInfo = &r->ii[k]; else w[nw].pBufferInfo = &r->b[k];
+        nw++;
     }
-    vk_push(&sets[cur_set].push, cb_draw, VK_PIPELINE_BIND_POINT_GRAPHICS, playout, 0, r->gpu ? 8 : 5, w);
+    if (nw) vk_push(&sets[cur_set].push, cb_draw, VK_PIPELINE_BIND_POINT_GRAPHICS, playout, 0, nw, w);
     if (!r->gpu) vkCmdBindVertexBuffers(cb_draw, 0, 1, &vbuf.buf, &r->voff);
-    vkCmdBindIndexBuffer(cb_draw, ibuf.buf, r->ioff, VK_INDEX_TYPE_UINT32);
-    if (dbg != DBG_NODRAW) vkCmdDrawIndexed(cb_draw, r->nidx, 1, 0, 0, 0);
+    if (fresh) vkCmdBindIndexBuffer(cb_draw, ibuf.buf, 0, VK_INDEX_TYPE_UINT32);   /* (the batch's ring, each draw from its place in it) */
+    if (dbg != DBG_NODRAW) vkCmdDrawIndexed(cb_draw, r->nidx, 1, (uint32_t)(r->ioff / 4), 0, 0);
 }
 
 /* A pass whose draws neither test nor write depth or stencil (the game's full-screen effects: four in five passes, with
@@ -2677,6 +2699,35 @@ static void bloom_scale(uint8_t *fsu) {
     }
 }
 
+/* the eight lights of the registers now, decoded for the pixel shader: colors and direction, spot direction, distance */
+static void fs_lights(float *lf) {
+    for (int l = 0; l < 8; l++) {
+        int b = 0x140 + 0x10 * l;
+        lf[4 * l + 0] = pica_f16(R(b + 4)); lf[4 * l + 1] = pica_f16(R(b + 4) >> 16); lf[4 * l + 2] = pica_f16(R(b + 5)); lf[4 * l + 3] = 0;
+        int sx = (int)(R(b + 6) & 0x1fff), sy = (int)((R(b + 6) >> 16) & 0x1fff), sz = (int)(R(b + 7) & 0x1fff);
+        if (sx & 0x1000) sx -= 0x2000; if (sy & 0x1000) sy -= 0x2000; if (sz & 0x1000) sz -= 0x2000;
+        lf[32 + 4 * l + 0] = (float)sx / 2047.f; lf[32 + 4 * l + 1] = (float)sy / 2047.f; lf[32 + 4 * l + 2] = (float)sz / 2047.f; lf[32 + 4 * l + 3] = 0;
+        lf[64 + 4 * l + 0] = pica_f20(R(b + 0xA)); lf[64 + 4 * l + 1] = pica_f20(R(b + 0xB)); lf[64 + 4 * l + 2] = lf[64 + 4 * l + 3] = 0;
+    }
+}
+/* PWR_VK_CHECK=1 (a test): what each draw reads from the batch's memory against the registers and tables it is made for,
+   built whole: a copy kept from an earlier draw that is no longer right shows here. One draw in eight, the tables (41 KB)
+   one in 512: this memory is slow to read back */
+static void check_draw(const uint8_t *fs, const uint8_t *vs, const uint8_t *vsu, size_t nvs, const uint8_t *lut, const uint8_t *prog) {
+    static unsigned long n, bad[4]; static uint8_t want[UBO_SIZE];
+    if (++n % 50000 == 0) fprintf(stderr, "vk check: %lu draws, one in 8 looked at; not as the registers: %lu pixel uniforms, %lu vertex uniforms, %lu light tables, %lu programs\n", n, bad[0], bad[1], bad[2], bad[3]);
+    if (n * 2654435761u >> 7 & 7) return;
+    float *lf = (float *)(want + 104 * 16);
+    memcpy(want, &pica_regs[0x040], 104 * 16); fs_lights(lf);
+    lf[96] = f24(R(0x04D)); lf[97] = f24(R(0x04E)); lf[98] = lf[99] = 0;
+    bloom_scale(want);
+    bad[0] += memcmp(fs, want, 104 * 16 + 400) != 0;
+    bad[1] += vs && memcmp(vs, vsu, nvs);
+    if (n * 2654435761u >> 11 & 63) return;
+    bad[2] += memcmp(lut, light_lut, sizeof light_lut) || memcmp(lut + sizeof light_lut, fog_lut, sizeof fog_lut);
+    bad[3] += vs && memcmp(prog, pica_vs_prog, sizeof pica_vs_prog);
+}
+
 #define VS_UBO_SIZE 2048   /* 96 + 5 + 12 + 12 + 1 vec4, rounded up to 256 */
 /* the depth, stencil and culling state of the draw about to be made (its targets bound: ensure_pass) */
 static void draw_ds(DsState *s) {
@@ -2932,8 +2983,10 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
         VkDeviceSize voff = 0, aoff = 0, vsoff = 0;
         /* uniforms are built in host memory first; a draw whose uniforms equal the previous draw's in this batch reuses
            its copy (most consecutive draws only change vertex data or textures) */
-        static uint8_t vsu[VS_UBO_SIZE], fsu[UBO_SIZE], last_vsu[VS_UBO_SIZE], last_fsu[UBO_SIZE];
-        static VkDeviceSize last_vsoff, last_uoff; static uint32_t last_ubatch;
+        static uint8_t vsb[2][VS_UBO_SIZE], fsb[2][UBO_SIZE]; static int vs_at, fs_at;   /* this draw's and the last one kept, in turn */
+        uint8_t *const vsu = vsb[vs_at], *const last_vsu = vsb[vs_at ^ 1], *const fsu = fsb[fs_at], *const last_fsu = fsb[fs_at ^ 1];
+        static VkDeviceSize last_vsoff, last_uoff; static uint32_t last_ubatch, last_vsbatch;   /* (the vertex uniforms' batch by itself: a draw shaded here has none) */
+        const int same_batch = recording && last_ubatch == batch_no;
         VkShaderModule vsm = vs_mod;
         if (gpu) {   /* the translated shader once it and its pipeline are ready (both are built in the background), the
                         interpreter until then: a new effect never waits for its shaders */
@@ -2995,23 +3048,25 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
             w[19] = 0;
             float *xf = (float *)(vsu + 125 * 16); xf[0] = msx; xf[1] = msy; xf[2] = mox; xf[3] = moy;   /* clip-space scale and offset (above) */
         }
-        {   /* per-draw uniforms: raw registers 0x040-0x1DF + decoded light parameters */
-            memcpy(fsu, &pica_regs[0x040], 104 * 16);
-            float *lf = (float *)(fsu + 104 * 16);
-            for (int l = 0; l < 8; l++) {
-                int b = 0x140 + 0x10 * l;
-                lf[4 * l + 0] = pica_f16(R(b + 4)); lf[4 * l + 1] = pica_f16(R(b + 4) >> 16); lf[4 * l + 2] = pica_f16(R(b + 5)); lf[4 * l + 3] = 0;
-                int sx = (int)(R(b + 6) & 0x1fff), sy = (int)((R(b + 6) >> 16) & 0x1fff), sz = (int)(R(b + 7) & 0x1fff);
-                if (sx & 0x1000) sx -= 0x2000; if (sy & 0x1000) sy -= 0x2000; if (sz & 0x1000) sz -= 0x2000;
-                lf[32 + 4 * l + 0] = (float)sx / 2047.f; lf[32 + 4 * l + 1] = (float)sy / 2047.f; lf[32 + 4 * l + 2] = (float)sz / 2047.f; lf[32 + 4 * l + 3] = 0;
-                lf[64 + 4 * l + 0] = pica_f20(R(b + 0xA)); lf[64 + 4 * l + 1] = pica_f20(R(b + 0xB)); lf[64 + 4 * l + 2] = lf[64 + 4 * l + 3] = 0;
+        /* per-draw uniforms: raw registers 0x040-0x1DF + decoded light parameters. Most draws have the registers of the one
+           before them: seen first, on the registers alone */
+        static uint32_t fs_raw[104 * 4]; static float fs_bloom; static unsigned fs_bloom_gen;
+        const float bloom_now = albw_bloom();
+        const int fs_same = same_batch && last_uoff != UINT64_MAX && fs_bloom == bloom_now && fs_bloom_gen == bloom_gen && pica_same(fs_raw, &pica_regs[0x040], sizeof fs_raw);
+        if (!fs_same) {
+            memcpy(fs_raw, &pica_regs[0x040], sizeof fs_raw); fs_bloom = bloom_now; fs_bloom_gen = bloom_gen;
+            memcpy(fsu, fs_raw, 104 * 16);
+            static uint32_t li_raw[128]; static float li[100]; static int li_ok;   /* (the lights' registers, 0x140 to 0x1BF, and what they decode to) */
+            if (!li_ok || !pica_same(li_raw, &pica_regs[0x140], sizeof li_raw)) {
+                memcpy(li_raw, &pica_regs[0x140], sizeof li_raw); li_ok = 1;
+                fs_lights(li);
             }
-            lf[96] = f24(R(0x04D)); lf[97] = f24(R(0x04E)); lf[98] = lf[99] = 0;
+            li[96] = f24(R(0x04D)); li[97] = f24(R(0x04E)); li[98] = li[99] = 0;
+            memcpy(fsu + 104 * 16, li, sizeof li);
+            bloom_scale(fsu);
         }
-        bloom_scale(fsu);
-        int same_batch = recording && last_ubatch == batch_no;
-        int vs_new = gpu && !(same_batch && last_vsoff != UINT64_MAX && !memcmp(vsu, last_vsu, sizeof vsu));
-        int fs_new = !(same_batch && last_uoff != UINT64_MAX && !memcmp(fsu, last_fsu, sizeof fsu));
+        int vs_new = gpu && !(same_batch && last_vsbatch == batch_no && last_vsoff != UINT64_MAX && pica_same(vsu, last_vsu, VS_UBO_SIZE));
+        int fs_new = !fs_same && !(same_batch && last_uoff != UINT64_MAX && pica_same(fsu, last_fsu, UBO_SIZE));
         if (gpu) { aoff = ring_alloc(&abuf, asize ? asize : 16, 256); vsoff = vs_new ? ring_alloc(&ubuf, VS_UBO_SIZE, 256) : last_vsoff; if (aoff == UINT64_MAX || vsoff == UINT64_MAX) full = 1; }
         else { voff = ring_alloc(&vbuf, (VkDeviceSize)nvlist * sizeof(Vtx), 16); if (voff == UINT64_MAX) full = 1; }
         VkDeviceSize ioff = ring_alloc(&ibuf, (VkDeviceSize)nidx * 4, 4);
@@ -3047,7 +3102,7 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
                 pica_fetch_attrs_n(vlist_index, nvlist, stage);
                 memcpy(abuf.ptr + aoff, stage, (size_t)nvlist * nattr * sizeof(V4));
             }
-            if (vs_new) { memcpy(ubuf.ptr + vsoff, vsu, sizeof vsu); memcpy(last_vsu, vsu, sizeof vsu); last_vsoff = vsoff; }
+            if (vs_new) { memcpy(ubuf.ptr + vsoff, vsu, VS_UBO_SIZE); vs_at ^= 1; last_vsoff = vsoff; last_vsbatch = batch_no; }
         } else {
             Vtx *vd = (Vtx *)(vbuf.ptr + voff);
             for (uint32_t i = 0; i < nvlist; i++) vd[i] = vcache[vlist_slot[i]];
@@ -3057,8 +3112,10 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
         uint32_t *id = (uint32_t *)(ibuf.ptr + ioff);
         if (raw) for (uint32_t i = 0; i < nidx; i++) id[i] = vlist_index[remap[slots[tri_idx[i]]]] - imin;   /* raw: the vertex's own index */
         else for (uint32_t i = 0; i < nidx; i++) id[i] = remap[slots[tri_idx[i]]];
-        if (fs_new) { memcpy(ubuf.ptr + uoff, fsu, sizeof fsu); memcpy(last_fsu, fsu, sizeof fsu); last_uoff = uoff; }
+        if (fs_new) { memcpy(ubuf.ptr + uoff, fsu, UBO_SIZE); fs_at ^= 1; last_uoff = uoff; }
         last_ubatch = batch_no;
+        static int check = -1; if (check < 0) check = getenv("PWR_VK_CHECK") != NULL;
+        if (check) check_draw(ubuf.ptr + uoff, gpu ? ubuf.ptr + vsoff : NULL, vsu, VS_UBO_SIZE, lbuf.ptr + lut_off, pbuf.ptr + prog_off);
 
         PKey k; draw_pkey(&k, vsm, gpu);
         /* skippable only for screen-sized targets (eyes, screens) and ones drawn in each of the last 8 frames */

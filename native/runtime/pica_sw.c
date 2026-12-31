@@ -73,17 +73,22 @@ void pica_sw_write(uint32_t id, uint32_t v) {
         break;
     case 0x2CB: prog_ptr = v & 0xfff; break;
     case 0x2CC: case 0x2CD: case 0x2CE: case 0x2CF: case 0x2D0: case 0x2D1: case 0x2D2: case 0x2D3:
-        prog[prog_ptr++ & 4095] = v; pica_vs_version++; break;
+        /* (the versions count changes, not writes: each picture made between two frames uploads the same programs and tables
+           again, and each new version was hashed whole and copied to the GPU again: 16 and 25 KB, 2026-12-30) */
+        if (prog[prog_ptr & 4095] != v) { prog[prog_ptr & 4095] = v; pica_vs_version++; }
+        prog_ptr++; break;
     case 0x2D5: swz_ptr = v & 0x7f; break;
     case 0x2D6: case 0x2D7: case 0x2D8: case 0x2D9: case 0x2DA: case 0x2DB: case 0x2DC: case 0x2DD:
-        swz[swz_ptr++ & 127] = v; pica_vs_version++; break;
+        if (swz[swz_ptr & 127] != v) { swz[swz_ptr & 127] = v; pica_vs_version++; }
+        swz_ptr++; break;
     case 0x1C5: lut_idx = v & 0xff; lut_type = (v >> 8) & 0x1f; break;
     case 0x1C8: case 0x1C9: case 0x1CA: case 0x1CB: case 0x1CC: case 0x1CD: case 0x1CE: case 0x1CF:
-        if (lut_type < 24) light_lut[lut_type][lut_idx & 255] = v;
-        lut_idx++; light_lut_version++; break;
+        if (lut_type < 24 && light_lut[lut_type][lut_idx & 255] != v) { light_lut[lut_type][lut_idx & 255] = v; light_lut_version++; }
+        lut_idx++; break;
     case 0x0E6: fog_idx = v & 0x7f; break;
     case 0x0E8: case 0x0E9: case 0x0EA: case 0x0EB: case 0x0EC: case 0x0ED: case 0x0EE: case 0x0EF:
-        fog_lut[fog_idx++ & 127] = v; light_lut_version++; break;
+        if (fog_lut[fog_idx & 127] != v) { fog_lut[fog_idx & 127] = v; light_lut_version++; }
+        fog_idx++; break;
     case 0x232: fixed_idx = v & 0xf; fixed_n = 0; if (fixed_idx == 0xf) imm_attr = 0; break;
     case 0x233: case 0x234: case 0x235:
         fixed_buf[fixed_n++] = v;
@@ -114,6 +119,21 @@ void pica_sw_uniforms(const void *words, uint32_t n) {
         uint32_t v; memcpy(&v, w, 4); w += 4; n--;
         pica_sw_write(0x2C1, v);
     }
+}
+
+/* n words for one of the ports of the shader program (0x2CC-0x2D3), its swizzles (0x2D6-0x2DD), the light tables
+   (0x1C8-0x1CF) or the fog's (0x0E8-0x0EF), as pica_sw_write takes them one by one; 0 when id is none of these */
+int pica_sw_table(uint32_t id, const void *words, uint32_t n) {
+    uint32_t *to, *at, mask, *version; const uint8_t *w = words;
+    if (id - 0x2CCu < 8) { to = prog; at = &prog_ptr; mask = 4095; version = &pica_vs_version; }
+    else if (id - 0x2D6u < 8) { to = swz; at = &swz_ptr; mask = 127; version = &pica_vs_version; }
+    else if (id - 0x1C8u < 8) { if (lut_type >= 24) { lut_idx += n; return 1; } to = light_lut[lut_type]; at = &lut_idx; mask = 255; version = &light_lut_version; }
+    else if (id - 0x0E8u < 8) { to = fog_lut; at = &fog_idx; mask = 127; version = &light_lut_version; }
+    else return 0;
+    uint32_t changed = 0;
+    for (uint32_t i = 0; i < n; i++, w += 4) { uint32_t v; memcpy(&v, w, 4); uint32_t *const e = &to[(*at)++ & mask]; changed |= *e ^ v; *e = v; }
+    *version += changed != 0;
+    return 1;
 }
 
 /* ---------------- vertex shader interpreter ---------------- */
@@ -2952,12 +2972,18 @@ void pica_state_save(SBuf *b) {
     sb_put(b, fixed_attr, sizeof fixed_attr); sb_u32(b, fixed_idx); sb_put(b, fixed_buf, sizeof fixed_buf); sb_u32(b, fixed_n);
     sb_put(b, light_lut, sizeof light_lut); sb_put(b, fog_lut, sizeof fog_lut); sb_u32(b, lut_idx); sb_u32(b, lut_type); sb_u32(b, fog_idx);
 }
+/* a table read back; 1 when it holds something else than before */
+static int sr_table(SRd *r, void *to, size_t n) {
+    static uint8_t was[sizeof pica_vs_prog > sizeof light_lut ? sizeof pica_vs_prog : sizeof light_lut];
+    memcpy(was, to, n); sr_get(r, to, n);
+    return memcmp(was, to, n) != 0;
+}
 void pica_state_load(SRd *r) {
     sr_get(r, pica_regs, sizeof(uint32_t) * 0x300);
-    sr_get(r, pica_vs_prog, sizeof pica_vs_prog); prog_ptr = sr_u32(r); swz_ptr = sr_u32(r);
+    const int prog_new = sr_table(r, pica_vs_prog, sizeof pica_vs_prog); prog_ptr = sr_u32(r); swz_ptr = sr_u32(r);
     sr_get(r, pica_vs_cf, sizeof pica_vs_cf); uni_idx = sr_u32(r); sr_get(r, uni_buf, sizeof uni_buf); uni_n = sr_u32(r);
     sr_get(r, fixed_attr, sizeof fixed_attr); fixed_idx = sr_u32(r); sr_get(r, fixed_buf, sizeof fixed_buf); fixed_n = sr_u32(r);
-    sr_get(r, light_lut, sizeof light_lut); sr_get(r, fog_lut, sizeof fog_lut); lut_idx = sr_u32(r); lut_type = sr_u32(r); fog_idx = sr_u32(r);
+    const int lut_new = sr_table(r, light_lut, sizeof light_lut) | sr_table(r, fog_lut, sizeof fog_lut); lut_idx = sr_u32(r); lut_type = sr_u32(r); fog_idx = sr_u32(r);
     imm_n = 0;
-    pica_vs_version++; light_lut_version++;   /* uploaded again, and the vertex shaders looked up again */
+    pica_vs_version += (uint32_t)prog_new; light_lut_version += (uint32_t)lut_new;   /* uploaded again, and the vertex shaders looked up again (twice for each picture between two frames: only when they are others) */
 }
