@@ -12,6 +12,7 @@
  * state_saves.cpp); a state without it (made before) leaves the saves alone. */
 #include "state.h"
 #include "gpu.h"
+#include "frame_interp.h"
 #include "runtime.h"
 #include "albw/albw.h"
 #include <pthread.h>
@@ -309,6 +310,7 @@ static void state_load(const char *path, int undo) {
     albw_archipelago_state(1);   /* (its client reads the memory: not while it changes) */
     if (k_abandon_all(3000)) fprintf(stderr, "state: not every thread stopped in time; loading anyway\n");
     if (gsp_quiesce(2000)) fprintf(stderr, "state: the GX worker did not finish in time; loading anyway\n");
+    fi_forget();   /* (no picture between made from the game before's frames) */
     dsp_pause(1);
     /* the game's saves first, while no thread can be in a save: they and the memory are from the same moment (#111) */
     char note[600] = "the state is from an older version and has no saves: the game's saves were left as they are";
