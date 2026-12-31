@@ -576,6 +576,29 @@ void LimitBox(CPU* c) {
 void LimitSmooth(CPU* c) {
     if (since_change < 120 && On()) Return(c, 1);
 }
+// What is in view is looked for by the game's culling thread, a frame ahead, or by the game itself in the frames it asks for
+// that (the screen scrolling over, a file being read). The thread rests meanwhile, and what it had been asked last, if it had
+// not begun it, waited until the game asked it again: it then worked that out, with the camera from before the scroll, and its
+// answer counted as the newest. One picture without the ground, trees and pots that had come into view since, the blue behind
+// them instead (#43, found and fixed by schakko2). On the 3DS the thread has a core of its own and has always begun. A question
+// that old is taken back: the game's own answers are newer. PWR_CULL_STALE=1: as before (a test).
+constexpr GameAddr kCullFrame{0x00232D34u};   // CullingMgr::beginFrame(frustum, by the thread)
+constexpr uint32_t kCullBuffers = 0x10, kCullBuffer = 0x5C1C;                                // CullingMgr: its two buffers
+constexpr uint32_t kPartsDone = 0x7C, kPartsAsked = 0x7D, kModelsDone = 0x1608, kModelsAsked = 0x1609;   // in one
+void CullFrame(CPU* c) {
+    static int own;   // frames the game looked itself, in a row
+    if (!(c->r[2] & 0xFF)) { own++; return; }
+    if (own >= 3)   // (by then it is done with what it had begun: the game waits for each VBlank)
+        for (uint32_t i = 0; i < 2; i++) {
+            const uint32_t b = c->r[0] + kCullBuffers + i * kCullBuffer;
+            if (rd8(b + kPartsAsked) != 1 || rd8(b + kModelsAsked) != 1 || rd8(b + kPartsDone) || rd8(b + kModelsDone)) continue;
+            g_mem[b + kPartsAsked] = g_mem[b + kModelsAsked] = 0;
+            g_mem[b + kPartsDone] = g_mem[b + kModelsDone] = 1;
+            static int told;
+            if (told++ < 40) std::fprintf(stderr, "albw: culling: a question from before %d frames of the game's own taken back (%d)\n", own, told);
+        }
+    own = 0;
+}
 }  // namespace
 
 // living.cpp
@@ -601,6 +624,7 @@ extern "C" void albw_seamless_install(void) {
     dbg = e ? std::atoi(e) : 0;
     times = (e = std::getenv("PWR_ALBW_SEAMLESS_TIMES")) && *e == '1';
     if (times) AddSteps(std::make_index_sequence<kStepCount>{});
+    if (!std::getenv("PWR_CULL_STALE") && kCullFrame && rt_has_code(kCullFrame)) rt_add_call_hook(kCullFrame, CullFrame);
     if (kSwitchHeap && rt_has_code(kSwitchHeap)) rt_add_call_hook(kSwitchHeap, [](CPU*) { fi_hold(); });   // (in the game's own scroll too)
     for (const GameAddr& at : {kTouch, kDestination, kRequest, kChangeState, kStageEvents, kFreeOld, kActorRuns, kLimitBox, kLimitSmooth, kSafePoint, kPlayerLights, kReadAhead, kChange, kExitStage, kCanLeave, kModelKind})
         if (!at || !rt_has_code(at)) {
