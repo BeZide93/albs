@@ -21,6 +21,7 @@ import re
 import struct
 import subprocess
 import sys
+import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -250,7 +251,8 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
     owner = {}
     for region in regions:
         owner.setdefault((region.entry, region.thumb), region)
-    rendered = [(region, '\n'.join(render_region(an, region))) for region in regions]   # (whole: as single lines they take twice the memory)
+    # (packed until its file is written: some hundred MB of text, on a phone too)
+    rendered = [(region, zlib.compress('\n'.join(render_region(an, region)).encode(), 1)) for region in regions]
     for region, _ in rendered:
         for pc in sorted(region.resume):
             if pc in region.insns:
@@ -287,7 +289,7 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
                  '#include "aot_runtime.h"', '', 'namespace {', 'using namespace AlbwAot;', '']
         entries = []
         for region, text in shard:
-            lines += [text, '']
+            lines += [zlib.decompress(text).decode(), '']
             for pc, thumb in [(pc, region.thumb) for pc in sorted(region.resume)] + region.aliases:
                 if owner.get((pc, bool(thumb))) is region:
                     entries.append('    {0x%08Xu, %du, %s},' % (pc, thumb, region.name))

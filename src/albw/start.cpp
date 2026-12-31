@@ -644,6 +644,7 @@ void Overlay::DrawHome(const LauncherSnapshot& l) {
         if (l.import_bad && !l.import_note.empty()) say = l.import_note, color = S_::Bad;
     } else if (!game) say = l.game_note, color = S_::Bad;
     else if (building) say = l.code_note.empty() ? "Building the game's code from your copy." : l.code_note;
+    else if (l.code == Code::Failed && l.code_note == "Canceled.") say = "The build was canceled.";
     else if (l.code == Code::Failed) say = "The build failed. " + l.code_note, color = S_::Bad;
     else if (l.code != Code::Ready && !l.can_build) say = "The game's code comes from a PC: Game files says how.";
     else if (l.code == Code::Missing) say = "The game's code is built once from your copy, in a few minutes. Then you can play.";
