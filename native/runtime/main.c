@@ -1387,6 +1387,10 @@ int main(int argc, char **argv) {
                             : next_tick(next, fps_set);   /* VBlank at the frame rate above 60 (the game waits for it); the display's when that is the rate */
         stage_set(STAGE_MAIN, NULL);
         double t = now_s();
+        {   /* PWR_ALBW_SEAMLESS_SAVE (albw/seamless.cpp): a test's state, in the frame it asks for */
+            extern int albw_seamless_save_asked(void); extern void albw_state_quick_save(void);
+            if (albw_seamless_save_asked()) albw_state_quick_save();
+        }
         if (t - last_stat >= 2.0) {   /* (before the sleep: after it, the lines held the next VBlank up by a few milliseconds) */
             albw_discord_tick();   /* where the player is, for Discord Rich Presence */
             stage_set(STAGE_MAIN, "writing the stats and the log");
