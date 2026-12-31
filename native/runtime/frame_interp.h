@@ -37,6 +37,7 @@ int  fi_replay_begin(double t, const uint8_t **arena, const FiCmd **cmds, int *n
 void fi_replay_end(void);
 /* main.c: the picture's moment now (0..1 between the last two frames; -1 none); video.c: a picture made lately */
 double fi_moment(double shown);
+double fi_moment_new(double t);
 int  fi_has_picture(void);
 /* gsp.c: run the last frame again at moment t into FI_OUT_VA (on the GX worker); main.c asks and waits (ms) */
 int  gsp_fi_request(double t, int wait_ms, int more_ms);   /* 1 made, -1 begun but late, -2/0 not begun (behind the picture before / the game's commands) */

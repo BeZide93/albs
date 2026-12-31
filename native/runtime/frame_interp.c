@@ -1731,6 +1731,16 @@ double fi_moment(double shown) {
     if (behind()) return -1;   /* (none: the game's own frame) */
     return t < 0 ? 0 : t > 1 ? 1 : t;
 }
+/* main.c, with no fixed rate: a moment worth a picture, or -1: after the end of the way from N-1 to N, once the picture there
+   is made, there is nothing new till the game's next frame; and less than 1/1000 s on is no other picture either */
+double fi_moment_new(double t) {
+    static unsigned of; static double was = -1;
+    if (t < 0) return t;
+    pthread_mutex_lock(&L); const unsigned seq = cur_i >= 0 ? frames[cur_i].seq : 0; pthread_mutex_unlock(&L);
+    if (seq == of && was >= 0 && (t <= was || (t < 1 && (t - was) * period < 0.001))) return -1;
+    of = seq; was = t;
+    return t;
+}
 /* pica.c, while running frame N again: whether the game's own frame N had the touch screen's menu drawn into it (a fade
    after the file select has none: the menu put into its pictures anyway blinked over it, 2026-12-05) */
 int fi_frame_menu(void) { return cur_i >= 0 && frames[cur_i].menu; }
