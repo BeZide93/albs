@@ -67,7 +67,8 @@ std::vector<std::string> Folders(const fs::path& root) {
     std::error_code e;
     for (fs::directory_iterator it(root, e), end; !e && it != end; it.increment(e)) {
         std::error_code e2;
-        if (it->is_directory(e2)) names.push_back(S(it->path().filename()));
+        const std::string name = S(it->path().filename());
+        if (it->is_directory(e2) && name[0] != '.') names.push_back(name);   // (.importing: one being copied in, Packs.java)
     }
     std::stable_sort(names.begin(), names.end(), [](const std::string& a, const std::string& b) { return Lower(a) < Lower(b); });
     return names;
@@ -160,6 +161,18 @@ const std::vector<std::string> TextureExtensions = {".png", ".dds", ".ktx"};
 
 int CountTextures(const std::string& path) {
     return CountFiles(P(path), TextureExtensions);
+}
+
+/// Whether this folder or one in it can't be opened: another app's copy, on Android (#58)
+bool Closed(const fs::path& folder, int depth = 0) {
+    std::error_code e;
+    fs::directory_iterator it(folder, e), end;
+    if (e) return true;
+    for (; !e && it != end; it.increment(e)) {
+        std::error_code e2;
+        if (depth < 24 && it->is_directory(e2) && !e2 && Closed(it->path(), depth + 1)) return true;
+    }
+    return false;
 }
 
 /// The pack folders, relative to the packs folder; a folder holding only folders is a set of packs.
@@ -420,6 +433,10 @@ std::vector<TexturePack> TexturePacks() {
 std::string Describe(const TexturePack& pack) {
     const int textures = CountTextures(pack.path);
     std::string text = textures == 0 ? "no textures found" : Count(textures, "texture", "textures");
+#ifdef __ANDROID__
+    if (Closed(P(pack.path))) return textures == 0 ? "Android keeps this folder closed to the app: use Add a texture pack instead" : text + ", and folders that Android keeps closed to the app";
+    if (textures == 0) return "no textures found: if you copied some here, use Add a texture pack instead";
+#endif
     if (pack.built_in) text += ", included with the game";
     fs::path config = P(pack.path) / "pack.json";
     if (!Exists(config)) {   // the nearest one below

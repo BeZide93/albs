@@ -31,6 +31,25 @@ LOAD_MULTIPLE = {getattr(A, name) for name in dir(A)
                  if name.startswith('ARM_INS_LDM') or name == 'ARM_INS_POP'}
 
 
+NONE = []   # of the records without any (shared: never changed)
+
+
+class Record:
+    """One instruction, read and changed like a dict: there are hundreds of thousands, and as dicts they took over a GB (a phone
+    builds its native code itself). `but` is a copy with other values."""
+    __slots__ = ('size', 'kind', 'ends', 'targets', 'calls', 'literals', 'table', 'mnemonic', 'op_str', 'svc', 'cmp', 'index_reg',
+                 'const', 'reg', 'writes')
+    __getitem__ = object.__getattribute__
+    __setitem__ = object.__setattr__
+
+    def __init__(self, **values):
+        for name, value in values.items():
+            self[name] = value
+
+    def but(self, **values):
+        return Record(**({name: self[name] for name in self.__slots__} | values))
+
+
 class Analyzer:
     def __init__(self, code, layout):
         self.code = code
@@ -46,7 +65,8 @@ class Analyzer:
                              capstone.CS_MODE_THUMB if thumb else capstone.CS_MODE_ARM)
             md.detail = True
             self.cs[thumb] = md
-        self.insns = {}         # (addr, thumb) -> record
+        self.insns = {}         # (addr, thumb) -> Record
+        self.same = {}          # the registers written, each combination once
         self.code_half = set()  # halfword addresses decoded as code
         self.data_words = set() # word addresses known to be data (literal pools, tables)
         self.entries = {}       # (addr, thumb) -> how it was found
@@ -184,18 +204,19 @@ class Analyzer:
             kind = 'svc'
 
         ends = kind in ('jump', 'return', 'ijump', 'table_ldr', 'table_add') and cond_always
-        rec = {
-            'size': size, 'kind': kind, 'ends': ends, 'targets': targets, 'calls': calls,
-            'literals': literals, 'table': table, 'mnemonic': insn.mnemonic, 'op_str': insn.op_str,
-            'svc': ops[0].imm if kind == 'svc' and ops else None,
-            'cmp': (ops[0].reg, ops[1].imm) if insn.mnemonic.startswith('cmp') and len(ops) == 2
+        writes = tuple(writes)
+        rec = Record(
+            size=size, kind=kind, ends=ends, targets=targets or NONE, calls=calls or NONE,
+            literals=literals or NONE, table=table, mnemonic=sys.intern(insn.mnemonic), op_str=sys.intern(insn.op_str),
+            svc=ops[0].imm if kind == 'svc' and ops else None,
+            cmp=(ops[0].reg, ops[1].imm) if insn.mnemonic.startswith('cmp') and len(ops) == 2
             and ops[1].type == A.ARM_OP_IMM else None,
-            'index_reg': None,
-            'const': const,
-            'reg': ops[0].reg if iid in (A.ARM_INS_BX, A.ARM_INS_BLX) and ops
+            index_reg=None,
+            const=const,
+            reg=ops[0].reg if iid in (A.ARM_INS_BX, A.ARM_INS_BLX) and ops
             and ops[0].type == A.ARM_OP_REG else None,
-            'writes': tuple(writes),
-        }
+            writes=self.same.setdefault(writes, writes),
+        )
         if kind == 'table_ldr':
             rec['index_reg'] = ops[1].mem.index
         elif kind == 'table_add':
@@ -240,9 +261,9 @@ class Analyzer:
                     resolved = (target & ~1, bool(target & 1))
                     self.stats['resolved_register_branches'] += 1
                     if rec['kind'] == 'icall':
-                        rec = dict(rec, kind='call', calls=[resolved])
+                        rec = rec.but(kind='call', calls=[resolved])
                     else:
-                        rec = dict(rec, kind='jump' if rec['ends'] else 'cjump', targets=[resolved])
+                        rec = rec.but(kind='jump' if rec['ends'] else 'cjump', targets=[resolved])
                         new_entries.setdefault(resolved, 'veneer')
                     new[key] = rec
             for target in rec['targets']:

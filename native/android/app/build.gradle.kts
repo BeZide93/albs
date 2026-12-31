@@ -2,8 +2,9 @@
 //   native/android> gradlew assembleRelease -Palbw.sdl2=<SDL2 source> -Palbw.zstd=<zstd source> -Palbw.png=<libpng source>
 // The program (native/CMakeLists.txt) is libmain.so, run by SDL's activity (AlbwActivity), with libSDL2.so and
 // libshaderc_shared.so (the vertex shader compiler, from the NDK's own shaderc: buildShaderc below). Nothing of
-// the game is in it: the native code is built on a PC from the player's dump (Build for Android in alinkbetweenscreens's
-// launcher there) and copied into the app's user folder with the game file.
+// the game is in it: the app makes the native code from the player's dump, with the build tools that
+// tools/package/android_tools.sh <folder> makes: -Palbw.tools=<folder>. Without them it takes only native code
+// that a PC built (Build for Android in alinkbetweenscreens's launcher there).
 plugins {
     id("com.android.application")
 }
@@ -23,6 +24,8 @@ fun albwPath(name: String): String {
     return file(value).absolutePath.replace('\\', '/')
 }
 val sdlSource = albwPath("sdl2")
+val tools: String? = ((project.findProperty("albw.tools") as String?) ?: System.getenv("ALBW_TOOLS"))?.let { file(it).absolutePath.replace('\\', '/') }
+if (tools != null && file("$tools/version.txt").readText().trim() != albwVersion) error("$tools is another version's: run tools/package/android_tools.sh again")
 val jobs = (project.findProperty("albw.jobs") as String?) ?: "8"   // this PC resets under all-core builds
 
 android {
@@ -42,6 +45,7 @@ android {
         externalNativeBuild {
             cmake {
                 arguments(
+                    "-DALBW_ANDROID_TOOLS=${tools ?: ""}",
                     "-DALBW_SDL2_SOURCE=$sdlSource",
                     "-DALBW_ZSTD_SOURCE=${albwPath("zstd")}",
                     "-DALBW_PNG_SOURCE=${albwPath("png")}",
@@ -68,6 +72,7 @@ android {
         named("main") {
             java.srcDirs("src/main/java", "$sdlSource/android-project/app/src/main/java")   // SDL's Java side
             assets.srcDir(layout.buildDirectory.dir("generated/sysdata-assets"))   // sysdata/ (below)
+            tools?.let { jniLibs.srcDir("$it/lib") }
         }
     }
 
@@ -91,9 +96,11 @@ android {
     }
 
     // The native libraries unpacked into the app's native library folder when it is installed: libadrenotools loads its
-    // hooks from there by name (a GPU driver the player installed), which it cannot do inside the APK
+    // hooks from there by name (a GPU driver the player installed), which it cannot do inside the APK. The build tools are
+    // programs, which Android runs only from there.
     packaging {
         jniLibs.useLegacyPackaging = true
+        jniLibs.keepDebugSymbols += listOf("**/libalbw_build_files.so", "**/libalbw_zig.so")   // (a zip; and one without symbols)
     }
 
     compileOptions {
@@ -144,3 +151,10 @@ val sysdataAssets = tasks.register<Copy>("sysdataAssets") {
     into(layout.buildDirectory.dir("generated/sysdata-assets/sysdata"))
 }
 tasks.named("preBuild") { dependsOn(sysdataAssets) }
+
+// The build tools' licenses as the APK's assets/licenses/
+val licenseAssets = tasks.register<Sync>("licenseAssets") {
+    tools?.let { from("$it/licenses") }
+    into(layout.buildDirectory.dir("generated/sysdata-assets/licenses"))
+}
+tasks.named("preBuild") { dependsOn(licenseAssets) }

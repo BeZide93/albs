@@ -29,6 +29,15 @@ void albw_android_relaunch(int argc, const char *const *argv);
 const char *albw_android_gpu_drivers(void);
 /* The app's native library folder (ApplicationInfo.nativeLibraryDir), where libadrenotools' hooks are; "" if unknown */
 const char *albw_android_native_libs(void);
+/* The app's own build tools (tools/package/android_tools.sh): their program, which makes the native code from the game file
+   on the phone, or "" in an app without them; and the folder they work in, the app's private one (files/build-tools). */
+const char *albw_android_build_program(void);
+const char *albw_android_build_folder(void);
+/* While they run: a service of the app's, so that Android leaves them alone in the background, whose notification has
+   `text` and `percent` (-1: not known); NULL when it is over (WorkService) */
+void albw_android_work(const char *text, int percent);
+/* The phone's memory in MB: all of it, and what is not in use now */
+void albw_android_memory(int *total, int *unused);
 /* The system's file picker for a GPU driver package (.zip); AlbwActivity unpacks the one chosen and tells the launcher
    (albw_gpu_driver_installed, launcher.cpp) */
 void albw_android_pick_gpu_driver(void);
