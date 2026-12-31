@@ -51,7 +51,7 @@ extern "C" void k_add_region(uint32_t base, uint32_t size, uint32_t perm, uint32
 
 namespace {
 // ---- the game (North American addresses; release.h finds the others') ----
-constexpr GameAddr kStageMgr{0x00709DF8u}, kMapMgr{0x0070C8E0u}, kActorMgr{0x00706E20u}, kResourceMgr{0x00712538u}, kHeapMgr{0x00715210u},
+constexpr GameAddr kStageMgr{0x00709DF8u}, kTasks{0x00712468u}, kMapMgr{0x0070C8E0u}, kActorMgr{0x00706E20u}, kResourceMgr{0x00712538u}, kHeapMgr{0x00715210u},
     kEventMgr{0x0070B728u}, kMenuMgr{0x007142C8u}, kWorldRenderer{0x0070B960u}, kPlayerMgr{0x0070FB60u};
 constexpr GameAddr kSafeStringVt{0x006F5988u};
 constexpr GameAddr kHeapNum{0x0079E080u}, kHeapList{0x0079E088u};   // sead's heaps that are in no other: how many, their list
@@ -91,7 +91,7 @@ constexpr uint32_t kReceivers = 0x38;                                           
 constexpr uint32_t kFlagKinds = 0x34, kPlacement = 0x58, kActorFlags = 0x2C4, kProfile = 0x2D0, kParity = 0x2D4, kDead = 0x2D7;                    // an actor
 constexpr uint32_t kProfileName = 0x10, kProfileId = 0x8, kMassBytes = 0x28, kLinkCount = 0x58;                                            // its profile; ActorParam
 constexpr uint32_t kCullingThread = 0x2C1B;
-constexpr uint32_t kId = 0x2CC, kRoom = 0x54, kBombState = 0x488, kPosition = 0x3D0;                                                                            // an actor
+constexpr uint32_t kId = 0x2CC, kRoom = 0x54, kBombState = 0x488, kPosition = 0x3D0, kLife = 0x508;                                                                            // an actor
 constexpr uint32_t kRoomsAt = 0x183C, kRoomSize = 0x50C, kRoomNum = 0x15B3C, kRoomNow = 0x15B40, kRoomPlacement = 0x1C + 0x54, kRoomLimit = 0x3D0;   // MapRooms, MapRoom
 constexpr uint32_t kStateMgr = 0x14, kPlayer = 0x10, kCarried = 0x2C;                                                                        // PlayerMgr, PlayerStateMgr
 constexpr uint32_t kStageHeaps = 0x6C, kHeapStart = 0x1C, kHeapSize = 0x20, kCreateFlags = 0x340;                                            // StageMgr, a heap, MenuMgr
@@ -653,7 +653,12 @@ void Pass(const CPU& at, int i, double until) {
         const uint32_t count = rd32(c + CWaitCount), from = rd32(c + CWaiting);
         uint32_t next = rd32(c + CWaitNext);
         int made = 0;
-        while (next < count && made < 24 && (!made || Ms() < until)) { if (static_cast<int>(next) >= test_from && static_cast<int>(next) < test_to) Call(at, kActorsAsk, {mgr, from + next * kAskedSize}); next++; made++; }
+        while (next < count && made < 24 && (!made || Ms() < until)) { if (static_cast<int>(next) >= test_from && static_cast<int>(next) < test_to) {
+                if (dbg > 1) std::fprintf(stderr, "albw: living: %d: actor %u of %u: %s\n", i, next, count, reinterpret_cast<const char*>(g_mem + rd32(rd32(from + next * kAskedSize) + kProfileName)));
+                Call(at, kActorsAsk, {mgr, from + next * kAskedSize});
+            }
+            next++; made++;
+        }
         wr32(c + CWaitNext, next);
         if (next == count) wr32(c + CState, Living);
     }
@@ -679,6 +684,8 @@ How Wanted(int* course, int* scene) {
     float q[4];
     if ((*course != 0 && *course != 1) || !Wished()) return Off;
     if (!albw_area_square(*course, *scene, q)) return albw_areas_unread() ? Hold : Off;   // (a state loaded just after the start)
+    const uint32_t tasks = rd32(kTasks);   // (+0x25: 0 while the game is played; the title's demo and the file select have a Link and an area too)
+    if (Mapped(tasks) && rd8(tasks + 0x25) != 0) return Hold;
     return static_cast<int8_t>(rd8(s + kPending)) == -1 ? On : Hold;
 }
 void Clear(const CPU& at, const char* why) {
@@ -840,6 +847,20 @@ void AfterActors(CPU* c) {
             const uint32_t w = rd32(kWorldRenderer), cull = rd32(kCullingMgr), side = Mapped(cull) ? cull + 0x10 + rd32(cull + 0xB848) * 0x5C1C : 0;
             std::fprintf(stderr, "; in the picture but not there: up to %d for %d frames; %d actors in all, %u KB left; to draw: %u models and %u other things of %u, to cull: %u parts of %u, %u models of %u\n", short_most, short_of, alive, Call(*c, kHeapFree, {rd32(kBlock + HRoot)}) >> 10,
                          rd32(w + 0x5C), rd32(w + 0x1870), rd32(w + 0x60), side ? rd32(side + 0x80) : 0u, side ? rd32(side + 0x84) : 0u, side ? rd32(side + 0x160C) : 0u, side ? rd32(side + 0x1610) : 0u);
+            if (dbg > 2)   // (a test: the enemies near Link, whose they are and what life they have)
+                if (const uint32_t p = rd32(kPlayerMgr), link = Mapped(p) ? rd32(rd32(p + kStateMgr) + kPlayer) : 0; Mapped(link)) {
+                    float at_[3], o[3];
+                    std::memcpy(at_, g_mem + link + kPosition, sizeof at_);
+                    for (uint32_t q = rd32(table + 4); q < rd32(table + 0xC); q += 4) {
+                        const uint32_t a = rd32(q);
+                        const char* name = a ? reinterpret_cast<const char*>(g_mem + rd32(rd32(a + kProfile) + kProfileName)) : "";
+                        if (std::strncmp(name, "Enemy", 5)) continue;
+                        std::memcpy(o, g_mem + a + kPosition, sizeof o);
+                        if (std::hypot(o[0] - at_[0], o[2] - at_[2]) < 24.f)
+                            std::fprintf(stderr, "albw: living: near Link (%.1f %.1f %.1f, in %d): %s %08x of %d at %.1f %.1f %.1f, life %d\n", at_[0], at_[1], at_[2], Current(), name, a, rd8(a + kParity), o[0], o[1], o[2],
+                                         static_cast<int16_t>(rd16(a + kLife)));
+                    }
+                }
             std::fprintf(stderr, "albw: living: the renderer's command lists held up to %u of 348 and %u of 64 KB\n", commands_most[0] >> 10, commands_most[1] >> 10);
             short_of = short_most = 0;
             std::fill(commands_most, commands_most + 2, 0u);
