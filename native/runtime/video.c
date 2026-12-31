@@ -2255,11 +2255,6 @@ static int dump_wanted(void) {   /* 1 when a dump time has come (each once) */
     }
     return 0;
 }
-/* (cached memory where there is some: read from the other kind, a picture took 100 ms and a run of them 9 a second, 2026-12-30) */
-static uint32_t dump_mem_type(uint32_t bits) {
-    const uint32_t cached = mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT | VK_MEMORY_PROPERTY_HOST_CACHED_BIT);
-    return cached != UINT32_MAX ? cached : mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-}
 static int dump_record(void) {   /* the copies, into this frame's command buffer (target and ui_layer: shader-read layout) */
     const VkDeviceSize one = (VkDeviceSize)target.w * target.h * 4;
     if (dump_size < 2 * one) {
