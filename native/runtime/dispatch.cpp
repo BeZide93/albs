@@ -162,11 +162,11 @@ std::vector<std::pair<uint32_t, uint32_t>> quiet_spans;   // functions turned of
 uint32_t hook_pc = 0xFFFFFFFFu;
 void (*hook_fn)(CPU*) = nullptr;   // code put in memory on purpose (Samus Returns' suit swap stub): interpreted silently
 // more hooks (rt_add_call_hook): a few entries, checked only when the pc's low bits match one of them
-constexpr int kMaxHooks = 64;
+constexpr int kMaxHooks = 128;
 uint32_t hook_pcs[kMaxHooks];
 void (*hook_fns[kMaxHooks])(CPU*);
 int hook_count;
-uint64_t hook_bits;   // bit (pc >> 2) & 63 of each hooked pc
+uint64_t hook_bits[16];   // bit (pc >> 2) & 1023 of each hooked pc
 
 void NoteMissing(const CPU* c) {
     const uint32_t at = c->r[15] | c->thumb;
@@ -240,7 +240,7 @@ extern "C" int rt_add_call_hook(uint32_t pc, void (*fn)(CPU*)) {
         std::fprintf(stderr, "native: a hook at %08x, where the native code has no entry: it never runs\n", pc);
     }
     hook_pcs[hook_count] = pc; hook_fns[hook_count] = fn; hook_count++;
-    hook_bits |= 1ull << ((pc >> 2) & 63);
+    hook_bits[(pc >> 8) & 15] |= 1ull << ((pc >> 2) & 63);
     return 1;
 }
 
@@ -658,7 +658,7 @@ extern "C" void rt_run(CPU* c) {
                     return;
                 }
             }
-            if ((hook_bits >> ((ctx.r[15] >> 2) & 63)) & 1 && !ctx.thumb) {
+            if ((hook_bits[(ctx.r[15] >> 8) & 15] >> ((ctx.r[15] >> 2) & 63)) & 1 && !ctx.thumb) {
                 const uint32_t pc = ctx.r[15];
                 for (int i = 0; i < hook_count; i++) if (hook_pcs[i] == pc) hook_fns[i](c);
                 if (k_abandoned()) return;   // (a hook may run the game's code itself: a save state was loaded meanwhile)
