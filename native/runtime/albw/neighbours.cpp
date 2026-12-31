@@ -42,7 +42,8 @@
 // area's stage file lists), but for the actor. Those in the view are shown, while the area's own are not there: it is not
 // the current area, nor the one just left, whose own stay until the game takes them away (its freeOldStage). What comes and goes
 // with a flag of the game's is left out, as are people and enemies.
-// PWR_ALBW_NEIGHBOUR_THINGS=0: without the plants and rocks; PWR_ALBW_NEIGHBOUR_WALLS=0: no walls under the cut edges; PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change (2: and what is shown and hidden).
+// PWR_ALBW_NEIGHBOUR_THINGS=0: without the plants and rocks; PWR_ALBW_NEIGHBOUR_WALLS=0: no walls under the cut edges; PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest;
+// PWR_ALBW_NEIGHBOUR_ANIMS=0: their water and lights stand still; PWR_ALBW_NEIGHBOUR_BARE=0: cut at the edge also where the area beside has no land; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change (2: and what is shown and hidden).
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -442,6 +443,13 @@ void JoinPieces(const BchMesh* m, const std::vector<float>& vx, const std::vecto
 // the game shows that (its simple models are not cut): cut at the edge, there was sky. Rectangles on the map (2026-12-30)
 struct Bare { float x0, x1, z0, z1; };
 std::map<std::pair<int, int>, std::vector<Bare>> bares;
+// Behind Death Mountain lie clouds over a plane ("m_sp_vr", see-through clouds "m_sp_vr_cloud"). Its area 5 has the clouds but no
+// plane: area 4's reaches under them, and cut at the edge it left the sky's blue there (2026-12-31). 1: clouds, 2: the plane
+std::map<std::pair<int, int>, int> behind;
+int Behind(const BchModel* md, const BchMesh* m) {
+    const std::string name = m->material < md->material_count && md->materials[m->material].name ? md->materials[m->material].name : "";
+    return name == "m_sp_vr" ? 2 : name.find("sp_vr") != std::string::npos ? 1 : 0;
+}
 bool IsLand(const BchModel* md, const BchMesh* m) {   // (not the trees, the shadows, or what is seen behind Death Mountain)
     const std::string name = m->material < md->material_count && md->materials[m->material].name ? md->materials[m->material].name : "";
     return name.find("Tree") == std::string::npos && name.find("shadow") == std::string::npos && name.find("sp_vr") == std::string::npos;
@@ -460,6 +468,7 @@ void ReadBare(const std::vector<uint8_t>& raw, const Area& a) {
         for (int k = 0; k < md->mesh_count; k++) {
             const BchMesh* m = &md->meshes[k];
             const BchAttrib* pa = bch_mesh_attr(m, BCH_ATTR_POSITION);
+            if (const int what = Behind(md, m)) behind[{a.course, a.scene}] |= what;
             if (!pa || !m->vertex_count || !IsLand(md, m)) continue;
             MeshPoints(md, m, pa, bones, vx, vy, vz);
             for (int si = 0; si < m->submesh_count; si++) {
@@ -955,14 +964,24 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
     }
     // ... and the places the areas beside leave bare (from this one's middle)
     static const bool no_bare = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_BARE"); return e && *e == '0'; }();   // (a test: 0: cut there too)
-    std::vector<Bare> bare_places;
+    std::vector<Bare> bare_places, plane_places, cloud_places;   // (the second: ... without the plane behind Death Mountain; the third: with clouds of its own there, which lie among this one's)
     for (const Area& b : areas) {
         if (no_bare || b.wood >= 0 || b.course != a.course || b.scene == a.scene || !on_map.count({b.course, b.scene})) continue;
+        if (const auto it = behind.find({b.course, b.scene}); it != behind.end())
+        {   // (and past the map's edge there: the plane lies deep, and is seen further north than the land over it)
+            const auto none = [&](float x, float z) {
+                return std::none_of(areas.begin(), areas.end(), [&](const Area& o) { return o.wood < 0 && o.course == b.course && std::fabs(x - o.x) < o.hx && std::fabs(z - o.z) < o.hz; });
+            };
+            const auto far = [&](float x, float z) { return none(b.x + 1.f + x * (b.hx + 8.f), b.z + 1.f + z * (b.hz + 8.f)) ? 96.f : 0.f; };   // (1: not on the line between two)
+            cloud_places.push_back({b.x - b.hx - far(-1, 0) - a.x, b.x + b.hx + far(1, 0) - a.x, b.z - b.hz - far(0, -1) - a.z, b.z + b.hz + far(0, 1) - a.z});
+            if (it->second == 1) plane_places.push_back(cloud_places.back());
+        }
         if (const auto it = bares.find({b.course, b.scene}); it != bares.end())
             for (const Bare& r : it->second)
                 if (r.x1 > a.x - a.hx - 20.f && r.x0 < a.x + a.hx + 20.f && r.z1 > a.z - a.hz - 20.f && r.z0 < a.z + a.hz + 20.f)
                     bare_places.push_back({r.x0 - a.x - .02f, r.x1 - a.x + .02f, r.z0 - a.z - .02f, r.z1 - a.z + .02f});
     }
+    static const std::vector<Bare> no_places;
     const auto open_at = [&](float x, float z) {   // (any place outside the square)
         const auto mid = [](float v, float h) { return v < -h ? -h - 16.f : v > h ? h + 16.f : h > 20.f ? (v < 0.f ? -16.f : 16.f) : 0.f; };
         return !open_places.empty() && open(mid(x, a.hx), mid(z, a.hz));
@@ -982,6 +1001,7 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
             // (every mesh of the overworld's: places as they are, in one list; another kind is not cut in two)
             const bool plain = !skinned && !pa->fixed && pa->type == BCH_TYPE_F32 && pa->components == 3 && pa->scale == 1.f && m->vertices && m->buffer_count == 1;
             const bool land = IsLand(md, m) && !water;
+            const std::vector<Bare>& goes_on = land ? bare_places : Behind(md, m) == 2 ? plane_places : Behind(md, m) == 1 ? cloud_places : no_places;
             const bool solid = m->layer == 0 && !IsTrees(md, m);   // (blending is on in every material of the overworld's, the solid ones too)
             JoinPieces(m, vx, vy, vz, par, box);
             std::vector<uint8_t> points;                                   // (its points' bytes, the new ones after them)
@@ -1082,10 +1102,10 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
                         for (size_t i = 1; i + 1 < shape.size(); i++) { to.push_back(shape[0]); to.push_back(shape[i]); to.push_back(shape[i + 1]); }
                     };
                     for (const auto& by : open_places) cut(by);
-                    if (land && !bare_places.empty()) {
+                    if (!goes_on.empty()) {
                         const auto [x0, x1] = std::minmax({vx[v[0]], vx[v[1]], vx[v[2]]});
                         const auto [z0, z1] = std::minmax({vz[v[0]], vz[v[1]], vz[v[2]]});
-                        for (const Bare& r : bare_places)
+                        for (const Bare& r : goes_on)
                             if (r.x1 > x0 && r.x0 < x1 && r.z1 > z0 && r.z0 < z1) cut({{true, r.x0, true}, {true, r.x1, false}, {false, r.z0, true}, {false, r.z1, false}});
                     }
                     cut(square);
@@ -1834,7 +1854,7 @@ void FrameHook(CPU* c) {
     std::memcpy(&ly, g_mem + ppos + 4, 4);
     std::memcpy(&lz, g_mem + ppos + 8, 4);
     const int scene = static_cast<int32_t>(rd32(sm + SmScene));
-    deep.store(scene == 2 || scene == 3, std::memory_order_relaxed);
+    deep.store(scene == 2 || scene == 3, std::memory_order_relaxed);   // (areas 3 and 4)
     std::lock_guard<std::mutex> g(areas_lock);
     // A field of its own, not in its course's layout (FieldLight41-45, FieldDark38 Octoball Derby's batting, FieldDark41-43):
     // Link's place there is no place on the world map, and the land drawn round it was another part of the world's. In
@@ -1981,14 +2001,21 @@ void MainLoopHook(CPU* c) {
 // it goes on from. 3: Link on Death Mountain, far behind (deep)
 extern "C" int albw_neighbour_draw(uint32_t va) {
     if (va < kHeaps || va >= kHeapsEnd) return 0;
-    if (deep.load(std::memory_order_relaxed)) return 3;
+    const bool far = deep.load(std::memory_order_relaxed);
     if (rd32(kBlock) == kMagic)
         for (int i = 0; i < kSlots; i++)
-            if (const SlotRec s = ReadSlot(i); va >= s.place && va < s.place + s.size) return s.area >= 0 && areas_state.load(std::memory_order_relaxed) == 2 && s.area < static_cast<int>(areas.size()) && areas[s.area].wood < 0 ? 2 : 1;
-    return 1;
+            if (const SlotRec s = ReadSlot(i); va >= s.place && va < s.place + s.size) {
+                const Area* const a = s.area >= 0 && areas_state.load(std::memory_order_relaxed) == 2 && s.area < static_cast<int>(areas.size()) ? &areas[s.area] : nullptr;
+                // the mountain's own areas (3 to 5) stand as high as the one Link is in: behind its clouds they were
+                // not seen until he was over the edge (2026-12-31)
+                return far && !(a && a->scene >= 2 && a->scene <= 4) ? 3 : a && a->wood < 0 ? 2 : 1;
+            }
+    return far ? 3 : 1;
 }
 
-// seamless.cpp: an area of the map: its middle (x, z) and half its size
+// seamless.cpp: whether the map is being read just now (the first frames after a start)
+bool albw_areas_reading(void) { return areas_state.load() == 1; }
+// ... an area of the map: its middle (x, z) and half its size
 bool albw_area_square(int course, int scene, float out[4]) {
     if (areas_state.load() != 2) return false;   // (no lock: SwitchHook)
     if (!on_map.count({course, scene})) return false;
