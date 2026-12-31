@@ -248,7 +248,7 @@ to the next, and the board at the right says what the chosen row does:
   into the next without the stop while the screen scrolls over; not in 3DS mode or online co-op),
   **draw the areas around Link** (on by default: all the parts of the map around the one Link is in stay ready, with
   their trees, bushes, grass, rocks and pots, and show past its edges),
-  **life in the areas around Link** (on by default, off on Android; goes with the seamless overworld: the enemies, people
+  **life in the areas around Link** (off by default; goes with the seamless overworld: the enemies, people
   and things there are there before Link is, go on as you watch, and stay when he walks over; off, they come as he walks in),
   **Hero Mode from the start** (off by default: a new file asks for Normal or Hero
   without the game having been beaten), 3DS mode (from the next start), Discord Rich Presence, save sync.
