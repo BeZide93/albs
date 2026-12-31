@@ -1078,6 +1078,20 @@ static void fi_err(const FiFrame *n, const FiFrame *p, int i, int indexed) {
     err /= seen; move /= seen; mx /= seen; my /= seen;
     if (er_seen != g_fi_pictures) { er_seen = g_fi_pictures; er_pics++; }
     er_draws++; er_sum += err;
+    static int far_n;
+    if (err > 20 && d->nall && far_n < 60) {   /* (a particle far off: what of it changed) */
+        far_n++;
+        fprintf(stderr, "fi err far: draw %d texture %x, %.1f px at %.2f, moving %.1f:", i, d->key[4], err, fi_t, move);
+        for (int s = 0; s < d->nall && s < 3; s++) {
+            const V4 *b = &d->cf[PART_ROW + PART_STEP * s], *a = part_before(n, p, i, s);
+            if (!a) { fprintf(stderr, " [%d new]", s); continue; }
+            float mat = 0; for (int r = 7; r < 10; r++) mat += fabsf(a[r].x - b[r].x) + fabsf(a[r].y - b[r].y) + fabsf(a[r].z - b[r].z);
+            fprintf(stderr, " [%d moved %.1f %.1f %.1f, size %.2f %.2f to %.2f %.2f, turned %.2f, turns %.2f %.2f %.2f, way %.2f %.2f %.2f to %.2f %.2f %.2f, matrix %.2f by %.1f %.1f %.1f]", s,
+                    b[4].x - a[4].x, b[4].y - a[4].y, b[4].z - a[4].z, a[1].x, a[1].y, b[1].x, b[1].y, b[1].w - a[1].w, b[6].x - a[6].x, b[6].y - a[6].y, b[6].z - a[6].z,
+                    a[5].x, a[5].y, a[5].z, b[5].x, b[5].y, b[5].z, mat, b[7].w - a[7].w, b[8].w - a[8].w, b[9].w - a[9].w);
+        }
+        fputc('\n', stderr);
+    }
     int e = 0; while (e < er_n && !(er_t[e].shader == d->key[0] && er_t[e].tex == d->key[4] && er_t[e].what == er_what)) e++;
     if (e == er_n) { if (er_n == 1024) return; er_n++; er_t[e].shader = d->key[0]; er_t[e].tex = d->key[4]; er_t[e].what = er_what; }
     er_t[e].n++; er_t[e].err += err; er_t[e].worst = fmax(er_t[e].worst, err); er_t[e].move += move; er_t[e].x += mx; er_t[e].y += my;
