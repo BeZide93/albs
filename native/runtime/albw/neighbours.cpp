@@ -2287,6 +2287,12 @@ void Frame(CPU* c) {
         const SlotRec s = ReadSlot(i);
         if (s.area < 0 || s.area >= static_cast<int>(areas.size()) || !s.things) continue;
         if ((&areas[s.area] == here && !albw_seamless_plants_wait()) || (before && areas[s.area].course == before_course && areas[s.area].scene == before_scene)) Own(i, true);
+        {   // (its actors are there though Link isn't: living.cpp)
+            static bool lived[kSlots];
+            const bool lives = albw_living_here(areas[s.area].course, areas[s.area].scene);
+            if (lives || lived[i]) Own(i, lives || &areas[s.area] == here);
+            lived[i] = lives;
+        }
         plants += ThingsShow(at, i, around && shown.count(s.area) && !ReadSlot(i).own && ThingsCan() && turn != 1 && turn != 3);
     }
     plants_shown = plants;

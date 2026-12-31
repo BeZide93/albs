@@ -61,6 +61,7 @@ typedef struct KThread {
        call is never stopped in); arb = its ArbWaiter while in an arbiter wait; resume_svc = after a load, the wait to issue
        again (svc number + 1) */
     volatile int abandon; int dead, parked, spawn, nest; void *arb; uint32_t resume_svc;
+    const CPU *volatile deep;   /* the registers it runs with now (k_deep) */
 } KThread;
 
 /* (#37) the frame thread's longest svc in one game frame (its time less its waits, the run token and its own GX commands):
