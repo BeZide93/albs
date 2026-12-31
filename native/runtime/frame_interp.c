@@ -72,7 +72,19 @@ static int on;                                   /* interpolation wanted (fi_set
 int g_fi_replaying;                              /* gsp.c is running frame N again */
 static double fi_t;
 static int replay_draw;                          /* the draw of the run again (index into N's) */
-static V4 saved_cf[96]; static int overridden;
+/* a draw's vectors overwritten for a picture (row_save) and what the list had there: only those are put back after it */
+static V4 saved_cf[96]; static uint32_t saved_rows[3];
+static inline void row_save(int r) {
+    if (saved_rows[r >> 5] >> (r & 31) & 1) return;
+    saved_rows[r >> 5] |= 1u << (r & 31); saved_cf[r] = pica_vs_cf[r];
+}
+/* These run for each of a draw's 96 vectors, some 600 draws a picture (2026-12-30, in front of Hyrule Castle: memcmp and
+   fmaxf, which GCC calls in the C library on Windows, were an eighth of the GX thread's time) */
+static inline int same16(const void *a, const void *b) {
+    uint64_t x[2], y[2]; memcpy(x, a, 16); memcpy(y, b, 16);
+    return ((x[0] ^ y[0]) | (x[1] ^ y[1])) == 0;
+}
+static inline float maxf(float a, float b) { return b > a ? b : a; }   /* fmaxf, for an a that is a number */
 static unsigned st_shifted;   /* runs held as tables that moved along (fi_stats) */
 static unsigned st_pictures, st_draws, st_blended, st_jumps, st_batches; static double st_ms, st_t, st_begin;   /* fi_stats */
 static unsigned st_frames, st_repeats;   /* the game's frames, those that drew the one before again (fi_stats) */
@@ -781,13 +793,12 @@ static void fi_away(int i) {
 }
 static void camera_only(const FiFrame *n, int i) {
     if (!n->back_ok || !(n->draws[i].cam_here | n->draws[i].cam_second) || no_camera()) return;
-    if (!overridden) { memcpy(saved_cf, pica_vs_cf, sizeof saved_cf); overridden = 1; }
     V4 now[3];
-    if (n->draws[i].cam_here) { memcpy(now, &saved_cf[ROW_CAM], sizeof now); camera_rows(n, now, &pica_vs_cf[ROW_CAM]); }
-    if (n->draws[i].cam_second) { memcpy(now, &saved_cf[ROW_SECOND], sizeof now); camera_rows(n, now, &pica_vs_cf[ROW_SECOND]); }
+    if (n->draws[i].cam_here) { for (int r = 0; r < 3; r++) { row_save(ROW_CAM + r); now[r] = saved_cf[ROW_CAM + r]; } camera_rows(n, now, &pica_vs_cf[ROW_CAM]); }
+    if (n->draws[i].cam_second) { for (int r = 0; r < 3; r++) { row_save(ROW_SECOND + r); now[r] = saved_cf[ROW_SECOND + r]; } camera_rows(n, now, &pica_vs_cf[ROW_SECOND]); }
 }
 void fi_draw_pre(int indexed) {
-    overridden = 0;
+    saved_rows[0] = saved_rows[1] = saved_rows[2] = 0;
     if (vb_lo == -2) { const char *e = getenv("PWR_FI_VBCHECK"); vb_lo = -1; if (e) { vb_lo = atoi(e); const char *d = strchr(e, '-'); vb_hi = d ? atoi(d + 1) : vb_lo; } }
     if (!on) return;
     /* The touch screen's draws drawn again into the top screen (pica.c: its menus, a world map's touch screen, the
@@ -826,7 +837,7 @@ void fi_draw_pre(int indexed) {
         {   /* (the frame's first draw: against the last one recorded before it, the frame before's; what the effects of
                that frame left in its table counted as the first draw's own, and a mesh was taken for a batch) */
             const V4 *q = f->ndraw >= 2 ? f->draws[f->ndraw - 2].cf : last_rec_ok ? last_rec : NULL;
-            if (q) for (int r = 0; r < 96; r++) if (!memcmp(&q[r], &d->cf[r], sizeof q[r])) d->own[r >> 5] &= ~(1u << (r & 31));
+            if (q) for (int r = 0; r < 96; r++) if (same16(&q[r], &d->cf[r])) d->own[r >> 5] &= ~(1u << (r & 31));
         }
         return;
     }
@@ -837,7 +848,7 @@ void fi_draw_pre(int indexed) {
         static int al = -1; if (al < 0) al = getenv("PWR_FI_ALIGNLOG") != NULL;
         static unsigned told, pic_seen = ~0u; extern volatile unsigned g_fi_pictures;
         static int more;   /* (the next draws after one logged) */
-        uint32_t k[6]; draw_key(k);
+        uint32_t k[6]; if (al) draw_key(k);
         if (al && more > 0) {
             more--;
             fprintf(stderr, "fi align:   then draw %d run again is %x %x %x %x %x; recorded there %x %x %x %x %x%s\n", i, k[0], k[1], k[2], k[3], k[4],
@@ -908,9 +919,8 @@ void fi_draw_pre(int indexed) {
         static int batches = -1; if (batches < 0) batches = getenv("PWR_FI_BATCHES") == NULL;
         const uint32_t *own = n->draws[i].own;
         int places = 0;
-        for (int r = 0; r < 96 && batches; r++) {
-            if (!(own[r >> 5] >> (r & 31) & 1)) continue;
-            const V4 *v = &pica_vs_cf[r];
+        for (int w = 0; w < 3 && batches; w++) for (uint32_t m = own[w]; m; m &= m - 1) {
+            const V4 *v = &pica_vs_cf[w * 32 + __builtin_ctz(m)];
             places += v->w == 0.f && fabsf(v->x) > 10.f && fabsf(v->y) > 10.f && fabsf(v->z) > 10.f;
         }
         /* (a batch: two triangles an object, about as many objects as places; a mesh with one place among its vectors and
@@ -944,7 +954,7 @@ void fi_draw_pre(int indexed) {
         if (!eff_blend && quads >= 2 && quads <= 64 && !(pica_regs[0x107] & (1u << 12)) && !(pica_regs[0x105] & 1)) {   /* (not with a stencil) */
             const V4 *a0 = p->draws[n->match[i]].cf;
             uint32_t changed = 0;
-            for (int r = 0; r < 96; r++) changed += memcmp(&a0[r], &pica_vs_cf[r], sizeof a0[r]) != 0;
+            for (int r = 0; r < 96; r++) changed += !same16(&a0[r], &pica_vs_cf[r]);
             if (changed >= 3 * quads + 8) {   /* (a table of them: a surface of a few quads, water, its camera and scroll changed, is blended) */
                 static int bl = -1, cnt_l; if (bl < 0) bl = getenv("PWR_FI_BATCHLOG") != NULL;
                 if (bl && fi_trace(&cnt_l, 3000)) fprintf(stderr, "fi effect: draw %d (%u quads, %u vectors changed), key %x %x %x %x %x\n", i, quads, changed,
@@ -991,22 +1001,22 @@ void fi_draw_pre(int indexed) {
        bones, side by side) are never part blended, part not; a vector changed alone (a counter) is a run of its own */
     const float k = (float)(1.0 - fi_t);
     int blended = 0, jumped = 0;
-    memcpy(saved_cf, pica_vs_cf, sizeof saved_cf);
     for (int r0 = 0; r0 < 96;) {
+        if (same16(&a[r0], &b[r0])) { r0++; continue; }   /* (most) */
         float d0 = 0.f;
-        for (int c = 0; c < 4; c++) d0 = fmaxf(d0, fabsf((&a[r0].x)[c] - (&b[r0].x)[c]));
+        for (int c = 0; c < 4; c++) d0 = maxf(d0, fabsf((&a[r0].x)[c] - (&b[r0].x)[c]));
         if (d0 == 0.f) { r0++; continue; }
         int r1 = r0, jumps = 0, broken = 0;   /* the run [r0, r1): changed vectors side by side */
         for (; r1 < 96; r1++) {
             const float *x = &a[r1].x, *y = &b[r1].x;
             float d = 0.f, m = 0.f, e = 0.f, pd = 0.f;   /* e: how far its change is from the change the frame before (pd) */
-            for (int c = 0; c < 4; c++) { d = fmaxf(d, fabsf(x[c] - y[c])); m = fmaxf(m, fmaxf(fabsf(x[c]), fabsf(y[c]))); }
+            for (int c = 0; c < 4; c++) { d = maxf(d, fabsf(x[c] - y[c])); m = maxf(maxf(m, fabsf(x[c])), fabsf(y[c])); }
             if (d == 0.f) break;
             if (!isfinite(d)) broken = 1;
-            if (dp) for (int c = 0; c < 4; c++) { e = fmaxf(e, fabsf((y[c] - x[c]) - (&dp[r1].x)[c])); pd = fmaxf(pd, fabsf((&dp[r1].x)[c])); }
+            if (dp) for (int c = 0; c < 4; c++) { e = maxf(e, fabsf((y[c] - x[c]) - (&dp[r1].x)[c])); pd = maxf(pd, fabsf((&dp[r1].x)[c])); }
             /* (steady: within 40% of its size of the change before, or within half the larger change: a frame the game took
                longer over moves the camera further, 14 then 28) */
-            const int steady = dp && (e <= 0.4f * (m + 1.f) || e <= 0.5f * fmaxf(d, pd));
+            const int steady = dp && (e <= 0.4f * (m + 1.f) || e <= 0.5f * maxf(d, pd));
             const int camera = (n->draws[i].cam_row && r1 >= ROW_CAM && r1 < ROW_CAM + 3) || (n->back_ok && n->draws[i].cam_second && r1 >= ROW_SECOND && r1 < ROW_SECOND + 3);
             if (!isfinite(d) || (d > 0.4f * (m + 1.f) && !steady && !camera)) {
                 jumps++;
@@ -1095,6 +1105,7 @@ void fi_draw_pre(int indexed) {
             }
             if (steps && in_world) { st_stood++; if (stood_seen != g_fi_pictures) { stood_seen = g_fi_pictures; st_stood_pics++; } }   /* (only with PWR_FI_CAMERA_STEPS=1) */
             if (steps) { jumped++; continue; }
+            row_save(r);
             for (int c = 0; c < 4; c++) o[c] = y[c] + (x[c] - y[c]) * k;
             blended++;
         }
@@ -1105,7 +1116,6 @@ void fi_draw_pre(int indexed) {
     if (blended) st_blended++;
     rp_draws++; rp_blended += blended != 0; rp_jumped += jumped != 0;
     fi_why(n, p, i, blended && jumped ? "part blended, part as in N" : jumped ? "a jump, as in N" : blended ? "blended" : "the same");
-    overridden = 1;
 }
 /* PWR_FI_PATH=<index count, hex> (a test): where the first draw with that many is, in each picture, and when that picture was
    asked for: something that stands still tells how evenly the camera moves. PWR_FI_PATH=1: the big ones' counts instead */
@@ -1124,7 +1134,7 @@ static void fi_path(void) {
 void fi_draw_post(void) {
     fi_path();
     if (g_fi_replaying && replay_draw) fi_away(replay_draw - 1);
-    if (overridden) { memcpy(pica_vs_cf, saved_cf, sizeof saved_cf); overridden = 0; }
+    for (int w = 0; w < 3; w++) { for (uint32_t m = saved_rows[w]; m; m &= m - 1) { const int r = w * 32 + __builtin_ctz(m); pica_vs_cf[r] = saved_cf[r]; } saved_rows[w] = 0; }
     if (vredirected) {
         extern uint32_t pica_regs[];
         pica_regs[0x200] = vsaved[0]; pica_regs[0x227] = vsaved[1];

@@ -218,9 +218,78 @@ static inline int vs_neon(VS *s, uint32_t ins, uint32_t op) {
     vs_put(s, (ins >> 21) & 0x1f, d & 0xf, r);
     return 1;
 }
+#elif defined(__SSE2__)
+/* The same on a PC (2026-12-30: with frame interpolation the HUD's, the replays' and the probes' vertices, 65,000 a second
+   in front of Hyrule Castle, were a fifth of the GX thread's time). SSE2 alone, which every x86-64 processor has. The
+   results are vs_run's to the bit (PWR_VS_CHECK=1). */
+#include <emmintrin.h>
+static const uint32_t vs_dmask[16][4] __attribute__((aligned(16))) = {
+#define M(i) { (i) & 8 ? ~0u : 0, (i) & 4 ? ~0u : 0, (i) & 2 ? ~0u : 0, (i) & 1 ? ~0u : 0 }
+    M(0), M(1), M(2), M(3), M(4), M(5), M(6), M(7), M(8), M(9), M(10), M(11), M(12), M(13), M(14), M(15)
+#undef M
+};
+static inline __m128 vs_src(const VS *s, uint32_t idx, uint32_t sel, uint32_t neg, uint32_t rel) {
+    static const V4 ones = { 1, 1, 1, 1 };
+    const V4 *p;
+    if (idx < 0x10) p = &s->in[idx];
+    else if (idx < 0x20) p = &s->r[idx - 0x10];
+    else {
+        const int ci = (int)idx - 0x20 + (rel == 1 ? s->a0x : rel == 2 ? s->a0y : rel == 3 ? s->aL : 0);
+        p = ci >= 0 && ci < 96 ? &cf[ci] : &ones;
+    }
+    const float *f = &p->x;
+    const __m128 v = sel == 0x1b ? _mm_loadu_ps(f) : _mm_setr_ps(f[sel >> 6 & 3], f[sel >> 4 & 3], f[sel >> 2 & 3], f[sel & 3]);
+    return _mm_xor_ps(v, _mm_castsi128_ps(_mm_set1_epi32((int)(neg << 31))));
+}
+static inline __m128 vs_mul(__m128 a, __m128 b) {   /* pmul */
+    const __m128 z = _mm_setzero_ps();
+    return _mm_andnot_ps(_mm_or_ps(_mm_cmpeq_ps(a, z), _mm_cmpeq_ps(b, z)), _mm_mul_ps(a, b));
+}
+static inline void vs_put(VS *s, uint32_t d, uint32_t mask, __m128 v) {
+    V4 *t = d < 0x10 ? &s->out[d] : &s->r[(d - 0x10) & 15];
+    if (mask == 15) { _mm_storeu_ps(&t->x, v); return; }
+    const __m128 m = _mm_load_ps((const float *)vs_dmask[mask]);
+    _mm_storeu_ps(&t->x, _mm_or_ps(_mm_and_ps(m, v), _mm_andnot_ps(m, _mm_loadu_ps(&t->x))));
+}
+/* 1: the instruction was run here */
+static inline int vs_sse(VS *s, uint32_t ins, uint32_t op) {
+    if (op >= 0x30) {   /* MAD / MADI */
+        const uint32_t d = swz[ins & 0x1f], rel = (ins >> 22) & 3; const int madi = op < 0x38;
+        const __m128 a = vs_src(s, (ins >> 17) & 0x1f, (d >> 5) & 0xff, (d >> 4) & 1, 0);
+        const __m128 b = vs_src(s, madi ? (ins >> 12) & 0x1f : (ins >> 10) & 0x7f, (d >> 14) & 0xff, (d >> 13) & 1, madi ? 0 : rel);
+        const __m128 c = vs_src(s, madi ? (ins >> 5) & 0x7f : (ins >> 5) & 0x1f, (d >> 23) & 0xff, (d >> 22) & 1, madi ? rel : 0);
+        vs_put(s, (ins >> 24) & 0x1f, d & 0xf, _mm_add_ps(vs_mul(a, b), c));
+        return 1;
+    }
+    if (op >= 0x20 || !(0x0d08f70fu >> op & 1)) return 0;   /* (the others, FLR among them: vs_run) */
+    const uint32_t d = swz[ins & 0x7f], rel = (ins >> 19) & 3; const int inv = op >= 0x18;
+    const __m128 a = vs_src(s, inv ? (ins >> 14) & 0x1f : (ins >> 12) & 0x7f, (d >> 5) & 0xff, (d >> 4) & 1, inv ? 0 : rel);
+    if (op == 0x13) { vs_put(s, (ins >> 21) & 0x1f, d & 0xf, a); return 1; }   /* MOV */
+    const __m128 b = vs_src(s, inv ? (ins >> 7) & 0x7f : (ins >> 7) & 0x1f, (d >> 14) & 0xff, (d >> 13) & 1, inv ? rel : 0);
+    __m128 r;
+    switch (op) {
+    case 0x00: r = _mm_add_ps(a, b); break;
+    case 0x01: case 0x02: case 0x03: case 0x18: {   /* DP3, DP4, DPH, DPHI */
+        const __m128 m = vs_mul(a, b);
+        __m128 t = _mm_add_ss(m, _mm_shuffle_ps(m, m, 0x55)); t = _mm_add_ss(t, _mm_movehl_ps(m, m));
+        if (op == 0x02) t = _mm_add_ss(t, _mm_shuffle_ps(m, m, 0xff)); else if (op != 0x01) t = _mm_add_ss(t, _mm_shuffle_ps(b, b, 0xff));
+        r = _mm_shuffle_ps(t, t, 0); break; }
+    case 0x08: r = vs_mul(a, b); break;
+    case 0x09: case 0x1a: r = _mm_and_ps(_mm_cmpge_ps(a, b), _mm_set1_ps(1.0f)); break;
+    case 0x0a: case 0x1b: r = _mm_and_ps(_mm_cmplt_ps(a, b), _mm_set1_ps(1.0f)); break;
+    case 0x0c: r = _mm_max_ps(a, b); break;   /* (a > b ? a : b, as the instruction is defined) */
+    case 0x0d: r = _mm_min_ps(a, b); break;
+    case 0x0e: r = _mm_set1_ps(1.0f / _mm_cvtss_f32(a)); break;
+    case 0x0f: r = _mm_set1_ps(1.0f / sqrtf(_mm_cvtss_f32(a))); break;
+    default: return 0;
+    }
+    vs_put(s, (ins >> 21) & 0x1f, d & 0xf, r);
+    return 1;
+}
 #endif
 
 /* run [pc, end) ; returns 1 when END reached */
+static int vs_plain;   /* PWR_VS_CHECK=1 on a PC: the instructions one component at a time, to compare with */
 static int vs_run(VS *s, uint32_t pc, uint32_t end, int depth) {
     if (depth > 8) return 1;
     while (pc < end && pc < 4096) {
@@ -229,6 +298,8 @@ static int vs_run(VS *s, uint32_t pc, uint32_t end, int depth) {
             /* arithmetic */
 #ifdef __aarch64__
             if (vs_neon(s, ins, op)) { pc++; continue; }
+#elif defined(__SSE2__)
+            if (!vs_plain && vs_sse(s, ins, op)) { pc++; continue; }
 #endif
             if (op >= 0x30) {   /* MAD / MADI */
                 uint32_t d = swz[ins & 0x1f], dest = (ins >> 24) & 0x1f, rel = (ins >> 22) & 3;
@@ -757,6 +828,7 @@ static void vb_check(const uint32_t *index, const uint32_t *slot, uint32_t n, co
 }
 #endif
 
+static inline float col1(float x) { x = fabsf(x); return x < 1.f ? x : 1.f; }   /* fminf(fabsf(x), 1) */
 static Vtx shade_vertex(uint32_t index) {
     VS s; memset(&s, 0, sizeof s);
 #ifdef __aarch64__
@@ -784,7 +856,7 @@ static Vtx shade_vertex(uint32_t index) {
         for (int l = 0; l < 3; l++) fprintf(stderr, "    loader%d off=%08x comps=%08x hi=%08x\n", l, R(0x203 + 3 * l), R(0x204 + 3 * l), R(0x205 + 3 * l));
         fprintf(stderr, "    uniform mode reg 0x2C0=%08x\n", R(0x2C0));
     }
-    v.col = (V4){ fminf(fabsf(sem[8]), 1), fminf(fabsf(sem[9]), 1), fminf(fabsf(sem[10]), 1), fminf(fabsf(sem[11]), 1) };
+    v.col = (V4){ col1(sem[8]), col1(sem[9]), col1(sem[10]), col1(sem[11]) };
     v.uv[0][0] = sem[12]; v.uv[0][1] = sem[13]; v.uv[1][0] = sem[14]; v.uv[1][1] = sem[15];
     v.uv[2][0] = sem[22]; v.uv[2][1] = sem[23]; v.tw = sem[16];
     v.quat = (V4){ sem[4], sem[5], sem[6], sem[7] };
@@ -1461,6 +1533,23 @@ static void job_shade(int id, int n) {
             const uint32_t k = hi - i < VB ? hi - i : VB;
             if (vbd.jit) shade_jit(vlist_index + i, vlist_slot + i, k, vcache); else shade_batch(vlist_index + i, vlist_slot + i, k, vcache);
             if (check) vb_check(vlist_index + i, vlist_slot + i, k, vcache);
+        }
+        return;
+    }
+#endif
+#ifdef __SSE2__
+    static int check = -1; if (check < 0) check = getenv("PWR_VS_CHECK") != NULL;
+    if (check && n == 1) {   /* PWR_VS_CHECK=1 (a test): each vertex both ways, to the bit */
+        static unsigned done, wrong;
+        for (uint32_t i = 0; i < nvlist; i++) {
+            vs_plain = 1; const Vtx want = shade_vertex(vlist_index[i]);
+            vs_plain = 0; const Vtx got = shade_vertex(vlist_index[i]);
+            vcache[vlist_slot[i]] = got;
+            if (memcmp(&want, &got, sizeof want) && wrong++ < 8) {
+                const uint32_t *a = (const uint32_t *)&want, *b = (const uint32_t *)&got; int k = 0; while (a[k] == b[k]) k++;
+                fprintf(stderr, "vscheck: program %03x vertex %u: word %d is %08x, not %08x\n", R(0x2BA) & 0xffff, vlist_index[i], k, b[k], a[k]);
+            }
+            if (++done % 100000 == 0) fprintf(stderr, "vscheck: %u vertices both ways, %u differ\n", done, wrong);
         }
         return;
     }
