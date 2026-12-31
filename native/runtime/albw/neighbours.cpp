@@ -1023,8 +1023,7 @@ unsigned since = 0;                    // ... and since when it is
 void SwitchHook(CPU* c) {
     const uint32_t sm = c->r[0];
     if (rd32(kBlock) != kMagic || areas_state.load() != 2 || !rd16(sm + SmPreload)) return;
-    const CPU at = *c;
-    std::lock_guard<std::mutex> g(areas_lock);
+    const CPU at = *c;   // (no areas_lock, here and below: a hook on one of the game's functions, and FrameHook holds it across calls into the game)
     for (int i = 0; i < kSlots; i++) {
         const SlotRec s = ReadSlot(i);
         if (s.area < 0 || s.area >= static_cast<int>(areas.size())) continue;
@@ -1036,29 +1035,27 @@ void SwitchHook(CPU* c) {
 }
 
 // The simple models ("fld_o_1B_low") an area has of those beside it, for the 3DS's scroll: the game shows one unless Link is in
-// that area or has just left it. They lay over the land drawn here, which goes behind whatever is the game's own: the fence
-// south of the castle, flowers and more were not there until Link crossed into that area, and gone again for a picture as he
-// crossed back (the area he had left before is taken away then, and its simple model shown). None where this file's stands.
+// that area or has just left it. They lay over the land drawn here, which goes behind whatever is the game's own: flowers south
+// of the castle were not there with Link in the area below unless he had come from it, and the fence, flowers and a corner of the
+// river were gone for a picture as he crossed back (measured with and without this, 2026-12-30). None where this file's stands.
+// The game's loader asks too, on a thread of its own, with a lock of the game's held that FrameHook may be waiting for: with
+// areas_lock taken here both stood still for good. The list of areas stays as it is once read, so nothing is locked.
 void OtherAreaHook(CPU* c) {
     if (rd32(kBlock) != kMagic || areas_state.load() != 2) return;
-    static std::map<uint32_t, std::string> names;   // (the game's own table: its places stay)
+    static const bool keep = std::getenv("PWR_ALBW_NEIGHBOUR_LOW") != nullptr;   // (a test: the simple models stay, as before)
+    if (keep) return;
     const uint32_t info = c->r[1];
     if (info < 0x00100000u || !k_region_state(info)) return;
-    auto it = names.find(info);
-    if (it == names.end()) {
-        const uint32_t chars = rd32(info + 8);      // (FieldAreaInfo::mName: part of its model's name)
-        std::string name;
-        if (chars >= 0x00100000u && k_region_state(chars))
-            for (uint32_t k = 0; k < 32 && rd8(chars + k); k++) name.push_back(static_cast<char>(rd8(chars + k)));
-        it = names.emplace(info, name).first;
-    }
-    if (it->second.empty()) return;
-    std::lock_guard<std::mutex> g(areas_lock);
+    const uint32_t chars = rd32(info + 8);          // (FieldAreaInfo::mName: part of its model's name)
+    if (chars < 0x00100000u || !k_region_state(chars)) return;
+    char name[33] = {};
+    for (uint32_t k = 0; k < 32 && rd8(chars + k); k++) name[k] = static_cast<char>(rd8(chars + k));
+    if (!name[0]) return;
     for (int i = 0; i < kSlots; i++) {
         const SlotRec s = ReadSlot(i);
         if (s.area < 0 || s.area >= static_cast<int>(areas.size()) || !s.model || s.hidden) continue;
         const Area& a = areas[s.area];
-        if (a.wood >= 0 || a.course != was_course || a.model.find(it->second) == std::string::npos) continue;
+        if (a.wood >= 0 || a.course != was_course || a.model.find(name) == std::string::npos) continue;
         c->r[0] = 0;
         c->r[15] = c->r[14];
         return;
