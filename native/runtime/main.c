@@ -1321,7 +1321,9 @@ int main(int argc, char **argv) {
         if (fi_enabled() && !video_stereo() && !fast_forward && gsp_fi_wanted(fps)) {   /* frame interpolation: the picture for this moment, made by the GX worker
                                                    (gsp.c); not with stereoscopic 3D (it makes the left eye's only) */
             stage_set(STAGE_MAIN, "waiting for frame interpolation's picture");
-            double t = fi_moment();
+            /* (the picture's time: this tick's, unless the loop is more than a tick behind it; unlimited: now) */
+            const double t_now = now_s();
+            double t = fi_moment(t_now - next < 1.0 / (fps > 0 ? fps : 60) ? next : t_now);
             if (fps >= FPS_UNLIMITED) t = fi_moment_new(t);   /* (nothing between the last picture and this moment: none) */
             /* (waiting at most half a tick: a picture late is shown at the next, the game's VBlank never held up; one the
                GX worker has begun by then, up to 85% of the tick: a Steam Deck's take 6-7 ms, gsp.c) */

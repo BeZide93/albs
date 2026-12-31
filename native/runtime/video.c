@@ -2195,6 +2195,12 @@ static int gl_frame(int dw, int dh, const ScreenSource *top, const ScreenSource 
    the paper white, peak, knee and desaturation it used: hdr_dump_<n>.txt, _game.rgba and _ui.rgba in the working folder.
    tools/dev/hdr_sim.py works out the HDR picture from them for any settings (2026-11-15: an HDR10 window's screen
    captures look washed out, so the output itself cannot be judged from one) */
+/* (memory the processor reads quickly, where there is some: read from the other kind, a picture of 1772x677 held the loop up for some
+   37 ms on an integrated GPU, and the pictures between came out as the game's own frames two and three times; 2026-12-30) */
+static uint32_t dump_mem_type(uint32_t bits) {
+    const uint32_t t = mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT | VK_MEMORY_PROPERTY_HOST_CACHED_BIT);
+    return t != UINT32_MAX ? t : mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+}
 static VkBuffer dump_buf; static VkDeviceMemory dump_mem; static uint8_t *dump_ptr; static VkDeviceSize dump_size;
 static float dump_paper, dump_peak = -1, dump_knee, dump_desat;   /* dump_peak >= 0: copies recorded this frame, written after it */
 static int dump_wanted(void) {   /* 1 when a dump time has come (each once) */
@@ -2220,7 +2226,7 @@ static int dump_record(void) {   /* the copies, into this frame's command buffer
         if (vkCreateBuffer(dev, &bi, NULL, &dump_buf) != VK_SUCCESS) return 0;
         VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, dump_buf, &mr);
         VkMemoryAllocateInfo ai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
-            .memoryTypeIndex = mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) };
+            .memoryTypeIndex = dump_mem_type(mr.memoryTypeBits) };
         if (vkAllocateMemory(dev, &ai, NULL, &dump_mem) != VK_SUCCESS) { vkDestroyBuffer(dev, dump_buf, NULL); dump_buf = VK_NULL_HANDLE; return 0; }
         vkBindBufferMemory(dev, dump_buf, dump_mem, 0);
         if (vkMapMemory(dev, dump_mem, 0, 2 * one, 0, (void **)&dump_ptr) != VK_SUCCESS) return 0;
@@ -2243,7 +2249,7 @@ static int dump_record_sdr(void) {
         if (vkCreateBuffer(dev, &bi, NULL, &dump_buf) != VK_SUCCESS) return 0;
         VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, dump_buf, &mr);
         VkMemoryAllocateInfo ai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
-            .memoryTypeIndex = mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) };
+            .memoryTypeIndex = dump_mem_type(mr.memoryTypeBits) };
         if (vkAllocateMemory(dev, &ai, NULL, &dump_mem) != VK_SUCCESS) { vkDestroyBuffer(dev, dump_buf, NULL); dump_buf = VK_NULL_HANDLE; return 0; }
         vkBindBufferMemory(dev, dump_buf, dump_mem, 0);
         if (vkMapMemory(dev, dump_mem, 0, 2 * one, 0, (void **)&dump_ptr) != VK_SUCCESS) return 0;
