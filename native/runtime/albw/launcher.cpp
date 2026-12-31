@@ -1267,7 +1267,11 @@ bool RunTool(const std::vector<std::string>& argv, const std::function<void(cons
     Child c;
     const bool captured = !watch.empty() ? false : true;
     if (!Spawn(argv, KitFolder(), captured, captured ? fs::path{} : S.user / "albw" / "recomp-build.log", true, c)) {
+#ifdef _WIN32
+        Log("could not start (Windows error " + std::to_string(GetLastError()) + ")\n");
+#else
         Log("could not start\n");
+#endif
         return false;
     }
     {
@@ -1340,6 +1344,14 @@ std::string Fail(const std::string& why) {
     return why;
 }
 
+#ifdef _WIN32
+// The longest path the program's folder may have for the build. Unless long paths are turned on in Windows, a program
+// that does not ask for more opens nothing past 259 characters, and the build tools and the game's code go into folders of
+// their own under user/albw: with 190 the whole build works; from 200 on, Python no longer loads capstone.dll
+// (user/albw/recomp-kit/site/capstone/lib).
+constexpr std::size_t DeepestFolder = 190;
+#endif
+
 // downloads the kit if needed, then runs build_module.py; "" when it succeeded, else what failed. `android`: the
 // Android app's native code (--target android-arm64, into user/albw/recomp-android/), the PC's own left as it is.
 std::string Build(const std::string& game, bool android) {
@@ -1350,6 +1362,11 @@ std::string Build(const std::string& game, bool android) {
     Log("\n=== A Link Between Screens " ALBW_NATIVE_VERSION ": the native code from " + game + "\n");
     std::string python;
     if (!KitReady(python)) {
+#ifdef _WIN32
+        if (const std::size_t length = fs::absolute(S.root, e).native().size(); length > DeepestFolder)
+            return Fail("The program's folder is too deep: its path has " + std::to_string(length) + " characters, and the build "
+                        "works with " + std::to_string(DeepestFolder) + " at most. Move it to a shorter one, e.g. C:\\Games\\albs.");
+#endif
         const fs::path downloads = KitFolder() / "downloads";
         fs::create_directories(downloads, e);
         python = SystemPython();
@@ -1412,9 +1429,13 @@ std::string Build(const std::string& game, bool android) {
             }
         }
         Status("Unpacking the build tools");
+        std::string error;
         if (!RunTool({python, "-I", "-B", Utf8(scripts), "--setup-kit", Utf8(KitFolder()), "--zig-archive",
-                      Utf8(downloads / ZigArchive), "--wheel", Utf8(downloads / "capstone.whl")}))
-            return Fail("The build tools could not be unpacked.");
+                      Utf8(downloads / ZigArchive), "--wheel", Utf8(downloads / "capstone.whl")},
+                     [&](const std::string& line) { if (line.rfind("@error ", 0) == 0) error = line.substr(7); })) {
+            if (Canceled()) return "Canceled.";
+            return Fail("The build tools could not be unpacked: " + (error.empty() ? "see user/albw/recomp-build.log." : error));
+        }
         WriteText(KitFolder() / "kit.json", "{\n \"kit\": " + std::to_string(KitVersion) + ",\n \"python\": \"" + JsonEscape(python) + "\"\n}\n");
         fs::remove_all(downloads, e);
     }
@@ -1496,6 +1517,7 @@ void StartBuild(bool android) {
     S.worker = std::thread([game, android] {
         const auto started = std::chrono::steady_clock::now();
         const std::string error = Build(game, android);
+        if (!error.empty()) Say("launcher: the build did not finish: %s\n", error.c_str());
         const auto seconds = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - started).count();
         const std::string took = std::to_string(seconds / 60) + " min " + std::to_string(seconds % 60) + " s";
         {
