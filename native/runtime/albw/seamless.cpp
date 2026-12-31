@@ -23,6 +23,8 @@
 // all of it in an online room.
 // What it has to know across frames is in the game's memory (4 bytes of StageMgr's that the game has no use for), so that a
 // save state from the middle of it goes on.
+// For tests: PWR_ALBW_SEAMLESS_LOG=1 to 3, PWR_ALBW_SEAMLESS_TIMES=1 (what a change's frames spend their time on),
+// PWR_ALBW_SEAMLESS_SPREAD=<n> (the new area's actors made in a frame), PWR_ALBW_SEAMLESS_SAVE=<n> (a state saved n frames after a change).
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -31,7 +33,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 extern "C" {
@@ -45,6 +49,7 @@ extern "C" {
 #include "coop_net.h"
 
 bool albw_area_square(int course, int scene, float out[4]);          // neighbours.cpp: an area's middle (x, z) and half its size
+bool albw_areas_reading(void);                             // ... the map is being read just now
 extern "C" unsigned albw_world_camera(float out[6]);                 // screen.cpp: the last picture's camera (its place, the way back from what it looks at)
 bool albw_area_at(int course, int not_scene, float x, float z);      // ... whether another area of the map is at a place
 
@@ -189,6 +194,9 @@ void Touch(CPU* c) {
     const int to = Edge(*c, c->r[0], s);
     float a[4], b[4];
     const int course = static_cast<int8_t>(rd8(s + kCourse)), from = static_cast<int32_t>(rd32(s + kScene));
+    // (a state loaded in a new start, Link standing just over an edge: the game's box took him back before the map was there,
+    // 2026-12-31. Once he walks it counts as the game has it: he must not get past it)
+    if (to >= 0 && albw_areas_reading() && std::fabs(went[0]) < .01f && std::fabs(went[1]) < .01f) { c->r[15] = c->r[14]; return; }
     if (to < 0 || !albw_area_square(course, from, a) || !albw_area_square(course, to, b)) return;
     const uint32_t at = rd32(p + kPlace);
     const float x = F(at), z = F(at + 8);
@@ -223,6 +231,7 @@ void Leave(uint32_t s, const char* why) {
 // the actors still to be made in the area Link came into (ActorsCalc below)
 constexpr uint32_t kWaitMark = 0x54494157u;   // "WAIT"
 int spread = 6;
+int count_in = 0;   // (frames till TellActors)
 struct Waiting { uint32_t head = 0, list = 0, most = 0, count = 0, plants = 0; };   // (count: left; of those the first are plants)
 Waiting Waits(uint32_t m) {
     Waiting w;
@@ -348,7 +357,32 @@ void ActorsCalc(CPU* c) {
         if (w.plants) w.plants--;
     }
     SetWaits(w);
-    if (dbg && !w.count) std::fprintf(stderr, "albw: seamless: all made, %d frames after the change\n", since_change);
+    if (dbg && !w.count) { std::fprintf(stderr, "albw: seamless: all made, %d frames after the change\n", since_change); count_in = 40; }
+}
+/// PWR_ALBW_SEAMLESS_LOG: what there is of the new area 40 frames after the last was made, to compare one run with another
+void TellActors(uint32_t s) {
+    const uint32_t mgr = rd32(kActorMgr);
+    if (!Mapped(mgr)) return;
+    const uint32_t head = mgr + kActors, offset = rd32(mgr + kActorsOffset);
+    std::map<std::string, int> there;
+    int all = 0;
+    for (uint32_t n = rd32(head + 4); n != head && Mapped(n) && all < 2000; n = rd32(n + 4))
+        if (const uint32_t a = n - offset; rd8(a + kParity) == (rd16(s + kHeapIndex) & 0xFF) && !rd8(a + kDead)) there[Name(a)]++, all++;
+    std::string line;
+    for (const auto& [name, count] : there) line += " " + name + (count > 1 ? "*" + std::to_string(count) : "");
+    std::fprintf(stderr, "albw: seamless: area %d has %d actors:%s\n", static_cast<int32_t>(rd32(s + kScene)), all, line.c_str());
+}
+// PWR_ALBW_SEAMLESS_SAVE=<n> (a test, 2026-12-31): the quick state saved in the n-th frame after a change, once a run: a time could not
+// be set so well as to fall among the few frames the actors are made in. The game's thread waits here till main.c begins to
+// freeze it, and stops at its next look, in this frame
+int save_at = -1;
+std::atomic<int> save_asked{0};   // 1: asked for, 2: being taken
+void TestSave(CPU*) {
+    if (inside || since_change != save_at || save_asked) return;
+    std::fprintf(stderr, "albw: seamless: a state saved %d frames after the change, %u actors still to make\n", since_change, Waits(rd32(kActorMgr)).count);
+    save_asked = 1;
+    for (int i = 0; i < 2000 && save_asked == 1; i++) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
 }
 // another place: those left are not made any more
 void CancelAsked(CPU* c) {
@@ -368,6 +402,7 @@ void StageEvents(CPU* c) {
     in_room = CoopNet::Active() && CoopNet::GetStatus().phase == CoopNet::InRoom;
     if (since_change < 1 << 20) since_change++;
     const uint32_t s = c->r[0];
+    if (count_in && !--count_in) TellActors(s);
     int n = Mark(s);
     if (dbg > 2) if (const uint32_t p = Player(); p) {
         float cam[6];
@@ -486,6 +521,9 @@ void LimitSmooth(CPU* c) {
 }
 }  // namespace
 
+// main.c: whether the test's state is to be saved now (once)
+extern "C" int albw_seamless_save_asked(void) { int one = 1; return save_asked.compare_exchange_strong(one, 2); }
+
 // neighbours.cpp: the area left, while its land, plants and people are still there
 extern "C" bool albw_seamless_before(int* course, int* scene) {
     const uint32_t s = kStageMgr ? Stage() : 0;
@@ -520,6 +558,7 @@ extern "C" void albw_seamless_install(void) {
     if (rt_has_code(kActorsCalc) && rt_has_code(kCancelAsked)) {
         if (const char* n = std::getenv("PWR_ALBW_SEAMLESS_SPREAD")) spread = std::atoi(n);
         rt_add_call_hook(kActorsCalc, ActorsCalc);
+        if (const char* n = std::getenv("PWR_ALBW_SEAMLESS_SAVE")) { save_at = std::atoi(n); rt_add_call_hook(kActorsCalc, TestSave); }
         rt_add_call_hook(kCancelAsked, CancelAsked);
     } else spread = 0;
     rt_add_call_hook(kLimitBox, LimitBox);
