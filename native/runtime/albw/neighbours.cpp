@@ -24,9 +24,18 @@
 // ends. There the forest goes on: more land of the same kind ("woods" below), each made from the bytes of the area with
 // the same trees, its ground made one plate and its trees the one tree out of the middle of that forest, again and again
 // on the pattern its trees stand in. Not while Link is in the Lost Woods, whose own land it covers.
+// All the areas around (2026-12-30, the "Areas around Link" option): every area whose square touches the current one's, and
+// that area's own land, stay loaded, in the view or not (on the 3DS's map a small area has up to 8 round it, a large one 12),
+// so that nothing has to be read when one comes into view or Link crosses into it. What the view does not reach is hidden
+// from the game's renderer (ActorModel::setVisible), which then spends nothing on it. Each area's heap has the size its land
+// needs, so that all of them fit in the block; with the option off, those the view reaches, as before.
+// Over an area's edge its land here stays drawn with the game's own for kOverlap frames (a hair behind it: further back the
+// game's ground covered what it lacked): a model of the game's lacks parts
+// in its first pictures (what it draws of a mesh comes from the culling of the frames before), and the fence south of the
+// castle, the flowers and a corner of the river were gone for two of them, as long as the frame that makes the area takes.
 // The game's own models win where both draw (pica_vk.c: a draw whose vertices are in the block is pushed back in depth),
 // so the neighbours only fill what would be the sky.
-// PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change.
+// PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change (2: and what is shown and hidden).
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -81,28 +90,31 @@ constexpr GameAddr kWorldMatrix{0x004CEAF0u};      // a model's world matrix fro
 constexpr GameAddr kLightMgr{0x0070BB18u};         // *: LightMgr
 constexpr GameAddr kLandLights{0x00522DDCu};       // LightMgr::getSlot3Index(): the lights of the land where Link is
 constexpr GameAddr kSetLights{0x004CE804u};        // ActorModel::setLightSet(model, which, 0, 0); +0x15C: the ones it has
-const GameAddr kCalls[] = {kMainLoop, kExpHeapCreate, kSetCurrentHeap, kNew, kNewBchResource, kBchSetUp, kModelResource, kModelCreate, kWorldMatrix};
+constexpr GameAddr kSetVisible{0x004CF478u};       // ActorModel::setVisible(model, on)
+constexpr GameAddr kSwitch{0x004EF7ECu};           // StageMgr::switchToPreloaded: over an edge, the area beside becomes the current one
+constexpr GameAddr kFreeSize{0x00580270u};         // ExpHeap::getFreeSize(heap)
+constexpr GameAddr kCullingMgr{0x0070B928u};       // *: CullingMgr: the models whose parts are culled one by one, 48 at most
+const GameAddr kCalls[] = {kMainLoop, kExpHeapCreate, kSetCurrentHeap, kNew, kNewBchResource, kBchSetUp, kModelResource, kModelCreate, kWorldMatrix, kSetVisible};
 enum : uint32_t {
-    SmCourse = 0x18, SmScene = 0x1C, SmPending = 0x48,
+    SmCourse = 0x18, SmScene = 0x1C, SmPending = 0x48, SmPreload = 0x68,
     MLocal = 0x80, MFlags = 0x164, MFlagMapField = 0x90000, MFlagDirty = 0x40000000,
     RData = 0x14, RSize = 0x18, RBufSize = 0x1C, RFlags = 0x20,
 };
 
 // ---- the block: a header (magic, the slots), strings and arguments, then the slots' heaps ----
 constexpr uint32_t kBlock = 0x18800000u, kBlockSize = 0x03800000u;   // (VA; the linear range ends at 0x1C000000)
-constexpr uint32_t kMagic = 0x5254424Eu;                               // "NBTR"
-constexpr int kSlots = 8;
-constexpr uint32_t kSlotSize = 0x00680000u;                            // 6.5 MB a heap (FieldLight16, the largest: ~4.8 needed)
-constexpr uint32_t kScratch = kBlock + 0x1000u, kHeaps = kBlock + 0x10000u;
-struct SlotRec { int32_t area; uint32_t heap, res, model, freed_frame; };   // (in the block, little-endian as the game's)
-uint32_t SlotAddr(int i) { return kBlock + 16u + static_cast<uint32_t>(i) * sizeof(SlotRec); }
-SlotRec ReadSlot(int i) { SlotRec s; std::memcpy(&s, g_mem + SlotAddr(i), sizeof s); return s; }
+constexpr uint32_t kMagic = 0x3254424Eu;                               // "NBT2": this layout
+constexpr uint32_t kMagicOld = 0x5254424Eu, kMagicWait = 0x5754424Eu;   // "NBTR": the one before (MoveOver), "NBTW": its memory not used yet
+constexpr int kSlots = 24, kInView = 8;                                // (kInView: at most, without the areas around)
+constexpr uint32_t kScratch = kBlock + 0x1000u, kHeaps = kBlock + 0x10000u, kHeapsEnd = kBlock + kBlockSize;
+constexpr unsigned kOverlap = 12;                                      // (frames of the game: .2 s)
+// (in the block, little-endian as the game's.) place, size: its heap's part of the block. trees: where its trees have their
+// points (from, to): their draws are not held back behind the game's (albw_neighbour_draw). hidden: not drawn by the game. close: the current area's,
+// drawn where the game's own land is, but for a hair
+struct SlotRec { int32_t area = -1; uint32_t place = 0, size = 0, heap = 0, res = 0, model = 0, freed_frame = 0, trees = 0, trees_end = 0, hidden = 0, close = 0, spare = 0; };
+uint32_t SlotAddr(int i) { return kBlock + 0x40u + static_cast<uint32_t>(i) * sizeof(SlotRec); }
+SlotRec ReadSlot(int i) { SlotRec s; std::memcpy(static_cast<void*>(&s), g_mem + SlotAddr(i), sizeof s); return s; }
 void WriteSlot(int i, const SlotRec& s) { std::memcpy(g_mem + SlotAddr(i), &s, sizeof s); }
-// where each slot's trees have their points (from, to): their draws are not held back behind the game's (albw_neighbour_draw).
-// In the block too, so a save state brings them with the slots (one from before this has none: 0)
-uint32_t TreesAddr(int i) { return kBlock + 0x800u + static_cast<uint32_t>(i) * 8u; }
-void SetTrees(int i, uint32_t from, uint32_t to) { wr32(TreesAddr(i), from); wr32(TreesAddr(i) + 4, to); }
-uint32_t HeapBlock(int i) { return kHeaps + static_cast<uint32_t>(i) * kSlotSize; }
 
 // ---- the areas ----
 struct Area { int course, scene; float x, z, hx, hz; std::string model, archive; int wood = -1; };   // (wood: kWoods' place, scene -1)
@@ -129,6 +141,7 @@ constexpr Wood kWoods[] = {
 constexpr const char* kWoodFrom[2] = {"FieldLight8", "FieldDark8"};          // the area they are made from
 constexpr float kWoodTreeX = -2.46f, kWoodTreeZ = -9.5f, kWoodGround = 3.f;  // its tree with others all round, its ground
 
+int LogLevel() { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_LOG"); return e ? std::max(std::atoi(e), 1) : 0; }
 uint32_t U32(const uint8_t* p) { uint32_t v; std::memcpy(&v, p, 4); return v; }
 uint32_t BE32(const uint8_t* p) { return uint32_t(p[0]) << 24 | uint32_t(p[1]) << 16 | uint32_t(p[2]) << 8 | p[3]; }
 
@@ -373,10 +386,6 @@ bool BlockFree() {   // no memory of the game's in the block (checked once: the 
 bool Ready() {
     if (!BlockFree()) return false;
     if (k_region_state(kBlock) == 0) k_add_region(kBlock, kBlockSize, 3, 7);   // (again after a state loaded without it)
-    if (rd32(kBlock) != kMagic) {   // the block new (or not this file's): its slots free
-        wr32(kBlock, kMagic);
-        for (int i = 0; i < kSlots; i++) { WriteSlot(i, SlotRec{-1, 0, 0, 0, 0}); SetTrees(i, 0, 0); }
-    }
     return true;
 }
 
@@ -395,17 +404,43 @@ bool InScene(uint32_t model) {
     }
     return false;
 }
+// The block made ready for this layout: true once it is. A state from before it has the areas of its scene in eight heaps of
+// 6.5 MB each: they are taken down as that layout has them, and their memory is used again a few frames later (the last
+// picture's commands may still read it)
+bool MoveOver(const CPU& at) {
+    const uint32_t magic = rd32(kBlock);
+    if (magic == kMagic) return true;
+    if (magic == kMagicOld) {
+        int gone = 0;
+        for (uint32_t i = 0; i < 8; i++) {
+            const uint32_t s = kBlock + 16u + i * 20u, heap = rd32(s + 4), res = rd32(s + 8), model = rd32(s + 12), place = kHeaps + i * 0x680000u;
+            if (static_cast<int32_t>(rd32(s)) < 0 || heap < place || heap >= place + 0x680000u || !model || !InScene(model)) continue;
+            const uint32_t mgr = rd32(kHeapMgr), prev = Call(at, kSetCurrentHeap, mgr, heap);
+            VCall(at, model, 0);
+            if (res) VCall(at, res, 0x0C);
+            Call(at, kSetCurrentHeap, mgr, prev);
+            gone++;
+        }
+        std::fprintf(stderr, "albw: neighbours: a state from before this version: its %d areas around taken down, to be made again\n", gone);
+        wr32(kBlock, kMagicWait);
+        wr32(kBlock + 4, 4);
+        return false;
+    }
+    if (magic == kMagicWait && rd32(kBlock + 4) && rd32(kBlock + 4) <= 4) { wr32(kBlock + 4, rd32(kBlock + 4) - 1); return false; }
+    wr32(kBlock, kMagic);
+    for (int i = 0; i < kSlots; i++) WriteSlot(i, SlotRec{});
+    return true;
+}
 // after a state loaded: the slots whose models its scene does not hold (a state from before they were made, or from
 // another build) are forgotten, never destroyed (their memory is not the game's any more)
 void CheckAfterLoad() {
     for (int i = 0; i < kSlots; i++) {
         const SlotRec s = ReadSlot(i);
         if (s.area < 0) continue;
-        const bool ok = s.heap >= HeapBlock(i) && s.heap < HeapBlock(i) + kSlotSize && s.model && InScene(s.model);
+        const bool ok = s.place >= kHeaps && s.place + s.size <= kHeapsEnd && s.heap >= s.place && s.heap < s.place + s.size && s.model && InScene(s.model);
         if (!ok) {
             if (dbg > 0) std::fprintf(stderr, "albw: neighbours: slot %d forgotten after a state loaded (its model not in the scene)\n", i);
-            WriteSlot(i, SlotRec{-1, 0, 0, 0, 0});
-            SetTrees(i, 0, 0);
+            WriteSlot(i, SlotRec{});
         }
     }
 }
@@ -421,8 +456,33 @@ void SlotFree(const CPU& at, int i, const char* why) {
     if (dbg > 0 && areas_state.load() == 2) {   // (no areas_lock: FrameHook holds it here, and the list stays as it is once read)
         std::fprintf(stderr, "albw: neighbours: %s unloaded (%s)\n", s.area < static_cast<int>(areas.size()) ? areas[s.area].archive.c_str() : "?", why);
     }
-    WriteSlot(i, SlotRec{-1, 0, 0, 0, frame_no});
-    SetTrees(i, 0, 0);
+    SlotRec gone;   // (its part of the block: free again in a few frames)
+    gone.place = s.place; gone.size = s.size; gone.freed_frame = frame_no;
+    WriteSlot(i, gone);
+}
+// the first part of the block that many bytes fit in; 0: none
+uint32_t FindPlace(uint32_t size) {
+    std::vector<std::pair<uint32_t, uint32_t>> used;
+    for (int i = 0; i < kSlots; i++)
+        if (const SlotRec s = ReadSlot(i); s.size && (s.area >= 0 || frame_no - s.freed_frame <= 3)) used.push_back({s.place, s.place + s.size});
+    std::sort(used.begin(), used.end());
+    uint32_t at = kHeaps;
+    for (const auto& [from, to] : used) {
+        if (from >= at + size) break;
+        at = std::max(at, to);
+    }
+    return at + size <= kHeapsEnd ? at : 0;
+}
+// How many more models the game can cull part by part (as it does the land): one past its 48 would share the last one's
+// place in its table, and either would draw what the other shows
+int CullingRoom() {
+    const uint32_t mgr = kCullingMgr ? rd32(kCullingMgr) : 0;
+    if (mgr < 0x00100000u || !k_region_state(mgr)) return 48;
+    const uint32_t parts = mgr + 0x10, n = std::min(rd32(parts + 0x80), 48u), entries = rd32(parts + 0x88);
+    if (entries < 0x00100000u || !k_region_state(entries)) return 48;
+    int used = 0;
+    for (uint32_t i = 0; i < n; i++) used += rd8(entries + i * 0x70 + 0x6C) != 0;
+    return 48 - used;
 }
 
 // ---- a terrain model cut to its area's square (albw-native's clip_to_square): a model reaches a few units past its
@@ -806,18 +866,22 @@ Prepared ReadTerrain(const Area& a) {
     return r;
 }
 
+// what an area's land of n bytes takes: the file, what the game makes of it beside it (its commands, materials and culling)
+uint32_t HeapSize(uint32_t n) { return (n + n / 4 + 0x80000u + 0xFFFFu) & ~0xFFFFu; }
+
 bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
     if (p.bch.empty()) return false;
     const std::vector<uint8_t>& bch = p.bch;
     const uint32_t n = static_cast<uint32_t>(bch.size());
     const int dropped = p.dropped;
     const double t1 = Ms();
-    const uint32_t size = kSlotSize;
-    if (n * 2 + 0x100000u > size) { std::fprintf(stderr, "albw: neighbours: %s's terrain (%u bytes) does not fit a slot\n", a.archive.c_str(), n); return false; }
+    const uint32_t size = HeapSize(n), place = FindPlace(size);
+    if (!place) { std::fprintf(stderr, "albw: neighbours: no room for %s's land (%u bytes)\n", a.archive.c_str(), n); return false; }
     uint32_t scratch = kScratch;
-    const uint32_t heap = Call(at, kExpHeapCreate, HeapBlock(i), size, PutString(scratch, "NeighbourTerrain"), 0);
+    const uint32_t heap = Call(at, kExpHeapCreate, place, size, PutString(scratch, "NeighbourTerrain"), 0);
     if (!heap) return false;
-    SlotRec s{ai, heap, 0, 0, 0};
+    SlotRec s;
+    s.area = ai; s.place = place; s.size = size; s.heap = heap;
     WriteSlot(i, s);
     const uint32_t mgr = rd32(kHeapMgr);
     const uint32_t prev = Call(at, kSetCurrentHeap, mgr, heap);
@@ -826,7 +890,7 @@ bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
     uint32_t model = 0;
     if (res) {
         std::memcpy(g_mem + data, bch.data(), n);
-        SetTrees(i, data + p.trees, data + p.trees_end);
+        s.trees = data + p.trees; s.trees_end = data + p.trees_end;
         s.res = res;
         WriteSlot(i, s);
         wr32(res + RData, data);
@@ -867,8 +931,8 @@ bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
         return false;
     }
     if (dbg > 0 && a.wood >= 0) std::fprintf(stderr, "albw: neighbours: forest %d (%d trees) at %.0f %.0f; %.1f ms reading and making it (a worker), %.1f ms the game's set-up\n", a.wood, dropped, a.x, a.z, p.ms, Ms() - t1);
-    else if (dbg > 0) std::fprintf(stderr, "albw: neighbours: %s loaded (%s, %u bytes) at %.0f %.0f, %d triangles past its %.0fx%.0f square cut; %.1f ms reading and cutting (a worker), %.1f ms the game's set-up\n", a.archive.c_str(), a.model.c_str(), n, a.x, a.z,
-                              dropped, 2 * a.hx, 2 * a.hz, p.ms, Ms() - t1);
+    else if (dbg > 0) std::fprintf(stderr, "albw: neighbours: %s loaded (%s, %u bytes) at %.0f %.0f, %d triangles past its %.0fx%.0f square cut; %.1f ms reading and cutting (a worker), %.1f ms the game's set-up; its heap %u KB, %u of them left\n", a.archive.c_str(), a.model.c_str(), n, a.x, a.z,
+                              dropped, 2 * a.hx, 2 * a.hz, p.ms, Ms() - t1, size >> 10, kFreeSize && rt_has_code(kFreeSize) ? Call(at, kFreeSize, heap) >> 10 : 0u);
     return true;
 }
 
@@ -918,7 +982,7 @@ void TrimPrepared(const std::vector<std::pair<float, int>>& wanted) {
     for (auto it = prepared.begin(); it != prepared.end();) {
         bool want = false;
         for (const auto& w : wanted) want |= w.second == it->first;
-        it = want || prepared.size() <= 4 ? std::next(it) : prepared.erase(it);
+        it = want || prepared.size() <= 6 ? std::next(it) : prepared.erase(it);
     }
 }
 
@@ -939,16 +1003,49 @@ void LightAsHere(const CPU& at) {
         if (const SlotRec s = ReadSlot(i); s.area >= 0 && s.model && rd32(s.model + 0x15C) != which) Call(at, kSetLights, s.model, which, 0, 0);
 }
 
+// a slot's model drawn by the game, or not (a hidden one is off its list: no culling, no commands), and where in depth
+void Show(const CPU& at, int i, bool on, bool close) {
+    SlotRec s = ReadSlot(i);
+    if (s.area < 0 || !s.model || ((s.hidden == 0) == on && (s.close != 0) == close)) return;
+    if ((s.hidden == 0) != on) Call(at, kSetVisible, s.model, on);
+    if (dbg > 1) std::fprintf(stderr, "albw: neighbours: frame %u: %s %s%s\n", frame_no, s.area < static_cast<int>(areas.size()) ? areas[s.area].archive.c_str() : "?", on ? "shown" : "hidden", close ? ", as close as the game's" : "");
+    s.hidden = on ? 0 : 1;
+    s.close = close ? 1 : 0;
+    WriteSlot(i, s);
+}
+
+int was_course = -1, was_scene = -1;   // the current area at the last frame
+unsigned since = 0;                    // ... and since when it is
+
+// The area beside becomes the current one, near the end of a frame whose picture is still to be recorded (the last one's
+// commands are done: the game has just waited for them). The game's own land there has its first picture in this frame
+void SwitchHook(CPU* c) {
+    const uint32_t sm = c->r[0];
+    if (rd32(kBlock) != kMagic || areas_state.load() != 2 || !rd16(sm + SmPreload)) return;
+    const CPU at = *c;
+    std::lock_guard<std::mutex> g(areas_lock);
+    for (int i = 0; i < kSlots; i++) {
+        const SlotRec s = ReadSlot(i);
+        if (s.area < 0 || s.area >= static_cast<int>(areas.size())) continue;
+        const Area& a = areas[s.area];
+        const bool now = a.wood < 0 && a.course == static_cast<int8_t>(g_mem[sm + SmCourse]) && a.scene == static_cast<int32_t>(rd32(sm + SmScene));
+        if (now) Show(at, i, true, true);
+        else if (s.close) Show(at, i, true, false);
+    }
+}
+
 void FrameHook(CPU* c) {
     frame_no++;
     k_frame_thread_note();   // (kernel.c: the log's late frames)
     albw_coop_frame(c);   // (coop.cpp: the other players' swords and shields go before their area does)
     static const bool off = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOURS"); return e && *e == '0'; }();
-    if (dbg < 0) dbg = std::getenv("PWR_ALBW_NEIGHBOUR_LOG") != nullptr;
+    if (dbg < 0) dbg = LogLevel();
     if (!Ready()) return;
+    static unsigned loads = albw_state_loads(), loaded = 0u - 100u;   // (loaded: the frame a state was)
+    const bool made = MoveOver(*c);
+    if (loads != albw_state_loads()) { loads = albw_state_loads(); loaded = frame_no; if (made) CheckAfterLoad(); }
+    if (!made) return;
     if (off) { FreeAll(*c, "off"); return; }   // (what a state still holds goes too)
-    {   static unsigned loads = albw_state_loads();
-        if (loads != albw_state_loads()) { loads = albw_state_loads(); CheckAfterLoad(); } }
     const CPU at = *c;
     // how far the view reaches past the 3DS's: the camera pulled back (Camera zoom below 1) and the view wider
     const float zoom = P::world_zoom.load(std::memory_order_relaxed);
@@ -967,7 +1064,7 @@ void FrameHook(CPU* c) {
     // with nothing round it but trees and the sky: Lorule Castle, the area north of the place it copies, stood in the middle
     // of it (2026-12-12, the user's zelda10.png, the 3DS's picture)
     const bool batting = have && course == 1 && static_cast<int32_t>(rd32(sm + SmScene)) == 37;
-    const bool on = have && (course == 0 || course == 1) && pending == -1 && (out > 1.01f || wide > 1.01f || tall > 1.01f || P::seamless.load(std::memory_order_relaxed)) && !batting &&
+    const bool on = have && (course == 0 || course == 1) && pending == -1 && (out > 1.01f || wide > 1.01f || tall > 1.01f || P::seamless.load(std::memory_order_relaxed) || P::around.load(std::memory_order_relaxed)) && !batting &&
                     !P::original.load(std::memory_order_relaxed);
     if (dbg > 0 && frame_no % 600 == 1)
         std::fprintf(stderr, "albw: neighbours: frame %u: course %d scene %d pending %d, view %.2f x %.2f wide x %.2f tall, areas %d\n", frame_no, course,
@@ -1021,29 +1118,42 @@ void FrameHook(CPU* c) {
             half_x = half_z * (400.f / 240.f) * wide;
         }
     }
+    if (half_x == 0.f && frame_no - loaded < 10) { LightAsHere(at); return; }   // (a state loaded, no picture of it yet: its areas stay)
     if (dbg > 0 && frame_no % 60 == 1) {
         std::fprintf(stderr, "albw: neighbours: Link %.1f %.1f %.1f, the view's middle %.1f %.1f, half %.1f x %.1f, scene %d; held:", lx, ly, lz, vx, vz, half_x, half_z, scene);
         for (int i = 0; i < kSlots; i++) if (const SlotRec s = ReadSlot(i); s.area >= 0 && s.area < static_cast<int>(areas.size()))
-            std::fprintf(stderr, " %s%s(%.0f %.0f, %.0fx%.0f)", areas[s.area].archive.c_str(), areas[s.area].wood >= 0 ? " wood" : "", areas[s.area].x, areas[s.area].z, 2 * areas[s.area].hx, 2 * areas[s.area].hz);
-        std::fputc('\n', stderr);
+            std::fprintf(stderr, " %s%s%s(%.0f %.0f, %.0fx%.0f)", s.hidden ? "-" : "", areas[s.area].archive.c_str(), areas[s.area].wood >= 0 ? " wood" : "", areas[s.area].x, areas[s.area].z, 2 * areas[s.area].hx, 2 * areas[s.area].hz);
+        std::fprintf(stderr, "; room to cull %d more\n", CullingRoom());
     }
-    // wanted: this course's other areas whose square reaches into that view or about Link, with the land a little further
-    // on (it is there before it shows), those nearest the view's middle first, at most kSlots
+    // since when this area is the current one: its own land here stays drawn with the game's for kOverlap frames
+    if (course != was_course || scene != was_scene) { was_course = course; was_scene = scene; since = frame_no; }
+    const bool fresh = frame_no - since < kOverlap;
+    const Area* here = nullptr;
+    for (const Area& a : areas) if (a.wood < 0 && a.course == course && a.scene == scene) here = &a;
+    const bool around = here && P::around.load(std::memory_order_relaxed);
+    // wanted and shown: this course's other areas whose square reaches into that view or about Link, with the land a little further
+    // on (it is there before it shows), those nearest the view's middle first, at most kInView. With the areas around also,
+    // hidden till then, those that touch the current one, and its own last
     const float reach_x = 16.f * out * wide * 1.15f, reach_z = 16.f * out * tall * 1.25f;
     constexpr float kAhead = 8.f;
     static const bool woods = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_WOODS"); return !e || *e != '0'; }();
     std::vector<std::pair<float, int>> cand;
+    std::set<int> shown;
     for (int i = 0; i < static_cast<int>(areas.size()); i++) {
         const Area& a = areas[i];
-        if (a.course != course || a.scene == scene || (a.wood >= 0 && (!woods || (course == 0 && scene == 0)))) continue;   // (scene 0: the Lost Woods)
+        const bool current = &a == here;
+        if (a.course != course || (current && !around && !fresh) || (a.wood >= 0 && (!woods || (course == 0 && scene == 0)))) continue;   // (scene 0: the Lost Woods)
         const float dx = a.x - lx, dz = a.z - lz;
         const float ox = std::max(std::fabs(a.x - vx) - a.hx, 0.f), oz = std::max(std::fabs(a.z - vz) - a.hz, 0.f);   // from the view's middle to its square
         const bool in_view = half_x > 0.f && ox < half_x + kAhead && oz < half_z + kAhead;
-        if (!in_view && (std::fabs(dx) >= reach_x + a.hx || std::fabs(dz) >= reach_z + a.hz)) continue;
-        cand.push_back({ox * ox + oz * oz, i});
+        const bool reached = in_view || (std::fabs(dx) < reach_x + a.hx && std::fabs(dz) < reach_z + a.hz);
+        const bool beside = around && std::fabs(a.x - here->x) < a.hx + here->hx + .5f && std::fabs(a.z - here->z) < a.hz + here->hz + .5f;
+        if (!reached && !beside) continue;
+        if (reached && (!current || fresh)) shown.insert(i);
+        cand.push_back({ox * ox + oz * oz + (reached ? 0.f : 1e6f) + (current && !fresh ? 1e7f : 0.f), i});
     }
     std::sort(cand.begin(), cand.end());
-    if (cand.size() > kSlots) cand.resize(kSlots);
+    if (const size_t most = around ? kSlots : kInView + (fresh ? 1 : 0); cand.size() > most) cand.resize(most);
     // what is no longer wanted goes
     for (int i = 0; i < kSlots; i++) {
         const SlotRec s = ReadSlot(i);
@@ -1052,9 +1162,13 @@ void FrameHook(CPU* c) {
         if (keep) { keep = false; for (const auto& w : cand) keep |= w.second == s.area; }
         if (!keep) SlotFree(at, i, "out of view");
     }
+    for (int i = 0; i < kSlots; i++) if (const SlotRec s = ReadSlot(i); s.area >= 0) Show(at, i, shown.count(s.area) != 0, here && s.area == here - areas.data());
     // the nearest wanted area not loaded, one a frame, into a slot free for 3 frames (the game's last command list may
-    // still read the bytes of one freed now)
+    // still read the bytes of one freed now). What does not show waits while the game is busy with a new area, and leaves
+    // some of the game's room to cull for the game
     for (const auto& w : cand) {
+        if (!shown.count(w.second) && (fresh || CullingRoom() < 12)) break;
+        if (fresh && !around && &areas[w.second] == here) continue;   // (its land here is only kept)
         bool loaded = false;
         int free_i = -1;
         for (int i = 0; i < kSlots; i++) {
@@ -1068,6 +1182,7 @@ void FrameHook(CPU* c) {
         Prepared p;
         if (!TakePrepared(w.second, p)) continue;   // (asked for: a later frame; the next nearest may be ready)
         if (!SlotLoad(at, free_i, w.second, areas[w.second], p)) retry_at[w.second] = frame_no + 600;
+        else if (!shown.count(w.second)) Show(at, free_i, false, &areas[w.second] == here);
         break;
     }
     for (const auto& w : cand) { Prepared p; bool loaded = false; for (int i = 0; i < kSlots; i++) loaded |= ReadSlot(i).area == w.second;
@@ -1078,7 +1193,7 @@ void FrameHook(CPU* c) {
 
 // the main loop, entered once: its frame function (the framework's virtual +0x64) hooked
 void MainLoopHook(CPU* c) {
-    if (dbg < 0) dbg = std::getenv("PWR_ALBW_NEIGHBOUR_LOG") != nullptr;
+    if (dbg < 0) dbg = LogLevel();
     static bool done = false;
     if (done) return;
     done = true;
@@ -1092,12 +1207,15 @@ void MainLoopHook(CPU* c) {
 }  // namespace
 
 // pica.c: a draw whose vertices are in the block (a neighbour's terrain): drawn behind the game's own. 2: its trees, drawn
-// where they stand: one by the border leans over it, and behind the game's ground it was cut off there (#33). 3: Link on Death Mountain, far behind (deep)
+// where they stand: one by the border leans over it, and behind the game's ground it was cut off there (#33); and the
+// current area's land, still there for the game's own. 3: Link on Death Mountain, far behind (deep)
 extern "C" int albw_neighbour_draw(uint32_t va) {
-    if (va < kHeaps || va >= kBlock + kBlockSize) return 0;
+    if (va < kHeaps || va >= kHeapsEnd) return 0;
     if (deep.load(std::memory_order_relaxed)) return 3;
-    const uint32_t i = (va - kHeaps) / kSlotSize;
-    return i < static_cast<uint32_t>(kSlots) && va >= rd32(TreesAddr(static_cast<int>(i))) && va < rd32(TreesAddr(static_cast<int>(i)) + 4) ? 2 : 1;
+    if (rd32(kBlock) == kMagic)
+        for (int i = 0; i < kSlots; i++)
+            if (const SlotRec s = ReadSlot(i); va >= s.place && va < s.place + s.size) return s.close || (va >= s.trees && va < s.trees_end) ? 2 : 1;
+    return 1;
 }
 
 // seamless.cpp: an area of the map: its middle (x, z) and half its size
@@ -1124,5 +1242,6 @@ extern "C" void albw_neighbours_install(void) {
             std::fprintf(stderr, "albw: neighbours: the game's code is not where albw-native has it (%06X): the view past the area stays as the game has it\n", pc);
             return;
         }
+    if (kSwitch && rt_has_code(kSwitch)) rt_add_call_hook(kSwitch, SwitchHook);
     if (rt_add_call_hook(kMainLoop, MainLoopHook)) std::fprintf(stderr, "albw: neighbours: the terrain around the area drawn where the view reaches past it\n");
 }
