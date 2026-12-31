@@ -248,7 +248,8 @@ to the next, and the board at the right says what the chosen row does:
   into the next without the stop while the screen scrolls over; not in 3DS mode or online co-op),
   **Hero Mode from the start** (off by default: a new file asks for Normal or Hero
   without the game having been beaten), 3DS mode (from the next start), Discord Rich Presence, save sync.
-- **Save states** (in the game): save, load, and the buttons that do it in play.
+- **Save states** (in the game): save, load, undo the last load, and the buttons that save and load in play
+  (each can be turned off). A state holds your save files too: loading it puts them back as they were then.
 - **Co-op**: [online co-op](#online-co-op-experimental).
 - **Video**: video presets, fullscreen, the display the game opens on (with two or more
   connected), widescreen, ultrawide, fill 16:10, 5:3 mode (the 3DS's shape), 4:3 mode, camera zoom, HDR, stereoscopic 3D

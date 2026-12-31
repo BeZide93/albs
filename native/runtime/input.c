@@ -240,14 +240,19 @@ unsigned input_combo_bit(int b) {
     if (b == PAD_TRIGGER_RIGHT) return COMBO_RT;
     return b >= 0 && b < SDL_CONTROLLER_BUTTON_MAX && b < 24 ? 1u << b : 0;
 }
-unsigned input_combo(int i) { return i >= 0 && i < COMBO_COUNT ? combo[i] : 0; }
+static int combo_off[COMBO_COUNT];   /* off: the buttons do nothing in play, and are kept for when it is on again (2026-12-30: a
+   player lost progress three times to the load combo, pressed by accident, and could only change it, not turn it off) */
+unsigned input_combo(int i) { return i >= 0 && i < COMBO_COUNT && !combo_off[i] ? combo[i] : 0; }
+unsigned input_combo_kept(int i) { return i >= 0 && i < COMBO_COUNT ? combo[i] : 0; }
+int input_combo_on(int i) { return i >= 0 && i < COMBO_COUNT && !combo_off[i]; }
+void input_set_combo_on(int i, int on) { if (i >= 0 && i < COMBO_COUNT) combo_off[i] = !on; }
 void input_set_combo(int i, unsigned mask) {
     if (i < 0 || i >= COMBO_COUNT) return;
     for (int o = 0; o < COMBO_COUNT; o++) if (o != i && mask && combo[o] == mask) combo[o] = 0;
     combo[i] = mask;
 }
 void input_combo_text(int i, char *buf, size_t n) {
-    const unsigned m = input_combo(i);
+    const unsigned m = input_combo_kept(i);
     size_t len = 0;
     if (n) buf[0] = 0;
     for (int b = 0; b < SDL_CONTROLLER_BUTTON_MAX + 2; b++) {   /* SDL's order (Back before the shoulders), the triggers last */

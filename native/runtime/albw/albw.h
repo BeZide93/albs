@@ -26,6 +26,7 @@ int albw_original_3ds_start(void);
 const char *albw_settings_window_aspect(void); /* "4:3" or "5:3" in that mode as played (not in 3DS mode): the window's shape; else NULL */
 void albw_state_quick_save(void);             /* state.c: the settings' Quick save and Quick load (main thread) */
 void albw_state_quick_load(void);
+void albw_state_undo_load(void);              /* back to the moment before the last load, its saves too */
 const char *albw_state_message(void);          /* state.c: "Saved", "Loaded"... once, for the screen */
 int albw_fxaa(void);                           /* FXAA on the game's picture (#51) */
 int albw_smooth_packs(void);                   /* texture packs' textures filtered smoothly (#51) */

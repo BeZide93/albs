@@ -1892,6 +1892,18 @@ void CopyToCoop() {
     S.dirty = true;
 }
 
+// 1.0.0 went on saving in the folder a loaded state was made with (fs.c own_folder): a state from before the saves had a folder of
+// their own put the player's progress in user/native-save/savedata, which no start reads. Newer saves there than here are offered
+// on the start screen: that folder, or empty.
+fs::path StraySaves() {
+    if (const char* dir = std::getenv("PWR_SAVE_DIR"); dir && *dir) return {};
+    const fs::path old = fs::path("user") / "native-save" / "savedata";
+    const FoundSave there = SaveAt(old), here = SaveAt(fs::path("user") / "native-save" / "albs" / "savedata");
+    if (!there.files || !here.files || there.modified <= here.modified + std::chrono::seconds(2)) return {};
+    std::error_code e;
+    return fs::absolute(old, e);
+}
+
 // A copy of the saves in `from` in place of the ones here. The current ones go to <user>/albw/save-backups/<date-time>/
 // first (`backup`: that folder, empty when there were none). "" when done; on failure the saves stay as they were.
 std::string ImportSaves(const fs::path& from, fs::path& backup) {
@@ -3975,6 +3987,7 @@ void Publish() {
         s.saves_from = Utf8(fs::path(S.saves_from).make_preferred());
         s.saves_detail = S.saves_detail;
         s.saves_note = S.saves_note;
+        if (!S.playing) if (const fs::path stray = StraySaves(); !stray.empty()) s.stray_saves = LocalTime(TimeOf(SaveAt(stray).modified), "%Y-%m-%d %H:%M");
         s.coop_note = S.coop_note;
         s.saves_folder = Utf8(SaveFolder().make_preferred());
         s.report_logs = S.report_logs;
@@ -4173,6 +4186,9 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
     case Kind::LauncherImportSaves: ChooseSaves(text && *text ? FromUtf8(text) : fs::path{}); break;   // (the folder chosen in the launcher, or asked for)
     case Kind::LauncherImportAlbwNative:
         if (const fs::path from = AlbwNativeSaves(); !from.empty()) ChooseSaves(from);
+        break;
+    case Kind::LauncherImportStray:
+        if (const fs::path from = StraySaves(); !from.empty()) ChooseSaves(from);
         break;
     case Kind::LauncherImportConfirm: ConfirmSaves(); break;
     case Kind::LauncherImportCancel: CancelSaves(); break;

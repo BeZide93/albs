@@ -244,6 +244,7 @@ struct EmulatorSettings {
     int volume = 100;   ///< Percent
     int max_resolution = 10; ///< The largest factor offered
     bool quick_saves = true; ///< Quick save and load
+    std::string undo_when;   ///< When the last load of a state was, which Undo the last load takes back (empty: there was none)
     std::string state_when;  ///< When the state that Load state goes back to was saved ("Today, 13:04"; empty: there is none)
     bool bloom_option = false; ///< The Bloom slider (alinkbetweenscreens)
     bool stereo_option = false; ///< The Stereoscopic 3D rows (alinkbetweenscreens; with Vulkan only: renderer_active)
@@ -300,7 +301,8 @@ struct ControlsSnapshot {
     /// alinkbetweenscreens: gamepad combos for Quick save and Quick load, rows ComboRow and ComboRow + 1 ("Back + RB", "" for
     /// none). A capture takes whatever is held when its count ends: combo_until (steady clock, seconds).
     static constexpr int ComboRow = 200;
-    std::string combos[2];
+    std::string combos[2];           ///< (their buttons, also while they are off)
+    std::array<bool, 2> combo_on{true, true};
     double combo_until = 0;
 };
 
@@ -381,6 +383,7 @@ struct LauncherSnapshot {
     std::string saves_note;   ///< Searching: where; Done: where the previous saves went; Failed: why
     std::string coop_note;    ///< What Copy my normal save did
     std::string saves_folder; ///< Where the game keeps its saves
+    std::string stray_saves;  ///< The saves' old folder holds newer ones than the game reads: when they were saved (empty: it does not)
     bool albw_native_saves = false; ///< albw-native, another PC port, has saves on this PC: they can be imported (#46)
     /// alinkbetweenscreens: save sync with the player's own save server (native/runtime/albw/save_sync.cpp), the launcher's and
     /// the game's "Save sync" row; Off (no row) unless the user folder has save_server.json. recomp_saves_c.h's order.
@@ -436,6 +439,8 @@ struct OverlayAction {
         Layout,           ///< Widescreen or the panel size changed: recompute the screen layout
         QuickSave,
         QuickLoad,
+        UndoLoad,         ///< Back to the moment before the last load of a state
+        ComboOn,          ///< A combo on or off: `value` = which << 1 | on
         Restart,
         Quit,
         Bind,             ///< Wait for a new input for control `value`
@@ -471,6 +476,7 @@ struct OverlayAction {
         LauncherUpdatePage, ///< Open the newer release's page (what's new; its download)
         LauncherImportSaves,   ///< Choose a folder with saves to import (a folder dialog, then a search)
         LauncherImportAlbwNative, ///< The same, looking in albw-native's own folder (no dialog)
+        LauncherImportStray,   ///< The same, in the saves' old folder (LauncherSnapshot::stray_saves)
         LauncherImportConfirm, ///< Import the saves found
         LauncherImportCancel,  ///< Leave the saves found
         LauncherSavesFolder,   ///< Open the saves folder
