@@ -65,6 +65,11 @@ struct PlayerSettings {
     bool hero_mode = false;           ///< Hero Mode offered to a new file from the start (Presentation::hero_mode, #56)
     bool seamless = false;            ///< The overworld without its screen changes (Presentation::seamless, #52)
     bool around = true;               ///< The overworld areas around Link's kept loaded and drawn (Presentation::around)
+#ifdef __ANDROID__
+    bool living = false;              ///< (as below; it takes 100 MB more)
+#else
+    bool living = true;               ///< What lives in the areas around Link's goes on too (Presentation::living)
+#endif
     bool straight_stick = false;      ///< Link goes exactly where the stick points (Presentation::straight_stick, #44)
     bool map_pauses = true;           ///< The game stopped while the map is up (Presentation::map_pauses)
     float panel_scale = 1.f;

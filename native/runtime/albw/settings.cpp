@@ -40,6 +40,7 @@ void PlayerSettings::Load(const std::string& path) {
     flag("hero_mode", hero_mode);
     flag("seamless_overworld", seamless);
     flag("areas_around", around);
+    flag("areas_alive", living);
     number("camera_zoom", camera_zoom);
     camera_zoom = std::clamp(camera_zoom, CameraZoomMin, CameraZoomMax);
     flag("wide_culling", wide_culling);
@@ -181,6 +182,7 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("hero_mode", hero_mode);
     flag("seamless_overworld", seamless);
     flag("areas_around", around);
+    flag("areas_alive", living);
     number("camera_zoom", camera_zoom);
     flag("wide_culling", wide_culling);
     number("hud_scale", hud_scale);

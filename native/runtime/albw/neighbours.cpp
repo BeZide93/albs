@@ -1780,6 +1780,7 @@ struct Look {
     }
 } look;
 float view_x = 0, view_z = 0, view_hx = 0, view_hz = 0;   // (no camera known: the ground it shows at Link's height, its middle and half its size: FrameHook)
+bool view_now = false;   // ... from a picture of now, not of before a state was loaded
 // the groups with a plant in the view shown, the others not (on: any at all). How many are
 int ThingsShow(const CPU& at, int i, bool on) {
     const SlotRec s = ReadSlot(i);
@@ -2133,7 +2134,7 @@ void Frame(CPU* c) {
     if (!Ready()) return;
     static unsigned loads = albw_state_loads(), loaded = 0u - 100u;   // (loaded: the frame a state was)
     const bool made = MoveOver(*c);
-    if (loads != albw_state_loads()) { loads = albw_state_loads(); loaded = frame_no; if (made) CheckAfterLoad(); }
+    if (loads != albw_state_loads()) { loads = albw_state_loads(); loaded = frame_no; view_now = false; if (made) CheckAfterLoad(); }
     if (!made) return;
     if (off) { FreeAll(*c, "off"); return; }   // (what a state still holds goes too)
     const CPU at = *c;
@@ -2198,6 +2199,7 @@ void Frame(CPU* c) {
     // in its scenes (Gulley calling Link back to the house, with the sky's blue at the view's left: #9)
     float cam[6], vx = lx, vz = lz, half_x = 0.f, half_z = 0.f;
     static unsigned cam_seen, cam_frame;
+    if (loaded == frame_no) { cam_seen = albw_world_camera(cam); cam_frame = frame_no - 100u; }   // (the last picture's is of before the state)
     if (const unsigned seen = albw_world_camera(cam); seen != cam_seen) { cam_seen = seen; cam_frame = frame_no; }
     if (cam_seen && frame_no - cam_frame < 10 && cam[4] > .5f && cam[1] > ly) {   // (one that looks down)
         const float d = (cam[1] - ly) / cam[4];
@@ -2259,6 +2261,7 @@ void Frame(CPU* c) {
         freed = true;
     }
     view_x = vx; view_z = vz;
+    view_now = half_x > 0.f;
     view_hx = half_x > 0.f ? half_x : reach_x; view_hz = half_x > 0.f ? half_z : reach_z;
     look.known = false;
     if (half_x > 0.f) look.Take();   // (the camera of a frame before: how far it goes in one is in the 2)
@@ -2385,21 +2388,24 @@ std::vector<uint8_t> albw_area_archive(int course, int scene, const char** name)
         }
     return {};
 }
-// ... the areas that touch one, the nearest first
-int albw_areas_beside(int course, int scene, int* out, int most) {
+// ... the other areas of its map, the nearest to the picture first, and how far each is from its edge (below 0: in it)
+int albw_areas_near(int course, int scene, int* out, float* gap, int most) {
     float q[4];
     if (!albw_area_square(course, scene, q)) return 0;
+    const bool seen = view_now && std::fabs(view_x - q[0]) < q[2] + view_hx + 32.f && std::fabs(view_z - q[1]) < q[3] + view_hz + 32.f;   // (else of a place left just now)
     std::vector<std::pair<float, int>> found;
     for (const Area& a : areas) {
         if (a.wood >= 0 || a.course != course || a.scene == scene || !on_map.count({course, a.scene})) continue;
-        const float dx = std::fabs(a.x - q[0]) - a.hx - q[2], dz = std::fabs(a.z - q[1]) - a.hz - q[3];
-        if (dx < .5f && dz < .5f) found.push_back({std::hypot(a.x - q[0], a.z - q[1]), a.scene});
+        const float dx = seen ? std::fabs(a.x - view_x) - a.hx - view_hx : std::fabs(a.x - q[0]) - a.hx - q[2], dz = seen ? std::fabs(a.z - view_z) - a.hz - view_hz : std::fabs(a.z - q[1]) - a.hz - q[3];
+        found.push_back({std::max(dx, dz), a.scene});
     }
     std::sort(found.begin(), found.end());
     int n = 0;
-    for (const auto& f : found) if (n < most) out[n++] = f.second;
+    for (const auto& f : found) if (n < most) { gap[n] = f.first; out[n++] = f.second; }
     return n;
 }
+bool albw_areas_unread() { return areas_state.load() != 2; }
+bool albw_view_known() { return view_now; }
 // ... where the map ends: {x and z of its corner, of the opposite one}
 bool albw_map_ends(int course, float out[4]) {
     if (areas_state.load() != 2) return false;

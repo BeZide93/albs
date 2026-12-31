@@ -316,8 +316,15 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
                                   (from recomp-force: Federation Force chains its lists so, and Super Mario 3D Land its 3D scenes). */
             const int b = jump_req; jump_req = -1;
             const uint32_t to = pa_to_va((regs[0x23A + b] & 0x1fffffffu) << 3), n = (regs[0x238 + b] & 0x1fffffu) << 3;
-            if (!to || !n || ++jumps > 4096) {
-                static int told; if (told++ < 5) fprintf(stderr, "pica: list %u: a jump to %08x (%u bytes) not taken\n", n_lists, to, n);
+            static struct { uint32_t from, to, n; int b; } way[8];   /* (the last jumps, for the log when a list goes in circles) */
+            way[jumps & 7].from = p; way[jumps & 7].to = to; way[jumps & 7].n = n; way[jumps & 7].b = b;
+            if (!to || !n || ++jumps > (1u << 20)) {
+                static int told;
+                if (told++ < 5) {
+                    fprintf(stderr, "pica: list %u: a jump to %08x (%u bytes) not taken, the %d. of it;", n_lists, to, n, jumps);
+                    for (int k = jumps < 7 ? 0 : jumps - 6; k < jumps; k++) fprintf(stderr, " %08x>%d:%08x+%x", way[k & 7].from, way[k & 7].b, way[k & 7].to, way[k & 7].n);
+                    fprintf(stderr, "\n");
+                }
                 break;
             }
             { static int jl = -1; if (jl < 0) jl = getenv("PWR_PICA_LISTLOG") != NULL; if (jl) fprintf(stderr, "pica: list %u jumps to %08x size %x\n", n_lists, to, n); }   /* (a test) */

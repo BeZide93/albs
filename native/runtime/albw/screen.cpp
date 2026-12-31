@@ -22,6 +22,7 @@
 #include "albw/cheats.h"
 #include "cpu.h"
 #include "coop_net.h"
+#include "living.h"
 
 extern "C" int albw_overlay_visible(void);   // overlay_host.cpp
 extern "C" void albw_minimap_switch(void);   // overlay_host.cpp: the minimap on or off, the setting saved
@@ -216,6 +217,7 @@ extern "C" void albw_scene_note(const char* path) {
     std::string name = path + sizeof kStages - 1;
     if (name.size() <= sizeof kTail - 1 || name.compare(name.size() - (sizeof kTail - 1), sizeof kTail - 1, kTail)) return;
     name.resize(name.size() - (sizeof kTail - 1));
+    if (albw_living_making()) return;   // (an area around Link's is made: he is not in it. When he walks over: living.cpp)
     std::lock_guard<std::mutex> guard(scene_lock);
     if (name != scene_name) {
         std::fprintf(stderr, "[state] area: %s (%s)\n", name.c_str(), AreaKind(name));

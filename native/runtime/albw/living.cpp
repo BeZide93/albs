@@ -45,6 +45,8 @@ extern "C" {
 #include "living.h"
 
 extern "C" uint32_t k_region_state(uint32_t addr);
+extern "C" double albw_test_clock(double t0);
+extern "C" void albw_scene_note(const char* path);
 extern "C" void k_add_region(uint32_t base, uint32_t size, uint32_t perm, uint32_t state);
 
 namespace {
@@ -75,6 +77,7 @@ constexpr GameAddr kAddReceiver{0x004CD7C8u}, kForceReceiver{0x004CDA94u};      
 constexpr GameAddr kPhysical{0x001139F8u};        // nngxGetPhysicalAddr; from +4 on it is a function of its own
 constexpr GameAddr kExitStage{0x004EFCE8u};       // StageMgr::exitStage
 constexpr GameAddr kInsert{0x004C4C80u};          // ActorMgr::insertActor
+constexpr GameAddr kAddCollider{0x004A8BFCu};     // CollisionMgr::addCollider(collider, layer)
 // what a change of area does beside the map (StageMgr::switchToPreloaded, 004EF7EC)
 constexpr GameAddr kEnvMgr{0x0070BC60u}, kSceneCameraMgr{0x00708A50u}, kLightMgr{0x0070BB18u}, kPlayerObjectMgr{0x00711010u}, kCameraMgr{0x00708998u}, kSoundMgr{0x00711F50u}, kLimitAreaMgr{0x00708974u}, kEffectMgr{0x0070A500u}, kCullingMgr{0x0070B928u}, kPartEntry{0x001B80C0u}, kModelEntry{0x003A40D0u};   // (the last two: constructors of the culler's entries)
 constexpr GameAddr kEnvExit{0x002738C0u}, kEnvPrepare{0x0027170Cu}, kEnvEnterRoom{0x002724E0u}, kCameraSelect{0x003280C4u}, kLightChange{0x0016B6F4u}, kPlayerChange{0x001DD34Cu},
@@ -88,7 +91,7 @@ constexpr uint32_t kReceivers = 0x38;                                           
 constexpr uint32_t kFlagKinds = 0x34, kPlacement = 0x58, kActorFlags = 0x2C4, kProfile = 0x2D0, kParity = 0x2D4, kDead = 0x2D7;                    // an actor
 constexpr uint32_t kProfileName = 0x10, kProfileId = 0x8, kMassBytes = 0x28, kLinkCount = 0x58;                                            // its profile; ActorParam
 constexpr uint32_t kCullingThread = 0x2C1B;
-constexpr uint32_t kId = 0x2CC, kRoom = 0x54, kBombState = 0x488;                                                                            // an actor
+constexpr uint32_t kId = 0x2CC, kRoom = 0x54, kBombState = 0x488, kPosition = 0x3D0;                                                                            // an actor
 constexpr uint32_t kRoomsAt = 0x183C, kRoomSize = 0x50C, kRoomNum = 0x15B3C, kRoomNow = 0x15B40, kRoomPlacement = 0x1C + 0x54, kRoomLimit = 0x3D0;   // MapRooms, MapRoom
 constexpr uint32_t kStateMgr = 0x14, kPlayer = 0x10, kCarried = 0x2C;                                                                        // PlayerMgr, PlayerStateMgr
 constexpr uint32_t kStageHeaps = 0x6C, kHeapStart = 0x1C, kHeapSize = 0x20, kCreateFlags = 0x340;                                            // StageMgr, a heap, MenuMgr
@@ -118,6 +121,8 @@ bool items_off;     // the area being loaded lets Link use nothing
 int cross_course = -1, cross_scene = -1;   // the area Link is to be in from this frame on
 bool give_way;      // the next area is the game's own to change to: ours go first
 std::set<std::pair<int, int>> failed;
+int no_room;        // an area had none just now: frames until the next is tried
+constexpr float kNear = 16.f, kFar = 30.f;   // made this near the picture's edge, gone that far from it (Link runs some 7 a second)
 bool Block() { return k_region_state(kBlock) != 0 && rd32(kBlock) == kMagic; }
 int Current() { return static_cast<int>(rd32(kBlock + HNow)); }
 
@@ -368,7 +373,7 @@ bool LoadArea(const CPU& at, int i, int course, int scene, const std::vector<uin
     Store(i);   // (what loading does not set stays as it is: the names' own tables)
     // (plenty while it is loaded, FieldLight16 takes 3 MB beside its file; what it does not need goes back below)
     const uint32_t heap = NewHeap(at, room + 0x800000u, "Area", root);
-    if (!heap) { std::fprintf(stderr, "albw: living: no room for area %d of course %d (%u KB; %u KB free)\n", scene + 1, course, (room + 0x800000u) >> 10, Call(at, kHeapFree, {root}) >> 10); return false; }
+    if (!heap) { no_room = 1; std::fprintf(stderr, "albw: living: no room for area %d of course %d (%u KB; %u KB free)\n", scene + 1, course, (room + 0x800000u) >> 10, Call(at, kHeapFree, {root}) >> 10); return false; }
     wr32(c + CCourse, static_cast<uint32_t>(course)); wr32(c + CScene, static_cast<uint32_t>(scene)); wr32(c + CHeap, heap);
     const uint32_t files = NewHeap(at, 0x180000u, "AreaFiles", heap);   // (the map's own heap takes all that is left when it is loaded)
     wr32(c + CFiles, files);
@@ -437,7 +442,7 @@ bool LoadArea(const CPU& at, int i, int course, int scene, const std::vector<uin
                 wr32(actors + kMassUnits + 8, Units(at, 0x1800, need.small, "AreaSmall", mine));
                 wr32(actors + kMassUnits + 0xC, Units(at, 0x8000, need.big, "AreaBig", mine));
                 ok = rd32(actors + kMassUnits + 8) && rd32(actors + kMassUnits + 0xC);
-            } else std::fprintf(stderr, "albw: living: no room for the actors of area %d of course %d (%u KB; %u KB free)\n", scene + 1, course, size >> 10, Call(at, kHeapFree, {root}) >> 10);
+            } else no_room = 1, std::fprintf(stderr, "albw: living: no room for the actors of area %d of course %d (%u KB; %u KB free)\n", scene + 1, course, size >> 10, Call(at, kHeapFree, {root}) >> 10);
         }
         LandShown(at, false);
         wr32(c + CWaiting, waiting); wr32(c + CWaitCount, count); wr32(c + CWaitNext, 0);
@@ -625,12 +630,18 @@ void Cross(const CPU& at, int to) {
     wr32(kBlock + HAfter, 15);
     Call(at, kSetCurrentHeap, {heaps, before});
     albw_seamless_changed();
+    {   // (the log's and the presence's: where he is now)
+        char place[64];
+        std::snprintf(place, sizeof place, "World/Byaml/%s%d_stage.byaml", rd32(c + CCourse) ? "FieldDark" : "FieldLight", static_cast<int>(rd32(c + CScene)) + 1);
+        albw_scene_note(place);
+    }
     if (dbg > 0)
         std::fprintf(stderr, "albw: living: from %d (area %d) into %d (area %d) in %.2f ms: put away %.2f, changed over %.2f, light %.2f, menus %.2f, music and land %.2f; %u KB of %u left for it\n", from,
                      rd32(At(from) + CScene) + 1, to, rd32(c + CScene) + 1, Ms() - t0, t1 - t0, t2 - t1, t3 - t2, t4 - t3, Ms() - t4, step ? Call(at, kHeapFree, {step}) >> 10 : 0, 0x80000u >> 10);
 }
 
 // ---- a frame ----
+double test_off = -1, test_on = 1e9;   // PWR_ALBW_LIVING_OFF=<s>-<s>: the option off from then to then (from the quick load)
 int test_area = 0, test_from = 0, test_to = 1 << 30;   // PWR_ALBW_LIVING_ONLY=<area>, PWR_ALBW_LIVING_ACTORS=<from>-<to>: to find what does something
 /// An area's turn: its rooms, a few more of its actors made, and all of them updated.
 void Pass(const CPU& at, int i, double until) {
@@ -651,9 +662,14 @@ void Pass(const CPU& at, int i, double until) {
     Call(at, kActorsCalc, {mgr});
 }
 
+/// The player's option, and nothing on that goes against it.
+bool Wished() {
+    namespace P = ALBW::Presentation;
+    if (test_off >= 0) if (const double t = albw_test_clock(0); t >= test_off && t < test_on) return false;
+    return P::living.load(std::memory_order_relaxed) && P::seamless.load(std::memory_order_relaxed) && !P::original.load(std::memory_order_relaxed) && !albw_seamless_in_room();
+}
 enum How { Off, Hold, On };   // no areas but Link's; those there stay, no others come; all of them
 How Wanted(int* course, int* scene) {
-    namespace P = ALBW::Presentation;
     const uint32_t s = rd32(kStageMgr);
     if (most_areas <= 0 || !Mapped(s)) return Off;
     *course = static_cast<int8_t>(rd8(s + kCourse));
@@ -661,8 +677,8 @@ How Wanted(int* course, int* scene) {
     const uint32_t g = rd32(kResourceMgr);
     if (!Mapped(g) || rd32(g + kLevel) != 4 + rd32(g + 0x1FA0)) return Off;
     float q[4];
-    if ((*course != 0 && *course != 1) || !albw_area_square(*course, *scene, q)) return Off;
-    if (!P::seamless.load(std::memory_order_relaxed) || P::original.load(std::memory_order_relaxed) || albw_seamless_in_room()) return Off;
+    if ((*course != 0 && *course != 1) || !Wished()) return Off;
+    if (!albw_area_square(*course, *scene, q)) return albw_areas_unread() ? Hold : Off;   // (a state loaded just after the start)
     return static_cast<int8_t>(rd8(s + kPending)) == -1 ? On : Hold;
 }
 void Clear(const CPU& at, const char* why) {
@@ -678,10 +694,25 @@ int Of(int course, int scene) {
 }
 int FreePlace() { for (int i = kFirst; i < kMost; i++) if (rd32(At(i) + CState) == None) return i; return -1; }
 bool Load(const CPU& at, int i, int course, int scene, const std::vector<uint8_t>* raw) {
+    no_room = 0;
     const bool ok = !raw->empty() && LoadArea(at, i, course, scene, *raw);
-    if (!ok) { failed.insert({course, scene}); Unload(at, i, "failed"); }
-    Forget(course, scene);
+    if (!ok) { if (!no_room) failed.insert({course, scene}); Unload(at, i, no_room ? "no room" : "failed"); }
+    if (!no_room) Forget(course, scene);
     return ok;
+}
+/// The one farthest from the picture goes, for one closer than it (its memory is free some frames later).
+template <class Far> bool MakeRoom(const CPU& at, int course, const Far& far, float past) {
+    int worst = -1;
+    float most = past;
+    for (int i = 0; i < kMost; i++) {
+        const uint32_t c = At(i);
+        if (i == Current() || (rd32(c + CState) != Living && rd32(c + CState) != Loading) || Holds(i)) continue;
+        if (const float d = static_cast<int>(rd32(c + CCourse)) == course ? far(static_cast<int>(rd32(c + CScene))) : 1e9f; d > most) { most = d; worst = i; }
+    }
+    if (worst < 0) { no_room = 300; return false; }   // (asked again in some seconds)
+    Unload(at, worst, "room for a closer one");
+    no_room = 8;
+    return true;
 }
 /// The area Link walks into: made ready at once if it is not yet (a longer frame rather than a hole).
 void CrossInto(const CPU& at, int course, int scene) {
@@ -692,7 +723,13 @@ void CrossInto(const CPU& at, int course, int scene) {
         const std::vector<uint8_t>* raw = nullptr;
         while (!(raw = Archive(course, scene)) && Ms() - t0 < 3000.) std::this_thread::sleep_for(std::chrono::milliseconds(1));
         const int free = FreePlace();
-        if (!raw || free < 0 || !Load(at, free, course, scene, raw)) { failed.insert({course, scene}); std::fprintf(stderr, "albw: living: area %d of course %d could not be made\n", scene + 1, course); return; }
+        if (raw && free >= 0 && !Load(at, free, course, scene, raw) && no_room) {   // (he waits at the edge for some frames)
+            int beside[80];
+            float gap[80];
+            const int all = albw_areas_near(course, scene, beside, gap, 80);
+            if (MakeRoom(at, course, [&](int of) { for (int k = 0; k < all; k++) if (beside[k] == of) return gap[k]; return 1e9f; }, -1e9f)) return;
+        }
+        if (Of(course, scene) < 0) { failed.insert({course, scene}); std::fprintf(stderr, "albw: living: area %d of course %d could not be made\n", scene + 1, course); return; }
         to = free;
     }
     for (int n = 0; rd32(At(to) + CState) == Loading && n < 100; n++) Pass(at, to, Ms() + 1000.);
@@ -722,15 +759,51 @@ void AfterActors(CPU* c) {
         how = Wanted(&course, &scene);
         if (how == Off) how = Hold;
     }
+    // (the land around is firm here: over an edge that has no way across he would stand in the next area and be counted in this one)
+    static int outside;
+    int stands = -1;
+    if (float q[4]; how == On && albw_area_square(course, scene, q))
+        if (const uint32_t p = rd32(kPlayerMgr), link = Mapped(p) ? rd32(rd32(p + kStateMgr) + kPlayer) : 0; Mapped(link)) {
+            float x, z;
+            std::memcpy(&x, g_mem + link + kPosition, 4);
+            std::memcpy(&z, g_mem + link + kPosition + 8, 4);
+            if (std::fabs(x - q[0]) > q[2] + 3.f || std::fabs(z - q[1]) > q[3] + 3.f)
+                for (int i = 0; i < kMost && stands < 0; i++)
+                    if (float o[4]; i != Current() && rd32(At(i) + CState) == Living && static_cast<int>(rd32(At(i) + CCourse)) == course && albw_area_square(course, static_cast<int>(rd32(At(i) + CScene)), o)
+                                    && std::fabs(x - o[0]) < o[2] && std::fabs(z - o[1]) < o[3]) stands = static_cast<int>(rd32(At(i) + CScene));
+        }
+    outside = stands < 0 ? 0 : outside + 1;
+    if (outside >= 30) {
+        outside = 0;
+        std::fprintf(stderr, "albw: living: Link stands in area %d, no way led there\n", stands + 1);
+        CrossInto(*c, course, stands);
+        how = Wanted(&course, &scene);
+        if (how == Off) how = Hold;
+    }
     if (const uint32_t n = rd32(kBlock + HAfter)) { wr32(kBlock + HAfter, n - 1); if (n == 1) Call(*c, kPlayerLights, {rd32(kLightMgr)}); }
-    int beside[24];
-    int n = std::min(albw_areas_beside(course, scene, beside, 24), std::min(most_areas, kMost - kFirst - 1));
+    // the areas by how far they are from the picture: one is made before it can be seen, and goes once well past it
+    int beside[80];
+    float gap[80];
+    const int all = albw_areas_near(course, scene, beside, gap, 80);
+    const auto far = [&](int of) { for (int k = 0; k < all; k++) if (beside[k] == of) return gap[k]; return 1e9f; };
+    int n = 0;
+    while (n < all && n < std::min(most_areas, kMost - kFirst - 1) && gap[n] < kNear) n++;
+    static uint32_t commands_most[2];   // (... and the most the renderer's command lists held)
+    if (const uint32_t w = rd32(kWorldRenderer); dbg > 0 && Mapped(w))
+        for (int k = 0; k < 2; k++)
+            if (const uint32_t l = rd32(w + 0x40 + 4 * k); Mapped(l)) { const uint32_t done = 4 * (1 - rd8(l + 0x44)); commands_most[k] = std::max(commands_most[k], rd32(l + 0x30 + done) - rd32(l + 0x38 + done)); }
+    static int short_of, short_most;   // (the log's: frames with an area in the picture that is not there, the most of them at once)
+    if (dbg > 0) {
+        int away = 0;
+        for (int k = 0; k < n && gap[k] < 0.f; k++) { const int i = Of(course, beside[k]); away += i < 0 || rd32(At(i) + CState) != Living; }
+        short_of += away > 0; short_most = std::max(short_most, away);
+    }
     if (how == On)
         for (int i = 0; i < kMost; i++) {
             const uint32_t x = At(i);
             if (i == Current() || (rd32(x + CState) != Loading && rd32(x + CState) != Living)) continue;
-            const bool keep = static_cast<int>(rd32(x + CCourse)) == course && std::find(beside, beside + n, static_cast<int>(rd32(x + CScene))) != beside + n;
-            if (!keep && !Holds(i)) Unload(*c, i, "too far");
+            const bool keep = static_cast<int>(rd32(x + CCourse)) == course && far(static_cast<int>(rd32(x + CScene))) < kFar;
+            if (!keep && albw_view_known() && !Holds(i)) Unload(*c, i, "too far");
         }
     // one more loaded at a time, once the one before has all its actors
     bool busy = how != On;
@@ -738,9 +811,12 @@ void AfterActors(CPU* c) {
     if (const int free = FreePlace(); !busy && free >= 0)
         for (int k = 0; k < n; k++) {
             if (Of(course, beside[k]) >= 0 || failed.count({course, beside[k]}) || (test_area && beside[k] + 1 != test_area)) continue;
-            if (const std::vector<uint8_t>* raw = Archive(course, beside[k])) Load(*c, free, course, beside[k], raw);
+            const std::vector<uint8_t>* raw = Archive(course, beside[k]);
+            if (!raw || no_room) break;
+            if (!Load(*c, free, course, beside[k], raw) && no_room) MakeRoom(*c, course, far, gap[k] + 4.f);
             break;
         }
+    if (no_room > 0) no_room--;
     const double t0 = Ms(), until = t0 + 1.5;
     double each[kMost] = {};
     for (int i = 0; i < kMost; i++) {
@@ -762,8 +838,11 @@ void AfterActors(CPU* c) {
             int alive = 0;
             for (uint32_t p = rd32(table + 4); p < rd32(table + 0xC); p += 4) alive += rd32(p) != 0;
             const uint32_t w = rd32(kWorldRenderer), cull = rd32(kCullingMgr), side = Mapped(cull) ? cull + 0x10 + rd32(cull + 0xB848) * 0x5C1C : 0;
-            std::fprintf(stderr, "; %d actors in all, %u KB left; to draw: %u models and %u other things of %u, to cull: %u parts of %u, %u models of %u\n", alive, Call(*c, kHeapFree, {rd32(kBlock + HRoot)}) >> 10,
+            std::fprintf(stderr, "; in the picture but not there: up to %d for %d frames; %d actors in all, %u KB left; to draw: %u models and %u other things of %u, to cull: %u parts of %u, %u models of %u\n", short_most, short_of, alive, Call(*c, kHeapFree, {rd32(kBlock + HRoot)}) >> 10,
                          rd32(w + 0x5C), rd32(w + 0x1870), rd32(w + 0x60), side ? rd32(side + 0x80) : 0u, side ? rd32(side + 0x84) : 0u, side ? rd32(side + 0x160C) : 0u, side ? rd32(side + 0x1610) : 0u);
+            std::fprintf(stderr, "albw: living: the renderer's command lists held up to %u of 348 and %u of 64 KB\n", commands_most[0] >> 10, commands_most[1] >> 10);
+            short_of = short_most = 0;
+            std::fill(commands_most, commands_most + 2, 0u);
             sum = worst = 0;
         }
     }
@@ -867,6 +946,13 @@ void Count(CPU* c) {
 /// What an area has to say to Link goes on a list of its own, which nobody asks until he is there.
 void Receiver(CPU* c) { if (now >= 0 && c->r[0] == rd32(kEventMgr)) c->r[0] = At(now) + CReceivers - kReceivers; }
 void Physical(CPU* c) { if (c->r[0] - kBlock < kBlockSize) Return(c, c->r[0] - kBlock + LIVING_PA); }
+/// What Link shoots or throws (hit layer 12) is asked for by the enemies of its own area's room, and by those of every room if it is
+/// in none: so an arrow over a border hits there as Link's sword does, which is in none either.
+void Weapon(CPU* c) {
+    if ((c->r[2] & 0xFF) != 12 || !Block()) return;
+    for (int i = kFirst; i < kMost; i++)
+        if (rd32(At(i) + CState) != None) { wr16(c->r[1] + 0x18, 0xFFFF); return; }
+}
 /// The shared models go when the stage does: no profile keeps one.
 void ModelsGone(const CPU& at) {
     const uint32_t heap = rd32(kBlock + HModels);
@@ -905,12 +991,13 @@ void ExitStage(CPU* c) {
 }  // namespace
 
 bool albw_living_pass() { return now >= 0; }
-bool albw_living_on() { return most_areas > 0 && !give_way && Block() && (Current() >= kFirst || failed.empty()); }
+bool albw_living_making() { return loading; }
+bool albw_living_on() { return most_areas > 0 && !give_way && Block() && (Current() >= kFirst || (failed.empty() && Wished())); }
 bool albw_living_in() { return most_areas > 0 && Block() && Current() >= kFirst; }
 int albw_living_cross(int course, int scene, bool can) {
     if (most_areas <= 0 || !Block()) { give_way = false; return 0; }
     if (dbg > 1) std::fprintf(stderr, "albw: living: area %d asked for from %d (turn %d)\n", scene + 1, Current(), now);
-    if (can && !give_way && !failed.count({course, scene})) { cross_course = course; cross_scene = scene; return 1; }
+    if (can && Wished() && !give_way && !failed.count({course, scene})) { cross_course = course; cross_scene = scene; return 1; }
     if (Current() >= kFirst) return 2;
     give_way = true;   // (all of ours gone, the game's own change comes)
     for (int i = kFirst; i < kMost; i++) if (rd32(At(i) + CState) != None) return 1;
@@ -925,15 +1012,16 @@ bool albw_living_here(int course, int scene) {
 
 extern "C" void albw_living_install(void) {
     const char* e = std::getenv("PWR_ALBW_LIVING");
-    most_areas = e ? std::atoi(e) : 0;
+    most_areas = e ? std::atoi(e) : kMost - kFirst - 1;   // (0: none of this at all)
     if (most_areas <= 0) return;
     dbg = (e = std::getenv("PWR_ALBW_LIVING_LOG")) ? std::max(std::atoi(e), 1) : 0;
     still = (e = std::getenv("PWR_ALBW_LIVING_STILL")) && *e == '1';
     if ((e = std::getenv("PWR_ALBW_LIVING_ONLY"))) test_area = std::atoi(e);
+    if ((e = std::getenv("PWR_ALBW_LIVING_OFF"))) std::sscanf(e, "%lf-%lf", &test_off, &test_on);
     if ((e = std::getenv("PWR_ALBW_LIVING_ACTORS"))) std::sscanf(e, "%d-%d", &test_from, &test_to);
     const GameAddr needed[] = {kExpHeapAt, kExpHeapIn, kUnitHeap, kHeapDestroy, kHeapFreeAll, kHeapFree, kHeapAdjust, kHeapGive, kSetCurrentHeap, kNew, kArchiveMake, kResourceCreate, kMapLoad, kRoomsUpdate, kActorsCalc,
         kActorsAsk, kActorSpawn, kActorsDead, kAfterActors, kProfileModels, kModelLoad, kModelVisible, kIsMass, kIsSmall, kFind, kNext, kCount, kAddReceiver, kForceReceiver, kPhysical, kExitStage,
-        kInsert, kEnvExit, kEnvPrepare, kEnvEnterRoom, kCameraSelect, kLightChange, kPlayerChange, kCameraChange, kMenuExit, kMenuPrepare, kMusic, kRecent, kPlayerLights, kItemsOff};
+        kInsert, kEnvExit, kEnvPrepare, kEnvEnterRoom, kCameraSelect, kLightChange, kPlayerChange, kCameraChange, kMenuExit, kMenuPrepare, kMusic, kRecent, kPlayerLights, kItemsOff, kAddCollider};
     // not to happen for an area that is not Link's: a change of place, music, the camera (decomp: Scene/StageMgr, Sound/SoundMgr, Camera/CameraMgr)
     const GameAddr not_here[] = {{0x004EF418u}, {0x004EF408u}, {0x004EFAE4u}, {0x004EFA7Cu}, {0x004EF64Cu},
         {0x00259354u}, {0x00297298u}, {0x00296B84u}, {0x004EC4FCu}, {0x004E9CD4u}, {0x004EC66Cu}, {0x004EBB28u}, {0x002944C4u}, {0x004EB4C8u}, {0x00293F34u}, {0x00295B6Cu}, {0x00295F98u},
@@ -963,5 +1051,6 @@ extern "C" void albw_living_install(void) {
     rt_add_call_hook(kPhysical, Physical);
     rt_add_call_hook(kPhysical + 4u, Physical);
     rt_add_call_hook(kExitStage, ExitStage);
+    rt_add_call_hook(kAddCollider, Weapon);
     if (dbg > 1 && kResourceLoad && rt_has_code(kResourceLoad)) rt_add_call_hook(kResourceLoad, ResourceLoad);
 }
