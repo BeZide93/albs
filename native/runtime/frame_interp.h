@@ -35,6 +35,7 @@ uint32_t fi_remap_src(uint32_t va);   /* a GX command's input (moved when the fr
 /* gsp.c gsp_fi_replay: the frame to run again (1, with its lock held until fi_replay_end) */
 int  fi_replay_begin(double t, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start);
 void fi_replay_end(void);
+void fi_forget(void);      /* state.c: another state goes into the game */
 /* main.c: the picture's moment now (0..1 between the last two frames; -1 none); video.c: a picture made lately */
 double fi_moment(double shown);
 double fi_moment_new(double t);

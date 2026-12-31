@@ -1662,6 +1662,13 @@ uint32_t fi_remap_src(uint32_t va) {   /* an input: moved only when the frame ma
     return g_fi_replaying && va >= 0x1F000000u && va < 0x1F600000u && cur_i >= 0 && made_has(&frames[cur_i], va) ? va + FI_SHADOW : va;
 }
 
+/* state.c, as another state goes into the game (the GX worker is quiet): the frames kept are of the game before, and the
+   pictures after a load were made from them until a new frame was whole (2026-12-31; found in 3DNewLand) */
+void fi_forget(void) {
+    pthread_mutex_lock(&L);
+    phase = 0; cur_i = prev_i = -1; rec_i = 0; rec_held = 0;
+    pthread_mutex_unlock(&L);
+}
 /* gsp.c gsp_fi_replay asks for the frame to run again and its moment */
 int fi_replay_begin(double t, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start) {
     pthread_mutex_lock(&L);
