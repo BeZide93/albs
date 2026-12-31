@@ -34,6 +34,9 @@ typedef struct {
     uint32_t key[6]; V4 cf[96];
     V4 dcf[96]; int has_d;       /* its uniforms' change from its match in the frame before (has_d: it had one) */
     uint32_t own[3];             /* the vectors set for it (the others as the draw before it left them) */
+    uint32_t reads[3], table[3]; /* the vectors its shader reads; those of them in a table (the bones: pica_vs_reads) */
+    int effect;                  /* the shader of the game's effects: quads, their values in a table from c1 on (find_particles) */
+    int mesh, bones;             /* one of the game's models: its place or its bones from c25 on, three vectors each; how many vectors it was given */
     int depth;                   /* drawn with a depth test: in the world (the camera's: match_frames) */
     uint32_t khash; int alike, nth, placed;   /* its key, hashed; the frame's draws alike, which of them it is; whether any of them sets a place (c25-c27) */
     int cam_row;                 /* its camera rows (c3-c5) changed as the camera moved: never a jump */
@@ -295,7 +298,10 @@ static int cand_order(const void *x, const void *y) {
 #define WORLD .01f     /* this game's world is drawn a hundredth the size of Super Mario 3D Land's, which the distances here are for */
 #define ROW_CAM 3
 #define ROW_PLACE 25
+#define PART_ROW 1
+#define PART_STEP 10
 #define ROW_SECOND 90   /* the camera again: the meshes with bones are drawn by this one */
+#define BONES_END 85    /* (the last bone's last vector is c84 at most) */
 static void aff_of(const V4 *c, Aff *a) { for (int r = 0; r < 3; r++) { a->m[r][0] = c[r].x; a->m[r][1] = c[r].y; a->m[r][2] = c[r].z; a->m[r][3] = c[r].w; } }
 static int aff_change(const V4 *to, const V4 *from, Aff *d) {   /* d x from = to */
     Aff t, f; aff_of(to, &t); aff_of(from, &f);
@@ -350,6 +356,9 @@ static int axes_of(const V4 *c, double ax[3][3]) {
     }
     return 1;
 }
+/* A draw without a depth test is the interface's, but for the game's models and effects, whose shaders the interface does not use:
+   Link's outline behind a wall, a glow drawn over what it lights. (Those with the camera's turn in their rows: find_camera) */
+static int is_world(const FiDraw *d) { static int old = -1; if (old < 0) old = getenv("PWR_FI_OLD_RUNS") != NULL; return !old && (d->mesh || d->effect); }
 static void find_camera(FiFrame *n, const FiFrame *p) {
     cam_ok = cam_smooth = 0; n->back_ok = 0;
     for (int i = 0; i < n->ndraw; i++) n->draws[i].cam_here = n->draws[i].cam_second = 0;
@@ -380,7 +389,7 @@ static void find_camera(FiFrame *n, const FiFrame *p) {
     for (int i = 0; i < n->ndraw; i++) {   /* the draws with this camera in c3-c5 (each mesh's scale along its axes) */
         double ax[3][3], off = 0;
         n->draws[i].cam_second = 0;
-        if (!n->draws[i].depth) continue;
+        if (!n->draws[i].depth && !is_world(&n->draws[i])) continue;
         if (axes_of(&n->draws[i].cf[ROW_SECOND], ax)) {
             for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) off = fmax(off, fabs(ax[r][c] - cam_axes[r][c]));
             n->draws[i].cam_second = off < 2e-3;
@@ -888,6 +897,49 @@ static void camera_only(const FiFrame *n, int i) {
     if (n->draws[i].cam_here) { for (int r = 0; r < 3; r++) { row_save(ROW_CAM + r); now[r] = saved_cf[ROW_CAM + r]; } camera_rows(n, now, &pica_vs_cf[ROW_CAM]); }
     if (n->draws[i].cam_second) { for (int r = 0; r < 3; r++) { row_save(ROW_SECOND + r); now[r] = saved_cf[ROW_SECOND + r]; } camera_rows(n, now, &pica_vs_cf[ROW_SECOND]); }
 }
+/* A draw of one of the game's models in a picture between: its matrices (c25 on, three vectors each: its place, or its bones) each on
+   the way from the frame before's, whatever the vectors next to them did. A model is given as many as it has bones, and after them lies
+   what older draws left: other models' bones, the particles' tables. Taken with those for one run of changed vectors, most of which
+   jumped, a one bone model's place was held as in N while the camera moved, and the picture between drew it a whole step ahead of the
+   scenery round it, back in step in the next: twice, to the eye. The shadows of the grass and the soldiers, Link's hat, hands and sword
+   and the soldiers' arms went so, most pictures in which any of the sparkles moved (2026-12-30, at the castle: 16 to 51 pixels of 2160 lines).
+   And a model's bones were taken for a table that had moved along (fi_draw_pre) when two of them went alike.
+   Only a model put elsewhere at once (over 2.5 of the world's units in a frame, 250 to 300 pixels, and not the frame before) is as in N,
+   with the camera; so is all of it after a cut. (PWR_FI_OLD_RUNS=1: as before) */
+#define TELEPORT (250.f * WORLD)
+static int blend_bones(const FiFrame *n, const FiFrame *p, int i, int *held) {
+    const FiDraw *d = &n->draws[i], *e = &p->draws[n->match[i]];
+    const V4 *a = e->cf, *b = d->cf;
+    const float k = (float)(1.0 - fi_t);
+    int blended = 0;
+    for (int m = 0; m + 3 <= d->bones; m += 3) {
+        const V4 *x = &a[ROW_PLACE + m], *y = &b[ROW_PLACE + m];
+        if (same16(&x[0], &y[0]) && same16(&x[1], &y[1]) && same16(&x[2], &y[2])) continue;
+        const float mx = y[0].w - x[0].w, my = y[1].w - x[1].w, mz = y[2].w - x[2].w, far = mx * mx + my * my + mz * mz;
+        int jump = m >= e->bones || !isfinite(far);
+        if (!jump && far > TELEPORT * TELEPORT) {   /* (a bone's own is its turn's too, about the model's middle) */
+            jump = 1;
+            if (e->has_d) {
+                const V4 *g = &e->dcf[ROW_PLACE + m];
+                const float ex = mx - g[0].w, ey = my - g[1].w, ez = mz - g[2].w;
+                jump = !(ex * ex + ey * ey + ez * ez < .25f * far);
+            }
+        }
+        if (jump) {
+            *held += 3;
+            if (er_on) for (int r = 0; r < 3; r++) er_hold(d, ROW_PLACE + m + r, &x[r], &y[r]);
+            if (!m) return -1;   /* (its first: the whole of it) */
+            continue;
+        }
+        for (int r = 0; r < 3; r++) {
+            const int c = ROW_PLACE + m + r; V4 *o = &pica_vs_cf[c];
+            row_save(c);
+            o->x = y[r].x + (x[r].x - y[r].x) * k; o->y = y[r].y + (x[r].y - y[r].y) * k; o->z = y[r].z + (x[r].z - y[r].z) * k; o->w = y[r].w + (x[r].w - y[r].w) * k;
+        }
+        blended += 3;
+    }
+    return blended;
+}
 void fi_draw_pre(int indexed) {
     saved_rows[0] = saved_rows[1] = saved_rows[2] = 0;
     if (vb_lo == -2) { const char *e = getenv("PWR_FI_VBCHECK"); vb_lo = -1; if (e) { vb_lo = atoi(e); const char *d = strchr(e, '-'); vb_hi = d ? atoi(d + 1) : vb_lo; } }
@@ -920,6 +972,19 @@ void fi_draw_pre(int indexed) {
         }
         memcpy(d->cf, pica_vs_cf, sizeof d->cf);
         { extern uint32_t pica_regs[]; d->depth = (int)(pica_regs[0x107] & 1); }
+        { extern void pica_vs_reads(uint32_t reads[3], uint32_t table[3]); pica_vs_reads(d->reads, d->table); }
+        {   extern uint32_t pica_cf_set[3];
+            static int lg = -1; if (lg < 0) lg = getenv("PWR_FI_SETLOG") != NULL;
+            static int cnt; if (lg && fi_trace(&cnt, 100)) fprintf(stderr, "fi set: draw %d shader %x texture %x: %08x %08x %08x\n", f->ndraw - 1, d->key[0], d->key[4], pica_cf_set[0], pica_cf_set[1], pica_cf_set[2]);
+            /* The bones a model was given: the vectors set side by side from c25 on, or the ones of the model before it, when it was given
+               none (its next material). Those after them are what older draws left there, which its vertices do not name. */
+            static int given;
+            if (pica_cf_set[0] >> ROW_PLACE & 1) { given = 0; while (ROW_PLACE + given < BONES_END && pica_cf_set[(ROW_PLACE + given) >> 5] >> ((ROW_PLACE + given) & 31) & 1) given++; }
+            d->effect = d->table[0] == ~0u << PART_ROW;
+            d->mesh = d->table[0] == ~0u << ROW_PLACE && given >= 3;
+            d->bones = given;
+            pica_cf_set[0] = pica_cf_set[1] = pica_cf_set[2] = 0;
+        }
         d->has_d = d->cam_row = 0;
         d->own[0] = d->own[1] = d->own[2] = ~0u;
         d->ibh = d->vbh = 0;
@@ -1001,6 +1066,9 @@ void fi_draw_pre(int indexed) {
         if (i < n->ndraw) { fi_why(n, p, i, n->back_ok && (n->draws[i].cam_here | n->draws[i].cam_second) ? "no match, the camera alone" : "no match"); camera_only(n, i); }
         return;
     }
+    static int old_runs = -1; if (old_runs < 0) old_runs = getenv("PWR_FI_OLD_RUNS") != NULL;
+    const FiDraw *di = &n->draws[i];
+    const int mesh = !old_runs && di->mesh && p->draws[n->match[i]].mesh && (di->depth || di->cam_here || di->cam_second);
     /* A batch of objects drawn as in N: its own table of them (a place each, x, y and z beyond 1 with w 0, then their
        size and matrix), sorted again every frame as they come and go. 1-1's butterflies are such batches, by kind (the
        texture): a slot blended with the one of N-1 held another butterfly, and the pictures between drew a butterfly
@@ -1008,7 +1076,8 @@ void fi_draw_pre(int indexed) {
        vector of the table jumped and held the batch already; it keeps the game's 30 a second, as on the 3DS.
        (PWR_FI_BATCHES=1: blended as other draws) */
     {
-        static int batches = -1; if (batches < 0) batches = getenv("PWR_FI_BATCHES") == NULL;
+        static int with = -1; if (with < 0) with = getenv("PWR_FI_BATCHES") == NULL;
+        const int batches = with && !mesh;
         const uint32_t *own = n->draws[i].own;
         int places = 0;
         for (int w = 0; w < 3 && batches; w++) for (uint32_t m = own[w]; m; m &= m - 1) {
@@ -1043,7 +1112,7 @@ void fi_draw_pre(int indexed) {
         static int eff_blend = -1; if (eff_blend < 0) eff_blend = getenv("PWR_FI_BLEND_EFFECTS") != NULL;
         extern uint32_t pica_regs[];
         const uint32_t cnt = n->draws[i].key[3], quads = cnt % 6 == 0 ? cnt / 6 : 0;
-        if (!eff_blend && quads >= 2 && quads <= 64 && !(pica_regs[0x107] & (1u << 12)) && !(pica_regs[0x105] & 1)) {   /* (not with a stencil) */
+        if (!eff_blend && !mesh && quads >= 2 && quads <= 64 && !(pica_regs[0x107] & (1u << 12)) && !(pica_regs[0x105] & 1)) {   /* (not with a stencil) */
             const V4 *a0 = p->draws[n->match[i]].cf;
             uint32_t changed = 0;
             for (int r = 0; r < 96; r++) changed += !same16(&a0[r], &pica_vs_cf[r]);
@@ -1074,7 +1143,7 @@ void fi_draw_pre(int indexed) {
             }
             if (any) fputc('\n', stderr);
         }
-        if (!b2d && !(pica_regs[0x107] & 1)) { fi_why(n, p, i, "no depth test, as in N"); st_draws++; st_jumps++; rp_draws++; rp_jumped++; return; }
+        if (!b2d && !mesh && !(pica_regs[0x107] & 1)) { fi_why(n, p, i, "no depth test, as in N"); st_draws++; st_jumps++; rp_draws++; rp_jumped++; return; }
     }
     {   /* The circle closing on Mario as he loses a life and the black round it (pica_sw.c pica_iris_draw): as in N, both.
            Blended, the circle and the black's square hole about it parted in the pictures between, a rounded square of
@@ -1093,13 +1162,22 @@ void fi_draw_pre(int indexed) {
        bones, side by side) are never part blended, part not; a vector changed alone (a counter) is a run of its own */
     const float k = (float)(1.0 - fi_t);
     int blended = 0, jumped = 0;
+    if (mesh) {
+        if (cam_ok && !cam_smooth) { st_draws++; st_jumps++; rp_draws++; rp_jumped++; fi_why(n, p, i, "a cut, as in N"); return; }
+        const int moved = blend_bones(n, p, i, &jumped);
+        if (moved < 0) { st_draws++; st_jumps++; rp_draws++; rp_jumped++; fi_why(n, p, i, "put elsewhere, the camera alone"); camera_only(n, i); return; }
+        blended = moved;
+    }
     for (int r0 = 0; r0 < 96;) {
+        if (mesh && r0 == ROW_PLACE) { r0 = BONES_END; continue; }   /* (blend_bones) */
         if (same16(&a[r0], &b[r0])) { r0++; continue; }   /* (most) */
+        if (!old_runs && !(di->reads[r0 >> 5] >> (r0 & 31) & 1)) { r0++; continue; }   /* (its shader does not read it: another draw's) */
         float d0 = 0.f;
         for (int c = 0; c < 4; c++) d0 = maxf(d0, fabsf((&a[r0].x)[c] - (&b[r0].x)[c]));
         if (d0 == 0.f) { r0++; continue; }
         int r1 = r0, jumps = 0, broken = 0;   /* the run [r0, r1): changed vectors side by side */
         for (; r1 < 96; r1++) {
+            if (!old_runs && (!(di->reads[r1 >> 5] >> (r1 & 31) & 1) || (mesh && r1 != r0 && (r1 == ROW_CAM || r1 == ROW_CAM + 3 || r1 == ROW_PLACE || r1 == ROW_SECOND || r1 == ROW_SECOND + 3)))) break;
             const float *x = &a[r1].x, *y = &b[r1].x;
             float d = 0.f, m = 0.f, e = 0.f, pd = 0.f;   /* e: how far its change is from the change the frame before (pd) */
             for (int c = 0; c < 4; c++) { d = maxf(d, fabsf(x[c] - y[c])); m = maxf(maxf(m, fabsf(x[c])), fabsf(y[c])); }
@@ -1124,12 +1202,12 @@ void fi_draw_pre(int indexed) {
            that change whole with a character (the world map's star medal slots: a ring to a medal, blended, was an
            empty slot for three pictures) */
         extern uint32_t pica_regs[];
-        int jump = broken || ((pica_regs[0x107] & 1) ? jumps * 2 > r1 - r0 : jumps > 0);
+        int jump = broken || ((mesh || (pica_regs[0x107] & 1)) ? jumps * 2 > r1 - r0 : jumps > 0);
         /* A table that moved along (a run of six or more changed vectors that matches N-1 far better a few vectors over):
            A Link Between Worlds' sparkles keep a matrix per sparkle, three vectors each, and as one goes the others move
            up; blended in place, each was drawn halfway to its neighbor, a sparkle where there is none for a picture (the
            flicker at Lorule Castle's crystals, 2026-12-09). Kept as in N, as a batch. (PWR_FI_BLEND_SHIFTED=1: blended) */
-        if (!jump && r1 - r0 >= 6) {
+        if (!jump && !mesh && r1 - r0 >= 6) {
             static int sh_blend = -1; if (sh_blend < 0) sh_blend = getenv("PWR_FI_BLEND_SHIFTED") != NULL;
             float din = 0.f; for (int r = r0; r < r1; r++) for (int c = 0; c < 4; c++) din += fabsf((&a[r].x)[c] - (&b[r].x)[c]);
             for (int sft = -12; sft <= 12 && !sh_blend && !jump; sft++) {
@@ -1191,7 +1269,7 @@ void fi_draw_pre(int indexed) {
                 steps = fabsf(y[3]) < 16.f && fabsf(moved) > .03f && fabsf(moved - before) > .01f;
             }
             /* the interface's: a piece's part of its picture (two corners, exact 256ths): the digits, one sheet */
-            if (!steps && !steps_blend && !n->draws[i].depth) {
+            if (!steps && !steps_blend && !mesh && !n->draws[i].depth) {
                 int part = 1;
                 for (int c = 0; c < 4 && part; c++) { const float p = x[c] * 256.f, q = y[c] * 256.f; part = fabsf(x[c]) <= 2.f && fabsf(y[c]) <= 2.f && p == rintf(p) && q == rintf(q); }
                 steps = part;
