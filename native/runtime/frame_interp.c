@@ -20,6 +20,7 @@
 #include "pica_int.h"
 #include "gpu.h"
 #include "state.h"
+#include "runtime.h"
 #include "cpu.h"
 #include <math.h>
 #include <pthread.h>
@@ -153,9 +154,11 @@ int fi_loading_frame(int loads) {
     return loading_now;
 }
 
+static void vtx_frame(void);
 static void frame_reset(FiFrame *f) {
     rec_held = 0;
     f->ncmd = 0; f->narena = 0; f->ndraw = 0; f->start.n = 0; f->ok = 0; f->nmade = 0; f->vused = 0; f->njump = 0;
+    vtx_frame();
 }
 /* VRAM [lo, hi) written by the frame: run again, it goes to the shadow copy; what the frame does not write (the textures
    the game put in VRAM when the course loaded) is read where it is */
@@ -901,8 +904,11 @@ static uint32_t vb_hash(uint32_t *ibh) {
    loaders' and indices' offsets from at_pa in loff[] and *ioff (loaders it does not use keep theirs). The bytes taken in
    *used; 0 when there is nothing to copy, a buffer is elsewhere (VRAM), or it does not fit (over 256 KB: the course's own
    meshes, which do not change). frame_interp.c's runs again and pica.c's touch screen replays draw from such copies. */
+static uint32_t copy_still_gen; static int copy_still, copy_no_room;   /* (vtx_copy) */
 int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used, uint32_t loff[12], uint32_t *ioff) {
     extern uint32_t pica_regs[];
+    const uint32_t still_gen = copy_still_gen;
+    copy_still_gen = 0; copy_still = copy_no_room = 0;
     *used = 0;
     const uint32_t base = (pica_regs[0x200] & 0x1fffffffu) << 3, cnt = pica_regs[0x228], ib = pica_regs[0x227];
     if (!cnt || cnt > 65536) return 0;
@@ -922,7 +928,13 @@ int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used
         if (lpa[l] < 0x20000000u || lpa[l] + llen[l] > 0x28000000u) return 0;
         total += (llen[l] + 15) & ~15u;
     }
-    if (total > 0x40000u || total > room) return 0;
+    if (total > 0x40000u) return 0;
+    if (still_gen) {   /* (none of its pages written by the game since then: no copy) */
+        int w = ilen && rt_mem_game_written_since(pa_to_va(base + (ib & 0x0fffffffu)), pa_to_va(base + (ib & 0x0fffffffu)) + ilen, still_gen);
+        for (int l = 0; l < 12 && !w; l++) w = llen[l] && rt_mem_game_written_since(pa_to_va(lpa[l]), pa_to_va(lpa[l]) + llen[l], still_gen);
+        if (!w) { copy_still = 1; return 0; }
+    }
+    if (total > room) { copy_no_room = 1; return 0; }
     const uint32_t at_va = pa_to_va(at_pa);
     if (!at_va) return 0;
     uint32_t pos = 0;
@@ -941,15 +953,24 @@ int pica_buffers_copy(int indexed, uint32_t at_pa, uint32_t room, uint32_t *used
    the copy. The game builds its next frame's effects in the same buffers while a frame is run again (13,476 of 30,500
    such draws of 1-1's effects found theirs changed, 2026-12-06), so the pictures between drew the effects from the next
    frame's vertices, part written, with this frame's uniforms. Buffers in VRAM, and draws over 256 KB (the course's own
-   meshes, which do not change), are read where they are. */
+   meshes, which do not change), are read where they are.
+   So are those the game has not written for VTX_STILL frames (it tells of its writes: runtime.c). They took the area (512 KB a
+   frame) first, and the draws after them, those of the effects among them, found it full: of the draws without a copy 4 of 100 on
+   the road and 1 at Lorule Castle were drawn from changed buffers. (2026-12-30; PWR_FI_COPY_ALL=1: all copied, as before) */
+#define VTX_STILL 8
+static uint32_t still_gens[VTX_STILL]; static unsigned still_n;   /* the writes' generation at each of the last frames' starts */
+static unsigned st_vstill;
+static void vtx_frame(void) { still_gens[still_n++ % VTX_STILL] = rt_mem_gen(); }
 static int vtx_copy(FiFrame *f, int slot, FiDraw *d, int indexed) {
     d->vbase = 0;
     static int off_ = -1; if (off_ < 0) off_ = getenv("PWR_FI_NO_VCOPY") != NULL;
     if (off_) return 0;
     const uint32_t at = FI_VTX_PA + (uint32_t)slot * FI_VTX_AREA + f->vused;
     uint32_t used;
+    static int all_ = -1; if (all_ < 0) all_ = getenv("PWR_FI_COPY_ALL") != NULL;
+    copy_still_gen = all_ || still_n < VTX_STILL ? 0 : still_gens[still_n % VTX_STILL];
     if (!pica_buffers_copy(indexed, at, FI_VTX_AREA - f->vused, &used, d->voff, &d->ioff)) {
-        if (used == 0 && f->vused > FI_VTX_AREA - 0x1000u) st_vfull++;
+        st_vfull += copy_no_room; st_vstill += copy_still;
         return 0;
     }
     f->vused += used;
@@ -1021,12 +1042,12 @@ static void fi_err(const FiFrame *n, const FiFrame *p, int i, int indexed) {
     V4 now[96], A[12], B[12], C[12]; memcpy(now, pica_vs_cf, sizeof now);
     er_vertex(idx, ni, C);
     memcpy(pica_vs_cf, d->cf, sizeof now); er_vertex(idx, ni, B);
-    if (d->nparts && n->back_ok) {   /* the effects: each particle against itself */
+    if (d->nall && n->back_ok) {   /* the effects: each particle against itself (nall: with PWR_FI_NO_PARTICLES=1 too) */
         const double t = fi_t; fi_t = 0; V4 r[3];
         if (d->cam_here) { camera_rows(n, &d->cf[ROW_CAM], r); memcpy(&pica_vs_cf[ROW_CAM], r, sizeof r); }
         if (d->cam_second) { camera_rows(n, &d->cf[ROW_SECOND], r); memcpy(&pica_vs_cf[ROW_SECOND], r, sizeof r); }
         fi_t = t;
-        for (int s = 0; s < d->nparts; s++) { const V4 *b = part_before(n, p, i, s); if (b) memcpy(&pica_vs_cf[PART_ROW + PART_STEP * s], b, PART_STEP * sizeof *b); }
+        for (int s = 0; s < d->nall; s++) { const V4 *b = part_before(n, p, i, s); if (b) memcpy(&pica_vs_cf[PART_ROW + PART_STEP * s], b, PART_STEP * sizeof *b); }
         er_vertex(idx, ni, A);
     } else if (m >= 0) {
         const FiDraw *e = &p->draws[m]; uint32_t keep[14]; int moved = 0;
@@ -1057,6 +1078,20 @@ static void fi_err(const FiFrame *n, const FiFrame *p, int i, int indexed) {
     err /= seen; move /= seen; mx /= seen; my /= seen;
     if (er_seen != g_fi_pictures) { er_seen = g_fi_pictures; er_pics++; }
     er_draws++; er_sum += err;
+    static int far_n;
+    if (err > 20 && d->nall && far_n < 60) {   /* (a particle far off: what of it changed) */
+        far_n++;
+        fprintf(stderr, "fi err far: draw %d texture %x, %.1f px at %.2f, moving %.1f:", i, d->key[4], err, fi_t, move);
+        for (int s = 0; s < d->nall && s < 3; s++) {
+            const V4 *b = &d->cf[PART_ROW + PART_STEP * s], *a = part_before(n, p, i, s);
+            if (!a) { fprintf(stderr, " [%d new]", s); continue; }
+            float mat = 0; for (int r = 7; r < 10; r++) mat += fabsf(a[r].x - b[r].x) + fabsf(a[r].y - b[r].y) + fabsf(a[r].z - b[r].z);
+            fprintf(stderr, " [%d moved %.1f %.1f %.1f, size %.2f %.2f to %.2f %.2f, turned %.2f, turns %.2f %.2f %.2f, way %.2f %.2f %.2f to %.2f %.2f %.2f, matrix %.2f by %.1f %.1f %.1f]", s,
+                    b[4].x - a[4].x, b[4].y - a[4].y, b[4].z - a[4].z, a[1].x, a[1].y, b[1].x, b[1].y, b[1].w - a[1].w, b[6].x - a[6].x, b[6].y - a[6].y, b[6].z - a[6].z,
+                    a[5].x, a[5].y, a[5].z, b[5].x, b[5].y, b[5].z, mat, b[7].w - a[7].w, b[8].w - a[8].w, b[9].w - a[9].w);
+        }
+        fputc('\n', stderr);
+    }
     int e = 0; while (e < er_n && !(er_t[e].shader == d->key[0] && er_t[e].tex == d->key[4] && er_t[e].what == er_what)) e++;
     if (e == er_n) { if (er_n == 1024) return; er_n++; er_t[e].shader = d->key[0]; er_t[e].tex = d->key[4]; er_t[e].what = er_what; }
     er_t[e].n++; er_t[e].err += err; er_t[e].worst = fmax(er_t[e].worst, err); er_t[e].move += move; er_t[e].x += mx; er_t[e].y += my;
@@ -1666,9 +1701,14 @@ void fi_replay_end(void) {
 
 /* main.c, at each tick: where the picture is between N-1 and N now (by the time between the game's frames, from the
    frame's place on the steady timeline; its own time when that is still ahead): 0..1, -1 none.
-   PWR_FI_RAW_TIMES=1: from the frame's own time (as before, a test) */
+   PWR_FI_RAW_TIMES=1: from the frame's own time (as before, a test)
+   shown: the time the picture stands for on the clock of now_s: the one it is due at, all pictures the same while after it, never when
+   this happens to be asked. The caller's work before that (the input, the cheats, the camera) takes another time each time, up to 1.2 ms
+   at 144 and 3.6 at 240 pictures a second, and the steps between the pictures were as uneven: at 240 over a tenth off in 52 of 100, now
+   in none. The pictures may be any time apart, and that time may change with each: a moment depends on its time alone, never on how many
+   pictures a frame has, and never goes back behind the one before it. (2026-12-30; PWR_FI_ASKED_TIMES=1: from when it is asked, as before) */
 static int behind(void);
-double fi_moment(void) {
+double fi_moment(double shown) {
     static int raw = -1; if (raw < 0) raw = getenv("PWR_FI_RAW_TIMES") != NULL;
     pthread_mutex_lock(&L);
     const int ok = cur_i >= 0 && frames[cur_i].ok;
@@ -1676,16 +1716,30 @@ double fi_moment(void) {
     const unsigned seq = ok ? frames[cur_i].seq : 0;
     pthread_mutex_unlock(&L);
     if (own < 0) return -1;
-    const double at = now_s();
+    static int asked = -1; if (asked < 0) asked = getenv("PWR_FI_ASKED_TIMES") != NULL;
+    static double last_at; const double now = now_s();
+    double at = asked || !(shown > now - .05) || shown > now + .05 ? now : shown;   /* (long past: a stall) */
+    if (at < last_at && last_at - at < .05) at = last_at;
+    last_at = at;
     path_at = at;
     const double done = raw || anchor > at ? own : anchor;
     const double t = (at - done) / period;
     {   /* PWR_FI_TRACE=1: each moment asked, the frame's age and the period (the first 400) */
         static int n;
-        if (fi_trace(&n, 400)) { fprintf(stderr, "fi: moment %.3f (frame %.1f ms old, period %.1f ms, frame %u, at %.4f)\n", t, (at - done) * 1e3, period * 1e3, seq, at); }
+        if (fi_trace(&n, 400)) { fprintf(stderr, "fi: moment %.3f (frame %.1f ms old, period %.1f ms, frame %u, at %.5f, asked %.2f ms after it was due)\n", t, (at - done) * 1e3, period * 1e3, seq, at, (now - shown) * 1e3); }
     }
     if (behind()) return -1;   /* (none: the game's own frame) */
     return t < 0 ? 0 : t > 1 ? 1 : t;
+}
+/* main.c, with no fixed rate: a moment worth a picture, or -1: after the end of the way from N-1 to N, once the picture there
+   is made, there is nothing new till the game's next frame; and less than 1/1000 s on is no other picture either */
+double fi_moment_new(double t) {
+    static unsigned of; static double was = -1;
+    if (t < 0) return t;
+    pthread_mutex_lock(&L); const unsigned seq = cur_i >= 0 ? frames[cur_i].seq : 0; pthread_mutex_unlock(&L);
+    if (seq == of && was >= 0 && (t <= was || (t < 1 && (t - was) * period < 0.001))) return -1;
+    of = seq; was = t;
+    return t;
 }
 /* pica.c, while running frame N again: whether the game's own frame N had the touch screen's menu drawn into it (a fade
    after the file select has none: the menu put into its pictures anyway blinked over it, 2026-12-05) */
@@ -1712,6 +1766,7 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     else fprintf(stderr, "[perf] frame interpolation: no pictures (%u asked)\n", requests);
     if (st_vcopies) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers copied for the runs again, %.0f KB a frame%s\n", st_vcopies,
                             st_frames ? st_vcopy / 1024.0 / st_frames : 0.0, st_vfull ? " (the area filled in some)" : "");
+    if (st_vstill) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers not copied, the game leaves them as they are; %u found no room\n", st_vstill, st_vfull);
     if (st_jruns) fprintf(stderr, "[perf] frame interpolation: %u jumps to other command buffers run again from their copies, %u of them changed by the game by then (0 without PWR_FI_JUMPDIFF=1)\n",
                           st_jruns, st_jdiff);
     if (st_stood) fprintf(stderr, "[perf] frame interpolation: %u places in the world taken for steps, in %u pictures\n", st_stood, st_stood_pics);
@@ -1730,6 +1785,6 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     if (g_fi_far_count) { fprintf(stderr, "[perf] frame interpolation: %u draws paired far out of line with their alike, drawn as in N\n", g_fi_far_count); g_fi_far_count = 0; }
     if (g_fi_part_count) { fprintf(stderr, "[perf] frame interpolation: %u draws matched with another part of their mesh in the frame before\n", g_fi_part_count); g_fi_part_count = 0; }
     st_jruns = st_jdiff = 0;
-    st_pictures = st_draws = st_blended = st_jumps = st_batches = st_frames = st_repeats = st_shifted = 0; st_vcopy = st_vcopies = st_vfull = 0; st_ms = st_t = 0;
+    st_pictures = st_draws = st_blended = st_jumps = st_batches = st_frames = st_repeats = st_shifted = 0; st_vcopy = st_vcopies = st_vfull = st_vstill = 0; st_ms = st_t = 0;
     pthread_mutex_unlock(&L);
 }

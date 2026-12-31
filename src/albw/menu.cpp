@@ -1067,12 +1067,12 @@ void Overlay::PageVideo(Edit& s) {
     {
         const auto& choices = FrameRate::Choices;
         int at = static_cast<int>(std::find(choices.begin(), choices.end(), p.frame_rate) - choices.begin());
-        static constexpr std::array<const char*, 4> names{"60 FPS", "90 FPS", "120 FPS", "144 FPS"};
+        static constexpr std::array<const char*, 5> names{"60 FPS", "90 FPS", "120 FPS", "144 FPS", "Unlimited"};
         if (one_of("Frame rate", &at, names, s.player)) p.frame_rate = choices[static_cast<std::size_t>(at)];
-        Rows::Note("60 is the game's own. Above it, pictures are made between the game's frames: experimental (some effects and moving pieces may flicker or jump).");
+        Rows::Note("60 is the game's own. Above it, pictures are made between the game's frames: experimental (some effects and moving pieces may flicker or jump). Unlimited: as many as your display shows, or with V-Sync off as many as this device can make. The game itself always runs at its own speed.");
     }
     s.emulator |= Rows::Switch("V-Sync", &e.vsync);
-    Rows::Note("Each picture is shown whole, without tearing.");
+    Rows::Note("Each picture is shown whole, without tearing, and none faster than your display shows them.");
 
     Rows::Heading("View");
     Rows::BeginDisabled(original);

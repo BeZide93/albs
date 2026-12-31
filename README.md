@@ -57,7 +57,7 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
   touch screen does is out of reach.
   A new file's **Rename** opens a name box over the game (the 3DS's keyboard, typed on yours).
   **3DS mode** shows the game as the 3DS does instead: both screens, the mouse as the stylus.
-- **60 FPS as the game runs it, and 90, 120 or 144 FPS (experimental)** by frame interpolation
+- **60 FPS as the game runs it, and 90, 120, 144 FPS or unlimited (experimental)** by frame interpolation
   (pictures between the game's frames).
 - **Up to 4K internal resolution** (9x, 2160 lines) and beyond, FSR 1 upscaling, FXAA,
   anisotropic filtering, video presets; Vulkan or OpenGL.
