@@ -2105,20 +2105,35 @@ static void replay(const DrawRec *r, VkPipeline *bound) {
         if (!st_valid || lscm != r->scmask) { vkCmdSetStencilCompareMask(cb_draw, VK_STENCIL_FACE_FRONT_AND_BACK, r->scmask); lscm = r->scmask; }
         if (!st_valid || lswm != r->swmask) { vkCmdSetStencilWriteMask(cb_draw, VK_STENCIL_FACE_FRONT_AND_BACK, r->swmask); lswm = r->swmask; }
     }
+    const int fresh = !st_valid;
     st_valid = 1;
-    VkWriteDescriptorSet w[8];
+    /* the draw's buffers and textures: only those that changed since the draw before (what was pushed stays for the rest of
+       the command buffer), all eight where the device has no push descriptors, whose stand-in is a new set each time.
+       PWR_VK_PUSH_ALL=1: all, always (A/B) */
+    static VkDescriptorBufferInfo lb[5]; static VkDescriptorImageInfo li[3]; static uint32_t have; static int push_all = -1;
+    if (push_all < 0) push_all = getenv("PWR_VK_PUSH_ALL") != NULL || !vk_push_native();
+    if (fresh || push_all) have = 0;
+    VkWriteDescriptorSet w[8]; uint32_t nw = 0;
     static const uint32_t bind[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
     static const VkDescriptorType ty[8] = { VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
         VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
         VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER };
-    for (int i = 0; i < 8; i++) {
-        w[i] = (VkWriteDescriptorSet){ .sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = bind[i], .descriptorCount = 1, .descriptorType = ty[i] };
-        if (i < 2) w[i].pBufferInfo = &r->b[i]; else if (i < 5) w[i].pImageInfo = &r->ii[i - 2]; else w[i].pBufferInfo = &r->b[i - 3];
+    for (int i = 0; i < (r->gpu ? 8 : 5); i++) {
+        const int img = i >= 2 && i < 5, k = img ? i - 2 : i < 2 ? i : i - 3;
+        if (have >> i & 1) {
+            if (img ? li[k].sampler == r->ii[k].sampler && li[k].imageView == r->ii[k].imageView && li[k].imageLayout == r->ii[k].imageLayout
+                    : lb[k].buffer == r->b[k].buffer && lb[k].offset == r->b[k].offset && lb[k].range == r->b[k].range) continue;
+        }
+        have |= 1u << i;
+        if (img) li[k] = r->ii[k]; else lb[k] = r->b[k];
+        w[nw] = (VkWriteDescriptorSet){ .sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstBinding = bind[i], .descriptorCount = 1, .descriptorType = ty[i] };
+        if (img) w[nw].pImageInfo = &r->ii[k]; else w[nw].pBufferInfo = &r->b[k];
+        nw++;
     }
-    vk_push(&sets[cur_set].push, cb_draw, VK_PIPELINE_BIND_POINT_GRAPHICS, playout, 0, r->gpu ? 8 : 5, w);
+    if (nw) vk_push(&sets[cur_set].push, cb_draw, VK_PIPELINE_BIND_POINT_GRAPHICS, playout, 0, nw, w);
     if (!r->gpu) vkCmdBindVertexBuffers(cb_draw, 0, 1, &vbuf.buf, &r->voff);
-    vkCmdBindIndexBuffer(cb_draw, ibuf.buf, r->ioff, VK_INDEX_TYPE_UINT32);
-    if (dbg != DBG_NODRAW) vkCmdDrawIndexed(cb_draw, r->nidx, 1, 0, 0, 0);
+    if (fresh) vkCmdBindIndexBuffer(cb_draw, ibuf.buf, 0, VK_INDEX_TYPE_UINT32);   /* (the batch's ring, each draw from its place in it) */
+    if (dbg != DBG_NODRAW) vkCmdDrawIndexed(cb_draw, r->nidx, 1, (uint32_t)(r->ioff / 4), 0, 0);
 }
 
 /* A pass whose draws neither test nor write depth or stencil (the game's full-screen effects: four in five passes, with
