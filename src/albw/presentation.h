@@ -122,7 +122,7 @@ inline std::atomic<bool> seamless{false};
 /// The land and fixed things of every overworld area around Link's stay loaded and drawn (native/runtime/albw/neighbours.cpp).
 inline std::atomic<bool> around{true};
 /// What lives in the overworld areas around Link's is there and goes on too, and stays when he walks over (living.cpp).
-inline std::atomic<bool> living{true};
+inline std::atomic<bool> living{false};
 
 /// Link's tunics' and their caps' colors (the green, the blue, the red one): 0 the game's own, else 0x1RRGGBB (albw/tunic_colors.h;
 /// native/runtime/albw/tunic_colors.cpp colors the cloth).
