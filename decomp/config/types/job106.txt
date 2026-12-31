@@ -1,0 +1,574 @@
+class 006F7660 MiniGameStartDelegate
+class 006F7D34 MiniGameCheckDelegate
+class 006F7AD0 MiniGameEndDelegate
+class 006F76F0 EnemyJewelRockModelDelegate
+class 006F7740 EnemyBlackShueyesEmptyDelegate
+class 006F77E0 KimoSelectorCancelDelegate
+class 006F7800 sead::CalculateTaskDelegate
+class 006F7810 sead::FaderTaskDelegate
+class 006F7820 sead::TaskCtrDelegate
+class 006F7830 sead::MethodTreeNodeDelegate
+class 006F7840 sead::TaskDelegate
+class 006F7850 sead::TaskCtrStereoDelegate
+class 006F7AAC WorldRendererCmdlistDelegate
+class 006F7AC4 SceneCreatedDelegate
+class 006F7AE8 WallTracerPolygonDelegate
+class 006F7C44 WallTracerShapeDelegate
+class 006F7AF4 EnemyDeguRockEmptyDelegate
+class 006F7B00 TaskStaffrollCalcDelegate
+class 006F7B0C TaskFileSelectCalcDelegate
+class 006F7B24 FlowPlayerCalcDelegate
+class 006F7B30 HangonGaugeCalcDelegate
+class 006F7B78 DemoMgrCalcDelegate
+class 006F7B90 StageMgrCalcDelegate
+class 006F7BA8 GameOverEventCalcDelegate
+class 006F7B6C MaterialHookDelegate
+class 006F7B9C StageMgrLoadDelegate
+class 006F7BE4 CollectContentsLoadDelegate
+class 006F7BB4 SoundSourceMainSendDelegate
+class 006F7BC0 SoundSourceFxSendDelegate
+class 006F7BCC SoundPlayerVolumeDelegate
+class 006F7C08 sead::FaderTaskCreatedDelegate
+class 006F7C20 EnemyMediumCameraDelegate
+class 006F7D28 sead::TaskMgrThreadDelegate
+class C_006F6AD8 sead::HeapSafeString
+class S_00689E08 ShapeTriangles
+class S_0068B1E4 SceneCameraParamArray
+class S_C_006F43D0_14 FaderCallback
+class S_C_006E0850_18C CmdlistDoneCallback
+class 006F54BC EventReceiver
+class 006F54FC sead::TaskDelegateSlot
+class 006F6EBC ModelResourceFactory
+class 006F6EE4 CtpkResourceFactory
+class 006F6F0C ArchiveResourceFactory
+class 006F6F34 KclResourceFactory
+same S_00689C64 sead::ListImpl
+same S_00689C78 sead::ListImpl
+enum Library/CurveType u8 { cCurveType_Linear = 0, cCurveType_Hermit = 1, cCurveType_Step = 2, cCurveType_Sin = 3, cCurveType_Cos = 4, cCurveType_SinPow2 = 5, cCurveType_Linear2D = 6, cCurveType_Hermit2D = 7, cCurveType_Step2D = 8, cCurveType_NonuniformSpline = 9, cCurveType_Hermit2DSmooth = 10 }
+struct DirtyLayoutArray 28C sead::PtrArrayImpl
+struct DefaultShaderDrawList 1C sead::PtrArrayImpl
+struct MapSlitMeshArray 14 sead::PtrArrayImpl
+struct StereoMatrices 80
+size MiniGameStartDelegate 10
+size MiniGameCheckDelegate 10
+size MiniGameEndDelegate 10
+size EnemyJewelRockModelDelegate 10
+size EnemyBlackShueyesEmptyDelegate 10
+size KimoSelectorCancelDelegate 10
+size sead::CalculateTaskDelegate 10
+size sead::FaderTaskDelegate 10
+size sead::TaskCtrDelegate 10
+size sead::MethodTreeNodeDelegate 10
+size sead::TaskDelegate 10
+size sead::TaskCtrStereoDelegate 10
+size WorldRendererCmdlistDelegate 10
+size SceneCreatedDelegate 10
+size WallTracerPolygonDelegate 10
+size WallTracerShapeDelegate 10
+size EnemyDeguRockEmptyDelegate 10
+size TaskStaffrollCalcDelegate 10
+size TaskFileSelectCalcDelegate 10
+size ShadowLinkBattleDelegate 10
+size FlowPlayerCalcDelegate 10
+size HangonGaugeCalcDelegate 10
+size DemoMgrCalcDelegate 10
+size StageMgrCalcDelegate 10
+size GameOverEventCalcDelegate 10
+size AreaNoCalcWallNrmDelegate 10
+size MaterialHookDelegate 10
+size StageMgrLoadDelegate 10
+size CollectContentsLoadDelegate 10
+size SoundSourceMainSendDelegate 10
+size SoundSourceFxSendDelegate 10
+size SoundPlayerVolumeDelegate 10
+size sead::FaderTaskCreatedDelegate 10
+size EnemyMediumCameraDelegate 10
+size sead::TaskMgrThreadDelegate 10
+size MojLiftIceTouchDelegate 10
+size ObjPendantDelegate 10
+size EnemyBubbleModelDelegate 10
+size MojJumpStandTouchDelegate 10
+size ObjKeySmallGetDelegate 10
+size EnemyEyegoreTouchDelegate 10
+size ObjKinStaDelegate 10
+size MassIceBlockTouchDelegate 10
+size BgmMgrDelegate 10
+size AreaEventTalkEndDelegate 10
+size EnemyDeguRockModelDelegate 10
+size EnemyDeguRockCameraDelegate 10
+size EnemyTogegomaTouchDelegate 10
+size EnemyIceBubbleModelDelegate 10
+size ObjIceFloatingTouchDelegate 10
+size ObjMagicBottleDelegate 10
+size MojRaftTouchDelegate 10
+size EnemyHagureBossTouchDelegate 10
+size TagSwitchPauseDelegate 10
+size MojBeltConveyorTouchDelegate 10
+size NpcTurtleMotherTouchDelegate 10
+size EnemyShooterStateBaseModelDelegate 10
+size ObjTurtleBulliedStartDelegate 10
+size SelectPowerUpDelegate 10
+size TagMiniGameTowerStartDelegate 10
+size TouchDelegate 10
+size ShapeTriangles 8
+size SceneCameraParamArray 14
+size nw::font::RectDrawer 30
+file C_006F7660 Minigame/MiniGameStartDelegate
+file C_006F7D34 Minigame/MiniGameCheckDelegate
+file C_006F7AD0 Minigame/MiniGameEndDelegate
+file C_006F76F0 Actor/Boss/EnemyJewelRockModelDelegate
+file C_006F7740 Actor/Boss/EnemyBlackShueyesEmptyDelegate
+file C_006F77E0 Menu/KimoSelectorCancelDelegate
+file C_006F7800 System/CalculateTaskDelegate
+file C_006F7810 System/FaderTaskDelegate
+file C_006F7820 System/TaskCtrDelegate
+file C_006F7830 System/MethodTreeNodeDelegate
+file C_006F7840 System/TaskDelegate
+file C_006F7850 System/TaskCtrStereoDelegate
+file C_006F7AAC Gfx/WorldRendererCmdlistDelegate
+file C_006F7AC4 Scene/SceneCreatedDelegate
+file C_006F7AE8 Collision/WallTracerPolygonDelegate
+file C_006F7C44 Collision/WallTracerShapeDelegate
+file C_006F7AF4 Actor/Boss/EnemyDeguRockEmptyDelegate
+file C_006F7B00 Scene/TaskStaffrollCalcDelegate
+file C_006F7B0C Scene/TaskFileSelectCalcDelegate
+file C_006F7B24 Event/FlowPlayerCalcDelegate
+file C_006F7B30 Hud/HangonGaugeCalcDelegate
+file C_006F7B78 Cutscene/DemoMgrCalcDelegate
+file C_006F7B90 Scene/StageMgrCalcDelegate
+file C_006F7BA8 Event/GameOverEventCalcDelegate
+file C_006F7B6C Gfx/MaterialHookDelegate
+file C_006F7B9C Scene/StageMgrLoadDelegate
+file C_006F7BE4 Menu/CollectContentsLoadDelegate
+file C_006F7BB4 Sound/SoundSourceMainSendDelegate
+file C_006F7BC0 Sound/SoundSourceFxSendDelegate
+file C_006F7BCC Sound/SoundPlayerVolumeDelegate
+file C_006F7C08 System/FaderTaskCreatedDelegate
+file C_006F7C20 Actor/Boss/EnemyMediumCameraDelegate
+file C_006F7D28 System/TaskMgrThreadDelegate
+file C_006F54BC Event/EventReceiver
+file C_006F54DC Library/AssertEventSlot
+file C_006F54EC Library/AssertEvent
+file C_006F54FC System/TaskDelegateSlot
+file C_006F6EBC Resource/ModelResourceFactory
+file C_006F6EE4 Resource/CtpkResourceFactory
+file C_006F6F0C Resource/ArchiveResourceFactory
+file C_006F6F34 Resource/KclResourceFactory
+file C_006F6F5C Resource/DirectResourceFactory
+file C_006F6AD8 Library/HeapSafeString
+file F_006875AC Library/StringParse
+file F_00687EA0 Actor/Object/CastToFlatLightArrow
+file F_006881DC Scene/TaskCreators
+file F_0068906C Math/NormalizeVector
+file F_00689800 Library/BufferedSafeString
+file F_00689A64 Library/WideBufferedSafeString
+file F_00689C48 Library/ListConstruct
+file F_00689DF8 Math/CurveFunctions
+file F_0068B074 Math/RayPlane
+file F_0068B1E4 Math/BoundBox3f
+file F_0068C53C Collision/ClipPolygon
+file F_0068C690 Math/Interpolation
+file F_0068FDFC Gfx/MaterialAnim
+file F_00690C88 Gfx/H3dAnimElement
+file F_0069141C Library/TextWriterBase
+file F_00691568 Library/FindText
+file F_006916F0 Library/CompareText
+file F_00691D84 Cutscene/DemoScriptFind
+file F_00692110 Library/Empty
+file C_006F7640 Actor/Object/ObjPendantDelegate
+file C_006F7650 Actor/Enemy/EnemyBubbleModelDelegate
+file C_006F76B0 Actor/Boss/EnemyDeguRockModelDelegate
+file C_006F76E0 Actor/Enemy/EnemyIceBubbleModelDelegate
+file C_006F7760 Actor/Boss/BossEventDelegate
+file C_006F7770 Actor/Boss/EnemyMediumGanonWaitDelegate
+file C_006F7790 Actor/Enemy/EnemyShooterStateBaseModelDelegate
+file C_006F77A0 Actor/Enemy/EnemySoldierStateBaseModelDelegate
+file C_006F77D0 Menu/MainSystemBaseDelegate
+file C_006F7B18 Minigame/ShadowLinkBattleDelegate
+file C_006F7B54 Actor/Boss/BossEventCalcDelegate
+file C_006F7B60 Actor/Boss/EnemyMediumGanonWaitCalcDelegate
+file C_006F7C2C Actor/Enemy/EnemyEyegoreTouchDelegate
+file C_006F7C50 Actor/Boss/EnemyDeguRockCameraDelegate
+file C_006F7C5C Actor/Boss/EnemyTogegomaTouchDelegate
+file C_006F7C80 Actor/Boss/EnemyHagureBossTouchDelegate
+file C_006F7CA4 Actor/Boss/EnemyMediumGanonCameraDelegate
+file C_006F7CBC Actor/Object/PushPullActorTouchDelegate
+file C_006F7670 Actor/Object/ObjKeySmallGetDelegate
+file C_006F7680 Actor/Object/ObjDemonDelegate
+file C_006F76C0 Actor/Object/ObjTurtleTurnStartDelegate
+file C_006F76D0 Actor/Object/ObjTurtleWallStartDelegate
+file C_006F7700 Actor/Object/ObjMagicBottleDelegate
+file C_006F7C74 Actor/Object/ObjIceFloatingTouchDelegate
+file C_006F77C0 Actor/Object/ObjKinStaDelegate
+file C_006F7BD8 Collision/KclPolygonDelegate
+file C_006F7C98 Actor/Npc/NpcTurtleMotherTouchDelegate
+file C_006F7C38 Collision/TouchDelegate
+file C_006F7690 Actor/Object/RupeeDelegate
+file C_006F76A0 Event/AreaEventTalkEndDelegate
+file C_006F7720 Actor/TagSwitchPauseDelegate
+file C_006F7750 Actor/Object/MojHeartDelegate
+file C_006F7780 Actor/TagCameraFocusEnemyDelegate
+file C_006F77B0 Actor/Object/TagMiniGameTowerStartDelegate
+file C_006F7B48 Actor/Object/AreaNoCalcWallNrmDelegate
+file C_006F7C14 Actor/Object/MojLiftIceTouchDelegate
+file C_006F7C8C Actor/Object/MojBeltConveyorTouchDelegate
+file C_006F7CB0 Actor/Object/MojJumpStandTouchDelegate
+file C_006F7CC8 Actor/Object/MojRaftTouchDelegate
+file C_006F7CD4 Actor/Object/MapBlockTouchDelegate
+file C_006F7CE0 Actor/Object/MojSeesawTouchDelegate
+file C_006F7CF8 Actor/Object/MassIceBlockTouchDelegate
+note MiniGameStartDelegate What the manager of the minigames calls when one starts: a function for each game.
+note MiniGameCheckDelegate A question to the manager of the minigames for each game: whether its time runs, and whether it goes on.
+note MiniGameEndDelegate What the manager of the minigames calls when one ends: a function for each game.
+note EnemyJewelRockModelDelegate Changes joints of the model while they are being calculated.
+note EnemyBlackShueyesEmptyDelegate Is made without a function and never gets one.
+note KimoSelectorCancelDelegate Is called when B is pressed while a kind of monster part is being chosen.
+note sead::CalculateTaskDelegate Calls the calc of a task from its node in the tree of what runs in a frame.
+note sead::FaderTaskDelegate Calls a fader from its nodes in the tree of what runs in a frame.
+note sead::TaskCtrDelegate Calls the calc and the draw functions for both screens from their nodes in the tree of what runs in a frame.
+note sead::MethodTreeNodeDelegate What a MethodTreeNode has as long as no function is bound to it.
+note sead::TaskDelegate Calls the calc and the draw of a task from their nodes in the tree of what runs in a frame.
+note sead::TaskCtrStereoDelegate Calls the draw function for the right eye from its node in the tree of what runs in a frame.
+note WorldRendererCmdlistDelegate Is called by the framework when the graphics chip is done with a list of commands.
+note SceneCreatedDelegate Tells the scene manager that the task of the next scene is there.
+note WallTracerPolygonDelegate Passes the triangles near the wall on to a WallTracer.
+note WallTracerShapeDelegate Passes the simple shapes near the wall on to a WallTracer.
+note EnemyDeguRockEmptyDelegate Its function does nothing, and nobody calls it.
+note MaterialHookDelegate Calls a MaterialHook when a mesh with it is drawn.
+note StageMgrLoadDelegate Loads the archive of a stage on the thread for loading.
+note CollectContentsLoadDelegate Loads the layout of the collection on the thread for loading.
+note SoundSourceMainSendDelegate Gets the value of a Fader whenever it changes.
+note SoundSourceFxSendDelegate Gets the value of a Fader whenever it changes.
+note SoundPlayerVolumeDelegate Gets the value of a Fader whenever it changes: the volume of a player.
+note sead::FaderTaskCreatedDelegate Tells a fader that the task it leads to is there.
+note EnemyMediumCameraDelegate Moves the camera while the boss gets angry.
+note sead::TaskMgrThreadDelegate Prepares tasks on a thread of their own.
+note 00689C48 Sorts a list of pointers by their addresses.
+note ShapeTriangles The triangles that stand for one type of a simple shape, for checks that only know triangles.
+note 0068A368 Was not made for this console: always 0.
+note 00689E18 The value whose turn it is, without a transition.
+note 00689E6C Pairs of a value and a slope, at equal distances.
+note 00689F5C Values at equal distances with straight lines between them.
+note 00689FCC Pairs of a time and a value, without a transition.
+note 0068A080 Triples of a time, a value and a slope.
+note 0068A19C Pairs of a time and a value, with straight lines between them.
+note 00715240 By CurveType.
+note SceneCameraParamArray The settings of one course's stages, with the memory they come from.
+note 0068FDFC As applyMaterialAnim, but the curves start from the keys that they found last time.
+note 00691568 Where the part occurs last, or -1.
+note 006919D8 Where the part occurs first, or -1.
+note 0069190C Compares no more than so many characters.
+note 00689894 A length of -1: the whole text. Returns how many characters were copied.
+note FaderCallback Whoever wants the value of a Fader whenever it changes.
+note 00689A64 A length of -1: the whole text. Returns how many characters were copied.
+note 00689800 A length of -1: the whole text. Returns how many characters were copied.
+note 006893D8 Destroys the factory and frees its memory.
+note 0068940C Destroys the factory and frees its memory.
+note 006894BC Destroys the factory and frees its memory.
+note 006894FC Destroys the factory and frees its memory.
+note 00689530 Destroys the factory and frees its memory.
+note 00689564 Destroys the factory and frees its memory.
+note 00691F18 For powf, which calculates with the bits of a float.
+note 0068B074 As intersectRayPlane.
+note LayoutResourceFactory Makes the resources for layout archives.
+note ModelResourceFactory Makes the resources for models.
+note CtpkResourceFactory Makes the resources for texture packages.
+note ArchiveResourceFactory Makes the resources for archives.
+note KclResourceFactory Makes the resources for the collision of a room.
+note sead::HeapSafeString A copy of a text in memory of its own.
+field MiniGameStartDelegate 4 MiniGameMgr* mOwner
+field MiniGameStartDelegate 8 s32 mFunction[2]
+field MiniGameCheckDelegate 4 MiniGameMgr* mOwner
+field MiniGameCheckDelegate 8 s32 mFunction[2]
+field MiniGameEndDelegate 4 MiniGameMgr* mOwner
+field MiniGameEndDelegate 8 s32 mFunction[2]
+field EnemyJewelRockModelDelegate 4 EnemyJewelRock* mOwner
+field EnemyJewelRockModelDelegate 8 s32 mFunction[2]
+field EnemyBlackShueyesEmptyDelegate 4 EnemyBlackShueyes* mOwner
+field EnemyBlackShueyesEmptyDelegate 8 s32 mFunction[2]
+field KimoSelectorCancelDelegate 4 SellKimo* mOwner
+field KimoSelectorCancelDelegate 8 s32 mFunction[2]
+field sead::CalculateTaskDelegate 4 sead::CalculateTask* mOwner
+field sead::CalculateTaskDelegate 8 s32 mFunction[2]
+field sead::FaderTaskDelegate 4 sead::FaderTaskBase* mOwner
+field sead::FaderTaskDelegate 8 s32 mFunction[2]
+field sead::TaskCtrDelegate 4 sead::TaskCtr* mOwner
+field sead::TaskCtrDelegate 8 s32 mFunction[2]
+field sead::MethodTreeNodeDelegate 4 void* mOwner
+field sead::MethodTreeNodeDelegate 8 s32 mFunction[2]
+field sead::TaskDelegate 4 sead::Task* mOwner
+field sead::TaskDelegate 8 s32 mFunction[2]
+field sead::TaskCtrStereoDelegate 4 sead::TaskCtrStereo* mOwner
+field sead::TaskCtrStereoDelegate 8 s32 mFunction[2]
+field WorldRendererCmdlistDelegate 4 WorldRenderer* mOwner
+field WorldRendererCmdlistDelegate 8 s32 mFunction[2]
+field SceneCreatedDelegate 4 SceneMgr* mOwner
+field SceneCreatedDelegate 8 s32 mFunction[2]
+field WallTracerPolygonDelegate 4 WallTracer* mOwner
+field WallTracerPolygonDelegate 8 s32 mFunction[2]
+field WallTracerShapeDelegate 4 WallTracer* mOwner
+field WallTracerShapeDelegate 8 s32 mFunction[2]
+field EnemyDeguRockEmptyDelegate 4 EnemyDeguRock* mOwner
+field EnemyDeguRockEmptyDelegate 8 s32 mFunction[2]
+field TaskStaffrollCalcDelegate 4 TaskStaffroll* mOwner
+field TaskStaffrollCalcDelegate 8 s32 mFunction[2]
+field TaskFileSelectCalcDelegate 4 TaskFileSelect* mOwner
+field TaskFileSelectCalcDelegate 8 s32 mFunction[2]
+field FlowPlayerCalcDelegate 4 FlowPlayer* mOwner
+field FlowPlayerCalcDelegate 8 s32 mFunction[2]
+field HangonGaugeCalcDelegate 4 HangonGauge* mOwner
+field HangonGaugeCalcDelegate 8 s32 mFunction[2]
+field DemoMgrCalcDelegate 4 DemoMgr* mOwner
+field DemoMgrCalcDelegate 8 s32 mFunction[2]
+field StageMgrCalcDelegate 4 StageMgr* mOwner
+field StageMgrCalcDelegate 8 s32 mFunction[2]
+field GameOverEventCalcDelegate 4 GameOverEvent* mOwner
+field GameOverEventCalcDelegate 8 s32 mFunction[2]
+field AreaNoCalcWallNrmDelegate 4 AreaNoCalcWallNrm* mOwner
+field AreaNoCalcWallNrmDelegate 8 s32 mFunction[2]
+field MaterialHookDelegate 4 MaterialHook* mOwner
+field MaterialHookDelegate 8 s32 mFunction[2]
+field StageMgrLoadDelegate 4 StageMgr* mOwner
+field StageMgrLoadDelegate 8 s32 mFunction[2]
+field CollectContentsLoadDelegate 4 CollectContents* mOwner
+field CollectContentsLoadDelegate 8 s32 mFunction[2]
+field SoundSourceMainSendDelegate 4 SoundSourceMainSendSetter* mOwner
+field SoundSourceMainSendDelegate 8 s32 mFunction[2]
+field SoundSourceFxSendDelegate 4 SoundSourceFxSendSetter* mOwner
+field SoundSourceFxSendDelegate 8 s32 mFunction[2]
+field SoundPlayerVolumeDelegate 4 nw::snd::SoundPlayer** mOwner
+field SoundPlayerVolumeDelegate 8 s32 mFunction[2]
+field sead::FaderTaskCreatedDelegate 4 sead::FaderTaskBase* mOwner
+field sead::FaderTaskCreatedDelegate 8 s32 mFunction[2]
+field EnemyMediumCameraDelegate 4 EnemyMedium* mOwner
+field EnemyMediumCameraDelegate 8 s32 mFunction[2]
+field sead::TaskMgrThreadDelegate 4 sead::TaskMgr* mOwner
+field sead::TaskMgrThreadDelegate 8 s32 mFunction[2]
+field KimoSelector 50 KimoSelectorCancelDelegate mCancelDelegate
+field DirtyLayoutArray C void* mBuffer[160]
+field DefaultShaderDrawList C void* mBuffer[4]
+field DefaultShaderMgr 37AF4 DefaultShaderDrawList mDrawLists[3]
+field MapSlitMeshArray C void* mBuffer[2]
+field ShapeTriangles 0 s32 mNum
+field ShapeTriangles 4 CollisionTriangle* mTriangles
+field sead::hostio::CurveDataInfo 0 CurveType mCurveType
+field SceneCameraParamArray C void* mFree
+field SceneCameraParamArray 10 void* mWork
+field SceneCameraParamMgr 38 SceneCameraParamArray mStageParams[64]
+field StereoMatrices 0 sead::Matrix44f mEyes[2]
+field StageMgr 1F0 StageMgrLoadDelegate mLoadDelegate
+field CollectContents 138 CollectContentsLoadDelegate mLoadDelegate
+field SoundSourceMgr 34 SoundSourceMainSendSetter mMainSendSetter
+field SoundSourceMgr 38 SoundSourceMainSendDelegate mMainSendDelegate
+field SoundSourceMgr 48 SoundSourceFxSendSetter mFxSendSetter
+field SoundSourceMgr 4C SoundSourceFxSendDelegate mFxSendDelegate
+field WorldRenderer 30 WorldRendererCmdlistDelegate mCmdlistDelegate
+field EnemyJewelRock C8C EnemyJewelRockModelDelegate mUpdateModelDelegate
+field EnemyBlackShueyes C0C EnemyBlackShueyesEmptyDelegate mEmptyDelegate
+field EnemyDeguRock CB8 EnemyDeguRockEmptyDelegate mEmptyDelegate
+field MaterialHook 24 MaterialHookDelegate mDelegate
+field MiniGameMgr 74 MiniGameStartDelegate mStartDelegates[9]
+field MiniGameMgr 104 MiniGameCheckDelegate mRunningDelegates[9]
+field MiniGameMgr 194 MiniGameCheckDelegate mUpdateDelegates[9]
+field MiniGameMgr 224 MiniGameEndDelegate mEndDelegates[9]
+field SceneCameraParamArray 0 sead::PtrArrayImpl mParams
+field EventReceiver 10 sead::ListNode mListNode
+field EventReceiver 1C sead::ListImpl* mList
+field EventReceiver 38 bool mIsRegistered
+field sead::TaskDelegateSlot 10 sead::ListNode mListNode
+field sead::TaskDelegateSlot 1C sead::ListImpl* mList
+field sead::TaskDelegateSlot 38 bool mIsConnected
+field TouchDelegate 4 void* mOwner
+field TouchDelegate 8 s32 mFunction[2]
+field ModelResourceMgr 18 ModelResourceFactory mModelFactory
+field ModelResourceMgr 64 CtpkResourceFactory mTextureFactory
+field CollisionMgr BF50 KclResourceFactory mKclResourceFactory
+field LayoutArchiveMgr 120 LayoutResourceFactory mFactory
+slot MiniGameStartDelegate 0 void invoke()
+slot MiniGameCheckDelegate 0 bool invoke()
+slot MiniGameEndDelegate 0 void invoke(MiniGameEnd end)
+slot EnemyJewelRockModelDelegate 0 void invoke()
+slot EnemyBlackShueyesEmptyDelegate 0 void invoke()
+slot KimoSelectorCancelDelegate 0 void invoke()
+slot sead::CalculateTaskDelegate 0 void invoke()
+slot sead::FaderTaskDelegate 0 void invoke()
+slot sead::TaskCtrDelegate 0 void invoke()
+slot sead::MethodTreeNodeDelegate 0 void invoke()
+slot sead::TaskDelegate 0 void invoke()
+slot sead::TaskCtrStereoDelegate 0 void invoke()
+slot WorldRendererCmdlistDelegate 0 void invoke(s32 request)
+slot SceneCreatedDelegate 0 void invoke(sead::TaskBase* scene)
+slot WallTracerPolygonDelegate 0 void invoke(KclShape* shape)
+slot WallTracerShapeDelegate 0 void invoke(CollisionShape* shape, s32* ownerId)
+slot EnemyDeguRockEmptyDelegate 0 void invoke(s32 a1)
+slot TaskStaffrollCalcDelegate 0 void invoke(Event* event)
+slot TaskFileSelectCalcDelegate 0 void invoke(Event* event)
+slot ShadowLinkBattleDelegate 0 void invoke(Event* event)
+slot FlowPlayerCalcDelegate 0 void invoke(Event* event)
+slot HangonGaugeCalcDelegate 0 void invoke(Event* event)
+slot DemoMgrCalcDelegate 0 void invoke(Event* event)
+slot StageMgrCalcDelegate 0 void invoke(Event* event)
+slot GameOverEventCalcDelegate 0 void invoke(Event* event)
+slot AreaNoCalcWallNrmDelegate 0 void invoke(KclShape* shape)
+slot MaterialHookDelegate 0 void invoke(MaterialHookArg* arg)
+slot StageMgrLoadDelegate 0 void invoke(GameLoadArg* arg)
+slot CollectContentsLoadDelegate 0 void invoke(GameLoadArg* arg)
+slot SoundSourceMainSendDelegate 0 void invoke(f32 value)
+slot SoundSourceFxSendDelegate 0 void invoke(f32 value)
+slot SoundPlayerVolumeDelegate 0 void invoke(f32 volume)
+slot sead::FaderTaskCreatedDelegate 0 void invoke(sead::TaskBase* task)
+slot EnemyMediumCameraDelegate 0 void invoke(CameraParam* param, sead::Vector3f* at)
+slot sead::TaskMgrThreadDelegate 0 void invoke(sead::Thread* thread, s32 message)
+slot MojLiftIceTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot ObjPendantDelegate 0 void invoke()
+slot EnemyBubbleModelDelegate 0 void invoke()
+slot PushPullActorTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot MojJumpStandTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot ObjKeySmallGetDelegate 0 void invoke()
+slot EnemyEyegoreTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot ObjKinStaDelegate 0 void invoke()
+slot MassIceBlockTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot ObjDemonDelegate 0 void invoke()
+slot RupeeDelegate 0 void invoke()
+slot AreaEventTalkEndDelegate 0 void invoke()
+slot EnemyDeguRockModelDelegate 0 void invoke()
+slot EnemyDeguRockCameraDelegate 0 void invoke(CameraParam* param, sead::Vector3f* at)
+slot MojBlockBoundTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot ObjTurtleTurnStartDelegate 0 void invoke()
+slot ObjTurtleWallStartDelegate 0 void invoke()
+slot EnemyIceBubbleModelDelegate 0 void invoke()
+slot ObjIceFloatingTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot ObjMagicBottleDelegate 0 void invoke()
+slot MojRaftTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot EnemyHagureBossTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot TagSwitchPauseDelegate 0 void invoke()
+slot EnemyShooterStateBaseModelDelegate 0 void invoke()
+slot ObjTurtleBulliedStartDelegate 0 void invoke()
+slot SelectPowerUpDelegate 0 void invoke()
+slot MojHeartDelegate 0 void invoke()
+slot EnemySoldierStateBaseModelDelegate 0 void invoke()
+slot TagMiniGameTowerStartDelegate 0 void invoke()
+slot BossEventCalcDelegate 0 void invoke(Event* event)
+slot EnemyMediumGanonWaitCalcDelegate 0 void invoke(Event* event)
+slot MassTileIceTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot EnemyTogegomaTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot MojBeltConveyorTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot NpcTurtleMotherTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot MapBlockTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot MojSeesawTouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot TouchDelegate 0 void invoke(s32* actorId, bool isTouching)
+slot LayoutResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot LayoutResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+slot LayoutResourceFactory 1C sead::Resource* newResource(sead::Heap* heap, s32 alignment)
+slot ModelResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot ModelResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+slot ModelResourceFactory 1C sead::Resource* newResource(sead::Heap* heap, s32 alignment)
+slot CtpkResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot CtpkResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+slot CtpkResourceFactory 1C sead::Resource* newResource(sead::Heap* heap, s32 alignment)
+slot ArchiveResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot ArchiveResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+slot ArchiveResourceFactory 1C sead::Resource* newResource(sead::Heap* heap, s32 alignment)
+slot KclResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot KclResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+slot KclResourceFactory 1C sead::Resource* newResource(sead::Heap* heap, s32 alignment)
+func 00687DB0 Actor* castToActor(ActorBase* actor)
+func 006881DC DynamicMeshTexCoords::DynamicMeshTexCoords()
+func 006881E0 DynamicMeshTriangle::DynamicMeshTriangle()
+func 00688254 void createTaskMainGame(sead::TaskConstructArg* arg)
+func 00688308 void createTaskStaffroll(sead::TaskConstructArg* arg)
+func 00688378 void createTaskPlayRecord(sead::TaskConstructArg* arg)
+func 00688770 void createTaskStage(sead::TaskConstructArg* arg)
+func 006887A8 void createTaskControllerMgr(sead::TaskConstructArg* arg)
+func 006887E0 void createTaskAudio(sead::TaskConstructArg* arg)
+func 00688BA4 DirtyLayoutArray::DirtyLayoutArray()
+func 00688BD4 DefaultShaderDrawList::DefaultShaderDrawList()
+func 00688C04 MapSlitMeshArray::MapSlitMeshArray()
+func 006890C8 sead::HeapSafeString::HeapSafeString(sead::Heap* heap, const sead::SafeString& text)
+func 00689C48 s32 comparePointers(u32* a, u32* b)
+func 00689E08 ShapeTriangles::ShapeTriangles()
+func 00689E18 f32 curveStep(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 00689E6C f32 curveHermit(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 00689F5C f32 curveLinear(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 00689FCC f32 curveStep2D(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068A050 f32 curveSinPow2(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068A080 f32 curveHermit2D(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068A19C f32 curveLinear2D(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068A244 f32 curveHermit2DSmooth(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068A368 f32 curveNonuniformSpline(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068A374 f32 curveCos(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068A3A0 f32 curveSin(const sead::hostio::CurveDataInfo* info, const f32* floats, f32 rate)
+func 0068B18C sead::Matrix44f::Matrix44f()
+func 0068B074 s32 intersectRayPlaneImpl(Ray* ray, Plane* plane, f32* t)
+func 0068B1E4 SceneCameraParamArray::SceneCameraParamArray()
+func 0068C53C CollisionCell::CollisionCell()
+func 0068C550 StereoMatrices::StereoMatrices()
+func 0068FDFC void applyMaterialAnimCached(H3dAnimation* animation, H3dMaterialStates* materials, AnimBinding* binding, TextureBinding* textures, f32 frame, f32 defaultValue, H3dAnimFrame* cachedFrame)
+func 00691454 void nw::font::TextWriterBase::calcStringRect(nw::ut::Rect* rect, const char16* text, s32 length)
+func 00691568 s32 rfindText(const sead::SafeString& text, const sead::SafeString& part)
+func 0069190C s32 compareText(const sead::SafeString& a, const sead::SafeString& b, s32 length)
+func 006919D8 s32 findText(const sead::SafeString& text, const sead::SafeString& part)
+func 00691F18 u32 floatBitsToUInt(s32 bits)
+func 0068A3E8 void constructVector2f(sead::Vector2f* vector)
+func 0068A5A0 void constructVector3f(sead::Vector3f* vector)
+func 0068B188 void constructMatrix34f(sead::Matrix34f* matrix)
+func 00689800 s32 copyText(sead::BufferedSafeString* out, const sead::SafeString& text, s32 length)
+func 00689894 s32 copyText(sead::BufferedSafeString* out, const sead::SafeString& text, s32 length)
+func 00689A64 s32 copyText(sead::WBufferedSafeString* out, const sead::WSafeString& text, s32 length)
+func 00689C64 void constructListImpl(sead::ListImpl* list)
+func 00689C78 void constructListImpl(sead::ListImpl* list)
+var 00734884 ShapeTriangles sShapeTriangles[13]
+var 00715240 void* sCurveFunctions[11]
+var 00709D34 KclResourceFactory* sKclResourceFactory
+local 006875B0 sign=b58 magnitude=b54 it=b48 usedBase=b28 isParsed=71,0.0.r0 radix=15,0.0.r6 decimal=65,0.3.r6 signValue=2f,0.3.k-108 hasDecimal=65,0.2.r9 letter=4f,0.0.r0 tens=57,0.3.r1 number=91,0.1.r7 hasDigits=91,0.2.r9 lower=7c,0.2.r0 digit=80,1.0.r0 product=8c,0.1.r1
+local 00687854 sign=b58 magnitude=b54 it=b48 usedBase=b28 isParsed=70,0.0.r0 radix=15,0.0.r6 decimal=64,0.3.r6 signValue=2f,0.3.k-108 hasDecimal=64,0.2.r9 letter=4e,0.0.r0 tens=56,0.3.r1 number=90,0.1.r7 hasDigits=90,0.2.r9 lower=7b,0.2.r0 digit=7f,1.0.r0 product=8b,0.1.r1
+local 00687AF4 it=b50 sign=b44 fraction=0,0.9.s19 number=0,0.12.s16 signValue=0,0.10.r9 hasDigits=0,0.11.r8 letter=2c,0.0.r0 tens=36,0.1.s0 digit=36,0.3.s1 divisor=6f,0.1.s18 fractionIndex=6f,0.2.r0 whole=6f,0.5.s17 signRate=6f,0.6.s16 fractionLetter=8d,0.0.r0 total=9e,0.2.s0
+local 00688CA0 num=17,1.0.r0 length=0,0.9.r0 buffer=19,0.6.r9 source=20,0.2.r4 letter=26,0.5.r1 delimiters=26,0.6.r2 delimiter=2e,0.0.r3
+local 006890C8 length=0,0.9.r0 buffer=15,0.4.r0 textLength=21,0.5.r0
+local 00690C88 scaleX=b,0.2.s0 scaleY=13,1.0.s0 scaleZ=1d,1.0.s0 rotationX=27,1.0.s0 rotationY=31,1.0.s0 rotationZ=3b,1.0.s0 translationX=45,1.0.s0 translationY=4f,1.0.s0 translationZ=59,1.0.s0
+local 0069149C current=0,0.0.r6 keyText=4,0.11.r8 nodeText=4,0.15.r12 keyLetter=18,0.0.r1 nodeLetter=1f,0.0.r3
+local 006916F0 rest=b30 partLength=0,0.7.r9 textLength=0,0.8.r5 lastStart=24,0.0.r11 limit=29,0.6.r6 restText=29,0.14.r8 partText=29,0.18.r1 restLetter=46,0.0.r2 partLetter=4d,0.0.r12 isSame=55,0.0.r0 isFound=5b,1.0.r0
+local 00691568 rest=b28 textLength=0,0.8.r5 partLength=15,0.5.r9 start=25,0.0.r5 limit=2a,0.6.r6 restText=2a,0.14.r8 partText=2a,0.18.r1 restLetter=47,0.0.r2 partLetter=4e,0.0.r12 isSame=56,0.0.r0 result=28,1.0.r0
+local 006919D8 rest=b30 textLength=0,0.8.r5 partLength=15,0.5.r9 limit=2a,0.6.r6 restText=2a,0.14.r8 partText=2a,0.18.r1 restLetter=47,0.0.r2 partLetter=4e,0.0.r12 isSame=56,0.0.r0
+local 0069190C limit=0,0.3.r4 textA=0,0.12.r7 textB=0,0.16.r1 letterA=1c,0.0.r2 letterB=23,0.0.r12
+local 00691D84 index=14,1.0.r0
+local 00691E50 index=14,1.0.r0
+local 00691454 writer=b58
+local 0068FDFC value=b50 state=11,0.4.r9 element=11,0.7.r5 material=a,0.3.r0 currentVector=51,0.0.r0 targetVector=83,0.1.r0 texCoord=a8,1.0.r0 colorComponent=2e,1.0.s0 etc1Flags=d4,1.0.r0 texture=bc,0.6.r0 format0=ca,0.3.F0 format1=e0,0.3.F0 format2=ed,0.3.F0
+local 00689E6C value=16,1.1.s0 lastIndex=9,0.1.r2 index=9,0.8.r0 t=9,0.12.s0 point=19,0.0.r0
+local 00689F5C value=f,1.1.s0 lastIndex=5,0.1.r2 index=5,0.8.r0 point=12,0.1.r1 start=12,0.3.s0
+local 00689FCC pointNum=0,0.3.r2 offset=12,0.0.r3
+local 0068A080 pointNum=0,0.6.r2 offset=14,0.0.r3
+local 0068A19C pointNum=0,0.3.r2 offset=12,0.0.r3
+local 0068A244 pointNum=0,0.6.r2 offset=14,0.0.r3
+local 0068A050 sine=0,0.5.s0
+local 0068A3A0 sine=0,0.5.s0
+local 0068A374 cosine=0,0.5.s0
+local 0068A3CC orderA=0,0.2.F0 orderB=0,0.2.F1 result=3,1.0.r0
+local 00689C48 pointerA=0,0.2.F0 pointerB=0,0.2.F1 result=3,1.0.r0
+local 00689800 num=0,0.0.r4 buffer=0,0.2.r6
+local 00689894 num=0,0.0.r4 buffer=0,0.2.r6
+local 00689A64 num=0,0.0.r4 buffer=0,0.2.r6
+local 00688C34 isReached=c,1.0.r0 current=0,0.0.s2 next=e,0.0.s1
+local 0068C690 angle=16,0.2.r0
+local 0068C794 step=0,0.3.s1
+local 0068C7E0 rate=0,0.3.s1
+local 0068A3EC isDone=b,0.1.r1 oldLength=0,0.7.s4 scale=b,0.0.s1
+local 0068A458 length=0,0.6.s0 scale=a,0.1.s1
+local 0068906C length=0,0.6.s0 scale=a,0.1.s1
+local 0068A4B4 direction=b20 distance=0,0.11.s3 scale=19,0.3.s0
+local 0068B074 approach=0,0.7.s0 distance=10,0.7.s0
+local 0068B294 halfX=0,0.3.s7 halfY=0,0.4.s8 halfZ=0,0.5.s5
+local 006892D0 memory=0,0.2.r0 resource=0,0.3.r4
+local 00689420 resource=0,0.1.r0 memory=0,0.2.r4
+local 006894D0 memory=0,0.1.r0 resource=7,1.0.r0
+local 00688254 task=0,0.6.r0
+local 00688308 task=0,0.6.r0
+local 00688378 task=0,0.6.r0
+local 00688770 task=0,0.6.r0
+local 006887A8 task=0,0.6.r0
+local 006887E0 task=0,0.6.r0
+local 00688AB0 offset=c,0.1.r3
+local 00688B2C offset=c,0.1.r3
+field sead::TaskDelegateSlot 20 SceneCreatedDelegate* mDelegate
+field sead::TaskDelegateSlot 24 SceneCreatedDelegate mDefaultDelegate

@@ -1,0 +1,995 @@
+class C_006F02FC nw::snd::Sound3DManager
+class S_0010818C nn::os::CriticalSection
+class S_00104248 nn::os::Thread
+class S_0010DE90 nn::snd::VoiceManager
+class S_003DC834 nn::snd::Voice
+class S_003E0B28 nn::snd::VoiceImpl
+class S_003DC8F0 nn::snd::MasterSettings
+class S_003DDBA8 nn::snd::DspMasterSettings
+class S_003DE544 nn::snd::DspInterface
+class S_003DC2F0 nn::snd::FxManager
+class S_003DD9A8 nn::snd::FxDelayConfig
+class S_003DDA44 nn::snd::FxReverbConfig
+class S_003DCEAC nn::snd::SoundThread
+class S_003DCFD0 nn::snd::ThreadParameter
+class S_003DE244 nn::snd::WaveBuffer
+class S_003DD64C nn::snd::AdpcmContext
+class S_003DB804 nn::snd::FxDelay
+class S_003DBD8C nn::snd::FxReverb
+class S_003DB9EC nn::snd::FxDelayParam
+class S_0010C3D8 nn::snd::FxReverbParam
+class S_00716150 nn::snd::FxReverbFilterSize
+class S_00408030 nw::snd::SoundSystemParam
+class S_0040E860 nw::snd::internal::TaskThread
+class S_0011038C nw::snd::internal::TaskManager
+class S_003DB6DC nw::snd::internal::driver::MultiVoice
+class S_004197B8 nw::snd::internal::driver::MultiVoiceManager
+class S_0041CE60 nw::snd::internal::driver::Channel
+class S_0040E3AC nw::snd::internal::EnvGenerator
+class S_0041D698 nw::snd::internal::CurveLfo
+class S_00417F8C nw::snd::internal::driver::ChannelManager
+class S_00418020 nw::snd::internal::driver::HardwareManager
+class C_006F675C sead::AudioFxObjectCtr
+class C_006F70E4 sead::DelayParamDsp
+class C_006F71E4 sead::ReverbParamDsp
+class C_006F6D28 sead::GameFrameworkCtr
+class S_0010BF5C sead::RenderBuffer
+class S_0016E5A0 sead::FrameBuffer
+class C_006F7710 BgmMgrDelegate
+class C_006F7B3C SoundCommandDelegate
+class S_0010ACB8 nn::fnd::List
+class S_0010D18C_ nn::fnd::ExpHeapBlockLists
+class C_006F0268 nw::snd::Sound3DActor
+class S_00409A00 nw::snd::PanParam
+class S_003DCC78 nn::snd::SoftwareDelay
+class C_006EFD80 nn::snd::SoftwareReverb
+class C_006F71BC sead::MethodTreeMgrCtr
+same S_003DE438 S_003DC834
+same S_003DC538 S_003DC834
+same S_003E0C30 S_003DC834
+same S_003DC9D0 S_003DC8F0
+same S_003DCAB0 S_003DC8F0
+same S_003DCC78_ S_003DC8F0
+same S_003DCD1C_ S_003DC8F0
+same S_003DE7C8 S_003DE544
+same S_003DD428 S_003DCEAC
+same S_003DD438 S_003DCEAC
+same S_003DCFD0_ S_003DCFD0
+same S_003DB920 S_003DB804
+same S_003DB770 S_003DB804
+same S_00408254 S_003DB9EC
+same S_003DBF3C S_0010C3D8
+same S_004082C8 S_0010C3D8
+same S_0040F508 S_0011038C
+same S_0040F394 C_006F0710
+same S_00415048 nw::snd::internal::driver::SoundThread
+same S_00415460 nw::snd::internal::driver::SoundThread
+same S_004154B4 nw::snd::internal::driver::SoundThread
+same S_00415624 nw::snd::internal::driver::SoundThread
+same S_00414038 S_003DB6DC
+same S_00414F8C S_003DB6DC
+same S_00414348 S_003DB6DC
+same S_00414570 S_003DB6DC
+same S_00414FBC S_003DB6DC
+same S_004145F8 S_003DB6DC
+same S_00414648 S_003DB6DC
+same S_00419C50 S_003DB6DC
+same S_00417EC8 S_0041CE60
+same S_00417F50 S_0041CE60
+same S_0041D5C0 S_0041CE60
+same S_0040E2D0 S_0040E3AC
+same S_0056F090 S_0041D698
+same S_0041D66C S_0041D698
+same S_00418648 S_00418020
+same S_0056D50C S_00418020
+same S_0067F8D4 S_00111EA8
+same S_00413DF8 S_0041CE60
+same S_0010B7A4_ C_006F5784
+same S_0010B7A4 C_006F5784
+same S_0048F0B0 C_006F675C
+same S_0040FA80 S_0041D698
+same S_00407970 S_00407A60
+same S_0079D15C C_006F02C0
+same S_003E1224 S_003DC834
+same S_003E15B0 S_003DC834
+same S_003E1600 S_003DC834
+same S_003E1464 S_003E0B28
+same S_003E1484 S_003E0B28
+same S_003E15D8 S_003E0B28
+same S_003E15B8 S_003E0B28
+same S_003E1608 S_003E0B28
+same S_003E16AC S_003E0B28
+same S_003E0C5C S_003E0B28
+same S_003DFF20 S_003DCC78
+same S_003E07DC nn::snd::SoftwareReverb
+same S_003DFDD8 S_003DCC78
+same S_003E02D0 nn::snd::SoftwareReverb
+same S_003DFD30 S_003DCC78
+enum Library/SndOutputMode u8 { cSndOutputMode_Mono = 0, cSndOutputMode_Stereo = 1, cSndOutputMode_Surround = 2 }
+enum Library/SndVoiceState u8 { cSndVoiceState_Play = 0, cSndVoiceState_Stop = 1, cSndVoiceState_Pause = 2 }
+enum Sound/EnvStatus u8 { cEnvStatus_Attack = 0, cEnvStatus_Hold = 1, cEnvStatus_Decay = 2, cEnvStatus_Sustain = 3, cEnvStatus_Release = 4 }
+enum Sound/LfoCurve u8 { cLfoCurve_Sine = 0, cLfoCurve_Triangle = 1, cLfoCurve_Saw = 2, cLfoCurve_Square = 3, cLfoCurve_Random = 4 }
+enum Sound/AudioFxKind u8 { cAudioFxKind_SoftwareReverb = 3, cAudioFxKind_SoftwareDelay = 4, cAudioFxKind_DspReverb = 5, cAudioFxKind_DspDelay = 6 }
+enum Sound/LfoTarget u8 { cLfoTarget_Pitch = 0, cLfoTarget_Volume = 1, cLfoTarget_Pan = 2 }
+size S_0010818C C
+size S_00104248 8
+size nn::snd::VoiceManager 1640
+size nn::snd::VoiceImpl 7C
+size nn::snd::MasterSettings 50
+size nn::snd::DspMasterSettings 40
+size nn::snd::DspInterface 15B0
+size nn::snd::FxDelayConfig 14
+size nn::snd::SoundThread 50
+size nn::snd::ThreadParameter C
+size nn::snd::WaveBuffer 20
+size nn::snd::Voice 6C
+size S_00408030 24
+size nw::snd::internal::DriverCommandManager 190
+size sead::BlockingQueue 34
+size S_0040E860 18
+size S_0011038C 6C
+size nw::snd::internal::driver::SoundThread 208
+size S_003DB6DC 60
+size S_004197B8 24
+size S_0041CE60 1B0
+size S_0040E3AC 1C
+size S_0041D698 20
+size S_00417F8C 20
+size S_00418020 2B0
+size nn::snd::FxDelayParam 10
+size C_006F7710 10
+size C_006F7B3C 10
+size S_00409A00 10
+file C_006F572C Sound/AudioRenderer
+file C_006F5784 Sound/VolumeNode
+file F_0010B7A4 Sound/VolumeNodeAddChild
+file C_006F675C Sound/AudioFxObjectCtr
+file C_006F70E4 Sound/DelayParamDsp
+file C_006F71E4 Sound/ReverbParamDsp
+file C_006F6D28 System/GameFrameworkCtr
+file F_0010B954 Heap/CreateExpHeap
+file F_0010BB14 Library/VramArea
+file F_0010BE9C Library/ThreadSync
+file C_006F0248 Sound/SoundActor
+file C_006F0268 Sound/Sound3DActor
+file C_006F02C0 Sound/Sound3DEngine
+file C_006F02FC Sound/Sound3DManager
+file C_006F7710 Sound/BgmMgrDelegate
+file C_006F7B3C Sound/SoundCommandDelegate
+note nn::os::CriticalSection The 3DS library's recursive lock.
+note 0010BFD4 The lock is free while its counter is positive; negative, it says how many threads wait.
+note nn::os::Thread A thread by its handle.
+note nn::snd::VoiceManager The 24 voices of the DSP and which of them are in use.
+note nn::snd::Voice One of the DSP's 24 voices, as the program sets it.
+note nn::snd::VoiceImpl The driver's side of a voice: what is sent to the DSP.
+note nn::snd::MasterSettings What holds for the whole sound output: volume, output mode, the effects' callbacks.
+note nn::snd::DspMasterSettings The settings as the sound thread sends them to the DSP.
+note nn::snd::DspInterface The memory shared with the DSP; there are two sets of it that take turns.
+note nn::snd::FxManager Which effects are in use, and what they cost of the DSP's time.
+note nn::snd::SoundThread The thread that is woken by the DSP for every sound frame of about 5 ms.
+note nn::snd::AdpcmContext Where the decoding of compressed samples stands.
+note nn::snd::FxDelay The DSP's own delay effect.
+note nn::snd::FxReverb The DSP's own reverb effect.
+note 0010C3D8 The times are in milliseconds.
+note 003E45D0 The list is sorted by priority.
+note 003DCFD0 The second thread, if it is wanted, runs the effects' callbacks.
+note 00412E98 Waits until the sound thread has taken the order.
+note 0041D614 Sine, triangle, saw, square and random.
+note nw::snd::internal::DriverCommand Collects commands and hands them to the sound thread in batches.
+note nw::snd::internal::TaskManager Tasks in three lists by priority, which a thread of their own works through.
+note nw::snd::internal::driver::MultiVoice One or two DSP voices that play one mono or stereo sound.
+note 00414348 Tells the callback when the last wave buffer has been played.
+note nw::snd::internal::driver::MultiVoiceManager The voices in use, sorted by priority, and the free ones.
+note 00419B40 Returns how many DSP voices got free that way.
+note nw::snd::internal::DriverCommandManager Collects commands and hands them to the sound thread in batches.
+note nw::snd::internal::driver::Channel One sound of a sequence or wave sound that is being played: envelope, vibrato and what the track sets.
+note nw::snd::internal::EnvGenerator A sound's volume over time, in decibels: attack, hold, decay, sustain, release.
+note nw::snd::internal::CurveLfo A slow swinging that changes a channel's pitch, volume or pan.
+note nw::snd::internal::driver::ChannelManager The channels in use and the memory for all of them.
+note nw::snd::internal::driver::HardwareManager Output mode, master volume and the effects on the two auxiliary buses.
+note 0056A148 In decibels.
+note sead::AudioRenderer Starts the DSP and the sound library and puts effects on its two buses.
+note 0048EF78 Without the sound thread's rest only the command buffers are made, and the memory for the rest is put aside.
+note C_006F675C An effect on one of the two buses; its kind says whether the DSP or the program calculates it.
+note C_006F6D28 The console's main loop: waits for the display, calculates, draws both screens and copies them to the display buffers.
+note sead::RenderBuffer A color buffer and a depth buffer that are drawn to together.
+note 005FF6E4 Display is 400 for the top screen, 401 for the bottom screen and 402 for the lower count of both.
+note 006005BC 600 is the address, 601 the format, 602 the width and 603 the height.
+note 0010B954 Size 0 takes all that the parent heap has left; returns NULL if there is no room.
+note 0010BB14 The area is 20000 for the first half and 30000 for the second.
+note BgmMgrDelegate Calls a function of the music manager.
+note nn::fnd::ExpHeapBlockLists The free and the used blocks of a heap, and how it looks for a free one.
+note 0010C238 A negative alignment takes the memory from the end of the free block.
+note 0010C398 Returns the group from before.
+note 0010C3A8 Mode 0 takes the first free block that fits, 1 the smallest; returns the mode from before.
+note nw::snd::SoundActor Starts sounds that share a volume, pitch and pan, and limits how many play at once.
+note C_006F0268 A sound actor with a place in the world.
+note nw::snd::PanParam The angles in radians at which the speakers are thought to stand.
+note nw::snd::Sound3DEngine Volume, priority, pan, pitch and filter of a sound from its place and speed around the listener.
+note 00408C50 With more than one listener, pan and pitch are left alone.
+note 00409A64 The Doppler effect.
+note C_006F02FC The same class as nw::snd::Sound3DManager, by its constructor.
+note nn::snd::SoftwareDelay A delay effect that the program calculates itself.
+note nn::snd::SoftwareReverb A reverb effect that the program calculates itself.
+note 003DDB68 The user's callback, its argument and the core come on the stack.
+note C_006F71BC The trees of functions that are called each frame: one to calculate and one to draw each screen.
+note S_0010BDD8 A list whose nodes lie at a fixed offset in their objects; the offset is -1 until it is set.
+note 0040FAC4 Runs every command of a list in the sound thread.
+note 004964F8 Copies what was drawn to a display buffer; the picture's rows lie the other way round there.
+note 004966D4 Never returns.
+note 00496238 Waits until mVSyncsPerFrame refreshes have passed since the last frame.
+note 0010C0F8 Takes the block out of the list of used address ranges.
+field nn::os::CriticalSection 0 s32 mLock
+field nn::os::CriticalSection 4 s32 mOwner
+field nn::os::CriticalSection 8 s32 mLockCount
+field nn::os::Thread 0 s32 mHandle
+field nn::snd::VoiceManager 0 s32 mUsedMask
+field nn::snd::VoiceManager 4 nn::snd::Voice* mFirst
+field nn::snd::VoiceManager 8 nn::snd::Voice* mLast
+field nn::snd::VoiceManager C u16 mUsedCount
+field nn::snd::VoiceManager 10 nn::os::CriticalSection mLock
+field nn::snd::Voice 0 s32 mId
+field nn::snd::Voice 4 SndVoiceState mState
+field nn::snd::Voice 1C f32 mPitch
+field nn::snd::Voice 20 s32 mPriority
+field nn::snd::Voice 24 nn::snd::Voice* mPrev
+field nn::snd::Voice 28 nn::snd::Voice* mNext
+field nn::snd::Voice 2C s32 mCallback
+field nn::snd::Voice 30 s32 mCallbackArg
+field nn::snd::Voice 64 f32 mVolume
+field nn::snd::Voice 68 nn::snd::VoiceImpl* mImpl
+field nn::snd::MasterSettings 0 bool mIsInitialized
+field nn::snd::MasterSettings 2 u8 mClippingMode
+field nn::snd::MasterSettings 3 SndOutputMode mOutputMode
+field nn::snd::MasterSettings 4 f32 mMasterVolume
+field nn::snd::MasterSettings C f32 mAuxReturnVolumes[2]
+field nn::snd::MasterSettings 14 s32 mAuxCallbacks[2]
+field nn::snd::MasterSettings 1C s32 mAuxCallbackArgs[2]
+field nn::snd::MasterSettings 24 bool mIsAuxFrontBypass[2]
+field nn::snd::MasterSettings 26 bool mIsHeadphoneConnected
+field nn::snd::MasterSettings 27 u8 mSpeakerPosition
+field nn::snd::MasterSettings 28 f32 mSurroundDepth
+field nn::snd::MasterSettings 2C f32 mRearRatio
+field nn::snd::MasterSettings 30 s32 mDroppedFrameCount
+field nn::snd::MasterSettings 44 nn::os::CriticalSection mLock
+field nn::snd::DspMasterSettings 0 bool mIsInitialized
+field nn::snd::DspMasterSettings 1 u8 mClippingMode
+field nn::snd::DspMasterSettings 2 SndOutputMode mOutputMode
+field nn::snd::DspMasterSettings 4 f32 mMasterVolume
+field nn::snd::DspMasterSettings C f32 mAuxReturnVolumes[2]
+field nn::snd::DspMasterSettings 14 s32 mAuxCallbacks[2]
+field nn::snd::DspMasterSettings 1C s32 mAuxCallbackArgs[2]
+field nn::snd::DspMasterSettings 24 bool mIsAuxFrontBypass[2]
+field nn::snd::DspMasterSettings 27 u8 mSpeakerPosition
+field nn::snd::DspMasterSettings 28 u16 mSurroundDepth
+field nn::snd::DspMasterSettings 2A u16 mRearRatio
+field nn::snd::DspMasterSettings 30 bool mIsAuxEnabled[2]
+field nn::snd::DspMasterSettings 32 u16 mOutputBufferNum
+field nn::snd::DspMasterSettings 34 nn::os::CriticalSection mLock
+field nn::snd::DspInterface 0 s32 mInterruptEvent
+field nn::snd::DspInterface 4 s32 mSemaphoreEvent
+field nn::snd::DspInterface 8 nn::os::CriticalSection mLock
+field nn::snd::DspInterface 1318 bool mIsInitialized
+field nn::snd::DspInterface 1319 u8 mFrameCount
+field nn::snd::DspInterface 131A u16 mFrameId
+field nn::snd::DspInterface 131C u16 mReadSide
+field nn::snd::DspInterface 131E u16 mWriteSide
+field nn::snd::DspInterface 1320 s32 mCycleLimit
+field nn::snd::FxManager 0 bool mIsDelayUsed[2]
+field nn::snd::FxManager 2 bool mIsReverbUsed[2]
+field nn::snd::FxDelayConfig 0 u16 mDirtyFlags
+field nn::snd::FxDelayConfig 2 u16 mIsEnabled
+field nn::snd::FxDelayConfig 6 u16 mChannelNum
+field nn::snd::FxDelayConfig 8 s32 mBufferAddress
+field nn::snd::FxDelayConfig C u16 mDelayFrames
+field nn::snd::FxDelayConfig E u16 mFeedbackGain
+field nn::snd::FxReverbConfig 0 u16 mDirtyFlags
+field nn::snd::FxReverbConfig 2 u16 mIsEnabled
+field nn::snd::FxReverbConfig 6 u16 mChannelNum
+field nn::snd::FxReverbConfig 1C u16 mEarlyReflectionFrames
+field nn::snd::FxReverbConfig 1E u16 mPreDelayFrames
+field nn::snd::FxReverbConfig 20 u16 mCombFilterFrames[2]
+field nn::snd::FxReverbConfig 24 u16 mAllPassFilterFrames
+field nn::snd::FxReverbConfig 26 u16 mEarlyGain
+field nn::snd::FxReverbConfig 28 u16 mFusedGain
+field nn::snd::FxReverbConfig 2A u16 mColoration
+field nn::snd::FxReverbConfig 2C u16 mCombFilterGains[2]
+field nn::snd::SoundThread 8 bool mIsTickEnabled
+field nn::snd::SoundThread C bool mIsCreated
+field nn::snd::SoundThread D bool mIsRunning
+field nn::snd::SoundThread E bool mIsAuxCreated
+field nn::snd::SoundThread F bool mIsAuxRunning
+field nn::snd::SoundThread 10 nn::os::Thread mThread
+field nn::snd::SoundThread 18 nn::os::Thread mAuxThread
+field nn::snd::SoundThread 20 s32 mFrameCallback
+field nn::snd::SoundThread 24 s32 mFrameCallbackArg
+field nn::snd::SoundThread 28 s32 mUserCallback
+field nn::snd::SoundThread 2C s32 mUserCallbackArg
+field nn::snd::SoundThread 30 u8 mCore
+field nn::snd::SoundThread 34 nn::os::CriticalSection mLock
+field nn::snd::SoundThread 40 nn::os::LightEvent mAuxStartEvent
+field nn::snd::SoundThread 48 nn::os::LightEvent mAuxDoneEvent
+field nn::snd::ThreadParameter 0 s32 mStack
+field nn::snd::ThreadParameter 4 s32 mStackSize
+field nn::snd::ThreadParameter 8 s32 mPriority
+field nn::snd::WaveBuffer 0 u16* mData
+field nn::snd::WaveBuffer 4 s32 mSampleNum
+field nn::snd::WaveBuffer 8 nn::snd::AdpcmContext* mAdpcmContext
+field nn::snd::WaveBuffer C s32 mUserParam
+field nn::snd::WaveBuffer 10 bool mIsLoop
+field nn::snd::WaveBuffer 11 u8 mStatus
+field nn::snd::WaveBuffer 12 u16 mId
+field nn::snd::WaveBuffer 14 nn::snd::WaveBuffer* mNext
+field nn::snd::AdpcmContext 0 u16 mPredictorScale
+field nn::snd::AdpcmContext 2 s16 mPreviousSample
+field nn::snd::AdpcmContext 4 s16 mSecondPreviousSample
+field nn::snd::FxDelay 0 s32 mBuffer
+field nn::snd::FxDelay 4 s32 mPhysicalAddress
+field nn::snd::FxDelay 8 s32 mBufferSize
+field nn::snd::FxDelay C bool mIsBufferAssigned
+field nn::snd::FxDelay D s8 mBus
+field nn::snd::FxDelay E bool mIsEnabled
+field nn::snd::FxDelay F u8 mDisableFrame
+field nn::snd::FxReverb 0 s32 mBuffer
+field nn::snd::FxReverb 4 s32 mPhysicalAddress
+field nn::snd::FxReverb 8 s32 mBufferSize
+field nn::snd::FxReverb C bool mIsBufferAssigned
+field nn::snd::FxReverb D s8 mBus
+field nn::snd::FxReverb E bool mIsEnabled
+field nn::snd::FxReverb F u8 mDisableFrame
+field nn::snd::FxReverbParam 0 s32 mEarlyReflectionTime
+field nn::snd::FxReverbParam 4 s32 mFusedTime
+field nn::snd::FxReverbParam 8 s32 mPreDelayTime
+field nn::snd::FxReverbParam C f32 mColoration
+field nn::snd::FxReverbParam 10 f32 mDamping
+field nn::snd::FxReverbParam 14 nn::snd::FxReverbFilterSize* mFilterSize
+field nn::snd::FxReverbParam 18 f32 mEarlyGain
+field nn::snd::FxReverbParam 1C f32 mFusedGain
+field nn::snd::FxReverbParam 20 bool mUsesHighPassDamping
+field nw::snd::SoundSystemParam 0 s32 mSoundThreadPriority
+field nw::snd::SoundSystemParam 4 s32 mSoundThreadCore
+field nw::snd::SoundSystemParam 8 s32 mSoundThreadStackSize
+field nw::snd::SoundSystemParam C s32 mSoundThreadCommandSize
+field nw::snd::SoundSystemParam 10 s32 mTaskThreadPriority
+field nw::snd::SoundSystemParam 14 s32 mTaskThreadStackSize
+field nw::snd::SoundSystemParam 18 s32 mTaskThreadCommandSize
+field nw::snd::SoundSystemParam 1C bool mCreatesSoundThread
+field nw::snd::SoundSystemParam 1D bool mIsProfiling
+field nw::snd::SoundSystemParam 1E bool mCreatesAuxThread
+field nw::snd::SoundSystemParam 20 s32 mProfileNum
+field nw::snd::internal::TaskThread 0 nn::os::Thread mThread
+field nw::snd::internal::TaskThread 8 nn::os::CriticalSection mLock
+field nw::snd::internal::TaskThread 14 bool mIsFinishing
+field nw::snd::internal::TaskThread 15 bool mIsCreated
+field nw::snd::internal::TaskManager 0 nw::ut::internal::LinkListImpl mLowList
+field nw::snd::internal::TaskManager C nw::ut::internal::LinkListImpl mMiddleList
+field nw::snd::internal::TaskManager 18 nw::ut::internal::LinkListImpl mHighList
+field nw::snd::internal::TaskManager 24 C_006F0710* mCurrentTask
+field nw::snd::internal::TaskManager 28 bool mIsWaitCanceled
+field nw::snd::internal::TaskManager 2C nn::os::CriticalSection mLock
+field nw::snd::internal::TaskManager 38 sead::BlockingQueue mQueue
+field nw::snd::internal::driver::SoundThread 1B8 s32 mProfileBuffer
+field nw::snd::internal::driver::SoundThread 1BC s32 mProfileCapacity
+field nw::snd::internal::driver::SoundThread 1C0 s32 mProfileCount
+field nw::snd::internal::driver::SoundThread 1DC nw::ut::internal::LinkListImpl mUpdateCallbacks
+field nw::snd::internal::driver::SoundThread 1E8 s32 mUserCallback
+field nw::snd::internal::driver::SoundThread 1EC s32 mUserCallbackArg
+field nw::snd::internal::driver::SoundThread 1F0 s32 mCore
+field nw::snd::internal::driver::SoundThread 1F4 bool mIsCreated
+field nw::snd::internal::driver::SoundThread 1F6 bool mIsProfiling
+field nw::snd::internal::driver::SoundThread 1F7 bool mIsFinishing
+field nw::snd::internal::driver::MultiVoice 0 nn::snd::Voice* mVoices[2]
+field nw::snd::internal::driver::MultiVoice 8 s32 mVoiceNum
+field nw::snd::internal::driver::MultiVoice C s32 mCallback
+field nw::snd::internal::driver::MultiVoice 10 s32 mCallbackArg
+field nw::snd::internal::driver::MultiVoice 14 bool mIsActive
+field nw::snd::internal::driver::MultiVoice 15 bool mIsStarting
+field nw::snd::internal::driver::MultiVoice 16 bool mIsStarted
+field nw::snd::internal::driver::MultiVoice 17 bool mIsPaused
+field nw::snd::internal::driver::MultiVoice 18 bool mIsPausing
+field nw::snd::internal::driver::MultiVoice 1A bool mIsInitializing
+field nw::snd::internal::driver::MultiVoice 1C nn::snd::WaveBuffer* mLastWaveBuffer
+field nw::snd::internal::driver::MultiVoice 20 u16 mSyncFlags
+field nw::snd::internal::driver::MultiVoice 22 u8 mBiquadFilterType
+field nw::snd::internal::driver::MultiVoice 24 f32 mVolume
+field nw::snd::internal::driver::MultiVoice 28 f32 mPitch
+field nw::snd::internal::driver::MultiVoice 2C u8 mPanMode
+field nw::snd::internal::driver::MultiVoice 2D u8 mPanCurve
+field nw::snd::internal::driver::MultiVoice 30 f32 mPan
+field nw::snd::internal::driver::MultiVoice 34 f32 mSurroundPan
+field nw::snd::internal::driver::MultiVoice 38 f32 mLowPassFreq
+field nw::snd::internal::driver::MultiVoice 3C f32 mBiquadFilterValue
+field nw::snd::internal::driver::MultiVoice 40 s32 mPriority
+field nw::snd::internal::driver::MultiVoice 44 f32 mMainSend
+field nw::snd::internal::driver::MultiVoice 48 f32 mFxSends[2]
+field nw::snd::internal::driver::MultiVoice 58 nw::ut::internal::LinkListNode mLink
+field nw::snd::internal::driver::MultiVoiceManager 0 bool mIsInitialized
+field nw::snd::internal::driver::MultiVoiceManager 4 nw::ut::internal::LinkListImpl mPriorityList
+field nw::snd::internal::driver::MultiVoiceManager 10 nw::ut::internal::LinkListImpl mFreeList
+field nw::snd::internal::driver::MultiVoiceManager 1C s32 mVoiceNum
+field nw::snd::internal::DriverCommandManager B4 sead::BlockingQueue mReplyQueue
+field nw::snd::internal::DriverCommandManager 184 u32 mWriteIndex
+field nw::snd::internal::DriverCommandManager 188 u32 mReadIndex
+field nw::snd::internal::DriverCommandManager 18D bool mIsInitialized
+field nw::snd::internal::EnvGenerator 0 EnvStatus mStatus
+field nw::snd::internal::EnvGenerator 4 f32 mValue
+field nw::snd::internal::EnvGenerator 8 f32 mDecay
+field nw::snd::internal::EnvGenerator C f32 mRelease
+field nw::snd::internal::EnvGenerator 10 f32 mAttack
+field nw::snd::internal::EnvGenerator 14 u16 mHold
+field nw::snd::internal::EnvGenerator 16 u16 mHoldCounter
+field nw::snd::internal::EnvGenerator 18 u8 mSustain
+field nw::snd::internal::CurveLfo 0 f32 mDepth
+field nw::snd::internal::CurveLfo 4 f32 mSpeed
+field nw::snd::internal::CurveLfo 8 u32 mDelay
+field nw::snd::internal::CurveLfo C u8 mRange
+field nw::snd::internal::CurveLfo D LfoCurve mCurve
+field nw::snd::internal::CurveLfo E u8 mPhase
+field nw::snd::internal::CurveLfo 10 u32 mDelayCounter
+field nw::snd::internal::CurveLfo 14 f32 mCounter
+field nw::snd::internal::CurveLfo 18 f32 mRandomValue
+field nw::snd::internal::CurveLfo 1C bool mIsStarted
+field nw::snd::internal::CurveLfo 1D bool mIsNextRound
+field nw::snd::internal::driver::Channel 90 nw::snd::internal::EnvGenerator mEnvelope
+field nw::snd::internal::driver::Channel AC nw::snd::internal::CurveLfo mLfos[4]
+field nw::snd::internal::driver::Channel 12C LfoTarget mLfoTargets[4]
+field nw::snd::internal::driver::Channel 130 bool mIsPaused
+field nw::snd::internal::driver::Channel 131 bool mIsActive
+field nw::snd::internal::driver::Channel 132 bool mIsAllocated
+field nw::snd::internal::driver::Channel 133 bool mIsAutoSweep
+field nw::snd::internal::driver::Channel 136 u8 mBiquadFilterType
+field nw::snd::internal::driver::Channel 138 f32 mUserVolume
+field nw::snd::internal::driver::Channel 13C f32 mUserPitchRatio
+field nw::snd::internal::driver::Channel 140 f32 mUserPan
+field nw::snd::internal::driver::Channel 144 f32 mUserSurroundPan
+field nw::snd::internal::driver::Channel 148 f32 mUserLowPassFreq
+field nw::snd::internal::driver::Channel 14C f32 mBiquadFilterValue
+field nw::snd::internal::driver::Channel 150 f32 mUserMainSend
+field nw::snd::internal::driver::Channel 154 f32 mUserFxSends[2]
+field nw::snd::internal::driver::Channel 15C f32 mUserPitch
+field nw::snd::internal::driver::Channel 160 f32 mSweepPitch
+field nw::snd::internal::driver::Channel 164 s32 mSweepCounter
+field nw::snd::internal::driver::Channel 168 s32 mSweepLength
+field nw::snd::internal::driver::Channel 16C f32 mInitVolume
+field nw::snd::internal::driver::Channel 170 f32 mInitPan
+field nw::snd::internal::driver::Channel 174 f32 mInitSurroundPan
+field nw::snd::internal::driver::Channel 178 f32 mTune
+field nw::snd::internal::driver::Channel 17C u8 mSilenceVolumeFrom
+field nw::snd::internal::driver::Channel 17D u8 mSilenceVolumeTo
+field nw::snd::internal::driver::Channel 17E u16 mSilenceFrames
+field nw::snd::internal::driver::Channel 180 u16 mSilenceCounter
+field nw::snd::internal::driver::Channel 184 f32 mCent
+field nw::snd::internal::driver::Channel 188 f32 mCentPitch
+field nw::snd::internal::driver::Channel 192 u8 mKey
+field nw::snd::internal::driver::Channel 193 u8 mOriginalKey
+field nw::snd::internal::driver::Channel 198 s32 mCallback
+field nw::snd::internal::driver::Channel 19C s32 mCallbackArg
+field nw::snd::internal::driver::Channel 1A0 nw::snd::internal::driver::MultiVoice* mVoice
+field nw::snd::internal::driver::Channel 1A8 nw::ut::internal::LinkListNode mLink
+field nw::snd::internal::driver::ChannelManager 0 nw::snd::internal::PoolImpl mFreePool
+field nw::snd::internal::driver::ChannelManager 4 nw::ut::internal::LinkListImpl mChannels
+field nw::snd::internal::driver::ChannelManager 10 bool mIsInitialized
+field nw::snd::internal::driver::ChannelManager 14 s32 mChannelNum
+field nw::snd::internal::driver::ChannelManager 18 s32 mBuffer
+field nw::snd::internal::driver::ChannelManager 1C s32 mBufferSize
+field nw::snd::internal::driver::HardwareManager 0 bool mIsInitialized
+field nw::snd::internal::driver::HardwareManager 1 u8 mOutputMode
+field nw::snd::internal::driver::HardwareManager 4 nw::snd::internal::MoveValue mMasterVolume
+field nw::snd::internal::driver::HardwareManager 14 nw::snd::internal::MoveValue mAuxFadeVolumes[2]
+field nw::snd::internal::driver::HardwareManager 34 nw::snd::internal::MoveValue mAuxUserVolumes[2]
+field nw::snd::internal::driver::HardwareManager 54 nw::ut::internal::LinkListImpl mEffects[2]
+field nw::snd::internal::driver::HardwareManager 6C s32 mSavedAuxCallbacks[2]
+field nw::snd::internal::driver::HardwareManager 74 s32 mBiquadFilterTable[128]
+field nw::snd::internal::driver::HardwareManager 274 s32 mSavedAuxCallbackArgs[2]
+field nw::snd::internal::driver::HardwareManager 280 s64 mEffectTicks[2]
+field nw::snd::internal::driver::Channel 1A4 nw::snd::internal::driver::Channel* mNext
+field nw::snd::internal::driver::MultiVoice 1B bool mIsAllocFailed
+field nw::snd::internal::driver::MultiVoice 23 bool mIsFrontBypass
+field nw::snd::internal::driver::MultiVoice 50 u8 mSampleFormat
+field nw::snd::internal::driver::HardwareManager 2 u8 mInterpolationType
+field nw::snd::internal::driver::Channel 194 u8 mKeyGroup
+field nw::snd::internal::driver::Channel 195 u8 mInterpolationType
+field sead::AudioRenderer 8 s32 mSoundThreadPriority
+field sead::AudioRenderer C s32 mTaskThreadPriority
+field sead::AudioRenderer 10 s32 mSoundThreadStackSize
+field sead::AudioRenderer 14 s32 mTaskThreadStackSize
+field sead::AudioRenderer 18 sead::Heap* mHeap
+field sead::AudioRenderer 1C void* mWork
+field sead::AudioRenderer 20 s32 mWorkSize
+field sead::AudioRenderer 24 u8 mSoundThreadCore
+field sead::AudioRenderer 25 bool mCreatesSoundThread
+field sead::AudioRenderer 26 bool mIsProfiling
+field sead::AudioRenderer 28 s32 mProfileNum
+field sead::AudioRenderer 2C bool mCreatesAuxThread
+field sead::AudioRenderer 30 nw::snd::SoundSystemParam mParam
+field sead::AudioRenderer 54 bool mIsInitialized
+field sead::AudioRenderer 58 void* mCommandWork
+field sead::AudioRenderer 5C bool mIsOnlyCommandsInitialized
+field sead::AudioRenderer 5D bool mIsSoundSystemInitialized
+field C_006F675C 18 AudioFxKind mKind
+field nn::snd::FxDelayParam 0 s32 mDelayTime
+field nn::snd::FxDelayParam 4 f32 mFeedbackGain
+field nn::snd::FxDelayParam 8 f32 mLowPassFreq
+field nn::snd::FxDelayParam C bool mIsSurround
+field sead::DelayParamDsp 4 nn::snd::FxDelayParam mParam
+field sead::ReverbParamDsp 4 nn::snd::FxReverbParam mParam
+field nw::snd::internal::driver::SoundThread 1C4 nn::os::CriticalSection mLock
+field nw::snd::internal::driver::MultiVoiceManager 20 s32 mVoiceLimit
+field sead::GameFrameworkCtr 70 s32 mVSyncsPerFrame
+field sead::GameFrameworkCtr A0 s32 mLastVSyncCount
+field sead::GameFrameworkCtr A8 s64 mFrameTime
+field sead::GameFrameworkCtr B0 S_0010DA24 mFrameStartTick
+field sead::GameFrameworkCtr B8 S_0010DA24 mLastVSyncTick
+field sead::GameFrameworkCtr C4 s32 mTopDisplayBuffers[2]
+field sead::GameFrameworkCtr CC s32 mBottomDisplayBuffers[2]
+field sead::RenderBuffer 0 s32 mColorAddress
+field sead::RenderBuffer 4 u8 mColorFormat
+field sead::RenderBuffer 5 bool mIsBlock32
+field sead::RenderBuffer 8 s32 mColorWidth
+field sead::RenderBuffer C s32 mColorHeight
+field sead::RenderBuffer 10 f32 mClearColor[4]
+field sead::RenderBuffer 24 s32 mDepthAddress
+field sead::RenderBuffer 28 u8 mDepthFormat
+field sead::RenderBuffer 2C s32 mDepthWidth
+field sead::RenderBuffer 30 s32 mDepthHeight
+field sead::RenderBuffer 34 f32 mClearDepth
+field sead::RenderBuffer 38 u8 mClearStencil
+field sead::RenderBuffer 40 s32 mWidth
+field sead::RenderBuffer 44 s32 mHeight
+field sead::GameFrameworkCtr D4 sead::RenderBuffer mRenderBuffer
+field sead::GameFrameworkCtr 11C sead::FrameBuffer* mTopFrameBuffer
+field sead::GameFrameworkCtr 120 sead::FrameBuffer* mBottomFrameBuffer
+field sead::GameFrameworkCtr 124 s32 mDisplayBufferIndex
+field BgmMgrDelegate 4 BgmMgr* mObject
+field BgmMgrDelegate 8 s32 mFunction
+field BgmMgrDelegate C s32 mAdjust
+field SoundCommandDelegate 4 s32 mObject
+field SoundCommandDelegate 8 s32 mFunction
+field SoundCommandDelegate C s32 mAdjust
+field nn::fnd::List 0 s32 mHead
+field nn::fnd::List 4 s32 mTail
+field nn::fnd::List 8 u16 mCount
+field nn::fnd::List A u16 mOffset
+field nn::fnd::ExpHeapBlockLists 0 nn::fnd::ExpHeapBlock* mFirstFree
+field nn::fnd::ExpHeapBlockLists 4 nn::fnd::ExpHeapBlock* mLastFree
+field nn::fnd::ExpHeapBlockLists 8 nn::fnd::ExpHeapBlock* mFirstUsed
+field nn::fnd::ExpHeapBlockLists C nn::fnd::ExpHeapBlock* mLastUsed
+field nn::fnd::ExpHeapBlockLists 10 u16 mGroupId
+field nn::fnd::ExpHeapBlockLists 12 u16 mAllocMode
+field nn::fnd::ExpHeapBlockLists 14 bool mUsesMarginOfAlignment
+field nn::fnd::ExpHeapBlock 0 u16 mSignature
+field nn::fnd::ExpHeapBlock 2 u16 mAttribute
+field nn::fnd::ExpHeapBlock 4 u32 mSize
+field nn::fnd::ExpHeapBlock 8 nn::fnd::ExpHeapBlock* mPrev
+field nn::fnd::ExpHeapBlock C nn::fnd::ExpHeapBlock* mNext
+field nn::fnd::ExpHeapHead 0 s32 mSignature
+field nn::fnd::ExpHeapHead C nn::fnd::List mChildren
+field nn::fnd::ExpHeapHead 18 s32 mStart
+field nn::fnd::ExpHeapHead 1C s32 mEnd
+field nn::fnd::ExpHeapHead 24 nn::fnd::ExpHeapBlockLists mBlocks
+field nw::snd::SoundActor 54 bool mIsActive
+field C_006F0268 5C nw::snd::Sound3DManager* mManager
+field C_006F0268 60 nw::snd::SoundArchivePlayer* mPlayer
+field C_006F0268 64 u32 mUserParam
+field C_006F0268 68 sead::Vector3f mPosition
+field C_006F0268 74 sead::Vector3f mVelocity
+field C_006F0268 81 bool mIs3DActive
+field nw::snd::PanParam 0 f32 mStereoSpeakerAngle
+field nw::snd::PanParam 4 f32 mFrontSpeakerAngle
+field nw::snd::PanParam 8 f32 mRearSpeakerAngle
+field nw::snd::PanParam C f32 mSurroundPanOffset
+field nw::snd::Sound3DEngine 4 nw::snd::PanParam mPanParam
+field nw::snd::Sound3DListener 58 f32 mUnitBiquadFilterValue
+field nw::snd::Sound3DListener 5C f32 mMaxBiquadFilterValue
+field C_006F02FC 8 nw::snd::internal::PoolImpl mParamPool
+field C_006F02FC C nw::ut::internal::LinkListImpl mListenerList
+field C_006F02FC 18 nw::snd::Sound3DEngine* mEngine
+field C_006F02FC 1C s32 mMaxPriorityReduction
+field C_006F02FC 20 f32 mPanRange
+field C_006F02FC 24 f32 mSonicVelocity
+field C_006F02FC 28 s32 mBiquadFilterType
+field C_006F02FC 2C void* mBuffer
+field C_006F02FC 30 u32 mBufferSize
+field C_006F02FC 38 bool mIsInitialized
+field nn::snd::Voice 5 u8 mInterpolationType
+field nn::snd::Voice 18 s32 mSampleRate
+field nn::snd::Voice 34 f32 mMix[12]
+field nn::snd::VoiceManager 15DC nn::snd::Voice* mVoices[24]
+field nn::snd::FxManager 4 bool mIsDelayEnabled[2]
+field nn::snd::FxManager 6 bool mIsReverbEnabled[2]
+field nn::snd::FxDelayConfig 10 u16 mLowPassCoefs[2]
+field nn::snd::FxReverbConfig 8 s32 mBufferAddresses[5]
+field nn::snd::FxReverbConfig 30 u16 mDampingCoefs[2]
+field nn::snd::DspInterface 1098 u16* mFrameCounters[2]
+field nn::snd::DspInterface 10A0 s32 mConfigs[2]
+field nn::snd::DspInterface 12F0 s32 mMixBuffers[4]
+field nn::snd::DspInterface 1300 s32 mFinalSamples[2]
+field S_0010BDD8 C s32 mOffset
+slot sead::AudioRenderer 14 void finalize()
+slot sead::AudioRenderer 24 void appendFx(s32 bus, C_006F675C* fx)
+slot sead::AudioRenderer 28 void clearFx(s32 bus, s32 fadeFrames)
+slot sead::AudioRenderer 2C bool isFxCleared(s32 bus)
+slot sead::AudioRenderer 3C void initializeSdk()
+slot sead::AudioRenderer 40 void finalizeSdk()
+slot C_006F7DB0 18 sead::FrameBuffer* getMethodFrameBuffer(s32 methodType)
+slot C_006F7DB0 28 void initRun()
+slot C_006F7DB0 2C void run()
+slot C_006F7DB0 30 void createMethodTreeMgr(sead::Heap* heap)
+slot C_006F6D28 60 void mainLoop()
+slot C_006F6D28 64 void procFrame()
+slot C_006F6D28 68 void procDraw()
+slot C_006F6D28 6C void procCalc()
+slot C_006F6D28 70 void copyTopToDisplay()
+slot C_006F6D28 74 void copyBottomToDisplay()
+slot C_006F6D28 7C void waitForVSync()
+slot C_006F6D28 80 void clearFrameBuffer(s32 methodType)
+slot BgmMgrDelegate 0 void invoke()
+slot SoundCommandDelegate 0 void invoke()
+slot nw::snd::SoundActor 8 s32 setupSound(nw::snd::SoundHandle* handle, u32 soundId, bool isHeld, nw::snd::StartInfo* startInfo)
+slot nw::snd::SoundActor 10 s32 setupSoundImpl(nw::snd::SoundHandle* handle, u32 soundId, nw::snd::StartInfo* startInfo, s32 setupArg)
+slot nw::snd::SoundActor 14 s32 setupSoundWithAmbient(nw::snd::SoundHandle* handle, u32 soundId, nw::snd::StartInfo* startInfo, nw::snd::internal::AmbientInfo* ambientInfo, s32 setupArg)
+slot C_006F02FC 8 void updateAmbientParam(nw::snd::Sound3DParam* param, u32 soundId, nw::snd::SoundAmbientParam* ambientParam)
+slot C_006F02FC C s32 getAmbientPriority(nw::snd::Sound3DParam* param, u32 soundId)
+func 0010DEB0 void nn::os::CriticalSection::initialize()
+func 0010C0C0 void nn::os::CriticalSection::enter()
+func 0010C160 void nn::os::CriticalSection::leave()
+func 0010BFD4 void nn::os::lockSimpleLock(s32* lock)
+func 0010BFFC void nn::os::waitForSimpleLock(s32* lock)
+func 003D2810 s32 nn::dsp::initialize()
+func 003D28DC s32 nn::dsp::setSemaphore(u16 mask)
+func 003D2908 void nn::dsp::flushBuffer(S_003D2908* address, s32 size)
+func 003D290C s32 nn::dsp::flushDataCache(s32 address, s32 size)
+func 003D2948 s32 nn::dsp::isRecvDataReady(u16 index, u8* isReady)
+func 003D297C s32 nn::dsp::unloadComponent()
+func 003D29AC s32 nn::dsp::writePipe(s32 pipe, void* data, s32 size)
+func 003D29F4 s32 nn::dsp::readPipe(s32 pipe, void* buffer, s32 size, u16* readSize)
+func 003D2A48 s32 nn::dsp::loadDefaultComponent()
+func 003D2AC0 s32 nn::dsp::setSemaphoreMask(u16 mask)
+func 003D2AEC s32 nn::dsp::getSemaphoreEvent(s32* event)
+func 003D2B18 s32 nn::dsp::registerInterruptEvent(s32 event, s32 interrupt, s32 pipe)
+func 003D2BB0 bool nn::dsp::unregisterSleepCallbacks(s32 sleep)
+func 003D2C00 bool nn::dsp::registerSleepCallbacks(s32 sleep, s32 wakeUp, s32 orderToWaitForFinalize)
+func 003D2C58 s32 nn::dsp::convertAddressFromDsp(s32 dspAddress, s32* address)
+func 003D2C98 void nn::dsp::sleep()
+func 003D2D08 s32 nn::dsp::cmdSetSemaphore(s32* session, u16 mask)
+func 003D2D40 s32 nn::dsp::cmdFlushDataCache(s32* session, s32 process, s32 address, s32 size)
+func 003D2D7C s32 nn::dsp::cmdRecvDataIsReady(s32* session, u16 index, u8* isReady)
+func 003D2DC0 s32 nn::dsp::cmdSetSemaphoreMask(s32* session, u16 mask)
+func 003D2DF8 s32 nn::dsp::cmdWriteProcessPipe(s32* session, s32 pipe, s32 data, s32 size)
+func 003D2E40 s32 nn::dsp::cmdReadPipeIfPossible(s32* session, s32 pipe, s32 peer, s32 buffer, s32 size, s32 readSize)
+func 003D2EA8 s32 nn::dsp::cmdGetSemaphoreEventHandle(s32* session, s32* event)
+func 003D2EDC s32 nn::dsp::cmdRegisterInterruptEvents(s32* session, s32 event, s32 interrupt, s32 pipe)
+func 003D2F18 s32 nn::dsp::cmdConvertProcessAddressFromDspDram(s32* session, s32 dspAddress, s32* address)
+func 003D2F54 s32 nn::dsp::cmdRecvData(s32* session, u16 index, u16* data)
+func 0010C210 s32 nn::dsp::cmdUnloadComponent(s32* session)
+func 0010C180 void nn::os::Thread::join()
+func 0010DE90 void nn::snd::VoiceManager::initialize()
+func 003DC828 void nn::snd::VoiceManager::finalize()
+func 003DC834 void nn::snd::VoiceManager::free(nn::snd::Voice* voice)
+func 003DC8F0 void nn::snd::MasterSettings::initialize()
+func 003DCB24 void nn::snd::MasterSettings::getAuxCallback(s32 bus, s32* outCallback, s32* outArg)
+func 003DCB58 void nn::snd::MasterSettings::setMasterVolume(f32 volume)
+func 003DCBB0 void nn::snd::MasterSettings::setAuxReturnVolume(s32 bus, f32 volume)
+func 003DCBD4 void nn::snd::MasterSettings::registerAuxCallback(s32 bus, s32 callback, s32 arg)
+func 003DCBEC void nn::snd::MasterSettings::setOutputBufferNum(u16 num)
+func 003DCBF8 void nn::snd::MasterSettings::setHeadphoneConnected(bool isConnected)
+func 003DCC44 void nn::snd::MasterSettings::finalize()
+func 003DDBA8 void nn::snd::DspMasterSettings::initialize()
+func 003DDBD0 void nn::snd::DspMasterSettings::callAuxCallback(s32 bus, S_003DDBD0* samples)
+func 003DDC50 void nn::snd::DspMasterSettings::reset()
+func 003DDF70 void nn::snd::DspMasterSettings::setAuxReturnVolume(s32 bus, f32 volume)
+func 003DDF94 void nn::snd::DspMasterSettings::setOutputMode(SndOutputMode mode)
+func 003DDFC8 void nn::snd::DspMasterSettings::setAuxCallback(s32 bus, s32 callback, s32 arg)
+func 003DE034 void nn::snd::DspMasterSettings::setOutputBufferNum(u16 num)
+func 003DE058 void nn::snd::DspMasterSettings::setHeadphoneConnected(bool isConnected)
+func 003DE0EC void nn::snd::DspMasterSettings::finalize()
+func 003DF474 bool nn::snd::DspInterface::setHeadphoneConnected(bool isConnected)
+func 003DD78C void nn::snd::FxManager::initialize()
+func 003DD9A8 bool nn::snd::FxManager::setDelay(s32 bus, nn::snd::FxDelayConfig* config)
+func 003DDA44 bool nn::snd::FxManager::setReverb(s32 bus, nn::snd::FxReverbConfig* config)
+func 003DD93C s32 nn::snd::getFxConfigs()
+func 003DD7D0 void nn::snd::initializeFxConfigs(s32 configs)
+func 003DD948 void nn::snd::sendFxConfigs(s32 configs)
+func 003DDB48 s32 nn::snd::finalizeFxConfigs()
+func 003DCE04 static nn::snd::SoundThread* nn::snd::SoundThread::getInstance()
+func 003DCFD0 s32 nn::snd::SoundThread::start(nn::snd::ThreadParameter* parameter, s32 frameCallback, s32 frameCallbackArg, nn::snd::ThreadParameter* auxParameter, s32 userCallback, s32 userCallbackArg, u8 core)
+func 003DD098 void nn::snd::SoundThread::finalize()
+func 003DD17C static void nn::snd::SoundThread::threadFunction(nn::snd::SoundThread* thread)
+func 003DD194 void nn::snd::SoundThread::run()
+func 003DD318 s32 nn::snd::SoundThread::createAuxThread(s32 stack, s32 stackSize, s32 priority)
+func 003DD428 void nn::snd::SoundThread::setTickEnabled(bool isEnabled)
+func 003DD438 nn::snd::SoundThread* nn::snd::SoundThread::destruct()
+func 003DE1B0 static void nn::snd::SoundThread::auxThreadFunction()
+func 003DD088 void nn::snd::finalizeSoundThread()
+func 003DD410 nn::snd::SoundThread* nn::snd::enableSoundThreadTickCounter(bool isEnabled)
+func 003DDB68 s32 nn::snd::startSoundThread(nn::snd::ThreadParameter* parameter, s32 frameCallback, nw::snd::internal::driver::SoundThread* frameCallbackArg, nn::snd::ThreadParameter* auxParameter, s32 userCallback, s32 userCallbackArg, u8 coreNo)
+func 003DE244 void nn::snd::WaveBuffer::initialize()
+func 003DD64C void nn::snd::decodeAdpcm(s32 data, s32 outSamples, s32 coefs, nn::snd::AdpcmContext* context, s32 sampleNum)
+func 003DB804 bool nn::snd::FxDelay::attach(s8 bus)
+func 003DB894 bool nn::snd::FxDelay::setEnabled(bool isEnabled)
+func 003DB920 void nn::snd::FxDelay::detach()
+func 003DB9EC bool nn::snd::FxDelay::setParam(nn::snd::FxDelayParam* param)
+func 003DBD8C bool nn::snd::FxReverb::attach(s8 bus)
+func 003DBDE4 bool nn::snd::FxReverb::setEnabled(bool isEnabled)
+func 003DBE70 void nn::snd::FxReverb::detach()
+func 003DBF3C bool nn::snd::FxReverb::setParam(nn::snd::FxReverbParam* param)
+func 0010C3D8 void nn::snd::FxReverbParam::initialize()
+func 003DBB7C s32 nn::snd::initialize()
+func 003E0144 s32 nn::snd::finalize()
+func 003DBC38 void nn::snd::clearAuxEffects(s32 bus)
+func 003DD48C void nn::snd::getAuxCallback(s32 bus, s32* outCallback, s32* outArg)
+func 003DE198 void nn::snd::registerAuxCallback(s32 bus, s32 callback, s32 arg)
+func 003DD77C void nn::snd::clearAuxCallback(s32 bus)
+func 003DD770 void nn::snd::setMasterVolume(f32 volume)
+func 003DE188 void nn::snd::setAuxReturnVolume(s32 bus, f32 volume)
+func 003DE120 SndOutputMode nn::snd::getOutputMode()
+func 003DE110 bool nn::snd::isHeadphoneConnected()
+func 003DE12C void nn::snd::sendParameterToDsp()
+func 003DD4A4 void nn::snd::waitForDspSync(S_003DD4A4* outTicks)
+func 003DD5A0 void nn::snd::waitForDspSync()
+func 003E45D0 void nn::applet::addSleepAcceptedCallback(nn::applet::SleepAcceptedCallback* callback)
+func 00408030 void nw::snd::initializeSoundSystem(nw::snd::SoundSystemParam* param, u8* work)
+func 00408254 bool nw::snd::appendDelay(u8 bus, nn::snd::FxDelay* delay, nn::snd::FxDelayParam* param)
+func 004082C8 bool nw::snd::appendReverb(u8 bus, nn::snd::FxReverb* reverb, nn::snd::FxReverbParam* param)
+func 00408368 bool nw::snd::appendSoftwareDelay(u8 bus, s32 delay)
+func 004083B0 bool nw::snd::appendSoftwareReverb(u8 bus, s32 reverb)
+func 004083F8 bool nw::snd::appendEffect(u8 bus, S_004083F8* effect)
+func 00408458 bool nw::snd::isSoundSystemInitialized()
+func 00408468 s32 nw::snd::getSoundSystemMemorySize(nw::snd::SoundSystemParam* param)
+func 004084F8 void nw::snd::initializeDriverCommands(nw::snd::SoundSystemParam* param, u8* work)
+func 0040854C s32 nw::snd::getDriverCommandMemorySize(nw::snd::SoundSystemParam* param)
+func 0040855C void nw::snd::finalizeSoundSystem()
+func 00412E98 void nw::snd::clearEffects(u8 bus, s32 fadeFrames)
+func 0041BD4C void nw::snd::internal::driver::initializeSequenceVariables()
+func 0041BAEC static void nw::snd::internal::driver::setGlobalSequenceVariable(s32 index, s16 value)
+func 0041D614 void nw::snd::internal::driver::initializeLfoCurves()
+func 0040E8EC static nw::snd::internal::TaskThread* nw::snd::internal::TaskThread::getInstance()
+func 0040E968 void nw::snd::internal::TaskThread::create(s32 priority, S_0040E968* stack)
+func 0040EA34 void nw::snd::internal::TaskThread::destroy()
+func 0040E860 void nw::snd::internal::TaskThread::run()
+func 0040EAA4 nw::snd::internal::TaskThread* nw::snd::internal::TaskThread::destruct()
+func 0011038C void nw::snd::internal::TaskManager::initialize()
+func 0040F2E4 static nw::snd::internal::TaskManager* nw::snd::internal::TaskManager::getInstance()
+func 006765F8 void nw::snd::internal::TaskManager::cancelWait()
+func 006766D8 sead::BlockingQueue* nw::snd::internal::TaskManager::finalize()
+func 0040F484 void nw::snd::internal::TaskManager::waitForTask()
+func 0040F21C void nw::snd::internal::TaskManager::executeTasks()
+func 0040F394 C_006F0710* nw::snd::internal::TaskManager::getNextTask(s32 priority, bool isRemoved)
+func 00414FE8 void nw::snd::internal::driver::SoundThread::initialize()
+func 00415460 void nw::snd::internal::driver::SoundThread::setProfileBuffer(s32 buffer, s32 num)
+func 004154B4 bool nw::snd::internal::driver::SoundThread::create(s32 stack, s32 stackSize, s32 priority, s32 auxStack, s32 auxStackSize, s32 auxPriority, s32 core, bool isProfiling)
+func 004155F0 void nw::snd::internal::driver::SoundThread::clearProfileBuffer()
+func 004156BC void nw::snd::internal::driver::SoundThread::destroy()
+func 004156E8 void nw::snd::internal::driver::SoundThread::finalize()
+func 00415750 nw::snd::internal::driver::SoundThread* nw::snd::internal::driver::SoundThread::construct()
+func 004150C4 void nw::snd::internal::driver::SoundThread::calcFrame()
+func 0041522C void nw::snd::internal::driver::SoundThread::recordProfile(S_0041522C* ticks)
+func 00415048 static void nw::snd::internal::driver::SoundThread::frameCallback(nw::snd::internal::driver::SoundThread* thread)
+func 00414348 void nw::snd::internal::driver::MultiVoice::updateStatus()
+func 00414570 void nw::snd::internal::driver::MultiVoice::updateVoicePriority()
+func 00414730 void nw::snd::internal::driver::MultiVoice::calc()
+func 00414C3C void nw::snd::internal::driver::MultiVoice::update()
+func 00414F8C void nw::snd::internal::driver::MultiVoice::construct()
+func 00414FBC nw::snd::internal::driver::MultiVoice* nw::snd::internal::driver::MultiVoice::destruct()
+func 004145F8 static void nw::snd::internal::driver::MultiVoice::singleVoiceCallback(s32 voice, nw::snd::internal::driver::MultiVoice* multiVoice)
+func 004198AC void nw::snd::internal::driver::MultiVoiceManager::initialize(nw::snd::internal::driver::MultiVoice* voices, s32 size)
+func 00419924 static nw::snd::internal::driver::MultiVoiceManager* nw::snd::internal::driver::MultiVoiceManager::getInstance()
+func 0041998C void nw::snd::internal::driver::MultiVoiceManager::insertByPriority(nw::snd::internal::driver::MultiVoice* voice)
+func 004199E8 void nw::snd::internal::driver::MultiVoiceManager::updateAll()
+func 00419A74 s32 nw::snd::internal::driver::MultiVoiceManager::getRequiredMemorySize(s32 voiceNum)
+func 00419A80 void nw::snd::internal::driver::MultiVoiceManager::changePriority(nw::snd::internal::driver::MultiVoice* voice)
+func 00419AF4 void nw::snd::internal::driver::MultiVoiceManager::requestSync(s32 flags)
+func 00419B40 s32 nw::snd::internal::driver::MultiVoiceManager::dropLowestPriorityVoice(s32 priority)
+func 00419BB0 void nw::snd::internal::driver::MultiVoiceManager::finalize()
+func 004197B8 nw::snd::internal::driver::MultiVoice* nw::snd::internal::driver::MultiVoiceManager::alloc(s32 voiceNum, s32 priority, s32 callback, s32 callbackArg)
+func 00419C50 void nw::snd::internal::driver::MultiVoiceManager::free(nw::snd::internal::driver::MultiVoice* voice)
+func 00412D48 void nw::snd::internal::DriverCommandManager::processCommand()
+func 00412F58 static nw::snd::internal::DriverCommandManager* nw::snd::internal::DriverCommandManager::getInstanceForTaskThread()
+func 00412FB4 void nw::snd::internal::DriverCommandManager::finalize()
+func 0040E2D0 void nw::snd::internal::EnvGenerator::initialize(f32 decibels)
+func 0040E3AC void nw::snd::internal::EnvGenerator::update(s32 msec)
+func 0041D66C void nw::snd::internal::CurveLfo::reset()
+func 0041D698 void nw::snd::internal::CurveLfo::update(s32 msec)
+func 0056F090 f32 nw::snd::internal::CurveLfo::getValue()
+func 0041CE60 void nw::snd::internal::driver::Channel::update(bool isPeriodic)
+func 00417EC8 static void nw::snd::internal::driver::Channel::voiceCallback(nw::snd::internal::driver::MultiVoice* voice, s32 status, nw::snd::internal::driver::Channel* channel)
+func 0041D524 s32 nw::snd::internal::driver::Channel::construct()
+func 0041D5C0 nw::snd::internal::driver::Channel* nw::snd::internal::driver::Channel::destruct()
+func 0041CD48 void nw::snd::internal::driver::Channel::stop()
+func 0041CA44 static nw::snd::internal::driver::Channel* nw::snd::internal::driver::Channel::alloc(s32 voiceNum, s32 priority, s32 callback, C_006F0788* callbackArg)
+func 00417DE4 void nw::snd::internal::driver::ChannelManager::initialize(s32 buffer, s32 size)
+func 00417E24 static nw::snd::internal::driver::ChannelManager* nw::snd::internal::driver::ChannelManager::getInstance()
+func 00417E80 void nw::snd::internal::driver::ChannelManager::updateAll()
+func 00417EB8 s32 nw::snd::internal::driver::ChannelManager::getRequiredMemorySize(s32 channelNum)
+func 00417F50 void nw::snd::internal::driver::ChannelManager::free(nw::snd::internal::driver::Channel* channel)
+func 00417F8C nw::snd::internal::driver::Channel* nw::snd::internal::driver::ChannelManager::alloc()
+func 00417FC4 void nw::snd::internal::driver::ChannelManager::finalize()
+func 00418020 void nw::snd::internal::driver::HardwareManager::initialize()
+func 00418320 void nw::snd::internal::driver::HardwareManager::appendSoftwareDelay(s32 bus, S_003DCC78* delay)
+func 00418384 void nw::snd::internal::driver::HardwareManager::appendSoftwareReverb(s32 bus, S_003DCD1C* reverb)
+func 004183E8 bool nw::snd::internal::driver::HardwareManager::appendEffect(s32 bus, S_004183E8* effect)
+func 00418180 bool nw::snd::internal::driver::HardwareManager::appendDelay(s32 bus, nn::snd::FxDelay* delay, nn::snd::FxDelayParam* param)
+func 00418250 bool nw::snd::internal::driver::HardwareManager::appendReverb(s32 bus, nn::snd::FxReverb* reverb, nn::snd::FxReverbParam* param)
+func 0041810C void nw::snd::internal::driver::HardwareManager::clearEffects(s32 bus, s32 fadeFrames)
+func 00418498 void nw::snd::internal::driver::HardwareManager::finalizeEffects(s32 bus)
+func 00418588 static void nw::snd::internal::driver::HardwareManager::auxCallback(s32 samples, s32 sampleNum, s32 bus)
+func 00418648 void nw::snd::internal::driver::HardwareManager::update()
+func 0041884C void nw::snd::internal::driver::HardwareManager::finalize()
+func 0056D50C bool nw::snd::internal::driver::HardwareManager::isEffectListEmpty(s32 bus)
+func 0067F8D4 void nw::snd::internal::MoveValue::setTarget(s32 frames, f32 target)
+func 00414648 static void nw::snd::internal::driver::MultiVoice::voiceCallback(s32 voice, nw::snd::internal::driver::MultiVoice* multiVoice)
+func 00414A40 bool nw::snd::internal::driver::MultiVoice::alloc(s32 voiceNum, s32 priority, s32 callback, s32 callbackArg)
+func 0041497C void nw::snd::internal::driver::MultiVoice::free()
+func 00413DF8 void nw::snd::internal::driver::MultiVoice::setFormat(S_00413DF8_* format)
+func 00414BF8 void nw::snd::internal::driver::MultiVoice::start()
+func 004149E4 void nw::snd::internal::driver::MultiVoice::stop()
+func 00414BD8 void nw::snd::internal::driver::MultiVoice::pause(bool isPaused)
+func 00414F54 void nw::snd::internal::driver::MultiVoice::setVolume(f32 volume)
+func 00414EF4 void nw::snd::internal::driver::MultiVoice::setPitch(f32 pitch)
+func 00413EF0 void nw::snd::internal::driver::MultiVoice::setPanMode(u8 mode)
+func 00413FC0 void nw::snd::internal::driver::MultiVoice::setPanCurve(u8 curve)
+func 00414C18 void nw::snd::internal::driver::MultiVoice::setPan(f32 pan)
+func 00414404 void nw::snd::internal::driver::MultiVoice::setSurroundPan(f32 pan)
+func 00413ECC void nw::snd::internal::driver::MultiVoice::setLowPassFreq(f32 freq)
+func 00414428 void nw::snd::internal::driver::MultiVoice::setBiquadFilter(s32 type, f32 value)
+func 00413F7C void nw::snd::internal::driver::MultiVoice::setMainSend(f32 send)
+func 00414F18 void nw::snd::internal::driver::MultiVoice::setFxSend(s32 bus, f32 send)
+func 00413FE0 void nw::snd::internal::driver::MultiVoice::setPriority(s32 priority)
+func 004143C0 void nw::snd::internal::driver::MultiVoice::setFrontBypass(bool isBypassed)
+func 0041450C void nw::snd::internal::driver::MultiVoice::setInterpolationType(s32 type)
+func 00414038 void nw::snd::internal::driver::MultiVoice::calcMix(s32 channel, S_003E0C30_* mix)
+func 00414E2C void nw::snd::internal::driver::MultiVoice::updateMix()
+func 0041D3F8 void nw::snd::internal::driver::Channel::initialize(s32 callback, s32 callbackArg)
+func 0056A148 f32 nw::snd::internal::EnvGenerator::getValue()
+func 0040E568 nw::snd::internal::EnvGenerator* nw::snd::internal::EnvGenerator::construct()
+func 0056D550 s32 nw::snd::internal::driver::MultiVoiceManager::getVoiceNum()
+func 0010B7A4 void VolumeNode::addChild(VolumeNode* child)
+func 0048EF78 void sead::AudioRenderer::initialize()
+func 0041CA0C static void nw::snd::internal::driver::Channel::detachCallback(nw::snd::internal::driver::Channel* channel)
+func 0041D24C void nw::snd::internal::driver::Channel::release()
+func 0041CACC void nw::snd::internal::driver::Channel::setSweep(s32 length, bool isAuto, f32 pitch)
+func 0041CDB8 void nw::snd::internal::driver::Channel::start(S_00413DF8_* waveInfo, s32 length, s32 startOffset)
+func 0040E318 void nw::snd::internal::EnvGenerator::setRelease(s32 release)
+func 0040E4BC void nw::snd::internal::EnvGenerator::setHold(s32 hold)
+func 0040E4DC void nw::snd::internal::EnvGenerator::setDecay(s32 decay)
+func 0040E554 void nw::snd::internal::EnvGenerator::setAttack(s32 attack)
+func 0040FA80 void nw::snd::internal::CurveLfo::initializeParam()
+func 0041D754 nw::snd::internal::CurveLfo* nw::snd::internal::CurveLfo::construct()
+func 00415624 static void nw::snd::internal::driver::SoundThread::userCallback(nw::snd::internal::driver::SoundThread* thread)
+func 0056D4D0 f32 nw::snd::internal::driver::HardwareManager::getOutputVolume()
+func 003DE4E4 void nn::snd::Voice::setPitch(f32 pitch)
+func 003E176C void nn::snd::Voice::setVolume(f32 volume)
+func 003E16D4 void nn::snd::Voice::setState(SndVoiceState state)
+func 003E0C30 void nn::snd::Voice::setMix(S_003E0C30_* mix)
+func 003E11F0 void nn::snd::Voice::enableLowPassFilter(bool isEnabled)
+func 003DE438 void nn::snd::Voice::enableBiquadFilter(bool isEnabled)
+func 003DE458 void nn::snd::Voice::setLowPassFreq(s32 freq)
+func 003E1634 void nn::snd::Voice::setBiquadFilterCoefs(S_003E1634* coefs)
+func 003DE404 void nn::snd::Voice::setPriority(s32 priority)
+func 003E0AF0 void nn::snd::freeVoice(nn::snd::Voice* voice)
+func 003DB6DC nn::snd::Voice* nn::snd::allocVoice(s32 priority, s32 callback, nw::snd::internal::driver::MultiVoice* callbackArg)
+func 0010BF5C void sead::RenderBuffer::construct()
+func 0010B880 sead::GameFrameworkCtr::GameFrameworkCtr(s32 createArg)
+func 004964F8 void sead::copyToDisplayBuffer(s32 displayBuffer, sead::RenderBuffer* renderBuffer, s32 x, s32 y, s32 transferMode, s32 isFlipped)
+func 0049A010 void C_006F71BC::calc()
+func 0049A024 void C_006F71BC::drawTop()
+func 0049A018 void C_006F71BC::drawBottom()
+func 0049F3C4 void sead::clearCurrentFrameBuffer()
+func 005FF5DC void nngxBindDisplaybuffer(s32 buffer)
+func 005FF6E4 s32 nngxCheckVSync(s32 display)
+func 005FF760 void nngxClearCmdlist()
+func 006005BC void nngxGetDisplaybufferParameteri(s32 name, s32* value)
+func 0010BB14 s32 nn::gxlow::getVramEndAddress(s32 area)
+func 0010C238 s32 nn::fnd::allocFromExpHeap(nn::fnd::ExpHeapHead* heap, s32 size, s32 alignment)
+func 0010C380 s32 nn::fnd::getNextListObject(nn::fnd::List* list, s32 object)
+func 0010C398 s32 nn::fnd::setExpHeapGroupId(nn::fnd::ExpHeapHead* heap, u16 groupId)
+func 0010C3A8 s32 nn::fnd::setExpHeapAllocMode(nn::fnd::ExpHeapHead* heap, s32 mode)
+func 0010C3C8 bool nn::fnd::useMarginOfAlignment(nn::fnd::ExpHeapHead* heap, bool isUsed)
+func 00409610 static void nw::snd::Sound3DEngine::calculatePanFromAngle(sead::Vector3f* position, f32* outPan, f32* outSurroundPan, f32 interiorSize, f32 distance, f32 panRange, f32 frontAngle, f32 rearAngle, f32 surroundOffset)
+func 00409838 static void nw::snd::Sound3DEngine::calculateAngleAndDistance(sead::Vector3f* position, f32* outAngle, f32* outDistanceRatio, f32 distance, f32 interiorSize)
+func 004098FC static void nw::snd::Sound3DEngine::calculateBiquadFilterValue(nw::snd::Sound3DManager* manager, nw::snd::Sound3DListener* listener, nw::snd::Sound3DParam* param, f32* outValue, f32 distance)
+func 00409A00 static void nw::snd::Sound3DEngine::calculatePan(nw::snd::Sound3DManager* manager, nw::snd::Sound3DListener* listener, nw::snd::Sound3DParam* param, nw::snd::PanParam* panParam, f32* outPan, f32* outSurroundPan)
+func 00409A64 static void nw::snd::Sound3DEngine::calculatePitch(nw::snd::Sound3DManager* manager, nw::snd::Sound3DListener* listener, nw::snd::Sound3DParam* param, sead::Vector3f* direction, f32 distance, f32* outPitch)
+func 0040C650 f32 nw::snd::interpolate(f32 x, f32 x1, f32 x2, f32 y1, f32 y2)
+func 004961C4 void sead::GameFrameworkCtr::swapDisplayBuffers()
+func 003E1224 void nn::snd::Voice::setSampleRate(s32 rate)
+func 003E145C nn::snd::VoiceImpl* nn::snd::Voice::setChannelNum(s32 num)
+func 003E147C nn::snd::VoiceImpl* nn::snd::Voice::setSampleFormat(s32 format)
+func 003E15CC nn::snd::VoiceImpl* nn::snd::Voice::setInterpolationType(u8 type)
+func 003E15B0 nn::snd::VoiceImpl* nn::snd::Voice::setFrontBypass(bool isBypassed)
+func 003E1464 void nn::snd::VoiceImpl::setChannelNum(s32 num)
+func 003E1484 void nn::snd::VoiceImpl::setSampleFormat(s32 format)
+func 003E15D8 void nn::snd::VoiceImpl::setInterpolationType(u8 type)
+func 003E15B8 void nn::snd::VoiceImpl::setFrontBypass(bool isBypassed)
+func 003E16AC void nn::snd::VoiceImpl::setPitch(f32 pitch)
+func 003DC538 void nn::snd::VoiceManager::changePriority(nn::snd::Voice* voice, s32 priority)
+func 003DC3A8 nn::snd::Voice* nn::snd::VoiceManager::alloc(s32 priority, s32 callback, s32 callbackArg)
+func 003DFF20 void nn::snd::SoftwareDelay::finalize()
+func 003E07DC void nn::snd::SoftwareReverb::finalize()
+func 003DFDD8 void nn::snd::SoftwareDelay::process(S_003DFDD8_* samples)
+func 003E02D0 void nn::snd::SoftwareReverb::process(S_003DFDD8_* samples)
+func 003DFD30 void nn::snd::SoftwareDelay::reset()
+func 003DCC78 bool nn::snd::MasterSettings::setAuxDelay(s32 bus, nn::snd::SoftwareDelay* delay)
+func 003DCD1C bool nn::snd::MasterSettings::setAuxReverb(s32 bus, nn::snd::SoftwareReverb* reverb)
+func 003DE088 void nn::snd::DspMasterSettings::setAuxEnabled(s32 bus, bool isEnabled)
+func 003DCEAC s32 nn::snd::SoundThread::create(s32 userCallback, s32 userCallbackArg, s32 stack, s32 stackSize, s32 priority, u8 core)
+func 003DC2E4 static nn::snd::FxManager* nn::snd::FxManager::getInstance()
+func 003DECE8 bool nn::snd::DspInterface::setDelay(s32 bus, nn::snd::FxDelayConfig* config)
+func 003DEE98 bool nn::snd::DspInterface::setReverb(s32 bus, nn::snd::FxReverbConfig* config)
+func 003DEBDC void nn::snd::DspInterface::setMasterVolume(f32 volume)
+func 003DEDCC void nn::snd::DspInterface::setAuxReturnVolume(s32 bus, f32 volume)
+func 003DE70C void nn::snd::DspInterface::setAuxEnabled(s32 bus, bool isEnabled)
+func 003DEC7C void nn::snd::DspInterface::setAuxFrontBypass(s32 bus, bool isBypassed)
+func 003DE778 void nn::snd::DspInterface::setRearRatio(s32 ratio)
+func 003DEC28 void nn::snd::DspInterface::setSurroundDepth(s32 depth)
+func 003DEB94 void nn::snd::DspInterface::setClippingMode(u16 mode)
+func 003DF430 void nn::snd::DspInterface::setOutputBufferNum(u16 num)
+func 003DE6C8 void nn::snd::DspInterface::setSyncMode(u16 mode)
+func 003DEFE4 void nn::snd::DspInterface::setOutputMode(SndOutputMode mode)
+func 003DE544 s32 nn::snd::DspInterface::initialize(s32 a1)
+func 003DE7C8 void nn::snd::DspInterface::sendParameter()
+func 003DFA68 void nn::snd::DspInterface::waitForSync()
+func 003DC9D0 void nn::snd::MasterSettings::clearAuxEffects(s32 bus)
+func 003DCB78 void nn::snd::MasterSettings::clearAuxCallback(s32 bus)
+func 003DCBA8 s32 nn::snd::MasterSettings::getOutputMode()
+func 003DCB3C void nn::snd::MasterSettings::callAuxCallback(s32 bus, s32 samples)
+func 003DDE0C void nn::snd::DspMasterSettings::setMasterVolume(f32 volume)
+func 0010BDD8 sead::OffsetListHead::OffsetListHead()
+func 0040FAC4 static void nw::snd::internal::DriverCommandManager::processCommandList(nw::snd::internal::Command* command)
+template 0010BB50 StateMachine<EnvSoundMgr>::change(s32 state)
+var 00714CB5 bool sIsSoundSystemInitialized
+var 00714CB6 bool sIsDriverCommandInitialized
+var 00714CB4 bool sIsSoundThreadCreated
+var 00714CB8 s32 sMaxVoiceNum
+var 007A3AA8 nw::snd::internal::driver::HardwareManager sHardwareManager
+var 007A3DE8 nw::snd::internal::driver::SoundThread sSoundThread
+var 007A3908 nw::snd::internal::DriverCommandManager sTaskDriverCommandManager
+var 007A06A0 nn::snd::MasterSettings sMasterSettings
+var 007A8798 nn::snd::DspMasterSettings sDspMasterSettings
+var 007A06F0 nn::snd::DspInterface sDspInterface
+var 007A0688 nn::snd::FxManager sFxManager
+var 007A1CF0 nn::snd::VoiceManager sVoiceManager
+var 007A1CA0 nn::snd::SoundThread sSndSoundThread
+var 00714A40 bool sIsSndInitialized
+var 00714A41 bool sIsSndSleeping
+var 00714A42 bool sIsSndSleepRequested
+var 00714A48 nn::os::LightEvent sSndWakeUpEvent
+var 007158F0 s32 sDspSession
+var 007158E9 bool sIsDspComponentLoaded
+var 007158EA bool sIsDspSleeping
+var 007158F4 s32 sDspInterruptMask
+var 007A03B8 s32 sDspSleepCallbacks
+var 007A03D8 s32 sDspWakeUpCallbacks
+var 007A03F8 s32 sDspFinalizeCallbacks
+var 00715900 s32 sDspComponent
+var 00715904 s32 sDspComponentSize
+var 007158EC u16 sDspProgramMask
+var 007158EE u16 sDspDataMask
+var 00715148 sead::FrameBuffer* sCurrentFrameBuffer
+var 0071495C s32 sBreakHandler
+var 0079D15C nw::snd::Sound3DEngine sDefaultSound3DEngine
+var 00714A44 s8 sIsSndHeadphoneConnected
+var 00714A43 bool sIsSndWaitingForFinalize
+var 00714A45 bool sIsSndParameterSent
+local 00408030 memory=0,0.1.r5 soundThreadStack=1d,0.1.r8 auxThreadStack=1d,0.2.r7 voiceMemory=2c,0.4.r5 channelMemory=2c,0.15.r6 profileMemory=2c,0.27.r5 commandMemorySize=e,0.4.r6 voiceMemorySize=2c,0.19.r11 channelMemorySize=2c,0.31.r11
+local 00408468 size=0,0.16.r0
+local 00496238 vSyncCount=17,0.2.r5 passedVSyncs=1d,1.1.r0
+local 004964F8 source=1e,0.7.r5
+local 003DD64C out=0,0.0.k-48 samplesLeft=0,0.4.r6 codes=9,0.3.r5 scale=9,0.4.r11 coef1=9,0.9.r8 coef2=9,0.10.r9 blockSampleNum=1c,0.2.r10 sample=28,0.8.r2
+local 0041CE60 volume=1c,0.9.s17 cent=65,0.3.s16 pan=78,0.6.s16 pitch=78,0.7.s18 surroundPan=8b,0.3.s19 lowPassFreq=a5,0.3.s20 outVolume=a5,0.6.s17 sweep=48,0.0.s0
+local 00409610 angleBuffer=b38 distanceRatioBuffer=b34 angle=0,0.15.s5 pan=19,0.5.s17 surroundPan=19,0.6.s16 distanceRatio=66,0.11.s1
+local 00409838 length=c,0.5.s1 scale=15,0.0.s4
+local 004098FC value=0,0.1.s1
+local 00409940 ratio=0,0.6.s0
+local 00409A00 position=b28
+local 00409A64 dopplerScale=10,0.4.s0 sourceSpeed=16,0.12.s3 listenerSpeed=16,0.2.s9 scaledListenerSpeed=34,0.0.s4 scaledSourceSpeed=34,0.1.s0
+local 00408C50 flags=0,0.5.r4 distance=1a,0.0.s17 direction=b48
+local 00408628 param=b70 result=a,1.0.r0
+local 004078FC result=5,1.0.r0
+local 00407970 result=6,1.0.r0
+local 003DDBD0 samplePointers=b28
+local 0048F0B0 auxBus=0,0.2.r6 effect=20,0.4.r0
+local 00419B40 voiceNum=b,0.1.r7 callback=b,0.2.r5 callbackArg=b,0.2.r6 lowest=4,0.0.r0
+local 004198AC voiceNum=5,0.4.r8
+local 0010C238 alignedSize=3,0.5.r3 isFirstFit=3,0.6.r7 result=3,0.4.r10 block=2e,0.1.r0 foundFromEnd=2e,0.3.r1 foundSizeFromEnd=2e,0.5.r14 memoryFromEnd=2e,0.6.r2 freeBlock=b,0.0.r12 found=b,0.2.r1 foundSize=b,0.3.r6 memory=b,0.5.r8
+same S_003DCD1C nn::snd::SoftwareReverb

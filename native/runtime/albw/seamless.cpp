@@ -1,0 +1,373 @@
+// The overworld without its screen changes (#52): Link walks on into the next area.
+//
+// At an area's edge the game stops everybody, scrolls the view to the next area, walks Link a few steps into it and only then
+// gives him back. It has both areas in memory for that (StageMgr's two stage heaps), at their own places on the one map, so
+// all that is needed is there; what stops Link is the event around it. As the game has it (decomp/src: Actor/AreaChangeScene*.cpp,
+// Actor/Player/PlayerObject.cpp PlayerStateMgr::onEventCalc, Scene/TaskMainGame.cpp StageMgr, Event/RoomChangeEvent.cpp):
+//   1. Link touches the box at the edge (AreaChangeScene::onPlayerTouch); in the next frame AreaChangeScene::requestChange
+//      starts StageMgr::preload, says 2, and Link's state becomes ZeldaScroll (95);
+//   2. at the end of that frame StageMgr::switchToPreloaded makes the new area the current one: its map, rooms, collision;
+//   3. in the next, StageMgr::onEventCalc has Link walk to the new area's entrance, which asks for the RoomChangeEvent: the
+//      actors stand still, the camera moves, and at its end StageMgr::freeOldStage takes the old area away.
+// Here 1 goes without the state (he walks, swims or dashes on in the one he is in) and 3 without the event. What the event
+// did besides is done here: the place he comes back to after a fall, the lights, the old area taken away. Its enemies, and
+// what was thrown or dropped, go at once; its land, plants, things and people stay to be seen (they stand still: their ground is
+// not the current map's any more) until they are out of view or the game needs the room: another change, or the next area read
+// ahead.
+// The edge counts where the areas' squares meet, not where its box begins, so he can turn round on it at any time.
+// With something in his hands or the big bomb behind him he goes the game's way, which knows how to bring them.
+//
+// The camera: the game keeps it inside an area (CameraLimitBox). Where an area of the map lies on that side it goes on.
+//
+// Only for edges the game scrolls over. Doors, caves, fades (the Lost Woods) and Link in a wall stay as they are, and so does
+// all of it in an online room.
+// What it has to know across frames is in the game's memory (4 bytes of StageMgr's that the game has no use for), so that a
+// save state from the middle of it goes on.
+#include <algorithm>
+#include <atomic>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+extern "C" {
+#include "../cpu.h"
+#include "../kernel.h"
+#include "../frame_interp.h"
+}
+#include "../release.h"
+#include "../runtime.h"
+#include "albw/presentation.h"
+#include "coop_net.h"
+
+bool albw_area_square(int course, int scene, float out[4]);          // neighbours.cpp: an area's middle (x, z) and half its size
+extern "C" unsigned albw_world_camera(float out[6]);                 // screen.cpp: the last picture's camera (its place, the way back from what it looks at)
+bool albw_area_at(int course, int not_scene, float x, float z);      // ... whether another area of the map is at a place
+
+namespace {
+// ---- the game (North American addresses; release.h finds the European and Japanese ones) ----
+constexpr GameAddr kTouch{0x0029E5E0u};          // AreaChangeScene::onPlayerTouch
+constexpr GameAddr kDestination{0x0052138Cu};    // AreaChangeScene::getDestination (the area, out)
+constexpr GameAddr kRequest{0x005416A0u};        // AreaChangeScene::requestChange: 2 the next area comes in by its edge
+constexpr GameAddr kChangeState{0x002D55D0u};    // PlayerState::changeState (the state, which): null or its arguments' place
+constexpr GameAddr kStageEvents{0x004EF2E4u};    // StageMgr::onEventCalc, once a frame
+constexpr GameAddr kFreeOld{0x004EF004u};        // StageMgr::freeOldStage
+constexpr GameAddr kActorRuns{0x004ECEB0u};      // ActorBase::preCalc: whether an actor is updated in this frame
+constexpr GameAddr kLimitBox{0x0037DC1Cu};       // CameraLimitBox::limitCamera (the box, the push so far, the camera, Link)
+constexpr GameAddr kLimitSmooth{0x00581DACu};    // MapMgr::isCameraLimitSmooth
+constexpr GameAddr kSafePoint{0x00341A34u};      // PlayerMover::updateSafePoint (the mover, a place, 1, 1)
+constexpr GameAddr kPlayerLights{0x0016B8DCu};   // LightMgr::applyPlayerLights
+constexpr GameAddr kReadAhead{0x004C5D28u};      // AreaLoad::onPlayerTouch: an area's file read while Link nears its edge (StageMgr::preloadArchive, asked for only there)
+constexpr GameAddr kChange{0x004EF418u};         // StageMgr::requestChange: any other way to another place
+constexpr GameAddr kExitStage{0x004EFCE8u};      // StageMgr::exitStage
+constexpr GameAddr kCanLeave{0x0053FD30u};       // PlayerStateMgr::canLeave
+constexpr GameAddr kSwitchHeap{0x001E1D44u};     // GameResourceMgr::switchStageHeap: the areas' models change places
+constexpr GameAddr kModelKind{0x002E0168u};      // getActorModelKind (which): 0 models that are always there (Link's weapons, what is dropped)
+constexpr GameAddr kStageMgr{0x00709DF8u}, kPlayerMgr{0x0070FB60u}, kLightMgr{0x0070BB18u}, kActorMgr{0x00706E20u}, kWorldRenderer{0x0070B960u};
+constexpr uint32_t kCourse = 0x18, kScene = 0x1C, kArriving = 0x63, kFreesOther = 0x67, kHeapIndex = 0x6A, kHeaps = 0x6C, kMark = 0x88, kBefore = 0xD8;   // StageMgr
+constexpr uint32_t kStateMgr = 0x14, kPlace = 0x1C, kWall = 0x28, kCarried = 0x2C;                                      // PlayerMgr
+constexpr uint32_t kPlayer = 0x10, kMover = 0x1C, kGround = 0x324, kOnGround = 0x168, kSafeStage = 0x84;                // PlayerStateMgr; PlayerMover
+constexpr uint32_t kActors = 0x3DBAC, kActorsOffset = 0x3DBB8;                                                          // ActorMgr: the list of all, its node's place in one
+constexpr uint32_t kLinks = 0x5E, kActorFlags = 0x2C4, kProfile = 0x2D0, kParity = 0x2D4, kDead = 0x2D7, kShape = 0x414, kBombState = 0x488;   // an actor
+constexpr uint32_t kName = 0x10, kLeaves = 0x24;                                                                        // its kind's name; ActorBase::onRoomLeave in its table
+constexpr uint32_t kCullingThread = 0x2C1B;                                                                             // WorldRenderer: whether the next picture's models may be picked beside the game
+constexpr uint32_t kLoads = 0x424;                                                                                      // AreaLoad: the area
+constexpr int kZeldaScroll = 95;
+
+// the mark: 0x53 'S', 0x4D 'M', then the frames since the new area became the current one (0xFFFF: that is being done;
+// 0xFFFE: the old one goes in the next frame)
+constexpr uint32_t kMagic = 0x534D0000u;
+constexpr int kStarted = 0xFFFF, kGoing = 0xFFFE, kLast = 0xFFFD;
+
+int dbg;
+thread_local bool inside;      // the game's own function, run from its hook
+bool taken;                    // requestChange said 2: the state that follows is not for Link
+int since_change = 1 << 20;    // frames since the last change (the camera's pushes smoothed for a while)
+
+bool Mapped(uint32_t a) { return a >= 0x00100000u && k_region_state(a) != 0; }
+float F(uint32_t a) { float f; const uint32_t w = rd32(a); std::memcpy(&f, &w, 4); return f; }
+void SetF(uint32_t a, float f) { uint32_t w; std::memcpy(&w, &f, 4); wr32(a, w); }
+uint32_t Stage() { const uint32_t s = rd32(kStageMgr); return Mapped(s) ? s : 0; }
+uint32_t Player() { const uint32_t p = rd32(kPlayerMgr); return Mapped(p) ? p : 0; }
+int Mark(uint32_t s) { const uint32_t w = rd32(s + kMark); return (w & 0xFFFF0000u) == kMagic ? static_cast<int>(w & 0xFFFFu) : 0; }
+void SetMark(uint32_t s, int n) { wr32(s + kMark, kMagic | static_cast<uint32_t>(n)); }
+
+bool in_room;                  // an online room is open: the others are told of what stands in Link's area, and the old one's would be among it
+bool On() {
+    return !in_room && ALBW::Presentation::seamless.load(std::memory_order_relaxed) && !ALBW::Presentation::original.load(std::memory_order_relaxed);
+}
+uint32_t Call(const CPU& at, uint32_t pc, uint32_t a0 = 0, uint32_t a1 = 0, uint32_t a2 = 0, uint32_t a3 = 0) {
+    CPU k = at;
+    k.r[0] = a0; k.r[1] = a1; k.r[2] = a2; k.r[3] = a3;
+    k.r[13] = (at.r[13] - 0x200u) & ~7u;
+    k.r[14] = EXIT_MAGIC;
+    k.r[15] = pc & ~1u;
+    k.thumb = pc & 1;
+    rt_run(&k);
+    return k.r[0];
+}
+/// The hooked function itself, from its hook.
+uint32_t Own(CPU* c) {
+    inside = true;
+    CPU k = *c;
+    k.r[13] = (c->r[13] - 0x200u) & ~7u;
+    k.r[14] = EXIT_MAGIC;
+    rt_run(&k);
+    inside = false;
+    return k.r[0];
+}
+void Return(CPU* c, uint32_t value) { c->r[0] = value; c->r[15] = c->r[14]; }
+
+/// Whether Link is within that much of an area's square (one that is not on the map: yes).
+bool Near(uint32_t p, int course, int scene, float dx, float dz) {
+    float a[4];
+    const uint32_t at = rd32(p + kPlace);
+    return !albw_area_square(course, scene, a) || (std::fabs(F(at) - a[0]) < a[2] + dx && std::fabs(F(at + 8) - a[1]) < a[3] + dz);
+}
+/// Every actor of the area that is not the current one any more, but Link: what `each` says of it.
+template <class Each> void OldActors(uint32_t s, Each each) {
+    const uint32_t mgr = rd32(kActorMgr), p = Player();
+    if (!Mapped(mgr) || !p) return;
+    const uint32_t link = rd32(rd32(p + kStateMgr) + kPlayer), head = mgr + kActors, offset = rd32(mgr + kActorsOffset), now = rd16(s + kHeapIndex) & 0xFF;
+    uint32_t next;
+    int guard = 0;
+    for (uint32_t n = rd32(head + 4); n != head && Mapped(n) && guard < 2000; n = next, guard++) {
+        next = rd32(n + 4);
+        const uint32_t a = n - offset;
+        if (a != link && rd8(a + kParity) != now && !rd8(a + kDead) && !(rd32(a + kActorFlags) & 1)) each(a);
+    }
+}
+const char* Name(uint32_t actor) {
+    const uint32_t kind = rd32(actor + kProfile), name = Mapped(kind) ? rd32(kind + kName) : 0;
+    return Mapped(name) ? reinterpret_cast<const char*>(g_mem + name) : "";
+}
+/// What stays to be seen of the area left behind: its land, what grows, stands and lies on it, and its people.
+bool Stays(const CPU& at, uint32_t actor) {
+    const char* name = Name(actor);
+    if (!std::strncmp(name, "Map", 3) || !std::strncmp(name, "Mass", 4)) return true;
+    return (!std::strncmp(name, "Obj", 3) || !std::strncmp(name, "Moj", 3) || !std::strncmp(name, "Npc", 3)) &&
+           Call(at, kModelKind, rd32(rd32(actor + kProfile) + 8)) == 1;
+}
+/// Whether Link has something in his hands, or the big bomb behind him.
+bool Brings(uint32_t p) {
+    if (rd32(rd32(p + kCarried))) return true;
+    const uint32_t mgr = rd32(kActorMgr);
+    if (!Mapped(mgr)) return false;
+    const uint32_t head = mgr + kActors, offset = rd32(mgr + kActorsOffset);
+    int guard = 0;
+    for (uint32_t n = rd32(head + 4); n != head && Mapped(n) && guard < 2000; n = rd32(n + 4), guard++)
+        if (const uint32_t a = n - offset; !rd8(a + kDead) && rd8(a + kBombState) == 4 && !std::strcmp(Name(a), "ObjBombL")) return true;
+    return false;
+}
+
+/// Whether the box `area` is an edge the game scrolls over to another area of the same course, on the map: that area's scene.
+int Edge(const CPU& at, uint32_t area, uint32_t s) {
+    const int course = static_cast<int8_t>(rd8(s + kCourse));
+    if (course != 0 && course != 1) return -1;
+    if (static_cast<int16_t>(rd16(area + kLinks)) <= 0) return -1;   // (no AreaLoad: a fade)
+    const uint32_t out = (at.r[13] - 0x100u) & ~7u;
+    wr32(out, 0); wr32(out + 4, 0); wr32(out + 8, 0);
+    if (!Call(at, kDestination, area, out) || static_cast<int8_t>(rd8(out)) != course) return -1;
+    return static_cast<int32_t>(rd32(out + 4));
+}
+
+float was[2], went[2];   // Link's place (x, z) at the last frame's start, and how far he went in the frame before
+
+// 1. the box touched: only once Link is at the line between the two squares
+void Touch(CPU* c) {
+    if (!On() || inside) return;
+    const uint32_t s = Stage(), p = Player();
+    if (!s || !p || Mark(s) == kStarted || F(rd32(p + kWall) + 4) != 1.f) return;   // (in a wall: the game's own)
+    const int to = Edge(*c, c->r[0], s);
+    float a[4], b[4];
+    const int course = static_cast<int8_t>(rd8(s + kCourse)), from = static_cast<int32_t>(rd32(s + kScene));
+    if (to < 0 || !albw_area_square(course, from, a) || !albw_area_square(course, to, b)) return;
+    const uint32_t at = rd32(p + kPlace);
+    const float x = F(at), z = F(at + 8);
+    // how far past this area's square he is, toward the other
+    const float gap_x = std::fabs(b[0] - a[0]) - (a[2] + b[2]), gap_z = std::fabs(b[1] - a[1]) - (a[3] + b[3]);
+    const bool along_x = gap_x > gap_z, up = along_x ? b[0] > a[0] : b[1] > a[1];
+    const float past = along_x ? (up ? x - (a[0] + a[2]) : (a[0] - a[2]) - x) : (up ? z - (a[1] + a[3]) : (a[1] - a[3]) - z);
+    const float step = std::clamp((along_x ? went[0] : went[1]) * (up ? 1.f : -1.f), 0.f, .5f);
+    if (dbg > 1) {
+        const uint32_t shape = rd32(c->r[0] + kShape);
+        std::fprintf(stderr, "albw: seamless: at the edge to %d: Link %.2f %.2f %.2f, %.2f past the line; box %.1f..%.1f, %.1f..%.1f, %.1f..%.1f\n", to, x, F(at + 4), z, past,
+                     F(shape + 0x34), F(shape + 0x40), F(shape + 0x38), F(shape + 0x44), F(shape + 0x3C), F(shape + 0x48));
+    }
+    // Asked for now, the next area's ground is there from the frame after the next one on, and this one's ends at the line:
+    // two steps before it (a frame over neither had him sink by a few hundredths, and the camera with him)
+    if (past + 2.f * step < 0.f || (step == 0.f && past <= 0.f)) c->r[15] = c->r[14];
+}
+
+/// This frame's picture picks its models itself, as it does during the game's own scroll: otherwise a second thread goes through
+/// the next one's while the game changes them, and an area's memory would be freed under it.
+void NoCullingThread() { if (const uint32_t w = rd32(kWorldRenderer); Mapped(w)) wr8(w + kCullingThread, 0); }
+
+bool Lingers(uint32_t s) { const int n = Mark(s); return n && n != kStarted; }
+/// The old area goes in the next frame, when no thread is at its models any more.
+void Leave(uint32_t s, const char* why) {
+    NoCullingThread();
+    if (Mark(s) == kGoing) return;
+    SetMark(s, kGoing);
+    if (dbg) std::fprintf(stderr, "albw: seamless: area %d goes (%s)\n", static_cast<int32_t>(rd32(s + kBefore + 4)), why);
+}
+
+// ... and the next area asked for: 2, without the state that would have him walk to it by himself
+void Request(CPU* c) {
+    if (inside) return;
+    const uint32_t s = Stage();
+    if (!s) return;
+    if (Lingers(s)) {   // the area before the last is still there: it goes first, this one is asked for again in the next frame
+        Leave(s, "the next change");
+        Return(c, 0);
+        return;
+    }
+    if (rd8(s + kFreesOther)) { Return(c, 0); return; }
+    const uint32_t p = Player();
+    if (!On() || !p || F(rd32(p + kWall) + 4) != 1.f || Brings(p) || Edge(*c, c->r[0], s) < 0) return;
+    const uint32_t got = Own(c);
+    if (dbg > 2) std::fprintf(stderr, "albw: seamless: asked for: %u, now %d, before %d, archive %08x, sp %08x\n", got, static_cast<int32_t>(rd32(s + kScene)), static_cast<int32_t>(rd32(s + kBefore + 4)), rd32(s + 0xD4), c->r[13]);
+    taken = got == 2;
+    if (taken) { SetMark(s, kStarted); NoCullingThread(); }
+    Return(c, got);
+}
+void ChangeState(CPU* c) {
+    if (!taken || c->r[1] != static_cast<uint32_t>(kZeldaScroll)) return;
+    taken = false;
+    Return(c, c->r[0]);   // (only looked at for being one)
+}
+
+// 3. once a frame, among the event's receivers
+void StageEvents(CPU* c) {
+    if (inside) return;
+    taken = false;
+    in_room = CoopNet::Active() && CoopNet::GetStatus().phase == CoopNet::InRoom;
+    if (since_change < 1 << 20) since_change++;
+    const uint32_t s = c->r[0];
+    int n = Mark(s);
+    if (dbg > 2) if (const uint32_t p = Player(); p) {
+        float cam[6];
+        albw_world_camera(cam);
+        std::fprintf(stderr, "albw: seamless: frame: scene %d, mark %d, Link %.3f %.3f %.3f, camera %.3f %.3f %.3f to %.4f %.4f %.4f\n", static_cast<int32_t>(rd32(s + kScene)), n,
+                     F(rd32(p + kPlace)), F(rd32(p + kPlace) + 4), F(rd32(p + kPlace) + 8), cam[0], cam[1], cam[2], cam[3], cam[4], cam[5]);
+    }
+    const uint32_t p = Player();
+    if (p) {
+        const float x = F(rd32(p + kPlace)), z = F(rd32(p + kPlace) + 8);
+        went[0] = x - was[0]; went[1] = z - was[1];
+        if (std::fabs(went[0]) > 1.f || std::fabs(went[1]) > 1.f) went[0] = went[1] = 0.f;   // (put somewhere else: a state loaded, a warp)
+        was[0] = x; was[1] = z;
+    }
+    if (!n) return;
+    if (n == kStarted || n == kGoing || n < 30) NoCullingThread();
+    if (n == kGoing) {
+        SetMark(s, 0);
+        if (rd32(s + kHeaps) != rd32(s + kHeaps + 4)) Call(*c, kFreeOld, s);   // (a place with one heap: there is no old one)
+        return;
+    }
+    if (n == kStarted) {
+        if (!rd8(s + kArriving)) return;
+        wr8(s + kArriving, 0);
+        SetMark(s, 1);
+        since_change = 0;
+        const CPU at = *c;
+        const uint32_t old = 1u - (rd16(s + kHeapIndex) & 0xFF);
+        if (dbg) std::fprintf(stderr, "albw: seamless: in area %d (course %d)\n", static_cast<int32_t>(rd32(s + kScene)), static_cast<int8_t>(rd8(s + kCourse)));
+        OldActors(s, [&](uint32_t a) {
+            const bool stays = Stays(at, a);
+            if (dbg > 1) std::fprintf(stderr, "albw: seamless: %s %s\n", Name(a), stays ? "stays" : "goes");
+            if (!stays) Call(at, rd32(rd32(a) + kLeaves), a, 1, old);
+        });
+        return;
+    }
+    SetMark(s, n = n < kLast ? n + 1 : n);
+    if (!p) return;
+    // where he comes back to after a fall: in this area
+    if (const uint32_t mover = rd32(rd32(p + kStateMgr) + kMover); Mapped(mover) && rd32(mover + kSafeStage) != rd32(s + kScene) &&
+        ((rd8(mover + kGround) & 9) || rd8(mover + kOnGround)))
+        Call(*c, kSafePoint, mover, rd32(p + kPlace), 1, 1);
+    if (n == 15) Call(*c, kPlayerLights, rd32(kLightMgr));
+    // out of view: 48 past its square (the widest view with the camera pulled back shows less), and its land there as a neighbour's
+    const int course = static_cast<int8_t>(rd8(s + kBefore)), scene = static_cast<int32_t>(rd32(s + kBefore + 4));
+    if (n < 20 || Near(p, course, scene, 48.f, 48.f)) return;
+    Leave(s, "out of view");
+}
+
+// the next area read ahead goes where the old one still is: that goes first, and it is asked for again as long as Link is near.
+// The game asks from half an area away; the file takes some milliseconds, so with the old area in view it waits until Link is 6
+// from the edge (20 frames of a dash)
+void ReadAhead(CPU* c) {
+    const uint32_t s = Stage(), to = c->r[0] + kLoads;
+    if (!s || rd8(to) == 0xFF) return;
+    if (dbg > 2) std::fprintf(stderr, "albw: seamless: read ahead %d, before %d, mark %d, lr %08x\n", static_cast<int32_t>(rd32(to + 4)), static_cast<int32_t>(rd32(s + kBefore + 4)), Mark(s), c->r[14]);
+    if (Mark(s) == kStarted) { Return(c, 0); return; }
+    if (!Lingers(s) || (rd8(to) == rd8(s + kBefore) && rd32(to + 4) == rd32(s + kBefore + 4))) return;
+    if (const uint32_t p = Player(); !p || !Near(p, static_cast<int8_t>(rd8(s + kBefore)), static_cast<int32_t>(rd32(s + kBefore + 4)), 40.f, 18.f) ||
+                                     Near(p, static_cast<int8_t>(rd8(to)), static_cast<int32_t>(rd32(to + 4)), 6.f, 6.f))
+        Leave(s, "the next area read");
+    Return(c, 0);
+}
+// While the next area becomes the current one Link leaves for nowhere else, as in the state he would be in: the boxes of the
+// old area are asked once more in that frame, and the one that reads the next area ahead read over the area in use
+void CanLeave(CPU* c) {
+    const uint32_t s = Stage();
+    if (s && Mark(s) == kStarted) Return(c, 0);
+}
+void Change(CPU* c) { if (Lingers(c->r[0])) Leave(c->r[0], "another place"); }
+void ExitStage(CPU* c) {
+    const uint32_t s = c->r[0];
+    if (Lingers(s)) std::fprintf(stderr, "albw: seamless: the stage ends with area %d still there\n", static_cast<int32_t>(rd32(s + kBefore + 4)));
+    if (Mark(s)) SetMark(s, 0);
+}
+
+// the old area's actors stand still until it goes: their ground is not the current map's any more
+void ActorRuns(CPU* c) {
+    const uint32_t s = rd32(kStageMgr);
+    if (s < 0x00100000u) return;
+    if (!Lingers(s)) return;
+    const uint32_t a = c->r[0], p = Player();
+    if (rd8(a + kParity) != (rd16(s + kHeapIndex) & 0xFF) && !(rd32(a + kActorFlags) & 1) && p && a != rd32(rd32(p + kStateMgr) + kPlayer)) Return(c, 0);
+}
+
+// the camera's limits: none on a side where the map goes on
+void LimitBox(CPU* c) {
+    if (inside || !On()) return;
+    const uint32_t s = Stage(), p = Player();
+    if (!s || !p) return;
+    const int course = static_cast<int8_t>(rd8(s + kCourse)), scene = static_cast<int32_t>(rd32(s + kScene));
+    float a[4];
+    if ((course != 0 && course != 1) || !albw_area_square(course, scene, a)) return;
+    const uint32_t push = c->r[1], place = rd32(p + kPlace);
+    const float x0 = F(push), z0 = F(push + 8);
+    Own(c);
+    const float dx = F(push) - x0, dz = F(push + 8) - z0, x = F(place), z = F(place + 8);
+    if (dx != 0.f && albw_area_at(course, scene, a[0] + (dx > 0.f ? -a[2] - 4.f : a[2] + 4.f), z)) SetF(push, x0);
+    if (dz != 0.f && albw_area_at(course, scene, x, a[1] + (dz > 0.f ? -a[3] - 4.f : a[3] + 4.f))) SetF(push + 8, z0);
+    c->r[15] = c->r[14];
+}
+void LimitSmooth(CPU* c) {
+    if (since_change < 120 && On()) Return(c, 1);
+}
+}  // namespace
+
+extern "C" void albw_seamless_install(void) {
+    const char* e = std::getenv("PWR_ALBW_SEAMLESS_LOG");
+    dbg = e ? std::atoi(e) : 0;
+    if (kSwitchHeap && rt_has_code(kSwitchHeap)) rt_add_call_hook(kSwitchHeap, [](CPU*) { fi_hold(); });   // (in the game's own scroll too)
+    for (const GameAddr& at : {kTouch, kDestination, kRequest, kChangeState, kStageEvents, kFreeOld, kActorRuns, kLimitBox, kLimitSmooth, kSafePoint, kPlayerLights, kReadAhead, kChange, kExitStage, kCanLeave, kModelKind})
+        if (!at || !rt_has_code(at)) {
+            std::fprintf(stderr, "albw: the overworld's edges are not where this game has them (%06X): its own screen changes only\n", static_cast<uint32_t>(at));
+            return;
+        }
+    rt_add_call_hook(kTouch, Touch);
+    rt_add_call_hook(kRequest, Request);
+    rt_add_call_hook(kChangeState, ChangeState);
+    rt_add_call_hook(kStageEvents, StageEvents);
+    rt_add_call_hook(kReadAhead, ReadAhead);
+    rt_add_call_hook(kChange, Change);
+    rt_add_call_hook(kCanLeave, CanLeave);
+    rt_add_call_hook(kExitStage, ExitStage);
+    rt_add_call_hook(kActorRuns, ActorRuns);
+    rt_add_call_hook(kLimitBox, LimitBox);
+    rt_add_call_hook(kLimitSmooth, LimitSmooth);
+}

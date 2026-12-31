@@ -21,6 +21,9 @@
 // The fonts are found in the game's memory by their headers (a scan on a worker thread every 2 s), read as the game
 // relocated them (absolute pointers): where the four glyphs and the keys' letters are in the sheet. PWR_ALBW_FONTDBG=1
 // logs what is found and drawn.
+#ifdef __SWITCH__
+#include "nx.h"
+#endif
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -56,8 +59,9 @@ struct Rect {   // a glyph's cell in its sheet (pixels, the sheet's rows as the 
     bool ok = false;
 };
 bool Same(const Rect& a, const Rect& c) { return a.ok == c.ok && a.x == c.x && a.y == c.y && a.w == c.w && a.h == c.h; }
-// The sheets drawn into: the game's font sheet as ALBW 4K names its two versions (512x1024 A4)
-constexpr uint64_t kSheets[] = {0x6E6BEE6B031136F8ull, 0xD8373A57FACBA0EAull};
+// The sheets drawn into: the game's font sheet as ALBW 4K names its two versions (512x1024 A4), and the Japanese game's
+// (1024x1024: its kanji too, the cells the same size)
+constexpr uint64_t kSheets[] = {0x6E6BEE6B031136F8ull, 0xD8373A57FACBA0EAull, 0x7BABD0847973CE86ull};
 
 // The cells drawn: the four faces' (U+E000 to U+E003), then L's and R's (U+E004, U+E005; a font without them: theirs left)
 constexpr int kCells = 6;
@@ -98,6 +102,8 @@ bool Used(uint32_t a) {
 #ifdef _WIN32
     MEMORY_BASIC_INFORMATION mbi;
     return VirtualQuery(g_mem + a, &mbi, sizeof mbi) && mbi.State == MEM_COMMIT;
+#elif defined(__SWITCH__)
+    return albw_nx_guest_present(a);   // (nothing is behind the parts the game was not given there: nx.c)
 #else
     (void)a;
     return true;   // (an untouched page reads as the shared zero page)
@@ -123,6 +129,16 @@ int GlyphIndex(const Font& f, uint32_t code) {
         cmap = pnext ? Ptr(f, pnext) - 8 : 0;
     }
     return -1;
+}
+
+// a character's glyph in `font` (lock), looked up once: each look walks the font's tables, asking the system at every step
+// whether the memory is there, and each frame looks up the same few characters (more than half of the main thread's time
+// on Windows, 2026-12-22). Scan empties it when it finds another font, the frame function when the font is gone.
+std::map<uint32_t, int> glyph_of;   // (lock)
+int GlyphOfFont(uint32_t code) {
+    const auto it = glyph_of.find(code);
+    if (it != glyph_of.end()) return it->second;
+    return glyph_of[code] = GlyphIndex(font, code);
 }
 
 // a glyph's cell (geometry only); not ok outside the font's first sheet (the one drawn into)
@@ -179,8 +195,13 @@ bool ReadFont(uint32_t a, Font& out) {
 }
 
 void Scan() {
-    Font f{};
+    Font f{}, had{};
     bool any = false;
+    {   // the font it has, still there: no need to look through the whole heap
+        std::lock_guard<std::mutex> g(lock);
+        if (have_font) { had = font; any = true; }
+    }
+    if (any) any = ReadFont(had.a, f);
     for (uint32_t chunk = 0x14000000u; chunk < 0x1C000000u && !any; chunk += 0x10000u) {   // (the 128 MB linear heap)
         if (!Used(chunk)) continue;
         const uint32_t end = chunk + 0x10000u - 4;
@@ -191,6 +212,7 @@ void Scan() {
         }
     }
     std::lock_guard<std::mutex> g(lock);
+    if (!any || !have_font || f.a != font.a || f.cmap != font.cmap || f.sheets != font.sheets) glyph_of.clear();
     have_font = any;
     if (any) font = f;
 }
@@ -367,10 +389,32 @@ bool Cells(const Plan& p, const Saved& s, int k, Block out[kCells]) {
 
 // glyphs.cpp (albw_glyph_sheet): whether a texture is a font sheet the cells are drawn into (by its bytes' hash)
 extern "C" int albw_font_sheet(const uint8_t* level0, uint32_t w, uint32_t h, int fmt) {
-    if (w != 512 || h != 1024 || fmt != 11) return 0;
+    if ((w != 512 && w != 1024) || h != 1024 || fmt != 11) return 0;
     const uint64_t k = Common::CityHash64(reinterpret_cast<const char*>(level0), std::size_t{w} * h / 2);
     for (const uint64_t s : kSheets) if (k == s) return 1;
     return 0;
+}
+// ---- the outline of a pack's letters (2026-12-13, issue #9: "a weird shadow behind all the text") ----
+// The game's letters stand at full opacity in an outline of level 8 of 15 (136 of 255), and its text's shader takes that
+// level as the border: below it is outline, above it the letter's color comes in. ALBW 4K draws its outline at about 176,
+// so a third of the letter's color lay around each letter and filled its holes. The pack's level, the commonest one
+// between clear and full, is brought to the game's as the sheet is decoded (textures.cpp, on its workers).
+extern "C" void albw_font_sheet_outline(uint64_t hash, uint8_t* rgba, std::size_t pixels) {
+    static const bool off = std::getenv("PWR_ALBW_NO_FONTOUTLINE") != nullptr;   // (a test: as before)
+    bool sheet = false;
+    for (const uint64_t s : kSheets) sheet |= hash == s;
+    if (!sheet || off) return;
+    std::size_t count[256] = {};
+    for (std::size_t i = 0; i < pixels; i++) count[rgba[i * 4 + 3]]++;
+    int level = 48;
+    for (int a = 48; a < 240; a++) if (count[a] > count[level]) level = a;
+    constexpr int kGame = 136;
+    if (count[level] < pixels / 500 || std::abs(level - kGame) < 8) return;   // (no outline of one level, or the game's)
+    uint8_t to[256];
+    for (int a = 0; a < 256; a++)
+        to[a] = static_cast<uint8_t>(a <= level ? (a * kGame + level / 2) / level : kGame + ((a - level) * (255 - kGame) + (255 - level) / 2) / (255 - level));
+    for (std::size_t i = 0; i < pixels; i++) rgba[i * 4 + 3] = to[rgba[i * 4 + 3]];
+    std::fprintf(stderr, "albw: the texture pack's font: its letters' outline brought to the game's (%d to %d of 255)\n", level, kGame);
 }
 extern "C" unsigned albw_font_version(void) { return version.load(std::memory_order_relaxed); }
 
@@ -379,9 +423,9 @@ extern "C" unsigned albw_font_version(void) { return version.load(std::memory_or
 // (the signposts' arrows, French's oe, the quotation marks, the euro sign, Greek, Cyrillic, kana). They are drawn from the
 // game's own sheet, enlarged to the pack's size: a character there is a white body over a halo of about half its opacity
 // (level 8 of 15), which the pack draws as a sharp body over a soft halo, so each is enlarged on its own and the body's
-// edge sharpened. The sheet's cells: 26 across, 40 down, 18 x 24 texels each, one between.
+// edge sharpened. The sheet's cells: 26 across (the Japanese game's 53), 40 down, 18 x 24 texels each, one between.
 namespace {
-constexpr int kAcross = 26, kDown = 40, kCellW = 18, kCellH = 24;
+constexpr int kDown = 40, kCellW = 18, kCellH = 24;
 // the sheet's texel as the game keeps it (A4, 8 x 8 tiles in Morton order, rows from the top), 0 to 15
 int SheetTexel(const uint8_t* level0, uint32_t w, int x, int y) {
     const uint32_t ux = static_cast<uint32_t>(x), uy = static_cast<uint32_t>(y);
@@ -441,8 +485,8 @@ void Enlarge(const float cell[kCellH][kCellW], int k, const std::vector<Taps>& t
 // the copy that goes there (written only: it may be the GPU's memory), rows bottom first; level0: the game's sheet
 extern "C" void albw_font_sheet_fill(const uint8_t* level0, uint32_t gw, uint32_t gh, const uint8_t* pack, uint8_t* out, uint32_t w, uint32_t h) {
     static const bool off = std::getenv("PWR_ALBW_NO_FONTFILL") != nullptr;   // (a test: as before)
-    if (off || gw != 512 || gh != 1024 || w % gw || h % gh || w / gw != h / gh) return;
-    const int k = static_cast<int>(w / gw);
+    if (off || (gw != 512 && gw != 1024) || gh != 1024 || w % gw || h % gh || w / gw != h / gh) return;
+    const int k = static_cast<int>(w / gw), kAcross = static_cast<int>(gw) / (kCellW + 1);
     const auto t0 = std::chrono::steady_clock::now();
     const auto pixel = [&](int x, int y) { return (static_cast<std::size_t>(h - 1 - static_cast<uint32_t>(y)) * w + static_cast<uint32_t>(x)) * 4; };
     struct Cell { int x, y; };
@@ -463,7 +507,7 @@ extern "C" void albw_font_sheet_fill(const uint8_t* level0, uint32_t gw, uint32_
     const std::vector<Taps> soft = TapsOf(k, 1.f, 0.f), sharp = TapsOf(k, 1.f / 3.f, 1.f / 3.f);
     std::atomic<std::size_t> next{0};
     const auto work = [&] {
-        constexpr float kHalo = 8.f / 15.f, kPackHalo = .69f, kEdge = .14f;
+        constexpr float kHalo = 8.f / 15.f, kPackHalo = kHalo, kEdge = .14f;   // (the pack's outline at the game's level: albw_font_sheet_outline)
         float halo[kCellH][kCellW], body[kCellH][kCellW];
         std::vector<float> tmp, ha, bo;
         std::vector<uint8_t> row(static_cast<std::size_t>(kCellW) * k * 4);
@@ -573,11 +617,11 @@ extern "C" void albw_font_glyphs_frame(void) {
     const int* keys = input_key_binds();
     std::lock_guard<std::mutex> g(lock);
     Plan p;
-    if (have_font && std::memcmp(g_mem + font.a, "CFN", 3) && std::memcmp(g_mem + font.a, "FFNT", 4)) have_font = false;   // (gone)
+    if (have_font && std::memcmp(g_mem + font.a, "CFN", 3) && std::memcmp(g_mem + font.a, "FFNT", 4)) { have_font = false; glyph_of.clear(); }   // (gone)
     if (have_font) {
         p.ok = true;
         p.sw = font.sw; p.sh = font.sh;
-        for (int i = 0; i < 4; i++) p.cell[i] = CellOf(font, GlyphIndex(font, 0xE000u + static_cast<uint32_t>(i)));
+        for (int i = 0; i < 4; i++) p.cell[i] = CellOf(font, GlyphOfFont(0xE000u + static_cast<uint32_t>(i)));
         for (int i = 0; i < 4; i++) {
             p.ok &= p.cell[i].ok;
             int kind = 0;
@@ -592,14 +636,14 @@ extern "C" void albw_font_glyphs_frame(void) {
                 const char c = key == ' ' ? ' ' : key >= '0' && key <= '9' ? static_cast<char>(key) : key >= 'a' && key <= 'z' ? static_cast<char>(key - 'a' + 'A') : 0;
                 if (c == ' ') kind = 0x100 + ' ';
                 else if (c) {
-                    p.key[i][0] = CellOf(font, GlyphIndex(font, static_cast<uint32_t>(c)));
+                    p.key[i][0] = CellOf(font, GlyphOfFont(static_cast<uint32_t>(c)));
                     if (p.key[i][0].ok) kind = 0x100 + c;
                 }
             }
             p.kind[i] = kind;
         }
         for (int i = 4; i < kCells; i++) {   // L and R: the name of the button each is bound to, or its symbol
-            p.cell[i] = CellOf(font, GlyphIndex(font, 0xE000u + static_cast<uint32_t>(i)));
+            p.cell[i] = CellOf(font, GlyphOfFont(0xE000u + static_cast<uint32_t>(i)));
             char text[3] = {};
             unsigned symbol = 0;
             int kind = 0;
@@ -609,7 +653,7 @@ extern "C" void albw_font_glyphs_frame(void) {
                     const int n = static_cast<int>(std::strlen(text));
                     bool all = n > 0 && n <= 2;
                     for (int c = 0; c < n && all; c++) {
-                        p.key[i][c] = CellOf(font, GlyphIndex(font, static_cast<uint32_t>(static_cast<unsigned char>(text[c]))));
+                        p.key[i][c] = CellOf(font, GlyphOfFont(static_cast<uint32_t>(static_cast<unsigned char>(text[c]))));
                         all = p.key[i][c].ok;
                     }
                     if (all) kind = 0x300 + n;
@@ -634,9 +678,9 @@ extern "C" void albw_font_glyphs_frame(void) {
 // U+E002, U+E004, U+E005), which the cells above show as the device names them. Changed in the message file as the game
 // opens it (LibMessageStudio's LMS_InitMessage, 0x11EE2C: r0 the unpacked MsgStdBn, before any text of it is read; the
 // file select lays its texts out at the title already): each X, L or R standing alone (no letter beside it) in that
-// message, in whatever language. The message file's own memory, nothing else.
+// message, in whatever language; the Japanese one writes the three as one run, XLR. The message file's own memory, nothing else.
 namespace {
-constexpr uint32_t kInitMessage = 0x0011EE2Cu;   // (the same in the European game)
+constexpr uint32_t kInitMessage = 0x0011EE2Cu;   // (the North American game's: albw_addr)
 void PatchMessage(CPU* c) {
     const uint32_t f = c->r[0];
     if (!InRam(f, 0x20) || std::memcmp(g_mem + f, "MsgStdBn", 8) || rd16(f + 8) != 0xFEFF || g_mem[f + 0xC] != 1) return;   // (UTF-16, little-endian)
@@ -677,6 +721,14 @@ void PatchMessage(CPU* c) {
         }
         if (ch == 0x0F) { prev = 0; a += 6; continue; }   // a tag's end
         const uint32_t next = rd16(a + 2);
+        if (ch == 'X' && next == 'L' && rd16(a + 4) == 'R' && !letter(prev) && !letter(rd16(a + 6))) {   // (the Japanese game's)
+            constexpr uint16_t v[3] = {0xE002, 0xE004, 0xE005};
+            std::memcpy(g_mem + a, v, sizeof v);
+            changed += 3;
+            prev = 0;
+            a += sizeof v;
+            continue;
+        }
         if ((ch == 'X' || ch == 'L' || ch == 'R') && !letter(prev) && !letter(next) && next != 0x0E) {
             const uint16_t v = ch == 'X' ? 0xE002 : ch == 'L' ? 0xE004 : 0xE005;
             std::memcpy(g_mem + a, &v, 2);

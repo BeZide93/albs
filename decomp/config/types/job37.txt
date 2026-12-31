@@ -1,0 +1,517 @@
+class C_006CED78 EnemyZazakku
+class C_006F462C EnemyZazakkuDelegate
+class C_006E727C EnemyZazakkuJointCallback
+class C_006F7EA4 CurrentHeartIcon
+class C_006F7F30 HeartIcon
+class C_006D77FC PartsPane
+class S_002326C0 PaneBatch
+class C_006DB9F0 TouchButton
+class C_006EF63C GfxMemoryMgrDisposer
+class C_006EF64C ShadowMgrDisposer
+class C_006D6C08 CullingThread
+class C_006CEF2C DisposerBase
+class C_006EBFD8 MapField
+class S_001BAA38 MapIcon
+class S_0037BB40 CurveWalk
+class C_006F0ECC CollisionShapeCapsule
+class C_006F4D10 ObjKinStaContactDelegate
+class C_006F77C0 ObjKinStaDelegate
+class S_001BC86C MassIceBlockUnit
+class C_006F4638 MassIceBlockContactDelegate
+class C_006F7CF8 MassIceBlockTouchDelegate
+class S_MassPillarUp_620 MassPillarUpUnit
+class C_006E757C DarkLightFollower
+class S_001684B8_ sead::ControllerBase
+same S_00393270 EnemyZazakkuJointCallback
+same S_00393270_4 EnemyZazakku
+same S_001B5684 EnemyZazakku
+same S_002325F8 PaneBatch
+same S_002326C0_ PartsPane
+same S_002326C0_0 PartsPane
+same S_004A523C HeartIcon
+same S_004A523C_1C AnimLayout
+same S_001B80C0 PartCullingEntry
+same S_001B8100 PartCullingEntry
+same S_001B9374 ModelResource
+same S_002C44E8_ ActorParam
+same S_002C43F8 MapLoruleCastle
+same S_002C4498 MapLoruleCastle
+same S_002C4378 MapLoruleCastle
+same S_00662DE0 StateMachine<MapLoruleCastle>
+same S_004AD554 MapMgr
+same S_005821DC MapMgr
+same S_001BAABC StageInfo
+same S_001BC1BC CourseInfo
+same S_00514DC0 ActorParam
+same S_00513744 ContactInfo
+same S_00514AA0 ContactInfo
+same S_005137BC ObjKinSta
+same S_00513B74 ObjKinSta
+same S_00514798 ObjKinSta
+same S_0052A01C MapMgr
+same S_0052A024 CourseInfo
+same S_0037BB90 CurveWalk
+same S_0037BCCC CurveWalk
+same S_MassIceBlock_624 MassIceBlockUnit
+same S_001BC450_624 MassIceBlockUnit
+same S_001BC72C MassIceBlockUnit
+same S_001BC450 MassIceBlock
+same S_001BC434 MassIceBlock
+same S_001BC450_480_0 MassBlock
+same S_0039ABB8 DarkLightFollower
+same S_0048F338 sead::ControllerBase
+enum Actor/Object/KinStaKind u8 { cKinStaKind_Wall = 0, cKinStaKind_Water = 4, cKinStaKind_SandPillar = 5 }
+enum Actor/Object/MassIceBlockState u8 { cMassIceBlockState_Whole = 0, cMassIceBlockState_Lifted = 1, cMassIceBlockState_Broken = 2, cMassIceBlockState_Melted = 3, cMassIceBlockState_Gone = 4 }
+size HeartIcon 34
+size MapField 568
+size MapIcon 38
+size StageInfo 20
+size CurveWalk 30
+size MassIceBlockUnit D8
+size MassPillarUpUnit 1C
+size DarkLightFollower 168
+file C_006CED78 Actor/Enemy/EnemyZazakku
+file F_001B4E2C Actor/Enemy/EnemyZazakkuStates
+file F_001B5404 Actor/Enemy/EnemyZazakkuChasePlayer
+file C_006F462C Actor/Enemy/EnemyZazakkuDelegate
+file C_006E727C Actor/Enemy/EnemyZazakkuJointCallback
+file C_006E6C20 Hud/LifeGauge
+file C_006F7EA4 Hud/CurrentHeartIcon
+file C_006F7F30 Hud/HeartIcon
+file C_006CEE60 Event/GetDemoEvent
+file C_006CEEEC Gfx/LightTransitionTable
+file C_006DB9F0 Layout/TouchButton
+file F_001B6E54 Layout/AnimShareGroupBind
+file F_001B7660 Gfx/LightTransitionSetLightSet
+file F_001B79FC Gfx/GfxMemoryMgrAllocateVram
+file C_006EF63C Gfx/GfxMemoryMgrDisposer
+file C_006EF64C Gfx/ShadowMgrDisposer
+file C_006D6C08 Gfx/CullingThread
+file F_001B7F54 Gfx/PartCullerSubmit
+file F_001B8DC4 Gfx/PrepareSceneHooks
+file F_001B9374 Gfx/ShadowMgrGetModel
+file C_006CEF2C Heap/DisposerBase
+file MapLoruleCastle Actor/Object/MapLoruleCastle
+file MapFloatRoom Actor/Object/MapFloatRoom
+file MapPartsMove Actor/Object/MapPartsMove
+file F_001BAA38 Field/MapIcon
+file F_001BAABC Field/StageInfo
+file F_001BAD00 Field/CourseInfoKinSta
+file F_001BB724 Field/CourseInfoSetFlag
+file F_001BB8F4 Field/CourseInfoSetCourseFlag
+file F_001BBF3C Field/CourseInfoFlags
+file ObjKinSta Actor/Object/ObjKinSta
+file MassIceBlock Actor/Object/MassIceBlock
+file MassPillarUp Actor/Object/MassPillarUp
+file F_001BCC50 Actor/Object/MassPillarUpUnit
+file F_001BCF78 Actor/Object/MojArrowWallFilter
+note EnemyZazakku A Zazak, a blue or a red one: walks about, chases the player and the one who follows the player through the dungeon, and catches that one.
+note EnemyZazakkuJointCallback Turns the head of a Zazak: 70 percent of the angle in the head's joint, the rest in the chest's.
+note EnemyZazakkuJointCallback.mMode 0: straight ahead, 1: from side to side until the time is up, 2: at the target or, without one, at the player.
+note EnemyZazakku.mWalkStep 0: turns, 1: walks.
+note EnemyZazakku.mNpcTimer While it chases the follower, frames at a wall without getting closer; while it chases the player, frames until the follower counts again.
+note EnemyZazakku.mPlayerAvoidDistance On its way to the follower, it goes around the player this far away.
+note EnemyZazakku.mDirectionTimers For each of the four directions, frames until it may choose it again after having walked there.
+note EnemyZazakku.mOtherIds The ids of the other Zazaks, which it keeps its distance from.
+note 001B47B0 One of the four directions at random, not one that it walked in shortly before; -1 if there is none.
+note LifeGauge The hearts of the player or of Shadow Link: 19 that are full or empty, and one that loses and gets quarters and goes from place to place.
+note CurrentHeartIcon The one heart of a life gauge that shows quarters and beats.
+note HeartIcon One of the hearts of a life gauge that are full or empty.
+note GetDemoEvent While the player holds up a new item.
+note PaneBatch Draws parts panes that look the same in one go: the leader's contents once for each member, shifted to where the member is.
+note PartsPane A pane that holds another layout. In a batch, it only calculates what the others can't take from the leader.
+note PartsPane.mVisibles For each pane below this one, whether it can be seen.
+note LifeGauge.mLife What is shown: it follows the real life quarter by quarter.
+note LifeGauge.mGaugeFlags 1: two rows of hearts, 2: the current heart goes to another place.
+note 00389F74 Lets the current heart appear in its new place as soon as it has shrunk in the old one.
+note CurrentHeartIcon.mHeartFlags 1: active, 2: makes the sound of getting life while it appears.
+note C_006CEEEC The table of LightTransition, and with it that one's destructor.
+note TouchButton A button for the pen, with a pad button as a shortcut: Idle, Push (the pen is on it), Pop (let go: decided or canceled), Invalid (cannot be used). What it looks like is up to the classes made from it.
+note TouchButton.mIsPopInside The pen was let go on the button, and not beside it.
+note TouchButton.mIsDecideStarted Only true for the frame in which the button is pressed or let go; mIsDecided comes when its animation is over.
+note CullingThread Works through the buffer of CullingMgr that is not in use, over and over.
+note 001B8DC4 Empty in this version of the game.
+note 001B8DC8 Empty in this version of the game.
+note 001B9374 The first five models are the manager's own; the others are taken from the resource of the first actor that asks for them.
+note DisposerBase A sead::IDisposer that adds nothing of its own.
+note MapField A piece of the overworld's map: one area with its model, animations, effects and collision. One whose name has "low" in it is the simple model of an area that is seen from the one beside it.
+note MapLoruleCastle The area of Lorule Castle in its cutscene: the sky (m_Demo_u_Castle_vr) can fade away.
+note 005821DC Whether it is neither the area the player is in nor the one that is being left: then its simple model is shown.
+note MapIcon A mark on the map of a course, from the course's file (byaml): ICN with POS, SCR, ARG and MSG.
+note ObjKinSta A lost Maiamai: it sits on a wall, under water or below a pillar of sand, squeaks, and goes with the player once it has fallen off. Also the ones that walk back to their mother (NpcShopManKinSta) and become part of her.
+note CurveWalk Walks to a place in a curve: it sets off to one side, and turns to the target as the speed to the side goes down.
+note ObjKinSta.mLandingPoint The first point of its rail, if it has one: it jumps there when it comes off a wall.
+note ObjKinSta.mWalkTarget Handed over in the scale of the ActorParam.
+note ObjKinSta.mScaleRate Up to 1.3 for one that is higher than where it started.
+note MassIceBlock Ice blocks that lie on the ground. Only one that is lifted, broken or melted becomes an ObjIceBlock.
+note MassIceBlockUnit One of the blocks that a MassIceBlock looks after.
+note MassPillarUp Pillars that come up from the ground when the player gets near: then a MojPillarUp is made in the place.
+note DarkLightFollower The light of a dark room: how bright and how wide it is depends on the lantern and on how many torches are lit.
+note DarkLightFollower.mLevel 0 no torch, 1 no torch but the lantern, 2 one torch, 3 one torch and the lantern, 4 two or more: L0_K0, L0_K1, L1_K0, L1_K1 and L2 in the lights' resource.
+note sead::ControllerBase The buttons of a pad, one bit each.
+field EnemyZazakkuDelegate 4 EnemyZazakku* mOwner
+field EnemyZazakkuDelegate 8 s32 mFunction[2]
+field EnemyZazakkuJointCallback 4 EnemyZazakku* mOwner
+field EnemyZazakkuJointCallback 8 ActorModel* mModel
+field EnemyZazakkuJointCallback C s32 mHeadJoint
+field EnemyZazakkuJointCallback 10 s32 mChestJoint
+field EnemyZazakkuJointCallback 14 s32 mAngle
+field EnemyZazakkuJointCallback 18 s32 mTargetAngle
+field EnemyZazakkuJointCallback 1C Timer mSwingTimer
+field EnemyZazakkuJointCallback 28 s32 mTargetId
+field EnemyZazakkuJointCallback 2C s32 mMode
+field EnemyZazakku 8E0 EnemyZazakkuJointCallback mJointCallback
+field EnemyZazakku 910 EnemyZazakkuDelegate mAttackDelegate
+field EnemyZazakku 920 EnemyZazakkuDelegate mCollideDelegate
+field EnemyZazakku 930 Timer mStateTimer
+field EnemyZazakku 93C s32 mWalkStep
+field EnemyZazakku 940 s32 mCatchJoint
+field EnemyZazakku 944 s32 mNpcTimer
+field EnemyZazakku 948 f32 mMinNpcDistanceSq
+field EnemyZazakku 94C f32 mPlayerAvoidDistance
+field EnemyZazakku 950 f32 mSpeed
+field EnemyZazakku 954 s32 mTargetAngle
+field EnemyZazakku 958 u16 mDirectionTimers[4]
+field EnemyZazakku 960 Timer mBlockedTimer
+field EnemyZazakku 96C sead::Vector3f mContactNormal
+field EnemyZazakku 978 sead::Vector3f mAppearPosition
+field EnemyZazakku 984 bool mIsBlocked
+field EnemyZazakku 985 bool mHasFoundOthers
+field EnemyZazakku 986 bool mIsFocused
+field EnemyZazakku 987 bool mTouchesWall
+field EnemyZazakku 98C sead::PtrArrayImpl mOtherIds
+field EnemyZazakku 9A0 s32 mIdBuffer[16]
+field EnemyZazakku 9E0 void* mOtherIdBuffer[16]
+field PaneBatch 0 PartsPane* mLeader
+field PaneBatch 4 sead::PtrArray<nw::lyt::Pane> mMembers
+field PaneBatch 10 s32 mOffsetNum
+field PaneBatch 14 s32 mOffsetNumMax
+field PaneBatch 18 sead::Vector3f* mOffsets
+field PartsPane B0 PaneBatch* mBatch
+field PartsPane B4 s32 mVisibleNum
+field PartsPane B8 s32 mVisibleNumMax
+field PartsPane BC bool* mVisibles
+field PartsPane C0 bool mIsBatchMember
+field PartsPane C1 bool mIsBatchLeader
+field HeartIcon 20 PartsPane* mPane
+field HeartIcon 24 LayoutAnim mStateAnim
+field HeartIcon 30 bool mIsFull
+field LifeGauge 28 void* mHeartBuffer[19]
+field LifeGauge 74 CurrentHeartIcon* mCurrentHeart
+field LifeGauge 78 s32 mCurrentIndex
+field LifeGauge 7C s32 mNextIndex
+field LifeGauge 80 PaneBatch* mFullBatch
+field LifeGauge 84 PaneBatch* mEmptyBatch
+field LifeGauge 8C sead::Vector3f mHeartPositions[20]
+field LifeGauge 188 s32 mLifeMax
+field LifeGauge 18C s32 mLife
+field LifeGauge 190 f32 mAnimRate
+field LifeGauge 194 u8 mGaugeFlags
+field CurrentHeartIcon 5C LayoutAnim mActiveAnim
+field CurrentHeartIcon 68 LayoutAnim mWaitAnim
+field CurrentHeartIcon 74 LayoutAnim mLifeAnim
+field CurrentHeartIcon 80 LayoutAnim unk80
+field CurrentHeartIcon 8C LayoutAnim unk8C
+field CurrentHeartIcon 98 f32 mLifeAnimRate
+field CurrentHeartIcon 9C u8 mLife
+field CurrentHeartIcon 9D u8 mHeartFlags
+field TouchButton 38 StateMachine<TouchButton> mStateMachine
+field TouchButton 5C bool mIsTouchEnabled
+field TouchButton 5D bool mIsPopInside
+field TouchButton 5E bool mIsDecideStarted
+field TouchButton 5F bool mIsDecided
+field CullingThread 8C bool mIsEnabled
+field ShadowMgr 10 ModelData* mModels[8]
+field ShadowMgr 30 ModelData* mFrontModel
+field ShadowMgr 34 ModelData* mBackModel
+field MapField 40C MapEffects mEffects
+field MapField 530 ActorModel* mModel
+field MapField 534 CollisionBody* mBody
+field MapField 538 sead::PtrArrayImpl mAnimators
+field MapField 544 sead::PtrArrayImpl mMapAnims
+field MapField 550 ActorHeap mMaterialHeap
+field MapField 554 ActorHeap unk554
+field MapField 558 ActorHeap unk558
+field MapField 55C ActorHeap mCommandHeap
+field MapField 560 FieldAreaInfo* mAreaInfo
+field MapField 564 bool mIsLow
+field MapLoruleCastle 568 StateMachine<MapLoruleCastle> mStateMachine
+field MapLoruleCastle 58C s32 mSkyMaterial
+field MapLoruleCastle 590 s32 mFrame
+field MapLoruleCastle 594 s32 mFrameNum
+field MapLoruleCastle 598 f32 mRate
+field MapMgr 7704 FieldAreaInfo* mFieldArea
+field MapMgr 7708 FieldAreaInfo* mPreviousFieldArea
+field MapIcon 0 sead::Vector3f mPosition
+field MapIcon C sead::Vector2f mScreenPosition
+field MapIcon 14 u32 mKindFlags
+field MapIcon 1C s32 mIndex
+field MapIcon 24 bool mIsDarkWorld
+field MapIconBuffer 4 MapIcon* mIcons
+field MapIcon 20 sead::BufferedSafeString* mMessage
+field CurveWalk 0 sead::Vector3f mPosition
+field CurveWalk C sead::Vector3f mTarget
+field CurveWalk 18 sead::Vector3f mSideDirection
+field CurveWalk 24 f32 mSpeed
+field CurveWalk 28 f32 mSideDamping
+field CurveWalk 2C f32 mSideSpeed
+field ObjKinStaContactDelegate 4 ObjKinSta* mOwner
+field ObjKinStaContactDelegate 8 s32 mFunction[2]
+field ObjKinStaDelegate 4 ObjKinSta* mOwner
+field ObjKinStaDelegate 8 s32 mFunction[2]
+field ObjKinSta 47C ContactListenerDelegate mListenerDelegate
+field ObjKinSta 4B0 Animator* mAnimator
+field ObjKinSta 4B4 Animator* mMaterialAnimator
+field ObjKinSta 4B8 Timer mTimer
+field ObjKinSta 4C4 s32 mAngleX
+field ObjKinSta 4C8 bool mWantsGetDemo
+field ObjKinSta 4CC CollisionShape* mTouchShape
+field ObjKinSta 4D0 CollisionShape* mHitShape
+field ObjKinSta 4D4 ObjKinStaContactDelegate mTouchDelegate
+field ObjKinSta 4E4 ObjKinStaContactDelegate mHitDelegate
+field ObjKinSta 4F4 ObjKinStaContactDelegate mMoveDelegate
+field ObjKinSta 504 ObjKinStaDelegate mGetDemoDelegate
+field ObjKinSta 514 bool mIsPulledOff
+field ObjKinSta 518 EaseOutAngle* mFallAngle
+field ObjKinSta 51C ActorModel* mModel
+field ObjKinSta 520 Shadow* mShadow
+field ObjKinSta 524 sead::Vector3f mNormalSum
+field ObjKinSta 530 sead::Vector3f mGroundMove
+field ObjKinSta 53C sead::Vector3f mContactNormal
+field ObjKinSta 548 KinStaKind mKind
+field ObjKinSta 558 bool mIsHit
+field ObjKinSta 559 bool mChirpsReversed
+field ObjKinSta 55C bool mHasLandingPoint
+field ObjKinSta 560 sead::Vector3f mLandingPoint
+field ObjKinSta 56C f32 mScaleRate
+field ObjKinSta 570 f32 mStartHeight
+field ObjKinSta 574 sead::Vector3f mWalkTarget
+field ObjKinSta 590 s32 mJumpFrames
+field ObjKinSta 594 s32 mJumpDelay
+field ObjKinSta 598 f32 mWalkInScale
+field ObjKinSta 59C CurveWalk mWalk
+field ObjKinSta 5CC xlink::HandleELink mDiveEffect
+field MassIceBlockContactDelegate 4 MassIceBlock* mOwner
+field MassIceBlockContactDelegate 8 s32 mFunction[2]
+field MassIceBlockTouchDelegate 4 MassIceBlockUnit* mOwner
+field MassIceBlockTouchDelegate 8 s32 mFunction[2]
+field MassIceBlockUnit 4 s32 mAngle
+field MassIceBlockUnit 8 ActorModel* mModel
+field MassIceBlockUnit C CollisionShape* mShape
+field MassIceBlockUnit 10 Collider mCollider
+field MassIceBlockUnit 74 CollisionBody mBody
+field MassIceBlockUnit BC MassIceBlockTouchDelegate mTouchDelegate
+field MassIceBlockUnit D4 bool mIsRegistered
+field MassIceBlock 61C f32 mShapeOffsetY
+field MassIceBlock 628 HitInfo* mHitInfo
+field MassIceBlock 62C MassIceBlockContactDelegate mHitDelegate
+field MassPillarUpUnit 0 bool mIsUp
+field MassPillarUpUnit 4 sead::Vector3f mPosition
+field MassPillarUpUnit 10 sead::Vector3f mScale
+field MassIceBlockUnit 0 MassIceBlockState mState
+field EnemyZazakku 998 void* mFreeIds
+field DarkLightFollower A4 LightSet mLevelLights
+field DarkLightFollower F8 LightSet mLights
+field DarkLightFollower 14C s8 mLightIndices[5]
+field DarkLightFollower 154 s32 mLevel
+field DarkLightFollower 158 Timer mTimer
+field DarkLightFollower 164 s32 mLitNum
+field sead::ControllerBase 0 u32 mPadTrig
+field sead::ControllerBase 4 u32 mPadRelease
+field sead::ControllerBase 8 u32 mPadRepeat
+field sead::ControllerBase 28 s32 mPadHoldFrames[32]
+field sead::ControllerBase A8 u8 mRepeatDelays[32]
+field sead::ControllerBase C8 u8 mRepeatIntervals[32]
+field sead::ControllerBase F8 s32 mPadBitNum
+field sead::ControllerBase 10C u32 mPadHold
+field EnemyZazakku 99C void* mIdWork
+slot EnemyZazakkuJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot LifeGauge 40 void initPosition()
+slot LifeGauge 44 void moveCurrentHeart(s32 index)
+slot CurrentHeartIcon 3C void playRecoverSE()
+slot TouchButton 3C bool isTouchEnabled()
+slot TouchButton 40 void showIdle()
+slot TouchButton 44 void playPush()
+slot TouchButton 48 void playDecide()
+slot TouchButton 4C void playCancel()
+slot TouchButton 50 void showInvalid()
+slot TouchButton 54 bool isAnimPlaying()
+slot ObjKinStaContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MassIceBlockContactDelegate 00 bool invoke(ContactInfo* contact)
+func 00393270 void EnemyZazakkuJointCallback::update()
+func 001B5E00 EnemyZazakku::EnemyZazakku(ActorParam* param)
+func 001B47B0 s32 EnemyZazakku::chooseDirection()
+func 001B546C void EnemyZazakku::avoidOthers()
+func 001B55BC void EnemyZazakku::walkToward(sead::Vector3f* target, s32 maxTurn, f32 speed)
+func 001B5684 bool EnemyZazakku::onCollide(ContactInfo* contact)
+func 005291BC bool EnemyZazakku::canSee(sead::Vector3f* position, f32 extraRange)
+func 005292FC Actor* EnemyZazakku::getTargetNpc()
+func 00232818 PaneBatch::PaneBatch(s32 num)
+func 002326C0 void PaneBatch::addMember(nw::lyt::Pane* pane)
+func 002327BC void PaneBatch::setLeader(nw::lyt::Pane* pane)
+func 00232750 void PaneBatch::clear()
+func 002325F8 void PaneBatch::updateOffsets()
+func 0026E6DC void PartsPane::createVisibleBuffer()
+func 00168100 nw::lyt::Pane* AnimLayout::createPart(AnimLayout* parent, const sead::SafeString& name)
+func 004A523C void HeartIcon::setVisible(bool isVisible)
+func 0038AAF4 LifeGauge::LifeGauge(AnimLayout* layout, sead::FixedSafeString<32>* names)
+func 00389F74 void LifeGauge::updateMove()
+func 0038A2D4 void LifeGauge::updateLife()
+func 0038A4C8 void LifeGauge::startHeartEffect(s32 index)
+func 004A4BD4 CurrentHeartIcon::CurrentHeartIcon(AnimLayout* parent, const sead::SafeString& name)
+func 004A4860 void CurrentHeartIcon::setLife(u8 life, bool isActive, bool playsSE)
+func 004A4980 void CurrentHeartIcon::setActive(bool isActive, f32 rate)
+func 0025B8FC void SoundMgr::playHeartRecover()
+func 002C00C0 void TouchButton::connectTouchArea()
+func 002BED00 void TouchButton::enableTouch()
+func 002BEE00 void TouchButton::disableTouch()
+func 00232F40 void CullingMgr::cullOtherBuffer()
+func 001B7E40 void PartCuller::cullAll(sead::CriticalSection* lock)
+func 001B7F54 void PartCuller::findVisibleRuns(s32 index)
+func 001B80C0 PartCullingEntry::PartCullingEntry()
+func 001B8100 PartCullingEntry::~PartCullingEntry()
+func 001B9374 ModelData* ShadowMgr::getModel(s32 index, ModelResource* resource)
+func 004D1E9C MapField::MapField(ActorParam* param)
+func 002C44E8 MapLoruleCastle::MapLoruleCastle(ActorParam* param)
+func 002C43B8 void MapLoruleCastle::enterWait()
+func 002C44E4 void MapLoruleCastle::executeWait()
+func 002C4498 void MapLoruleCastle::enterChangeSky()
+func 002C43F8 void MapLoruleCastle::executeChangeSky()
+func 002C4378 void MapLoruleCastle::enterHold()
+func 002C44E0 void MapLoruleCastle::executeHold()
+func 004AD554 void MapMgr::setFieldArea(FieldAreaInfo* area)
+func 005821DC bool MapMgr::isOtherFieldArea(FieldAreaInfo* area)
+func 00520FE4 bool MapFloatRoom::isRoomShown()
+func 00581BC0 bool MapMgr::isRoomShown(s32 room)
+func 001BAA38 MapIcon::MapIcon()
+func 001BAABC StageInfo::StageInfo()
+func 001BC1BC CourseInfo::CourseInfo()
+func 0037BCCC CurveWalk::CurveWalk()
+func 0037BB40 void CurveWalk::start(sead::Vector3f* position, sead::Vector3f* target, s32 angle, f32 speed, f32 sideDamping)
+func 0037BB90 void CurveWalk::update(sead::Vector3f* outPosition, s32* outAngle)
+func 00559B08 bool CurveWalk::isAtTarget()
+func 00514DC0 ObjKinSta::ObjKinSta(ActorParam* param)
+func 001BACF8 void MapMgr::setKinStaFound(s32 kinSta)
+func 0052A01C bool MapMgr::isKinStaFound(s32 kinSta)
+func 0052A024 bool CourseInfo::isKinStaFound(s32 kinSta)
+func 005568C8 s32 PlayerMgr::getPlayerState()
+func 00512FA4 void ObjKinSta::chirp()
+func 005136F4 void ObjKinSta::onGetDemoEnd()
+func 00513744 bool ObjKinSta::onHit(ContactInfo* contact)
+func 00514AA0 bool ObjKinSta::onTouch(ContactInfo* contact)
+func 00514798 bool ObjKinSta::onMoveContact(ContactInfo* contact)
+func 00513A3C void ObjKinSta::updateModel()
+func 00513BE0 void ObjKinSta::updateHitShape()
+func 00514604 void ObjKinSta::updateInteractShape()
+func 00513DB4 void ObjKinSta::initLandingPoint()
+func 005137BC void ObjKinSta::startAbsorb()
+func 0051434C void ObjKinSta::startAbsorbWithPlayer()
+func 00513B74 void ObjKinSta::startJump(sead::Vector3f* target, s32 delay, s32 frames)
+func 00512E74 s32 ObjKinSta::collideWithGround()
+func 001BC86C MassIceBlockUnit::MassIceBlockUnit()
+func 001BC72C void MassIceBlockUnit::onTouch(s32* actorId, bool isTouching)
+func 001BC434 bool MassIceBlock::onHit(ContactInfo* contact)
+func 001BC450 void MassIceBlock::createUnits()
+func 00603B98 MassIceBlock* createMassIceBlock(ActorParam* param)
+func 001BCC50 MassPillarUpUnit::MassPillarUpUnit()
+func 001BCE54 MassPillarUp::MassPillarUp(ActorParam* param)
+func 0039A8C8 void DarkLightFollower::blendParams(f32 rate)
+func 0039ABB8 LightSet* DarkLightFollower::load(ModelResource* resource, sead::Heap* heap, s32 a3)
+var 0074EAAC EnemyParam sEnemyZazakkuParam
+var 0074EAA0 sead::Vector3f sEnemyZazakkuExtraOffset
+var 0070B610 s32 sEnemyZazakkuSightAngle
+var 0070B614 s32 sEnemyZazakkuHeadAngleMax
+local 001B47B0 direction=0,0.2.r7 rate=10,0.8.s0 freeNum=0,0.1.r5 index=0,0.6.r4 timer=b,1.0.r0
+local 001B4850 target=b18
+local 001B48E8 target=b70 away=b64 path=b58 progress=b40 npcOffset=b3c avoidsPlayer=bd,0.4.r8 playerPosition=9,0.3.r6 npcOffsetX=9,0.12.s0 npcOffsetZ=9,0.16.s0 npcDistanceSq=9,0.21.s16 pathDistanceSq=9,0.28.s0 isNpcNear=2a,0.2.r7 avoidDistanceSq=2a,0.1.s1 pathRate=30,0.0.s0 length=38,0.24.s3 scale=55,0.0.s2 speed=bd,0.6.s0 playerDistance=71,0.8.s17 npcTimer=ae,0.1.r1
+local 001B4CBC duration=0,0.24.r0
+local 001B4D70 duration=0,0.13.r0
+local 001B546C away=b38 end=0,0.5.r5 otherId=12,0.1.r1 distanceSq=1b,0.8.s0 length=29,0.6.s4 scale=34,0.0.s0
+local 001B55BC pushVelocity=0,0.7.s2 sidePush=0,0.10.G2 turned=b18 turn=17,0.4.r0 zero=0,0.10.G3
+local 001B5684 isKept=0,0.3.r1 sinCos=21,0.11.r3
+local 001B5AF4 target=b28 isDone=f,0.5.r0 sinCos=1c,0.10.r0 direction=1c,0.37.r1 timer=4a,0.0.r3 chance=72,0.5.r0 duration=7a,0.7.r0 seesPlayer=97,0.4.r0
+local 001B5E00 modelNum=0,0.23.F0 headJoint=a4,0.8.r0 chestJoint=bb,0.5.r0 catchJoint=cf,0.5.r0
+local 00393270 target=b18 sinCos=14,0.7.r0 angle=4b,0.6.r0
+local 005291BC direction=b40 offset=b34 headAngle=0,0.16.r0 sinCos=0,0.21.r1 headX=0,0.28.s16 headZ=0,0.35.s19 range=2a,0.2.s1 sightSinCos=34,0.8.r0 isSeen=45,1.0.r0
+local 005292FC result=1f,1.0.r0
+local 001B4E2C offsetX=10,0.5.s0 offsetZ=10,0.7.s1
+local 001B4EF4 target=b18
+local 001B5018 path=b38 progress=b20 target=b1c offsetX=21,0.4.s0 offsetZ=21,0.6.s1 pathDistanceSq=3f,0.14.s0 pathRate=3f,0.15.s1 visibleNpc=5f,0.1.r0
+local 001B523C offset=b18
+local 001B692C end=14,0.4.r2 heartLayout=1b,0.4.r1 rootPane=33,0.1.r1 paneFlags=37,0.0.r14 rootPane2=23,0.1.r14 paneFlags2=27,0.0.r5 restLife=14,0.3.r3
+local 002326C0 member=0,0.0.r5 typeInfo=c,0.0.r0
+local 00232750 member=f,1.1.r2
+local 002327BC leader=0,0.0.r4 typeInfo=c,0.0.r0
+local 00232818 offsets=13,0.2.r0
+local 0026E6DC paneNum=b18 pane=15,0.0.r0 nextPane=12,0.1.r1 visibleNum=30,0.0.r0 visibles=35,0.1.r0
+local 00389F74 isAnimDone=0,0.3.r0 heart=8e,1.1.r2 heartPosition=91,0.1.r1 heartPane=95,0.4.r0 heartLayout=95,0.13.r0 nextHeart=a8,1.1.r0 nextPosition=b5,0.4.r0 fullHeart=10,1.1.r2 fullPosition=c,0.3.r1 fullPane=16,0.4.r0 fullLayout=16,0.13.r0 fullHeart2=29,1.1.r0 newPosition=36,0.3.r0
+local 0038A2D4 life=f,0.4.r5 shownLifeMax=f,0.10.F0 shownLife=20,0.0.r0 targetLife=20,0.2.F1 newLife=66,0.9.r0
+local 0038A4C8 position=13,0.4.r0
+local 0038A5C0 end=5,0.2.r5 heart=a,0.0.r0
+local 0038A674 restLife=70,0.2.r5 restLifeMax=0,0.12.r6 heartLife=43,0.0.r9 currentPosition=5d,0.3.r0 heart=1f,0.1.r0 isFull=21,1.0.r1 position=26,0.4.r0 heart2=26,0.5.r1 heartPane=2e,0.4.r0 heartLayout=2e,0.13.r0 lifeAnim=50,0.4.r0
+local 0038A88C end=0,0.3.r5 heart=7,0.0.r0 state=7,0.1.r1
+local 0038A948 fullLeader=b,0.2.r9 emptyLeader=b,0.4.r8 end=b,0.10.r6 heart=19,0.0.r5 heart2=23,0.0.r0 heartLayout=28,1.0.r1 rootPane=2b,0.1.r1 batch=38,0.0.r0 leader=39,1.0.r1 member=32,0.0.r1
+local 0038AA68 end=0,0.5.r6 heart=9,0.0.r0 heart2=9,0.4.r0
+local 0038AAF4 fullBatchMemory=0,0.18.r0 fullBatch=19,1.3.r0 emptyBatch=1c,0.2.r0 heartMemory=56,0.1.r0 heart=59,1.0.r6 layoutMemory=5b,0.17.r0 heartLayout=6e,1.0.r7 heartPosition=99,0.1.r0 heartPane=9d,0.2.r1 currentHeartMemory=3b,0.4.r0 currentHeart=41,1.0.r1 currentPosition=47,0.3.r0 currentLayout=47,0.4.r1 currentPane=4e,0.0.r1 heartName=3b,0.2.r6
+local 004A4860 newFlags=b,1.0.r1 lifeAnim=18,0.4.r0
+local 004A4A0C heartFlags=0,0.5.r1
+local 004A4AE0 animIndex=0,0.11.r2
+local 004A4BA4 rate=7,1.0.s0
+local 004A4BD4 layoutMemory=ff,0.29.r0 layout=119,1.0.r6
+local 004A523C wasVisible=7,0.1.r12
+local 002BF520 touchArea=0,0.19.r0
+local 002C00D4 typeInfo=d,0.3.r0
+local 002C0174 newFlags=0,0.2.r3
+local 002C020C newFlags=0,0.2.r3
+local 001B6E54 transform=0,0.3.r9 end=0,0.7.r0 boundPane=e,0.2.r6
+local 001B6F24 frames=0,0.3.r11 slotIndex=0,0.4.r7 slot=b,0.0.r8 previousSlot=16,0.0.r10 previousLightSet=1a,1.0.r6
+local 001B7070 entry=65,1.0.r0 entry3=b3,1.0.r0 isFixed=f,0.12.r8 slotIndex=1e,0.2.r12 slotNum=22,0.4.r2 slot=30,0.1.r0 j=30,0.4.r12 environmentLights=30,0.29.r2 slotNum2=30,0.36.r11 other=54,1.0.r7 other2=5a,1.0.r7 mainSlot=71,0.4.r0 mainSlotNum=71,0.5.r2 environmentLights2=7a,0.29.r1 slotNum3=7a,0.37.r12 k=7a,0.38.r0 other3=a3,1.0.r6 other4=a9,1.0.r6
+local 001B7E40 isReleased=14,0.1.F0 partNum=19,0.11.F0 nextPart=19,0.11.F1 runNum=26,0.6.r2
+local 00232F40 otherIndex=0,0.8.r5 modelNum=17,0.5.r8 modelEntry=23,1.0.r5 isReleased=2d,0.1.F0
+local 002C44E8 skyMaterial=f6,0.34.r0
+local 001BBF3C index=0,0.2.r4 courseId=37,0.0.F0
+local 001BC07C index=0,0.2.r4 courseId=37,0.0.F0
+local 001BB724 flags=0,0.3.r0 oldFlags=0,0.5.r2 mask=0,0.7.r1
+local 001BB754 flags=0,0.4.r0 oldFlags=0,0.6.r2 mask=0,0.8.r1
+local 001BB8F4 flags=0,0.3.r0 oldFlags=0,0.5.r2 mask=0,0.7.r1
+local 001BAD00 area=0,0.8.r1 restNum=0,0.10.r0
+local 001B7660 slot=9,0.0.r7 light=c,1.1.r0 buffer=1c,0.8.r2 kind=94,0.0.r5 slotNum=55,0.8.r3 j=6d,0.0.r0 other=62,1.0.r12 other2=68,1.0.r12 entry=72,1.0.r0 slotNum2=7e,0.3.r0 environmentLights=7e,0.7.r0
+local 001B78E0 slotNum=0,0.5.r12 slot=11,0.1.r0
+local 001B79FC startA=b,0.4.r0 endA=14,0.3.r1 freeA=1a,1.0.r6 startB=1f,0.4.r0 endB=29,0.2.r1 freeB=2d,1.0.r0 addressB=66,0.5.r0 address=45,1.0.r0
+local 001B7F54 localCuller=ba0 frustum=b88 entry=8,1.0.r1 entry2=e,1.0.r1 bounds=16,0.0.r7
+local 001B9374 slot=0,0.1.r3 modelNum=b,0.1.F0 model=e,1.1.r3 slot2=11,0.1.r2 result=15,0.1.r0
+local 002C43B8 color=b10
+local 002C43F8 color=b10
+local 002C4378 color=b10
+local 001B975C length=19,0.6.r5 nameLength=2a,0.5.r9 rest=b30 maxLength=3e,0.6.r6 isEqual=6a,0.0.r0 restTop=3e,0.14.r8 nameTop=3e,0.18.r1
+local 00581BC0 currentMapRoom=c,1.0.r2 otherMapRoom=13,0.4.r0
+local 0037BB90 step=b50 direction=b44 move=b38 oldPosition=b2c work=b20 offsetX=0,0.5.s0 offsetZ=0,0.6.s1
+local 00512FA4 handle=b78
+local 005136F4 kinSta=9,0.0.r1
+local 005137BC request=b68
+local 005138B8 newEffect=b28
+local 00513A3C position=b40 rotation=b34
+local 00513B74 offset=b20
+local 00513BE0 work=b70 points=0,0.36.r0 startY=0,0.35.s2 startZ=0,0.35.s3 endX=0,0.35.s4 endY=0,0.35.s5 endZ=0,0.35.s6
+local 00513DB4 rails=10,0.3.r1 point=1a,0.2.r0
+local 00513E50 direction=b40 work=b28 offsetX=1c,0.5.s1 offsetZ=1c,0.6.s0 distance=25,0.2.s0
+local 0051408C request=b68
+local 00514118 request=b68
+local 00514278 request=b70
+local 005143DC offset=b84 request=b78 targetAngle=1d,1.0.r0 offsetZ=0,0.19.s2 offsetX=0,0.21.s1
+local 00514604 sum=b78 start=b64 end=b58 rotation=b48 work=b18 capsule=28,0.1000.r0 endX=3d,0.3.s0 endY=3d,0.6.s2 endZ=3d,0.6.s3
+local 00514798 code=0,0.11.r0 isKept=10,1.0.r0
+local 005148C8 timer=11,0.3.r0 scale=1e,0.42.s0 offsetX=58,0.5.s0 offsetZ=58,0.7.s1
+local 00514AA0 isKept=d,0.2.r0
+local 00514D0C noFilter=b10
+local 0058D200 playerOffset=b10 action=4,1.0.r0
+local 00512E74 offset=b18 radius=0,0.4.s0 isTouching=0,0.16.r5
+local 0051335C timer=0,0.10.F0 heightDiff=14,0.3.s0 heightDiffBits=1b,0.0.r0
+local 00513588 request=b70 velocityY=27,0.6.G0 heightDiff=27,0.4.s0 heightDiffBits=30,0.1.r0
+local 001BC274 index=0,0.3.r0 param=b2d8 unit=a,0.3.r1 unit2=12,1.0.r0 unitShape=18,0.0.r1 block=26,0.31.r4
+local 001BC450 unitsMemory=a,0.3.r0 blocksEnd=1b,0.3.r10 block=29,0.26.r0 blockX=29,0.28.s0 blockZ=29,0.29.s1 shapeY=29,0.30.s2 unit=56,1.0.r4 block2=8e,0.1.r0 shape=29,0.3.r0 attribute=b60
+local 001BC72C heightDiff=16,0.8.s0
+local 001BC8C8 param=b2f8 index=0,0.2.r6 unit=13,0.2.r3 state=13,0.3.r1 model=13,0.4.r8 block=1c,1.1.r11 shape=75,0.23.r1
+local 0052A514 unit2=f,1.0.r0 unit=27,1.0.r0
+local 001BCC5C param=b2f8 range=19,1.0.s16 playerX=1b,0.2.s18 playerZ=1b,0.3.s17 unit=23,0.1.r0 blockPosition=2d,0.0.r1 offsetX=2d,0.3.s0 offsetZ=2d,0.4.s1 unit2=52,0.2.r1
+local 001BCE54 unitsMemory=d,1.4.r0 blocksEnd=1e,0.3.r12 blockPosition=24,0.3.r3 unitPosition=24,0.5.r1 unit=24,0.7.r2 block=24,0.14.r1

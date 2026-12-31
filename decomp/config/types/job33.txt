@@ -1,0 +1,482 @@
+class 006DF0D8 MojJumpStandBase
+class C_006F4A1C MojJumpStandDelegate
+class C_006F7CB0 MojJumpStandTouchDelegate
+class 006E835C ShadowLinkFireRod
+class C_006F4548 ObjFireBallDelegate
+class C_006F4614 EnemySoldierDelegate
+class C_006F4CE0 MojLavaUpDelegate
+class C_006F4D04 ObjIcicleDelegate
+class C_006F456C ObjKeySmallDelegate
+class C_006F7670 ObjKeySmallGetDelegate
+class C_006D97AC NpcShopManMagicBase
+class 00726D84 NpcShopManMagicCommon
+class C_006E58E0 PlayerStateHookShot
+same S_0018AFD4 ObjFireBall
+same S_0018C3C4 ActorParam
+same S_0018B9A4 ContactInfo
+same S_0018C220 ContactInfo
+same S_0018C300 ContactInfo
+same S_0018C364 ContactInfo
+same S_0018C220_34 HitAttr
+same S_00450998 SellKimo
+same S_0057559C SellKimo
+same S_003776F8 PlayerStateHookShot
+enum Actor/Object/JumpStandRise u8 { cJumpStandRise_Time = 0, cJumpStandRise_Player = 1, cJumpStandRise_Never = 2 }
+enum Actor/Object/JumpStandDownStep s32 { cJumpStandDownStep_Wait = 0, cJumpStandDownStep_PlayAnim = 1, cJumpStandDownStep_WaitPush = 2 }
+enum Actor/Object/KeySmallState u8 { cKeySmallState_Wait = 0, cKeySmallState_Hidden = 1, cKeySmallState_Fall = 2, cKeySmallState_Landed = 3, cKeySmallState_Pulled = 4 }
+enum Actor/Npc/MagicShopGoods u8 { cMagicShopGoods_Red = 0, cMagicShopGoods_Blue = 1, cMagicShopGoods_Yellow = 2, cMagicShopGoods_Purple = 3 }
+enum Actor/Npc/LiverKind u8 { cLiverKind_Blue = 0, cLiverKind_Yellow = 1, cLiverKind_Purple = 2 }
+file C_006DF0D8 Actor/Object/MojJumpStandBase
+file C_006E835C Actor/Enemy/ShadowLinkFireRod
+file ObjFireBall Actor/Object/ObjFireBall
+file C_006CEBA4 Actor/Enemy/EnemySoldier
+file ObjIceFloor Actor/Object/ObjIceFloor
+file MojLavaUp Actor/Object/MojLavaUp
+file ObjIcicle Actor/Object/ObjIcicle
+file ObjKeySmall Actor/Object/ObjKeySmall
+file ObjKinSta10 Actor/Object/ObjKinSta10
+file C_006D97AC Actor/Npc/NpcShopManMagicBase
+file C_00726D84 Actor/Npc/NpcShopManMagicCommon
+file C_006E58E0 Actor/Player/PlayerStateHookShot
+file F_0018C8C0 Actor/Object/ObjHookShotStick
+file F_0018E6CC Actor/Object/ObjHookShotSwitchPull
+file F_0018ECDC Actor/Object/ObjHookShotFinish
+file F_00190988 Actor/Object/ObjIceBlockStates
+file F_00193858 Actor/Object/ObjKinSta10States
+note MojJumpStandBase A stand that sinks when the hammer hits it, and throws the player or a bomb up when it comes back. The kinds with Lift in their name ride on a rail.
+note MojJumpStandBase.mLinkOffset Where this stand is from the stand it is linked to, which it follows.
+note MojJumpStandBase.mWaitsForFlag The rail starts only when flag 0 is on.
+note MojJumpStandBase.mPlayerFrames How long the player has stood on the stand while it is down.
+note MojJumpStandBase.mModelBody The collision that comes from a kcl file; only the stands on rails have it.
+note 00305DC8 Bit 17 of the hit kinds stands for the player's feet.
+note ShadowLinkFireRod Shadow Link's fire rod.
+note ObjFireBall The ball of fire from the fire rod of the player or of Shadow Link; it flies in an arc and becomes a pillar of fire where it lands.
+note ObjFireBall.mLowShape Stays at the height the ball was shot from while the ball is above it, so that it also hits what is low.
+note ObjFireBall.mBurstsLater It has hit something close to where it was shot, and bursts only two units away from there.
+note ObjFireBall.mGrazesWall It touches a wall that it does not fly into.
+note ObjFireBall.mStillFrames It bursts when it has not moved for three frames.
+note ObjFireBall.mVerticalFrames How long it has moved neither sideways nor up.
+note 0018BC14 The ball becomes a pillar of fire.
+note 0018B874 velocity is that of the one who shoots; the part of it along the angle and the part to the side are added to the speed of the ball.
+note EnemySoldier.mWeaponShape The same shape as mGuardShape.
+note EnemySoldier.mGuardShape The weapon as something that stops the player's sword.
+note EnemySoldier.mAvoidSide Which way the soldier went around the last wall: 1 to the left, 2 to the right, 3 the other way after one of them.
+note EnemySoldier.mTilt How far the model leans because of the camera, which moves the shapes of the weapon and the shield.
+note EnemySoldier.mWallAngle The angle of the wall that the soldier goes around.
+note 001B00E4 The shield does not stop the best sword, nor a boomerang that comes from behind.
+note 001AFA80 Fire, a bomb or a strong enough hammer makes the soldier lose the shield.
+note EnemySoldier.mNoticeDistance The soldier notices a player who is closer than this whatever way it looks.
+note EnemySoldier.mTurnsFast Until the soldier has the player in front of it.
+note EnemySoldier.mSpeeds The row of the soldier's kind in a table: the speed when walking, the speed when charging, and where the weapon is.
+note ObjIceFloor The ice that the ice rod makes on lava or water; it carries the player for a while and melts.
+note ObjIceFloor.mQuarterTurns Chosen by chance, so that floors next to each other do not look the same.
+note 001920E4 A floor that is already in this place starts anew instead.
+note MojLavaUp A pillar of lava that comes up again and again; the ice rod turns it into a step for a while.
+note ObjIcicle The block of ice that the ice rod drops; it breaks on the ground and leaves a floor of ice on lava and water.
+note 00512030 Returns the id of the new block, or 0.
+note ObjKeySmall A small key that lies in a dungeon or falls down once a riddle is solved.
+note ObjKeySmall.mPullerId The hookshot or boomerang that carries the key.
+note ObjKinSta10 Ten small Maiamai as one object, for when they become a big one.
+note ActorParam.mFloatArg The last of the ARG values in the map's file. The ice of the ice rod uses it for the level of the rod.
+note MojLavaUp.mIsPushedDown The actor with the id 584 touched the pillar while it was up; it then shrinks instead of sinking.
+note 00192934 Looks for the ground below the key, which lies half a unit deeper in water. The code uses neither argument.
+note NpcShopManMagicBase The template that the keepers of the shops share, made for the witch's shop: which goods the player looks at, what they cost, and the talk about them.
+note NpcShopManMagicCommon What the witch's shop does in both worlds: she sells potions and buys monster parts.
+note NpcShopManMagicCommon.mPriceBlue What she pays for one blue monster part; the same number that the shelf with the potion has as its price.
+note 00374084 The prices are arguments of the shelves with the potions, which are linked to her.
+note SellKimo The menu where the player chooses how many monster parts to sell to the witch.
+note ShopTalker.mIsBuying The witch buys monster parts from the player: mItem is their kind, not a potion.
+note PlayerStateHookShot The states of the player with the hookshot: aiming, shooting, flying along the chain, hitting the wall, and pulling a switch.
+note PlayerStateHookShot.mPullFrames How long the player has pushed the stick away from the switch; the pull starts after ten frames.
+note PlayerStateHookShot.mSwitchMoves False when the water switch is already where the player would pull it.
+note 0018EDF8 Returns the id of the hookshot. Only Shadow Link's can be of level 0, which has a model of its own.
+note 0018ECE8 The third argument counts only when it is set here; callers leave it as it is.
+note 002F8DE4 Plays the animation from its start, or with the last parameter changes to it, and then tells the class through slot 7C.
+field MojJumpStandDelegate 4 MojJumpStandBase* mOwner
+field MojJumpStandDelegate 8 s32 mFunction[2]
+field MojJumpStandTouchDelegate 4 MojJumpStandBase* mOwner
+field MojJumpStandTouchDelegate 8 s32 mFunction[2]
+field MojJumpStandBase 40C JumpStandDownStep mDownStep
+field MojJumpStandBase 434 ActorModel* mModel
+field MojJumpStandBase 438 Animator* mAnimator
+field MojJumpStandBase 43C Animator* mMaterialAnimator
+field MojJumpStandBase 440 RailMover* mRailMover
+field MojJumpStandBase 444 CollisionBody* mBody
+field MojJumpStandBase 448 CollisionBody* mModelBody
+field MojJumpStandBase 44C CollisionShape* mShape
+field MojJumpStandBase 450 CollisionShape* mHitShape
+field MojJumpStandBase 454 HitInfo* mHit
+field MojJumpStandBase 458 HitInfo* mModelBodyHit
+field MojJumpStandBase 45C MojJumpStandDelegate mHitDelegate
+field MojJumpStandBase 46C MojJumpStandDelegate mModelBodyHitDelegate
+field MojJumpStandBase 47C MojJumpStandTouchDelegate mTouchDelegate
+field MojJumpStandBase 48C MojJumpStandTouchDelegate mModelBodyTouchDelegate
+field MojJumpStandBase 49C sead::Vector3f mLinkOffset
+field MojJumpStandBase 4A8 bool mIsBig
+field MojJumpStandBase 4A9 bool mWaitsForFlag
+field MojJumpStandBase 4AC f32 mHeight
+field MojJumpStandBase 4B0 f32 mHeightMax
+field MojJumpStandBase 4B4 s32 mPlayerFrames
+field MojJumpStandBase 4B8 JumpStandRise mRise
+field MojJumpStandBase 4BC Timer mMoveTimer
+field MojJumpStandBase 4C8 bool mIsPushing
+field ShadowLinkFireRod 34 ActorModel* mModel
+field ShadowLinkFireRod 38 bool mIsShootingWanted
+field ShadowLinkFireRod 39 bool mCanShoot
+field ObjFireBallDelegate 4 ObjFireBall* mOwner
+field ObjFireBallDelegate 8 s32 mFunction[2]
+field ObjFireBall 40C CollisionShape* mShape
+field ObjFireBall 410 Collider mCollider
+field ObjFireBall 474 CollisionShape* mLowShape
+field ObjFireBall 478 Collider mLowCollider
+field ObjFireBall 4DC s32 mSpinAngle
+field ObjFireBall 4E0 sead::Vector3f mScale
+field ObjFireBall 4EC bool mIsLv2
+field ObjFireBall 4ED bool mIsFalling
+field ObjFireBall 4EE bool mHitsWall
+field ObjFireBall 4EF bool mHitsWater
+field ObjFireBall 4F0 bool mHitsLava
+field ObjFireBall 4F1 bool mHasLanded
+field ObjFireBall 4F2 bool mGrazesWall
+field ObjFireBall 4F3 bool mIsAboveWater
+field ObjFireBall 4F4 sead::Vector3f mLavaNormal
+field ObjFireBall 500 sead::Vector3f mLavaPosition
+field ObjFireBall 50C s32 mOwnerId
+field ObjFireBall 510 FallMotion mFallMotion
+field ObjFireBall 524 f32 mShotHeight
+field ObjFireBall 528 s32 mFrames
+field ObjFireBall 52C sead::Vector3f mShotPosition
+field ObjFireBall 538 bool mHasLowCollider
+field ObjFireBall 539 bool mBurstsLater
+field ObjFireBall 53A bool mIsBlocked
+field ObjFireBall 53B s8 mSlopeFrames
+field ObjFireBall 53C s8 mStillFrames
+field ObjFireBall 53E s16 mVerticalFrames
+field ObjFireBall 540 ObjFireBallDelegate mHitDelegate
+field ObjFireBall 550 ObjFireBallDelegate mAttackDelegate
+field ObjFireBall 560 HitInfo mHitInfo
+field ObjFireBall 5A8 s32 mLight
+field EnemySoldierDelegate 4 EnemySoldier* mOwner
+field EnemySoldierDelegate 8 s32 mFunction[2]
+field EnemySoldier 994 C_006D7124* mWeapon
+field EnemySoldier 998 C_006D7124* mShield
+field EnemySoldier 99C Collider* mWeaponCollider
+field EnemySoldier 9A0 CollisionShape* mWeaponShape
+field EnemySoldier 9A4 CollisionShape* mGuardShape
+field EnemySoldier 9A8 CollisionShape* mShieldShape
+field EnemySoldier 9AC sead::Vector3f mWeaponOffset
+field EnemySoldier 9BC HitAttr* mWeaponHitAttr
+field EnemySoldier 9C0 HitAttr* mShieldHitAttr
+field EnemySoldier 9C4 EnemySoldierDelegate mBodyHitDelegate
+field EnemySoldier 9D4 EnemySoldierDelegate mWeaponDelegate
+field EnemySoldier 9E4 EnemySoldierDelegate mSwordDelegate
+field EnemySoldier 9F4 EnemySoldierDelegate mShieldDelegate
+field EnemySoldier A04 EnemySoldierDelegate mShieldFilterDelegate
+field EnemySoldier A20 s32 mAvoidSide
+field EnemySoldier A28 s32 mTilt
+field EnemySoldier A2C s32 mWallAngle
+field EnemySoldier A30 bool mIsDashAnim
+field EnemySoldier A31 bool mIsShieldChecked
+field EnemySoldier A32 bool mHasGuarded
+field EnemySoldier 9B8 f32* mSpeeds
+field PadMgr 660 sead::Random mRandom
+field ObjIceFloor 40C CollisionBody* mBody
+field ObjIceFloor 410 CollisionShape* mShape
+field ObjIceFloor 414 f32 mSize
+field ObjIceFloor 418 s32 mFramesLeft
+field ObjIceFloor 41C ActorModel* mModel
+field ObjIceFloor 420 Animator* mAnimator
+field ObjIceFloor 424 bool mIsAppearing
+field ObjIceFloor 425 bool mIsMelting
+field ObjIceFloor 426 bool mHasStoppedEffect
+field ObjIceFloor 427 bool mIsLv2
+field ObjIceFloor 428 u8 mQuarterTurns
+field ObjIceFloor 429 bool mHasBody
+field MojLavaUpDelegate 4 MojLavaUp* mOwner
+field MojLavaUpDelegate 8 s32 mFunction[2]
+field MojLavaUp 40C ActorModel* mModel
+field MojLavaUp 410 Animator* mAnimator
+field MojLavaUp 414 Animator* mMaterialAnimator
+field MojLavaUp 43C Collider* mCollider
+field MojLavaUp 440 CollisionBody* mBody
+field MojLavaUp 444 CollisionShape* mShape
+field MojLavaUp 448 CollisionShape* mHitShape
+field MojLavaUp 44C Timer mUpTimer
+field MojLavaUp 458 f32 mHeight
+field MojLavaUp 45C f32 mModelScaleY
+field MojLavaUp 460 s32 mWaitFrames
+field MojLavaUp 464 bool mIsHitByIce
+field MojLavaUp 466 bool mIsEnded
+field MojLavaUp 468 bool mIsCrossBattle
+field MojLavaUp 46C MojLavaUpDelegate mHitDelegate
+field ObjIcicleDelegate 4 ObjIcicle* mOwner
+field ObjIcicleDelegate 8 s32 mFunction[2]
+field ObjIcicle 40C ActorModel* mModel
+field ObjIcicle 410 CollisionShape* mShape
+field ObjIcicle 414 Collider mCollider
+field ObjIcicle 478 bool mIsLv2
+field ObjIcicle 479 bool mIsFalling
+field ObjIcicle 47A bool mHasHit
+field ObjIcicle 47B bool mHitsWater
+field ObjIcicle 47C bool mHitsLava
+field ObjIcicle 480 sead::Vector3f mHitPosition
+field ObjIcicle 48C FallMotion mFallMotion
+field ObjIcicle 4A0 f32 mDropStartY
+field ObjIcicle 4A4 s32 mFrames
+field ObjIcicle 4A8 s32 mDropDelay
+field ObjIcicle 4AC f32 mFloorSize
+field ObjIcicle 4B0 bool mLeavesFloatingIce
+field ObjIcicle 4B8 Shadow* mShadow
+field ObjIcicle 4BC u8 mLayer
+field ObjIcicle 4BD bool mIsDropping
+field ObjIcicle 4BE bool mIsWaitingToDrop
+field ObjIcicle 4C0 sead::Vector3f mSize
+field ObjIcicle 4CC sead::Vector3f mScale
+field ObjIcicle 4D8 ObjIcicleDelegate mHitDelegate
+field ObjIcicle 4E8 ObjIcicleDelegate mAttackDelegate
+field ObjIcicle 4F8 ObjIcicleDelegate mMoveDelegate
+field ObjIcicle 508 HitInfo mHitInfo
+field ObjKeySmallDelegate 4 ObjKeySmall* mOwner
+field ObjKeySmallDelegate 8 s32 mFunction[2]
+field ObjKeySmallGetDelegate 4 ObjKeySmall* mOwner
+field ObjKeySmallGetDelegate 8 s32 mFunction[2]
+field ObjKeySmall 40C ActorModel* mModel
+field ObjKeySmall 410 KeySmallState mState
+field ObjKeySmall 414 CollisionShape* mShape
+field ObjKeySmall 418 ObjKeySmallDelegate mHitDelegate
+field ObjKeySmall 428 Shadow* mShadow
+field ObjKeySmall 42C sead::Vector3f mRestPosition
+field ObjKeySmall 438 f32 mFloorY
+field ObjKeySmall 43C CameraEvent* mCameraEvent
+field ObjKeySmall 440 s32 mPullerId
+field ObjKeySmall 444 bool mIsTaken
+field ObjKeySmall 445 bool mStartsCamera
+field ObjKeySmall 446 bool mWantsTwinkle
+field ObjKeySmall 447 bool mHasCamera
+field ObjKeySmall 448 bool mIsFloorWater
+field ObjKeySmall 44C sead::Vector3f mPullMove
+field ObjKeySmall 458 ObjKeySmallGetDelegate mGetDelegate
+field ObjKeySmall 468 ObjKeySmallDelegate mMoveDelegate
+field ObjKeySmall 478 ObjKeySmallDelegate mFloorDelegate
+field ObjKinSta10 410 ContactListenerDelegate mListenerDelegate
+field ObjKinSta10 444 Animator* mAnimator
+field ObjKinSta10 44C Timer mTimer
+field ObjKinSta10 458 ActorModel* mModel
+field ActorParam 44 f32 mFloatArg
+field ActorBase 48 f32 mFloatArg
+field MojLavaUp 467 bool mIsPushedDown
+field NpcShopManMagicBase 98C ShopTalker mGoodsTalker
+field NpcShopManMagicBase 9BC s32 mGoodsId
+field NpcShopManMagicBase 9C0 sead::Vector3f mGoodsPosition
+field NpcShopManMagicBase 9CC u16 mRentalPrice
+field NpcShopManMagicBase 9CE u16 mPrice
+field NpcShopManMagicBase 9D0 MagicShopGoods mGoods
+field NpcShopManMagicBase 9D1 bool mTalksAboutGoods
+field NpcShopManMagicBase 9D2 ShopKind mShopKind
+field NpcShopManMagicBase 9D3 ShopEventState mShopEventState
+field NpcShopManMagicBase 9D4 bool mIsTutorialClosed
+field NpcShopManMagicCommon 9DC u16 mSellFrames
+field NpcShopManMagicCommon 9E0 s16 mPriceBlue
+field NpcShopManMagicCommon 9E2 s16 mPriceYellow
+field NpcShopManMagicCommon 9E4 s16 mPricePurple
+field NpcShopManMagicCommon 9E6 LiverKind mSoldKind
+field NpcShopManMagicCommon 9E7 u8 mSoldNumBlue
+field NpcShopManMagicCommon 9E8 u8 mSoldNumYellow
+field NpcShopManMagicCommon 9E9 u8 mSoldNumPurple
+field NpcShopManMagicCommon 9EA bool mIsSellMenuOpen
+field SellKimo 14C s16 mPriceBlue
+field SellKimo 14E s16 mPriceYellow
+field SellKimo 150 s16 mPricePurple
+field ShopTalker 2F bool mIsBuying
+field PlayerStateHookShot 70 PlayerPart* mHookShot
+field PlayerStateHookShot 74 s32 mSwitchId
+field PlayerStateHookShot 78 s32 mPullFrames
+field PlayerStateHookShot 7C bool mIsLettingGo
+field PlayerStateHookShot 7D bool mIsPullDone
+field PlayerStateHookShot 7E bool mHasHookShotEnded
+field PlayerStateHookShot 7F bool mSwitchMoves
+field PlayerStateHookShot 80 s32 mHookShotId
+field PlayerHookShot 1C s32 mHookMesh
+slot NpcShopManMagicBase B0 bool isRentalHalfPrice()
+slot C_006D20A0 5C void getPullPosition(sead::Vector3f* outPosition, s32* outAngle)
+slot C_006D20A0 60 void onPullEnd()
+slot C_006D20A0 64 bool canPull()
+func 00306CE0 MojJumpStandBase::MojJumpStandBase(ActorParam* param)
+func 00305BC8 bool MojJumpStandBase::onHit(ContactInfo* contact)
+func 00305BE4 bool MojJumpStandBase::onModelBodyHit(ContactInfo* contact)
+func 00305EC8 void MojJumpStandBase::onModelBodyTouch(s32* otherId)
+func 00189400 bool C_006CD64C::startBigJump(s32 angle)
+func 00189458 bool C_006CD64C::startJump(s32 angle)
+func 00290774 bool PlayerMgr::startBigHammerJump(s32 angle)
+func 0036166C bool PlayerMgr::startHammerJump(s32 angle)
+func 00290784 bool PlayerStateMgr::startHammerJump(u8 isBig, s32 angle)
+func 00521238 f32 Actor::getPlayerDistanceSq()
+func 003A27BC ShadowLinkFireRod::ShadowLinkFireRod(EnemyShadowLink* owner)
+func 0018C3C4 ObjFireBall::ObjFireBall(ActorParam* param)
+func 0018AFD4 void ObjFireBall::setShotByShadowLink()
+func 0018B064 void ObjFireBall::updateCollision()
+func 0018B58C void ObjFireBall::updatePosition()
+func 0018B874 static ObjFireBall* ObjFireBall::create(sead::Vector3f* position, sead::Vector3f* velocity, s32 angle, s16 isLv2, s32 ownerId)
+func 0018B9A4 bool ObjFireBall::onMoveContact(ContactInfo* contact)
+func 0018BC14 void ObjFireBall::burst()
+func 0018C220 bool ObjFireBall::onAttackContact(ContactInfo* contact)
+func 0018C300 bool ObjFireBall::onGroundContact(ContactInfo* contact)
+func 0018C364 bool ObjFireBall::onBelowContact(ContactInfo* contact)
+func 0018C388 bool ObjFireBall::onHit(ContactInfo* contact)
+func 001AFA80 bool EnemySoldier::onHit(ContactInfo* contact)
+func 001B00E4 bool EnemySoldier::filterShieldContact(ContactInfo* contact)
+func 001B025C void EnemySoldier::executeAvoidWall()
+func 001B03A4 bool EnemySoldier::onWeaponContact(ContactInfo* contact)
+func 001B0854 void EnemySoldier::onFound()
+func 001B0878 void EnemySoldier::exitAvoidWall(s32 next)
+func 001B089C void EnemySoldier::enterAvoidWall()
+func 001B09B4 bool EnemySoldier::checkShieldHit()
+func 001B0D2C void EnemySoldier::onReactionEnd()
+func 001B11F8 EnemySoldier::EnemySoldier(ActorParam* param)
+func 00192390 ObjIceFloor::ObjIceFloor(ActorParam* param)
+func 00191C90 void ObjIceFloor::updateModel()
+func 001920E4 static void ObjIceFloor::create(sead::Vector3f* position, s32 isLv2, f32 size)
+func 00191EC4 static void ObjIceFloor::meltInBox(sead::Vector3f* position, sead::Vector3f* size)
+func 002877C4 static void ObjIceFloating::create(sead::Vector3f* position, s32 isLv2)
+func 0058C364 static sead::Vector3f* MojLavaUp::getSize()
+func 0050A00C bool MojLavaUp::onHit(ContactInfo* contact)
+func 0050AC74 MojLavaUp::MojLavaUp(ActorParam* param)
+func 00511A40 void ObjIcicle::updateCollision()
+func 00511CC0 void ObjIcicle::updatePosition()
+func 00511EC0 void ObjIcicle::checkCorners(SphereSweepQuery* query, sead::Vector3f* start, sead::Vector3f* end)
+func 005120FC bool ObjIcicle::onMoveContact(ContactInfo* contact)
+func 005126B0 bool ObjIcicle::onAttackContact(ContactInfo* contact)
+func 005126B8 bool ObjIcicle::onHit(ContactInfo* contact)
+func 00512030 static s32 ObjIcicle::create(s32 ownerId, sead::Vector3f* position, s32 isLv2, f32 scaleX, f32 scaleZ, f32 scaleY)
+func 0051228C void ObjIcicle::shatter(bool hasEffect)
+func 005126F8 void ObjIcicle::drop(s32 delay)
+func 005127AC ObjIcicle::ObjIcicle(ActorParam* param)
+func 00192A48 void ObjKeySmall::setState(KeySmallState state)
+func 00192B1C void ObjKeySmall::onGet()
+func 00192B8C void ObjKeySmall::updateModel()
+func 00192BF4 bool ObjKeySmall::onHit(ContactInfo* contact)
+func 00192F70 bool ObjKeySmall::onFloorContact(ContactInfo* contact)
+func 00192FBC bool ObjKeySmall::onMoveContact(ContactInfo* contact)
+func 00193594 ObjKeySmall::ObjKeySmall(ActorParam* param)
+func 00193918 void ObjKinSta10::updateModel()
+func 00193988 static void ObjKinSta10::create(sead::Vector3f* position, s32 ownerId)
+func 00193A04 ObjKinSta10::ObjKinSta10(ActorParam* param)
+func 00192934 void ObjKeySmall::updateFloor(s32 state, s32 unused)
+func 006538F0 NpcShopManMagicBase::NpcShopManMagicBase(ActorParam* param, ShopKind shopKind)
+func 006535CC void NpcShopManMagicBase::setGoods(s32* actorId, sead::Vector3f* position, s32 item, s32 rentalPrice, u16 price)
+func 006533D8 void NpcShopManMagicBase::updateShopEvent(Event* event, s32 getItem, sead::SafeString* label, bool isRental)
+func 006534F0 void NpcShopManMagicBase::openItemTutorial(s32 item)
+func 00653554 bool NpcShopManMagicBase::updateGetDemo()
+func 00653584 bool NpcShopManMagicBase::closeItemTutorial()
+func 00653388 bool NpcShopManMagicBase::pay(bool isSale)
+func 00373BB0 bool NpcShopManMagicCommon::updateTalkAction(s32 action)
+func 00373ED4 void NpcShopManMagicCommon::init()
+func 00373EEC s32 NpcShopManMagicCommon::checkTalkBranch(s32 a1, s32 a2, s32 branch)
+func 00374084 void NpcShopManMagicCommon::findPrices()
+func 00374174 void NpcShopManMagicCommon::makeSellOffer()
+func 00374230 void NpcShopManMagicCommon::onEventCalc(Event* event)
+func 0037425C void NpcShopManMagicCommon::initStates()
+func 003745E4 void NpcShopManMagicCommon::onSpeakStart()
+func 002CBB94 NpcShopManMagic::NpcShopManMagic(ActorParam* param)
+func 0035DEFC NpcShopManMagicUra::NpcShopManMagicUra(ActorParam* param)
+func 00194650 bool ObjRentalItem::isBluePot()
+func 00194A5C bool ObjRentalItem::isPurplePot()
+func 00194A94 bool ObjRentalItem::isYellowPot()
+func 00450998 void SellKimo::setPrices(s16 blue, s16 yellow, s16 purple)
+func 0057559C bool SellKimo::getSoldNums(u8* outBlue, u8* outYellow, u8* outPurple)
+func 0051A974 void MenuMgr::setSellKimoPrices(s16 blue, s16 yellow, s16 purple)
+func 0051AE5C void MenuMgr::openSellKimo()
+func 0058D794 bool MenuMgr::getSellKimoNums(u8* outBlue, u8* outYellow, u8* outPurple)
+func 0058DCE4 bool MenuMgr::isSellKimoClosed()
+func 003782D4 PlayerStateHookShot::PlayerStateHookShot(PlayerStateArg* arg)
+func 003776F8 void PlayerStateHookShot::onHookShotEnd(sead::Vector3f* position, s32 material, s32 code)
+func 00377820 void PlayerStateHookShot::moveByHookShot(sead::Vector3f* move)
+func 00559328 bool PlayerStateHookShot::isLettingGo()
+func 005593E4 bool PlayerStateHookShot::isPullDone()
+func 0053FA18 bool PlayerMgr::isLettingGoOfHookShot()
+func 0053FA20 bool PlayerStateMgr::isLettingGoOfHookShot()
+func 00540198 bool PlayerMgr::isHookShotPullDone()
+func 005401A0 bool PlayerStateMgr::isHookShotPullDone()
+func 00341200 void PlayerMover::setVelocity(sead::Vector3f* velocity)
+func 00553058 f32 PlayerMover::getGravity()
+func 003AE580 void PlayerHookShot::showHook()
+func 003AE624 void PlayerHookShot::hideHook()
+func 0054CDD4 bool PlayerInput::isHookShotReleased()
+func 0054CE38 bool PlayerInput::isHookShotPressed()
+func 0018EDF8 static s32 ObjHookShot::create(s32 shadowLinkId, sead::Vector3f* position, s32 angle, s32 isLv2, s32 isLv0)
+func 0018EF30 static s32 ObjHookShot::createForPlayer(sead::Vector3f* position, s32 angle, s32 isLv2, s32 isLv0)
+func 0052FE18 void C_006D20A0::getMove(sead::Vector3f* out)
+func 00435714 static CollisionShape* createCollisionShape(const s32* kind)
+func 002F8DE4 s32 EnemyBase::setAnim(s32 anim, s32 frames, bool changes)
+var 00759C60 sead::Vector3f sMojLavaUpSize
+var 00759C6C sead::Vector3f sMojLavaUpHitSize
+var 00759C78 sead::Vector3f sMojLavaUpTallSize
+var 006A01C8 u8 sMagicShopItems[4]
+var 0070ECA8 sead::SafeString sPotShopLabel
+local 00305C00 newHeight=14,0.7.s0 offset=b38 center=b2c
+local 00305F0C progress=1a,1.0.s0 newHeight=23,0.4.s0 offset=b38 center=b2c
+local 00306160 request=b70
+local 0030623C request=b80 frames=32,0.11.r0
+local 003063EC request=b78
+local 00306AA0 request=b70 playerFrames=22,0.1.r2
+local 00306BBC layers=0,0.2.r3
+local 00306CE0 linkCount=89,0.1.F0 isSameRotation=1dd,1.0.r0 isSameScale=226,1.0.r1 rise=3d4,0.26.r0
+local 003A2460 oldHeap=a,0.2.r5 joint=d,0.33.r0
+local 003A2638 joint=0,0.13.r0
+local 0018B064 query=b12c start=b5c wantedPosition=b78 move=bb8 growth=0,0.68.s0 isUnchanged=6d,1.0.r0 distance=9c,0.9.s0 corrected=bf0 lineStart=b138 moveDelegate=b88 groundDelegate=b50
+local 0018B58C velocityY=1c,0.2.s0
+local 0018B718 query=b60 delegate=b28 below=b34 deltaX=3c,0.6.s0 deltaZ=3c,0.8.s1
+local 0018B874 param=b2e8 sin=b24 cos=b20 sinAngle=0,0.35.s0 cosAngle=0,0.49.s6
+local 0018B9A4 direction=b20 material=2d,0.3.r0
+local 0018BC14 param=b2d0
+local 0018BD10 cross=b38 side=b4c direction=bac up=ba0 upward=b60 cosine=7d,0.7.s1 deltaX=ee,0.6.s0 deltaZ=ee,0.8.s1 moveX=126,0.4.s0 moveZ=126,0.6.s1 stillFrames=11a,0.2.r0 verticalFrames=138,0.2.r0
+local 00192390 halfSize=a7,0.14.s0 halfExtent=b84 min=b9c max=b90 minX=a7,0.27.s16 maxX=a7,0.28.s17 maxY=a7,0.29.s21 maxZ=a7,0.31.s24 minY=a7,0.32.s22 minZ=a7,0.32.s23 lavaUp=d6,0.0.r6 lavaSize=f3,0.0.r0 lavaHalfZ=f3,0.9.s1
+local 00191EC4 halfExtent=ba4 min=b94 max=b78 minX=0,0.24.s16 minY=66,0.1.G0 minZ=0,0.27.s24 maxX=0,0.28.s17 maxY=0,0.29.s22 maxZ=0,0.29.s23 floorHalfSize=47,0.6.s0 floor=2e,0.0.r4 framesLeft=71,0.0.r0 floorMaxX=47,0.16.s0 floorMinY=47,0.17.s3 floorMinZ=47,0.19.s2 floorMaxY=47,0.21.s4 floorMaxZ=47,0.21.s5
+local 001920E4 param=b300 floor=17,0.0.r5
+local 002877C4 param=b2e0
+local 00509F30 frames=6,1.0.r1
+local 00509E6C request=b70
+local 0050A0B8 request=b70
+local 0050A16C request=b80 frame=b,0.27.s0 waitFrames=3a,0.0.r0
+local 0050A2B0 request=b70
+local 0050A344 request=b70
+local 0050A434 request=b70
+local 0050A500 request=b70 fullHeight=32,0.0.s0 newHeight=39,0.0.s2
+local 0050A750 center=b40 offset=b34 tallOffset=b28
+local 0050A95C step=0,0.9.s1 newHeight=1a,0.0.s1 newScaleY=3f,0.0.s2
+local 0050AC74 center=bdc offset=b68 tallOffset=b3c request=bc4 waitFrames=21c,0.0.r0 frame=ad,0.29.s0 angle=18f,0.130.r1
+local 00511A40 query=bc0 offset=b58 start=b4c end=b40 halfWidth=4c,0.5.s18 halfHeight=4c,0.9.s17
+local 00511CC0 velocityY=a,0.2.s0 scaleRate=31,0.0.s0 growth=49,0.3.s1 fallRate=29,0.3.s2 offset=b30
+local 00511EC0 cornerQuery=bb0 corner=b74 cornerStart=b68 cornerEnd=b5c halfWidth=0,0.29.s16 height=0,0.9.s2
+local 00512030 param=b2e8
+local 005120FC code=0,0.5.r0 material=9,0.1.r0
+local 005122E8 dropDelay=20,0.1.r0 offset=b44 below=b38 depth=97,0.26.s17
+local 00192934 query=b38 start=b50 end=b44
+local 00192A48 newState=0,0.2.r5
+local 00192E2C cameraParam=b4c target=b18
+local 00192F24 isNear=0,0.2.r5
+local 00192F70 isWater=3,1.0.r2 isAccepted=11,0.0.r0
+local 00192FC4 length=122,0.2.s1 rate=128,0.0.s0 volume=69,0.2.s0
+local 00193988 param=b2d8
+local 00373EEC blueNum=49,0.2.r5 blueAndYellowNum=49,0.5.r5
+local 00653388 cost=4,1.0.r6 hasPaid=e,0.3.r0
+local 006533D8 option=b20 hasStarted=1e,0.0.r0
+local 006534F0 tutorial=d,1.1.r1 tutorials=a,1.0.r0
+local 00653584 isClosed=f,0.0.r0
+local 006535CC rent=0,0.2.r5 isHalfPrice=0,0.8.r0
+local 006538F0 model=b28
+local 00377820 offset=b40 velocity=b28
+local 003776F8 deltaX=23,0.6.s2 deltaZ=23,0.7.s0 nextState=1c,0.0.r1
+local 003778BC hasHookShot=0,0.4.r0 isPulling=ba,0.2.r7 stickX=ba,0.16.s2 stickZ=ba,0.18.s1 isPressed=90,0.1.r0 isWaterSwitch=141,0.4.r0 nextState=22,0.0.r1
+local 0018EDF8 param=b328 direction=b2c tilt=b58 tiltOffset=b64
+local 001AFA80 param=b2e8 toHit=b24 hasHitShield=0,0.2.r0 isAccepted=d,1.0.r0
+local 001AFCB4 param=b2e0 shieldModel=0,0.4.r6
+local 001AFE14 angleToPlayer=b28 turnStep=1f,1.0.r6 sight=21,0.1.r0 slowRate=2a,0.1.s16 wallAngle=4a,0.7.r0 turn=4a,0.13.r0
+local 001B00E4 move=b20 moveAngle=40,0.10.r0
+local 001B025C toPlayer=b28 sight=26,0.2.r0 wallAngle=33,0.2.r5
+local 001B044C sound=b78
+local 001B0744 ahead=b20 turnStep=26,1.0.r5
+local 001B089C offset=b28 wallAngle=0,0.2.r0 angle=17,1.0.r5 distance=0,0.5.s16 side=17,1.1.r0 speed=24,0.16.s0
+local 001B09B4 center=b48 query=b3c hasHit=6e,1.0.r0
+local 001B0EEC center=b60 query=b54 hasGuarded=91,0.1.r6
+local 001B11F8 actorId=55,0.66.r6 kind=a0,0.7.r7 weaponName=bfc

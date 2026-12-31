@@ -1,0 +1,119 @@
+inside PrintfState void put(s32 character) { ((void (*)(s32, void*))mPut)(character, mOut); }
+inside PrintfState s32 get() { return ((s32 (*)(PrintfState*))mGet)(this); }
+func 00100ABA void __cxa_pure_virtual()
+enum Library/PrintfFlag u32 { cPrintfFlag_Left = 0x1, cPrintfFlag_Plus = 0x2, cPrintfFlag_Space = 0x4, cPrintfFlag_Alternate = 0x8, cPrintfFlag_Zero = 0x10, cPrintfFlag_Precision = 0x20, cPrintfFlag_Long = 0x40, cPrintfFlag_LongLong = 0x80, cPrintfFlag_Short = 0x100, cPrintfFlag_Char = 0x400, cPrintfFlag_UpperCase = 0x800 }
+struct PrintfState 3C
+same S_001001D8 PrintfState
+note PrintfState What printf and its relatives know while they work: where the format comes from, where the text goes, and the conversion at hand.
+field PrintfState 0 u32 mFlags
+field PrintfState 4 void* mPut
+field PrintfState 8 void* mOut
+field PrintfState C void* mGet
+field PrintfState 10 void* mFormat
+field PrintfState 14 s32 mIsWide
+field PrintfState 18 s32 mWidth
+field PrintfState 1C s32 mPrecision
+field PrintfState 20 s32 mCount
+field PrintfState 24 char mBuffer[0x18]
+func 00100186 void _printf_str(PrintfState* state, const char* text, u32 length)
+func 001001E0 s32 _printf_int_dec(PrintfState* state, s32 conversion, va_list args)
+func 00100254 s32 _printf_longlong_dec(PrintfState* state, s32 conversion, va_list args)
+func 001002CC s32 _printf_charcount(PrintfState* state, s32 conversion, va_list args)
+func 001002F4 s32 _printf_input_char(PrintfState* state)
+func 001002FE s32 _printf_char_common(const char* format, void* out, va_list args, const void* put)
+func 00100324 void _sputc(s32 character, char** out)
+func 0010032E void _snputc(s32 character, char** out)
+func 00100340 void _printf_wctomb(PrintfState* state, const char16* text, s32 length)
+func 00100404 s32 _printf_longlong_oct(PrintfState* state, u64 value)
+func 00100448 s32 _printf_int_oct(PrintfState* state, s32 conversion, va_list args)
+func 00100460 s32 _printf_ll_oct(PrintfState* state, s32 conversion, va_list args)
+func 0010047C s32 _printf_longlong_hex(PrintfState* state, s32 conversion, u64 value)
+func 001004D4 s32 _printf_int_hex(PrintfState* state, s32 conversion, va_list args)
+func 001004F0 s32 _printf_ll_hex(PrintfState* state, s32 conversion, va_list args)
+func 001004FA s32 _printf_hex_ptr(PrintfState* state, s32 conversion, va_list args)
+func 0010051C s32 _printf_cs_common(PrintfState* state, const char* text, s32 length)
+func 00100532 s32 _printf_char(PrintfState* state, s32 conversion, va_list args)
+func 00100542 s32 _printf_string(PrintfState* state, s32 conversion, va_list args)
+func 00100554 s32 _printf_lcs_common(PrintfState* state, const char16* text, s32 length)
+func 0010056A s32 _printf_wchar(PrintfState* state, s32 conversion, va_list args)
+func 0010057A s32 _printf_wstring(PrintfState* state, s32 conversion, va_list args)
+func 00100658 void _printf_fp_infnan(PrintfState* state, s32 conversion, s32 kind, s32 sign)
+func 0010097C s32 __read_errno()
+func 00100994 void _printf_mbtowc(PrintfState* state, const char* text, s32 length)
+func 00100A24 void _printf_wstr(PrintfState* state, const char16* text, u32 length)
+func 00100A7A void __rt_SIGPVFN(s32 kind)
+func 00100AB8 void __cxa_guard_release(s32* guard)
+func 00300028 void _printf_pre_padding(PrintfState* state)
+func 00300054 void _printf_post_padding(PrintfState* state)
+func 00300076 s32 _printf_truncate_signed(s32 value, PrintfState* state)
+func 0030008C u32 _printf_truncate_unsigned(u32 value, PrintfState* state)
+func 003000D0 s32 _printf_int_common(PrintfState* state, s32 count, const char* prefix, s32 prefixLength)
+func 0030036C s32 __printf(PrintfState* state, va_list args)
+func 003004F4 s32 _wcrtomb(char* to, char16 character, s32* state)
+func 00300538 s32 _is_digit(s32 character)
+func 00300E40 s32 _printf_input_wchar(PrintfState* state)
+func 00300E4A s32 _printf_wchar_common(const char16* format, void* out, va_list args, const void* put)
+func 00300E70 void _snputwc(s32 character, char16** out)
+func 00301084 s32 _mbrtowc(char16* character, u8 byte, s32* state)
+func 00100AC4 s32 _printf_percent(PrintfState* state, s32 conversion, va_list args)
+func 00112D6C s32 _printf_fp_dec(PrintfState* state, s32 conversion, va_list args)
+struct FpDigits C
+note FpDigits What _fp_digits found: the exponent of the first digit, how many there are, and whether they end where they were asked to.
+field FpDigits 0 s32 mExponent
+field FpDigits 4 s32 mCount
+field FpDigits 8 s32 mIsFixed
+field S_007A912C C s32* mNumeric
+func 003007D2 FpDigits _fp_digits(u8* digits, f64* value, s32 wanted, s32 isFixed)
+func 0030096C s32 _printf_fp_dec_real(PrintfState* state, s32 conversion, va_list args)
+func 00114600 u32 __ieee_status(u32 mask, u32 flags)
+func 0025D84C void FaderBase::attachDrawImpl()
+func 0025D850 void FaderBase::detachDrawImpl()
+func 0025D858 void FaderBase::pauseDraw(bool isPaused)
+func 0048E0AC void FaderBase::pauseCalc(bool isPaused)
+func 003AF0E0 void MosaicFader::pauseCalc(bool isPaused)
+func 00539404 bool FaderBase::isCovering()
+func 0025D854 void FaderBase::startFrame()
+func 00323A64 void CaptureFader::startFrame()
+slot FaderBase 64 bool isCovering()
+slot FaderBase 68 void startFade()
+slot FaderBase 6C void drawFade(FaderDrawInfo* info)
+slot FaderBase 70 void startFrame()
+parent C_006E8994 CapFaderUraOmote
+func 0012CE34 void FileSelectButtonBase::onHidden()
+func 004827A0 void FileSelectButtonBase::startIn()
+func 004826A0 void FileSelectButtonBase::updateWait()
+field FileSelectButtonBase 90 LayoutAnim mWaitAnim
+field FileSelectButtonBase 9C LayoutAnim mWaitInOutAnim
+field FileSelectButtonBase A8 bool mIsKeyDecided
+note FileSelectButtonBase The parent of the buttons on the lower screen of the file selection.
+slot sead::FaderTaskBase 14 void pauseDraw(bool isPaused)
+parent C_006F6E6C C_006F6F5C
+parent C_006F6E94 C_006F6F5C
+parent C_006F6EBC C_006F6F5C
+parent C_006F6EE4 C_006F6F5C
+parent C_006F6F0C C_006F6F5C
+parent C_006F6F34 C_006F6F5C
+slot sead::ResourceFactory 10 sead::Resource* tryLoad(sead::ResourceLoadArg* arg)
+slot sead::ResourceFactory 14 sead::Resource* tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+func 0049A690 sead::Resource* sead::DirectResourceFactory::tryLoadWithDecomp(sead::ResourceLoadArg* arg, sead::Decompressor* decompressor)
+func 0049A778 sead::Resource* sead::DirectResourceFactory::tryLoad(sead::ResourceLoadArg* arg)
+func 00499C60 sead::FileDevice* sead::RomFileDeviceBase::doOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag)
+func 00499DF8 bool sead::RomFileDeviceBase::doClose(sead::FileHandle* handle)
+slot sead::CalculateTask 58 void calc()
+slot TaskMainGame 6C void prepareGame()
+slot sead::AudioArchive 10 bool open(const char* path)
+slot sead::AudioArchive 14 nw::snd::SoundArchive* getSoundArchive()
+func 0015287C s32 CrossMgr::sendPacket(ShadowLinkPacket* packet, u8 isOutbox)
+field MiniGameRSMgr 488 s32 mCameraRequest[2]
+note MiniGameRSMgr::mCameraRequest A CameraRequest that the destructor doesn't end.
+func 0010C1B8 void nndbgPanic()
+func 0010C1C0 void nn::dbg::breakProcess(s32 reason)
+field FileSelectButtonBase A9 bool mIsDecideStart
+field FileSelectButtonBase AA bool mIsDecideEnd
+slot nw::snd::internal::driver::SequenceSoundPlayer 20 void channelCallback(nw::snd::internal::driver::Channel* channel)
+inside GiriGiriTalker GiriGiriTalker(Actor* actor) : ActorTalker(actor) {}
+inside KinStaShopTalker KinStaShopTalker(Actor* actor) : ActorTalker(actor) {}
+inside NpcGameTreasureEmptyEvent NpcGameTreasureEmptyEvent(sead::SafeString* name, s8 priority, bool endsOnClear) : Event(name, priority, endsOnClear) {}
+inside HangonGaugeEvent HangonGaugeEvent(sead::SafeString* name, s8 priority, bool endsOnClear) : Event(name, priority, endsOnClear) {}
+func 00601AA0 s32 sqrtBits(s32 value)
+slot EnemyBase 58 F3 getKnockBackDirection(EnemyReactionKind reaction, EnemyDamage* damage)

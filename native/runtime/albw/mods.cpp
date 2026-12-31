@@ -3,6 +3,7 @@
 #include "mods.h"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cstdint>
 #include <cstdio>
@@ -25,6 +26,8 @@ extern char** environ;
 #endif
 
 namespace fs = std::filesystem;
+
+std::string AlbwHideHome(const std::string& s);   // launcher.cpp: the home folder as ~ or %USERPROFILE% (launcher.log)
 
 namespace NativeMods {
 
@@ -93,7 +96,7 @@ void Write(const char* group, const std::vector<Item>& items) {
     AlbwIni::File file(settings);
     file.SetList(group, "order", order);
     file.SetList(group, "disabled", disabled);
-    if (!file.Save()) std::fprintf(stderr, "albw: could not write %s\n", settings.c_str());
+    if (!file.Save()) std::fprintf(stderr, "albw: could not write %s\n", AlbwHideHome(settings).c_str());
 }
 
 template <typename Item>
@@ -296,6 +299,10 @@ std::vector<GameMod> GameMods() {
 
 std::string Describe(const GameMod& mod) {
     if (mod.path.empty()) return "no mod files found: a mod has romfs, exefs or a code patch";
+    if (const std::string seed = ReadText(P(mod.path) / SeedMarker); !JsonString(seed, "archipelago").empty())   // (launcher.cpp's TakeArchipelago)
+        return (g_release == ALBW_USA ? "an Archipelago game, with its own saves: " : "an Archipelago game, for the USA game only: not played with this one: ") + JsonString(seed, "hash");
+    if (const std::string seed = ReadText(P(mod.path) / SeedMarker); !seed.empty())   // (made by the launcher's randomizer)
+        return (g_release == ALBW_USA ? "a randomizer seed, with its own saves: " : "a randomizer seed, for the USA game only: not played with this one: ") + JsonString(seed, "hash");
     const fs::path folder = P(mod.path);
     const auto has = [&](const char* file) { return Exists(folder / file) || Exists(folder / "exefs" / file); };
     std::vector<std::string> parts;
@@ -318,6 +325,45 @@ std::string Describe(const GameMod& mod) {
         return (seed.empty() ? std::string("Randovania seed") : "Randovania seed " + seed) + ", for a new file: " + joined;
     }
     return joined;
+}
+
+ArchipelagoGame ArchipelagoOf(const std::string& path) {
+    constexpr std::size_t At = 0x5FE5F8, Size = 0x50;   // "ARCH", version, seed, address, name[64], from the code's start
+    const std::string ips = ReadText(P(path) / "code.ips");
+    ArchipelagoGame game;
+    if (ips.compare(0, 5, "PATCH") != 0) return game;
+    std::array<unsigned char, Size> header{};
+    const auto byte = [&](std::size_t i) { return static_cast<std::size_t>(static_cast<unsigned char>(ips[i])); };
+    for (std::size_t p = 5; p + 5 <= ips.size() && ips.compare(p, 3, "EOF") != 0;) {
+        const std::size_t to = byte(p) << 16 | byte(p + 1) << 8 | byte(p + 2);
+        std::size_t size = byte(p + 3) << 8 | byte(p + 4);
+        p += 5;
+        const bool run = size == 0;   // one byte, repeated
+        if (run) {
+            if (p + 3 > ips.size()) return game;
+            size = byte(p) << 8 | byte(p + 1);
+            p += 2;
+        } else if (p + size > ips.size()) return game;
+        for (std::size_t i = std::max(to, At); i < std::min(to + size, At + Size); ++i)
+            header[i - At] = static_cast<unsigned char>(ips[run ? p : p + (i - to)]);
+        p += run ? 1 : size;
+    }
+    if (std::memcmp(header.data(), "ARCH", 4) != 0) return game;
+    game.found = true;
+    std::memcpy(&game.seed, header.data() + 8, 4);
+    for (std::size_t i = 0x10; i < Size && header[i]; ++i) game.player += static_cast<char>(header[i]);
+    return game;
+}
+
+std::string SeedTitle(const GameMod& mod) {
+    if (mod.path.empty()) return {};
+    const std::string seed = ReadText(P(mod.path) / SeedMarker);
+    if (!JsonString(seed, "archipelago").empty()) return "Archipelago: " + JsonString(seed, "hash") + " (" + JsonString(seed, "seed") + ")";
+    return seed.empty() ? std::string() : JsonString(seed, "seed") + ": " + JsonString(seed, "hash");
+}
+
+bool Plays(const GameMod& mod) {
+    return mod.enabled && !mod.path.empty() && (g_release == ALBW_USA || SeedTitle(mod).empty());
 }
 
 bool IsRandomizer(const GameMod& mod) {
@@ -408,7 +454,7 @@ void MovePack(const std::string& name, int direction) {
 std::string Pending() {
     std::string lines;
     for (const auto& mod : GameMods()) {
-        if (mod.enabled && !mod.path.empty()) lines += "mod:" + mod.path + "\n";
+        if (Plays(mod)) lines += "mod:" + mod.path + "\n";
     }
     for (const auto& pack : TexturePacks()) {
         if (pack.enabled) lines += pack.name + "\n";
@@ -416,8 +462,9 @@ std::string Pending() {
     return lines;
 }
 
-// A texture pack downloaded while the game had the old one open (launcher.cpp StartPackDownload): it waits in
-// user/albw/download/pending-pack (.target: its folder's name) and takes the old one's place here, before any pack is read
+// A texture pack that 0.0.6 and earlier downloaded while the game had the old one open (their Textures tab's download,
+// since removed: #23): it waits in user/albw/download/pending-pack (.target: its folder's name) and takes the old one's
+// place here, before any pack is read
 static void FinishPendingPack() {
     const fs::path dir = P(UserFolder()) / "albw" / "download", pending = dir / "pending-pack";
     std::error_code e;
@@ -444,8 +491,12 @@ void Boot(bool packs_given) {
     bool randomizer = false;
     booted_mods.clear();
     for (const auto& mod : GameMods()) {
-        if (!mod.enabled || mod.path.empty()) continue;
-        std::fprintf(stderr, "albw: game mod %s\n", mod.path.c_str());
+        if (!Plays(mod)) {
+            if (mod.enabled && !mod.path.empty())
+                std::fprintf(stderr, "albw: game mod %s left out: a randomizer seed, for the USA game only\n", AlbwHideHome(mod.path).c_str());
+            continue;
+        }
+        std::fprintf(stderr, "albw: game mod %s\n", AlbwHideHome(mod.path).c_str());
         booted_mods.push_back(mod.path);
         randomizer |= IsRandomizer(mod);
     }
@@ -471,6 +522,8 @@ void OpenFolder(const std::string& path) {
 #ifdef _WIN32
     const std::wstring wide = P(path).make_preferred().wstring();
     ShellExecuteW(nullptr, L"open", wide.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+#elif defined(__SWITCH__)
+    (void)path;   // no file manager to open on the Switch
 #else
     pid_t pid;
 #ifdef __APPLE__

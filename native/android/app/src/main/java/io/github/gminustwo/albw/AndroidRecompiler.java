@@ -1,12 +1,12 @@
 package io.github.gminustwo.albw;
 
 import android.content.Context;
+import android.content.ContentResolver;
 import android.net.Uri;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.security.DigestInputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.zip.ZipEntry;
@@ -61,15 +61,26 @@ final class AndroidRecompiler {
     // Content-addressed names also allow switching regions without overwriting an earlier dump.
     static native String validateGame(String path);
 
-    static File importGame(Context context, Uri uri, File folder) throws IOException {
+    static File importGame(ContentResolver resolver, Uri uri, File folder, long size, Imports.Progress progress) throws IOException {
         Files.createDirectories(folder.toPath());
         File tmp = File.createTempFile("import-", ".part", folder);
         try {
             MessageDigest hash = MessageDigest.getInstance("SHA-256");
-            try (InputStream src = context.getContentResolver().openInputStream(uri);
+            try (InputStream src = resolver.openInputStream(uri);
                  OutputStream out = new FileOutputStream(tmp)) {
                 if (src == null) throw new IOException("The document could not be opened");
-                copy(new DigestInputStream(src, hash), out);
+                byte[] buf = new byte[1 << 20];
+                long done = 0, told = 0;
+                for (int n; (n = src.read(buf)) != -1;) {
+                    out.write(buf, 0, n);
+                    hash.update(buf, 0, n);
+                    done += n;
+                    if (done - told >= (8L << 20)) {
+                        progress.at(done, size);
+                        told = done;
+                    }
+                }
+                progress.at(done, size);
             }
             String error = validateGame(tmp.getAbsolutePath());
             if (error == null || !error.isEmpty()) throw new IOException(error);

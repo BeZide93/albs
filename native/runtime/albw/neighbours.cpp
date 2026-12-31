@@ -17,12 +17,18 @@
 //     destructors (that heap current) and the block given back;
 //   - once a frame, at the start of the game's frame (the framework's frame function its main loop 0x49AD58 calls each frame, on the game's main thread): the areas
 //     wanted are those of the current course whose square reaches into the view around Link, nearest first, at most 8;
-//     one is loaded a frame; all go at once when the course changes or a scene change is pending, before the game takes
-//     its area down. The slots are kept in the block (so a save state brings back the slots its models are in).
+//     one is loaded a frame; all go at once when the course changes or, with a scene change pending, once the game's fade
+//     has hidden them, before it takes its area down. The slots are kept in the block (so a save state brings back the slots its models are in).
+// The forest round the Lost Woods (2026-12-19, #33): the Lost Woods' own land is bare along its south and east sides, where a
+// 3DS never sees it, lower than the areas beside it and with its paths open; and west and north of that forest the world
+// ends. There the forest goes on: more land of the same kind ("woods" below), each made from the bytes of the area with
+// the same trees, its ground made one plate and its trees the one tree out of the middle of that forest, again and again
+// on the pattern its trees stand in. Not while Link is in the Lost Woods, whose own land it covers.
 // The game's own models win where both draw (pica_vk.c: a draw whose vertices are in the block is pushed back in depth),
 // so the neighbours only fill what would be the sky.
-// PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change.
+// PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change.
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <cctype>
 #include <chrono>
@@ -48,6 +54,10 @@ uint32_t k_region_state(uint32_t addr);
 void k_add_region(uint32_t base, uint32_t size, uint32_t perm, uint32_t state);
 int k_region_list(uint32_t* base, uint32_t* size, uint32_t* state, int max);
 unsigned albw_state_loads(void);   // state.c
+void k_frame_thread_note(void);    // kernel.c
+void albw_coop_frame(CPU* c);   // coop.cpp
+float pica_fade(void);             // pica.c: how far the game has faded the top screen to black
+unsigned albw_world_camera(float out[6]);   // screen.cpp: the world camera's place and the way back from what it looks at
 }
 
 namespace P = ALBW::Presentation;
@@ -68,6 +78,9 @@ constexpr GameAddr kBchSetUp{0x0023387Cu};         // the set-up the area loader
 constexpr GameAddr kModelResource{0x00533400u};    // the model resource by name (res, SafeString*)
 constexpr GameAddr kModelCreate{0x002C2D00u};      // ModelFactory::create(arg)
 constexpr GameAddr kWorldMatrix{0x004CEAF0u};      // a model's world matrix from +0x80
+constexpr GameAddr kLightMgr{0x0070BB18u};         // *: LightMgr
+constexpr GameAddr kLandLights{0x00522DDCu};       // LightMgr::getSlot3Index(): the lights of the land where Link is
+constexpr GameAddr kSetLights{0x004CE804u};        // ActorModel::setLightSet(model, which, 0, 0); +0x15C: the ones it has
 const GameAddr kCalls[] = {kMainLoop, kExpHeapCreate, kSetCurrentHeap, kNew, kNewBchResource, kBchSetUp, kModelResource, kModelCreate, kWorldMatrix};
 enum : uint32_t {
     SmCourse = 0x18, SmScene = 0x1C, SmPending = 0x48,
@@ -85,14 +98,36 @@ struct SlotRec { int32_t area; uint32_t heap, res, model, freed_frame; };   // (
 uint32_t SlotAddr(int i) { return kBlock + 16u + static_cast<uint32_t>(i) * sizeof(SlotRec); }
 SlotRec ReadSlot(int i) { SlotRec s; std::memcpy(&s, g_mem + SlotAddr(i), sizeof s); return s; }
 void WriteSlot(int i, const SlotRec& s) { std::memcpy(g_mem + SlotAddr(i), &s, sizeof s); }
+// where each slot's trees have their points (from, to): their draws are not held back behind the game's (albw_neighbour_draw).
+// In the block too, so a save state brings them with the slots (one from before this has none: 0)
+uint32_t TreesAddr(int i) { return kBlock + 0x800u + static_cast<uint32_t>(i) * 8u; }
+void SetTrees(int i, uint32_t from, uint32_t to) { wr32(TreesAddr(i), from); wr32(TreesAddr(i) + 4, to); }
 uint32_t HeapBlock(int i) { return kHeaps + static_cast<uint32_t>(i) * kSlotSize; }
 
 // ---- the areas ----
-struct Area { int course, scene; float x, z, hx, hz; std::string model, archive; };
+struct Area { int course, scene; float x, z, hx, hz; std::string model, archive; int wood = -1; };   // (wood: kWoods' place, scene -1)
 std::mutex areas_lock;
 std::vector<Area> areas;                 // (areas_lock)
+std::set<std::pair<int, int>> on_map;    // (areas_lock) course and scene of every area in its course's layout (its SET)
 std::atomic<int> areas_state{0};         // 0 not asked, 1 being read, 2 read
 int dbg = -1;
+
+// The woods: the square the trees' middles are in; the ground's height; a tree's place (every other row, 3 further, half a
+// step on); a clearing across it (the path out of the Lost Woods' east side). The trees of the areas there stand so
+struct Wood { int course; float x0, z0, x1, z1, y, tx, tz, gap0, gap1; };
+constexpr Wood kWoods[] = {
+    {0, -128.f, -81.5f, -96.f, -62.f, 3.f, -126.46f, -63.5f, 0.f, 0.f},      // the Lost Woods' south side, north of FieldLight8
+    {0, -96.f, -81.5f, -64.f, -62.f, 3.f, -126.46f, -63.5f, 0.f, 0.f},       // ... and of FieldLight9
+    {0, -80.f, -98.f, -62.5f, -81.f, 6.f, -62.96f, -85.f, 0.f, 0.f},         // its east side, west of FieldLight6
+    {0, -80.f, -128.f, -62.5f, -98.f, 6.f, -62.96f, -122.5f, -121.5f, -116.f},   // ... and of FieldLight2
+    {0, -80.f, -146.f, -49.5f, -128.f, 6.f, -62.96f, -128.5f, 0.f, 0.f},     // past the world's edge: north of FieldLight2
+    {0, -160.f, -64.f, -126.f, -32.f, 3.f, -126.46f, -63.5f, 0.f, 0.f},     // west of FieldLight8
+    {0, -160.f, -81.5f, -126.f, -64.f, 3.f, -126.46f, -63.5f, 0.f, 0.f},    // ... and north of that
+    {1, -160.f, -64.f, -126.f, -32.f, 3.f, -126.46f, -63.5f, 0.f, 0.f},     // Lorule: west of FieldDark8, whose last ones lack their west side
+    {1, -160.f, -81.5f, -126.f, -64.f, 3.f, -126.46f, -63.5f, 0.f, 0.f},
+};
+constexpr const char* kWoodFrom[2] = {"FieldLight8", "FieldDark8"};          // the area they are made from
+constexpr float kWoodTreeX = -2.46f, kWoodTreeZ = -9.5f, kWoodGround = 3.f;  // its tree with others all round, its ground
 
 uint32_t U32(const uint8_t* p) { uint32_t v; std::memcpy(&v, p, 4); return v; }
 uint32_t BE32(const uint8_t* p) { return uint32_t(p[0]) << 24 | uint32_t(p[1]) << 16 | uint32_t(p[2]) << 8 | p[3]; }
@@ -191,6 +226,9 @@ std::vector<uint8_t> RomFile(const std::string& path) {
 // the areas of both overworlds (worker thread)
 void ReadAreas() {
     std::vector<Area> got;
+    std::set<std::pair<int, int>> layout;
+    struct Spot { int course, scene; float x, z; };
+    std::vector<Spot> spots;
     static const struct { const char* course; int number; char letter; } kCourses[] = {{"FieldLight", 0, 'o'}, {"FieldDark", 1, 'u'}};
     for (const auto& c : kCourses) {
         const std::vector<uint8_t> cb = RomFile(std::string("World/Byaml/") + c.course + "_course.byaml");
@@ -205,7 +243,10 @@ void ReadAreas() {
             const std::string name = course.Str(nt, nv);
             if (name.rfind(c.course, 0) != 0) continue;
             const int number = std::atoi(name.c_str() + std::strlen(c.course));
+            if (number >= 1) layout.insert({c.number, number - 1});
             const auto pos = course.Items(pv);
+            if (number >= 1 && pos.size() >= 3)
+                spots.push_back({c.number, number - 1, Byaml::Num(pos[0].first, pos[0].second), Byaml::Num(pos[2].first, pos[2].second)});
             if (number < 1 || pos.size() < 3) continue;
             // the area's own terrain model: a fld_<letter>_XX named in its archive, stored as World/MapActor/<name>.bch
             const std::vector<uint8_t> szs = RomFile("Archive/" + name + ".szs");
@@ -257,6 +298,15 @@ void ReadAreas() {
             got.push_back(a);
         }
     }
+    // A small area laid inside a large one's square is a field of its own (the Lost Woods' mazes, FieldLight38, inside
+    // FieldLight33): the land there is the large one's, and its cliff stood in the middle of the maze (2026-12-22, #40)
+    for (const Spot& p : spots) {
+        if (std::lround(p.x) % 32 == 0 || std::lround(p.z) % 32 == 0) continue;   // (a large one)
+        for (const Area& b : got)
+            if (b.course == p.course && b.scene != p.scene && b.hx > 16.f && b.hz > 16.f && std::fabs(p.x - b.x) < b.hx && std::fabs(p.z - b.z) < b.hz)
+                layout.erase({p.course, p.scene});
+    }
+    got.erase(std::remove_if(got.begin(), got.end(), [&](const Area& a) { return !layout.count({a.course, a.scene}); }), got.end());
     // a model two areas of a course name (an alternate version of an area) is left out
     std::vector<Area> keep;
     for (const auto& a : got) {
@@ -266,8 +316,20 @@ void ReadAreas() {
     }
     std::sort(keep.begin(), keep.end(), [](const Area& p, const Area& q) { return p.course != q.course ? p.course < q.course : p.scene < q.scene; });
     std::fprintf(stderr, "albw: neighbours: %zu overworld areas read from the game's files\n", keep.size());
+    for (int i = 0; i < static_cast<int>(std::size(kWoods)); i++) {   // (last: a state's slots know the areas by their places here)
+        const Wood& w = kWoods[i];
+        for (size_t k = 0; k < keep.size(); k++) {
+            if (keep[k].wood >= 0 || keep[k].course != w.course || keep[k].archive != kWoodFrom[w.course]) continue;
+            Area a = keep[k];
+            a.scene = -1; a.wood = i;
+            a.x = (w.x0 + w.x1) / 2; a.z = (w.z0 + w.z1) / 2; a.hx = (w.x1 - w.x0) / 2; a.hz = (w.z1 - w.z0) / 2;
+            keep.push_back(a);
+            break;
+        }
+    }
     std::lock_guard<std::mutex> g(areas_lock);
     areas = std::move(keep);
+    on_map = std::move(layout);
     areas_state = 2;
 }
 
@@ -313,7 +375,7 @@ bool Ready() {
     if (k_region_state(kBlock) == 0) k_add_region(kBlock, kBlockSize, 3, 7);   // (again after a state loaded without it)
     if (rd32(kBlock) != kMagic) {   // the block new (or not this file's): its slots free
         wr32(kBlock, kMagic);
-        for (int i = 0; i < kSlots; i++) WriteSlot(i, SlotRec{-1, 0, 0, 0, 0});
+        for (int i = 0; i < kSlots; i++) { WriteSlot(i, SlotRec{-1, 0, 0, 0, 0}); SetTrees(i, 0, 0); }
     }
     return true;
 }
@@ -343,6 +405,7 @@ void CheckAfterLoad() {
         if (!ok) {
             if (dbg > 0) std::fprintf(stderr, "albw: neighbours: slot %d forgotten after a state loaded (its model not in the scene)\n", i);
             WriteSlot(i, SlotRec{-1, 0, 0, 0, 0});
+            SetTrees(i, 0, 0);
         }
     }
 }
@@ -355,17 +418,17 @@ void SlotFree(const CPU& at, int i, const char* why) {
     if (s.model) VCall(at, s.model, 0);        // ~Model: out of the scene, the render list, the list draws
     if (s.res) VCall(at, s.res, 0x0C);         // the resource's deleting destructor
     if (s.heap) Call(at, kSetCurrentHeap, mgr, prev);
-    if (dbg > 0) {
-        std::lock_guard<std::mutex> g(areas_lock);
+    if (dbg > 0 && areas_state.load() == 2) {   // (no areas_lock: FrameHook holds it here, and the list stays as it is once read)
         std::fprintf(stderr, "albw: neighbours: %s unloaded (%s)\n", s.area < static_cast<int>(areas.size()) ? areas[s.area].archive.c_str() : "?", why);
     }
     WriteSlot(i, SlotRec{-1, 0, 0, 0, frame_no});
+    SetTrees(i, 0, 0);
 }
 
 // ---- a terrain model cut to its area's square (albw-native's clip_to_square): a model reaches a few units past its
 // square (what the game shows while it scrolls to the next area), and drawn there it showed through the game's own
 // ground where that writes no depth (the sand below Link's house tinted green by the area south of it, 2026-12-09).
-// Per connected piece of a mesh (triangles joined by shared vertices): a small one (8 units across at most: a tree, a
+// Per connected piece of a mesh (triangles joined by shared vertices, or touching): a small one (8 units across at most: a tree, a
 // rock, a fence) is kept or dropped whole by its middle, so nothing on the edge is sliced; a large one (the ground) per
 // triangle, kept when it overlaps the square, then its vertices past the square moved onto the edge. A dropped triangle
 // becomes degenerate (its three indices the first vertex). ----
@@ -396,13 +459,14 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
             const BchAttrib* pa = bch_mesh_attr(m, BCH_ATTR_POSITION);
             const uint32_t nv = m->vertex_count;
             if (!pa || !nv) continue;
-            std::vector<float> vx(nv), vz(nv), box(static_cast<size_t>(nv) * 4);
+            std::vector<float> vx(nv), vy(nv), vz(nv), box(static_cast<size_t>(nv) * 4);
             std::vector<uint32_t> par(nv);
             bool skinned = false;
             for (uint32_t i = 0; i < nv; i++) {
                 float p[4];
                 bch_vertex_attr(m, pa, i, p);
                 vx[i] = p[0] + m->position_offset[0];
+                vy[i] = p[1] + m->position_offset[1];
                 vz[i] = p[2] + m->position_offset[2];
                 par[i] = i;
             }
@@ -422,6 +486,7 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
                         bch_vertex_attr(m, pa, v, p);
                         for (int q = 0; q < 3; q++) p[q] += m->position_offset[q];
                         vx[v] = w[0] * p[0] + w[1] * p[1] + w[2] * p[2] + w[3];
+                        vy[v] = w[4] * p[0] + w[5] * p[1] + w[6] * p[2] + w[7];
                         vz[v] = w[8] * p[0] + w[9] * p[1] + w[10] * p[2] + w[11];
                     }
                 }
@@ -440,6 +505,24 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
                 float* b = &box[4 * static_cast<size_t>(UfFind(par, i))];
                 b[0] = std::min(b[0], vx[i]); b[1] = std::max(b[1], vx[i]);
                 b[2] = std::min(b[2], vz[i]); b[3] = std::max(b[3], vz[i]);
+            }
+            {   // small pieces that touch, joined: a tree's crown is in parts with the same points at their seams and no
+                // vertex shared, and each kept or dropped by its own middle, slivers of it lay over the trees at the edge (#9)
+                std::map<std::array<int32_t, 3>, uint32_t> at;
+                for (uint32_t i = 0; i < nv; i++) {
+                    uint32_t a1 = UfFind(par, i);
+                    const std::array<int32_t, 3> key{static_cast<int32_t>(std::lround(vx[i] * 64.f)), static_cast<int32_t>(std::lround(vy[i] * 64.f)),
+                                                     static_cast<int32_t>(std::lround(vz[i] * 64.f))};
+                    const auto [it, first] = at.try_emplace(key, i);
+                    if (first) continue;
+                    const uint32_t b1 = UfFind(par, it->second);
+                    if (a1 == b1) continue;
+                    float *ba = &box[4 * static_cast<size_t>(a1)], *bb = &box[4 * static_cast<size_t>(b1)];
+                    const float u[4] = {std::min(ba[0], bb[0]), std::max(ba[1], bb[1]), std::min(ba[2], bb[2]), std::max(ba[3], bb[3])};
+                    if (u[1] - u[0] > kPieceMax || u[3] - u[2] > kPieceMax) continue;   // (the ground, a row of trees: as they are)
+                    par[a1] = b1;
+                    std::copy(u, u + 4, bb);
+                }
             }
             std::vector<uint8_t> big(nv, 0);
             for (int si = 0; si < m->submesh_count; si++) {
@@ -494,9 +577,213 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
     return dropped;
 }
 
+// What the game culls a mesh by: boxes (middle, half its size: six floats) one after another, the whole mesh's, then those of
+// its halves, their halves and so on down to its parts' (2 x parts - 1 in all). Found by what the points say they are: where
+// the first is, and each part's. False when they are not there
+struct Boxes { size_t first = 0; std::vector<size_t> part; };
+bool FindBoxes(const std::vector<uint8_t>& raw, const BchFile& bf, const BchMesh* m, Boxes& out) {
+    using Box = std::array<float, 6>;
+    const BchAttrib* pa = bch_mesh_attr(m, BCH_ATTR_POSITION);
+    const size_t parts = static_cast<size_t>(m->submesh_count);
+    std::vector<Box> want(parts + 1, Box{1e30f, 1e30f, 1e30f, -1e30f, -1e30f, -1e30f});   // (least and most; the last: the whole)
+    for (size_t s = 0; s < parts; s++) {
+        const uint8_t* ix = raw.data() + (m->submeshes[s].indices - bf.data);
+        for (uint32_t e = 0; e < m->submeshes[s].index_count; e++) {
+            float p[4];
+            bch_vertex_attr(m, pa, m->submeshes[s].index_16bit ? static_cast<uint32_t>(ix[2 * e] | ix[2 * e + 1] << 8) : ix[e], p);
+            for (const size_t w : {s, parts})
+                for (int c = 0; c < 3; c++) { want[w][c] = std::min(want[w][c], p[c]); want[w][3 + c] = std::max(want[w][3 + c], p[c]); }
+        }
+    }
+    const size_t nodes = 2 * parts - 1;
+    const auto is = [&](size_t at, const Box& w) {
+        float b[6];
+        std::memcpy(b, &raw[at], 24);
+        bool ok = true;
+        for (int c = 0; c < 3; c++) ok = ok && std::fabs(b[c] - (w[c] + w[3 + c]) / 2) < .01f && std::fabs(b[3 + c] - (w[3 + c] - w[c]) / 2) < .01f;
+        return ok;
+    };
+    for (size_t at = 0; at + nodes * 24 <= raw.size(); at += 4) {
+        if (!is(at, want[parts])) continue;
+        out.first = at;
+        out.part.clear();
+        for (size_t k = 0; k < nodes && out.part.size() < parts; k++)   // (the parts' in their order)
+            if (is(at + k * 24, want[out.part.size()])) out.part.push_back(at + k * 24);
+        if (out.part.size() == parts) return true;
+    }
+    return false;
+}
+// A wood out of its area's land: the points and triangles there are written over, as many as fit, the rest shut. The land's
+// ground (grass: places, texture places, colors) becomes the square, the color as under trees but in the clearing; the trees'
+// mesh, the one with the most points, the one tree on each of its places. The trees made, or -1
+int MakeWood(std::vector<uint8_t>& raw, const Area& a) {
+    const Wood& w = kWoods[a.wood];
+    BchFile bf;
+    std::memset(&bf, 0, sizeof bf);
+    if (bch_load(&bf, raw.data(), raw.size()) != 0 || bf.model_count < 1) { bch_free(&bf); return -1; }
+    const BchModel* md = &bf.models[0];
+    const BchMesh *trees = nullptr, *grass = nullptr;
+    const auto plain = [](const BchMesh* m, uint32_t stride) {   // (places as three floats, as they are)
+        const BchAttrib* p = bch_mesh_attr(m, BCH_ATTR_POSITION);
+        bool ok = p && !p->fixed && p->type == BCH_TYPE_F32 && p->components == 3 && p->scale == 1.f && p->offset == 0 && m->stride == stride && m->vertices;
+        for (int c = 0; c < 3; c++) ok = ok && m->position_offset[c] == 0.f;
+        for (int s = 0; s < m->submesh_count; s++) ok = ok && m->submeshes[s].primitive == 0 && m->submeshes[s].skinning == 0;
+        return ok;
+    };
+    for (int k = 0; k < md->mesh_count; k++) {
+        const BchMesh* m = &md->meshes[k];
+        if (!trees || m->vertex_count > trees->vertex_count) trees = m;
+        const char* name = m->material < md->material_count ? md->materials[m->material].name : nullptr;
+        if (name && !std::strcmp(name, "m_o_grassA")) grass = m;
+    }
+    const BchAttrib* color = grass ? bch_mesh_attr(grass, BCH_ATTR_COLOR) : nullptr;
+    const BchAttrib* uv = grass ? bch_mesh_attr(grass, BCH_ATTR_TEXCOORD0) : nullptr;
+    const bool known = trees && grass && trees != grass && plain(trees, 32) && plain(grass, 28) && grass->vertex_count >= 12 && color && !color->fixed &&
+                       color->type == BCH_TYPE_U8 && uv && !uv->fixed && uv->type == BCH_TYPE_F32 && uv->scale == 1.f;
+    if (!known) { std::fprintf(stderr, "albw: neighbours: %s's land is not made as expected: no forest from it\n", a.archive.c_str()); bch_free(&bf); return -1; }
+    const auto index = [&](const BchSubMesh* sm, uint32_t e) {
+        const uint8_t* ix = raw.data() + (sm->indices - bf.data);
+        return sm->index_16bit ? static_cast<uint32_t>(ix[2 * e] | ix[2 * e + 1] << 8) : static_cast<uint32_t>(ix[e]);
+    };
+    const auto set_index = [&](const BchSubMesh* sm, uint32_t e, uint32_t v) {
+        uint8_t* ix = raw.data() + (sm->indices - bf.data);
+        if (sm->index_16bit) { ix[2 * e] = static_cast<uint8_t>(v); ix[2 * e + 1] = static_cast<uint8_t>(v >> 8); } else ix[e] = static_cast<uint8_t>(v);
+    };
+    // the one tree: the pieces (triangles with corners at the same places) about its middle
+    const uint32_t nv = trees->vertex_count, st = trees->stride;
+    uint8_t* tv = raw.data() + (trees->vertices - bf.data);
+    const auto at = [&](uint32_t v) { std::array<float, 3> p; std::memcpy(p.data(), tv + static_cast<size_t>(v) * st, 12); return p; };
+    std::vector<uint32_t> par(nv);
+    std::map<std::array<int32_t, 3>, uint32_t> places;
+    for (uint32_t i = 0; i < nv; i++) {
+        const auto p = at(i);
+        par[i] = places.try_emplace({static_cast<int32_t>(std::lround(p[0] * 64.f)), static_cast<int32_t>(std::lround(p[1] * 64.f)), static_cast<int32_t>(std::lround(p[2] * 64.f))}, i).first->second;
+    }
+    uint32_t room = 0;   // (triangles)
+    for (int s = 0; s < trees->submesh_count; s++) {
+        const BchSubMesh* sm = &trees->submeshes[s];
+        room += sm->index_count / 3;
+        for (uint32_t e = 0; e + 2 < sm->index_count; e += 3) {
+            if (index(sm, e) >= nv || index(sm, e + 1) >= nv || index(sm, e + 2) >= nv) { bch_free(&bf); return -1; }
+            const uint32_t r0 = UfFind(par, index(sm, e));
+            par[UfFind(par, index(sm, e + 1))] = r0;
+            par[UfFind(par, index(sm, e + 2))] = r0;
+        }
+    }
+    std::vector<std::array<float, 4>> box(nv, {1e30f, -1e30f, 1e30f, -1e30f});
+    for (uint32_t i = 0; i < nv; i++) {
+        const auto p = at(i);
+        auto& b = box[UfFind(par, i)];
+        b = {std::min(b[0], p[0]), std::max(b[1], p[0]), std::min(b[2], p[2]), std::max(b[3], p[2])};
+    }
+    const auto of_tree = [&](uint32_t v) {
+        const auto& b = box[UfFind(par, v)];
+        return std::hypot((b[0] + b[1]) / 2 - kWoodTreeX, (b[2] + b[3]) / 2 - kWoodTreeZ) < 1.75f && b[0] > kWoodTreeX - 2.75f && b[1] < kWoodTreeX + 2.75f &&
+               b[2] > kWoodTreeZ - 2.75f && b[3] < kWoodTreeZ + 2.75f;
+    };
+    std::vector<uint8_t> points;                  // (its points' bytes, and its triangles by them)
+    std::vector<uint32_t> tris;
+    std::map<uint32_t, uint32_t> mine;
+    for (int s = 0; s < trees->submesh_count; s++)
+        for (uint32_t e = 0; e < trees->submeshes[s].index_count / 3 * 3; e++) {
+            const uint32_t v = index(&trees->submeshes[s], e);
+            if (!of_tree(v)) continue;            // (a triangle's corners are of one piece: all three or none)
+            const auto [it, first] = mine.try_emplace(v, static_cast<uint32_t>(mine.size()));
+            if (first) points.insert(points.end(), tv + static_cast<size_t>(v) * st, tv + static_cast<size_t>(v + 1) * st);
+            tris.push_back(it->second);
+        }
+    const uint32_t np = static_cast<uint32_t>(mine.size()), nt = static_cast<uint32_t>(tris.size()) / 3;
+    if (nt < 100 || nt > 400) { std::fprintf(stderr, "albw: neighbours: %s: the tree is not where it was (%u triangles): no forest from it\n", a.archive.c_str(), nt); bch_free(&bf); return -1; }
+    // where they stand, those nearest the land Link walks first (there may be more than fit)
+    std::vector<std::array<float, 3>> stand;
+    for (int j = -60; j <= 60; j++) {
+        const float z = w.tz + 3.f * static_cast<float>(j);
+        if (z < w.z0 || z >= w.z1 || (z > w.gap0 && z < w.gap1)) continue;
+        for (int i = -60; i <= 60; i++) {
+            const float x = w.tx + 3.f * static_cast<float>(i) + (j & 1 ? 1.5f : 0.f);
+            if (x >= w.x0 && x < w.x1) stand.push_back({std::hypot(std::max(-128.f - x, 0.f), std::max(-128.f - z, 0.f)), x - a.x, z - a.z});
+        }
+    }
+    std::stable_sort(stand.begin(), stand.end(), [](const auto& p, const auto& q) { return p[0] < q[0]; });
+    const uint32_t n = std::min<uint32_t>(static_cast<uint32_t>(stand.size()), std::min(nv / np, room / nt));
+    std::sort(stand.begin(), stand.begin() + n, [](const auto& p, const auto& q) { return p[2] != q[2] ? p[2] < q[2] : p[1] < q[1]; });   // (by rows: a part's trees side by side)
+    Boxes tb, gb;
+    if (!FindBoxes(raw, bf, trees, tb) || !FindBoxes(raw, bf, grass, gb)) {
+        std::fprintf(stderr, "albw: neighbours: %s: what its land is culled by was not found: no forest from it\n", a.archive.c_str());
+        bch_free(&bf);
+        return -1;
+    }
+    const float all[6] = {0.f, kWoodGround + 2.f, 0.f, a.hx + 2.f, 2.1f, a.hz + 2.f};
+    for (size_t k = 0; k < tb.part.size() * 2 - 1; k++) std::memcpy(&raw[tb.first + k * 24], all, 24);
+    for (size_t k = 0; k < gb.part.size() * 2 - 1; k++) std::memcpy(&raw[gb.first + k * 24], all, 24);
+    for (uint32_t k = 0; k < n; k++)
+        for (uint32_t i = 0; i < np; i++) {
+            uint8_t* q = tv + static_cast<size_t>(k * np + i) * st;
+            std::memcpy(q, &points[static_cast<size_t>(i) * st], st);
+            float p[3];
+            std::memcpy(p, q, 12);
+            p[0] += stand[k][1] - kWoodTreeX; p[2] += stand[k][2] - kWoodTreeZ;
+            std::memcpy(q, p, 12);
+        }
+    uint32_t put = 0;
+    for (int s = 0; s < trees->submesh_count; s++) {
+        const uint32_t from = put / nt;
+        for (uint32_t e = 0; e + 2 < trees->submeshes[s].index_count; e += 3, put++)
+            for (uint32_t c = 0; c < 3; c++) set_index(&trees->submeshes[s], e + c, put < n * nt ? put / nt * np + tris[put % nt * 3 + c] : 0u);
+        float lo[2] = {1e30f, 1e30f}, hi[2] = {-1e30f, -1e30f};   // the part's own box: about its trees (one with none: out of every view)
+        for (uint32_t k = from; k < n && k * nt < put; k++)
+            for (int c = 0; c < 2; c++) { lo[c] = std::min(lo[c], stand[k][1 + c]); hi[c] = std::max(hi[c], stand[k][1 + c]); }
+        const bool any = lo[0] <= hi[0];
+        const float own[6] = {any ? (lo[0] + hi[0]) / 2 : 0.f, any ? kWoodGround + 2.f : -1000.f, any ? (lo[1] + hi[1]) / 2 : 0.f,
+                              any ? (hi[0] - lo[0]) / 2 + 2.f : 0.f, any ? 2.1f : 0.f, any ? (hi[1] - lo[1]) / 2 + 2.f : 0.f};
+        std::memcpy(&raw[tb.part[static_cast<size_t>(s)]], own, 24);
+    }
+    // the ground: a strip from side to side, its points by twos at these z
+    struct Edge { float z; uint8_t light; };
+    constexpr uint8_t kUnder = 102;   // (the game's own under its trees)
+    std::vector<Edge> edges{{w.z0, kUnder}, {w.z1, kUnder}};
+    if (w.gap1 != w.gap0) edges = {{w.z0, kUnder}, {w.gap0 - .5f, kUnder}, {w.gap0 + .5f, 255}, {w.gap1 + .5f, 255}, {w.gap1 + 1.5f, kUnder}, {w.z1, kUnder}};
+    uint8_t* gv = raw.data() + (grass->vertices - bf.data);
+    for (size_t i = 0; i < edges.size() * 2; i++) {
+        const float x = i & 1 ? w.x1 : w.x0, z = edges[i / 2].z;
+        const float p[3] = {x - a.x, kWoodGround, z - a.z}, q[2] = {x * .5f, z * -.5f};   // (its texture's places, as the areas have them)
+        uint8_t* v = gv + i * grass->stride;
+        std::memcpy(v, p, 12);
+        std::memcpy(v + uv->offset, q, 8);
+        std::memset(v + color->offset, edges[i / 2].light, 3);
+        v[color->offset + 3] = 255;
+    }
+    for (int k = 0; k < md->mesh_count; k++) {
+        const BchMesh* m = &md->meshes[k];
+        if (m == trees) continue;
+        uint32_t quad = 0;
+        for (int s = 0; s < m->submesh_count; s++)
+            for (uint32_t e = 0; e + 2 < m->submeshes[s].index_count; e += 3, quad++) {
+                static constexpr uint8_t kCorners[2][3] = {{0, 2, 3}, {0, 3, 1}};
+                const bool on = m == grass && quad < (edges.size() - 1) * 2;
+                for (uint32_t c = 0; c < 3; c++) set_index(&m->submeshes[s], e + c, on ? quad / 2 * 2 + kCorners[quad & 1][c] : 0u);
+            }
+    }
+    bch_free(&bf);
+    return static_cast<int>(n);
+}
+
 double Ms() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 // an area's terrain bytes, cut (a worker thread: Prepare); empty when they cannot be read
-struct Prepared { std::vector<uint8_t> bch; int dropped = 0; double ms = 0; };
+struct Prepared { std::vector<uint8_t> bch; int dropped = 0; double ms = 0; uint32_t trees = 0, trees_end = 0; };   // (trees: where their points are in it)
+void FindTrees(Prepared& p) {
+    BchFile bf;
+    std::memset(&bf, 0, sizeof bf);
+    if (bch_load(&bf, p.bch.data(), p.bch.size()) == 0 && bf.model_count > 0)
+        for (int k = 0; k < bf.models[0].mesh_count; k++) {
+            const BchMesh* m = &bf.models[0].meshes[k];
+            const char* name = m->material < bf.models[0].material_count ? bf.models[0].materials[m->material].name : nullptr;
+            if (!name || !m->vertices || (std::strcmp(name, "m_o_TreeLight") && std::strcmp(name, "m_u_TreeDark"))) continue;
+            p.trees = static_cast<uint32_t>(m->vertices - bf.data);
+            p.trees_end = p.trees + m->vertex_count * m->stride;
+        }
+    bch_free(&bf);
+}
 Prepared ReadTerrain(const Area& a) {
     Prepared r;
     const double t0 = Ms();
@@ -510,7 +797,11 @@ Prepared ReadTerrain(const Area& a) {
     if (f == files.end()) return r;
     r.bch.assign(arc.begin() + f->second.first, arc.begin() + f->second.second);
     static const bool uncut = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_CUT"); return e && *e == '0'; }();
-    r.dropped = uncut ? 0 : CutToSquare(r.bch, a);
+    if (a.wood >= 0) {
+        r.dropped = MakeWood(r.bch, a);
+        if (r.dropped < 0) r.bch.clear();
+    } else r.dropped = uncut ? 0 : CutToSquare(r.bch, a);
+    if (!r.bch.empty()) FindTrees(r);
     r.ms = Ms() - t0;
     return r;
 }
@@ -535,6 +826,7 @@ bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
     uint32_t model = 0;
     if (res) {
         std::memcpy(g_mem + data, bch.data(), n);
+        SetTrees(i, data + p.trees, data + p.trees_end);
         s.res = res;
         WriteSlot(i, s);
         wr32(res + RData, data);
@@ -563,7 +855,7 @@ bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
         s.model = model;
         WriteSlot(i, s);
         wr32(model + MFlags, rd32(model + MFlags) | MFlagMapField);
-        const float m[12] = {1, 0, 0, a.x, 0, 1, 0, 0, 0, 0, 1, a.z};
+        const float m[12] = {1, 0, 0, a.x, 0, 1, 0, a.wood >= 0 ? kWoods[a.wood].y - kWoodGround : 0.f, 0, 0, 1, a.z};
         std::memcpy(g_mem + model + MLocal, m, sizeof m);
         wr32(model + MFlags, rd32(model + MFlags) | MFlagDirty);
         Call(at, kWorldMatrix, model);
@@ -574,7 +866,8 @@ bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
         SlotFree(at, i, "failed");
         return false;
     }
-    if (dbg > 0) std::fprintf(stderr, "albw: neighbours: %s loaded (%s, %u bytes) at %.0f %.0f, %d triangles past its %.0fx%.0f square cut; %.1f ms reading and cutting (a worker), %.1f ms the game's set-up\n", a.archive.c_str(), a.model.c_str(), n, a.x, a.z,
+    if (dbg > 0 && a.wood >= 0) std::fprintf(stderr, "albw: neighbours: forest %d (%d trees) at %.0f %.0f; %.1f ms reading and making it (a worker), %.1f ms the game's set-up\n", a.wood, dropped, a.x, a.z, p.ms, Ms() - t1);
+    else if (dbg > 0) std::fprintf(stderr, "albw: neighbours: %s loaded (%s, %u bytes) at %.0f %.0f, %d triangles past its %.0fx%.0f square cut; %.1f ms reading and cutting (a worker), %.1f ms the game's set-up\n", a.archive.c_str(), a.model.c_str(), n, a.x, a.z,
                               dropped, 2 * a.hx, 2 * a.hz, p.ms, Ms() - t1);
     return true;
 }
@@ -629,46 +922,125 @@ void TrimPrepared(const std::vector<std::pair<float, int>>& wanted) {
     }
 }
 
+// Link is on Death Mountain (areas 3 and 4 of either world): its canyon, some 40 units down, goes on 17 units past the area's
+// edge, and the land beside it, at Link's height, is nearer the camera: a flat piece of it lay over the canyon and the
+// pipes across it (2026-12-22, #40). All of that land, its trees too, goes behind the canyon there (pica.c)
+std::atomic<bool> deep{false};
+
+// The land round the area in the light of the area's own land. The game gives its land a set of lights apart from the one
+// for everything else (an actor's light type 1), and these models have no actor to ask: they kept the other set, which
+// comes from another side, and lay brighter than the game's own land with a line where the two met.
+void LightAsHere(const CPU& at) {
+    static const bool can = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_LIGHT"); return !(e && *e == '0') && rt_has_code(kLandLights) && rt_has_code(kSetLights); }();
+    const uint32_t mgr = can && kLightMgr ? rd32(kLightMgr) : 0;
+    if (mgr < 0x00100000u || !k_region_state(mgr)) return;
+    const uint32_t which = Call(at, kLandLights, mgr) & 0xFFFFu;
+    for (int i = 0; i < kSlots; i++)
+        if (const SlotRec s = ReadSlot(i); s.area >= 0 && s.model && rd32(s.model + 0x15C) != which) Call(at, kSetLights, s.model, which, 0, 0);
+}
+
 void FrameHook(CPU* c) {
     frame_no++;
+    k_frame_thread_note();   // (kernel.c: the log's late frames)
+    albw_coop_frame(c);   // (coop.cpp: the other players' swords and shields go before their area does)
     static const bool off = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOURS"); return e && *e == '0'; }();
     if (dbg < 0) dbg = std::getenv("PWR_ALBW_NEIGHBOUR_LOG") != nullptr;
-    if (off || !Ready()) return;
+    if (!Ready()) return;
+    if (off) { FreeAll(*c, "off"); return; }   // (what a state still holds goes too)
     {   static unsigned loads = albw_state_loads();
         if (loads != albw_state_loads()) { loads = albw_state_loads(); CheckAfterLoad(); } }
     const CPU at = *c;
     // how far the view reaches past the 3DS's: the camera pulled back (Camera zoom below 1) and the view wider
     const float zoom = P::world_zoom.load(std::memory_order_relaxed);
     const float out = zoom > .05f && zoom < 1.f ? 1.f / zoom : 1.f;
-    const float wide = std::max(1.f, P::view_aspect.load(std::memory_order_relaxed) / (400.f / 240.f));
+    // ...and taller: a view narrower than its floor (16:10 with widescreen, 4:3 mode) keeps that width and shows more
+    // above and below. Counted by its own aspect alone, a 16:10 view at zoom 1 (narrower than the 3DS's 5:3) took the land
+    // away: the sky's blue along the view's top (#9, 2026-12-14, 1920x1200 an eye)
+    const float aspect = P::view_aspect.load(std::memory_order_relaxed), floor_aspect = P::ViewFloor();
+    const float wide = std::max(1.f, std::max(aspect, floor_aspect) / (400.f / 240.f));
+    const float tall = aspect > .1f ? std::max(1.f, floor_aspect / aspect) : 1.f;
     const uint32_t sm = rd32(kSceneMgr), pd = rd32(kPlayerData);
     const bool have = sm >= 0x00100000u && k_region_state(sm) && pd >= 0x00100000u && k_region_state(pd);
     const int course = have ? static_cast<int8_t>(g_mem[sm + SmCourse]) : -1;
     const int pending = have ? static_cast<int8_t>(g_mem[sm + SmPending]) : 0;
-    const bool on = have && (course == 0 || course == 1) && pending == -1 && (out > 1.01f || wide > 1.01f) &&
+    // Octoball Derby's batting (FieldDark38) is a field of its own, not in the world's layout, seen from behind the batter
+    // with nothing round it but trees and the sky: Lorule Castle, the area north of the place it copies, stood in the middle
+    // of it (2026-12-12, the user's zelda10.png, the 3DS's picture)
+    const bool batting = have && course == 1 && static_cast<int32_t>(rd32(sm + SmScene)) == 37;
+    const bool on = have && (course == 0 || course == 1) && pending == -1 && (out > 1.01f || wide > 1.01f || tall > 1.01f || P::seamless.load(std::memory_order_relaxed)) && !batting &&
                     !P::original.load(std::memory_order_relaxed);
     if (dbg > 0 && frame_no % 600 == 1)
-        std::fprintf(stderr, "albw: neighbours: frame %u: course %d scene %d pending %d, view %.2f x %.2f, areas %d\n", frame_no, course,
-                     have ? static_cast<int32_t>(rd32(sm + SmScene)) : -9, pending, out, wide, areas_state.load());
-    if (!on) { FreeAll(at, "off the overworld, a scene change, or the 3DS's view"); return; }
+        std::fprintf(stderr, "albw: neighbours: frame %u: course %d scene %d pending %d, view %.2f x %.2f wide x %.2f tall, areas %d\n", frame_no, course,
+                     have ? static_cast<int32_t>(rd32(sm + SmScene)) : -9, pending, out, wide, tall, areas_state.load());
+    // leaving the area (through a door, with Irene, a minigame's): the land stays till the game's fade has hidden it. The game
+    // takes the area down some 14 frames after the screen is black; taken away as soon as the change was pending, the land
+    // round the area went to the sky's blue for the whole fade, and for a door's opening before it (2026-12-12)
+    static unsigned leaving_since = 0;
+    const bool leaving = have && (course == 0 || course == 1) && pending != -1 && !batting && !P::original.load(std::memory_order_relaxed);
+    if (!leaving) leaving_since = frame_no;
+    else if (pica_fade() < .95f && frame_no - leaving_since < 120) return;
+    if (!on) { FreeAll(at, "off the overworld, a scene change, Octoball Derby, or the 3DS's view"); return; }
     if (areas_state.load() == 0 && !areas_state.exchange(1)) std::thread(ReadAreas).detach();
     if (areas_state.load() != 2) return;
     const uint32_t ppos = rd32(pd + 0x1C);
     if (ppos < 0x00100000u || !k_region_state(ppos)) return;
-    float lx, lz;
+    float lx, ly, lz;
     std::memcpy(&lx, g_mem + ppos, 4);
+    std::memcpy(&ly, g_mem + ppos + 4, 4);
     std::memcpy(&lz, g_mem + ppos + 8, 4);
     const int scene = static_cast<int32_t>(rd32(sm + SmScene));
+    deep.store(scene == 2 || scene == 3, std::memory_order_relaxed);
     std::lock_guard<std::mutex> g(areas_lock);
-    // wanted: this course's other areas whose square reaches into the view around Link, nearest first, at most kSlots
-    const float reach_x = 16.f * out * wide * 1.15f, reach_z = 16.f * out * 1.25f;
+    // A field of its own, not in its course's layout (FieldLight41-45, FieldDark38 Octoball Derby's batting, FieldDark41-43):
+    // Link's place there is no place on the world map, and the land drawn round it was another part of the world's. In
+    // the ending's bridge in the sky (FieldLight43) Hyrule's land stood as white heaps over Link along the view's bottom
+    // (2026-12-16, the user's state).
+    static int off_map_told = -1;
+    if (!on_map.count({course, scene})) {
+        if (off_map_told != course * 1000 + scene) {
+            off_map_told = course * 1000 + scene;
+            std::fprintf(stderr, "albw: neighbours: %s%d is a field of its own, not on the world map: no land drawn round it\n",
+                         course ? "FieldDark" : "FieldLight", scene + 1);
+        }
+        FreeAll(at, "a field not on the world map");
+        return;
+    }
+    off_map_told = -1;
+    // the ground the camera sees: the middle of its view at Link's height, and half the view's size there (the game's
+    // camera: 20 degrees up, 5:3). Not always about Link: the game holds it at the area's edges, and takes it elsewhere
+    // in its scenes (Gulley calling Link back to the house, with the sky's blue at the view's left: #9)
+    float cam[6], vx = lx, vz = lz, half_x = 0.f, half_z = 0.f;
+    static unsigned cam_seen, cam_frame;
+    if (const unsigned seen = albw_world_camera(cam); seen != cam_seen) { cam_seen = seen; cam_frame = frame_no; }
+    if (cam_seen && frame_no - cam_frame < 10 && cam[4] > .5f && cam[1] > ly) {   // (one that looks down)
+        const float d = (cam[1] - ly) / cam[4];
+        if (d < 80.f) {
+            vx = cam[0] - cam[3] * d;
+            vz = cam[2] - cam[5] * d;
+            half_z = d * .17633f * out * tall;             // (tan 10 degrees)
+            half_x = half_z * (400.f / 240.f) * wide;
+        }
+    }
+    if (dbg > 0 && frame_no % 60 == 1) {
+        std::fprintf(stderr, "albw: neighbours: Link %.1f %.1f %.1f, the view's middle %.1f %.1f, half %.1f x %.1f, scene %d; held:", lx, ly, lz, vx, vz, half_x, half_z, scene);
+        for (int i = 0; i < kSlots; i++) if (const SlotRec s = ReadSlot(i); s.area >= 0 && s.area < static_cast<int>(areas.size()))
+            std::fprintf(stderr, " %s%s(%.0f %.0f, %.0fx%.0f)", areas[s.area].archive.c_str(), areas[s.area].wood >= 0 ? " wood" : "", areas[s.area].x, areas[s.area].z, 2 * areas[s.area].hx, 2 * areas[s.area].hz);
+        std::fputc('\n', stderr);
+    }
+    // wanted: this course's other areas whose square reaches into that view or about Link, with the land a little further
+    // on (it is there before it shows), those nearest the view's middle first, at most kSlots
+    const float reach_x = 16.f * out * wide * 1.15f, reach_z = 16.f * out * tall * 1.25f;
+    constexpr float kAhead = 8.f;
+    static const bool woods = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_WOODS"); return !e || *e != '0'; }();
     std::vector<std::pair<float, int>> cand;
     for (int i = 0; i < static_cast<int>(areas.size()); i++) {
         const Area& a = areas[i];
-        if (a.course != course || a.scene == scene) continue;
+        if (a.course != course || a.scene == scene || (a.wood >= 0 && (!woods || (course == 0 && scene == 0)))) continue;   // (scene 0: the Lost Woods)
         const float dx = a.x - lx, dz = a.z - lz;
-        if (std::fabs(dx) >= reach_x + a.hx || std::fabs(dz) >= reach_z + a.hz) continue;
-        cand.push_back({dx * dx + dz * dz, i});
+        const float ox = std::max(std::fabs(a.x - vx) - a.hx, 0.f), oz = std::max(std::fabs(a.z - vz) - a.hz, 0.f);   // from the view's middle to its square
+        const bool in_view = half_x > 0.f && ox < half_x + kAhead && oz < half_z + kAhead;
+        if (!in_view && (std::fabs(dx) >= reach_x + a.hx || std::fabs(dz) >= reach_z + a.hz)) continue;
+        cand.push_back({ox * ox + oz * oz, i});
     }
     std::sort(cand.begin(), cand.end());
     if (cand.size() > kSlots) cand.resize(kSlots);
@@ -701,6 +1073,7 @@ void FrameHook(CPU* c) {
     for (const auto& w : cand) { Prepared p; bool loaded = false; for (int i = 0; i < kSlots; i++) loaded |= ReadSlot(i).area == w.second;
         if (!loaded) { std::lock_guard<std::mutex> g2(prep_lock); if (!prepared.count(w.second) && !prep_busy.count(w.second)) { prep_busy.insert(w.second); prep_queue.push_back(w.second); prep_cv.notify_one(); } } }
     TrimPrepared(cand);
+    LightAsHere(at);
 }
 
 // the main loop, entered once: its frame function (the framework's virtual +0x64) hooked
@@ -718,9 +1091,32 @@ void MainLoopHook(CPU* c) {
 
 }  // namespace
 
-// pica_vk.c: a draw whose vertices are in the block (a neighbour's terrain): drawn behind the game's own
-extern "C" int albw_neighbour_draw(uint32_t va) { return va >= kHeaps && va < kBlock + kBlockSize; }
+// pica.c: a draw whose vertices are in the block (a neighbour's terrain): drawn behind the game's own. 2: its trees, drawn
+// where they stand: one by the border leans over it, and behind the game's ground it was cut off there (#33). 3: Link on Death Mountain, far behind (deep)
+extern "C" int albw_neighbour_draw(uint32_t va) {
+    if (va < kHeaps || va >= kBlock + kBlockSize) return 0;
+    if (deep.load(std::memory_order_relaxed)) return 3;
+    const uint32_t i = (va - kHeaps) / kSlotSize;
+    return i < static_cast<uint32_t>(kSlots) && va >= rd32(TreesAddr(static_cast<int>(i))) && va < rd32(TreesAddr(static_cast<int>(i)) + 4) ? 2 : 1;
+}
 
+// seamless.cpp: an area of the map: its middle (x, z) and half its size
+bool albw_area_square(int course, int scene, float out[4]) {
+    if (areas_state.load() != 2) return false;
+    std::lock_guard<std::mutex> g(areas_lock);
+    if (!on_map.count({course, scene})) return false;
+    for (const Area& a : areas)
+        if (a.wood < 0 && a.course == course && a.scene == scene) { out[0] = a.x; out[1] = a.z; out[2] = a.hx; out[3] = a.hz; return true; }
+    return false;
+}
+// ... whether another area of the map is at a place
+bool albw_area_at(int course, int not_scene, float x, float z) {
+    if (areas_state.load() != 2) return false;
+    std::lock_guard<std::mutex> g(areas_lock);
+    for (const Area& a : areas)
+        if (a.wood < 0 && a.course == course && a.scene != not_scene && std::fabs(x - a.x) < a.hx && std::fabs(z - a.z) < a.hz) return true;
+    return false;
+}
 // screen.cpp (at the start): the frame hook, where the game's code is as albw-native knows it
 extern "C" void albw_neighbours_install(void) {
     for (const uint32_t pc : kCalls)

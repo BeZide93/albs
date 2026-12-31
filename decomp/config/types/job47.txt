@@ -1,0 +1,503 @@
+class C_006D2B04 EnemyGueldMan
+class C_006D2BEC EnemyHockBock
+class C_006E4F5C EnemyHockBockBullet
+class C_006D2CD4 EnemyIceHinox
+class C_006D2DBC EnemyIronBall
+class C_006D2EA4 EnemyKatabari
+class C_006D2F8C EnemyKatabiri
+class C_006D3074 EnemyKyameron
+class C_006D315C EnemyLikeLikeBase
+class C_006D3244 EnemyLikeLike
+class C_006D332C EnemyMoldworm
+class C_006D3414 EnemyNuranuru
+class C_006D34FC EnemyRopeBase
+class C_006DAFA0 EnemyBubbleRope
+class C_006EDF88 EnemyRope
+class C_006D76A4 EnemyRupeeLike
+class C_006F477C EnemyGueldManDelegate
+class C_006F4788 EnemyHockBockDelegate
+class C_006F4794 EnemyKyameronDelegate
+class C_006F47A0 EnemyNuranuruDelegate
+class C_006F4B54 EnemyHockBockBulletDelegate
+class C_006E90F4 EnemyGueldManSandDiver
+class C_006E9108 EnemyHockBockSandDiver
+class S_002164B0 EnemyHockBockBody
+class S_0021C124 EnemyMoldwormSegment
+class S_0021A2DC EnemyMoldwormTrailPoint
+same S_004FCC24 EnemyParts
+size EnemyHockBockBody 28
+size EnemyMoldwormSegment 30
+size EnemyMoldwormTrailPoint 18
+size EnemyGueldManDelegate 10
+size EnemyHockBockDelegate 10
+size EnemyKyameronDelegate 10
+size EnemyNuranuruDelegate 10
+size EnemyHockBockBulletDelegate 10
+file C_006D2B04 Actor/Enemy/EnemyGueldMan
+file F_00212B5C Actor/Enemy/EnemyGueldManStates
+file C_006D2BEC Actor/Enemy/EnemyHockBock
+file C_006D2CD4 Actor/Enemy/EnemyIceHinox
+file F_00217978 Actor/Enemy/EnemyIronBallErase
+file C_006D2DBC Actor/Enemy/EnemyIronBall
+file C_006D2EA4 Actor/Enemy/EnemyKatabari
+file C_006D2F8C Actor/Enemy/EnemyKatabiri
+file F_002186BC Actor/Enemy/EnemyKyameronAppear
+file C_006D3074 Actor/Enemy/EnemyKyameron
+file F_002188A0 Actor/Enemy/EnemyKyameronAppearStart
+file TagKyameronGenerator Actor/Enemy/TagKyameronGenerator
+file F_00218910 Actor/Enemy/TagKyameronGeneratorSpawn
+file F_00219548 Actor/Enemy/EnemyLikeLikeBaseMove
+file C_006D315C Actor/Enemy/EnemyLikeLikeBase
+file F_00219AC0 Actor/Enemy/EnemyLikeLikeStates
+file C_006D3244 Actor/Enemy/EnemyLikeLike
+file F_0021A2DC Actor/Enemy/EnemyMoldwormDamage
+file C_006D332C Actor/Enemy/EnemyMoldworm
+file F_0021CC30 Actor/Enemy/EnemyNuranuruStates
+file C_006D3414 Actor/Enemy/EnemyNuranuru
+file F_0021D8F0 Actor/Enemy/EnemyRopeBaseStates
+file C_006D34FC Actor/Enemy/EnemyRopeBase
+file F_0021ED2C Actor/Boss/EnemySandBossEntry
+note EnemyGueldMan A bandit that swims under the desert sand. A sand pillar lifts it out; then it runs away and drops a rupee for every hit, ten at most.
+note 0021319C The mesh GueldMan1 is cut off for the sand, GueldMan2 is the whole body.
+note EnemyHockBock A head on a stack of up to three bodies that hops through the desert. It can only be hurt once its bodies are knocked away; each flies off as an EnemyHockBockBullet. States: 0 Standby, 1 InGround, 2 EscapeAttack, 3 InSandPillar, 4 Separate, 5 Fall, 6 TouchDown, 7 RefrectWall, 8 Jump, 9 Fly, 10 DiveGround, 11 Reaction, 12 Die.
+note EnemyHockBock.mModelPosition Where it is drawn during a hop; mPosition stays on the ground.
+note EnemyHockBock.mStaysInSand Set when it waited for a flag first, cleared when a sand pillar lifts it out. As long as it is set, a hit only makes it dive to another point of its rail.
+note 00214C68 Puts the bodies on top of each other along the tilted axis, and the head on the last one.
+note 00215F70 During the first and last frames of the jump animation it is pressed together.
+note 002166DC The hop is a parabola over the frames of the jump animation, which pauses in the middle until the ground is near.
+note EnemyLikeLikeBase Swallows the player and sucks out rupees or the shield until enough buttons are pressed. Part of EnemyLikeLike and EnemyRupeeLike.
+note EnemyLikeLikeBase.mHomeRange It only chases while the player and itself are within this distance of its start.
+note 00219738 Counts the buttons and directions pressed this frame.
+note 002196D8 Spits the player out; clearsEater also gives up the claim that only one Like Like may eat at a time.
+note EnemyLikeLike States: 0 Walk, 1 GoHome, 2 ChasePlayer, 3 AttackPlayer, 4 EatStart, 5 Eat, 6 Spit, 7 Run, 8 Reaction, 9 Die, 10 Swallow, 11 Belch.
+note EnemyMoldworm A worm of a head and four segments that jumps out of a whirlpool in the sand, flies in an arc and dives in again. Also the actor EnemyFireMoldworm. States: 0 Wait, 1 NormalMove, 2 AttackMove, 3 Reaction, 4 Damage, 5 Die.
+note EnemyMoldworm.mSegmentInterval How many places of the trail lie between two segments.
+note EnemyMoldworm.mMovePhase 0 rising, 1 flying, 2 falling.
+note EnemyMoldworm.mDamagePhase 1 the segments are pulled together, 2 they are gathered in the head.
+note EnemyMoldwormTrailPoint A place the head has been at; the segments follow along these.
+note EnemyRopeBase A snake that walks in the four directions and runs at the player in a straight line. Base of EnemyRope and EnemyBubbleRope. States: 0 Fall, 1 FallAnimWait, 2 Walk, 3 Wait, 4 SwitchWait, 5 RotateWait, 6 Reaction, 7 Die.
+note 0051CE74 The one of the four directions the vector points to most.
+note EnemyIronBall Rolls along a rail until its flag is set, then shrinks away; mArgs[1] doubles its attack.
+note EnemyKyameron Flies diagonally, bounces off walls and breaks when it hits something or after three seconds.
+note TagKyameronGenerator Makes an EnemyKyameron every three seconds.
+note EnemyNuranuru Creeps about in the four directions, turns at walls, and now and then lays a growing bomb behind itself.
+note EnemyHockBockBullet A body knocked out of an EnemyHockBock; it flies off and bounces off walls. With mArgs[1] set it is gone after four seconds.
+note 00218910 The first one is made at once and starts without the appear animation.
+note EnemyGueldMan.mBlockedTimer Runs while something holds it up in the sand; when it is over, it goes back to mLastPosition.
+note EnemyGueldMan.mRupeeNum How many rupees can still be knocked out of it while it runs away.
+note EnemyHockBock.mBulletNum The knocked out bodies that still exist; it only disappears once they are gone.
+field EnemyGueldManDelegate 4 EnemyGueldMan* mOwner
+field EnemyGueldManDelegate 8 s32 mFunction[2]
+field EnemyHockBockDelegate 4 EnemyHockBock* mOwner
+field EnemyHockBockDelegate 8 s32 mFunction[2]
+field EnemyKyameronDelegate 4 EnemyKyameron* mOwner
+field EnemyKyameronDelegate 8 s32 mFunction[2]
+field EnemyNuranuruDelegate 4 EnemyNuranuru* mOwner
+field EnemyNuranuruDelegate 8 s32 mFunction[2]
+field EnemyHockBockBulletDelegate 4 EnemyHockBockBullet* mOwner
+field EnemyHockBockBulletDelegate 8 s32 mFunction[2]
+field EnemyGueldMan 95C Timer mTimer
+field EnemyGueldMan 968 Timer mBlockedTimer
+field EnemyGueldMan 974 f32 mSpeed
+field EnemyGueldMan 978 s32 mMoveAngle
+field EnemyGueldMan 97C sead::Vector3f unk97C
+field EnemyGueldMan 988 sead::Vector3f mLastPosition
+field EnemyGueldMan 994 sead::Vector3f mNormalBodyOffset
+field EnemyGueldMan 9A0 xlink::HandleELink mAppearEffect
+field EnemyGueldMan 9AC EnemyGueldManDelegate mCollideDelegate
+field EnemyGueldMan 9BC s32 mRupeeNum
+field EnemyGueldMan 9C0 bool mHasTouchedWall
+field EnemyGueldMan 9C1 bool mReturnsToLastPosition
+field EnemyHockBockBody 0 sead::Vector3f mPosition
+field EnemyHockBockBody C sead::Vector3f mOffset
+field EnemyHockBockBody 18 ActorModel* mModel
+field EnemyHockBockBody 1C Animator* mAnim
+field EnemyHockBockBody 20 Shadow* mShadow
+field EnemyHockBockBody 24 s32 mAngle
+field EnemyHockBock 95C EnemyHockBockBody* mBodies
+field EnemyHockBock 960 s32 mBodyNumMax
+field EnemyHockBock 964 s32 mFirstBody
+field EnemyHockBock 968 s32 mBodyNum
+field EnemyHockBock 96C EnemyHockBockBody mBodyBuffer[3]
+field EnemyHockBock 9E4 sead::Vector3f mHeadOffset
+field EnemyHockBock 9F0 sead::Vector3f unk9F0
+field EnemyHockBock 9FC sead::Vector3f mMoveDirection
+field EnemyHockBock A08 sead::Vector3f mHitDirection
+field EnemyHockBock A14 sead::Vector3f mStackDirection
+field EnemyHockBock A20 sead::Vector3f mGroundCheckEnd
+field EnemyHockBock A2C sead::Vector3f mGroundCheckStart
+field EnemyHockBock A38 sead::Vector3f mModelPosition
+field EnemyHockBock A44 f32 mHopAcceleration
+field EnemyHockBock A48 f32 mHopSpeed
+field EnemyHockBock A4C f32 mHopStartHeight
+field EnemyHockBock A50 Rail* mRail
+field EnemyHockBock A54 s32 mRailPointNum
+field EnemyHockBock A58 s32 mRailPoint
+field EnemyHockBock A5C s32 mNextRailPoint
+field EnemyHockBock A60 f32 unkA60
+field EnemyHockBock A64 s32 mTargetAngle
+field EnemyHockBock A68 xlink::HandleELink mLandEffect
+field EnemyHockBock A70 s32 unkA70
+field EnemyHockBock A74 sead::Vector3f mNormalBodyOffset
+field EnemyHockBock A80 sead::Vector3f mNormalBodySize
+field EnemyHockBock A8C s32 mBodiesLeft
+field EnemyHockBock A90 s32 mBulletNum
+field EnemyHockBock A94 Timer unkA94
+field EnemyHockBock AA0 Timer mBounceTimer
+field EnemyHockBock AAC Timer mStraightenTimer
+field EnemyHockBock AB8 Timer mInGroundTimer
+field EnemyHockBock AC4 Timer unkAC4
+field EnemyHockBock AD0 Timer mGroundCheckTimer
+field EnemyHockBock ADC Timer mPushWaitTimer
+field EnemyHockBock AE8 Timer mHitWaitTimer
+field EnemyHockBock AF4 s32 mHopFrame
+field EnemyHockBock AF8 EnemyHockBockDelegate mOwnHitDelegate
+field EnemyHockBock B08 EnemyHockBockDelegate mCollideDelegate
+field EnemyHockBock B18 EnemyHockBockDelegate mOwnPushFilter
+field EnemyHockBock B28 EnemyHockBockDelegate mGroundDelegate
+field EnemyHockBock B38 bool mHasBounced
+field EnemyHockBock B39 bool mHasPausedHopAnim
+field EnemyHockBock B3A bool mIsInRange
+field EnemyHockBock B3B bool mIsStraightening
+field EnemyHockBock B3C bool mIsGroundBelow
+field EnemyHockBock B3D bool mStaysInSand
+field EnemyHockBock B40 sead::Vector3f mHopTarget
+field EnemyHockBock B4C u8 mBodyAnimFlags
+field EnemyHockBockBullet 8E0 EnemyHockBock* mParent
+field EnemyHockBockBullet 8E4 EnemyHockBockBulletDelegate mCollideDelegate
+field EnemyHockBockBullet 8F4 EnemyHockBockBulletDelegate mOwnPushFilter
+field EnemyHockBockBullet 904 Timer mBounceTimer
+field EnemyHockBockBullet 910 Timer mLifeTimer
+field EnemyHockBockBullet 91C sead::Vector3f mMoveDirection
+field EnemyHockBockBullet 928 bool mHasBounced
+field EnemyIronBall 8BC RailMover* mRailMover
+field EnemyIronBall 8E4 Timer mEraseTimer
+field EnemyIronBall 8F0 f32 mNormalScale
+field EnemyIronBall 8F4 s32 mRecoilWaitFrames
+field EnemyIronBall 8F8 sead::Vector3f mLastMove
+field EnemyIronBall 904 bool mHasPlayedAppearSound
+field EnemyKyameron 8E0 EnemyKyameronDelegate mCollideDelegate
+field EnemyKyameron 8F0 s32 mMoveTime
+field EnemyKyameron 8F4 s32 mMoveAngle
+field EnemyKyameron 8F8 s32 mBounceAngle
+field EnemyKyameron 8FC bool mHasBounced
+field EnemyKyameron 8FD bool mFollowsSurface
+field TagKyameronGenerator 320 sead::Vector3f mSpawnPosition
+field TagKyameronGenerator 32C s32 mTimer
+field TagKyameronGenerator 330 bool mFollowsSurface
+field EnemyLikeLikeBase 8BC sead::Vector3f mEatStartPosition
+field EnemyLikeLikeBase 8C8 f32 mHomeRange
+field EnemyLikeLikeBase 8CC f32 mAttackSpeed
+field EnemyLikeLikeBase 8D0 s32 mCenterJoint
+field EnemyLikeLikeBase 8D8 s32 mTargetAngle
+field EnemyLikeLikeBase 8DC s32 mWalkPhase
+field EnemyLikeLikeBase 8E0 u16 mTurnTimer
+field EnemyLikeLikeBase 8E2 u16 mTimer
+field EnemyLikeLikeBase 8E4 u16 mChaseWaitTimer
+field EnemyLikeLikeBase 8E6 u16 mStruggleNum
+field EnemyLikeLikeBase 8E8 u16 mRupeeTimer
+field EnemyLikeLikeBase 8EC bool mIsStruggling
+field EnemyLikeLikeBase 8ED bool mIsRupeeLike
+field EnemyNuranuru 8E0 u8 mDirection
+field EnemyNuranuru 8E4 sead::Vector3f mDirectionVector
+field EnemyNuranuru 8F0 sead::Vector3f mStepTarget
+field EnemyNuranuru 8FC Timer mTimer
+field EnemyNuranuru 908 Timer mTurnWaitTimer
+field EnemyNuranuru 914 Timer mStepTimer
+field EnemyNuranuru 920 EnemyNuranuruDelegate mCollideDelegate
+field EnemyMoldwormTrailPoint 0 sead::Vector3f mPosition
+field EnemyMoldwormTrailPoint C s32 mAngle
+field EnemyMoldwormTrailPoint 10 s32 mRoll
+field EnemyMoldwormTrailPoint 14 f32 mAnimFrame
+field EnemyMoldwormSegment 0 sead::Vector3f mPosition
+field EnemyMoldwormSegment C ActorModel* mModel
+field EnemyMoldwormSegment 10 Animator* mAnim
+field EnemyMoldwormSegment 14 Animator* mMaterialAnim
+field EnemyMoldwormSegment 18 Shadow* mShadow
+field EnemyMoldwormSegment 1C s32 mAngle
+field EnemyMoldwormSegment 24 sead::Vector3f mScale
+field EnemyMoldworm 8E0 Shadow* mHeadShadow
+field EnemyMoldworm 8E4 EnemyMoldwormSegment mSegments[4]
+field EnemyMoldworm 9A4 EnemyMoldwormTrailPoint mTrail[100]
+field EnemyMoldworm 1304 sead::Vector3f mWhirlpoolPosition
+field EnemyMoldworm 1310 sead::Vector3f mTailPosition
+field EnemyMoldworm 131C sead::Vector3f mTargetPosition
+field EnemyMoldworm 1328 f32 mSegmentInterval
+field EnemyMoldworm 132C f32 mSpeed
+field EnemyMoldworm 1330 f32 mRange
+field EnemyMoldworm 1334 f32 mPlayerRange
+field EnemyMoldworm 1338 f32 mTailAnimFrame
+field EnemyMoldworm 133C f32 mAppearHeight
+field EnemyMoldworm 1340 s32 mRailNumber
+field EnemyMoldworm 1344 s32 mRailPointNum
+field EnemyMoldworm 1348 s32 mRailPoint
+field EnemyMoldworm 134C s32 mTrailIndex
+field EnemyMoldworm 1350 s32 mRoll
+field EnemyMoldworm 1354 Timer mWhirlpoolTimer
+field EnemyMoldworm 1360 Timer mTimer
+field EnemyMoldworm 136C s32 mWavePhase
+field EnemyMoldworm 1370 u8 mJumpKind
+field EnemyMoldworm 1371 bool mHasPlayedAppear
+field EnemyMoldworm 1372 bool mIsRailPointChosen
+field EnemyMoldworm 1373 bool mRollsBackward
+field EnemyMoldworm 1374 bool mIsWhirlpoolPlaced
+field EnemyMoldworm 1375 u8 mMovePhase
+field EnemyMoldworm 1376 u8 mDamagePhase
+field EnemyMoldworm 1378 xlink::HandleELink mWhirlpoolEffect
+field EnemyRopeBase 8E0 s8 mDirection
+field EnemyRopeBase 8E4 Timer mTimer
+field EnemyRopeBase 8F0 BlockedDirections mBlockedDirections
+field EnemyRopeBase A00 bool mHasHitActor
+field EnemyRopeBase A04 RandomSelector* mDirectionSelector
+field EnemyRopeBase A08 s32 mAirFrames
+field EnemyRopeBase A0C s32 mStartAngle
+field EnemyRopeBase A10 s32 mTargetAngle
+field EnemyRopeBase A14 EaseOutAngle* mEaseOutAngle
+field EnemyRopeBase A18 sead::Vector3f mWalkVelocity
+field EnemyRopeBase A24 s32 mWalkAnim
+field EnemyRopeBase A28 f32 mTurnSpeed
+field EnemyRopeBase A2C bool mIsRunning
+field EnemyLikeLikeBase 8EA u16 mEatDamage
+func 00213FC0 EnemyGueldMan::EnemyGueldMan(ActorParam* param)
+func 0021319C void EnemyGueldMan::setModelVisible(bool isInSand)
+func 002138A4 bool EnemyGueldMan::onCollide(ContactInfo* contact)
+func 0060487C void createEnemyGueldMan(ActorParam* param)
+func 006048A8 void createEnemyHockBock(ActorParam* param)
+func 006048D0 void createEnemyIceHinox(ActorParam* param)
+func 0060490C void createEnemyIronBall(ActorParam* param)
+func 00604938 void createEnemyKatabari(ActorParam* param)
+func 00604978 void createEnemyKatabiri(ActorParam* param)
+func 006049B8 void createEnemyKyameron(ActorParam* param)
+func 006049E0 void createEnemyLikeLike(ActorParam* param)
+func 00604A0C void createEnemyMoldworm(ActorParam* param)
+func 00604A34 void createEnemyNuranuru(ActorParam* param)
+func 00606810 void createEnemyBubbleRope(ActorParam* param)
+func 0060B0BC void createEnemyRope(ActorParam* param)
+func 006090B4 void createEnemyHockBockBullet(ActorParam* param)
+func 00609968 void createTagKyameronGenerator(ActorParam* param)
+func 00216CDC EnemyHockBock::EnemyHockBock(ActorParam* param)
+func 004FC1CC void EnemyBase::addModel(ActorModel* model, u8 flags, f32 alpha)
+func 004FCC24 bool EnemyParts::removeShadow(Shadow* shadow)
+func 004F7E20 bool EnemyHockBock::onHit(ContactInfo* contact)
+func 002169CC bool EnemyHockBock::onCollide(ContactInfo* contact)
+func 00216BB4 bool EnemyHockBock::filterPush(ContactInfo* contact)
+func 00214750 bool EnemyHockBock::onGroundContact(ContactInfo* contact)
+func 003C2698 void EnemyHockBock::enterStandby()
+func 00214964 void EnemyHockBock::executeStandby()
+func 003C2668 void EnemyHockBock::exitStandby(s32 next)
+func 00215874 void EnemyHockBock::enterInGround()
+func 002149BC void EnemyHockBock::executeInGround()
+func 00215810 void EnemyHockBock::exitInGround(s32 next)
+func 00215E7C void EnemyHockBock::enterEscapeAttack()
+func 002156B4 void EnemyHockBock::executeEscapeAttack()
+func 00215EA4 void EnemyHockBock::enterInSandPillar()
+func 0021582C void EnemyHockBock::executeInSandPillar()
+func 00215E78 void EnemyHockBock::exitInSandPillar(s32 next)
+func 002158D8 void EnemyHockBock::enterSeparate()
+func 00214C50 void EnemyHockBock::executeSeparate()
+func 00215814 void EnemyHockBock::exitSeparate(s32 next)
+func 00214A40 void EnemyHockBock::enterFall()
+func 00214990 void EnemyHockBock::exitFall(s32 next)
+func 00215254 void EnemyHockBock::executeTouchDown()
+func 00215AB8 void EnemyHockBock::exitTouchDown(s32 next)
+func 00215E60 void EnemyHockBock::enterRefrectWall()
+func 00215694 void EnemyHockBock::executeRefrectWall()
+func 00215E5C void EnemyHockBock::exitRefrectWall(s32 next)
+func 00216C60 void EnemyHockBock::executeJump()
+func 002148C8 void EnemyHockBock::enterFly()
+func 002166DC void EnemyHockBock::executeFly()
+func 00214874 void EnemyHockBock::exitFly(s32 next)
+func 00215E38 void EnemyHockBock::enterDiveGround()
+func 00215538 void EnemyHockBock::executeDiveGround()
+func 00215E24 void EnemyHockBock::exitDiveGround(s32 next)
+func 002158D4 void EnemyHockBock::enterReaction()
+func 00214B48 void EnemyHockBock::executeReaction()
+func 0021488C void EnemyHockBock::enterDie()
+func 002166C8 void EnemyHockBock::executeDie()
+func 00214C68 void EnemyHockBock::updateStack()
+func 0021529C void EnemyHockBock::createBodies()
+func 00215B90 void EnemyHockBock::playJumpAnim(f32 frame)
+func 00215CF4 void EnemyHockBock::playLiftAnim()
+func 00215EC4 void EnemyHockBock::updateBodyModels()
+func 00215F70 bool EnemyHockBock::isSquashed()
+func 00216020 void EnemyHockBock::updateBodyAnims()
+func 002164B0 EnemyHockBockBody::EnemyHockBockBody()
+func 00216BD4 void EnemyHockBock::executeFall(s32 a1, s32 a2, s32 a3)
+func 00215AC8 void EnemyHockBock::enterTouchDown(s32 a1, s32 a2, s32 a3)
+func 00214A64 void EnemyHockBock::enterJump(s32 a1, s32 a2, s32 a3)
+func 002159EC void EnemyHockBock::updateHopStartHeight(s32 a1, s32 a2, s32 a3)
+func 002160F0 bool EnemyHockBock::isNearGround(s32 a1, s32 a2, s32 a3)
+func 00370E98 EnemyHockBockBullet::EnemyHockBockBullet(ActorParam* param)
+func 00370CB8 bool EnemyHockBockBullet::onCollide(ContactInfo* contact)
+func 00370DD4 bool EnemyHockBockBullet::filterPush(ContactInfo* contact)
+func 0021807C EnemyIronBall::EnemyIronBall(ActorParam* param)
+func 00217A0C void EnemyIronBall::updateSound()
+func 00218EEC EnemyKyameron::EnemyKyameron(ActorParam* param)
+func 00218B9C bool EnemyKyameron::onCollide(ContactInfo* contact)
+func 00218910 static void TagKyameronGenerator::spawnFirstKyameron(sead::Vector3f* position, s16 direction, s32 flags)
+func 00218A04 static void TagKyameronGenerator::spawnKyameron(sead::Vector3f* position, s16 direction, s16 flags)
+func 00219968 EnemyLikeLikeBase::EnemyLikeLikeBase(ActorParam* param, bool isRupeeLike, EnemyParam* enemyParam)
+func 00219548 f32 EnemyLikeLikeBase::updateWalk(f32 speed)
+func 00219630 bool EnemyLikeLikeBase::isNearHome(sead::Vector3f* position, f32 range)
+func 00219668 void EnemyLikeLikeBase::turnHome()
+func 00219738 void EnemyLikeLikeBase::countStruggles()
+func 0021992C void EnemyLikeLikeBase::setDieAnim(s8 anim, s8 landAnim)
+func 00219C60 EnemyLikeLike::EnemyLikeLike(ActorParam* param)
+func 0021D408 EnemyNuranuru::EnemyNuranuru(ActorParam* param)
+func 0021D1A0 bool EnemyNuranuru::onCollide(ContactInfo* contact)
+func 00218798 void EnemyKyameron::updateHeight(s32 a1)
+func 0038F58C void TagKyameronGenerator::updateSpawnHeight(s32 a1)
+func 002196D8 void EnemyLikeLike::releasePlayer(bool clearsEater)
+func 00219C08 void EnemyLikeLike::enterSwallow()
+func 00219B28 void EnemyLikeLike::executeSwallow()
+func 00219BD0 void EnemyLikeLike::exitSwallow(s32 next)
+func 00219B88 void EnemyLikeLike::enterBelch()
+func 00219AC0 void EnemyLikeLike::executeBelch()
+func 0021A2DC EnemyMoldwormTrailPoint::EnemyMoldwormTrailPoint()
+func 0021C124 EnemyMoldwormSegment::EnemyMoldwormSegment()
+func 0021C400 EnemyMoldworm::EnemyMoldworm(ActorParam* param)
+func 0021ACB8 void EnemyMoldworm::enterWait()
+func 0021C358 void EnemyMoldworm::executeWait()
+func 0021BEF8 void EnemyMoldworm::enterNormalMove()
+func 0021BB4C void EnemyMoldworm::executeNormalMove()
+func 0021BDC0 void EnemyMoldworm::enterAttackMove()
+func 0021B74C void EnemyMoldworm::executeAttackMove()
+func 0021BC14 void EnemyMoldworm::enterReaction()
+func 0021AE78 void EnemyMoldworm::executeReaction()
+func 0021BA8C void EnemyMoldworm::enterDamage()
+func 0021A2EC void EnemyMoldworm::executeDamage()
+func 0021A740 void EnemyMoldworm::enterDie()
+func 0021C338 void EnemyMoldworm::executeDie()
+func 0021A4F0 void EnemyMoldworm::playAppear()
+func 0021A748 void EnemyMoldworm::createSegments()
+func 0021ABB0 void EnemyMoldworm::updateSpeed()
+func 0021AF14 void EnemyMoldworm::updateSegments()
+func 0021B518 void EnemyMoldworm::startMove()
+func 0021B638 bool EnemyMoldworm::updateWhirlpool()
+func 0021BC40 void EnemyMoldworm::checkDisappear()
+func 0021E578 EnemyRopeBase::EnemyRopeBase(ActorParam* param)
+func 0021D924 void EnemyRopeBase::enterFall()
+func 0021E0CC void EnemyRopeBase::executeFall()
+func 0021DD1C void EnemyRopeBase::enterFallAnimWait()
+func 0021DBC8 void EnemyRopeBase::executeFallAnimWait()
+func 0021DA58 void EnemyRopeBase::enterWalk()
+func 0021E344 void EnemyRopeBase::executeWalk()
+func 0021D9C8 void EnemyRopeBase::enterWait()
+func 0021E104 void EnemyRopeBase::executeWait()
+func 0021DCE4 void EnemyRopeBase::enterSwitchWait()
+func 0021DB54 void EnemyRopeBase::executeSwitchWait()
+func 0021DC08 void EnemyRopeBase::enterRotateWait()
+func 0021DAA0 void EnemyRopeBase::executeRotateWait()
+func 0021DBF0 void EnemyRopeBase::enterReaction()
+func 0021DA68 void EnemyRopeBase::executeReaction()
+func 0021D8F0 void EnemyRopeBase::enterDie()
+func 0021E0BC void EnemyRopeBase::executeDie()
+func 0051CE74 s32 getDirection(const sead::Vector3f* vector)
+var 0073CBA0 EnemyParam sEnemyGueldManParam
+var 0070A8EC s32 sEnemyGueldManAppearTurnMax
+var 0070A8F0 s32 sEnemyGueldManFallTurnMax
+var 0070A8F4 s32 sEnemyGueldManRunTurnMax
+var 0073CB94 sead::Vector3f sEnemyGueldManExtraOffset
+var 0073E70C EnemyParam sEnemyHockBockParam
+var 0073E760 EnemyParam sEnemyHockBockBulletParam
+var 0070AA74 s32 sEnemyHockBockTurnMax
+var 0073E754 sead::Vector3f sEnemyHockBockBulletOffset
+var 0073EFE0 EnemyParam sEnemyIronBallParam
+var 007414B0 EnemyParam sEnemyKyameronParam
+var 00741AA0 EnemyParam sEnemyLikeLikeParam
+var 00742D24 EnemyParam sEnemyMoldwormParam
+var 00743014 EnemyParam sEnemyNuranuruParam
+var 00745E40 EnemyParam sEnemyRopeParam
+var 0073DB8C EnemyParam sEnemyIceHinoxParam
+var 00737CB8 EnemyParam sEnemyKatabiriParam
+var 00737D00 EnemyParam sEnemyKatabariParam
+var 0070ADD0 s32 sEnemyMoldwormRollStep
+var 00698288 u8 sEnemyMoldwormSegmentModels[4]
+local 0021319C sandMesh=9,0.7.r9 faceMesh=9,0.14.r8 wholeMesh=9,0.21.r6 lastMesh=23,0.7.r2 isLastVisible=23,0.8.r1
+local 002132AC sin=b18 cos=b14 framesLeft=b,1.0.r0 blockedTime=2f,0.2.r1
+local 00213404 toPlayer=b30
+local 002137C0 result=0,0.1.r0 kind=7,0.0.r0
+local 002138A4 normal=b28 result=a,1.0.r0 isSolid=c,0.3.r6 normalY=1b,0.0.s1 approach=20,0.8.s0 velocityX=2c,0.6.s4 velocityZ=2c,0.7.s1 length=2c,0.13.s3 scale=3d,0.0.s2 angle=4f,0.1.r0
+local 00213A0C isActive=0,0.1.r0 isAboveSand=37,1.0.r0 targetOffsetZ=5a,0.4.s2 offsetZ=5a,0.5.s0 newOffsetZ=5a,0.14.s0 speedY=76,1.0.s16 minSpeedY=5a,0.25.s0 newEvent=98,0.10.r0
+local 00213CF0 toPlayer=b18 playerAngle=0,0.12.r0
+local 00213E24 sin=b18 cos=b14 framesLeft=0,0.9.r0 blockedTime=39,0.2.r2
+local 00213FC0 wallOffsetX=19f,0.28.r1 wallOffsetY=19f,0.28.r3
+local 00212B5C toPlayer=b20 sin=b14 cos=b10 framesLeft=e,0.4.r0 playerAngle=15,0.19.r0
+local 00212C80 direction=b28 offsetX=0,0.8.s0 offsetZ=0,0.10.s1 randomAngle=33,0.4.r0 newAngle=33,0.8.r0 startTime=15,0.6.r0 playerAngle=44,0.11.r0
+local 00212F68 duration=0,0.26.r0
+local 002130A0 duration=9,0.7.r0
+local 002147E0 hopOffset=b28 offset=b1c
+local 002148C8 rate=7,0.16.s0
+local 002149BC toPlayer=b18 playerAngle=0,0.8.r0
+local 00214A64 step=b24 rate=c,0.34.s0
+local 00214B48 angle=1e,0.1.r0
+local 00214C68 index=1a,0.2.r0 body=1f,0.2.r4 scale=be4 up=ba8 framesLeft=4c,0.12.r0 tiltStep=bd4 offset=bbc headOffset=b9c
+local 0021529C scale=b104 animRequest=bec modelIndex=0,0.9.k-100 shadow=33,0.0.k-264 index=7d,0.3.r0 body=83,0.2.r1
+local 00215538 toPlayer=b28 nextPoint=d,0.3.r0 point=23,1.0.r0 playerAngle=34,0.7.r0 height=25,0.3.s2
+local 002156B4 toPlayer=b28 nextPoint=d,0.3.r0 point=23,1.0.r0 playerAngle=34,0.7.r0 height=25,0.3.s2
+local 002158D8 up=b20 squashed=c,0.10.r0 position=b50 offset=b2c
+local 002159EC query=b38
+local 00215AC8 handle=b18 newEvent=21,0.0.r0
+local 00215B90 animRequest=b98 bodyNum=0,0.7.k-56 index=18,0.3.r3 bodyIndex=1e,0.24.s0 bodyFrame=1e,0.34.s0 body=1e,0.3.r7
+local 00215CF4 animRequest=b98 index=15,0.3.r3 body=1b,0.3.r6
+local 00215EC4 index=a,0.2.r0 body=f,0.2.r1
+local 00216020 index=22,0.1.r0 body=26,0.2.r4
+local 002160F0 query=b40 isNear=0,0.51.r0 height=34,0.2.s0
+local 00216218 param=b328 result=0,0.1.r0 reactionKind=17,0.0.r1 nextBody=44,0.3.r2 tiltMatrix=b64 direction=b40 offset=b34 body=26,0.2.r5
+local 002164E4 isActive=0,0.1.r0 height=47,0.3.s0 isAboveSand=59,1.0.r0 pushWaitTime=35,0.7.r0 hitWaitTime=41,0.2.r0 bounceTime=6e,0.1.r0
+local 002166DC query=bc0 progress=0,0.5.s16 step=b28 start=b44 end=b38 frame=0,0.29.s0
+local 002169CC normal=b40 reflection=b28 offsetX=19,0.43.s0 offsetZ=19,0.49.s1
+local 00216C60 frame=0,0.1.s0 height=0,0.9.s0
+local 00216CDC rail=296,1.1.r0 railNumber=287,0.1.r5 railArray=292,0.1.r0 points=29d,0.2.r2 point=2a4,1.0.r0 angle=2b3,0.8.r0
+local 00370CB8 normal=b40 reflection=b28
+local 00370DEC velocity=b18
+local 00217978 progress=a,1.0.s0 scale=10,0.5.s0
+local 00217A0C move=b38 moveX=f,0.4.s18 moveY=1a,0.5.G0 moveZ=f,0.6.s17
+local 00217CD4 move=b18 moveX=0,0.14.s0 moveY=0,0.17.s1 moveZ=0,0.17.s2
+local 00217E58 isActive=0,0.1.r0 offsetX=27,0.9.s0 offsetZ=27,0.11.s1
+local 00218798 end=b58 correction=b4c query=b40 start=b14
+local 002189B8 result=0,0.1.r0 kind=9,0.0.r1
+local 00218B9C normalAngle=12,1.0.r0 angleDiff=4f,0.2.r0
+local 00218D20 query=b50 time=0,0.4.r0 sinCosEntry=49,0.7.r1
+local 00218EEC direction=175,0.4.r0
+local 00218910 param=b2d8
+local 00218A04 param=b2d8
+local 0038F58C end=b58 correction=b4c query=b40 start=b14
+local 00219548 phase=0,0.15.r0 phaseEntry=0,0.23.r0 angleEntry=0,0.33.r1 walkSpeed=0,0.35.s0
+local 00219630 offsetX=0,0.4.s1 offsetZ=0,0.6.s2
+local 00219668 toStart=b20 startAngle=0,0.8.r5 randomAngle=0,0.14.r0
+local 00219738 buttons=0,0.3.r2 pressedNum=0,0.2.r1
+local 00219968 range=0,0.33.r0
+local 0021A2EC toTail=b30 newSpeed=0,0.14.s0 speedY=1c,0.2.s0 toTailX=4a,0.1.s0 toTailZ=4a,0.2.s1 point=56,0.3.r0
+local 0021A59C above=b30 rail=45,0.1.r0 points=49,0.0.r2 point=4f,0.0.r0
+local 0021A748 animRequest=b138 materialAnimRequest=bdc segment=31,0.4.r4 point=10b,0.3.r0 shadowScale=f,0.9.s16
+local 0021ABB0 targetSpeed=0,0.4.s1 speedY=23,0.2.s2 newSpeed=2b,0.6.s0 height=c,0.3.s0 highHeight=18,0.3.s0
+local 0021ACB8 duration=4a,0.11.r0 fireDuration=27,0.11.r0 whirlpoolRate=3b,0.2.s0
+local 0021AF14 pointIndex=0,0.16.r4 trail=0,0.22.r11 point=5d,0.4.r6 segment=5d,0.3.r5 steps=51,0.2.r1 previous=7f,0.3.r2 offset=bc0 joint=ba8 angle=a1,1.0.r0 distance=7f,0.22.s16 rotation=b5c
+local 0021B638 handle=b18 newEvent=30,0.1.r0
+local 0021B74C offset=b38 duration=23,0.11.r0 wave=52,0.3.r1 touchesWall=86,1.3.r0 touchesWall2=6f,1.3.r0 offsetX=8e,0.0.s0 offsetZ=8e,0.1.s1
+local 0021BA8C toPlayer=b20 speedY=0,0.21.s16
+local 0021BC40 handle=b20 height=1d,0.2.s0
+local 0021BDC0 toTarget=b28 newPoint=21,0.3.r0 tries=1e,1.0.r6 rail=1b,0.1.r8 points=34,0.1.r1 point=3a,0.0.r0 target=3d,0.3.r1
+local 0021BFB8 attackAngle=2d,0.1.r0
+local 0021C134 rotation=b58 rollMatrix=b48 trailIndex=0,0.3.r0
+local 0021C358 isPlayerNear=d,1.0.r6
+local 0021C400 range=a8,0.140.s0 playerRange=158,0.3.s0 jumpKind=162,0.2.s0 rail=198,0.1.r10 newPoint=19f,0.3.r0 tries=19d,0.0.r7 points=1b4,0.1.r1 point=1ba,0.0.r0 railNumber=16c,0.27.r5 railArray=193,0.1.r0
+local 0021CC38 duration=0,0.13.r0
+local 0021CCC8 duration=0,0.11.r0 direction=19,0.4.r0
+local 0021CDBC toTarget=b24 framesLeft=d,1.0.r0
+local 0021CF44 step=b1c
+local 0021D034 backward=b28 shadowOffset=b1c
+local 0021D1A0 sideAngle=1d,0.2.r7 direction=1d,0.10.r0
+local 0021D2AC nextState=f,1.0.r1
+local 0021D2F8 acceleration=b24 velocityX=0,0.30.s0 velocityZ=0,0.31.s1 speed=0,0.34.s1
+local 0021D9C8 duration=0,0.13.r0
+local 0021DAA0 angleDiff=b18
+local 0021DB54 isOn=0,0.2.r0 ground=7,0.5.s16
+local 0021DC08 velocityX=1f,0.7.s0 velocityZ=1f,0.8.s1
+local 0021DED4 rotation=b38 speedY=5a,0.6.s1
+local 0021E0CC nextState=a,1.0.r1
+local 0021E104 toPlayer=b34 anim=56,0.0.r1 offsetX=e,0.5.s1 offsetZ=e,0.7.s0 newOffsetX=36,0.19.s0 newOffsetZ=36,0.21.s1
+local 0021E344 moved=b38 blocked=0,0.11.r0 moveAngle=57,0.7.r5 newDirection=41,0.5.r0 freeDirection=19,0.4.r0 angleDiff=b2c
+local 0021E578 ground=198,0.4.s17 switchGround=185,0.4.s17 startFrame=55,0.19.r0
+local 0021ED80 framesLeft=18,0.3.r0

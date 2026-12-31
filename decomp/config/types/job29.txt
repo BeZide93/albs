@@ -1,0 +1,572 @@
+class 006C8ED4 MojTombBase
+class 006E6590 MojTombJointCallback
+class 006C8FC8 MojWindBase
+class C_006F450C MojWindDelegate
+class C_006E0BE4 PushPullActor
+class C_006E5910 PlayerStatePushPull
+class S_001788DC_ MessageInfo
+class 006DC714 GameTagProcessor
+class C_006F0A50 nw::font::TagProcessorBase
+class S_0056F3E4 nw::font::TextWriterBase
+class S_002CB1A4_ nw::font::PrintContext
+class S_002CB1A4 MessageTag
+class S_002CB4D8 nw::ut::Rect
+class 006C9080 NpcBardBase
+class C_006F4518 NpcBirdLiftDelegate
+class C_006F4E0C AreaEventTalkBranchDelegate
+class C_006F4B48 AreaEventTalkEventDelegate
+class C_006F1B5C ItemGuide
+class C_006F40D4 ItemGuideMask
+class C_006E6944 ShopTalker
+class C_006E4A50 ColorFade
+class C_006E06EC HangonGauge
+class C_006F7CBC PushPullActorTouchDelegate
+same S_001768A4 ActorParam
+same S_001779DC ActorParam
+same S_00177178 ContactInfo
+same S_00177360 ContactInfo
+same S_00325C70 PushPullActor
+same S_0052FDE8 PushPullActor
+same S_001788DC MessageWriter
+same S_00178D58 MessageWriter
+same S_00178B54 MessageText
+same S_004289CC MessageWindow
+same S_0056F43C nw::font::TextWriterBase
+same S_0012F0A0 nw::font::TextWriterBase
+same S_002CB4D8_ nw::font::PrintContext
+same S_002CB1A4__4 MessageTag
+same S_002CB4D8__4 MessageTag
+same S_0017D46C NpcBirdLift
+same S_0017B8D0 NpcBirdLift
+same S_0017BF74 NpcBirdLift
+same S_00312754 NpcBirdLift
+same S_0043FB44 MainGameScene
+same S_00440358 MainGameScene
+same S_0058D874 MenuMgr
+same S_00476BA8 ItemMenu
+same S_0047A614 ItemMenu
+same S_0047A69C ItemMenu
+same S_0047A72C ItemMenu
+same S_0047A490 ItemMenu
+same S_0047A4DC ItemMenu
+same S_0047A84C ItemMenu
+same S_00478930 ItemMenu
+same S_004789B0 ItemMenu
+same S_00579F5C ItemMenu
+same S_0043D904 MainSystemBase
+same S_00478928 MainSystemBase
+same S_004789F8 MainSystemBase
+same S_0047A724 MainSystemBase
+same S_0047A844 MainSystemBase
+same S_004789A8 MainSystemBase
+same S_0047A488 MainSystemBase
+same S_0047A4D4 MainSystemBase
+same S_005737B8 MainSystemBase
+same S_0044F498 ItemGuide
+same S_0044F498_ sead::Vector2f
+enum Actor/Npc/ShopEventState u8 { cShopEventState_None = 0, cShopEventState_Start = 1, cShopEventState_Talk = 2, cShopEventState_GetDemo = 3 }
+size ShopTalker 30
+size PushPullActorTouchDelegate 10
+file C_006C8ED4 Actor/Object/MojTombBase
+file C_006C8FC8 Actor/Object/MojWindBase
+file F_00176FB0 Actor/Object/MojWindBaseStates
+file C_006F3530 Layout/SRCRecordCompleteWindow
+file F_00178B5C Message/MessageWriterRead
+file F_00178DB0 Message/MessageWriterExpand
+file F_00179104 Message/MessageWriterInsert
+file F_0017A520 Message/MessageWriterInit
+file C_006DC714 Message/GameTagProcessor
+file C_006C9080 Actor/Npc/NpcBardBase
+file NpcBardLute Actor/Npc/NpcBardLute
+file NpcBirdLift Actor/Npc/NpcBirdLift
+file F_0017C0BC Actor/Npc/NpcBirdLiftCollect
+file F_0017CD70 Actor/Npc/NpcBirdLiftCollectStart
+file F_0017D250 Actor/Npc/NpcBirdLiftCollectSandRod
+file AreaEventTalk_ Event/AreaEventTalkScripted
+file NpcShopManRental Actor/Npc/NpcShopManRental
+file NpcCustomer Actor/Npc/NpcCustomer
+file NpcDwarfUra Actor/Npc/NpcDwarfUra
+note MojTombBase A gravestone that the player pushes away from the front; a flag remembers that it is open.
+note MojTombJointCallback Takes the place of the gravestone out of the model's joint.
+note MojWindBase A current of air that carries the player and those who follow along its length.
+note PushPullActor An object that the player takes hold of and pushes or pulls by one field at a time.
+note PushPullActor.mMoveDirection 0 toward +z, 1 +x, 2 -z, 3 -x, or -1.
+note 00325308 One field on in the direction the player faces, or the other way if the player pulls.
+note 00177178 Carries along the one who follows the player.
+note MessageInfo One text out of a message file, as the message manager hands it out.
+note MessageWriter.mShakesWindow Set by a command in the text; the window shakes when the page starts.
+note MessageWriter.mNumbers The numbers that number commands in the text put in.
+note 001787B4 Reads the next piece of the message behind the kept text, as far as the end of a line.
+note 00178AE8 Puts text in between and gives back the place behind it; the size is in bytes.
+note 00178D58 Called at each end of a line while the text is drawn; behind the last line of the page the page is done.
+note 00178DB0 Puts names and numbers in place of the commands that stand for them.
+note 00178F40 Reads the commands that concern the whole message: choices, pages that turn by themselves, shaking.
+note 00179104 Takes a command out of the text.
+note 00179190 The unit behind a number: 1 rupees, 2 seconds, 3 minutes, in singular or plural.
+note 0017988C The name of a person, a place or an item, colored if the command says so.
+note GameTagProcessor Carries out the commands in a text while it is drawn or measured: colors, sizes, pauses, places.
+note MessageTag A command in a text: the letter 0xE, group, kind, size, and what belongs to the command.
+note nw::font::PrintContext What the writer hands to its tag processor: itself, the place in the text and where the line started.
+note 002CB1A4 Group 0: 2 size, 3 color. Group 1: 8 pause, 12 and 13 color on and off, 17 moves the cursor.
+note GameTagProcessor.mSavedColor The color before the first color command, taken again when the colored part ends.
+note 00179BC4 The kinds: 0 the player's name, 1 the name on the 3DS, 2 and 3 the same of the Shadow Link's owner, 4 a string, 5 a number, 9 and 10 medals, 11 the reward of the battle.
+note NpcBardBase The two musicians in the milk bar; the one with the lute leads, and both play a song after the player has talked to them.
+note 0017A7AC The signal is the state for both musicians, or -1 for playing after the talk. Only the lute player sends it unless it is forced.
+note 00294F74 Chooses a song at random that has not been played yet; how far the story is decides which there are.
+note NpcBirdLift The white bird of the rental shop's keeper; it carries the rented items off when the player has fallen, and takes the first Sand Rod away.
+note NpcBirdLift.mItemIds The items lying on the ground that it has to pick up.
+note 0017B378 Floats toward its target, up and down in waves, and turns to the angle, or where it flies if there is none.
+note NpcBirdLift.mHasPlayerDied The player has been sent on into the end of the fall, DieRental; the bird does it once all items hang on it or time is up.
+note 0017D1A0 Makes the bird that takes the Sand Rod away, above the player.
+note 0017B7F8 Removes the bird that took the Sand Rod, together with what it carries. True once that is done.
+note ObjDropRentalItem.mCarrierId The bird, or the item before it in the chain; 0 while it lies on the ground.
+note 001DDDF0 The nearest of several places wins. Kind 1 only counts while the player stands still, kind 2 also while walking.
+note AreaEventTalkScripted The talks that begin by themselves and need events of their own: the energy gauge's tutorial, the one after the Master Sword, and the Sand Rod being taken back.
+note ItemGuide The hand that shows in the first use of the item screen what to touch or drag.
+note ItemGuideMask Darkens everything but the part of the item screen that the guide points at.
+note ItemGuide.mMode 9 hides it.
+note 004BDFFC From 0 to 1, speeding up over the first frames and slowing down over the last.
+note AreaEventTalk_ The talks that begin by themselves and need events of their own: the energy gauge's tutorial, the one after the Master Sword, and the Sand Rod being taken back.
+note ShopTalker Speaks for the goods in a shop: hands their name and price to the text.
+note 0036720C The color: 0 black, 1 white, 2 light gray.
+note C_006D968C The template that the keepers of the shops share: which goods the player looks at, what they cost, and the talk about them.
+note NpcShopManRental Ravio, who rents out and later sells the items in Link's house.
+note NpcShopManRental.mEventKind 0 the opening of the shop, 1 the first meeting, where Ravio wakes the player.
+note NpcShopManRental.mAreItemsBack The player has fallen and the bird has brought the rented items back.
+note 00312018 The events in the talks about goods: showing how an item works, taking it off the shelf, paying, handing it over.
+note 00313418 The events in the opening of the shop, which also explain the item screen step by step.
+note 00312CA0 The events of the first meeting: the player loses both items, the camera moves off, the keeper leans into the picture.
+note 003125C8 Answers the questions of the talks about goods: rented or bought already, enough rupees, which item it is.
+note MessageWriter.mIsLastPageShown The last page was shown at once and only waits for its time to run out.
+note MessageWriter.mString The text that a string command puts in.
+note HangonGauge The energy gauge that items and magic use up; the game's layouts call it the hangon gauge.
+note 004400A4 Darkens everything but the gauge and lets an arrow point at it.
+note 001766B4 The gravestone only moves away from a player who stands in front of it and faces north.
+note 00652E10 Starts the talk about the goods, and after it the scene in which the player holds up the item.
+note NpcShopManRental.mHasSoldAll Nothing is left to sell, so he sleeps.
+note NpcBardBase.mPlaysAfterTalk Set by an event of the talk: the player wants to hear a song.
+note PushPullActor.mReleasesPlayer It moves on by itself, so the player lets go of it.
+note PushPullActor.mTestsPush canMove asks for a push in the direction the player looks in.
+note PushPullActor.mTestsPull canMove asks for a pull against the direction the player looks in.
+note 003256E4 Crushes or pushes away an enemy in the way of the move, or notes that the player walks into it.
+note 0054E3D0 How long the player has to push or pull before it moves.
+note PushPullActor.mCrushHeight An enemy in the way dies where the ground beyond it is higher than this above it.
+field MojTombJointCallback 4 MojTombBase* mOwner
+field MojTombJointCallback 8 sead::Vector3f mPosition
+field MojTombJointCallback 14 s32 mJoint
+field MojTombBase 514 MojTombJointCallback mJointCallback
+field MojTombBase 52C ActorModel* mModel
+field MojTombBase 530 Animator* mAnimator
+field MojTombBase 534 sead::Vector3f mTombPosition
+field MojTombBase 540 sead::Vector3f mPrevTombPosition
+field MojTombBase 54C bool mStaysOpen
+field PushPullActor 478 sead::Vector3f mTargetPosition
+field PushPullActor 484 sead::Vector3f mPrevTargetPosition
+field PushPullActor 490 s8 mMoveDirection
+field PushPullActor 494 CollisionBody* mCollisionBody
+field PushPullActor 498 CollisionShape* mBodyShape
+field PushPullActor 4B8 s32 mWaitFrames
+field PushPullActor 4BC f32 mInteractHeight
+field PushPullActor 4C0 f32 mBodyHeight
+field PushPullActor 4E8 bool mCanPush
+field PushPullActor 4E9 bool mCanPull
+field MojWindDelegate 4 MojWindBase* mOwner
+field MojWindDelegate 8 s32 mFunction[2]
+field MojWindBase 430 ActorModel* mModel
+field MojWindBase 434 Animator* mAnimator
+field MojWindBase 438 Animator* mCurrentAnimator
+field MojWindBase 43C CollisionShape* mShape
+field MojWindBase 440 Collider mCollider
+field MojWindBase 4A4 Timer mDelayTimer
+field MojWindBase 4B0 bool mIsLarge
+field MojWindBase 4B1 bool mIsFlagInverted
+field MojWindBase 4B4 f32 mAlpha
+field MojWindBase 4B8 f32 mLength
+field MojWindBase 4BC sead::Vector3f mWindVelocity
+field MojWindBase 4C8 bool mIsPlayerInside
+field MojWindBase 4CC sead::Matrix33f mRotation
+field MojWindBase 4F0 MojWindDelegate mHitDelegate
+field MojWindBase 500 MojWindDelegate mPlayerFilter
+field SRCRecordCompleteWindow 74 LayoutAnim mLoopAnim
+field SRCRecordCompleteWindow 84 MessageText* mText
+field SRCRecordCompleteWindow 88 ArrowIcon* mArrowIcon
+field MessageInfo 0 const char16* mText
+field MessageInfo 4 MessageFile* mFile
+field MessageInfo 8 s32 mSize
+field MessageInfo C s32 mIndex
+field MessageWriter 0 GameTagProcessor* mTagProcessor
+field MessageWriter 4 u16 mBufferSize
+field MessageWriter 10 const char16* mMessage
+field MessageWriter 14 MessageFile* mMessageFile
+field MessageWriter 1C s32 mMessageIndex
+field MessageWriter 32 u16 mDrawnLineNum
+field MessageWriter 3D u8 mDrawnPauseNum
+field MessageWriter 3E bool mShakesWindow
+field MessageWriter 60 s16 mNumbers[4]
+field MessageText 8 f32 mLineSpace
+field nw::font::PrintContext 0 nw::font::TextWriterBase* mWriter
+field nw::font::PrintContext 4 char16* mText
+field nw::font::PrintContext C f32 mOriginX
+field nw::font::TextWriterBase 8 f32 mScaleX
+field nw::font::TextWriterBase C f32 mScaleY
+field nw::font::TextWriterBase 10 f32 mCursorX
+field nw::font::TextWriterBase 14 f32 mCursorY
+field nw::font::TextWriterBase 1C f32 mFixedWidth
+field nw::font::TextWriterBase 2D bool mIsWidthFixed
+field nw::font::TextWriterBase 30 f32 mWidthLimit
+field nw::font::TextWriterBase 34 f32 mCharSpace
+field nw::font::TextWriterBase 38 f32 mLineSpace
+field nw::font::TextWriterBase 3C s32 mTabWidth
+field nw::font::TextWriterBase 44 nw::font::TagProcessorBase* mTagProcessor
+field nw::ut::Rect 0 f32 mLeft
+field nw::ut::Rect 4 f32 mTop
+field nw::ut::Rect 8 f32 mRight
+field nw::ut::Rect C f32 mBottom
+field MessageTag 0 u16 mCode
+field MessageTag 2 u16 mGroup
+field MessageTag 4 u16 mKind
+field MessageTag 6 u16 mSize
+field GameTagProcessor 14 MessageWriter* mWriter
+field GameTagProcessor 18 s32 mSavedColor
+field GameTagProcessor 1C bool mIsColorSaved
+field GameTagProcessor 1D bool mIsScaleSaved
+field GameTagProcessor 1E bool mUsesColors
+field GameTagProcessor 1F bool mUsesSizes
+field GameTagProcessor 20 bool mUsesSecondColor
+field GameTagProcessor 24 f32 mSavedScaleX
+field GameTagProcessor 28 f32 mSavedScaleY
+field GameTagProcessor 2C GameTextBox* mTextBox
+field NpcBardBase 98C s32 mSetupFrames
+field NpcBardBase 990 bool mPlaysAfterTalk
+field NpcBardBase 994 s32 mGestureInterval
+field NpcBardBase 998 s32 mGestureTimer
+field NpcBardBase 9A0 bool mIsSpeaking
+field BgmMgr 18C s32 mLastBardSong
+field BgmMgr 190 s32 mBardSong
+field BgmMgr 194 s32 mBardFanfareL
+field BgmMgr 198 s32 mBardFanfareD
+field BgmMgr 19C u16 mBardSongIndex
+field BgmMgr 19E u16 mBardSongCount
+field BgmMgr 1A0 u32 mPlayedBardSongs
+field NpcBirdLiftDelegate 4 NpcBirdLift* mOwner
+field NpcBirdLiftDelegate 8 s32 mFunction[2]
+field NpcBirdLift 7AC ModelResource* mModelResource
+field NpcBirdLift 7B0 ActorModel* mModel
+field NpcBirdLift 7B4 Animator* mAnimator
+field NpcBirdLift 7B8 CollisionShape* mShape
+field NpcBirdLift 7BC Shadow* mShadow
+field NpcBirdLift 7C0 HitInfo* mHitInfo
+field NpcBirdLift 7C4 NpcBirdLiftDelegate mHitDelegate
+field NpcBirdLift 7D4 sead::PtrArrayImpl mItemIds
+field NpcBirdLift 7E0 s32* mFreeItemId
+field NpcBirdLift 7E4 s32* mItemIdWork
+field NpcBirdLift 7E8 s32 mItemIdBuffer[10]
+field NpcBirdLift 810 s32* mItemIdPtrs[10]
+field NpcBirdLift 838 sead::Vector3f mTargetPosition
+field NpcBirdLift 844 sead::Vector3f mHomePosition
+field NpcBirdLift 850 Timer mTimer
+field NpcBirdLift 85C Timer mItemTimer
+field NpcBirdLift 868 s32 mHoverAngle
+field NpcBirdLift 86C S_0013C688 mFlyAngle
+field NpcBirdLift 874 s32 mTalkAngle
+field NpcBirdLift 878 s32 mTalkAnim
+field NpcBirdLift 87C s32 mNextTalkAnim
+field NpcBirdLift 880 u8 mPhase
+field NpcBirdLift 881 bool mFacesRight
+field NpcBirdLift 882 bool mIgnoresWalls
+field NpcBirdLift 883 bool mIsFinished
+field NpcBirdLift 885 bool mHasTalkTarget
+field NpcBirdLift 888 f32 mAnimSpeed
+field NpcBirdLift 884 bool mHasPlayerDied
+field ObjDropRentalItem 40C ActorModel* mModel
+field ObjDropRentalItem 448 f32 mChainLength
+field ObjDropRentalItem 478 s32 mCarrierId
+field AreaEventTalkBranchDelegate 4 AreaEventTalk_* mOwner
+field AreaEventTalkBranchDelegate 8 s32 mFunction[2]
+field AreaEventTalkEventDelegate 4 AreaEventTalk_* mOwner
+field AreaEventTalkEventDelegate 8 s32 mFunction[2]
+field AreaEventTalk_ AF0 AreaEventTalkBranchDelegate mBranchDelegate
+field AreaEventTalk_ B00 AreaEventTalkEventDelegate mEventDelegate
+field AreaEventTalk_ B10 s32 mStep
+field AreaEventTalk_ B14 bool mHasGaugeStarted
+field AreaEventTalk_ B18 s32 mFrame
+field AreaEventTalk_ B1C s32 mFrameNum
+field ItemMenu 210 ItemGuide* mGuideX
+field ItemMenu 214 ItemGuide* mGuideY
+field ItemMenu 218 ItemGuideMask* mGuideMask
+field ItemGuide 8C sead::Vector2f mPosition
+field ItemGuide 98 u8 mMode
+field ItemGuide 99 u8 mShownMode
+field ItemGuideMask 80 s8 mMode
+field ShopTalker 28 u16 mRentalPrice
+field ShopTalker 2A u16 mPrice
+field ShopTalker 2C u8 mItem
+field ShopTalker 2D ShopKind mShopKind
+field ShopTalker 2E bool mIsSale
+field C_006D968C 98C ShopTalker mGoodsTalker
+field C_006D968C 9BC s32 mGoodsId
+field C_006D968C 9C0 sead::Vector3f mGoodsPosition
+field C_006D968C 9CC u16 mRentalPrice
+field C_006D968C 9CE u16 mPrice
+field C_006D968C 9D0 u8 mGoods
+field C_006D968C 9D1 bool mTalksAboutGoods
+field C_006D968C 9D2 ShopKind mShopKind
+field C_006D968C 9D3 ShopEventState mShopEventState
+field C_006D968C 9D4 bool mIsTutorialClosed
+field NpcShopManRental 9D8 ColorFade mFade
+field NpcShopManRental A10 s32 mBirdId
+field NpcShopManRental A14 sead::Vector3f mSurprisePosition
+field NpcShopManRental A20 sead::Vector3f mSalePosition
+field NpcShopManRental A2C f32 mAppearOffset
+field NpcShopManRental A30 u16 mStateWaitFrames
+field NpcShopManRental A32 u16 mAppearWaitFrames
+field NpcShopManRental A34 u16 mCameraWaitFrames
+field NpcShopManRental A36 u8 mEventKind
+field NpcShopManRental A37 bool mIsRentalGetDemo
+field NpcShopManRental A38 bool mHasAppeared
+field NpcShopManRental A39 bool mAreItemsBack
+field NpcShopManRental A3A bool mIsSale
+field NpcShopManRental A3B bool mHasSoldAll
+field NpcShopManRental A3C bool mIsAtSalePosition
+field NpcShopManRental A40 CameraRequest mCameraRequest
+field NpcShopManRental A48 sead::Vector3f mCameraAt
+field NpcShopManRental A54 CameraParam mCameraParam
+field NpcShopManRental A80 f32 mCameraFrame
+field NpcShopManRental A84 f32 mCameraDistance
+field MessageWriter 68 MessageInfo mString
+field MessageWriter 29 bool mIsLastPageShown
+field MessageWriter 2D bool mHasVisibleLetter
+field MessageWriter 50 MessageWriter* mChoiceBuffer[4]
+field MainGameScene 110 LayoutAnim mGaugeAnim
+field MainGameScene 128 LayoutAnim mUpDownAnim
+field MainGameScene 134 LayoutAnim mMaskAnim
+field MainGameScene 140 LayoutAnim mArrowAnim
+field MainGameScene 14C LayoutAnim mArrowLoopAnim
+field MainGameScene 16C C_006E06EC* mGauge
+field MessageTag 8 u8 mArgs[5]
+field PushPullActorTouchDelegate 4 PushPullActor* mOwner
+field PushPullActorTouchDelegate 8 s32 mFunction[2]
+field PushPullActor 4D4 PushPullActorTouchDelegate mTouchDelegate
+field PushPullActor 49C sead::Vector3f mSweepOffset
+field PushPullActor 4AC f32 mSweepRadius
+field PushPullActor 4C4 f32 mHeightTolerance
+field PushPullActor 4CC bool mReleasesPlayer
+field PushPullActor 4D0 ContactDelegate* mSweepDelegate
+field PushPullActor 4E4 s32 mGroundMask
+field PushPullActor 4EB bool mTestsPush
+field PushPullActor 4EC bool mTestsPull
+field PushPullActor 4ED bool mIsPlayerWalkingInto
+field PlayerStatePushPull 74 PushPullActor* mActor
+field PlayerStatePushPull 78 C_006D20A0* mPullSwitch
+field PlayerStatePushPull 7C s32 mPushFrames
+field PlayerStatePushPull 80 s32 mPullFrames
+field PushPullActor 4C8 f32 mCrushHeight
+slot PushPullActor 58 bool canMove(s32 direction)
+slot PushPullActor 5C bool canMoveTo(sead::Vector3f* position)
+slot PushPullActor 78 sead::Vector3f* getMovePosition()
+slot PushPullActor 7C sead::Vector3f* getPrevMovePosition()
+slot nw::font::TagProcessorBase 0C s32 process(s32 code, nw::font::PrintContext* context)
+slot nw::font::TagProcessorBase 10 s32 calcRect(nw::ut::Rect* rect, s32 code, nw::font::PrintContext* context)
+slot C_006D968C B0 bool isRentalHalfPrice()
+slot PushPullActor 54 s32 getHoldFrames()
+slot PushPullActor 60 bool isPushHeightWrong(f32 groundHeight, f32 height, f32 tolerance)
+slot PushPullActor 64 bool isPullHeightWrong(f32 groundHeight, f32 height, f32 tolerance)
+slot PushPullActor 68 bool isAtTarget()
+slot PushPullActor 6C bool releasesPlayer()
+slot PushPullActor 70 void getMoveDelta(sead::Vector3f* delta)
+slot PushPullActor 80 s32 getPushCodeMask()
+slot PushPullActor 84 s32 getPullCodeMask()
+func 00325150 void PushPullActor::updateMove()
+func 00325308 void PushPullActor::setTargetFromPlayer()
+func 0054E044 bool PushPullActor::isHeldByPlayer()
+func 0053F294 s32 PlayerMgr::getHeldActorId()
+func 0053F29C s32 PlayerStateMgr::getHeldActorId()
+func 0053F268 bool PlayerStateMgr::isPushing()
+func 001768A4 MojTombBase::MojTombBase(ActorParam* param)
+func 001779DC MojWindBase::MojWindBase(ActorParam* param)
+func 00177178 bool MojWindBase::onHit(ContactInfo* contact)
+func 00177360 bool MojWindBase::filterPlayer(ContactInfo* contact)
+func 00181AD0 void NpcFollower::startWinded(sead::Vector3f* velocity)
+func 001788DC bool MessageWriter::start(MessageInfo* message)
+func 001787B4 void MessageWriter::readNext(s32 keptSize)
+func 00178AE8 char16* MessageWriter::insertText(char16* at, const char16* text, s32 size)
+func 00178CD8 char16* MessageWriter::insertSystemText(char16* at, const sead::SafeString& label)
+func 00178D58 void MessageWriter::countDrawnLine()
+func 00178DB0 void MessageWriter::expandCommands()
+func 00178F40 void MessageWriter::readCommands()
+func 00179104 char16* MessageWriter::eraseText(char16* begin, char16* end)
+func 00179190 char16* MessageWriter::insertUnit(char16* at, s32 unit, s32 numberIndex)
+func 001794DC char16* MessageWriter::insertNumber(char16* at, s32 digits, s32 number, s32 numberIndex)
+func 00179664 void MessageWriter::startNextPage()
+func 0017988C char16* MessageWriter::insertName(char16* begin, char16* end, MessageTag* command)
+func 00179BC4 char16* MessageWriter::insertVariable(char16* begin, char16* end, s32 kind, MessageTag* command)
+func 0017A4F8 void MessageWriter::startPause(u16 frames)
+func 0017A520 MessageWriter::MessageWriter(u16 bufferSize, sead::Heap* heap, bool isChoice)
+func 00178B54 void MessageText::finishPage()
+func 00428874 void MessageText::setTextBox(GameTextBox* textBox)
+func 00428974 void MessageText::update()
+func 004289CC void MessageWindow::setMessage(const sead::SafeString& label)
+func 004289DC void MessageText::setMessage(const sead::SafeString& file, const sead::SafeString& label)
+func 00428AC0 MessageText::MessageText()
+func 005847EC const char16* ShadowLinkMgr::getOpponentPlayerName()
+func 005847C0 const char16* ShadowLinkMgr::getOpponentUserName()
+func 005847DC s32 ShadowLinkMgr::getOpponentMedalNum()
+func 002CB1A4 s32 GameTagProcessor::processTag(nw::font::PrintContext* context, MessageTag* tag, s32 a3)
+func 002CB6D8 GameTagProcessor::GameTagProcessor(GameTextBox* textBox, MessageWriter* writer)
+func 0056F3E4 f32 nw::font::TextWriterBase::getFontWidth()
+func 0056F43C f32 nw::font::TextWriterBase::getFontHeight()
+func 0069141C f32 nw::font::TextWriterBase::getLineHeight()
+func 00582388 static void MessageMgr::getColor(s32* out, MessageMgr* mgr, s32 index)
+func 0060D5B8 bool NpcBardBase::updateWait(bool looksAtPlayer)
+func 0017AC58 NpcBardBase::NpcBardBase(ActorParam* param)
+func 00294C5C void SoundMgr::playBardSong()
+func 00294C64 void BgmMgr::playBardSong()
+func 00294F6C void SoundMgr::prepareBardSong()
+func 00294F74 void BgmMgr::prepareBardSong()
+func 0017B378 void NpcBirdLift::fly(s32* angle, s32 a2, bool turnsFreely)
+func 0017BFB0 void NpcBirdLift::updateModel()
+func 0017D46C bool NpcBirdLift::onHit(ContactInfo* contact)
+func 0017B8D0 void NpcBirdLift::show()
+func 0017BF74 void NpcBirdLift::hide()
+func 0017D61C NpcBirdLift::NpcBirdLift(ActorParam* param)
+func 002903C8 bool PlayerStateMgr::startDieRental()
+func 002903C0 void PlayerMgr::startDieRental()
+func 0017D1A0 static bool NpcBirdLift::spawnForSandRod()
+func 0017B7F8 static bool NpcBirdLift::removeIfFinished()
+func 0033B070 static s32 ObjDropRentalItem::spawn(sead::Vector3f* position, s32 angle, s16 item)
+func 0036DC00 AreaEventTalk_::AreaEventTalk_(ActorParam* param)
+func 0036D994 bool AreaEventTalk_::handleTutorialEvent(s32 event)
+func 0036DAEC s32 AreaEventTalk_::checkTutorialBranch()
+func 0036DAF4 bool AreaEventTalk_::handleMSGetAfterEvent(s32 event)
+func 0036DB84 s32 AreaEventTalk_::checkMSGetAfterBranch()
+func 0036DB8C bool AreaEventTalk_::handleCollectSandRodEvent(s32 event)
+func 0036DBF8 s32 AreaEventTalk_::checkCollectSandRodBranch()
+func 0044F498 void ItemGuide::setMode(s32 mode, sead::Vector2f* position)
+func 0047A614 void ItemMenu::openShortCutY()
+func 0047A69C void ItemMenu::openShortCutX()
+func 0047A72C void ItemMenu::guideToButtons()
+func 0047A724 void MainSystemBase::guideToButtons()
+func 0051B770 void MenuMgr::guideToButtons()
+func 0047A84C void ItemMenu::guideToSlider()
+func 0047A844 void MainSystemBase::guideToSlider()
+func 0051B784 void MenuMgr::guideToSlider()
+func 0047A5B4 void ItemMenu::guideToItem(sead::Vector2f* position, bool hasBell)
+func 0043D904 void MainSystemBase::guideToItem()
+func 0051B3B0 void MenuMgr::guideToItem()
+func 00478A00 void ItemMenu::hideGuides()
+func 004789F8 void MainSystemBase::hideGuides()
+func 0051ABB4 void MenuMgr::hideGuides()
+func 00478930 void ItemMenu::enableButtons()
+func 00478928 void MainSystemBase::enableButtons()
+func 0051AAD0 void MenuMgr::enableButtons()
+func 004789B0 void ItemMenu::enableSlider()
+func 004789A8 void MainSystemBase::enableSlider()
+func 0051AAE4 void MenuMgr::enableSlider()
+func 0047A4DC void ItemMenu::startSliderDemo()
+func 0047A4D4 void MainSystemBase::startSliderDemo()
+func 0051BFB8 void MenuMgr::startSliderDemo()
+func 0047A490 void ItemMenu::endSliderDemo()
+func 0047A488 void MainSystemBase::endSliderDemo()
+func 0051B3F0 void MenuMgr::endSliderDemo()
+func 0051C01C void MenuMgr::openForGetItem()
+func 0051AAF8 void MenuMgr::hidePins()
+func 0051B3C4 void MenuMgr::openSelectPowerUp()
+func 0051B798 void MenuMgr::startDigitalTimer(bool frames)
+func 004BDFFC f32 calcEaseRate(f32 frame, f32 start, f32 end, f32 accelFrames, f32 decelFrames)
+func 0036720C void ColorFade::start(u16 inFrames, u16 holdFrames, u16 outFrames, s32 color, s32 a5, bool isRegistered)
+func 0065310C C_006D968C::C_006D968C(ActorParam* param, ShopKind shopKind)
+func 00312018 bool NpcShopManRental::updateGoodsTalkAction(s32 action)
+func 00313418 bool NpcShopManRental::updateOpenTalkAction(s32 action)
+func 00312CA0 bool NpcShopManRental::updateAppearTalkAction(s32 action)
+func 003125C8 s32 NpcShopManRental::checkGoodsTalkBranch(s32 branch)
+func 00312754 NpcBirdLift* NpcShopManRental::getBird()
+func 00626A48 void NpcShopManRental::startEventState()
+func 00652CD0 bool NpcShopManRental::canPay(bool isSale)
+func 00652E10 void NpcShopManRental::updateShopEvent(Event* event, s32 getItem, sead::SafeString* label, bool isRental)
+func 00652F28 void NpcShopManRental::openItemTutorial(s32 item)
+func 00652F8C bool NpcShopManRental::updateGetDemo()
+func 00652FBC bool NpcShopManRental::closeItemTutorial()
+func 006530A4 void NpcShopManRental::pay(bool isSale)
+func 003137A4 NpcShopManRental::NpcShopManRental(ActorParam* param)
+func 00361790 bool PlayerMgr::startRentalGetDemo(s32 getItem)
+func 0036167C bool PlayerMgr::clearItemSlots()
+func 00361604 void PlayerMgr::setRentItemBack(bool isBack)
+func 00556B2C bool PlayerMgr::isRentItemBack()
+func 00361640 PlayerTalker* PlayerMgr::getPlayerTalker()
+func 0058D6D0 bool MenuMgr::isItemTutorialClosed()
+func 0044036C void MainGameScene::showGauge()
+func 00440124 void MainGameScene::fillGauge()
+func 00573A38 bool MainGameScene::isGaugeFilled()
+func 004400A4 void MainGameScene::startGaugeGuide()
+func 0044015C void MainGameScene::endGaugeGuide()
+func 0053F260 bool PlayerMgr::isPushing()
+func 0054EB78 static bool PushPullActor::isPlayerPushing()
+func 00325AB0 void PushPullActor::createShapes(s32 shapeIndex)
+func 00325664 void PushPullActor::createCollisionBody()
+func 001E8268 void MainCamera::updateMove(CameraRequest* request, sead::Vector3f* at, CameraParam* param)
+func 001E8270 bool CameraStack::updateMove(CameraRequest* request, sead::Vector3f* at, CameraParam* param)
+func 00270784 void FilterMgr::endExtraFilter(s32 frames)
+func 00290294 void PlayerMgr::setHeldItemRaised(bool isRaised)
+func 0029029C void PlayerStateMgr::setHeldItemRaised(bool isRaised)
+func 0058D874 bool MenuMgr::isItemMenuReady()
+func 005737B8 bool MainSystemBase::isItemMenuReady()
+func 00579F5C bool ItemMenu::isReady()
+func 0051B7C4 void MenuMgr::func_0051B7C4()
+func 00440358 void MainGameScene::func_00440358()
+func 0054E06C bool PushPullActor::isPulled()
+func 0054E0F8 bool PushPullActor::isPushed()
+func 0054E4C4 f32 PushPullActor::getGroundHeight(sead::Vector3f* position, s32 mask)
+func 0054EA88 bool PushPullActor::isBlocked(sead::Vector3f* to, sead::Vector3f* from, s32 codeMask)
+func 0054DF14 bool PushPullActor::sweep(sead::Vector3f* correction, sead::Vector3f* to, sead::Vector3f* from, f32 radius, sead::Vector3f* offset, s32 codeMask, bool usesContactDelegate)
+func 0054E650 bool isHeightDifferent(f32 height, f32 otherHeight, f32 tolerance)
+var 0070ED08 sead::SafeString sRentalItemLabel
+var 0070ED10 sead::SafeString sRentalAfterGameOverLabel
+local 001774B4 isChangingRoom=20,0.2.r0 isInside=29,1.0.r0 velocity=b64 end=b7c playerPosition=b28 rate=b48 nearest=b58
+local 00177178 follower=19,0.1000.r0 velocity=b30 end=b74 followerPosition=b48 rate=b64 nearest=b3c pull=b24
+local 001787B4 out=c,0.2.r6 size=1a,0.2.r2 readEnd=23,0.0.r1
+local 00178DB0 command=13,1.0.r5 group=1d,0.0.r1 kind=28,0.0.r7 begin=f,0.1.r6 letter=3,0.0.r1 next=22,0.3.r0 end=3a,0.0.r1 restSize=46,0.0.r9 commandSize=40,0.2.r8
+local 00178F40 choice=b38 text=0,0.2.r11 command=1a,1.0.r3 letter=7,0.0.r0 group=24,0.0.r0 kind=30,0.0.r0 begin=16,0.1.r1 choiceNum=3d,0.0.r7 index=43,0.2.r6 size=43,0.6.r10 choiceText=43,0.10.r1
+local 00179104 next=0,0.3.r0 size=8,0.1.r6 offset=8,0.2.r2 restSize=f,0.0.r7
+local 00179190 message=b30
+local 001794DC string=b48 value=0,0.4.r2 text=1d,0.6.r4
+local 00179664 pageEnd=0,0.3.r0 command=b,1.0.r1 letter=5,0.0.r1 pageSize=1c,0.1.r5 restSize=1c,0.4.r6 textSize=1c,0.17.r1 restLineNum=34,0.3.r3 nextPageEnd=43,0.3.r2 command2=4d,1.0.r3 line=68,0.1.r14 nextPageSize=5e,0.2.r2 showsAtOnce=85,0.0.r5 command3=76,1.0.r3
+local 002CB4D8 next=74,0.2.r1 letter=9,0.1.r1 tabSize=48,0.4.s0 bottom=56,0.7.s2 bottom2=13,0.18.s0
+local 0017A7AC actorIds=b20 isLute=8,1.0.r0 found=12,0.4.r0 bard=12,0.5.r0
+local 0017A848 timer=3f,0.1.r0
+local 0017AAE0 fadeFrames=11,1.0.r5 phase=1a,0.2.r0
+local 00294F74 firstSong=7,0.8.r8 lastSong=20,0.7.r4 hasDarkSongs=20,0.8.r5 index=70,0.3.r4 songNum=51,0.7.r7 song=70,0.5.r5 tryNum=87,0.3.r9 isMountain=b4,1.0.r0
+local 0017B378 angle2=26,0.1.r1 sideAngle=26,0.2.r2 threshold=2d,0.3.r0 facesRight=33,1.0.r0 target=b30 difference=b24 step=6d,1.0.s16 newSpeed=78,0.0.s2 sinCos=3c,0.17.r0
+local 0017B688 frames=0,0.11.r0 offset=b44 direction=b38 request=ba0
+local 0017BDE8 toPlayer=b20 playerAngle=b14 angle=47,0.6.r5 request=b7c
+local 0017BFB0 position=b28 shadowPosition=b1c scale=0,0.27.r0
+local 0017C0BC item=4b,0.6.r0 carrierId=41,0.7.r10 itemIdsEnd=41,0.4.r6 itemId=41,0.1.r5 restFrames=109,0.7.r0
+local 0017C724 item=17,0.5.r0 carrierId=10,0.2.r8 itemIdsEnd=10,0.3.r6 itemId=10,0.1.r5 restFrames=95,0.7.r0 leavePosition=b4c
+local 0017CD70 found=1b,0.2.r0 item=21,0.0.r1 entry=c,0.3.r1 newEntry=2a,0.0.r1
+local 0017CED0 lookPosition=b90 found=0,0.16.r0 item=13,1.0.r0 dropPosition=bec animName=be0 toPlayer=b84 playerAngle=b74 angle=89,0.6.r5 newTime=83,1.0.r0
+local 0017D250 found=1b,0.2.r0 item=21,0.0.r1 entry=c,0.3.r1 newEntry=2a,0.0.r2
+local 0017B7F8 found=a,0.2.r0 bird=10,0.0.r6 itemId=1d,0.1.r4 itemIdsEnd=1d,0.3.r5 item=23,0.5.r0
+local 0017D1A0 param=b2d8
+local 0033B070 param=b2e0
+local 00311C94 boughtNum=0,0.3.r5 i=17,0.0.r4
+local 00311E84 boughtNum=0,0.0.r5 i=0,0.2.r4
+local 00311ED8 direction=b28 distance=f,0.28.s3
+local 00312018 isClosed=1e,0.0.r0 goodsActor=28,0.3.r0 isSale=34,0.0.r1 goodsActor2=5a,0.3.r0
+local 00312420 toPlayer=b18 playerAngle=6,0.8.r5
+local 00312754 found=18,0.3.r0 bird=14,0.0.r1
+local 0031280C direction=bd0 cameraPosition=bc4 cameraAt=b54 cameraMatrix=b88 offsetMatrix=bb8 offset=b48 cameraAngle=45,0.28.r6 cameraAngleX=45,0.32.r0 isDone=90,1.0.r7 step=a,0.10.s0 appearStep=7d,1.0.s0
+local 00312CA0 rate=82,0.5.s0 bird2=de,0.1.r0 toPlayer=b48
+local 003131A4 toPlayer=b18
+local 003132B8 direction=b18
+local 00313224 toPlayer=b18
+local 0047A72C position=b20 maskMode=0,0.1.r5 paneMatrixY=c,0.6.r0 paneMatrixX=2b,0.6.r0
+local 004BDFFC rate=1c,0.2.s0 accelRate=27,0.1.s2 scale=2e,0.1.s3 restFrames=39,0.0.s1
+local 00652CD0 price=3,1.0.r4
+local 00652F28 tutorial=d,1.1.r1 tutorials=a,1.0.r0
+local 00652E10 hasStarted=1e,0.0.r0 option=b20
+local 0017988C locationFile=4c,0.4.r7 itemFile=8d,0.4.r7 npcFile=19,0.6.r7 size=a0,0.3.r9 next=6b,0.18.r0 isColored=b,1.0.r5 isUpper=0,0.7.r0 index=d,0.0.r8
+local 002CB3B0 tabSize=29,0.4.s0 letter=8,0.1.r0 next=d,1.0.r0
+local 002CB1A4 color=b10 colorIndex=64,1.0.r2 scale=1f,0.2.s0 size=1f,0.3.F0 cursor=6e,0.11.r1 scaleY=25,0.3.s0 cursorY=6e,0.12.s1
+local 0054EA88 correction=b1c absX=1a,0.0.s0 absY=22,0.0.s0 absZ=2a,0.0.s0
+local 0054E4C4 step=0,0.3.r4 upper=14,0.3.s16 lower=14,0.6.s18 height=2e,0.2.G0
+local 003256E4 isPlayer=0,0.2.r0 isPushed2=38,0.1.r0
+local 00179BC4 digits=123,0.2.r9 numberStyle=123,0.3.r6 unit=123,0.5.r8 number=123,0.6.r7 medalNum=143,0.2.r3 opponentMedalNum=151,0.2.r3 reward=160,0.2.r3 emptyText=b28 numberBegin=123,0.11.r1 numberEnd=123,0.16.r0

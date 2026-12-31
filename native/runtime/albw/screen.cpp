@@ -21,8 +21,10 @@
 #include "albw/presentation.h"
 #include "albw/cheats.h"
 #include "cpu.h"
+#include "coop_net.h"
 
 extern "C" int albw_overlay_visible(void);   // overlay_host.cpp
+extern "C" void albw_minimap_switch(void);   // overlay_host.cpp: the minimap on or off, the setting saved
 extern "C" void input_sticks(int* lx, int* ly, int* rx, int* ry);   // input.c: the pad's sticks (-32768..32767, up +)
 extern "C" unsigned albw_state_loads(void);   // state.c: the save states loaded so far
 extern "C" uint32_t k_region_state(uint32_t addr);   // kernel.c: 0 outside the game's memory
@@ -70,6 +72,8 @@ double last_now = 0.0;
 // and in a view wider than 16:9 it ended in a straight edge at the right (2026-12-09, the user's clip at 42 s). There the
 // view is at most 16:9 (albw_scene_note).
 std::atomic<bool> scene_narrow{false};
+// Octoball Derby's batting (BattingNow below, each presented frame): the game's own framing and its own places for the HUD
+std::atomic<bool> batting{false};
 
 float ViewAspectWanted(float ww, float wh) {
     if (P::aspect_4_3.load(std::memory_order_relaxed)) return P::FourThreeAspect;
@@ -96,6 +100,7 @@ float last_top[4];   // the view's place in the window as last laid out (albw_pa
 std::mutex keys_lock;
 uint32_t frame_keys[64];
 int frame_key_count;
+bool frame_covered;   // (solid black over all of it, drawn last: pica.c pica_touch_cover_draw)
 
 // In play the touch screen holds the map in its scroll (its frame's pieces), the rupees, the pins, the zoom, the B
 // button's slot and the Gear and Items buttons. Its scroll's pieces are drawn there only.
@@ -107,7 +112,9 @@ constexpr uint32_t kPlayKeys[] = {0x3625a3c8, 0x03059b48, 0x063ed1f0, 0x4fe11039
 constexpr uint32_t kDungeonMap = 0xeafc8b52;
 // The title's: its backdrop and "Press A" in the game's font (the text alone shown in the view, below the logo: the
 // title's prompt, below)
-constexpr uint32_t kTitleBackdrop = 0xe23c07a2, kFont = 0x7a9729cc;
+constexpr uint32_t kTitleBackdrop = 0xe23c07a2, kFont = 0x7a9729cc, kFontJapan = 0xda019ec5, kFurigana = 0x95a18b9a;
+// (the Japanese game's font is a sheet of its own, and the small kana over its kanji another)
+constexpr bool IsFont(uint32_t key) { return key == kFont || key == kFontJapan || key == kFurigana; }
 // The story told in paintings (the title left alone, Demo10: "There is a legend oft told in Hyrule Kingdom."): the painting
 // on the top screen, its text alone on a dark canvas on the touch screen (the text's card in the view: the intro, below)
 constexpr uint32_t kStoryCanvas = 0x41fec81d;
@@ -115,11 +122,22 @@ constexpr uint32_t kStoryCanvas = 0x41fec81d;
 // new game's opening, 2026-12-09: a black box over the middle of the view)
 constexpr uint32_t kBlankFill = 0xdc38d7a7;
 
-enum Frame { FrameNone, FramePlay, FrameTitle, FrameMenu, FrameStory };
+// Play with nothing on the touch screen to use (FrameGame): not a menu, though it is none of play's screens either.
+// - Octoball Derby's (the game's layout Gm_StadiumB, its only one on the touch screen): a card that says what the stick does
+//   ("Stance"; its picture SlidePadCaption, 64x128 ETC1A4, in no other layout: its key as the game loads it, either way
+//   round), up for the whole minigame. Taken for a menu, it covered the view (2026-12-12, issue #7). Now it is a small hint in
+//   the view's corner (CardShown, below).
+// - a screen painted over in solid black with something left under it: the cucco minigame's, whose map's marker of Link is
+//   still drawn first. Taken for a menu, the black covered the view (2026-12-12, the user's state).
+constexpr uint32_t kStanceCard[2] = {0x823d81bf, 0x1ab1c1bf}, kFilePlate = 0xe165542a;
+constexpr uint32_t kCardFrame[4] = {0x9c4ee7b0, 0x320323c9, 0xea979e4a, 0xf1bae89e};
+
+enum Frame { FrameNone, FramePlay, FrameTitle, FrameMenu, FrameStory, FrameGame };
 Frame FrameKind() {
     std::lock_guard<std::mutex> g(keys_lock);
     if (frame_key_count <= 0) return FrameNone;
     int play = 0, other = 0, blank = 0, story = 0;
+    bool card = false, files = false;
     for (int i = 0; i < frame_key_count; i++) {
         const uint32_t k = frame_keys[i];
         bool known = false;
@@ -127,13 +145,36 @@ Frame FrameKind() {
         for (uint32_t p : kPlayKeys) if (p == k) { play++; known = true; }
         if (k == kBlankFill) { blank++; known = true; }
         if (k == kStoryCanvas) { story++; known = true; }
-        if (!known && k != kTitleBackdrop && k != kFont) other++;
+        card |= k == kStanceCard[0] || k == kStanceCard[1];
+        files |= k == kFilePlate;
+        if (!known && k != kTitleBackdrop && !IsFont(k)) other++;
     }
     if (play >= 3) return FramePlay;
     if (blank == frame_key_count) return FrameNone;   // (nothing shown there)
     if (!other) return story ? FrameStory : FrameTitle;
+    if (card) return FrameGame;
+    if (frame_covered) return files ? FrameNone : FrameGame;   // (the file select faded out: not play)
     return FrameMenu;
 }
+// Octoball Derby's card, up in the view for the first seconds of a turn at bat, then slid out past its top (on the touch
+// screen it stays up the whole time). How far in it is, 0 out to 1.
+constexpr double kCardFor = 8.0, kCardSlide = .35;
+double CardIn() {
+    static std::mutex lock;
+    static double since = -1.0, seen = -100.0;
+    if (P::original.load(std::memory_order_relaxed) || FrameKind() != FrameGame) return 0.0;
+    {
+        std::lock_guard<std::mutex> g(keys_lock);
+        if (frame_covered) return 0.0;
+    }
+    std::lock_guard<std::mutex> g(lock);
+    const double now = Seconds();
+    if (now - seen > 1.0) since = now;   // (a new turn)
+    seen = now;
+    const double out = std::clamp((now - since - kCardFor) / kCardSlide, 0.0, 1.0);
+    return 1.0 - out * out;
+}
+bool CardShown() { return CardIn() > 0.0; }
 
 // ---- the map: the touch screen in play, pulled up over the view ----
 std::atomic<bool> map_panel{false};
@@ -210,6 +251,23 @@ constexpr const char* kCourses[] = {                    // in the game's order (
     "In the Treacherous Tower", "In the Treacherous Tower", "In the Treacherous Tower",    // EnemyAttackS, M, L
 };
 constexpr const char* kTowers[] = {"Beginner", "Intermediate", "Advanced"};
+bool AreaNow(int* course, int* number) {   // (the area's number from 1, as in its name)
+    const uint32_t sm_at = albw_addr(kSceneMgr);
+    const uint32_t sm = sm_at && k_region_state(sm_at) ? rd32(sm_at) : 0;
+    if (sm < 0x00100000u || !k_region_state(sm) || !k_region_state(sm + 0x1F)) return false;
+    *course = static_cast<int8_t>(g_mem[sm + 0x18]);
+    *number = static_cast<int32_t>(rd32(sm + 0x1C)) + 1;
+    return true;
+}
+// A fissure's crossing (pica_sw.c: its swirl's curved layer about the camera, seen this picture): the time it was last seen
+std::atomic<double> crossing_at{-10.0};
+// Octoball Derby's batting (FieldDark38, seen from behind the batter): the game's own framing, no camera zoom. Zoomed out, the
+// view reached past the top of its sky, where nothing is drawn: the touch screen's wood, drawn in the same buffer, showed
+// there (2026-12-12, the user's state: a dark slab over the castle, at a zoom of 0.6)
+bool BattingNow() {
+    int course = 0, number = 0;
+    return AreaNow(&course, &number) && course == 1 && number == 38;
+}
 // The overworld areas that hold a place the game names on its map (LocationNameUpper in World/Byaml/Field*_stage.byaml)
 struct Landmark { int course, number; const char* near_to; };
 constexpr Landmark kLandmarks[] = {
@@ -223,6 +281,18 @@ constexpr Landmark kLandmarks[] = {
     {1, 35, "Near Turtle Rock"},
 };
 }  // namespace
+// pica_sw.c: a fissure's swirl drawn this picture
+// coop.cpp: a fissure is being crossed (its swirl fills the view: no names over it)
+extern "C" int albw_crossing_now(void) { return Seconds() - crossing_at.load(std::memory_order_relaxed) < .5; }
+extern "C" void albw_crossing_note(void) { crossing_at.store(Seconds(), std::memory_order_relaxed); }
+// an area in words: a course's ("In the Eastern Palace"), or the place it is near in the overworld
+extern "C" void albw_area_name(int course, int number, char* out, int size) {
+    constexpr int kCount = static_cast<int>(sizeof kCourses / sizeof *kCourses);
+    const char* name = course >= 0 && course < kCount && kCourses[course] ? kCourses[course] : "Playing";
+    for (const auto& l : kLandmarks) if (l.course == course && l.number == number) name = l.near_to;
+    std::snprintf(out, static_cast<size_t>(size), "%s%s", name, course == 0 && std::strncmp(name, "Near", 4) == 0 ? ", Hyrule"
+                  : course == 1 && std::strncmp(name, "Near", 4) == 0 ? ", Lorule" : "");
+}
 extern "C" void albw_presence(char* details, int details_size, char* state, int state_size) {
     const char* first = "Playing";   // (no area known: never seen)
     const char* second = "";
@@ -230,10 +300,8 @@ extern "C" void albw_presence(char* details, int details_size, char* state, int 
     if (at == PhaseTitle) first = "On the title screen";
     else if (at == PhaseFiles) first = "Choosing a file";
     else {
-        const uint32_t sm_at = albw_addr(kSceneMgr);
-        const uint32_t sm = sm_at && k_region_state(sm_at) ? rd32(sm_at) : 0;
-        if (sm >= 0x00100000u && k_region_state(sm) && k_region_state(sm + 0x1F)) {
-            const int course = static_cast<int8_t>(g_mem[sm + 0x18]), number = static_cast<int32_t>(rd32(sm + 0x1C)) + 1;
+        int course = 0, number = 0;
+        if (AreaNow(&course, &number)) {
             constexpr int kCount = static_cast<int>(sizeof kCourses / sizeof *kCourses), kTower = kCount - 3;
             if (course >= 0 && course < kCount && kCourses[course]) first = kCourses[course];
             if (course >= kTower && course < kCount) second = kTowers[course - kTower];
@@ -281,7 +349,10 @@ extern "C" int albw_panel_touch(float mx, float my, float ww, float wh, int* fx,
     return 1;
 }
 // In play: the map not pulled up, no menu over the view, the settings closed (video.c's mouse: nothing to touch)
-extern "C" int albw_world_in_play(void) { return FrameKind() == FramePlay && !OverlayShown() && !albw_overlay_visible(); }
+extern "C" int albw_world_in_play(void) {
+    const Frame k = FrameKind();
+    return (k == FramePlay || k == FrameGame) && !OverlayShown() && !albw_overlay_visible();
+}
 extern "C" int albw_beams_held(void) { return 0; }
 extern "C" int albw_menu_live(void) { return 0; }
 
@@ -308,12 +379,13 @@ extern "C" void albw_compose(const uint8_t* bottom, double now_s, unsigned butto
     {   // the log: where the player is, on each change, after it has held for half a second
         static int shown = -1, pending = -1;
         static double since;
-        const int where = kind == FramePlay ? (MapPanelShown() ? 1 : 0) : kind == FrameMenu ? 2 : kind == FrameTitle ? 3 : kind == FrameStory ? 5 : 4;
+        const int where = kind == FramePlay ? (MapPanelShown() ? 1 : 0) : kind == FrameMenu ? 2 : kind == FrameTitle ? 3 : kind == FrameStory ? 5 : kind == FrameGame ? 6 : 4;
         if (where != pending) { pending = where; since = now_s; }
         if (pending != shown && now_s - since >= .5) {
             static const char* const names[] = {"in play", "in play, the map pulled up", "a menu on the touch screen",
                                                 "the title", "elsewhere (nothing on the touch screen)",
-                                                "the story in paintings (its text in the view)"};
+                                                "the story in paintings (its text in the view)",
+                                                "in play, nothing to use on the touch screen (a minigame)"};
             shown = pending;
             std::fprintf(stderr, "[state] %s\n", names[shown]);
         }
@@ -321,11 +393,12 @@ extern "C" void albw_compose(const uint8_t* bottom, double now_s, unsigned butto
             static unsigned loads = 0;
             if (loads != albw_state_loads()) { loads = albw_state_loads(); phase = PhaseGame; }   // (a state: in the game)
             if (kind == FrameTitle || kind == FrameStory) phase = PhaseTitle;
-            else if (kind == FramePlay) phase = PhaseGame;
+            else if (kind == FramePlay || kind == FrameGame) phase = PhaseGame;
             else if (kind == FrameMenu) { int title = PhaseTitle; phase.compare_exchange_strong(title, PhaseFiles); }
         }
     }
     ApplyCheats();
+    batting = BattingNow();
     const float want = ViewAspectWanted(ww, wh);
     const double dt = last_now > 0.0 ? std::clamp(now_s - last_now, 0.0, 0.1) : 0.0;
     last_now = now_s;
@@ -338,11 +411,18 @@ extern "C" void albw_compose(const uint8_t* bottom, double now_s, unsigned butto
     {   // the camera zoom (DISPLAY's Camera zoom): in play and through play's menus on the touch screen (Items, Gear, the
         // map's), eased (~0.3 s); the game's own framing in cutscenes, the title and the file select. (Back to the
         // game's framing as a menu opened and out again as it closed, the game behind them zoomed in and out: a
-        // "heartbeat", 2026-12-10, the user.)
-        const bool zoomed = (kind == FramePlay || HudLayoutNow()) && !SkipShown() && !P::original.load(std::memory_order_relaxed);
+        // "heartbeat", 2026-12-10, the user.) Through a fissure's crossing (its swirl about the camera: pica_sw.c, which
+        // notes it each picture) the game's own framing at once: zoomed out, the swirl's pieces the port does not size
+        // back (its curved layers it does) were drawn smaller than the rest, a pattern of boxes over the view as the swirl
+        // took over the room (2026-12-16, the user's clip at 0:41 and state, 21:9 at zoom 0.6); at the game's own
+        // framing it goes over smoothly. Eased back out after it.
+        const bool crossing = Seconds() - crossing_at.load(std::memory_order_relaxed) < .5;
+        const bool zoomed = (kind == FramePlay || HudLayoutNow()) && !SkipShown() && !batting.load(std::memory_order_relaxed) && !P::original.load(std::memory_order_relaxed) && !crossing;
         const float want_zoom = zoomed ? std::clamp(P::zoom.load(std::memory_order_relaxed), .5f, 2.f) : 1.f;
         static float zoom = 1.f;
-        zoom = dt > 0.0 ? zoom + (want_zoom - zoom) * (1.f - std::exp(-8.f * static_cast<float>(dt))) : want_zoom;
+        static bool was_crossing = false;
+        if (crossing != was_crossing) { was_crossing = crossing; std::fprintf(stderr, "[state] %s\n", crossing ? "a fissure's crossing: the camera zoom at the game's own" : "the fissure's crossing over"); }
+        zoom = dt > 0.0 && !crossing ? zoom + (want_zoom - zoom) * (1.f - std::exp(-8.f * static_cast<float>(dt))) : want_zoom;
         if (std::fabs(want_zoom - zoom) < .001f) zoom = want_zoom;
         static float told = 1.f;
         if (zoom == want_zoom && std::fabs(zoom - told) > .001f) { told = zoom; std::fprintf(stderr, "[settings] camera zoom %.2f%s\n", zoom, zoomed ? "" : " (out of play: the game's own)"); }
@@ -353,8 +433,9 @@ extern "C" void albw_compose(const uint8_t* bottom, double now_s, unsigned butto
     // touch screen for them), and plays with the game's layout in play. The button symbols follow the menus' layout in
     // the menus only: a dialog over play names play's buttons ("Swing it with (B)": the sword is play's B, a PlayStation
     // pad's Cross; it showed Circle, the menus' back, 2026-12-10, the user at Dampe's)
-    const int menu = kind != FramePlay || OverlayShown() || Dimmed();
-    albw_buttons_state(menu, (kind != FramePlay && !ItemGoingIn()) || OverlayShown());
+    const bool play = kind == FramePlay || kind == FrameGame;
+    const int menu = !play || OverlayShown() || Dimmed();
+    albw_buttons_state(menu, (!play && !ItemGoingIn()) || OverlayShown());
     float top[4];
     Layout(ww, wh, top);
     std::memcpy(last_top, top, sizeof top);
@@ -391,12 +472,12 @@ namespace { std::atomic<int> overlay_menu{0}; }
 extern "C" void albw_overlay_menu_set(int on) { overlay_menu.store(on, std::memory_order_relaxed); }
 extern "C" int albw_overlay_menu_shown(void) { return overlay_menu.load(std::memory_order_relaxed); }
 namespace {
-// (the title's prompt and the story's text are drawn the same way, but there is nothing on them to touch: no pointer, the
-// mouse touches nothing)
+// (the title's prompt, the story's text and a minigame's hint are drawn the same way, but there is nothing on them to touch:
+// no pointer, the mouse touches nothing)
 bool OverlayShown() {
     if (!overlay_menu.load(std::memory_order_relaxed)) return false;
     const Frame k = FrameKind();
-    return k != FrameTitle && k != FrameStory;
+    return k != FrameTitle && k != FrameStory && k != FrameGame;
 }
 }
 
@@ -410,8 +491,11 @@ extern "C" void albw_ui_edges(float* ex, float* ey) {
 }
 
 // pica.c: the touch screen's frame, told by its textures' keys
-extern "C" void albw_overlay_textures(const uint32_t* keys, int count) {
+namespace { void EquipNote(); }
+extern "C" void albw_overlay_textures(const uint32_t* keys, int count, int covered) {
+    struct After { ~After() { EquipNote(); } } after;   // (once the lock below is let go)
     std::lock_guard<std::mutex> g(keys_lock);
+    frame_covered = covered != 0;
     frame_key_count = std::min(count, 64);
     std::memcpy(frame_keys, keys, sizeof(uint32_t) * static_cast<size_t>(frame_key_count));
     static const bool log = std::getenv("PWR_ALBW_FRAMEKEYS") != nullptr;   // (a test: the touch screen's keys when they change)
@@ -441,6 +525,7 @@ extern "C" int albw_overlay_wanted(void) {
     case FrameMenu: return ItemGoingIn() ? 0 : 1;
     case FrameTitle: case FrameStory: return 1;   // (its prompt, its text alone: albw_overlay_hidden_texture)
     case FramePlay: return MapPanelShown() ? 1 : 0;
+    case FrameGame: return CardShown() ? 1 : 0;
     default: return 0;
     }
 }
@@ -554,6 +639,28 @@ Equip EquipScreen() {
     if (HasKey(kItemBoard[0]) && HasKey(kItemBoard[1]) && HasKey(kItemsOpened)) return Equip::Items;   // (no items yet: its board alone)
     return Equip::None;
 }
+// The Items screen on its way in or out: for a third of a second the touch screen holds the map and the board both, and the
+// menu is shown once the map is gone (FrameMenu). The top screen's description is there for most of that time: placed as
+// in play, large in the view's middle, it flashed up as RT opened the Items and again as they closed (2026-12-29, the
+// user's clip). It is shown with the board only (pica_sw.c pica_top_ui_scale). Told by the board or its plates (none with
+// the only item in a button's slot) with the map's pieces, and what only the player's own opening has (the X and Y slots,
+// kItemsOpened), or the frame before: an item going in by itself (ItemGoingIn) comes over the map too, its message on the
+// top screen. The Gear screen's, on its way out: gone at once in the game, but the pictures made between the last frame
+// with it and the first without (above 60 fps) had it large once more.
+std::atomic<bool> equip_moving{false};
+bool EquipMoving(bool before) {   // (before: the Items or Gear screen, or on its way, the frame before)
+    if (FrameKind() != FramePlay) return false;
+    std::lock_guard<std::mutex> g(keys_lock);
+    if (before && (HasKey(kGearWood) || (HasKey(kGearBoard[0]) && HasKey(kGearBoard[1])))) return true;
+    return (HasKey(kItemPlate) || (HasKey(kItemBoard[0]) && HasKey(kItemBoard[1]))) &&
+           (before || HasKey(kXYFrame) || HasKey(kItemsOpened));
+}
+void EquipNote() {   // (each frame of the touch screen: albw_overlay_textures)
+    static bool before = false;
+    const bool moving = EquipMoving(before);
+    before = moving || EquipScreen() != Equip::None;
+    equip_moving.store(moving, std::memory_order_relaxed);
+}
 // The game showing the Items board itself as an item goes in (the lamp's, the bottom screen's own animation while its
 // message shows on top): nothing to touch there. Pulled up over the view as the Items screen, it covered the right of
 // the picture, and the message was laid out as the Items screen's description beside it, its text small at the left
@@ -570,8 +677,9 @@ bool ItemGoingIn() {
 // on the title or the file select, whose top screen is not the HUD
 bool HudLayoutNow() {
     if (P::original.load(std::memory_order_relaxed)) return false;
+    if (batting.load(std::memory_order_relaxed)) return false;   // (its score, at the lower left, is not the hearts')
     const Frame k = FrameKind();
-    return k == FramePlay || (k == FrameMenu && !FileSelect());
+    return k == FramePlay || k == FrameGame || (k == FrameMenu && !FileSelect());
 }
 // A cutscene's Skip button (Start shows it on the touch screen, the rest of it the black the cutscenes leave there): the
 // button alone over the picture, the black left out and nothing darkened (it came up as a black box over the new game's
@@ -588,14 +696,34 @@ std::atomic<bool> bell_row{false}, bell_row_now{false};
 // (the map's own row of buttons, its plates each narrower than 200 pixels, drawn in the last frame: the map itself, where
 // B puts the touch screen away; elsewhere with it up (Irene's weathervane map: a Cancel bar across) B is the game's)
 std::atomic<bool> map_row{false}, map_row_now{false};
+// Irene's map of the weathervanes (the bell), told by its weathervane buttons (the game's layouts Gm_WarpBtnD and L: their
+// five pictures, Lorule's and Hyrule's): the row at its bottom is its own (Cancel; a place touched, Cancel and the button
+// that flies there, as narrow as the map's own row: taken for that, they were left out, and B put the whole touch screen
+// away), and its last two pictures, a shine, come only once a place is chosen: the touch screen is put away then
+// (albw_injected_touch; it lay over Irene and stayed up where she landed: 2026-12-12, the user).
+constexpr uint32_t kWarpButton[6] = {0xced19793, 0x1a3b2f42, 0x5c06b467, 0x81a4543d, 0x59afb475, 0xe65898eb};
+constexpr uint32_t kWarpShine[4] = {0x7496ddcc, 0xcff821d2, 0x6a178bc3, 0x24f3c841};
+bool WarpChosen() {
+    if (FrameKind() != FramePlay) return false;
+    std::lock_guard<std::mutex> g(keys_lock);
+    for (const uint32_t k : kWarpShine) if (HasKey(k)) return true;
+    return false;
+}
+bool WarpMap() {
+    if (WarpChosen()) return true;
+    std::lock_guard<std::mutex> g(keys_lock);
+    for (const uint32_t k : kWarpButton) if (HasKey(k)) return true;
+    return false;
+}
+bool MapRow() { return map_row.load(std::memory_order_relaxed) && !WarpMap(); }
 bool BellMoved() {
-    return bell_row.load(std::memory_order_relaxed) && MapPanelShown() && !P::original.load(std::memory_order_relaxed);
+    return bell_row.load(std::memory_order_relaxed) && MapPanelShown() && !WarpMap() && !P::original.load(std::memory_order_relaxed);
 }
 // The map's own row of buttons (Gear, Items, the bell once Irene gives it) left out with the map pulled up over the view:
 // LT, RT and Back do what they do (until 2026-12-10 only with the bell there: before it, Gear and Items showed under the
 // map, the user's state). Not the weathervanes' map's Cancel bar (not the map's row: map_row).
 bool MapRowHidden() {
-    return (map_row.load(std::memory_order_relaxed) || bell_row.load(std::memory_order_relaxed)) && MapPanelShown() &&
+    return (map_row.load(std::memory_order_relaxed) || bell_row.load(std::memory_order_relaxed)) && MapPanelShown() && !WarpMap() &&
            !P::original.load(std::memory_order_relaxed);
 }
 // The Items and Gear screens beside their description (2026-12-09, the user's clip at 1:37 and 1:43: the description,
@@ -696,8 +824,11 @@ extern "C" int albw_overlay_hidden_texture(uint32_t key, float x0, float x1, flo
         }
     }
     if (std::find(test.begin(), test.end(), key) != test.end()) return 1;
-    if (TitleShown() || StoryShown()) return key != kFont;   // (the title's prompt, the story's text alone, the backdrop left out)
+    if (TitleShown() || StoryShown()) return !IsFont(key);   // (the title's prompt, the story's text alone, the backdrop left out)
     if (key == kBlankFill && SkipShown()) return 1;
+    if (CardShown())   // (the card alone, its frame, picture and text: not the wood round it, the map's marker of Link, the game's dim)
+        return key != kStanceCard[0] && key != kStanceCard[1] && !IsFont(key) &&
+               std::find(std::begin(kCardFrame), std::end(kCardFrame), key) == std::end(kCardFrame);
     if (y0 >= kRowTop && key != kBell && MapRowHidden()) return 1;   // (the map's bottom row)
     if (FileList()) {
         if (key == kMenuBackdrop || key == kBackButton || std::find(std::begin(kHeader), std::end(kHeader), key) != std::end(kHeader)) return 1;
@@ -707,7 +838,7 @@ extern "C" int albw_overlay_hidden_texture(uint32_t key, float x0, float x1, flo
         // (the Gear screen's own wood grain, its boxes and frames, is kept: left out, the screen lost its design,
         // 2026-12-10, the user's zelda6.png)
         if (key == kWoodFrame || key == kCloseStrip) return 1;
-        if (e == Equip::Items && (key == kRupee || key == kFont) && x0 > 250.f && y1 < 34.f) return 1;   // the rupee count
+        if (e == Equip::Items && (key == kRupee || IsFont(key)) && x0 > 250.f && y1 < 34.f) return 1;   // the rupee count
     }
     return 0;
 }
@@ -744,7 +875,7 @@ extern "C" int albw_top_ui_hidden(uint32_t key, float x0, float x1, float y0, fl
     extern unsigned g_pica_ui_frame;   // (pica_sw.c: the touch screen's frames)
     if (FileSelect()) {   // the ticker: its band and marks, and its text (the font's, in the band)
         if (key == kTicker[0] || key == kTicker[1]) return 1;
-        if (key == kFont && x0 > .75f) return 1;
+        if (IsFont(key) && x0 > .75f) return 1;
     }
     if (HudLayoutNow()) {
         // the game's rolling rupee count (its wooden frame, reels and rupee, sliding in at the upper right as the rupees
@@ -767,7 +898,7 @@ extern "C" int albw_top_ui_hidden(uint32_t key, float x0, float x1, float y0, fl
             return 1;
         }
         const bool strip = equip_strip_frame == g_pica_ui_frame || equip_strip_frame + 1 == g_pica_ui_frame;   // (a band this frame or the one before)
-        if (key == kFont && ((x1 < -.7f && EquipScreen() != Equip::None) || (x1 < -.5f && strip))) return 1;   // the strip's text
+        if (IsFont(key) && ((x1 < -.7f && EquipScreen() != Equip::None) || (x1 < -.5f && strip))) return 1;   // the strip's text
         if (key == kBlankFill && x1 < -.5f && strip) return 1;                                                // (its dark fill)
     }
     return 0;
@@ -781,6 +912,7 @@ extern "C" int albw_top_ui_hidden(uint32_t key, float x0, float x1, float y0, fl
 // goes.
 // The Items and Gear screens (EquipSplit): the menu at the left (its left edge a margin in from the view's) or right.
 namespace {
+constexpr float kCardScale = .28f, kCardMargin = 7.f;   // (Octoball Derby's card: 41 of the view's 240 lines, so many from its edges)
 void OverlayPlace(float place[4]) {
     float sx = 1.f, sy = 1.f;
     albw_ui_scale(&sx, &sy);
@@ -810,6 +942,14 @@ void OverlayPlace(float place[4]) {
         place[1] = 200.f - (320.f - (card[0] + card[1]) * .5f) * place[3];
         return;
     }
+    if (CardShown()) {   // a minigame's hint (above): its card (touch-screen pixels 43 to 277, 46 to 194) in the view's upper right
+        place[2] = kCardScale * size * sx;
+        place[3] = kCardScale * size * sy;
+        const float down = static_cast<float>(CardIn());   // (its height and margin: so far up as it goes out)
+        place[0] = 240.f - kCardMargin * sx - (240.f - 46.f) * place[2] + (1.f - down) * (kCardMargin * sx + 148.f * place[2] + 2.f);
+        place[1] = kCardMargin * sy - (320.f - 277.f) * place[3];
+        return;
+    }
     const bool list = FileList();
     const Split sp = list ? Split{0, 1.f} : EquipSplit();
     const float k = (list ? 0.75f : 0.9f) * size * sp.s;
@@ -834,7 +974,7 @@ extern "C" int albw_overlay_place(float place[4], float* dim) {
         // (nothing darkened behind play's menus on the touch screen (Items, Gear, the map's, the shops'...): the game
         // behind them is left as it is, as on the 3DS's top screen, 2026-12-10, the user: "don't do anything weird with
         // the game in the background"; the title's and the file select's keep "Behind the menus")
-        const float want = list || SkipShown() || HudLayoutNow() || TitleShown() || StoryShown() ? 0.f : std::clamp(P::menu_backdrop.load(std::memory_order_relaxed), 0.f, 1.f);
+        const float want = list || SkipShown() || HudLayoutNow() || CardShown() || TitleShown() || StoryShown() ? 0.f : std::clamp(P::menu_backdrop.load(std::memory_order_relaxed), 0.f, 1.f);
         if (shown < 0.f || now - last > .5) shown = want;
         else {
             const float step = static_cast<float>((now - last) / .2);
@@ -854,7 +994,7 @@ extern "C" void albw_overlay_frame_begin(void) {
     story_alpha_now = 0.f;
 }
 extern "C" void albw_overlay_draw_seen(uint32_t key, float x0, float x1, float y0, float y1) {
-    if (key == kFont && x1 > 0.f && x0 < 320.f && y1 > 0.f && y0 < 240.f) {   // (the title's prompt: its text's box)
+    if (IsFont(key) && x1 > 0.f && x0 < 320.f && y1 > 0.f && y0 < 240.f) {   // (the title's prompt: its text's box)
         std::lock_guard<std::mutex> g(title_lock);
         if (title_frame) {
             if (!title_text_now) { title_now[0] = x0; title_now[1] = x1; title_now[2] = y0; title_now[3] = y1; }
@@ -870,7 +1010,7 @@ extern "C" void albw_overlay_draw_seen(uint32_t key, float x0, float x1, float y
     if (key == 0xa4258a8bu && y0 >= kRowTop && y0 < 235.f && x1 - x0 < 200.f) map_row_now = true;
 }
 extern "C" void albw_overlay_draw_alpha(uint32_t key, float alpha) {   // (the story's card fades with its text)
-    if (key != kFont) return;
+    if (!IsFont(key)) return;
     std::lock_guard<std::mutex> g(title_lock);
     story_alpha_now = std::max(story_alpha_now, alpha);
 }
@@ -917,9 +1057,9 @@ extern "C" int albw_overlay_focus_ring(float ring[3]) {
 namespace {
 constexpr uint32_t kRupeeIcon = 0xf897ddec, kDim = 0xdc38d7a7;
 constexpr float kHudPx = 19.f, kHudBottom = 4.f, kHudSide = 9.f;   // the group's box (its glyphs' padding in it: the digits as tall as the hearts) and margins (top-screen pixels)
-// The HUD's places (the HUD tab's grid, P::hud_place): pieces in one place stack from the view's edge in HudPiece order,
+// The HUD's places (the HUD tab's grid, P::hud_place): pieces in one place stack from the view's edge in the player's order (P::hud_rank),
 // each by the height it last had (clip units, up the view), noted as it is placed (pica_sw.c the hearts and the
-// counters, albw_hud_anchor the rupees and the items); one not placed for a quarter second is not there (the counters
+// counters, albw_hud_anchor the rupees and the items); the action prompt, a disc that comes and goes, keeps its room; another not placed for a quarter second is not there (the counters
 // come and go; the items are not drawn behind the Items screen)
 constexpr float kStackGap = 5.f / 120.f;
 std::atomic<float> piece_h[P::HudPieces];
@@ -927,15 +1067,31 @@ std::atomic<double> piece_at[P::HudPieces];
 int PieceAt(int piece) {
     if (piece < 0 || piece >= P::HudPieces) return P::HudHidden;
     const int v = P::hud_place[piece].load(std::memory_order_relaxed);
-    return v >= P::HudTopLeft && v < P::HudBottomRight ? v : P::HudHidden;
+    return v >= P::HudTopLeft && v <= P::HudBottomRight ? v : P::HudHidden;
 }
-bool PieceShown(int piece) { return Seconds() - piece_at[piece].load(std::memory_order_relaxed) < .25; }
+constexpr float kPromptHigh = .432f;   // (pica_sw.c HUD_PROMPT)
+float PieceHigh(int piece) { return piece == P::HudPrompt ? kPromptHigh : piece_h[piece].load(std::memory_order_relaxed); }
+bool Dimmed();
+// (Behind the Items and Gear screens and a dialog the touch screen's pieces aren't drawn, and the others stay where they are:
+// one that was there in play keeps its room until play has gone on for a moment without it.)
+std::atomic<bool> piece_was[P::HudPieces];
+std::atomic<double> not_playing_at{0.0};
+bool PieceShown(int piece) {
+    if (piece == P::HudPrompt) return true;
+    const double now = Seconds();
+    if (FrameKind() != FramePlay || EquipScreen() != Equip::None || equip_moving.load(std::memory_order_relaxed) || Dimmed()) not_playing_at = now;
+    bool there = now - piece_at[piece].load(std::memory_order_relaxed) < .25;
+    if (!there && now - not_playing_at.load(std::memory_order_relaxed) < .4) return piece_was[piece].load(std::memory_order_relaxed);
+    piece_was[piece] = there;
+    return there;
+}
 // how far from its place's edge a piece goes: the heights of those before it there, a gap after each
 float StackBefore(int piece) {
     const int at = PieceAt(piece);
     float d = 0.f;
-    for (int i = 0; i < piece; i++)
-        if (PieceAt(i) == at && PieceShown(i)) d += piece_h[i].load(std::memory_order_relaxed) + kStackGap;
+    const int rank = P::hud_rank[piece].load(std::memory_order_relaxed);
+    for (int i = 0; i < P::HudPieces; i++)
+        if (P::hud_rank[i].load(std::memory_order_relaxed) < rank && PieceAt(i) == at && PieceShown(i)) d += PieceHigh(i) + kStackGap;
     return d;
 }
 bool Dimmed() {
@@ -943,10 +1099,22 @@ bool Dimmed() {
     for (int i = 0; i < frame_key_count; i++) if (frame_keys[i] == kDim) return true;
     return false;
 }
+// The game's talk window (pica_sw.c: its frame, drawn across the screen in pieces), where it was last drawn in the view
+// (clip x, up the view): the pieces the port places at the bottom go above it, those at the top below it, while it is
+// there. A shop's choices leave the touch screen lit, so the rupees stay, and at the lower left they lay over the
+// window's text ("0055" over "600 Rupees for it?", #9).
+std::atomic<float> dialog_lo{0.f}, dialog_hi{0.f};
+std::atomic<double> dialog_at{-1.0};
+bool DialogNow(float* lo, float* hi) {
+    if (Seconds() - dialog_at.load(std::memory_order_relaxed) > .15) return false;
+    *lo = dialog_lo.load(std::memory_order_relaxed);
+    *hi = dialog_hi.load(std::memory_order_relaxed);
+    return true;
+}
 float PlaceHeight(int place) {
     float d = 0.f;
     for (int i = 0; i < P::HudPieces; i++)
-        if (PieceAt(i) == place && PieceShown(i)) d += (d > 0.f ? kStackGap : 0.f) + piece_h[i].load(std::memory_order_relaxed);
+        if (PieceAt(i) == place && PieceShown(i)) d += (d > 0.f ? kStackGap : 0.f) + PieceHigh(i);
     return d;
 }
 }  // namespace
@@ -962,12 +1130,22 @@ extern "C" void albw_hud_note(int piece, float h) {
 }
 // ...how far from its place's edge it goes (those before it there)
 extern "C" float albw_hud_stack(int piece) { return StackBefore(piece); }
+// ...and the height of all that is in a place now (0: nothing)
+extern "C" float albw_hud_height(int place) { return PlaceHeight(place); }
+// pica_sw.c: a talk window's frame drawn this frame, its lower and upper edges in the view (clip x)
+extern "C" void albw_dialog_note(float lo, float hi) {
+    dialog_lo.store(lo, std::memory_order_relaxed);
+    dialog_hi.store(hi, std::memory_order_relaxed);
+    dialog_at.store(Seconds(), std::memory_order_relaxed);
+}
 extern "C" int albw_course_shown(void) { return 0; }   // (msr2ds's and 3DNewLand's camera: none here)
 extern "C" int albw_map_shown(void) { return 0; }      // (3DNewLand's world maps: none here)
 extern "C" int albw_course_hud_on_top(void) {
-    static const int off = [] { const char* e = std::getenv("PWR_ALBW_HUD_ON_TOP"); return e && *e == '0'; }();
+    // PWR_ALBW_HUD_ON_TOP=0: off; =2: also while the game dims its touch screen (a test: the rupees over a dialog)
+    static const char* const e = std::getenv("PWR_ALBW_HUD_ON_TOP");
+    static const bool off = e && *e == '0', always = e && *e == '2';
     return !off && P::show_hud.load(std::memory_order_relaxed) && !P::original.load(std::memory_order_relaxed) &&
-           FrameKind() == FramePlay && !Dimmed() ? 1 : 0;
+           (FrameKind() == FramePlay || always) && (always || !Dimmed()) ? 1 : 0;
 }
 // "Show the HUD" off (the HUD tab): in play, with no dialog or cutscene (the game dims its touch screen for those, and
 // shows no HUD then), the top screen's 2D that goes to the view's sides is left out (pica_sw.c pica_top_ui_scale: the
@@ -975,8 +1153,9 @@ extern "C" int albw_course_hud_on_top(void) {
 // dialog stays in the middle), and the rupees are not drawn there (albw_course_hud_on_top)
 // "Hearts and energy size" (the HUD tab, half by default: 2026-12-09, the user): the scale pica_sw.c gives the top
 // screen's 2D at the view's left side in play and behind its menus (HudLayoutNow); 1 elsewhere
+extern "C" int albw_hud_fading_in(void);
 extern "C" float albw_hud_size_now(void) {
-    if (!HudLayoutNow()) return 1.f;
+    if (!HudLayoutNow() && !albw_hud_fading_in()) return 1.f;
     return std::clamp(P::hearts_size.load(std::memory_order_relaxed), .5f, 1.f);
 }
 // ...and whether the port's layout places it now (pica_sw.c pica_top_ui_scale: each piece at its place, albw_hud_place)
@@ -984,6 +1163,10 @@ extern "C" int albw_hud_layout(void) {
     if (!HudLayoutNow()) return 0;
     return EquipScreen() != Equip::None ? 2 : 1;   // (2: the Items or Gear screen, its description panel placed too)
 }
+// ...and whether the Items or Gear screen is on its way in or out there (its description left out: shown with the board only)
+extern "C" int albw_equip_moving(void) { return equip_moving.load(std::memory_order_relaxed) ? 1 : 0; }
+// ...and while the touch screen holds nothing yet, as the game fades in: a piece of the HUD it knows is placed all the same
+extern "C" int albw_hud_fading_in(void) { return FrameKind() == FrameNone && !P::original.load(std::memory_order_relaxed) ? 1 : 0; }
 extern "C" int albw_hud_hidden(void) {
     return !P::show_hud.load(std::memory_order_relaxed) && !P::original.load(std::memory_order_relaxed) &&
            FrameKind() == FramePlay && !Dimmed() ? 1 : 0;
@@ -1005,9 +1188,51 @@ namespace {
 struct Slot { float x, y, r; };
 constexpr Slot kSlots[3] = {{289.f, 72.f, 36.f}, {289.f, 137.f, 36.f}, {299.f, 191.f, 22.f}};   // X, Y, B (touch-screen pixels, y down)
 constexpr float kSlotScale = .6f;   // a slot's size on the top screen: 60% of the touch screen's (the X ring ~30 pixels)
+constexpr float kBadgeOver = 8.f;   // how far a slot's button badge stands above its ring (touch-screen pixels, its shadow too)
 }
+// The minimap (#35): of the touch screen's draws, the map's own. 1: its ground (drawn see-through and cut to the map's
+// window), 2: what lies on it, 0: neither. The overworld's map is the draw under a scissor (the map's window) that covers
+// it, then the frame's edges under the same scissor; the marks on it (Link, the cross, pins, weathervanes) come after it
+// uncut, each within the window. A dungeon's: the paper, its rooms, then the marks, none of them cut; its window is the
+// rooms' own square. Not Irene's weathervane map. The window in clip units (x up, y from the right).
+extern "C" int albw_hud_map(int draw, uint32_t key, const float b[4], const uint32_t scissor[3], float window[4]) {
+    static bool on, ground;
+    static int last = 1 << 30;
+    static bool dungeon;
+    if (draw <= last) {   // (a frame's first)
+        on = P::corner_map.load(std::memory_order_relaxed) && PieceAt(P::HudMap) >= 0 && FrameKind() == FramePlay && !WarpMap();
+        ground = false;
+        std::lock_guard<std::mutex> g(keys_lock);
+        dungeon = HasKey(kDungeonMap);
+        if (HasKey(kItemPlate) || HasKey(kXYFrame) || HasKey(kGearWood)) on = false;   // (Items or Gear coming in)
+    }
+    last = draw;
+    if (!on) return 0;
+    if (dungeon) {
+        if (key == kDungeonMap) {
+            window[0] = -.658f; window[1] = .842f; window[2] = -.563f; window[3] = .563f;
+            ground = true;
+            return 1;
+        }
+    } else if ((scissor[0] & 3) == 3) {
+        const int x0 = scissor[1] & 0x3ff, y0 = scissor[1] >> 16 & 0x3ff, x1 = scissor[2] & 0x3ff, y1 = scissor[2] >> 16 & 0x3ff;
+        if (x1 - x0 < 228 && y1 - y0 < 304) {
+            const float w[4] = {x0 / 120.f - 1.f, (x1 + 1) / 120.f - 1.f, y0 / 160.f - 1.f, (y1 + 1) / 160.f - 1.f};
+            if (!ground && b[0] <= w[0] && b[1] >= w[1] && b[2] <= w[2] && b[3] >= w[3]) {
+                std::memcpy(window, w, sizeof w);
+                ground = true;
+                return 1;
+            }
+            return ground && std::find(std::begin(kPlayKeys), std::end(kPlayKeys), key) != std::end(kPlayKeys) ? 2 : 0;
+        }
+    }
+    constexpr float past = 8.f / 120.f;   // (a mark at the map's edge: half of it)
+    if (!ground || IsFont(key) || std::find(std::begin(kPlayKeys), std::end(kPlayKeys), key) != std::end(kPlayKeys)) return 0;
+    return b[0] >= window[0] - past && b[1] <= window[1] + past && b[2] >= window[2] - past && b[3] <= window[3] + past ? 2 : 0;
+}
+extern "C" float albw_hud_map_opacity(void) { return std::clamp(P::corner_map_opacity.load(std::memory_order_relaxed), .2f, 1.f); }
 extern "C" int albw_hud_group(uint32_t key, const float b[4]) {
-    if ((key == kRupeeIcon || key == kFont) && b[0] > .7f && b[3] < -.55f) return PieceAt(P::HudRupees) < 0 ? -1 : 0;
+    if ((key == kRupeeIcon || IsFont(key)) && b[0] > .7f && b[3] < -.55f) return PieceAt(P::HudRupees) < 0 ? -1 : 0;
     if (PieceAt(P::HudItems) < 0) return -1;
     {
         std::lock_guard<std::mutex> g(keys_lock);
@@ -1024,6 +1249,7 @@ extern "C" int albw_hud_group(uint32_t key, const float b[4]) {
 }
 // ...its scale of its own (0: the reference's height, the rupees')
 extern "C" float albw_hud_group_scale(int group) {
+    if (group == 4) return std::clamp(P::corner_map_size.load(std::memory_order_relaxed), .25f, .8f);   // (the minimap)
     return group >= 1 && group <= 2 ? kSlotScale : 0.f;
 }
 // ...and where it goes: its bottom edge (clip x) and right edge (clip y, from the right) in the top screen, at its
@@ -1039,6 +1265,11 @@ void PlaceBox(int piece, float w, float h, float* bottom, float* right) {
     const float stack = StackBefore(piece), side = kHudSide / 200.f * uy;
     *bottom = at < 3 ? ex - kHudBottom / 120.f - stack - h : -ex + kHudBottom / 120.f + stack;
     *right = col == 0 ? ey - side - w : col == 2 ? -ey + side : -w * .5f;
+    float lo = 0.f, hi = 0.f;   // a talk window there: above it at the bottom, below it at the top (#9)
+    if (DialogNow(&lo, &hi)) {
+        if (at >= 3 && hi < 0.f) *bottom = std::max(*bottom, hi + kHudBottom / 120.f + stack);
+        else if (at < 3 && lo > 0.f) *bottom = std::min(*bottom, lo - kHudBottom / 120.f - stack - h);
+    }
 }
 }  // namespace
 extern "C" void albw_hud_anchor(int group, const float ref[4], float h, float wy, float* dx0, float* dy0) {
@@ -1050,11 +1281,18 @@ extern "C" void albw_hud_anchor(int group, const float ref[4], float h, float wy
         const float ring = 2.f * 25.f * kSlotScale / 120.f;                // the X ring's height (clip)
         const float ring_w = 2.f * 25.f * kSlotScale / 200.f * uy;         // ...and width (clip, across)
         const float pitch = 70.f * kSlotScale / 200.f * uy;                // slot to slot (clip, across)
+        // the row as high as its badges reach: placed by the rings alone, the view's top edge cut the letters off (#9)
+        const float row = ring + kBadgeOver * kSlotScale / 120.f;
         float bottom = 0.f, right = 0.f;
-        PlaceBox(P::HudItems, pitch + ring_w, ring, &bottom, &right);
+        PlaceBox(P::HudItems, pitch + ring_w, row, &bottom, &right);
         *dx0 = bottom + ring * .5f - h * .5f;   // (each slot's middle on the row's)
         *dy0 = right + static_cast<float>(2 - group) * pitch;   // (Y's right edge the row's, X's a pitch in)
-        albw_hud_note(P::HudItems, ring);
+        albw_hud_note(P::HudItems, row);
+        return;
+    }
+    if (group == 4) {   // the minimap: by default under the equipped items
+        PlaceBox(P::HudMap, wy, h, dx0, dy0);
+        albw_hud_note(P::HudMap, h);
         return;
     }
     PlaceBox(P::HudRupees, wy, h, dx0, dy0);
@@ -1063,7 +1301,7 @@ extern "C" void albw_hud_anchor(int group, const float ref[4], float h, float wy
 
 // ---- the touch screen's controls on buttons (input.c, each VBlank) ----
 // - ZL (the pad's Back, the keyboard's M) pulls the touch screen up over the view in play (the map, the pins, the zoom,
-//   Gear and Items), and puts it away, as it is let go without another button (Back + RB, Back + LB, Back + Start are
+//   Gear and Items), and puts it away, as it is pressed and not with another button (Back + RB, Back + LB, Back + Start are
 //   the port's); B puts it away too. While it is up the game gets no buttons: the sticks move the pointer, A or ZR (L3,
 //   C) touches where it points (held: a finger held, to drag a pin), and L and R (LB, RB) touch Gear and Items.
 // - Gear (the pad's LT, the keyboard's N) touches the touch screen's Gear button in play; the game's own Select (RT,
@@ -1072,7 +1310,7 @@ extern "C" void albw_hud_anchor(int group, const float ref[4], float h, float wy
 //   moves the pointer and ZR touches.
 // The mouse touches either directly (video.c, albw_panel_touch).
 namespace {
-constexpr uint32_t kA = 1u << 0, kB = 1u << 1, kSelect = 1u << 2, kStart = 1u << 3, kZL = 1u << 14, kZR = 1u << 15, kGear = 1u << 13;   // (Gear: input.c's B_GEAR)
+constexpr uint32_t kA = 1u << 0, kB = 1u << 1, kSelect = 1u << 2, kStart = 1u << 3, kZL = 1u << 14, kZR = 1u << 15, kGear = 1u << 13, kMinimap = 1u << 12;   // (input.c's B_GEAR, B_MINIMAP)
 constexpr uint32_t kChord = 0xF0Fu;   // A, B, Select, Start, R, L, X, Y: a button pressed with ZL (Back) makes it a chord
 constexpr uint32_t kDpad = 0xF0u, kCircle = 0xF0000000u;
 // video.c: one of the port's gamepad combos went off (Back + RB, Back + LB, Back + Start). Its last button never reaches
@@ -1081,6 +1319,9 @@ constexpr uint32_t kDpad = 0xF0u, kCircle = 0xF0000000u;
 std::atomic<bool> zl_chord_note{false};
 }
 extern "C" void albw_pad_combo_fired(void) { zl_chord_note = true; }
+extern "C" int albw_quick_menu_press(int which);   // quick_menus.cpp: Gear (1) or Items (2) pressed; 0: not here
+extern "C" int albw_warp_map_cancel(void);   // quick_menus.cpp: the bell's map of the weathervanes given up; 0: not here
+extern "C" void albw_touch_note(int x, int y);
 extern "C" int albw_footer_input(uint32_t*, uint32_t, int*, int*, int*, int*, int*) { return 0; }
 extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
     static bool zl_was = true, b_was = true, b_held, zl_chord, gear_was = true;
@@ -1090,16 +1331,29 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
     last = now;
     const uint32_t b = *buttons;
     const bool zl = (b & kZL) != 0, back = (b & kB) != 0, gear = (b & kGear) != 0;
-    *buttons &= ~(kZL | kZR | kGear);   // (the game, made for the 3DS of 2011, has no ZL or ZR; Gear is the port's)
+    *buttons &= ~(kZL | kZR | kGear | kMinimap);   // (the game, made for the 3DS of 2011, has no ZL or ZR; Gear and the minimap are the port's)
     const Frame kind = FrameKind();
     const bool original = P::original.load(std::memory_order_relaxed), settings = albw_overlay_visible() != 0;
-    // ZL (the pad's Back) acts as it is let go, unless another button came with it: Back + RB and Back + LB save and load
-    // states, Back + Start opens the settings, and none of them pulls the map up
-    if (zl && !zl_was) zl_chord = false;
+    static bool minimap_was = true;
+    const bool minimap = (b & kMinimap) != 0;
+    if (minimap && !minimap_was && kind == FramePlay && !original && !settings) {
+        albw_minimap_switch();
+    }
+    minimap_was = minimap;
+    // ZL (the pad's Back) acts as it is pressed (2026-12-29, the user: at once; until then as it was let go). Back + RB and
+    // Back + LB save and load states, Back + Start opens the settings: another button coming while it is held makes it one of
+    // those, and the map goes back to what it was
+    static bool zl_acted, zl_before;   // (the map changed by this press; what it was before it)
+    if (zl && !zl_was) zl_chord = zl_acted = false;
+    const bool chord_was = zl_chord;
     if (zl && ((b & kChord) || settings)) zl_chord = true;
     if (zl_chord_note.exchange(false)) zl_chord = true;
-    const bool zl_tap = !zl && zl_was && !zl_chord;
+    const bool zl_tap = zl && !zl_was && !zl_chord, zl_undo = zl_chord && !chord_was && zl_acted;
     // the map pulled up / put away
+    if (zl_undo) {
+        map_panel = zl_before;
+        std::fprintf(stderr, "[input] the touch screen as before (Back with another button)\n");
+    }
     bool shown = map_panel.load(std::memory_order_relaxed);
     if (kind != FramePlay || original || settings) {
         if (shown && kind != FramePlay && kind != FrameNone) {
@@ -1108,13 +1362,24 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
             std::fprintf(stderr, "[input] the touch screen put away (a menu)\n");
         }
     } else {
-        if (zl_tap) {
+        if (zl_tap && !shown && Dimmed()) {   // (someone talking, or the game paused: the map came up dark over it, 2026-12-12)
+            std::fprintf(stderr, "[input] the touch screen left alone (ZL: the pad's Back): a dialog or the pause\n");
+        } else if (zl_tap) {
+            // the bell's map of the weathervanes: put away, it was still up in the game, and Link stood there looking at it until
+            // it was pulled up again and canceled (#55): canceled with it
+            const bool cancel = shown && WarpMap() && albw_warp_map_cancel();
+            zl_before = shown && !cancel;
+            zl_acted = true;
             shown = !shown;
             std::fprintf(stderr, "[input] the touch screen %s (ZL: the pad's Back)\n", shown ? "pulled up" : "put away");
-        } else if (shown && back && !b_was && map_row.load(std::memory_order_relaxed)) {
+        } else if (shown && back && !b_was && MapRow()) {
             shown = false;
             b_held = true;
             std::fprintf(stderr, "[input] the touch screen put away (B)\n");
+        }
+        if (shown && WarpChosen()) {
+            shown = false;
+            std::fprintf(stderr, "[input] the touch screen put away (a weathervane chosen: Irene flies there)\n");
         }
         map_panel = shown;
     }
@@ -1131,9 +1396,11 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
     if (map_up) *buttons &= ~kSelect;
     if (gear && !gear_was && map_up) std::fprintf(stderr, "[input] the Gear control (LT) left alone: the map is up\n");
     if (gear && !gear_was && kind == FramePlay && !original && !settings && !shown) {
-        tap_x = 112;
-        tap_y = 225;
-        tap_until = now + 0.12;
+        if (!albw_quick_menu_press(1)) {   // (quick_menus.cpp: its button as pressed on a pad; a touch counts as it is let go)
+            tap_x = 112;
+            tap_y = 225;
+            tap_until = now + 0.12;
+        }
         std::fprintf(stderr, "[input] the touch screen's Gear (the Gear control: LT)\n");
     }
     gear_was = gear;
@@ -1182,11 +1449,12 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
     // first hours' layout and the later one, where Irene's bell is left of them)
     static bool l_was, r_was;
     const bool l = (b & (1u << 9)) != 0, r = (b & (1u << 8)) != 0;
-    const bool own_map = map_row.load(std::memory_order_relaxed);   // (the map itself: not Irene's weathervane map)
+    const bool own_map = MapRow();   // (the map itself: not Irene's weathervane map)
     if (modal && own_map && ((l && !l_was) || (r && !r_was))) {
         tap_x = l && !l_was ? 112 : 240;
         tap_y = 225;
-        tap_until = now + 0.12;
+        if (albw_quick_menu_press(tap_x == 112 ? 1 : 2)) albw_touch_note(tap_x, tap_y);   // (the game goes on first, as for a touch there)
+        else tap_until = now + 0.12;
         std::fprintf(stderr, "[input] the touch screen's %s (%s)\n", tap_x == 112 ? "Gear" : "Items", tap_x == 112 ? "L" : "R");
     }
     l_was = l; r_was = r;
@@ -1211,6 +1479,74 @@ extern "C" int albw_injected_touch(uint32_t* buttons, int* x, int* y) {
         return 1;
     }
     return 0;
+}
+
+// ---- the map up: the game stopped, as while Items or Gear is open (#36) ----
+// The game stops play with its world's node in the task tree: of the node's word at +0x44, bit 0 leaves its own update out
+// and bit 1 its children's (Items and the pause set both and clear them as they close; the map lives elsewhere, and goes on). The
+// same two bits are set here as the tree's walk comes to that node, with a bit of the port's beside them (the walk looks at
+// those two alone), so a stop of ours is known for one after a save state too, whatever was up as it was made. Not in an online
+// room (the others play on). A touch on the touch screen's row of buttons or its slots (Gear, Items, the bell: each the
+// game's own, some answered by the world) lets it go first.
+namespace {
+const GameAddr kWalk{0x00490BD8u}, kWorldUpdate{0x001E30D0u}, kScenes{0x00712468u};
+constexpr uint32_t kGamePaused = 0x22;      // (SceneMgr: play stopped by the game itself, for Items, Gear or the pause)
+constexpr uint32_t kStopped = 3u, kOurs = 1u << 30;
+uint32_t world_node;                        // (the game's thread: the hooks')
+std::atomic<double> stop_not_until{0.0};    // (a touch lets it go for so long)
+bool StopWanted() {
+    if (!P::map_pauses.load(std::memory_order_relaxed) || !MapPanelShown() || P::original.load(std::memory_order_relaxed)) return false;
+    if (Seconds() < stop_not_until.load(std::memory_order_relaxed) || WarpMap() || Dimmed()) return false;
+    return !CoopNet::Active() || CoopNet::GetStatus().phase != CoopNet::InRoom;
+}
+void WorldUpdateHook(CPU* c) { world_node = c->r[5]; }   // (called from the walk: r5 the node)
+void WalkHook(CPU* c) {
+    const uint32_t node = c->r[0], flags = rd32(node + 0x44);
+    if (node != world_node && !(flags & kOurs)) return;
+    if (StopWanted()) {
+        if (flags & kStopped) return;   // (stopped: ours already, or the game's own)
+        wr32(node + 0x44, flags | kStopped | kOurs);
+        std::fprintf(stderr, "[state] the game stopped: the map is up\n");
+    } else if (flags & kOurs) {
+        const uint32_t scenes = kScenes ? rd32(kScenes) : 0;
+        const bool menu = FrameKind() == FrameMenu ||   // (Items or Gear open: the stop is the game's by now, maybe not yet drawn)
+                          (scenes >= 0x00100000u && k_region_state(scenes) && rd8(scenes + kGamePaused));
+        wr32(node + 0x44, flags & ~(kOurs | (menu ? 0u : kStopped)));
+        std::fprintf(stderr, "[state] the game goes on%s\n", menu ? " to its menu" : "");
+    }
+}
+void InstallMapStop() {
+    // (the walk's first instructions as this game has them: push {r4-r6, lr}; mov r5, r0; ldr r0, [r0, #0x44])
+    if (!kWalk || !kWorldUpdate || rd32(kWalk) != 0xE92D4070u || rd32(kWalk + 4) != 0xE1A05000u || rd32(kWalk + 8) != 0xE5900044u) {
+        std::fprintf(stderr, "albw: the game's tasks are not walked where this game walks them: it goes on while the map is up\n");
+        return;
+    }
+    rt_add_call_hook(kWalk, WalkHook);
+    rt_add_call_hook(kWorldUpdate, WorldUpdateHook);
+}
+}  // namespace
+// input.c: a touch the game gets, the pointer's, a button's or the mouse's
+extern "C" void albw_touch_note(int x, int y) {
+    bool own = y >= kRowTop;
+    for (const Slot& s : kSlots) own |= std::hypot(static_cast<float>(x) - s.x, static_cast<float>(y) - s.y) < s.r;
+    if (own) stop_not_until.store(Seconds() + .6, std::memory_order_relaxed);
+}
+
+// touch_controls.cpp (#45): what the game shows, which says what the touch controls are (albw.h). Where nothing of the touch
+// screen's is up before a file is played (the title, the story in paintings, the opening) the game waits for A
+extern "C" int albw_touchpad_mode(void) {
+    if (P::original.load(std::memory_order_relaxed)) return ALBW_TOUCH_3DS;
+    switch (FrameKind()) {
+    case FrameTitle: case FrameStory: return ALBW_TOUCH_TAP;
+    case FrameNone: if (phase.load(std::memory_order_relaxed) != PhaseGame) return ALBW_TOUCH_TAP; break;
+    case FrameMenu:
+        if (ItemGoingIn()) return ALBW_TOUCH_TALK;
+        return EquipScreen() != Equip::None ? ALBW_TOUCH_EQUIP : ALBW_TOUCH_MENU;
+    case FramePlay: if (MapPanelShown()) return ALBW_TOUCH_MAP; break;
+    default: break;
+    }
+    float lo, hi;   // (a talk window; a shop's leaves the touch screen lit)
+    return Dimmed() || DialogNow(&lo, &hi) ? ALBW_TOUCH_TALK : ALBW_TOUCH_PLAY;
 }
 
 // input.c: the right stick is the pointer's (1: over a menu), the sticks both are (2: the touch screen pulled up), or
@@ -1251,6 +1587,23 @@ uint32_t PlayerField(uint32_t at, uint32_t off, uint32_t size) {
     if (base < 0x00100000u || !k_region_state(base + off) || !k_region_state(base + off + size - 1)) return 0;
     return base + off;
 }
+// Straight movement (the CONTROLS tab, off by default; #44): the game adds 5 degrees to the stick's direction wherever it
+// turns it into Link's (0x54C998, 0x54CB00), so up went up and a little left, right went right and a little up. It keeps
+// them in one word, set as it starts and never again (0x5E333C): 0 there, or the game's own. The word is part of a save
+// state, so it is looked at each frame; any other value there is not this word, and is left alone.
+void StraightStick() {
+    constexpr uint32_t kOwn = 0x038E38E4;   // (5 of 360 degrees, of a whole turn's 2^32)
+    const uint32_t at = Rel(0x00710DBCu);
+    if (!at || !k_region_state(at)) return;
+    const bool on = P::straight_stick.load(std::memory_order_relaxed);
+    const uint32_t now = rd32(at);
+    static bool own_seen = false;   // (0 before the game has set it)
+    if (now == kOwn) own_seen = true;
+    if (!own_seen || (now != kOwn && now != 0) || now == (on ? 0 : kOwn)) return;
+    wr32(at, on ? 0 : kOwn);
+    static int told = 0;
+    if (told != (on ? 1 : 0)) { told = on ? 1 : 0; std::fprintf(stderr, "[settings] straight movement %s\n", on ? "on: the stick's direction as it is" : "off: the game's own 5 degrees"); }
+}
 void ApplyCheats() {
     {   // PWR_ALBW_PLAYERDBG=1: the player's data each second (a test)
         static int dbg = -1; static double last;
@@ -1266,6 +1619,7 @@ void ApplyCheats() {
             std::fprintf(stderr, " camera mgr %08x\n", cm);
         }
     }
+    StraightStick();
     if (!cheats_ok) return;
     const uint32_t on = ALBW::Cheats::enabled.load(std::memory_order_relaxed);
     static uint32_t told;
@@ -1384,8 +1738,26 @@ bool TurnedProjection(uint32_t a) {   // a world camera's projection at the 3DS'
     return Fs(rd32(a)) == 0.f && Fs(rd32(a + 0x14)) == 0.f && p01 > 0.f && p10 < 0.f && std::fabs(p01 / -p10 - 400.f / 240.f) < .01f;
 }
 std::atomic<uint32_t> culling_widened{0};
+// the world camera as the game last culled with it: its place and the way back from what it looks at (r3: its turned
+// axes and its place, 3 x 4), and how many times it was seen (neighbours.cpp; on the game's thread, as that)
+float world_cam[6];
+unsigned world_cam_seen;
+std::mutex world_view_lock;   // (the whole of it, for the names over the other players: coop.cpp, on the overlay's thread)
+float world_view[12], world_view_cot;
 void WidenCulling(CPU* c) {
     const float g = WideGain(), z = ZoomOut(), across = g * z, up = z;
+    if (TurnedProjection(c->r[1]) && c->r[3] >= 0x00100000u && k_region_state(c->r[3]) && k_region_state(c->r[3] + 47)) {
+        float m[12];
+        for (uint32_t i = 0; i < 12; i++) m[i] = Fs(rd32(c->r[3] + 4 * i));
+        const float len = m[2] * m[2] + m[6] * m[6] + m[10] * m[10];
+        if (std::fabs(len - 1.f) < .01f) {
+            for (int i = 0; i < 3; i++) { world_cam[i] = m[4 * i + 3]; world_cam[3 + i] = m[4 * i + 2]; }
+            world_cam_seen++;
+            std::lock_guard<std::mutex> g(world_view_lock);
+            std::memcpy(world_view, m, sizeof m);
+            world_view_cot = Fs(rd32(c->r[1] + 4));
+        }
+    }
     if (!(across > 1.f) || !TurnedProjection(c->r[1]) || !TurnedProjection(c->r[2])) return;
     const float k = 1.f / (across * 1.04f), kv = up > 1.f ? 1.f / (up * 1.04f) : 1.f;
     uint32_t copy = (c->r[13] - 0x400u) & ~15u;
@@ -1425,13 +1797,30 @@ void FrustumHook(CPU* c) {
     c->s[3] = Ws(mid + half);
 }
 }  // namespace
+// neighbours.cpp: the world camera's place (3) and the way back from what it looks at (3), and how many times it was seen
+extern "C" unsigned albw_world_camera(float out[6]) {
+    std::memcpy(out, world_cam, sizeof world_cam);
+    return world_cam_seen;
+}
+// coop.cpp: the world camera's axes and place (3 x 4, as culled with) and the cotangent of half its height, the zoom in it
+extern "C" int albw_camera_view(float m[12], float* cot) {
+    std::lock_guard<std::mutex> g(world_view_lock);
+    std::memcpy(m, world_view, sizeof world_view);
+    *cot = world_view_cot / ZoomFactor();
+    return world_view_cot > 0.f;
+}
 // pica_sw.c screen_quad_probe: the camera zoom's frustum scale now (1/zoom; 1 when none), a layer about the camera put back
 // at the 3DS's framing by it
 extern "C" float albw_zoom_factor(void) { return ZoomFactor(); }
 extern "C" void albw_sm3dl_fixes_install(void) {
     { extern void albw_rumble_install(void); albw_rumble_install(); }   // (rumble_glue.cpp: the sound-effect cues)
     { extern void albw_neighbours_install(void); albw_neighbours_install(); }   // (neighbours.cpp: the terrain past the area)
+    { extern void albw_coop_install(void); albw_coop_install(); }   // (coop.cpp: the other players' Links)
     { extern void albw_messages_install(void); albw_messages_install(); }   // (font_glyphs.cpp: the delete prompt's buttons)
+    { extern void albw_quick_menus_install(void); albw_quick_menus_install(); }   // (quick_menus.cpp: Items and Gear up at once)
+    { extern void albw_hero_mode_install(void); albw_hero_mode_install(); }   // (hero_mode.cpp: a new file's choice of Hero Mode)
+    { extern void albw_seamless_install(void); albw_seamless_install(); }   // (seamless.cpp: from one overworld area into the next)
+    InstallMapStop();
     // (the function's first instructions as this game has them: push {r4-r7, lr}; mov r4, r0)
     const char* cull = std::getenv("PWR_ALBW_WIDE_CULLING");
     if (cull && *cull == '0') std::fprintf(stderr, "albw: the game culls for the 3DS's view (PWR_ALBW_WIDE_CULLING=0)\n");

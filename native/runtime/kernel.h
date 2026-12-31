@@ -50,6 +50,7 @@ typedef struct KThread {
     int finished;
     int prio;             /* 0 = highest, as on the 3DS */
     int beside;           /* a game mod's thread on the 3DS's other core: below every game thread (kernel.c sched_prio) */
+    int core1;            /* one of the game's own for the 3DS's other core: gives way to its equals on the first (kernel.c sched_prio) */
     int ready;            /* runnable and waiting for the run token */
     int in_svc; uint32_t svc_num, svc_r[6], svc_lr, svc_cmd;   /* the svc it is in (k_hang_report) */
     const char *svc_ipc;          /* SendSyncRequest's service (k_frame_where) */
@@ -112,6 +113,7 @@ void k_wait_outside_begin(const char *what);  /* a guest thread waits outside th
 void k_wait_outside_end(void);
 uint64_t k_ticks(void);                       /* ARM11 system ticks (268 MHz) since boot */
 void k_vblank_mark(uint64_t period_ns, uint64_t late_ns);   /* main.c: a VBlank given to the game, its tick late_ns ago (the frame timer, #73) */
+void k_sleep_loose_ns(int64_t ns);             /* ... within a millisecond, never spinning (a game thread that looks at something every so often) */
 void k_sleep_ns(int64_t ns);                   /* sleep to within microseconds (svcSleepThread, the VBlank tick) */
 void k_set_power_saving(int on);               /* k_sleep_ns waits on the timer alone, without its last-millisecond loop */
 int  k_power_saving(void);

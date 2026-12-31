@@ -1,0 +1,551 @@
+class 006F4C80 ObjFairyContactDelegate
+class 006EA688 KinStaShopTalker
+class 006E861C MessageFlowPlayer
+class 006DF7B4 TalkFlowPlayer
+class 006E6094 ShadowLinkFruit
+class 006EAC1C DemoBgmTrackCommand
+same S_00291CF0 RoomExit
+same S_00291EC0 PlayerStateMgr
+same S_00291EC0_10 PlayerObject
+same S_NpcShopManKinSta_AE4 EaseOutAngle
+same S_00512B7C sead::Vector3f
+same S_00193988 sead::Vector3f
+same S_00512EE4 sead::Vector3f
+same S_004D1D84 MapField
+same S_004D1C40 MapField
+same S_005229E8 Animator
+same S_0043D310 MainSystemBase
+same S_0043D634 MainSystemBase
+same S_00446C4C FieldMap
+same S_0054D884 ActorShapeTable
+same S_0054DD78 MessageInfo
+same S_00541674 StaffCreditMgr
+same S_00574678 StaffCredit
+same S_004C403C SaveMgr
+same S_002960B4 BgmMgr
+same S_003043B4 MojDoorHolocaust
+same S_0030441C MojDoorHolocaust
+same S_003045CC MojDoorHolocaust
+same S_00304808 MojDoorHolocaust
+same S_00304BBC MojDoorHolocaust
+same S_003042B8 MojDoorHolocaust
+same S_00537E40 Bgm
+enum Actor/Item/ObjFairyKind s32 { cObjFairyKind_Hover = 0, cObjFairyKind_Heal = 1, cObjFairyKind_Release = 2, cObjFairyKind_Revive = 3, cObjFairyKind_Drop = 4 }
+enum Actor/Player/PlayerStateGroup u8 { cPlayerStateGroup_Move = 0, cPlayerStateGroup_Damage = 1, cPlayerStateGroup_Sword = 2, cPlayerStateGroup_Shield = 3, cPlayerStateGroup_FireRod = 4, cPlayerStateGroup_Bow = 5, cPlayerStateGroup_Hammer = 6, cPlayerStateGroup_Tornade = 7, cPlayerStateGroup_Swim = 8, cPlayerStateGroup_Dash = 9, cPlayerStateGroup_Boomerang = 10, cPlayerStateGroup_HookShot = 11, cPlayerStateGroup_SandRod = 12, cPlayerStateGroup_IceRod = 13, cPlayerStateGroup_StageChange = 14, cPlayerStateGroup_PreWall = 15, cPlayerStateGroup_Carry = 16, cPlayerStateGroup_PushPull = 17, cPlayerStateGroup_Door = 18, cPlayerStateGroup_GetDemo = 19, cPlayerStateGroup_Demo = 20, cPlayerStateGroup_Talk = 21, cPlayerStateGroup_Die = 22, cPlayerStateGroup_Item = 23, cPlayerStateGroup_RS = 24 }
+enum Message/SpeakerKind s8 { cSpeakerKind_None = -1, cSpeakerKind_Default = 0, cSpeakerKind_Zelda = 1, cSpeakerKind_Hilda = 2, cSpeakerKind_Medium = 3, cSpeakerKind_ShopManRental = 4, cSpeakerKind_ShadowLink = 5, cSpeakerKind_Telephone = 6, cSpeakerKind_Signboard = 7, cSpeakerKind_SignboardStone = 8, cSpeakerKind_Inpa = 9, cSpeakerKind_HintGhost = 10, cSpeakerKind_FairyBig = 11, cSpeakerKind_HildaTelepathy = 12, cSpeakerKind_Maple = 13, cSpeakerKind_PriestGirl = 14, cSpeakerKind_WoodGirl = 15, cSpeakerKind_SahasGirl = 16, cSpeakerKind_ZoraQueen = 17, cSpeakerKind_Mountaineer = 18, cSpeakerKind_Sahasrahla = 19, cSpeakerKind_MapleTelepathy = 20, cSpeakerKind_SahasrahlaTelepathy = 21, cSpeakerKind_SignboardRental = 22, cSpeakerKind_ZeldaTelepathy = 23, cSpeakerKind_Demo10 = 24, cSpeakerKind_Telepathy = 25 }
+size ObjFairyContactDelegate 10
+size KinStaShopTalker 2C
+size DemoBgmTrackCommand 18
+file ObjFairy Actor/Item/ObjFairy
+file F_0028FD08 Actor/Player/PlayerStateMgrResurge
+file F_002900EC Actor/Player/PlayerStateMgrWalkSpeed
+file F_00290210 Actor/Player/PlayerStateMgrKinStaAbsorb
+file F_00290248 Actor/Player/PlayerStateMgrFlowRail
+file F_00290320 Actor/Player/PlayerStateMgrDamageIce
+file F_002903E8 Actor/Player/PlayerStateMgrWarpSages
+file F_00290470 Actor/Player/PlayerStateMgrBell
+file F_00290614 Actor/Player/PlayerStateMgrDamageFire
+file F_00290824 Actor/Player/PlayerStateMgrSwimAtHeight
+file F_00291520 Actor/Player/PlayerStateMgrBoyoyon
+file F_002915C0 Actor/Player/PlayerStateMgrSwimFlowing
+file F_002916D0 Actor/Player/PlayerStateMgrRSWait
+file F_00291708 Actor/Player/PlayerStateMgrSwordRecoil
+file F_00291814 Actor/Player/PlayerStateMgrWarpHole
+file F_00291A0C Actor/Player/PlayerStateMgrHammerRecoil
+file F_00291A70 Actor/Player/PlayerStateMgrWinded
+file F_00291C30 Actor/Player/PlayerStateMgrWarpFloor
+file F_00291CCC Actor/Player/PlayerStateMgrTalk
+file F_00291CF8 Actor/Player/PlayerStateMgrNextRoom
+file F_00291F28 Actor/Player/PlayerStateMgrPickup
+file F_00291F60 Actor/Player/PlayerStateMgrResult
+file F_00291FE0 Actor/Player/PlayerStateMgrNetRecoil
+file F_0029218C Actor/Player/PlayerStateMgrGetDemo
+file F_002923B8 Actor/Player/PlayerStateMgrWalkToExit
+file F_002923F8 Actor/Player/PlayerStateMgrOneAnm
+file F_002924D8 Actor/Player/PlayerStateMgrSwordReplace
+file F_002926DC Actor/Player/PlayerStateMgrDemoPosition
+file F_00292740 Actor/Player/PlayerStateMgrTelepathy
+file NpcShopManKinSta Actor/Npc/NpcShopManKinSta
+file C_006E861C Event/MessageFlowPlayer
+file C_006DF7B4 Event/TalkFlowPlayer
+file C_006E6094 Actor/Enemy/ShadowLinkFruit
+file C_006DAA8C Scene/TaskPlayRecord
+file F_0029383C Save/SaveDataDeactivate
+file F_00293AE4 Save/SaveDataReset
+file F_00293CF0 Sound/BgmMgrIndoorVolume
+file F_00293DA0 Sound/BgmMgrPlayNow
+file F_00294404 Sound/BgmMgrPlay
+file F_00294C64 Sound/BgmMgrBardSong
+file F_00294DD8 Sound/BgmMgrHomeMenu
+file F_00294F4C Sound/BgmMgrLocationVolume
+file F_00294F74 Sound/BgmMgrPrepareBardSong
+file F_002954A4 Sound/BgmMgrBattleRoom
+file F_00295A8C Sound/BgmMgrPlayerDown
+file F_00295B74 Sound/BgmMgrStopPlaying
+file F_00296044 Sound/BgmMgrPlayerDownEnd
+file F_00296098 Sound/BgmMgrKinStaAbsorb
+file C_006EAC1C Cutscene/DemoBgmTrackCommand
+file MojDoorHolocaust Actor/Object/MojDoorHolocaust
+file C_006DA494 Actor/Player/PlayerStateMgr
+note ObjFairy mArgs[1] is an ObjFairyKind and mArgs[2] how far it flies about; mArgs[3] is 1 if it heals a Shadow Link instead of the player.
+note 0028FD08 Falls back to false when no bottle with a fairy is left; in StreetPass battles only the bottles in the item slots count.
+note 004E7200 A placed fairy flies about its start position; the others fly on, and turn away from a wall that they meet.
+note 004E6420 Circles closer and closer around the one whom it heals.
+note 004E6E60 The model hangs in the air above the position.
+note 00556BD4 How far the model leans because of the way the player faces.
+note 0029180C Used by the fruit that stops everybody.
+note 002920E0 The Shadow Link's purple potion.
+note 00292428 Holds the sword up to the sky, as after getting the Triforce.
+note 00290208 Mother Maiamai draws the player in with her breath.
+note 0029237C Back to standing still after the item was held up.
+note KinStaShopTalker Speaks for Mother Maiamai: hands the name of the chosen item to the text.
+note NpcShopManKinSta Mother Maiamai: her young ones walk to her, for every ten of them she draws in an item and hands it back in a better form, and for all of them the great spin.
+note NpcShopManKinSta.mKinStaPositions Points of her first rail: where the young ones that came stand.
+note NpcShopManKinSta.mKinSta10Positions Points of her third rail: where the big ones that ten became stand.
+note NpcShopManKinSta.mItemModels The nine items as they are, then the nine in their better form.
+note NpcShopManKinSta.mKinStaNum Young ones that stand with her now, 0 to 10.
+note NpcShopManKinSta.mWalkingKinStaNum Young ones of the player's that have still to set off.
+note NpcShopManKinSta.mAbsorbsPlayer Draws in the player for the great spin instead of an item.
+note 0054B9D8 Found ones that aren't with the player any more; for the credits as they were when the file was loaded.
+note 0051BFCC Mother Maiamai's explanation: the message gives the touch screen to the map until the player has pressed its Maiamai button.
+note MessageFlowPlayer A flowchart whose messages are shown in the window that fits the speaker.
+note TalkFlowPlayer The flowchart of a conversation: keeps a list of everybody who takes part, and lets them turn to one another.
+note MessageFlowPlayer.mReplacesMainTalker Whoever joins becomes the main speaker.
+note 003A53B0 False when a message is still open: it is closed first.
+note SoundMgr.mPlaysSwordPutInSound A flowchart can ask for the sound of the sword's going back into its sheath.
+note TalkFlowPlayer.mPlayerTurnsBody The flowchart said that the player turns to the other one with the whole body; otherwise only when they look the same way.
+note 0030B134 Whom a number in a flowchart means: 0 the speaker, 0x64 the player, 0x65 Zelda, 0xC8 to 0xCA the attention points.
+note 0054B238 Part 0 is the lower half of the node's parameter, parts 1 and 2 are the bytes above it.
+note 0030C78C Lets the camera follow the walking actor, then goes on with the flowchart.
+note FlowPlayer.mReplacesMainTalker Whoever joins becomes the main speaker.
+note FlowPlayer.mSpeakerKind Which window the messages get; belongs to MessageFlowPlayer.
+note ShadowLinkFruit The fruit that Shadow Link eats: one stops the player and lets the monsters attack, with the other one Shadow Link gets away.
+note TaskPlayRecord After the staff roll: shows the player's record, then once whether the hard mode is open, and goes to the file select.
+note StaffCreditMgr What the staff roll and the play record show on the upper screen.
+note 004C403C False while the save file is busy or the console goes to sleep: ask again.
+note 00293D10 Starts it even while the manager holds back other music (mCanStart).
+note 00293DA0 The music of the field goes on more quietly inside a house.
+note 002954A4 The music while the doors of a room are shut until all monsters are beaten: 0 and 1 the usual one, 2 the long one; some dungeon music changes to its second track instead.
+note 00295ABC Waits for the end of the falling sound, then the game over music begins.
+note 002960B4 Mother Maiamai's music changes to its second track.
+note DemoBgmTrackCommand Fades one track of the music at its frame of a cutscene.
+note MojDoorHolocaust Shuts behind the player for a fight and opens when all monsters of the room are beaten. One of the doors of a room leads, the others follow it.
+note MojDoorHolocaust.mLeaderId The door of the room whose second argument is 1; it tells the others to open.
+note MojDoorHolocaust.mIsCloseEventWanted The door shut while another event ran: its own event has been asked for already.
+note SwitchDoorBase.mIsFollower Another door of the room runs the camera event for this one, too.
+note PlayerStateMgr.mHasSafePoints Off in a few fields, where walking doesn't renew the place to come back to.
+field ObjFairyContactDelegate 4 ObjFairy* mOwner
+field ObjFairyContactDelegate 8 s32 mFunction[2]
+field ObjFairy 4D4 ActorModel* mFairyModel
+field ObjFairy 4D8 Animator* mAnimator
+field ObjFairy 4DC CollisionShape* mFairyShape
+field ObjFairy 4E0 Shadow* mFairyShadow
+field ObjFairy 508 s32 mTargetId
+field ObjFairy 50C s32 mCatcherId
+field ObjFairy 510 s32 mModelAngle
+field ObjFairy 514 s32 mCircleSpeed
+field ObjFairy 518 Timer mGoalTimer
+field ObjFairy 524 f32 mShapeHalfHeight
+field ObjFairy 528 sead::Vector3f mGoalPosition
+field ObjFairy 534 sead::Vector3f mMovement
+field ObjFairy 540 f32 mHeightOffset
+field ObjFairy 544 f32 mDepthOffset
+field ObjFairy 548 f32 mRange
+field ObjFairy 54C f32 mGoalRange
+field ObjFairy 550 f32 mTurnRange
+field ObjFairy 554 f32 mCircleRadius
+field ObjFairy 558 f32 mCircleShrinkSpeed
+field ObjFairy 55C bool mIsAlongWall
+field ObjFairy 55D bool mWasAlongWall
+field ObjFairy 55E bool mIsNetted
+field ObjFairy 55F bool mTurnsClockwise
+field ObjFairy 560 bool mKeepsTurnDirection
+field ObjFairy 561 bool mHasRevivedPlayer
+field ObjFairy 563 bool mIsForShadowLink
+field ObjFairy 564 bool mIsInCrossBattle
+field PlayerStateSword 157 bool mTouchesPickupItem
+field PlayerStateMgr 4C PlayerStateArg mStateArg
+field PlayerStateMgr 7E u8 mAreaChangeKind
+field PlayerStateMgr 140 sead::Vector3f mNextFloorDirection
+field PlayerStateMgr 14C f32 mNextFloorDistance
+field KinStaShopTalker 28 u8 mItemNameIndex
+field NpcShopManKinSta 98C sead::Vector3f mKinStaPositions[10]
+field NpcShopManKinSta A04 sead::Vector3f mKinSta10Positions[10]
+field NpcShopManKinSta A7C ActorModel* mItemModels[18]
+field NpcShopManKinSta AC4 ActorModel* mShownItemModel
+field NpcShopManKinSta AC8 s32 mItemJoint
+field NpcShopManKinSta ACC s32 mKinStaNum
+field NpcShopManKinSta AD0 s32 mWalkingKinStaNum
+field NpcShopManKinSta AD4 bool mIsActionDone
+field NpcShopManKinSta AD8 ItemId mSelectedItem
+field NpcShopManKinSta ADC ActorHeap mItemModelHeap
+field NpcShopManKinSta AE0 u8 mGetItem
+field NpcShopManKinSta AE1 bool mIsSelectCanceled
+field NpcShopManKinSta AE4 EaseOutAngle* mEaseOut
+field NpcShopManKinSta AE8 bool mAbsorbsPlayer
+field NpcShopManKinSta AEC MapField* mMapField
+field NpcShopManKinSta AF0 KinStaShopTalker mShopTalker
+field NpcShopManKinSta B1C s32 mHasRequestedTalk
+field SelectPowerUp 15C ItemId mSelectedItem
+field MenuMgr 134 SpeakerKind mSpeakerKind
+field MenuMgr 33D bool mHasMessageLostFocus
+field FlowPlayer 90 u8 mMessagePosition
+field SoundMgr 80 bool mPlaysSwordPutInSound
+field TalkFlowPlayer 158 bool mPlayerTurnsBody
+field Talker 10 bool mTurnsBody
+field FlowPlayer 145 SpeakerKind mSpeakerKind
+field FlowPlayer 146 bool mShowsNumbers
+field FlowPlayer 147 bool mReplacesMainTalker
+field ShadowLinkFruit 34 ActorModel* mStopFruitModel
+field ShadowLinkFruit 38 ActorModel* mEscapeFruitModel
+field ShadowLinkFruit 3C u8 mIsEscapeFruit
+field C_006F314C AC bool mIsDone
+field C_006F314C AD bool mIsHardMode
+field DemoBgmTrackCommand 4 s32 mFrame
+field DemoBgmTrackCommand 8 s32 mKind
+field DemoBgmTrackCommand C s32 mTrack
+field DemoBgmTrackCommand 10 f32 mVolume
+field DemoBgmTrackCommand 14 s32 mFadeFrames
+field MojDoorHolocaust 4E4 Timer mOpenTimer
+field MojDoorHolocaust 4F0 s32 mLeaderId
+field MojDoorHolocaust 4F4 s32 mOtherDoorIds[4]
+field MojDoorHolocaust 504 s16 mBgmKind
+field MojDoorHolocaust 508 CameraEvent* mCameraEvent
+field MojDoorHolocaust 50C Timer mCameraTimer
+field MojDoorHolocaust 518 bool mIsEventWanted
+field MojDoorHolocaust 519 bool mIsOpenSoundPlayed
+field MojDoorHolocaust 51A bool mIsOpenedByRequest
+field MojDoorHolocaust 51B bool mHasFoundOtherDoors
+field MojDoorHolocaust 51C bool mIsCloseEventWanted
+field MojDoorHolocaust 51D bool mIsCameraRunning
+field MojDoorHolocaust 51E bool mStartsOpen
+field SwitchDoorBase 4BC bool mIsFollower
+field StaffCredit 4BD bool mAreRightsWanted
+field DoorBase 495 bool mHasClosed
+field DoorBase 496 bool mHasOpened
+field BgmMgr 1A6 bool mHasPlayedBardSong
+field PlayerStateMgr 115 bool mIsNextFloorInStage
+field PlayerStateMgr D0 bool mHasSafePoints
+slot Talker 34 const char* getStringFile()
+slot Talker 38 const char* getStringLabel()
+slot MessageFlowPlayer 4C void setMessageNumbers()
+slot DemoBgmTrackCommand 00 void execute(DemoMgr* demoMgr)
+func 004E69DC bool ObjFairy::onContact(ContactInfo* info)
+func 004E6E60 void ObjFairy::updateModelMatrix()
+func 004E7200 void ObjFairy::chooseGoal()
+func 004E7460 static void ObjFairy::spawnForShadowLink(s32* shadowLinkId)
+func 0028FD00 bool PlayerMgr::startResurge()
+func 0028FD08 bool PlayerStateMgr::startResurge()
+func 00556BD4 s32 PlayerMgr::getModelTiltAngle()
+func 00584DF8 f32 PlayerModel::getTiltFrontRate()
+func 00584E00 f32 ActorModel::getTiltFrontRate()
+func 002901D0 void PlayerMgr::startLikeLikeChew()
+func 002901D8 bool PlayerStateMgr::startLikeLikeChew()
+func 00290208 void PlayerMgr::startKinStaAbsorb()
+func 00290210 bool PlayerStateMgr::startKinStaAbsorb()
+func 00290614 void PlayerMgr::requestStageChange()
+func 002906A4 void PlayerMgr::damageWithFire(bool isFromBehind, s32 angle, s32 damage, f32 speed)
+func 002906B8 bool PlayerStateMgr::damageWithFire(bool isFromBehind, s32 damage, s32 angle, f32 speed)
+func 00290824 bool PlayerStateMgr::swimAtHeight(f32 height)
+func 00291708 void PlayerMgr::setGrabMatrix(sead::Matrix34f* matrix)
+func 0029180C void PlayerMgr::damageWithDizziness(s32 damage)
+func 00291814 bool PlayerStateMgr::damageWithDizziness(s32 damage)
+func 002918D8 void PlayerMgr::loseShield()
+func 002919CC void PlayerStateTalk::keepItemOut()
+func 00291CC4 void PlayerMgr::keepItemOut()
+func 00291CCC void PlayerStateMgr::keepItemOut()
+func 00291CF0 void PlayerMgr::setNextRoom(RoomExit* exit, sead::Vector3f* position)
+func 00291CF8 void PlayerStateMgr::setNextRoom(RoomExit* exit, sead::Vector3f* position)
+func 00291E20 void PlayerMgr::damageWithElectricity(s32 damage)
+func 00291E28 bool PlayerStateMgr::damageWithElectricity(s32 damage)
+func 00291EB8 bool PlayerMgr::startDamageGrab()
+func 00291EC0 bool PlayerStateMgr::startDamageGrab()
+func 00291F20 void PlayerMgr::onPickupItemTouch()
+func 00291F28 bool PlayerStateMgr::onPickupItemTouch()
+func 0031EFF0 bool PlayerStateSword::onPickupItemTouch()
+func 002920E0 void PlayerMgr::damageWithPotion(s32 damage)
+func 002920E8 bool PlayerStateMgr::damageWithPotion(s32 damage)
+func 0029237C void PlayerMgr::startWaitAnim()
+func 00292384 bool PlayerStateMgr::startWaitAnim()
+func 00292428 void PlayerMgr::startSkyward()
+func 00292430 bool PlayerStateMgr::startSkyward()
+func 00292460 void PlayerMgr::endTelepathy(bool holdsSword)
+func 00292468 bool PlayerStateMgr::endTelepathy(bool holdsSword)
+func 00292498 void PlayerMgr::startWaitTriForce()
+func 002924A0 bool PlayerStateMgr::startWaitTriForce()
+func 00292738 void PlayerMgr::startTelepathy(bool holdsSword)
+func 00292740 bool PlayerStateMgr::startTelepathy(bool holdsSword)
+func 002923F0 bool PlayerMgr::startPullSword(bool holdsSword)
+func 002923F8 bool PlayerStateMgr::startPullSword(bool holdsSword)
+func 0029218C bool PlayerStateMgr::startGetDemo(GetItem item, s32 giverId, bool isRental, ObjPendantDelegate* onEnd)
+func 0036174C bool PlayerMgr::startGetDemo(GetItem item, ObjPendantDelegate* onEnd)
+func 00361790 bool PlayerMgr::startRentalGetDemo(GetItem item)
+func 00377354 DeadTimer::DeadTimer(PlayerObject* player)
+func 006541DC void PlayerStateMgr::createStateGetDemo()
+func 006541F8 void PlayerStateMgr::createStateDash()
+func 00654214 void PlayerStateMgr::createStateDemo()
+func 00654230 void PlayerStateMgr::createStateDoor()
+func 0065424C void PlayerStateMgr::createStateDie()
+func 00654268 void PlayerStateMgr::createStateCarry()
+func 00654284 void PlayerStateMgr::createStateSwim()
+func 006542A0 void PlayerStateMgr::createStateTalk()
+func 006542BC void PlayerStateMgr::createStateSword()
+func 006542D8 void PlayerStateMgr::createStateHammer()
+func 006542F4 void PlayerStateMgr::createStateIceRod()
+func 00654310 void PlayerStateMgr::createStateMove()
+func 0065432C void PlayerStateMgr::createStateShield()
+func 00654348 void PlayerStateMgr::createStateDamage()
+func 00654364 void PlayerStateMgr::createStateFireRod()
+func 00654380 void PlayerStateMgr::createStateSandRod()
+func 0065439C void PlayerStateMgr::createStateTornade()
+func 006543B8 void PlayerStateMgr::createStateHookShot()
+func 006543D4 void PlayerStateMgr::createStatePushPull()
+func 006543F0 void PlayerStateMgr::createStateBoomerang()
+func 0065440C void PlayerStateMgr::createStateItem()
+func 00654428 void PlayerStateMgr::createStatePreWall()
+func 00654444 void PlayerStateMgr::createStateStageChange()
+func 0053F5E0 PlayerStateGroup PlayerStateMgr::getStateGroup()
+func 0053F5F4 PlayerStateGroup PlayerStateMgr::getPrevStateGroup()
+func 00426294 const char* getItemNameLabel(s32 index)
+func 00310218 void NpcShopManKinSta::loadPositions(ActorParam* param)
+func 0031080C void NpcShopManKinSta::updateItemModel()
+func 00310F64 NpcShopManKinSta::NpcShopManKinSta(ActorParam* param)
+func 0054B9D8 s32 getDeliveredKinStaNum()
+func 00512B7C void spawnKinSta(sead::Vector3f* position, s32 parentId)
+func 00512EE4 void spawnWalkingKinSta(sead::Vector3f* from, sead::Vector3f* to, s32 parentId)
+func 004D1C40 void MapField::playMapAnim(const sead::SafeString& name)
+func 004D1D84 void MapField::stopMapAnim(const sead::SafeString& name)
+func 005229E8 const char* Animator::getAnimName(s32 index)
+func 0051AC54 void MenuMgr::showKinStaButton()
+func 0051B06C void MenuMgr::hideKinStaButton()
+func 0051BFCC void MenuMgr::startTutorialKinsta()
+func 0051BA4C void MenuMgr::endTutorialKinsta()
+func 0043D310 void MainSystemBase::showKinStaButton()
+func 0043D634 void MainSystemBase::hideKinStaButton()
+func 0043DBB0 void MainSystemBase::startTutorialKinsta()
+func 0043D620 void MainSystemBase::endTutorialKinsta()
+func 00446C4C void FieldMap::showKinStaButton()
+func 0058DC8C bool MenuMgr::isSelectPowerUpClosed()
+func 0058DFDC ItemId MenuMgr::getSelectedPowerUp()
+func 003A4E00 void MessageFlowPlayer::updateSpeakerKind()
+func 003A53B0 bool MessageFlowPlayer::setSpeakerKind(SpeakerKind kind)
+func 0054B1A8 void MessageFlowPlayer::getMessage(MessageInfo* out)
+func 0054DD78 bool ActorShapeTable::getExtraName(MessageInfo* out)
+func 0051BF18 bool isTelepathySpeaker(SpeakerKind kind)
+func 0051B1D0 void MenuMgr::setSpeakerKind(SpeakerKind kind)
+func 0051B0C8 void MenuMgr::setSpeakerName(MessageInfo* name)
+func 00293D4C void BgmMgr::resetVolumeInTalk()
+func 004E9840 void SoundMgr::endTalk()
+func 0030B134 s32 TalkFlowPlayer::getActorId(s32 id)
+func 0030C710 TalkActor* TalkFlowPlayer::findSceneActor(s32 id)
+func 0030D510 void TalkFlowPlayer::clearTalkTarget(s32 id)
+func 0030D6D0 void TalkFlowPlayer::setTalkTarget(s32 id, s32 targetId, s32 turnsBody)
+func 0030DAE0 TalkActor* TalkFlowPlayer::findTalkActor(s32 id)
+func 0030DC44 Talker* TalkFlowPlayer::findTalker(s32 id)
+func 0030DE28 void TalkFlowPlayer::removeTalker(s32 id)
+func 0054B238 s32 TalkFlowPlayer::getParamPart(s32 index)
+func 0054B260 s32 TalkFlowPlayer::getParamByte(s32 index)
+func 0030C78C void FlowPlayer::calc()
+func 0042628C const char* KinStaShopTalker::getStringLabel()
+func 005602CC const char* KinStaShopTalker::getStringFile()
+func 0055AF00 const char* ShopTalker::getStringLabel()
+func 0055AEDC const char* ShopTalker::getStringFile()
+func 00383670 ShadowLinkFruit::ShadowLinkFruit(EnemyShadowLink* owner)
+func 00383484 void ShadowLinkWeapons::hideModels()
+func 003A3418 void ShadowLinkWeapons::removeItem(ShadowLinkItem item)
+func 003A2ABC void ShadowLinkWeapons::loadModels()
+func 003A3584 void ShadowLinkWeapons::updateModelVisibility()
+func 003A37D4 ShadowLinkWeapons::ShadowLinkWeapons(EnemyShadowLink* owner)
+func 004C6C50 void ShadowLinkMgr::useItem(ShadowLinkItem item)
+func 0029DC7C TaskPlayRecord::TaskPlayRecord(sead::TaskConstructArg* arg)
+func 0029E244 static StaffCreditMgr* StaffCreditMgr::createInstance(sead::Heap* heap)
+func 0029E2CC void StaffCreditMgr::showHardModeMessage(bool isFirstTime)
+func 0029E36C void StaffCreditMgr::closeStaffCredit()
+func 0029E380 void StaffCreditMgr::openPlayRecord()
+func 005415F4 bool StaffCreditMgr::isPlayRecordOfHardMode()
+func 0054161C bool StaffCreditMgr::isMessageClosed()
+func 00541648 bool StaffCreditMgr::isStaffCreditClosed()
+func 0054168C bool StaffCreditMgr::isPlayRecordDone()
+func 00541674 bool StaffCreditMgr::areNamesDone()
+func 00574678 bool StaffCredit::areNamesDone()
+func 004C403C bool SaveMgr::setHardModeUnlocked(bool isUnlocked)
+func 004EA0E0 void SoundMgr::forcePlayBgmNow(const sead::SafeString& name)
+func 00293CF0 void BgmMgr::endIndoorVolume(s32 frames)
+func 00293DA0 void BgmMgr::startIndoorVolume(s32 frames)
+func 00293F30 void BgmMgr::executeNormal()
+func 00293F44 void BgmMgr::stopInterrupted(s32 flags, s32 fadeFrames)
+func 0029549C void SoundMgr::startDoorBattleBgm(s32 kind)
+func 002954A4 void BgmMgr::startDoorBattle(s32 kind)
+func 00295B6C void SoundMgr::endDoorBattleBgm()
+func 00295B74 void BgmMgr::endDoorBattle()
+func 00295A8C void BgmMgr::lowerForRiddle()
+func 004EAB38 void SoundMgr::playRiddleSound(s32 isShort)
+func 00295ABC void BgmMgr::executePlayerDown()
+func 00296098 void BgmMgr::stopFlag10000()
+func 002960B4 void BgmMgr::startKinStaAbsorb()
+func 00569A3C bool SoundMgr::readStreamSoundInfo(s32 soundId, nw::snd::StreamSoundInfo* out)
+func 004EB8B8 void SoundMgr::setDemoBgmTrackVolume(s32 track, s32 frames, f32 volume)
+func 0030460C void MojDoorHolocaust::enterOpenStay()
+func 00304350 void MojDoorHolocaust::executeOpenStay()
+func 0030426C void MojDoorHolocaust::executeClose()
+func 003043B4 void MojDoorHolocaust::executeTurnBack()
+func 00304808 void MojDoorHolocaust::enterCloseStay()
+func 0030441C void MojDoorHolocaust::executeCloseStay()
+func 00304804 void MojDoorHolocaust::exitCloseStay(s32 next)
+func 00304830 void MojDoorHolocaust::enterWaitOpened()
+func 003045CC void MojDoorHolocaust::executeWaitOpened()
+func 003042B8 void MojDoorHolocaust::enterOpen()
+func 00304BBC void MojDoorHolocaust::executeOpen()
+func 00304878 void MojDoorHolocaust::findOtherDoors()
+func 003049A8 void MojDoorHolocaust::addOtherDoorsToEvents()
+func 00304A18 void MojDoorHolocaust::makeOtherDoorsFollow()
+func 00304C64 MojDoorHolocaust::MojDoorHolocaust(ActorParam* param)
+func 0053FADC bool PlayerStateMgr::isTurningBack()
+func 0053FAD4 bool PlayerMgr::isTurningBack()
+func 006916F0 bool containsText(const sead::SafeString& text, const sead::SafeString& part)
+func 00537E40 bool Bgm::isPlayingNameWith(const sead::SafeString& part)
+func 00540654 bool BgmMgr::isPlayingNameWith(const sead::SafeString& part)
+func 0029E358 void StaffCreditMgr::startRights()
+func 003406B8 void PlayerMover::restoreOldSafePoint()
+func 0052E410 bool PlayerMgr::isHardMode()
+func 0052E418 bool isHardMode()
+func 004E7B14 ObjFairy::ObjFairy(ActorParam* param)
+func 002933AC PlayerStateMgr::PlayerStateMgr(PlayerObject* player)
+func 00294404 Bgm* BgmMgr::play(const sead::SafeString& name, s32 delay, bool waitsForInterruption, bool waitsForEvent)
+var 0070F468 s32 sObjFairyTurnSpeed
+var 0070F46C s32 sObjFairyReturnTurnSpeed
+var 0070F470 s32 sObjFairyCircleSpeedStart
+var 0070F474 s32 sObjFairyCircleSpeedStep
+var 0070F478 s32 sObjFairyCircleSpeedGoal
+var 00786094 sead::Vector3f sObjFairyAppearOffset
+var 007860A0 sead::Vector3f sObjFairyFlyAwayVelocity
+var 007860AC sead::Vector3f sObjFairyFlyAwayAccel
+var 0077E738 NpcParam sNpcShopManKinStaParam
+var 0070EC20 sead::SafeString sNpcShopManKinStaItemJointName
+var 0070EC28 sead::SafeString sNpcShopManKinStaAbsorbMapAnimName
+var 0070EC30 sead::SafeString sNpcShopManKinStaAbsorbPlayerMapAnimName
+var 007145F0 const char* sItemNameUpperFileName
+var 007145F4 const char* sItemNameFileName
+var 00714608 const char* sItemNameLabels[26]
+var 007143BC sead::IDisposer* sStaffCreditMgrDisposer
+var 00712F58 const char* sHardModeOpenFanfareName
+var 00711E68 const char* sBgmNameDungeonCastlePlain
+var 00711E6C const char* sBgmNameDungeonGanonPlain
+var 006A33C8 u8 sPlayerStateCreators[1]
+local 004E635C restFrames=0,0.6.r0 goalX=b,0.3.r3 goalY=b,0.3.r12 goal=b30 difference=b24 toGoal=b48 scaled=b1024 step=b54
+local 004E6420 offset=b40 tiltSine=b34 tiltCosine=b30 fromCenter=b28 direction=b1034 clockwiseFromCenter=b1028 clockwiseDirection=b2034 modelAngle=66,0.12.r0 center=12,1.0.r5 tiltSineValue=39,0.7.s0 tiltTangent=2e,0.1.s0 clockwiseY=57,0.6.r1 clockwiseZ=57,0.6.r2 maxHeight=73,0.15.s0
+local 004E6744 shadowLinkMgr=28,0.2.r0 goalSpeedX=c,1.0.s0 accelX=6,0.5.s1 goalSpeedZ=d,0.7.s0
+local 004E6814 fromPlayer=b1034 playerDirection=b1028 offset=b40 catcherDirection=b34 fromCatcher=b28 angle=14,0.12.r0 catcherPosition=25,0.6.r5 kind=0,0.1.r0
+local 004E6AD8 offset=b30 angleFromRight=b24 angleFromLeft=b20 quarter=0,0.18.r0 distanceFromRight=1b,0.4.r6 goalX=2d,0.10.s1 offsetX=2d,0.11.s0
+local 004E6BFC vectors=b58 modelAngle=66,0.7.r0 center=c,0.1.r5 heightDifference=1b,0.10.s0 riseSpeed=2b,0.1.s0 turnsClockwise=60,1.0.r0 shadowLinkMgr=81,0.6.r0
+local 004E6E60 modelPosition=b20 shapeX=9,0.30.r0 shapeY=9,0.30.r2 shapeZ=9,0.30.r3 shapeCenterY=9,0.39.k-28
+local 004E702C request=b68
+local 004E70AC request=b70
+local 004E7200 offset=b38 wallOffset=b1038 forwardOffset=b2038 isFar=64,1.0.r0 distance=32,0.11.s17 padMgr=0,0.6.r1 offsetX=58,0.4.s0 offsetZ=58,0.5.s1 movementAngle=18,0.3.r6 randomAngle=6a,0.3.r0 goalFrames=80,1.0.r0 kind=0,0.5.r0
+local 004E7460 param=b2d0
+local 004E74E8 param=b2d8
+local 004E75A0 isTaken=19,0.4.r0 shadowLinkMgr=14,0.1.r0
+local 004E763C push=b2c oldPosition=b20 timer=13,0.3.r0 isPushed=2c,0.14.r0
+local 004E7878 difference=b1050 lookPosition=b50 toGoal=b3c turnSpeed=35,1.0.r0 playerOffsetX=0,0.6.s0 playerOffsetZ=0,0.8.s1 angleToGoal=29,0.8.r0 goalAngle=29,0.10.r3 turnStep=4e,0.4.r1 onGround=3d,0.5.r0 fallSpeed=67,1.0.s16 goalTime=69,0.7.r1 goalOffsetX=83,0.4.s0 goalOffsetZ=83,0.5.s1 goalDistanceX=75,0.4.s0 goalDistanceZ=75,0.5.s1 kind=29,0.9.r7
+local 004E7B14 request=ba8 groundFrom=bbc groundTo=b4c range=0,0.76.s0 turnChance=1cd,0.15.s0 angle=1cd,0.5.r0 mapMgr=146,0.120.r9 groundHeight=1ee,0.20.s0 heightAboveGround=1ee,0.23.s0 groundY=238,0.21.r0 kind=9c,0.29.r0 isForShadowLink=0,0.92.r0
+local 00556BD4 direction=b20 tiltFrontRate=0,0.12.s16
+local 0028FD08 result=0,0.2.r0 bottleItem=16,0.3.r0 otherBottleItem=25,0.4.r0 hasChanged=37,0.2.r0
+local 0028FE08 hasChanged=c,0.0.r0
+local 002900EC speed=2c,0.3.s16
+local 0030FAA0 isInTutorial=6b,0.2.r0 menuMgr=6b,0.4.r0 displayFlags=7a,0.4.r1 itemNameIndex=95,0.0.r1 menuFlags=50,0.3.r0 otherMenuFlags=61,0.5.r0
+local 0030FD44 ownedItem=18,0.0.r4 checkedItem=32,0.3.r4 weakerItem=6d,0.0.r4 upgradedNum=32,0.2.r5 product=32,0.4.r0 playerMgr=0,0.2.r0
+local 0030FF14 modelIndex=6b,0.0.r1 itemIndex=64,0.0.r1 getItem=77,0.0.r0 itemModel=6e,0.0.r0
+local 00310218 mapRails=f,0.3.r1 railIndex=f,0.4.r0 rail=17,1.1.r0 point=1a,0.0.r1 pointEnd=1a,0.2.r3 pointData=21,0.0.r14 index=21,0.1.F0 pointX=21,0.4.s2 pointY=21,0.5.s1 pointZ=21,0.6.s0 kinStaPosition=21,0.2.r0 otherMapRails=30,0.1.r0 otherRailIndex=30,0.2.r1 otherRail=36,1.1.r0 otherPoint=39,0.0.r1 otherPointEnd=39,0.2.r3 otherPointData=40,0.0.r14 otherIndex=40,0.1.F0 otherPointX=40,0.4.s2 otherPointY=40,0.6.s0 otherPointZ=40,0.6.s1 kinSta10Position=40,0.2.r0
+local 003103B4 actorMgr=55,0.0.r0 kinSta=7a,0.0.r0 otherActorMgr=b,0.10.r0 otherKinSta=36,0.0.r0
+local 00310628 goal=14,1.1.r1 oldState=2a,0.2.r0 prevState=44,0.1.r2 newState=5e,0.0.r2 stateName=53,0.3.r0
+local 0031080C jointMatrix=b48 itemModel=12,0.0.r0 isShown=12,0.1.r1 itemModelPtr=a,1.0.r0
+local 003108E4 startX=0,0.10.r1 startY=0,0.11.r2 startZ=0,0.9.s0 menuFlags=22,0.3.r0
+local 003109A8 option=b10
+local 0054B9D8 total=0,0.3.r4 delivered=10,0.2.r0 saveMgr=c,0.1.r0
+local 00512B7C param=b2d0
+local 00512EE4 param=b2d8
+local 004D1C40 isOther=34,0.0.r0 animator=e,0.1.r6 tracks=37,0.0.r0
+local 00625410 shiftedTimer=68,0.1.r0
+local 00625764 waitFrames=e,1.0.r0
+local 00290210 state=0,0.2.r0
+local 0030B134 actorId=b,1.0.r0 result=15,1.1.r0
+local 0030D120 speakerDirection=b3c playerDirection=b2c isChanged=92,0.0.r0 speakerActor=5b,0.10.r0 playerMgr=5b,0.22.r0 talker=80,1.0.r0 nextNode=89,0.5.r0 specialId=4d,0.0.F1
+local 0030D384 turnsBody=48,0.3.r6 targetId=48,0.7.r5 menuMgr=23,0.1.r0
+local 0030D510 speakerActor=11,0.4.r5 talkerActor=b,0.1.r5 talker=8,0.1.r6 otherActor=4b,0.2.r5 targetedActor=5a,0.1001.r0
+local 0030D6D0 target=0,0.6.r4 talkerOfId=b,0.3.r7 checkedActor=36,0.1.r0 turningActor=50,0.1.r0 targetActor=69,0.1.r0
+local 0030D960 number0=a,0.6.r0 number1=a,0.18.r0 number2=a,0.30.r0 label=39,0.4.r0 file=39,0.12.r0
+local 0030DAE0 actor=21,0.0.r4
+local 0030DB7C isReversed=22,1.0.r5 rail=24,0.2.r0 menuMgr=d,0.1.r0
+local 0030DC44 actorId=3,0.2.r7 candidate=a,0.1.r4 found=18,0.0.r8
+local 0030DE28 leavingTalker=2c,0.7.r0 node=a,0.8.r0
+local 0030DF20 end=0,0.4.r8 talker=0,0.6.r4 nextNode=0,0.9.r5
+local 0030DFA0 talker=e,0.2.r5 mainNode=1d,0.2.r0 playerNode=33,0.5.r0 actorNode=15,0.1.r0
+local 0051C0C4 info=b18 messageFile=11,0.1.r3 writer=19,1.0.r0 writerText=1c,0.2.r3 writerFile=1c,0.2.r12
+local 0051C090 writer=6,1.0.r0
+local 0054B3F0 isDone=b,1.0.r0 menuMgr=5,0.1.r0
+local 0054B430 nextNode=13,0.3.r1 isInvolved=1d,1.0.r0
+local 00290248 state=0,0.5.r0
+local 00290328 lifeChange=12,0.6.r0
+local 002906B8 lifeChange=17,0.6.r0 nextState=27,0.0.r0
+local 00290824 position=b18 swimmer=11,0.7.r0 stageMgr=0,0.2.r0
+local 00291520 state=8,0.2.r0
+local 002915C0 group=7,0.2.r0
+local 00291814 nextState=0,0.3.r5 lifeChange=1f,0.6.r0
+local 00291A70 correctedMover=41,0.0.r0 pushedMover=5f,0.0.r0 currentState=20,0.8.r0 nextStateInAir=4b,0.2.r0 nextState=3d,0.1.r0
+local 00291CF8 direction=b1030 exitSine=b30 exitCosine=b28 toExit=b24 distance=a,0.17.s16
+local 00291E28 lifeChange=12,0.6.r0
+local 00291EC0 isStarted=13,1.0.r0
+local 00291F60 state=7,0.4.r0 anim=13,1.0.r1 isStarted=19,0.0.r0
+local 00292018 state=0,0.4.r0
+local 00292064 state=0,0.3.r0
+local 0029208C isStarted=0,0.6.r0 state=9,0.3.r5
+local 002920E8 lifeChange=15,0.6.r0
+local 0029218C shownItem=0,0.1.r5 runningEvent=2c,0.2.r3 group=3b,0.1.r1 eventMgr=2c,0.0.r2 demoState=5e,0.4.r0 clothesLevel=48,0.0.r0
+local 00292384 state=0,0.2.r0
+local 002923B8 isRequested=c,1.0.r0
+local 002923F8 state=0,0.3.r0
+local 00292430 state=0,0.2.r0
+local 00292468 state=0,0.3.r0
+local 002924A0 state=0,0.2.r0
+local 002924D8 state=0,0.3.r0
+local 00292740 state=0,0.3.r0
+local 002933AC cameraEvent=0,0.40.r0 waitEvent=39,0.2.r0 gameOverEvent=43,0.2.r0 getDemoEvent=4a,0.2.r0 roomChangeEvent=51,0.2.r0 bellEvent=58,0.2.r0 catchInsectEvent=65,1.2.r0 creator=66,0.113.r0 creatorAdjust=66,0.114.r1 creatorOwner=66,0.116.r2
+local 00293AE4 newFileId=21,0.2.r1 shadowLinks=1b,0.1.r0
+local 0029DC40 classId=b10
+local 0029E244 mgr=6,0.3.r0 disposer=d,0.4.r0
+local 004C403C newChecksum=17,0.8.r0
+local 00293D4C bgm=f,0.2.r1 end=3,0.5.r0
+local 003A4C94 newKind=c,0.2.r5 menuMgr=0,0.4.r0
+local 003A5354 isDone=14,0.0.r0 menuMgr=0,0.2.r0 closedMenuMgr=a,0.0.r0
+local 003A5400 name=b38 info=b28 speakerActor=3f,0.1.r0 linkedActor=46,0.1.r0 placementId=46,0.5.r1 namedActor=4e,0.4.r0
+local 003A4E00 newKind=6e,0.1.r5
+local 0054B1A8 text=b18 messageMgr=0,0.13.r0
+local 0054DD78 label=b10 isFound=a,0.11.r0
+local 00293DC0 list=13,1.0.r7 playerMgr=23,1.9.r0
+local 00294404 canStart=0,0.5.F0
+local 0029450C preparingEnd=7,0.4.r10 nextNode=f,0.22.r5 preparedList=28,0.1.r0 preparedOffset=2c,0.1.r11 preparedBgm=2c,0.2.r4 preparedEnd=2c,0.4.r10 nextPreparedNode=2c,0.5.r5
+local 00294C64 playedSong=19,0.2.r0 fanfareL=19,0.2.r2
+local 00294D18 end=a,0.3.r6
+local 00294DD8 end=2,1.7.r6
+local 00294E80 end=8,0.5.r6
+local 00294F74 eventMgr=0,0.2.r7
+local 0029536C end=24,0.3.r7 stoppingBgm=35,0.4.r4 stoppingEnd=35,0.5.r6 stoppingOffset=35,0.3.r5
+local 00295ABC isSoundOver=f,1.0.r0
+local 00295D34 list=31,1.0.r6 isAnySound=7,1.0.r10 nextNode=b,0.4.r5 end=b,0.6.r7
+local 00295E40 preparingEnd=9,0.4.r10 nextNode=29,0.1.r5 preparedOffset=31,0.1.r11 preparedBgm=31,0.2.r4 preparedEnd=31,0.4.r10 nextPreparedNode=31,0.5.r5
+local 00295FA0 end=9,0.3.r6
+local 00296044 stageMgr=3,0.1.r1
+local 002960B4 end=6,0.5.r7
+local 002954A4 battleName=bbc battleEndName=b90 isEnemyBgm=6c,0.5.r0 usesTracks=23,0.0.r0 streamInfo=bc0 length=f9,0.10.r6 appendAt=117,0.2.r5 appendNum=11d,0.3.r4 room=12b,0.1.r0 newLength=131,0.9.r0 end=2a,0.3.r6 bgm=2a,0.4.r4 soundMgr=45,0.0.r0
+local 00295B74 streamInfo=b68 end=16,0.3.r6 soundMgr=30,0.0.r0
+local 00304610 cameraPosition=b28
+local 00304834 isVisible=0,0.1.r0
+local 00304878 ownRoom=0,0.6.r9 door=0,0.20.r4 actorMgr=0,0.12.r0 doorNum=0,0.14.r7 closeFlag=0,0.8.r6
+local 0030441C doorId=2c,0.0.r1 door=2f,0.4.r6
+local 003049A8 doorId=a,0.0.r1
+local 00304A18 doorId=c,0.0.r1 door=f,0.4.r5
+local 00304AEC timer=10,0.3.r0
+local 003042B8 openFrames=9,0.12.r0
+local 00304C64 cameraEvent=0,0.38.r0 body=48,0.3.r0 rotation=b8c turn=b68 fileName=bd8 isSameRotation=e8,1.0.r0 changedFlags=ed,0.1.r0 rotationFlags=126,0.3.r0 scaledModel=12b,0.6.r0 isSameScale=14b,1.0.r1 scaleFlags=16e,0.7.r1 ownerId=b44
+local 003831E4 arg=b60 oldHeap=a,1.0.r7 stopModel=10,0.10.r0 escapeModel=10,0.23.r0
+local 003835E4 shadowLinkMgr=0,0.4.r0

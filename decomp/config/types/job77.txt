@@ -1,0 +1,558 @@
+class S_003F7BE8 nw::eft::ParticleStripe
+class S_003EF244 nw::eft::ParticleRenderer
+class S_003F2234 nw::eft::StripeVertexCommands
+same S_003EA524_ nw::eft::Particle
+same S_003EA524 nw::eft::Particle
+same S_003E728C nw::eft::Particle
+same S_003EF31C nw::eft::Particle
+same S_003F0A54 nw::eft::Particle
+same S_003F11B8 nw::eft::Particle
+same S_003F1204 nw::eft::Particle
+same S_003F1234 nw::eft::Particle
+same S_003F17EC nw::eft::Particle
+same S_003F1A80 nw::eft::Particle
+same S_003F165C nw::eft::Particle
+same S_003F6B40 nw::eft::Particle
+same S_003F41F8 nw::eft::Particle
+same S_003EE34C nw::eft::Particle
+same S_003EE5C4 nw::eft::Particle
+same S_003F06D8 nw::eft::Particle
+same S_003F167C nw::eft::Particle
+same S_003EF924 nw::eft::Particle
+same S_003F2E98__ nw::eft::Particle
+same S_003F31AC_ nw::eft::Particle
+same S_003F31AC_30 nw::eft::Particle
+same S_003F2234__0 nw::eft::Particle
+same S_003E728C_ nw::eft::EmitterInstance
+same S_003EAA08 nw::eft::EmitterInstance
+same S_003F1234_144 nw::eft::EmitterInstance
+same S_003F17EC_144 nw::eft::EmitterInstance
+same S_003F2E98___144 nw::eft::EmitterInstance
+same S_003F31AC__144 nw::eft::EmitterInstance
+same S_003F31AC_30_144 nw::eft::EmitterInstance
+same S_003F2234__0_144 nw::eft::EmitterInstance
+same S_003F06D8_144 nw::eft::EmitterInstance
+same S_003EF924_144 nw::eft::EmitterInstance
+same S_003F44EC_ nw::eft::EmitterInstance
+same S_003E728C__18 nw::eft::EmitterSet
+same S_003E728C__1C nw::eft::EmitterController
+same S_003EF31C_138 nw::eft::EmitterData
+same S_003F0A54_138 nw::eft::EmitterData
+same S_003F17EC_138 nw::eft::EmitterData
+same S_003EE34C_138 nw::eft::EmitterData
+same S_003F6B40_138 nw::eft::EmitterData
+same S_003F2234__5814 nw::eft::EmitterData
+same S_003F2E98___148_5814 nw::eft::EmitterData
+same S_003F31AC__144_D8 nw::eft::EmitterData
+same S_003F31AC_30_138 nw::eft::EmitterData
+same S_003F06D8_138 nw::eft::EmitterData
+same S_003F0010 nw::eft::EmitterData
+same S_003F44EC nw::eft::EmitterData
+same S_003F7BE8_5874 nw::eft::ParticleStripe
+same S_003F7BE8_5870 nw::eft::ParticleStripe
+same S_003F2E98___148 nw::eft::ParticleStripe
+same S_003F2234_ nw::eft::ParticleStripe
+same S_003E728C_60 nw::eft::AlphaAnim
+same S_003EF31C_60 nw::eft::AlphaAnim
+same S_003F0A54_60 nw::eft::AlphaAnim
+same S_003F06D8_60 nw::eft::AlphaAnim
+same S_003EF924_60 nw::eft::AlphaAnim
+same S_003E728C_6C nw::eft::ScaleAnim
+same S_003EF31C_6C nw::eft::ScaleAnim
+same S_003F0A54_6C nw::eft::ScaleAnim
+same S_003F06D8_6C nw::eft::ScaleAnim
+same S_003EF924_6C nw::eft::ScaleAnim
+same S_003EF31C_130 sead::Matrix34f
+same S_003EF31C_134 sead::Matrix34f
+same S_003F0A54_130 sead::Matrix34f
+same S_003F0A54_134 sead::Matrix34f
+same S_003F17EC_134 sead::Matrix34f
+same S_003F1204_130 sead::Matrix34f
+same S_003F06D8_130 sead::Matrix34f
+same S_003F06D8_134 sead::Matrix34f
+same S_003F167C_134 sead::Matrix34f
+same S_003EF924_130 sead::Matrix34f
+same S_003EF924_134 sead::Matrix34f
+same S_003E1980 sead::Vector3f
+same S_003E1980_ sead::Vector3f
+same S_00722A3C nn::gxlow::Command
+same S_003F6E84 nw::eft::ShaderProgram
+struct nw::eft::AlphaAnim 10
+struct nw::eft::ScaleAnim 18
+struct nw::eft::StripeHistory 58
+struct nw::eft::StripeData 28
+struct nw::eft::FluctuationData C
+struct nw::eft::FieldRandomData 10
+struct nw::eft::FieldMagnetData 18
+struct nw::eft::FieldSpinData C
+struct nw::eft::FieldCollisionData C
+struct nw::eft::FieldConvergenceData 14
+struct nw::eft::FieldPosAddData 10
+struct Crc8Table 101
+struct nw::eft::SinCosSample 10
+struct nn::math::SinCosSample 10
+size nw::eft::Particle 158
+size nw::eft::ParticleStripe 5880
+size nw::eft::TextureAnim 78
+size nw::eft::ParticleRenderer 20
+size nw::eft::ParticleCommands B0
+file C_006EFE34 Library/EmitterComplexCalc
+file F_003E19E8 Library/MathHermitePivotLookAt
+file F_003E1E9C Library/MathFrustumRotation
+file F_003E2FBC Math/Crc
+file F_003E31E8 Library/GxLowInitialize
+file F_003E3370 Library/GxLowInterrupts
+file F_003E356C Library/GxLowRequests
+file F_003E3C78 Library/GxLowCommandsInFlight
+file F_003E3CB0 Library/GxLowReadHwRegs
+file F_003E3D2C Library/GxLowWriteHwRegs
+file F_003E3DD8 Library/GxLowCommands
+file F_003E3F14 Library/GxLowEnableInterrupts
+note 003E1980 Writes the vector with a length of 1, or the fallback if it has no length.
+note 003EA528 Takes a particle out of its emitter's list, frees its stripe and returns the next particle.
+note 003EA664 Emits particles from the outline of a flat rectangle, as many as the emission rate asks for.
+note 003EAA08 Lets the particle's alpha and size waver along a wave table.
+note 003EAA88 Emits particles from inside a flat circle or a part of one; the caliber is the width of the ring that is left.
+note 003EAE54 Emits particles from inside a ball, or from a cap of it around a direction.
+note 003EBE38 Emits particles at even distances along a line.
+note 003ECD88 Emits a particle from each point of a table of evenly spread directions on a sphere.
+note 003EB564 Turns the particle around an axis and pushes it away from it.
+note 003EBB60 Pulls the particle to a point, which can follow the emitter.
+note 003EBD0C Moves the particle by a fixed step, in the emitter's directions or the world's.
+note 003EBDB4 Adds a random velocity every few frames.
+note 003EC100 Stops the particle at a floor or lets it bounce off it.
+note 003ECC68 Moves the particle a part of the way to a point.
+note 003EDE3C One step of a particle that isn't drawn.
+note 003ED284 One step of a child particle that isn't drawn.
+note 003F0A54 One step of a particle, with its values written into the command list on the way.
+note 003EF31C One step of a child particle, with its values written into the command list on the way.
+note 003F17EC Writes a particle that stands still into the command list.
+note 003F1234 Writes a child particle that stands still into the command list.
+note 003F4E98 Adds the particle's place to its stripe and emits children when it is time.
+note 003F58E8 Emits the children of one particle.
+note 003F6740 Like calcColorAnim, for a particle whose age already went up in this frame.
+note 003F6B40 Sets one of the particle's two colors from an animation of three colors.
+note 003F6A20 Counts a particle; 8 of them are drawn together.
+note 003F1AB8 Draws the stripe behind each particle.
+note 003F23C4 Draws one stripe that goes through all particles of the emitter.
+note 003F2234 Writes the two edges of a stripe at one point of its history.
+note 003EF244 Draws what is left in the batch and puts the registers back; returns the end of the commands.
+note 007161F4 Finish a particle: which one depends on what the shader uses (1 direction, 2 rotation, 4 a model instead of a square, 8 the emitter's matrix).
+note 007162E8 Emit particles, by the shape of the emitter's volume.
+note 003E1A24 Hermite interpolation whose slopes are per frame.
+note 003E1A70 Turns a projection matrix for the way the screen is built in.
+note 003E21EC Counts the bits that are set.
+note 003E2FBC Table of the CRC-8 with the polynomial 7.
+note 006BE07C Sine and cosine of 256 directions, each with the way to the next one.
+field nw::eft::AlphaAnim 8 s32 mStartFrame
+field nw::eft::AlphaAnim C s32 mEndFrame
+field nw::eft::ScaleAnim 10 s32 mStartFrame
+field nw::eft::ScaleAnim 14 s32 mEndFrame
+field nw::eft::Particle 4 s32 mLife
+field nw::eft::Particle 8 sead::Vector3f mPosition
+field nw::eft::Particle 20 sead::Vector3f mVelocity
+field nw::eft::Particle 44 sead::Vector3f mRotation
+field nw::eft::Particle 60 nw::eft::AlphaAnim* mAlphaAnim
+field nw::eft::Particle 6C nw::eft::ScaleAnim* mScaleAnim
+field nw::eft::Particle 130 sead::Matrix34f* mMatrixRT
+field nw::eft::Particle 134 sead::Matrix34f* mMatrixSRT
+field nw::eft::Particle 138 nw::eft::EmitterData* mData
+field nw::eft::Particle 13C nw::eft::Particle* mPrev
+field nw::eft::Particle 140 nw::eft::Particle* mNext
+field nw::eft::Particle 148 nw::eft::ParticleStripe* mStripe
+field nw::eft::Particle 14C s32 mType
+field nw::eft::Particle 150 u32 mRandom
+field nw::eft::Particle 154 f32 mChildEmitCounter
+field nw::eft::EmitterInstance 2A0 s32 mDrawnChildNum
+field nw::eft::EmitterInstance 2A4 s32 mStripeVertexNum
+field nw::eft::EmitterInstance A4 sead::Vector3f mRandomScale
+field nw::eft::EmitterCommands 18 u32* mStateCommands[2]
+field nw::eft::EmitterCommands 20 s32 mStateCommandSizes[2]
+field nw::eft::EmitterController C s32 mVisibilityFlags
+field nw::eft::EmitterSet 0 nw::eft::System* mSystem
+field nw::eft::EmitterSet 210 sead::Vector2f mEmissionScale
+field nw::eft::EmitterSet 218 sead::Vector2f mParticleScale
+field nw::eft::EmitterSet 220 sead::Vector3f mVolumeScale
+field nw::eft::EmitterSet 238 f32 mAlpha
+field nw::eft::EmitterSet 23C f32 mOutwardSpeedRatio
+field nw::eft::EmitterSet 240 f32 mDirectionSpeedRatio
+field nw::eft::EmitterSet 248 sead::Vector3f mAddedVelocity
+field nw::eft::EmitterSet 254 sead::Vector3f mDirection
+field nw::eft::EmitterSet 260 s32 mStartFrame
+field nw::eft::EmitterSet 281 bool mHasDirection
+field nw::eft::EmitterData 4 u32 mFlags
+field nw::eft::EmitterData 17E u8 mSphereTableIndex
+field nw::eft::EmitterData 17F bool mHasRandomSweepStart
+field nw::eft::EmitterData 181 bool mEmitsByDistance
+field nw::eft::EmitterData 182 bool mHasVolumeLatitude
+field nw::eft::EmitterData 250 s32 mVolumeType
+field nw::eft::EmitterData 260 s32 mSweepStart
+field nw::eft::EmitterData 264 s32 mSweepAngle
+field nw::eft::EmitterData 26C f32 mCaliber
+field nw::eft::EmitterData 270 f32 mVolumeLatitude
+field nw::eft::EmitterData 274 sead::Vector3f mVolumeLatitudeDirection
+field nw::eft::EmitterData 280 f32 mLineCenter
+field nw::eft::EmitterData 284 sead::Vector3f mVolumeScale
+field nw::eft::EmitterData 2C4 f32 mEmissionRate
+field nw::eft::EmitterData 2D8 f32 mOutwardSpeed
+field nw::eft::EmitterData 2DC f32 mDirectionSpeed
+field nw::eft::EmitterData 2E4 sead::Vector3f mDirection
+field nw::eft::EmitterData 2F4 sead::Vector3f mRandomVelocity
+field nw::eft::EmitterData 304 sead::Vector3f mGravity
+field nw::eft::EmitterData 324 s32 mMeshType
+field nw::eft::EmitterData 328 s32 mBillboardType
+field nw::eft::EmitterData 338 nw::eft::TextureAnim mTextureAnims[2]
+field nw::eft::EmitterData 428 s32 mColorTypes[2]
+field nw::eft::EmitterData 4B8 f32 mColorScale
+field nw::eft::EmitterData 508 sead::Vector3f mParticleRotation
+field nw::eft::EmitterData 514 sead::Vector3f mRandomParticleRotation
+field nw::eft::EmitterData 520 sead::Vector3f mAngularVelocity
+field nw::eft::EmitterData 52C sead::Vector3f mRandomAngularVelocity
+field nw::eft::EmitterData 544 s32 mShaderIndex
+field nw::eft::EmitterData 548 u32 mChildFlags
+field nw::eft::EmitterData 54C u16 mFieldFlags
+field nw::eft::EmitterData 54E u16 mFluctuationFlags
+field nw::eft::EmitterData 550 u16 mStripeFlags
+field nw::eft::EmitterData 556 u16 mFieldOffset
+field nw::eft::EmitterData 558 u16 mFluctuationOffset
+field nw::eft::EmitterData 55A u16 mStripeOffset
+field nw::eft::EmitterData 560 s32 mChildEmissionNum
+field nw::eft::EmitterData 564 s32 mChildStartPercent
+field nw::eft::EmitterData 568 s32 mChildLife
+field nw::eft::EmitterData 56C s32 mChildInterval
+field nw::eft::EmitterData 570 u32 mChildParticleFlags
+field nw::eft::EmitterData 574 f32 mChildVelocityInheritance
+field nw::eft::EmitterData 578 f32 mChildOutwardSpeed
+field nw::eft::EmitterData 57C sead::Vector3f mChildRandomVelocity
+field nw::eft::EmitterData 588 f32 mChildRandomOffset
+field nw::eft::EmitterData 5A0 s32 mChildMeshType
+field nw::eft::EmitterData 630 sead::Vector3f mChildColor
+field nw::eft::EmitterData 63C sead::Vector3f mChildSubColor
+field nw::eft::EmitterData 64C f32 mChildAlpha
+field nw::eft::EmitterData 650 f32 mChildEndAlpha
+field nw::eft::EmitterData 654 f32 mChildStartAlpha
+field nw::eft::EmitterData 658 f32 mChildScaleInheritance
+field nw::eft::EmitterData 65C sead::Vector2f mChildScale
+field nw::eft::EmitterData 664 f32 mChildRandomScale
+field nw::eft::EmitterData 668 s32 mChildRotationType
+field nw::eft::EmitterData 66C sead::Vector3f mChildRotation
+field nw::eft::EmitterData 678 sead::Vector3f mChildRandomRotation
+field nw::eft::EmitterData 684 sead::Vector3f mChildAngularVelocity
+field nw::eft::EmitterData 690 sead::Vector3f mChildRandomAngularVelocity
+field nw::eft::EmitterData 69C f32 mChildRotationDamping
+field nw::eft::EmitterData 6A0 bool mHasRandomChildRotationSignX
+field nw::eft::EmitterData 6A1 bool mHasRandomChildRotationSignY
+field nw::eft::EmitterData 6A2 bool mHasRandomChildRotationSignZ
+field nw::eft::EmitterData 6AC sead::Vector3f mChildGravity
+field nw::eft::EmitterData 6B8 s32 mChildFadeOutStartFrame
+field nw::eft::EmitterData 6BC s32 mChildFadeInFrames
+field nw::eft::EmitterData 6C0 s32 mChildScaleStartFrame
+field nw::eft::EmitterData 6C4 sead::Vector2f mChildEndScale
+field nw::eft::EmitterData 6CC u16 mChildRandomPatternNum
+field nw::eft::EmitterData 6CE u8 mChildPatternColumns
+field nw::eft::EmitterData 6D0 sead::Vector2f mChildPatternSize
+field nw::eft::EmitterData 6D8 u8 mChildPatterns[32]
+field nw::eft::EmitterData 6F8 s16 mChildPatternInterval
+field nw::eft::EmitterData 6FA s16 mChildPatternNum
+field nw::eft::EmitterData 6FC bool mIsChildPatternClamped
+field nw::eft::EmitterData 708 f32 mChildAirResistance
+field nw::eft::EmitterData 738 s32 mChildShaderIndex
+field nw::eft::TextureAnim 5 u8 mRandomPatternNum
+field nw::eft::TextureAnim A s16 mPatternNum
+field nw::eft::TextureAnim C u8 mPatterns[32]
+field nw::eft::TextureAnim 30 sead::Vector2f mPatternSize
+field nw::eft::TextureAnim 44 sead::Vector2f mScroll
+field nw::eft::TextureAnim 4C sead::Vector2f mRandomScroll
+field nw::eft::TextureAnim 5C sead::Vector2f mScale
+field nw::eft::TextureAnim 64 sead::Vector2f mRandomScale
+field nw::eft::TextureAnim 70 f32 mRotation
+field nw::eft::TextureAnim 74 f32 mRandomRotation
+field nw::eft::StripeHistory 0 sead::Vector3f mPosition
+field nw::eft::StripeHistory C f32 mScale
+field nw::eft::StripeHistory 10 sead::Matrix34f mEmitterMatrix
+field nw::eft::StripeHistory 40 sead::Vector3f mSide
+field nw::eft::StripeHistory 4C sead::Vector3f mDirection
+field nw::eft::ParticleStripe 0 nw::eft::Particle* mParticle
+field nw::eft::ParticleStripe 4 s32 mFront
+field nw::eft::ParticleStripe 8 s32 mRear
+field nw::eft::ParticleStripe C nw::eft::StripeHistory mHistory[256]
+field nw::eft::ParticleStripe 580C s32 mHistoryNum
+field nw::eft::ParticleStripe 5810 s32 mGroupId
+field nw::eft::ParticleStripe 5814 nw::eft::EmitterData* mData
+field nw::eft::ParticleStripe 5818 s32 mCounter
+field nw::eft::ParticleStripe 581C sead::Matrix34f mEmitterMatrixSRT
+field nw::eft::ParticleStripe 584C sead::Vector3f mDirection
+field nw::eft::ParticleStripe 5858 sead::Vector3f mSmoothedPosition
+field nw::eft::ParticleStripe 5864 sead::Vector3f mSecondSmoothedPosition
+field nw::eft::ParticleStripe 5870 nw::eft::ParticleStripe* mPrev
+field nw::eft::ParticleStripe 5874 nw::eft::ParticleStripe* mNext
+field nw::eft::ParticleStripe 5878 s32 mFirstVertex
+field nw::eft::ParticleStripe 587C s32 mVertexNum
+field nw::eft::StripeData 0 s32 mType
+field nw::eft::StripeData 4 s32 mOption
+field nw::eft::StripeData 8 s32 mConnection
+field nw::eft::StripeData C s32 mTextureMode
+field nw::eft::StripeData 10 s32 mHistoryMax
+field nw::eft::StripeData 14 f32 mStartAlpha
+field nw::eft::StripeData 18 f32 mEndAlpha
+field nw::eft::StripeData 1C s32 mDivisionNum
+field nw::eft::StripeData 20 f32 mHistoryInterpolation
+field nw::eft::StripeData 24 f32 mDirectionInterpolation
+field nw::eft::FluctuationData 0 f32 mScale
+field nw::eft::FluctuationData 4 f32 mFrequency
+field nw::eft::FluctuationData 8 s32 mRandomPhase
+field nw::eft::FieldRandomData 0 s32 mInterval
+field nw::eft::FieldRandomData 4 sead::Vector3f mVelocity
+field nw::eft::FieldMagnetData 0 f32 mPower
+field nw::eft::FieldMagnetData 4 sead::Vector3f mPosition
+field nw::eft::FieldMagnetData 10 s32 mAxisFlags
+field nw::eft::FieldMagnetData 14 bool mFollowsEmitter
+field nw::eft::FieldSpinData 0 s32 mRotation
+field nw::eft::FieldSpinData 4 s32 mAxis
+field nw::eft::FieldSpinData 8 f32 mDiffusionVelocity
+field nw::eft::FieldCollisionData 0 u16 mType
+field nw::eft::FieldCollisionData 2 u16 mIsWorld
+field nw::eft::FieldCollisionData 4 f32 mHeight
+field nw::eft::FieldCollisionData 8 f32 mBounceRatio
+field nw::eft::FieldConvergenceData 0 s32 mType
+field nw::eft::FieldConvergenceData 4 sead::Vector3f mPosition
+field nw::eft::FieldConvergenceData 10 f32 mRate
+field nw::eft::FieldPosAddData 0 sead::Vector3f mAdd
+field nw::eft::FieldPosAddData C bool mIsWorld
+field nw::eft::EmitterCommands 38 bool mHasPrimitive[2]
+field nw::eft::EmitterCommands 40 s32 mVertexColorIndex
+field nw::eft::EmitterCommands 44 s32 mConstantColorIndex
+field nw::eft::EmitterCommands 48 s32 mChildVertexColorIndex
+field nw::eft::EmitterCommands 4C s32 mChildConstantColorIndex
+field nw::eft::EmitterCommands 50 u8 mUsesRotation[2]
+field nw::eft::EmitterCommands 52 u8 mUsesDirection[2]
+field nw::eft::EmitterCommands 54 u8 mSkipsMatrix[2]
+field nw::eft::EmitterCommands 56 u8 mIsStripe
+field nw::eft::EmitterData 6A4 sead::Vector2f mChildRotationCenter
+field nw::eft::ParticleRenderer 4 s32 mDrawnParticleNum
+field nw::eft::ParticleRenderer C s32 mStripeVertexNum
+field nw::eft::ParticleRenderer 10 s32 mStripeNum
+field nw::eft::ParticleRenderer 14 bool mIsHidden
+field nw::eft::ParticleRenderer 15 bool mIsStripe
+field nw::eft::ParticleRenderer 16 s8 mSkipsMatrix
+field nw::eft::ParticleRenderer 17 s8 mUsesDirection
+field nw::eft::ParticleRenderer 18 s8 mUsesRotation
+field nw::eft::ParticleRenderer 19 bool mHasPrimitive
+field nw::eft::ParticleCommands 0 s32 mFirstRegister
+field nw::eft::ParticleCommands 4 s32 mIndexHeader
+field nw::eft::ParticleCommands 8 f32 mAlpha
+field nw::eft::ParticleCommands C s32 mDataHeader
+field nw::eft::ParticleCommands 10 f32 mColorB
+field nw::eft::ParticleCommands 14 f32 mColorG
+field nw::eft::ParticleCommands 18 f32 mColorR
+field nw::eft::ParticleCommands 1C f32 mSubTextureRotation
+field nw::eft::ParticleCommands 20 f32 mTextureRotation
+field nw::eft::ParticleCommands 24 f32 mScaleY
+field nw::eft::ParticleCommands 28 f32 mScaleX
+field nw::eft::ParticleCommands 2C f32 mTextureScaleY
+field nw::eft::ParticleCommands 30 f32 mTextureScaleX
+field nw::eft::ParticleCommands 34 f32 mTextureOffsetY
+field nw::eft::ParticleCommands 38 f32 mTextureOffsetX
+field nw::eft::ParticleCommands 3C f32 mSubTextureScaleY
+field nw::eft::ParticleCommands 40 f32 mSubTextureScaleX
+field nw::eft::ParticleCommands 44 f32 mSubTextureOffsetY
+field nw::eft::ParticleCommands 48 f32 mSubTextureOffsetX
+field nw::eft::ParticleCommands 50 f32 mPositionZ
+field nw::eft::ParticleCommands 54 f32 mPositionY
+field nw::eft::ParticleCommands 58 f32 mPositionX
+field nw::eft::ParticleCommands 60 f32 mDirectionZ
+field nw::eft::ParticleCommands 64 f32 mDirectionY
+field nw::eft::ParticleCommands 68 f32 mDirectionX
+field nw::eft::ParticleCommands 70 f32 mRotationZ
+field nw::eft::ParticleCommands 74 f32 mRotationY
+field nw::eft::ParticleCommands 78 f32 mRotationX
+field nw::eft::StripeVertexCommands 0 s32 mFirstRegister
+field nw::eft::StripeVertexCommands 4 s32 mIndexHeader
+field nw::eft::StripeVertexCommands 8 f32 mAlpha0
+field nw::eft::StripeVertexCommands C s32 mDataHeader
+field nw::eft::StripeVertexCommands 10 f32 mPositionZ0
+field nw::eft::StripeVertexCommands 14 f32 mPositionY0
+field nw::eft::StripeVertexCommands 18 f32 mPositionX0
+field nw::eft::StripeVertexCommands 20 f32 mDirectionZ0
+field nw::eft::StripeVertexCommands 24 f32 mDirectionY0
+field nw::eft::StripeVertexCommands 28 f32 mDirectionX0
+field nw::eft::StripeVertexCommands 30 f32 mSideZ0
+field nw::eft::StripeVertexCommands 34 f32 mSideY0
+field nw::eft::StripeVertexCommands 38 f32 mSideX0
+field nw::eft::StripeVertexCommands 3C f32 mSubTextureV0
+field nw::eft::StripeVertexCommands 40 f32 mSubTextureU0
+field nw::eft::StripeVertexCommands 44 f32 mTextureV0
+field nw::eft::StripeVertexCommands 48 f32 mTextureU0
+field nw::eft::StripeVertexCommands 4C f32 mAlpha1
+field nw::eft::StripeVertexCommands 50 f32 mPositionZ1
+field nw::eft::StripeVertexCommands 54 f32 mPositionY1
+field nw::eft::StripeVertexCommands 58 f32 mPositionX1
+field nw::eft::StripeVertexCommands 60 f32 mDirectionZ1
+field nw::eft::StripeVertexCommands 64 f32 mDirectionY1
+field nw::eft::StripeVertexCommands 68 f32 mDirectionX1
+field nw::eft::StripeVertexCommands 70 f32 mSideZ1
+field nw::eft::StripeVertexCommands 74 f32 mSideY1
+field nw::eft::StripeVertexCommands 78 f32 mSideX1
+field nw::eft::StripeVertexCommands 7C f32 mSubTextureV1
+field nw::eft::StripeVertexCommands 84 f32 mTextureV1
+field Crc8Table 1 u8 mTable[256]
+field nw::eft::ParticleBuffers 10 nw::eft::CommandBuffer mEndCommands
+field nw::eft::ParticleBuffers 1C nw::eft::CommandBuffer mBatchCommands
+field nw::eft::ParticleBuffers 28 nw::eft::CommandBuffer mPartialBatchCommands
+field nw::eft::ParticleBuffers 958 nw::eft::CommandBuffer mStripeEndCommands
+field nw::eft::ParticleBuffers 964 nw::eft::CommandBuffer mStripeCommands
+field nw::eft::ParticleBuffers 970 nw::eft::CommandBuffer mPartialStripeCommands
+field nw::eft::EmitterInstance EC nw::eft::ShaderProgram* mShaderPrograms[2]
+field nw::eft::ParticleRenderer 8 s32 unk8
+field nw::eft::ParticleCommands 4C f32 mPositionW
+field nw::eft::ParticleCommands 5C s32 mDirectionW
+field nw::eft::ParticleCommands 6C f32 mRotationW
+field nw::eft::ParticleCommands 7C f32 mMatrix[12]
+field nw::eft::StripeVertexCommands 2C f32 mWidth0
+field nw::eft::StripeVertexCommands 6C f32 mWidth1
+field nw::eft::StripeVertexCommands 80 f32 mSubTextureU1
+field nw::eft::SinCosSample 0 f32 mSin
+field nw::eft::SinCosSample 4 f32 mSinStep
+field nw::eft::SinCosSample 8 f32 mCos
+field nw::eft::SinCosSample C f32 mCosStep
+field nn::math::SinCosSample 0 f32 mSin
+field nn::math::SinCosSample 4 f32 mCos
+field nn::math::SinCosSample 8 f32 mSinStep
+field nn::math::SinCosSample C f32 mCosStep
+field nw::eft::StripeVertexCommands 1C s32 mDirectionW0
+field nw::eft::StripeVertexCommands 5C s32 mDirectionW1
+slot nw::eft::EmitterComplexCalc 08 void calcEmitter(nw::eft::EmitterInstance* emitter)
+slot nw::eft::EmitterComplexCalc 0C s32 getParticleType()
+slot nw::eft::EmitterComplexCalc 10 u32* calcParticles(u32* commands, nw::eft::EmitterInstance* emitter, s32 isStopped)
+slot nw::eft::EmitterComplexCalc 14 u32* calcChildParticles(u32* commands, nw::eft::EmitterInstance* emitter, s32 isStopped)
+slot nw::eft::EmitterComplexCalc 18 void calcParticlesUndrawn(nw::eft::EmitterInstance* emitter)
+slot nw::eft::EmitterComplexCalc 1C void calcChildParticlesUndrawn(nw::eft::EmitterInstance* emitter)
+func 003E1980 void nw::eft::normalizeOr(sead::Vector3f* out, const sead::Vector3f* vector, const sead::Vector3f* fallback)
+func 003EA528 nw::eft::Particle* nw::eft::removeParticle(nw::eft::Particle* particle)
+func 003EA664 nw::eft::Particle* nw::eft::emitRectangle(nw::eft::EmitterInstance* emitter)
+func 003EAA08 void nw::eft::applyFluctuation(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle)
+func 003EAA88 nw::eft::Particle* nw::eft::emitFillCircle(nw::eft::EmitterInstance* emitter)
+func 003EAE54 nw::eft::Particle* nw::eft::emitFillSphere(nw::eft::EmitterInstance* emitter)
+func 003EB564 void* nw::eft::applyFieldSpin(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle, nw::eft::FieldSpinData* data)
+func 003EBB60 void* nw::eft::applyFieldMagnet(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle, nw::eft::FieldMagnetData* data)
+func 003EBD0C void* nw::eft::applyFieldPosAdd(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle, nw::eft::FieldPosAddData* data)
+func 003EBDB4 void* nw::eft::applyFieldRandom(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle, nw::eft::FieldRandomData* data)
+func 003EBE38 nw::eft::Particle* nw::eft::emitLineSameDivide(nw::eft::EmitterInstance* emitter)
+func 003EC100 void* nw::eft::applyFieldCollision(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle, nw::eft::FieldCollisionData* data)
+func 003ECC68 void* nw::eft::applyFieldConvergence(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle, nw::eft::FieldConvergenceData* data)
+func 003ECD88 nw::eft::Particle* nw::eft::emitSphereSameDivide64(nw::eft::EmitterInstance* emitter)
+func 003ED284 void nw::eft::calcChildParticle(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle)
+func 003EDE3C void nw::eft::calcParticle(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle)
+func 003EF244 u32* nw::eft::ParticleRenderer::endDraw()
+func 003EF2FC void nw::eft::drawParticle()
+func 003EF31C void nw::eft::calcAndWriteChildParticle(nw::eft::Particle* particle)
+func 003F0A54 void nw::eft::calcAndWriteParticle(nw::eft::Particle* particle)
+func 003F11B8 void nw::eft::drawParticleWithDirection(nw::eft::Particle* particle)
+func 003F11EC void nw::eft::ParticleRenderer::resetCounts()
+func 003F1204 void nw::eft::drawParticleWithDirectionMatrix(nw::eft::Particle* particle)
+func 003F1234 void nw::eft::writeChildParticle(nw::eft::Particle* particle)
+func 003F17EC void nw::eft::writeParticle(nw::eft::Particle* particle)
+func 003F1A5C void nw::eft::drawParticleWithRotationMatrix(nw::eft::Particle* particle)
+func 003F1A80 void nw::eft::drawParticleWithDirectionRotation(nw::eft::Particle* particle)
+func 003F1AB8 u32* nw::eft::ParticleRenderer::drawStripes(u32* commands, nw::eft::EmitterInstance* emitter)
+func 003F218C void nw::eft::drawParticleWithDirectionRotationMatrix(nw::eft::Particle* particle)
+func 003F21C4 void nw::eft::drawPrimitiveWithDirection(nw::eft::Particle* particle)
+func 003F21F8 void nw::eft::drawPrimitiveWithDirectionMatrix(nw::eft::Particle* particle)
+func 003F2234 nw::eft::StripeVertexCommands* nw::eft::ParticleRenderer::writeStripeVertices(nw::eft::StripeVertexCommands* commands, nw::eft::ParticleStripe* stripe, s32 historyIndex, f32 alpha, f32 textureRate)
+func 003F23C4 u32* nw::eft::ParticleRenderer::drawConnectedStripe(u32* commands, nw::eft::EmitterInstance* emitter)
+func 003F2E98 u32* nw::eft::ParticleRenderer::writeStripeParams(u32* commands, nw::eft::Particle* particle, sead::Color4f* color, s32 vertexColorIndex, s32 constantColorIndex, s32 isCross)
+func 003F3158 void nw::eft::drawPrimitiveWithRotation(nw::eft::Particle* particle)
+func 003F317C void nw::eft::drawPrimitiveWithRotationMatrix(nw::eft::Particle* particle)
+func 003F31AC u32* nw::eft::ParticleRenderer::writeConnectedStripeParams(u32* commands, nw::eft::Particle* particle, sead::Color4f* color, s32 vertexColorIndex, s32 constantColorIndex, s32 isCross)
+func 003F4E98 void nw::eft::updateStripeAndChildren(nw::eft::EmitterInstance* emitter, nw::eft::Particle* particle)
+func 003F58E8 void nw::eft::emitChildParticles(nw::eft::EmitterInstance* emitter, nw::eft::Particle* parent)
+func 003F6740 void nw::eft::calcColorAnimAfterStep(nw::eft::Particle* particle, s32 colorIndex)
+func 003F6A10 void nw::eft::drawParticleWithMatrix(nw::eft::Particle* particle)
+func 003F6A20 void nw::eft::addParticleToBatch()
+func 003F6A8C void nw::eft::writeEmitterMatrix(nw::eft::Particle* particle)
+func 003F6B40 void nw::eft::calcColorAnim(nw::eft::Particle* particle, s32 colorIndex)
+func 003F6E1C void nw::eft::writePrimitive(nw::eft::Particle* particle)
+func 003F6E84 u32* nw::eft::ShaderProgram::writeCommands(u32* commands)
+func 003F7BE8 void nw::eft::System::freeStripe(nw::eft::ParticleStripe* stripe)
+func 003E1A24 f32 hermiteOverFrames(f32 from, f32 fromSlope, f32 to, f32 toSlope, f32 frame, f32 frameNum)
+func 003E1A70 void nn::math::MTX44Pivot(sead::Matrix44f* matrix, s32 posture)
+func 003E1B2C void nn::math::MTX34LookAt(sead::Matrix34f* out, const sead::Vector3f* position, const sead::Vector3f* up, const sead::Vector3f* target)
+func 003E1E9C void nn::math::MTX44Frustum(sead::Matrix44f* out, f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far)
+func 003E2134 sead::Matrix34f* nn::math::MTX34Identity()
+func 003E21B4 f32 nn::math::SinIdx(s32 angle)
+func 003E21EC s32 nn::math::CountPopulation(s32 bits)
+func 003E2230 f32 nn::math::CosFIdx(f32 angle)
+func 003E2FBC void Crc8Table::initialize()
+func 003E3F20 u8 nn::gxlow::getAcquireRightFlag()
+var 00716238 nw::eft::ParticleCommands* sCommands
+var 0071623C s32 sBatchNum
+var 00716240 s32 sDrawnParticleNum
+var 00716244 s32 sParticleRegisterNum
+var 00716248 s32 sVertexColorIndex
+var 0071624C s32 sConstantColorIndex
+var 00716250 s32 sIsDrawingChildren
+var 00716268 sead::Vector2f sParticleScale
+var 00716270 nw::eft::ParticleBuffers* sParticleBuffers
+var 00716454 sead::Vector3f* sRandomVectors
+var 00716458 sead::Vector3f* sRandomNormals
+var 007162C0 f32* sWaveTable
+var 007161F4 s32 sDrawParticleFunctions[16]
+var 007162E8 s32 sEmitFunctions[15]
+var 007270E4 sead::Vector2f sZeroVector2
+var 007AF274 sead::Vector3f sZeroVector3
+var 00722A3C nn::gxlow::Command* sEmptyCommand
+var 0071591B bool sIsServiceManagerInitialized
+var 0071591C const char* sGspServiceName
+var 0071592C s32 sGxSession
+var 0071591A u8 sAcquireRightFlag
+var 006B479C s32 sAcquireRightProcess
+var 006B47A4 s32 sFlushProcess
+var 00716360 s32 sSphereDirectionTables[4]
+var 007270F4 s32 sIdentityMtx34Guard
+var 007270EC s32 sZeroVector3Guard
+var 006BE07C nw::eft::SinCosSample sEffectSinCosTable[256]
+var 006A6D54 nn::math::SinCosSample sMathSinCosTable[256]
+local 003E1980 lengthSq=0,0.6.s0 inverseLength=e,0.2.s0
+local 003EA664 frame=0,0.11.F0 rate=0,0.8.s0 emissionSum=0,0.5.s2 emitNum=17,0.4.r7 result=e3,0.3.r0 firstParticle=24,0.11.r11 newParticle=38,0.7.r0 emittedNum=e0,0.0.r5 outwardSpeed=24,0.10.s16 sizeZ=24,0.14.s20 sizeX=24,0.15.s19 signRandom=46,0.9.r0 randomX=46,0.14.r2 randomZ=46,0.19.r3 offsetZ=86,0.5.s6 offsetX=b3,0.2.s7 inverseLength=86,0.6.s5 directionX=98,0.0.s4 directionZ=98,0.1.s2 nextRandom=a0,0.6.r0 normalizedZ=b3,0.1.s1 lengthSq=b3,0.4.s7 normalizedX=ba,1.0.s0 normalizedY=ba,1.1.s5 inverseLength2=bd,0.1.s1
+local 003EAA08 fluctuation=0,0.10.r2 factor=0,0.22.s0
+local 003EAA88 frame=0,0.11.F0 rate=0,0.8.s0 emissionSum=0,0.5.s2 emitNum=17,0.4.r9 result=ed,0.3.r0 firstParticle=4a,0.1.r11 newParticle=50,0.7.r0 emittedNum=ea,0.0.r6 outwardSpeed=24,0.15.s17 sweepAngle=24,0.17.s21 radiusX=24,0.18.s18 radiusZ=24,0.19.s20 startAngle=24,0.3.s7 radiusRandom=5d,0.9.r10 angle=5d,0.16.r0 innerRadius=5d,0.22.s0 ratio=5d,0.33.s1 angleFraction=5d,0.39.s0 radiusSq=5d,0.42.s1 radius=8b,1.0.s0 offsetX=8d,0.0.s1 offsetZ=8d,0.1.s3 normalizedZ=8d,0.2.s0 directionX=8d,0.6.s2 directionZ=9d,0.1.s1 nextRandom=a4,0.6.r0 directionY=b8,0.0.s4 lengthSq=24,0.21.s19 normalizedX=be,1.0.s3 normalizedY=be,1.1.s2 inverseLength=c1,0.1.s0
+local 003EAE54 direction=bf4 tilt=bc0 untilted=b8c frame=0,0.8.F0 rate=0,0.9.s0 emissionSum=0,0.12.s2 emitNum=18,0.4.r9 result=23,1.0.r0 firstParticle=6a,1.0.r10 newParticle=5e,0.7.r0 isCap=25,0.13.F0 emittedNum=1ba,0.0.r7 sizeX=25,0.6.s7 sizeY=25,0.11.s3 sizeZ=25,0.12.s5 scaleX=25,0.14.s2 scaleY=25,0.15.s4 scaleZ=25,0.16.s0 sweepAngle=3e,1.0.s26 angle=8d,0.13.r0 angleFraction=8d,0.25.s0 sinAngle=71,0.26.s16 cosAngle=10c,0.10.s10 capAngle=71,0.13.r0 capAngleFraction=10c,0.13.s11 directionY=10c,0.12.s12 latitude=ab,0.3.r0 latitudeCos=ab,0.15.r0 horizontalSq=df,0.6.s1 radiusRandom=eb,0.6.s1 directionX=f7,0.0.s1 directionZ=f7,0.1.s2 radius=f7,0.10.s16 dotPlusOne=10c,0.15.s3 root=37,0.5.s20 inverseRoot=124,0.3.s6 quatW=37,0.1.s21 quatX=37,0.3.s23 quatY=37,0.4.s24 quatZ=11f,0.2.s9 quatScale=12b,0.13.s10 yy=37,0.6.s28 zz=5a,0.1.s29 xx=5a,0.2.s30 yz=5a,0.3.s31 xw=12b,0.21.s8 yw=12b,0.22.s13 zw=12b,0.23.s3 xy=12b,0.24.s5 xz=12b,0.25.s4 horizontalX=15e,0.6.s2 horizontalZ=177,0.1.s3 nextRandom=17e,0.9.r1 normalizedZ=192,0.2.s0 lengthSq=192,0.4.s5 normalizedX=199,1.0.s1 normalizedY=199,1.1.s2 inverseLength=19c,0.1.s0
+local 003EB564 fraction=0,0.10.s2 sin=0,0.15.s1 cos=0,0.9.s3 turnedY=19,0.7.s3 turnedZ=19,0.8.s0 lengthSq=25,0.3.s1 push=2c,0.5.s1 turnedZ2=37,0.7.s3 turnedX=37,0.8.s0 lengthSq2=43,0.3.s1 push2=4a,0.3.s1 turnedX2=54,0.7.s3 turnedY2=54,0.8.s0 lengthSq3=60,0.3.s1 push3=67,0.4.s1
+local 003EBB60 inverse=b60 localEmitter=b2c emitterPosition=b20
+local 003EBD0C newY=22,0.4.s1 newZ=22,0.5.s2 newWorldY=6,0.23.s1 newWorldZ=6,0.24.s2
+local 003EBDB4 randomVector=9,0.9.r0 newY=9,0.16.s2 newZ=9,0.17.s1
+local 003EBE38 frame=0,0.11.F0 rate=0,0.8.s0 emissionSum=0,0.5.s2 emitNum=17,0.4.r6 result=a5,0.3.r0 firstParticle=38,0.0.r8 newParticle=40,0.6.r0 emittedNum=a2,0.0.r5 outwardSpeed=24,0.8.s19 ratio=24,0.10.s16 length=24,0.11.s18 centerOffset=24,0.12.s20 ratioStep=31,1.1.s17 offset=4a,0.0.s2 directionX=65,0.18.s2 directionZ=65,0.19.s1 nextRandom=65,0.6.r0 lengthSq=79,0.4.s5 inverseLength=85,0.1.s0 normalizedX=81,0.0.s1 normalizedY=81,0.1.s3 normalizedZ=81,0.2.s2
+local 003EC100 emitterMatrix=c,1.0.r6 worldX=23,0.24.s17 worldZ=23,0.25.s16 worldY=23,0.27.s18
+local 003ECC68 localEmitter=b60 emitterPosition=b54 inverse=b48 newZ=33,0.11.s2 newY=33,0.12.s1
+local 003ECD88 direction=ba0 tilt=b90 untilted=b60 frame=0,0.7.F0 rate=0,0.8.s0 emissionSum=0,0.5.s2 emitNum=18,0.4.r10 result=138,0.3.r0 firstParticle=6d,1.0.r9 newParticle=63,0.7.r0 pointIndex=135,0.0.r8 outwardSpeed=25,0.18.s16 sizeX=25,0.20.s17 sizeY=25,0.21.s18 sizeZ=25,0.22.s20 nextDirection=25,0.15.r5 latitude=53,0.2.r0 dotPlusOne=7f,0.15.s0 root=25,0.2.s10 inverseRoot=97,0.2.s3 quatW=92,0.3.s0 quatX=92,0.1.s2 quatY=92,0.0.s1 quatZ=92,0.2.s6 quatScale=9e,0.9.s3 yy=9e,0.13.s7 zz=9e,0.14.s8 yz=9e,0.15.s9 xx=9e,0.16.s6 yw=9e,0.17.s1 xw=9e,0.18.s5 zw=3d,0.4.s23 xy=3d,0.1.s24 xz=3d,0.2.s25 offsetX=cd,0.3.s1 offsetZ=e4,0.1.s2 nextRandom=eb,0.7.r0 normalizedZ=10b,0.3.s1 lengthSq=10b,0.6.s3 normalizedX=114,1.0.s3 normalizedY=114,1.1.s2 inverseLength=117,0.1.s0
+local 003ED284 velocityX=0,0.3.s0 velocityY=0,0.11.s1 velocityZ=0,0.14.s2 oldX=0,0.4.s16 oldY=0,0.8.s17 oldZ=0,0.8.s18 newVelocityZ=25,0.34.s0 rotationY=79,0.7.s0 rotationZ=79,0.8.s1 interval=98,1.2.r1 patternIndex=9c,0.0.r0 pattern=ab,0.5.r0 offsetY=ea,0.17.s6 fieldData=be,0.4.r2 newX=ea,0.5.s2 newY=ea,0.6.s0 newZ=ea,0.6.s1
+local 003EDE3C oldX=0,0.5.s16 oldY=0,0.5.s17 oldZ=0,0.5.s18 movedY=8d,0.12.s3 movedZ=0,0.11.s2 endScaleY=38,0.5.s0 startScaleY=2c,0.6.s1 scrollY=5e,0.11.s4 scaleX=5e,0.12.s1 rotation=5e,0.13.s3 scaleY=5e,0.14.s2 interval=7a,1.2.r1 patternIndex=7e,0.0.r0 pattern=8d,0.5.r0 offsetY=8d,0.15.s1 subScaleY=9f,0.10.s0 subRotation=9f,0.13.s2 subScrollY=9f,0.14.s7 subScrollX=9f,0.15.s6 fieldData=be,0.2.r2 newX=e8,0.2.s0 newY=e8,0.2.s1 newZ=e8,0.2.s2 updatesDirection=104,0.22.F0 worldY=104,0.24.s2 worldZ=104,0.25.s1 worldDirectionY=122,0.19.s3 worldDirectionZ=122,0.20.s0
+local 003EF244 restNum=a,0.0.r1 commands=0,0.6.r0 buffers=e,0.0.r4 buffers2=22,0.0.r4 endCommands=22,0.1.r5
+local 003EF31C index=0,0.5.r2 commands=0,0.6.r5 commands2=11f,0.25.r0 dataHeader=0,0.24.r2 velocityX=0,0.18.s0 velocityY=0,0.18.s1 velocityZ=0,0.18.s2 movedZ=0,0.26.s5 movedY=0,0.27.s4 colors=ac,0.9.r0 interval=c1,1.2.r1 patternIndex=c5,0.0.r0 pattern=d4,0.5.r0 offsetY=2f,0.17.s17 fieldData=f3,0.4.r2 positionX=11f,0.8.s2 positionY=11f,0.1.s1 positionZ=11f,0.7.s0 updatesDirection=11f,0.27.F0 worldX=11f,0.29.s2 worldY=11f,0.31.s1 velocityX2=142,0.2.s0 velocityY2=142,0.2.s1 velocityZ2=142,0.2.s2 worldDirectionX=15c,0.18.s4 worldDirectionY=15c,0.19.s3 worldDirectionZ=15c,0.20.s1
+local 003F0A54 commands=0,0.4.r0 index=0,0.4.r2 followType=0,0.20.F0 velocityX=25,0.2.s0 velocityY=25,0.2.s1 velocityZ=25,0.2.s2 oldX=25,0.5.s16 oldY=25,0.5.s17 oldZ=25,0.5.s18 isGravityInWorld=25,0.14.F0 commands2=7c,0.2.r0 endScaleY=18f,0.11.s12 startScaleY=18f,0.14.s13 scaleY=18f,0.5.s14 scaleX=39,0.19.s15 rotationResistance=be,0.14.s8 colorIndex=be,0.31.r1 commands3=e2,0.1.r0 colors=e2,0.3.r1 hasPattern=e2,0.4.F0 commands4=108,0.0.r0 commands5=136,0.0.r0 fieldData=147,0.2.r2 newX=171,0.3.s1 newY=171,0.3.s2 newZ=171,0.1.s0 commands6=18f,0.21.r0 worldX=18f,0.25.s2 worldY=18f,0.27.s1 worldDirectionX=1b8,0.18.s2 worldDirectionY=1b8,0.19.s4 worldDirectionZ=1b8,0.20.s1
+local 003F1234 index=0,0.3.r1 commands=0,0.6.r1 scaleX=0,0.36.s1 colors=0,0.45.r2 updatesDirection=0,0.78.F0 positionX=0,0.81.s1 positionY=0,0.81.s2 positionZ=0,0.77.s0 worldY=0,0.91.s1 worldX=0,0.93.s2
+local 003F17EC commands=0,0.3.r1 index=0,0.3.r2 followType=0,0.18.F0 scaleX=21,0.20.s1 scaleY=21,0.21.s0 colors=47,0.14.r12 positionX=47,0.54.s7 positionY=47,0.45.s1 positionZ=47,0.51.s0 worldX=47,0.68.s2 worldY=47,0.70.s1
+local 003F1AB8 args=b80 color=b70 current=9a,0.0.r9 vertexNum=ef,0.9.r5 next=1c,0.8.r0 next2=1c,0.9.r4 stripeStart=ed,1.1.r7 red=48,0.8.r3 green=48,0.8.r12 blue=48,0.6.r4 currentStripe=66,0.0.r8 divisionNum=7c,0.16.r0 divisionMax=7c,0.20.r2 lastIndex=b2,0.3.k-96 pointNum=c3,0.8.k-92 step=b2,0.6.s16 textureStep=b2,0.7.s17 alphas=c3,0.0.r2 startAlpha=c3,0.3.s0 endAlpha=c3,0.3.s1 rate=cf,0.9.s0 textureRate=cf,0.10.s1 historyIndex=cf,0.17.r3 stripeAlpha=cf,0.20.s2 fadedAlpha=48,0.2.s21 pointCommands=ef,0.1.r1 afterVertices=ef,0.5.r0 newBatchNum=ef,0.13.r2
+local 003F2234 out=0,0.1.r0 firstRegister=4,0.6.r4 vertexAlpha=4,0.16.s3 history=4,0.17.r1 positionZ=4,0.19.s12 positionY=4,0.21.s11 positionX=4,0.23.s4 directionZ=4,0.26.s5 directionY=4,0.28.s6 directionX=4,0.30.s7 sideZ=4,0.34.s8 sideY=4,0.36.s9 sideX=4,0.38.s10 subTextureV=4,0.46.s0 textureV=4,0.61.s2 lastWords=4,0.79.r4
+local 003F23C4 args=b128 color=ba0 firstParticle=18,0.3.r9 connection=18,0.12.r1 vertexMax=27,0.6.r1 textureStart=6b,0.6.s26 lastPoint=38,0.3.r1 textureStep=6b,0.5.s25 step=38,0.11.s27 emissionFrames=52,0.1.r0 emissionTimes=56,0.3.r0 particleMax=65,0.3.r0 alphas=72,0.0.r0 startAlpha=ca,0.10.s4 endAlpha=72,0.2.s2 vertexNum=72,0.6.r9 nextParticle=72,0.7.k-116 red=ca,0.1.s6 green=ca,0.21.G0 blue=72,0.11.r3 next=72,0.39.r0 next2=72,0.40.r4 rate=ca,0.12.s8 textureRate=ca,0.16.s3 fraction=ca,0.20.s5 toPosition=f0,0.5.r0 lastParticle=eb,0.0.r0 directionInterpolation=11f,0.2.r0 directionX=11f,0.4.s0 directionY=11f,0.5.s1 directionZ=11f,0.6.s2 pointY=11f,0.11.s6 pointZ=11f,0.13.s5 stripeAlpha=11f,0.15.s8 smoothLength=132,0.16.s2 vertexAlpha=14d,0.19.s8 stripeType=14d,0.37.r2 sideX=1b0,0.2.s2 sideY=1b0,0.4.s1 sideZ=1b0,0.3.s11 subTextureV=1d1,0.8.s4 textureV=1d1,0.16.s0
+local 003F2E98 out=0,0.0.r0 constantColor=10,0.2.r1 vertexColor=10,0.3.r12 constantB=10,0.22.s2 constantG=10,0.30.s1 constantR=10,0.31.s0 vertexB=10,0.27.s6 vertexR=10,0.32.s4 vertexG=10,0.33.s5 out2=10,0.52.r0
+local 003F31AC out=0,0.2.r0 constantColor=9,0.0.r2 vertexColor=9,0.13.r1 constantB=9,0.23.s2 constantR=9,0.26.s0 constantG=9,0.29.s1 vertexR=9,0.32.s4 vertexB=9,0.33.s6 vertexG=9,0.34.s5 out2=9,0.51.r0
+local 003F4E98 side=b1038 step=b38 age=0,0.5.r9 stripeData=e,0.4.r7 interpolation=3e,0.1.s0 lastIndex=49,0.0.r1 beforeLastIndex=4f,0.0.r0 history=14,0.6.r5 beforeLast=5e,0.7.r3 last=5e,0.10.r2 previousIndex=c0,0.0.r0 previous=c5,0.4.r0 directionInterpolation=e2,0.27.s0 direction=cb,0.16.r0 newRear=129,0.2.r1 newHistoryNum=139,0.3.r0 historyMax=139,0.5.r2 startAgeProduct=157,0.4.r0
+local 003F5498 current=0,0.5.r4 out=c,1.0.r0 drawKind=e,0.7.r6 stripeData=1e,0.6.r3
+local 003F5734 current=12,0.0.r4 drawKind=12,0.8.r6
+local 003F58E8 child=18,0.4.r4 emittedNum=0,0.2.r9 scaleRatio=70,0.15.s2 scaleRatio2=50,0.16.s1 randomState=70,0.3.r1 matrixSRT=252,0.38.r0 fadeRate=1e1,0.29.s15 fadeFrames=19b,0.5.s2 scaleRate=1a5,0.4.s0 scaleFrames=1a5,0.10.s1 scaleStepY=1b4,0.7.s3 pattern=1ca,0.9.r0 offsetY=1ca,0.21.s0 randomNormal=1e1,0.10.r2 randomVector=1e1,0.22.r2 normalX=1e1,0.13.s0 normalY=1e1,0.13.s1 normalZ=1e1,0.13.s2 velocityY=1e1,0.32.s14 velocityZ=1e1,0.33.s15 newVelocityX=1e1,0.34.s3 newVelocityY=1e1,0.37.s4 newVelocityZ=1e1,0.40.s5 newRandom=1e1,0.70.r1
+local 003F62DC current=0,0.4.r4 isBackward=0,0.5.r0 stripeData=7a,0.5.r3
+local 003F6638 current=b,1.0.r4
+local 003F6740 period=0,0.12.r7 age=10,0.2.r0 frame=15,0.1.r1 startB=15,0.13.r3 startR=15,0.16.k-44 startG=15,0.21.k-48 colors=15,0.17.r0 startFrame=15,0.19.r2 peakB=37,0.9.r14 peakG=37,0.11.r8 peakR=37,0.13.k-40 peakFrame=37,0.15.r12 endR=71,0.10.r6 endG=71,0.11.r7 endB=71,0.12.r2 endFrame=71,0.14.r3 rate=49,0.21.s0 rate2=82,0.19.s0
+local 003F6B40 period=0,0.12.r7 frame=14,0.1.r1 startB=14,0.13.r3 startR=14,0.16.k-44 startG=14,0.21.k-48 colors=14,0.17.r0 startFrame=14,0.19.r2 peakB=36,0.9.r14 peakG=36,0.11.r8 peakR=36,0.13.k-40 peakFrame=36,0.15.r12 endR=6e,0.10.r6 endG=6e,0.11.r7 endB=6e,0.12.r2 endFrame=6e,0.14.r3 rate2=7f,0.19.s2 rate=48,0.21.s0 blue=7f,0.33.s1
+local 003F6A20 newBatchNum=0,0.2.r0 commands=7,0.1.r5 buffers=7,0.2.r4
+local 003F6A8C commands=0,0.3.r1
+local 003F6E1C out=0,0.4.r4 isChild=0,0.5.r1 commandSize=a,0.2.r5
+local 003F6E84 out=0,0.0.r5
+local 003F7BE8 group=0,0.7.r12
+local 003E1A24 rate=0,0.0.s6 rateMinusOne=0,0.6.s2
+local 003E1B2C backX=0,0.5.s4 backY=0,0.6.s2 backZ=0,0.7.s0 inverseDistance=0,0.15.s3 rightX=0,0.23.s10 rightY=0,0.25.s4 rightZ=0,0.24.s3 inverseLength=0,0.30.s9 upX=0,0.47.s9 upY=0,0.48.s10 upZ=0,0.49.s11
+local 003E1E9C doubleNear=0,0.11.s4 inverseWidth=0,0.14.s1 inverseHeight=0,0.22.s3 inverseDepth=0,0.25.s2
+local 003E21EC pairs=0,0.3.r0 nibbles=0,0.7.r0 bytes=0,0.9.r0 halves=0,0.10.r0
+local 003E2230 positiveAngle=0,0.0.s0
+local 003E2FBC value=a,1.0.r1 shifted=7,1.0.r2

@@ -1,0 +1,6 @@
+slot ActorBase 30 s32 onSignal(s32 signal)
+func 002FE3E8 void MosaicCapture::drawMosaic(CaptureTexture* to, CaptureTexture* from, s32 startLine, f32 brightness, s32 endLine, s32 cellSizeX, s32 cellSizeY)
+parent C_006DE82C WorldCapture
+size Shadow 20
+size EventPlayerArg 24
+passes C_006E911C 003C30DC

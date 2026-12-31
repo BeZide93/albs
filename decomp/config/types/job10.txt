@@ -1,0 +1,569 @@
+class 006D8B68 NpcFortuneBase
+class S_00392B7C FallMotion
+class 006F4D70 GroundCheck
+class 006F4524 AreaChangeDelegate
+class S_0011F714 GroundProbe
+class S_0057E9F4 MessageSet
+class S_00582858 MessageFile
+class S_0011F6B4 JointParents
+class 006EF524 TaskStage
+class S_0025954C StageLocation
+class S_00582260 StageInfo
+class S_001DB518 PlayerObjectMgr
+class S_001DB8D8 StageEntrance
+class 006EF65C GameResourceMgrDisposer
+class S_003280C4 SceneCameraParamMgr
+class C_006EBB80 ShadowLinkMgr
+class S_00370A58 ShadowLinkEntry
+class C_006ED8BC DemoActor
+class S_001FEC30_ DemoAnimList
+class 006C7C44 TaskCourse
+class 006D1DB4 TaskMainGame
+class 006D6B90 TaskStaffroll
+class 006DAA8C TaskPlayRecord
+class 006E5B40 TaskFileFormatCheck
+class 006E8FB0 BackgroundLoadThread
+class 006E30F8 GameCoinThread
+same S_00286DAC ObjCrystalBall
+same S_00286BF8 ObjCrystalBall
+same S_00286D70 ObjCrystalBall
+same S_00286C34 ObjCrystalBall
+same S_00286C34_414 Animator
+same S_00286C34_414_14 AnimTrack
+same S_0057EA10 sead::BufferedSafeString
+same S_00180F98 NpcFollower
+same S_001B53B8 C_006CED78
+same S_003AAE2C SwitchStepBase
+same S_0013B6FC ActorParam
+same S_0011E9EC LMS_Message
+same S_0057EA10_ MessageSet
+same S_0011F324 ObjMediumFire
+same S_0011F3A4 MojJewelRockCandle
+same S_0011F95C MojJewelRockCandle
+same S_0011F9F0 MojJewelRockCandle
+same S_0011FB3C MojJewelRockCandle
+same S_0011FAA0 C_006C851C
+same S_00120E50 C_006C851C
+same S_00120F3C ObjApple
+same S_004EF06C StageLocation
+same S_0014AA1C sead::TaskClassId
+same S_0048DAB4_ sead::TaskCreateArg
+same S_0049D884 sead::TaskMgr
+same S_0049F79C sead::TaskBase
+same S_00582260_ MapMgr
+class S_001E06AC_ GameResourceMgr
+same S_00259850 EnvSoundMgr
+same S_004C6DD0 ShadowLinkMgr
+same S_001FEE18 DemoAnimList
+same S_0014A6A4 SceneMgr
+same S_0014A9B4 SceneMgr
+same S_0014AFE8 TaskCourse
+same S_00554EA8 C_006DDE80
+same S_0032FD98 C_006DDE80
+same S_004AD918 MapMgr
+same S_004AC000 MapMgr
+same S_004AB5F8 MapMgr
+same S_004AB708 MapMgr
+same S_004AD81C MapMgr
+same S_003AE7C4 BackgroundLoadThread
+same S_0034B258 GameCoinThread
+same S_004C36DC C_006D6928
+same S_004EE5AC StageMgr
+same S_004EF7EC StageMgr
+same S_004EF2E4 StageMgr
+same S_004EFE54 StageMgr
+enum Actor/Npc/NpcFollowerCaughtStep s32 { cCaughtStep_None = 0, cCaughtStep_Hit = 1, cCaughtStep_Scene = 2, cCaughtStep_SceneEnd = 3, cCaughtStep_LeaveStage = 4 }
+enum Scene/SceneKind s8 { cSceneKind_None = -2, cSceneKind_MainGame = 0, cSceneKind_FileFormatCheck = 1, cSceneKind_FileSelect = 2, cSceneKind_Staffroll = 3 }
+file C_006D8B68 Actor/Npc/NpcFortuneBase
+file NpcFollower Actor/Npc/NpcFollower
+file C_006F4D70 Collision/GroundCheck
+file F_0011F324 Actor/ActorCallbacks1
+file F_0011F890 Actor/ActorCallbacks2
+file F_001206B8 Actor/ActorCallbacks3
+file F_00120B44 Actor/ActorCallbacks4
+file C_006EF524 Scene/TaskStage
+note NpcFortuneBase The fortune tellers with their crystal ball: they sell the next hint for a dungeon or for the story.
+note 00282C7C The labels of the file FortuneMessage are flag numbers: the hint is the message after the last one whose flag is on. Topic -1 looks at all, 0 to 8 are the dungeons.
+note 00282FC0 The first and the last event flag of each of the nine dungeons.
+note 00286DAC These four are asked for by the fortune teller's talk every frame, until they answer true.
+note FallMotion Lets an actor fall into a hole: it gets smaller, faster downward and slower sideways.
+note NpcFollower The one who walks after the player through a dungeon, and can be caught, fall, fly in the wind and hold down a switch.
+note 001812E8 True keeps the player from leaving through this area; the follower then asks to be spoken to.
+note 00120A64 Half a unit above both points; tells whether a wall is between them.
+note GroundCheck Takes the contacts of a line downward, and remembers what the highest ground is made of.
+note AreaChangeDelegate Asked by an area before it takes the player elsewhere; true keeps the player here.
+note 004A8030 The query begins like a HitQuery; at 1C and 20 it has the end and the start of the line.
+note GroundProbe Looks for ground around a position.
+note MessageSet The texts of one file, read by the message library.
+note MessageFile One file of texts, as the message manager keeps it.
+note 0011F324 This and most of what follows are handed to ActorTable::forEach: they get every actor and look for their own kind.
+note 0011F9F0 A candle that fades out with kind 2 counts, too.
+note 0011F444 For the heap sort of a MassBase's units, by the x of their position.
+note 0011F468 Faster with every rally, with a random part; one table entry for each of the four levels.
+note 0011F6E4 For all actors of the given kind: flag 2 keeps them running while an event does.
+note 001207F4 Everything that the medium made: soldiers, summoning circles, fire and thunder; without an owner from all of them.
+note 00120B58 The user itself is left out: it may be a Shadow Link.
+note 00120D00 A TagHolocaustChecker that waits for this enemy sets its flag when no other is left.
+note 001212EC Gives back what moveTo took; the camera only blends if this request was the last one.
+note StageMgr Which course and stage the player is in, where to go next, and the tasks and heaps that hold them.
+note StageLocation Course, stage and entrance.
+note SceneMgr Starts the root tasks of the game (file select, main game, staff roll) one after the other, and says what is cleared on the screens.
+note DemoMgr Plays the cutscenes ("demos") that are written in a .csv file in World/Demo.
+note 0014A998 Whether all buffers of the screens are cleared before drawing.
+note 0014AC44 Holding L, R and Start (or Select) goes back to the file select.
+note 0014AA1C Refused while a stage or course is being loaded or the fade is still running.
+note 0014A354 Nothing comes back while another fade is running.
+note 004EE86C The parts of Hyrule and Lorule that scroll into their neighbors; the next part is loaded into the second of two heaps.
+note 004B79BC Reads World/Demo/(stage).csv line by line, gives every line to the reader of its first word, and hands the commands to the actors.
+note PlayerObjectMgr Holds the player's object and passes on the changes of course and stage.
+note GameResourceMgr Loads the archives and resources into a stack of heaps: root, game, course, stage head, and two for the stage and the one after it.
+note 001E18A8 With isDouble the stage and its neighbor get half of the memory each; otherwise both are the current heap.
+note 00259850 Gets louder toward the waterfall.
+note SceneCameraParamMgr The camera's parameters for every course and stage, and those of the current stage.
+note ShadowLinkMgr The shadow Links met over StreetPass and the battle against one of them.
+note 005583F8 Rupees for beating this shadow Link, 50 to 999, from its equipment.
+note DemoActor An actor of a cutscene; the script says which animations it plays.
+note DemoAnimList Names of the animations that an actor plays one after the other in a cutscene.
+note 004CD45C From 0 at a camera angle of 40 degrees to 1 at 80 degrees.
+note 004EFAE4 Where the Scoot Fruit takes the player.
+field NpcFortuneBase 9D8 s32 mTopicFlags[18]
+field NpcFortuneBase A20 s32 mCrystalBallId
+field NpcFortuneBase A24 s32 mHintMessage
+field NpcFortuneBase A28 bool mIsTopicDone
+field ObjCrystalBall 414 Animator* mAnimator
+field FallMotion 0 Actor* mActor
+field FallMotion 4 sead::Vector3f* mScale
+field FallMotion 8 sead::Vector3f* mVelocity
+field FallMotion C u8 mFramesLeft
+field NpcFollower 98C Timer mTurnTimer
+field NpcFollower 998 Timer mAnimTimer
+field NpcFollower 9A4 Timer mStateTimer
+field NpcFollower 9B0 Timer mCatchUpTimer
+field NpcFollower 9BC Timer mEnemyTargetTimer
+field NpcFollower 9C8 Timer mTalkWaitTimer
+field NpcFollower 9D4 Timer mRideWindWaitTimer
+field NpcFollower 9E0 Timer mSafePositionTimer
+field NpcFollower 9EC Timer mHitWaitTimer
+field NpcFollower 9F8 Timer mPushTimer
+field NpcFollower A04 Timer mPushWaitTimer
+field NpcFollower A10 FallMotion mFallMotion
+field NpcFollower A28 sead::Vector3f mContactNormal
+field NpcFollower A34 sead::Vector3f mConveyorVelocity
+field NpcFollower A40 sead::Vector3f mStairPosition
+field NpcFollower A4C sead::Vector3f mPlayerEventPosition
+field NpcFollower A58 sead::Vector3f mFallScale
+field NpcFollower A64 sead::Vector3f mModelScale
+field NpcFollower A70 sead::Vector3f mSafePosition
+field NpcFollower A7C sead::Vector3f mWindVelocity
+field NpcFollower A88 sead::Vector3f mWarpPosition
+field NpcFollower A94 sead::Vector3f mEventPosition
+field NpcFollower AA0 s32 mWatchStep
+field NpcFollower AAC f32 mColliderHeight
+field NpcFollower AB0 sead::Vector3f mPushOffset
+field NpcFollower ABC f32 mFollowSpeed
+field NpcFollower AC0 f32 mFollowSpeedMax
+field NpcFollower B34 Collider mPushCollider
+field NpcFollower B98 HitInfo* mHit
+field NpcFollower B9C s32 mSwitchStepId
+field NpcFollower BA0 s32 mCatcherId
+field NpcFollower BE4 CameraEvent* mCaughtEvent
+field NpcFollower BEC bool mIsFollowing
+field NpcFollower BED bool mReturnsToStart
+field NpcFollower BEE bool mFollowsAfterTalk
+field NpcFollower BEF bool mIsOnSafeGround
+field NpcFollower BF0 bool mIsNearWarp
+field NpcFollower BF1 bool mKeepsSafePosition
+field NpcFollower BF2 bool mNeedsRegistration
+field NpcFollower BF4 bool mCanWalkAhead
+field NpcFollower BF5 bool mIgnoresHoles
+field NpcFollower BE8 NpcFollowerCaughtStep mCaughtStep
+field C_006CED78 988 s32 mTargetNpcId
+field C_006CA10C 984 s32 mFirstState
+field C_006CA10C 988 u8 mTalkPhase
+field GroundCheck 4 GroundCheck* mOwner
+field GroundCheck 10 f32 mGroundHeight
+field GroundCheck 14 f32 mHeight
+field GroundCheck 18 u16 mAttribute
+field GroundCheck 1A bool mIsObject
+field GroundCheck 1B bool mIsValley
+field GroundCheck 1C bool mTouchesValley
+field NpcFollower BA4 ContactDelegate mHitDelegate
+field NpcFollower BB4 ContactDelegate mMoveDelegate
+field NpcFollower BC4 sead::Quatf mDownRotation
+field AreaChangeDelegate 4 void* mOwner
+field NpcFollower BD4 AreaChangeDelegate mAreaChangeDelegate
+field C_006C7E28 41C AreaChangeDelegate* mChangeDelegate
+field AreaWarpTile 40C AreaChangeDelegate* mChangeDelegate
+field AreaWarpHole 40C AreaChangeDelegate* mChangeDelegate
+field Collider 61 bool mIsEnabled
+field PlayerMgr 20 sead::Vector3f* mPlayerVelocity
+field GroundProbe 0 sead::Vector3f mPosition
+field GroundProbe 10 PlayerMgr* mPlayerMgr
+field MessageSet 4 LMS_Message* mMessage
+field MessageSet 8 u32 mTextNum
+field MessageFile 0 void* mData
+field MessageFile 4 MessageSet mSet
+field MojJewelRockCandle 440 u8 mFadeOutKind
+field ObjMediumGanonBall 500 s32 mRallyNum
+field ObjMediumGanonBall 504 s32 mLevel
+field ObjMediumGanonBall 514 f32 mSpeed
+field JointParents 4 u16* mParents
+field JointParents 8 u32 mJointNum
+field ActorBase 5C u8 mLinkCount
+field ActorBase 5E s16 mLinks[288]
+field TagHolocaustChecker 7BA s16 mWaitFrames
+field C_006C851C FA0 f32 mStartAnimFrame
+field StageLocation 0 Course mCourse
+field StageLocation 4 s32 mStage
+field StageLocation 8 s16 mEntrance
+field StageInfo 0 s32 mSoundKind
+field StageInfo 4 sead::SafeString mName
+field PlayerObjectMgr 14 PlayerObject* mPlayer
+field StageEntrance 0 sead::Vector3f mPosition
+field StageEntrance 18 s32 mAngle
+field DemoMgr 24 sead::Heap* mWaitHeap
+field DemoMgr 23E0 s32 mPropNum
+field DemoMgr 23FC s32 mNumber
+field GameResourceMgr 1FA0 s32 mStageSide
+field GameResourceMgr 1FA4 s32 mLevel
+field GameResourceMgr 1FA8 sead::Heap* mCurrentHeap
+field GameResourceMgr 1FD0 sead::FileDevice* mFileDevice
+field GameResourceMgr 1FF0 bool mIsCancelRequested
+field SceneCameraParamMgr 10 SceneCameraParam mParam
+field ShadowLinkMgr 51C ShadowLinkEntry* mOpponent
+field DemoAnimList 580 s32 mNum
+field DemoAnimList 584 ModelResource* mResource
+field DemoActor 8 ActorModel* mModel
+field DemoActor C Animator* mBaseAnimator
+field DemoActor 10 Animator* mVisibilityAnimator
+field DemoActor 40 ActorModel* mTransModel
+field DemoActor 44 Animator* mTransAnimator
+field DemoActor AC EventPlayer mEventPlayer
+field DemoActor 110 u32 mTransAnimMask
+field DemoMgr 20C0 sead::PtrArrayImpl mWaitCommands
+field DemoMgr 1418 DemoActor* mActors[16]
+field SceneMgr 10 s32 mFrame
+field SceneMgr 18 sead::TaskMgr* mTaskMgr
+field SceneMgr 1C AppFramework* mFramework
+field SceneMgr 20 u8 mVSyncsPerFrame
+field SceneMgr 21 bool mIsStereoDisplay
+field SceneMgr 22 bool mIsPaused
+field SceneMgr 24 bool mIsStageChanging
+field SceneMgr 25 SceneKind mSceneKind
+field SceneMgr 28 sead::TaskBase* mScene
+field SceneMgr 1138 StageLocation mStartLocation
+field TaskCourse BC TaskStage* mStage
+field MapMgr 10 StageEntrance mEntrance
+field SoundMgr 10 s32 mHeapLevels[4]
+field ShadowLinkMgr 5B0 C_006DDE80* mBattle
+field S_004CCFF0 20 f32 mCameraTilt
+field SceneMgr 1128 BackgroundLoadThread* mLoadThread
+field SceneMgr 112C C_006D6928* mSaveThread
+field SceneMgr 1130 GameCoinThread* mGameCoinThread
+field SceneMgr 14 C_006ED7DC* mRootTask
+field StageMgr 18 StageLocation mLocation
+field StageMgr 14 sead::TaskBase* mScene
+field StageMgr 24 StageLocation mLastEntrance
+field StageMgr 30 StageLocation mEscapeLocation
+field StageMgr 3C StageLocation mCourseStart
+field StageMgr 48 StageLocation mNextLocation
+field StageMgr 60 bool mIsStageLoading
+field StageMgr 61 bool mIsCourseLoading
+field StageMgr 68 u16 mPreloadNum
+field StageMgr 6A u16 mStageHeapIndex
+field StageMgr 6C sead::Heap* mStageHeaps[2]
+field StageMgr 74 sead::Heap* mCaptureHeap
+field StageMgr D8 StageLocation mPreloadedLocation
+field StageMgr 10 TaskCourse* mCourseTask
+field StageMgr 62 bool mUsesStartLocation
+field StageMgr 67 bool mFreesOtherHeap
+field StageMgr 78 s32 mFrame
+field StageMgr 7C s32 mCourseFrame
+field StageMgr 80 s32 mStageFrame
+field StageMgr D4 S_001E06AC* mPreloadedArchive
+func 00282C7C s32 NpcFortuneBase::selectHint(s32 topic)
+func 00282FC0 void NpcFortuneBase::initTopicFlags()
+func 0061EEF0 bool NpcFortuneBase::updateWait(bool looksAtPlayer)
+func 00286DAC bool ObjCrystalBall::startTwinkle()
+func 00286BF8 bool ObjCrystalBall::endTwinkle()
+func 00286D70 bool ObjCrystalBall::resetTwinkle()
+func 00286C34 bool ObjCrystalBall::stopTwinkle()
+func 0011F278 void LMSi_MemCopy(char* dst, const char* src, s32 size)
+func 00392B7C void FallMotion::start(u8 frames)
+func 00392CE0 bool FallMotion::update(f32 gravity, f32 maxSpeed)
+func 0014FEBC bool NpcFollower::checkHit(sead::Vector3f* correction, CollisionShape* shape, ContactDelegate* onContact, s32 layerMask, ContactDelegate* filter, HitAttr* hitAttr)
+func 0017E820 bool NpcFollower::onHit(ContactInfo* contact)
+func 0017EBCC void NpcFollower::updateHit()
+func 00180B48 void NpcFollower::updateCollision()
+func 001812E8 bool NpcFollower::onAreaChange(Actor* area, s32 a2, s32 a3)
+func 00181538 bool NpcFollower::startCaughtScene()
+func 001818F8 bool NpcFollower::onMoveContact(ContactInfo* contact)
+func 004BDB64 void NpcBase::lookAt(sead::Vector3f* position)
+func 004C06E8 void NpcBase::disableBody()
+func 00180F98 bool NpcFollower::checkNearWarp()
+func 0017FF90 void NpcFollower::updateFollowTurn()
+func 0060F438 bool NpcFollower::updateWait(bool looksAtPlayer)
+func 0060F278 void C_006CA10C::changeState(s32 state, u8 talkPhase)
+func 00120A64 bool isLineBlocked(sead::Vector3f* from, sead::Vector3f* to, sead::Vector3f* a2, s32 a3)
+func 0011F714 bool GroundProbe::hasGroundAt(sead::Vector3f* offset, bool* isFixed)
+func 001B53B8 bool C_006CED78::catchNpc(s32* npcId)
+func 003AAE2C void SwitchStepBase::setExtraPresserId(s32* id)
+func 0042A124 bool GroundCheck::onContact(ContactInfo* contact)
+func 00181EF0 NpcFollower::NpcFollower(ActorParam* param)
+func 002830F8 NpcFortuneBase::NpcFortuneBase(ActorParam* param)
+func 0058E2B8 s32 absAngle(s32* angle)
+func 0048B740 void makeQuat(sead::Quatf* out, s32 angleX, s32 angleY, s32 angleZ)
+func 00491C08 void makeQuat(sead::Quatf* out, sead::Matrix34f* matrix)
+func 0048B330 void slerp(sead::Quatf* out, sead::Quatf* from, sead::Quatf* to, f32 rate)
+func 00491B3C void makeRotation(sead::Matrix34f* out, sead::Quatf* quat)
+func 004D80A4 void makeVector(sead::Vector3f* out, s32 angle, f32 length)
+func 00520FC0 static sead::Vector3f* Actor::getPlayerPosition()
+func 00556E7C bool PlayerMgr::isPlayerState(s32 state)
+func 00556E64 bool PlayerMgr::isPlayerScaled()
+func 00230610 bool ActorEvent::addActiveActor(s32 id)
+func 005841A8 ActorBase** ActorMgr::findNextActor(s32 actorId, ActorBase** from)
+func 0068A3EC bool setLength(sead::Vector3f* vector, f32 length)
+func 004A8030 bool CollisionMgr::checkLine(void* query, s32 layerMask)
+func 0011E9EC bool LMS_GetLabelByTextIndex(LMS_Message* message, s32 index, char* label)
+func 0057EA10 bool MessageSet::getLabel(sead::BufferedSafeString* out, s32 index)
+func 0057E9F4 s32 MessageSet::getTextSize(s32 index)
+func 00582858 const char* MessageFile::getText(s32 index)
+func 00582328 MessageFile* MessageMgr::getMessageFile(const sead::SafeString& name)
+func 00582888 s32 MessageFile::getTextSize(s32 index)
+func 0011F324 void killMediumFire(ObjMediumFire* actor)
+func 0011F3A4 void checkCandleBurning(MojJewelRockCandle* actor)
+func 0011F95C void fadeOutCandle(MojJewelRockCandle* actor, u8 kind)
+func 0011F9F0 void checkCandleLit(MojJewelRockCandle* actor)
+func 0011FB3C void igniteCandle(MojJewelRockCandle* actor)
+func 0035AD7C bool isAnyCandleBurning()
+func 0035B0A8 bool isAnyCandleLit()
+func 0035B084 void fadeOutCandles(u8 kind)
+func 0035B0E8 void igniteCandles()
+func 0024BCD0 void killMediumFires()
+func 0011F444 s32 compareUnitX(S_0011F444* a, S_0011F444_* b)
+func 0011F468 f32 calcGanonBallSpeed(s32 rallyNum, s32 level)
+func 0011F6B4 bool JointParents::isBelow(s32 joint, s32 ancestor)
+func 0011F6E4 void setActiveInEvents(Actor* actor, s32 actorId)
+func 00120740 void clearActiveInEvents(Actor* actor, s32 actorId)
+func 0036C2B8 void C_006E4B68::setActorsActive(s32 actorId)
+func 0036C408 void C_006E4B68::clearActorsActive(s32 actorId)
+func 0011F890 s32 getReactionReleaseIndex(const sead::SafeString& name)
+func 0011FBD4 void getReactionReleaseName(sead::SafeString* out, s32 index)
+func 0011FAA0 void hideMedium(C_006C851C* actor)
+func 00120E50 void startMedium(C_006C851C* actor)
+func 0015C580 bool hideMediums()
+func 0015C274 C_006C851C* findMedium()
+func 0011FF68 void checkMedium(ActorBase* actor)
+func 00160398 bool startMediums(f32 animFrame)
+func 001206B8 void setWeaponActiveInEvents(Actor* actor)
+func 00120770 void endLavaUp(ActorBase* actor)
+func 00509FA0 void MojLavaUp::end()
+func 001207F4 void removeMediumMagic(ActorBase* actor, Actor* owner)
+func 00120B58 void hitEnemyWithDalian(ActorBase* actor, s32 frames)
+func 00120C28 void hitEnemyWithPotion(ActorBase* actor, s32 frames)
+func 00120D00 void checkEnemiesGone(ActorBase* actor, s32 placementId)
+func 00120F3C void dropApple(ObjApple* actor, s32 a1)
+func 00583BC8 f32 NpcMedium::getAnimFrame()
+func 00120FBC bool CameraBase::moveTo(CameraRequest* request, sead::Vector3f* target, CameraParam* param, s32 frames, s32 blendKind, sead::Vector3f* limit)
+func 001212EC bool CameraBase::release(CameraRequest* request, s32 frames, s32 blendKind)
+func 0014A834 static void SceneMgr::createInstance(sead::Heap* heap)
+func 004A1688 bool sead::TaskClassId::isEqual(const sead::TaskClassId& other)
+func 0049E254 sead::TaskBase* sead::TaskMgr::findTask(const sead::TaskClassId& id)
+func 0049D884 bool sead::TaskMgr::requestChange(const sead::TaskCreateArg& arg)
+func 0049DBDC bool sead::TaskMgr::requestCreate(const sead::TaskCreateArg& arg)
+func 0014A354 sead::FaderTaskBase* FaderMgr::startFader(s32 kind)
+func 004EE86C static bool StageMgr::isScrolling(StageLocation* location)
+func 00582260 StageInfo* MapMgr::getStageInfo(s32 course, s32 stage)
+func 001214F4 void CameraBase::start(PlayerCameraInfo* player, s32 a2)
+func 00121DF8 void MainCamera::start(PlayerCameraInfo* player, s32 a2, SceneCameraParam* sceneParam)
+func 004ED2F4 void CameraMgr::onStageStart()
+func 004B083C static bool DemoMgr::isDemoStage()
+func 004B1A6C static void DemoMgr::createInstance(sead::Heap* heap)
+func 002591B4 void EnvSoundMgr::updateLocation()
+func 0025954C void EnvSoundMgr::loadGroups(StageLocation* location)
+func 00259938 void EnvSoundMgr::startStage()
+func 0025B398 void EnvSoundMgr::endStage()
+func 005380E0 f32 EnvSoundMgr::getFilterValue()
+func 005381B4 f32 EnvSoundMgr::getFxSend()
+func 0025B57C bool EnvSoundMgr::loadGroup(const sead::SafeString& name, s32 level)
+func 00294B24 void BgmMgr::freePrepared()
+func 0029450C void BgmMgr::freeWaiting()
+func 002DEBA0 void SndObjPool::stopAll(s32 fadeFrames)
+func 002DEE24 void SndObjPool::stopForStage(s32 fadeFrames)
+func 004091F8 nw::snd::Sound3DListener* GameAudio3DMgr::resetListener()
+func 0014A098 void GameAudio3DMgr::stopScreenBased()
+func 0014A0FC void GameAudio3DMgr::startScreenBased()
+func 004E9584 void SoundMgr::onStageStart()
+func 004E9C00 void SoundMgr::loadStage(StageLocation* location)
+func 004EA08C void SoundMgr::loadCourse(StageLocation* location)
+func 004E977C void SoundMgr::onCourseExit()
+func 004EB6BC void SoundMgr::onSceneChange()
+func 004EC784 void SoundMgr::onStageExit()
+func 004EB9F4 void SoundMgr::unloadGroups()
+func 004EAC54 void SoundMgr::unloadGroupsFrom(s32 level)
+func 001B966C void ShadowMgr::clear()
+func 004C8DE8 void EffectMgr::enable(bool isReporting)
+func 004C90CC void EffectMgr::disable()
+func 004C5AF0 void ActorMgr::exitStage()
+func 004CE004 void EventMgr::exitStage()
+func 002DF5C4 void SleepMgr::endScenePreparation()
+func 0048A16C u32 sead::FileHandle::getFileSize()
+func 001DB518 void PlayerObjectMgr::exitCourse()
+func 005183A4 void PlayerObjectMgr::prepareCourse()
+func 001DCD9C void PlayerObjectMgr::prepareStage()
+func 001DB8D8 void PlayerObjectMgr::enterStage(S_001DB8D8* entrance)
+func 001DB8E0 void PlayerObject::enterStage(S_001DB8D8* entrance)
+func 004B0A0C void DemoMgr::prepareStage()
+func 004B759C void DemoMgr::clear()
+func 004B79BC void DemoMgr::loadScript()
+func 00122DC0 void DemoMgr::finish()
+func 001E0C5C void GameResourceMgr::pushHeaps(s32 level)
+func 001E0F00 void GameResourceMgr::popHeaps(s32 level)
+func 001E06D0 void GameResourceMgr::loadArchive(u8 kind, const sead::SafeString& name)
+func 001E18A8 void GameResourceMgr::prepareStageHeaps(bool isDouble)
+func 001E1D44 void GameResourceMgr::switchStageHeap()
+func 001E0AF4 void GameResourceMgr::freeOtherStageHeap()
+func 00259550 void EnvSoundMgr::loadGroupsImpl(StageLocation* location)
+func 004EC988 void SoundMgr::holdEnvSound(const sead::SafeString& name, SoundHandle* handle)
+func 00297448 void SoundMgr::setFilter(s32 frames, f32 value)
+func 00297450 void SoundSourceMgr::setFilter(s32 frames, f32 value)
+func 004EC074 void SoundMgr::set3DFxSend(s32 frames, f32 value)
+func 00256870 void GameAudio3DMgr::setFxSend(s32 frames, f32 value)
+func 003280C4 void SceneCameraParamMgr::selectStage()
+func 004C65B8 void ShadowLinkMgr::prepareStage()
+func 004C6838 void ShadowLinkMgr::startStage()
+func 004C77C8 void ShadowLinkMgr::exitStage()
+func 004C6DD0 void ShadowLinkMgr::update()
+func 005583F8 s32 ShadowLinkEntry::getReward()
+func 001FEC30 bool DemoActor::createBaseAnimator(DemoAnimList* anims)
+func 001FEE18 bool DemoActor::createVisibilityAnimator(DemoAnimList* anims)
+func 004F0B30 bool DemoActor::createTransAnimator(DemoAnimList* anims)
+func 004F0678 void DemoActor::createEventPlayer(const sead::SafeString& demoName, const sead::SafeString& actorName)
+func 0049F79C static void sead::TaskCreateArg::make(sead::TaskCreateArg* out, sead::TaskBase* caller, const sead::TaskClassId& id, sead::FaderTaskBase* fader)
+func 001E252C void BackgroundThreadMgr::quitAll()
+func 0052E94C void PlayerMgr::getCameraInfo(PlayerCameraInfo* out)
+func 0058D59C void PlayerObjectMgr::save(void* out)
+func 004C40E8 void SaveMgr::savePlayerForEnding()
+func 0026110C static void ActorProfile::unloadModels(s32 kind)
+func 0027170C void SceneEnvMgr::prepareStage(StageLocation* location)
+func 002738C0 void SceneEnvMgr::exitStage(bool a1)
+func 0051C900 void MenuMgr::exitStage()
+func 00519594 void MenuMgr::prepareStage()
+func 00297648 s32 SoundSourceMgr::disableAll()
+func 003AE7C4 void BackgroundLoadThread::waitUntilIdle()
+func 0014A70C void SceneMgr::setVSyncsPerFrame(u8 num)
+func 0014A814 void SceneMgr::setStereoDisplay(bool isOn)
+func 0014A980 void SceneMgr::setCanSkipBottom(bool canSkip)
+func 0014A98C void SceneMgr::onStageEnter()
+func 0014A998 void SceneMgr::setClearing(bool isOn)
+func 0014A9B4 void SceneMgr::onSceneCreated(sead::TaskBase* scene)
+func 0014A9C8 void SceneMgr::saveAndRequestFileSelect()
+func 0014AA1C bool SceneMgr::requestScene(const sead::TaskClassId& scene, s32 fader)
+func 0014ABEC bool SceneMgr::requestFileSelect()
+func 0014AC1C void SceneMgr::onStageExit()
+func 0014AC28 void SceneMgr::setBottomClearing(bool isOn)
+func 0014AC44 void SceneMgr::update()
+func 0014AE1C void SceneMgr::setPaused(bool isPaused)
+func 0014AFE8 bool TaskCourse::requestStage(s32 fader)
+func 0014B00C bool TaskCourse::requestCourse(TaskCourse** outTask, s32 fader)
+func 00518B3C bool TaskStage::requestChange(TaskStage** outTask, s32 fader)
+func 0049F8F0 bool sead::TaskBase::requestChange(sead::TaskCreateArg* arg)
+func 0032FD98 void C_006DDE80::startStage()
+func 00554EA8 void C_006DDE80::storeState(s32* flags, s32* a2, s32* a3)
+func 004CCFF0 void S_004CCFF0::reset()
+func 004CD45C void S_004CCFF0::update()
+func 0049F790 void sead::CalculateTask::attachCalc()
+func 0049F76C void sead::CalculateTask::reattachCalc()
+func 004AD918 void MapMgr::exitStage()
+func 004AC000 void MapMgr::prepareCourse()
+func 004AB5F8 void MapMgr::exitCourse()
+func 001DD34C void PlayerObjectMgr::onStageSwitch()
+func 004ED4B0 void CameraMgr::onStageSwitch()
+func 002976F8 void SoundMgr::onStageSwitch()
+func 004EAD1C void SoundMgr::onStageChange(StageLocation* location)
+func 004EB254 void SoundMgr::onCourseChange(StageLocation* location)
+func 00518D08 void MenuMgr::exitCourse()
+func 0051A350 void MenuMgr::prepareCourse()
+func 002722F8 void SceneEnvMgr::prepareCourse(StageLocation* location)
+func 00271360 void SceneEnvMgr::exitCourse()
+func 004ADDA8 void MessageMgr::exitCourse()
+func 004ADFE4 void MessageMgr::prepareCourse(const sead::SafeString& course)
+func 004ED394 void CameraMgr::prepareCourse()
+func 002E3494 void EffectSystem::prepareCourse(s32 course)
+func 002E2F20 void EffectSystem::exitCourse()
+func 003F7D70 void EffectSystem::exitStage()
+func 0014A728 void SceneMgr::createThreads(C_006ED7DC* rootTask)
+func 0014A6A4 void SceneMgr::initialize(C_006ED7DC* rootTask, sead::TaskMgr* taskMgr, AppFramework* framework)
+func 004CD4D0 void EventMgr::exitCourse()
+func 004ED740 void CameraMgr::update()
+func 004AD81C void MapMgr::update()
+func 002CB110 void MessageMgr::update()
+func 004B77C4 void DemoMgr::update()
+func 0051C3C8 void MenuMgr::update()
+func 004EEFA0 static void StageMgr::createInstance(sead::Heap* heap)
+func 004EE5AC void StageMgr::exitCourse()
+func 004EE8DC void StageMgr::prepareStage()
+func 004EECD4 void StageMgr::prepareCourse()
+func 004EF06C bool StageMgr::preload(StageLocation* location)
+func 004EF408 bool StageMgr::requestReload(s32 fader)
+func 004EF418 bool StageMgr::requestChange(StageLocation* location, s32 fader, bool isWholeCourse)
+func 004EF7EC void StageMgr::switchToPreloaded()
+func 004EFA7C bool StageMgr::requestCourseStart(s32 fader)
+func 004EFAB0 bool StageMgr::requestLastEntrance(s32 fader)
+func 004EFAE4 bool StageMgr::requestEscape(s32 fader)
+func 004EFB10 void StageMgr::update()
+func 004EFCE8 void StageMgr::exitStage()
+func 004EFE54 StageMgr* StageMgr::construct()
+var 0070C081 bool sIsCandleBurning
+var 0070C080 bool sIsCandleLit
+var 0070ACF8 bool sIsMediumFound
+var 0070AD00 f32 sMediumAnimFrame
+var 0070AD04 C_006C851C* sMedium
+var 0070ADA8 Actor* sAttackItemUser
+var 0070ADAC s32 sPotionDamage
+var 00709DFC sead::IDisposer* sStageMgrDisposer
+var 0071246C sead::IDisposer* sSceneMgrDisposer
+var 0070A214 sead::IDisposer* sDemoMgrDisposer
+var 00711010 PlayerObjectMgr* sPlayerObjectMgr
+var 00712538 GameResourceMgr* sGameResourceMgr
+var 0071253C sead::IDisposer* sGameResourceMgrDisposer
+var 00708A50 SceneCameraParamMgr* sSceneCameraParamMgr
+var 00709F30 ShadowLinkMgr* sShadowLinkMgr
+var 00712468 SceneMgr* sSceneMgr
+var 00709DF8 StageMgr* sStageMgr
+local 0011F714 check=b80 query=b60 start=b34 end=b24 isHit=0,0.69.r0 attribute=0,0.70.r2 isValley=0,0.71.r1
+local 00120A64 start=b24 end=b18
+local 0017F020 target=b9c toTarget=b90 step=b84 probe=b5c side=b48 checksGround=0,0.1.r5 ignoresHoles=d,0.13.r6 distance=4b,0.12.s16 canWalk=91,0.31.r5 canWalkX=b8,0.6.r7 canWalkZ=c7,0.4.r8 canWalkDiagonal=dc,0.2.r0 stopDistance=114,0.2.s17 newSpeed=196,0.3.s1 change=146,0.8.s0 speedGoal=180,1.0.s0
+local 0017FF90 target=b3c toTarget=b6c toEvent=b7c fromEvent=b5c playerFromEvent=b48 playerPosition2=45,0.3.r10 targetAngle=99,0.2.r6 isBlocked=6f,0.2.r0 animSpeed=107,0.2.s17
+local 00180B48 offset=b34 isPushed=0,0.3.r6 isEnabled=16,1.1.r0 frames=b7,0.3.r5
+local 001812E8 isBlocked=b,1.0.r0 isWarp=15,1.0.r6 velocityX=3c,0.4.s0 velocityZ=3c,0.5.s1
+local 0017F844 targetId=eb,1.0.r0 rate=161,1.2.s0 modelMatrix=bb0 bodyMatrix=b80 modelRotation=b50 rotation=b40
+local 00181B4C handMatrix=2c,0.11.r5 framesLeft=2c,0.16.r0 handPosition=b64 rate=65,1.0.s0 ownRotation=b50 handRotation=b30 step=b84
+local 00181D5C framesLeft=15,0.0.r0
+local 00180600 framesLeft=c,1.0.r1 target=b28 step=b44
+local 0017E9EC direction=b30 angleToPlayer=d,0.9.r5
+local 00181538 cameraTarget=b1c
+local 00282C7C number=b38 label=b168 lastMessage=20,0.15.r11 message=b3,0.0.r4 flag=44,0.14.r6 topicFlags=9f,1.0.r9 lastFlag=80,0.4.k-92 firstIndex=80,0.7.k-76 lastIndex=80,0.10.k-72 hint=9a,0.0.r0
+local 00282780 label=b120 crystalBall=6d,0.0.r1
+local 0011F468 rate=23,0.11.s4 rate2=15,0.4.s19 minCurve=23,0.4.s20 maxCurve=2f,0.7.s18
+local 00120E50 illusion=22,1.0.r0 animFrame=1b,0.2.r1
+local 00120FBC isOverX=64,1.0.r8 isOverZ=6c,1.0.r9 isStarted=86,0.10.r0 cameraPosition=b70 limitedPosition=b64 limitedTarget=b58
+local 001212EC view=b48 stereoParam=b28 wasLast=b2c isRemoved=0,0.16.r0
+local 004EE8DC prevHeap=66,1.0.r6 isSlitOn=37,0.1.r0 heapSize=1b,0.9.r8 archiveName=b13c
+local 004EF418 faderKind=0,0.2.r6 isScrollingNow=44,0.2.r3
+local 0014AA1C kind=0,0.3.r5 arg=ba8 id=b28 playRecord=b20
+local 001E18A8 heapSize=10,1.20.r9 level=27,0.2.r5 level3=40,0.2.r0 heap=4e,0.1.r2 heap2=47,0.1.r2
+local 004F0678 arg=b38
+local 005380E0 value=0,0.3.s0
+local 005381B4 value=0,0.1.s0
+local 00259550 groupName=b78 name=b28 gameSceneGroup=25,0.3.r0
+local 0025B398 sceneKind=0,0.3.r0
+local 004E9584 isPlayerScaled=56,0.2.r0 sceneKind=d,0.2.r0 flags=5c,0.2.r0
+local 004EB6BC isBgmKept=11,1.0.r0
+local 004ED2F4 info=b40
+local 004EF7EC isSlitOn=44,0.9.r0 prevHeap=2d,1.0.r5 isRunning=b28
+local 004EF06C isStarted=a,1.0.r0
+local 004B79BC line=b2c4 path=b1b8 file=b12c word=bb4 text=3b,0.4.r0 animLists=180,0.45.r0
+local 004B0A0C course=a,0.0.r0
+same S_002E26E8 ShadowLinkMgr
+same S_001FEC30 DemoActor

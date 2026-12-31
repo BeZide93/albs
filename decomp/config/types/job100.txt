@@ -1,0 +1,997 @@
+class 006F54EC sead::AssertEvent
+class 006F54DC sead::AssertEventSlot
+same S_0079DB94 sead::ListImpl
+same S_0048BD40 sead::AssertEventSlot
+struct BlackShueyesFormationStateInfo 18
+struct ItemIconInfo 8
+struct PlayerActionInfo C
+struct CameraFollowParam C
+size sead::AssertEvent 10
+size sead::AssertEventSlot 3C
+file F_005E0D50 System/StaticInitializersMojDoorBossGanon
+file F_005E4B18 System/StaticInitializersGlobalRandom
+file F_005E9E04 System/StaticInitializersNpcTreasureHunter
+file F_005EBD18 System/StaticInitializersCameraShake
+file F_005EDEC4 System/StaticInitializersMessageProject
+note 005E7404 The actors that NpcStandard is enough for: how each of them turns, looks and talks, and its entry in the list of actors.
+note 005EE2E8 By its place probably ShadowLinkEntry's; nothing uses what it sets.
+note 00710DBC Five degrees, added to the direction in which the Circle Pad is held.
+note BlackShueyesFormationStateInfo Pointers to the three functions of BlackShueyesBallFormation for one of its states.
+note ItemIconInfo The pictures of one kind of item: the first of them, and a bit for each level that has its own.
+note PlayerActionInfo The message on the A button for an action, and when it is allowed: bits 0 and 1 speak of being merged into a wall, 2 and 3 of being in the air, 4 and 5 of carrying something (the first of each pair: only then; the second: then, too).
+note sead::AssertEvent Those who want to hear of a failed assertion.
+note sead::AssertEventSlot One who hears of failed assertions; leaves the list by itself when it is destroyed.
+note 005E495C The runtime type information of a class: points at its parent's. Nothing in the game asks for it.
+note 005E33A4 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005E33D0 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005E4D40 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005E5B78 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EA978 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EA9A4 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EA9D0 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EAAA0 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EAACC Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EABD8 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EAD8C Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EBD18 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EBD44 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EBD70 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EC2FC Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EC64C Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EC678 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EC7EC Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EC818 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EC844 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005ED4FC Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EDF44 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EDF70 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EDF9C Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EE888 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EEBB8 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EEBE4 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EEC10 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EF0C8 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EF0F4 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005EF8F4 Named by its place among the others, which stand in the order of their files; nothing uses what it sets.
+note 005E4A50 Sets up nothing: only registers the end of an object that has no constructor.
+note 005EB76C An empty string of up to 512 characters that nothing uses.
+note 005E475C The four and the eight directions on the ground.
+note 005EFB5C The tag processors that text gets if nobody gives it another one.
+note 005EA7DC No limit for the camera's steps with any kind of player.
+note CameraFollowParam How the camera follows what it looks at: the part of the way that it goes each time, and the least and the most in one step.
+note 005EA838 A quarter turn to each side and a half turn that nothing uses; by its place perhaps PlayerMover's.
+field BlackShueyesFormationStateInfo 0 s32 mEnter[2]
+field BlackShueyesFormationStateInfo 8 s32 mCalc[2]
+field BlackShueyesFormationStateInfo 10 s32 mExit[2]
+field ItemIconInfo 0 f32 mFirstPicture
+field ItemIconInfo 4 u32 mLevelMask
+field PlayerActionInfo 0 sead::SafeString mLabel
+field PlayerActionInfo 8 u32 mFlags
+field sead::AssertEvent 4 sead::ListImpl mSlots
+field sead::AssertEventSlot 10 sead::ListNode mListNode
+field sead::AssertEventSlot 1C sead::ListImpl* mList
+field sead::AssertEventSlot 38 bool mIsConnected
+field CameraFollowParam 0 f32 mRate
+field CameraFollowParam 4 f32 mMinStep
+field CameraFollowParam 8 f32 mMaxStep
+func 005E0D50 void initMojDoorBossGanonStatics()
+func 005E0ED8 void initMojDoorHolocaustStatics()
+func 005E1034 void initMojLoruleBarrierStatics()
+func 005E1248 void initFlowPlayerStatics()
+func 005E189C void initNpcFairyBigRupeeStatics()
+func 005E1B48 void initNpcMilkBarMasterStatics()
+func 005E1EA8 void initNpcShopManKinStaStatics()
+func 005E21D0 void initNpcShopManRentalStatics()
+func 005E2614 void initNpcZoraAttendantStatics()
+func 005E28E4 void initObjEnemyFireBallStatics()
+func 005E2BD4 void initObjMediumSummonsStatics()
+func 005E2D6C void initObjMediumThunderStatics()
+func 005E2E4C void initTitleTriforceStatics()
+func 005E2ED4 void initObjTriForceBraveStatics()
+func 005E30DC void initObjTurtleBulliedStatics()
+func 005E32F8 void initPlayerInputStatics()
+func 005E3350 void initPlayerStateSwordStatics()
+func 005E33A4 void initGameAudioPlayerStatics()
+func 005E33D0 void initGameAudioRendererStatics()
+func 005E33FC void initTimeouts_005E33FC()
+func 005E3428 void initEventSoundCommandsStatics()
+func 005E349C void initTimeouts_005E349C()
+func 005E34C8 void initTimeouts_005E34C8()
+func 005E34F4 void initAppFrameworkStatics()
+func 005E3520 void initTagCameraVsGanonStatics()
+func 005E3604 void initTagDisableWallInStatics()
+func 005E36E4 void initTagRupeeFountainStatics()
+func 005E389C void initCapFaderUraOmoteStatics()
+func 005E38C8 void initTimeouts_005E38C8()
+func 005E38F4 void initTimeouts_005E38F4()
+func 005E3920 void initTimeouts_005E3920()
+func 005E394C void initDungeonMapStatics()
+func 005E3AC8 void initItemMenuStatics()
+func 005E3BA0 void initCollectMenuStatics()
+func 005E4094 void initCollectTutorialStatics()
+func 005E4170 void initSRCJudgeStatics()
+func 005E42A4 void initTimeouts_005E42A4()
+func 005E42D0 void initTimeouts_005E42D0()
+func 005E42FC void initTimeouts_005E42FC()
+func 005E4328 void initTimeouts_005E4328()
+func 005E4354 void initHomeButtonIconStatics()
+func 005E43B4 void initTimeouts_005E43B4()
+func 005E43E0 void initMaskKinstaButtonStatics()
+func 005E4448 void initWarpChoicesStatics()
+func 005E45EC void initTimeouts_005E45EC()
+func 005E4618 void initSRCRecordPanelStatics()
+func 005E475C void initDirectionVectorsStatics()
+func 005E4854 void initTimeouts_005E4854()
+func 005E4880 void initTimeouts_005E4880()
+func 005E48AC void initTimeouts_005E48AC()
+func 005E48D8 void initTimeouts_005E48D8()
+func 005E4904 void initTimeouts_005E4904()
+func 005E4930 void initTimeouts_005E4930()
+func 005E4974 void initGxlowStatics()
+func 005E4A24 void initRegexLexerStatics()
+func 005E4A88 void initAssertConfigStatics()
+func 005E4AEC void initTimeouts_005E4AEC()
+func 005E4B18 void initTimeouts_005E4B18()
+func 005E4B44 void initTimeouts_005E4B44()
+func 005E4B70 void initGlobalRandomStatics()
+func 005E4B9C void initTimeouts_005E4B9C()
+func 005E4BC8 void initTimeouts_005E4BC8()
+func 005E4BF4 void initVoiceManagerStatics()
+func 005E4C90 void initTimeouts_005E4C90()
+func 005E4CBC void initTimeouts_005E4CBC()
+func 005E4CE8 void initActorShapeTableStatics()
+func 005E4D40 void initPushPullActorStatics()
+func 005E4D6C void initMojTreasureBoxBaseStatics()
+func 005E4E48 void initAreaDisableWallInStatics()
+func 005E4FFC void initSceneCameraParamMgrStatics()
+func 005E5028 void initDynamicMeshStatics()
+func 005E5068 void initCheckRayBoxStatics()
+func 005E5094 void initTimeouts_005E5094()
+func 005E548C void initTimeouts_005E548C()
+func 005E54B8 void initEnemyBlackShueyesStatics()
+func 005E5B78 void initWallRingStatics()
+func 005E5BA4 void initEnemyHagureShieldStatics()
+func 005E5D34 void initShadowLinkResultEventStatics()
+func 005E6138 void initPauseMenuStatics()
+func 005E626C void initMojCandleBaseStatics()
+func 005E6694 void initMojCaveZoraPillarStatics()
+func 005E6770 void initMojCaveZoraSpringStatics()
+func 005E6938 void initMojDoorHyruleGateStatics()
+func 005E6A14 void initMojHeartStatics()
+func 005E6C08 void initMojPushPullStatics()
+func 005E6DA4 void initMojSagesPlaceStepStatics()
+func 005E708C void initMojSignboardStoneStatics()
+func 005E7250 void initMojSwitchSunlightStatics()
+func 005E732C void initMojWindowSunlightStatics()
+func 005E7404 void initNpcStandardActorsStatics()
+func 005E9E04 void initNpcTreasureHunterStatics()
+func 005EA2B8 void initObjDropRentalItemStatics()
+func 005EA3FC void initObjFlatLightArrowStatics()
+func 005EA4D8 void initObjMoriblinShieldStatics()
+func 005EA5F0 void initObjSalamanderFireStatics()
+func 005EA6D0 void initObjStopGoroNeedleStatics()
+func 005EA7DC void initFollowParamStatics()
+func 005EA94C void initTimeouts_005EA94C()
+func 005EA978 void initPlayerStateHammerStatics()
+func 005EA9A4 void initPlayerStateIceRodStatics()
+func 005EA9D0 void initPlayerStateMoveStatics()
+func 005EAAA0 void initPlayerStateShieldStatics()
+func 005EAACC void initGameCoinThreadStatics()
+func 005EAAF8 void initTagCameraAdjusterStatics()
+func 005EABD8 void initBootLoadFaderStatics()
+func 005EAC04 void initTimeouts_005EAC04()
+func 005EAC30 void initTimeouts_005EAC30()
+func 005EAC5C void initTimeouts_005EAC5C()
+func 005EAC88 void initDungeonMapIconStatics()
+func 005EACEC void initWarpBalloonStatics()
+func 005EAD8C void initScreenBStatics()
+func 005EADB8 void initDungeonNameStatics()
+func 005EAE58 void initLoadingWindowStatics()
+func 005EAEBC void initMainSystemBaseStatics()
+func 005EB01C void initPauseWindowStatics()
+func 005EB218 void initSRCResultStatics()
+func 005EB42C void initGuideWindowStatics()
+func 005EB458 void initTimeouts_005EB458()
+func 005EB484 void initTimeouts_005EB484()
+func 005EB4B0 void initEmitterVolumeStatics()
+func 005EB4DC void initEmitterTablesStatics()
+func 005EB508 void initUserInstanceELinkStatics()
+func 005EB534 void initUserResourceELinkStatics()
+func 005EB560 void initFsArchiveStatics()
+func 005EB718 void initTimeouts_005EB718()
+func 005EB7F4 void initAudio3DMgrStatics()
+func 005EB854 void initAudioFxObjectStatics()
+func 005EB8B8 void initAudioFxSocketStatics()
+func 005EB970 void initTimeouts_005EB970()
+func 005EB99C void initTimeouts_005EB99C()
+func 005EB9C8 void initControllerMgrStatics()
+func 005EB9F4 void initFileDeviceMgrStatics()
+func 005EBA20 void initTimeouts_005EBA20()
+func 005EBA4C void initTimeouts_005EBA4C()
+func 005EBA78 void initTimeouts_005EBA78()
+func 005EBAA4 void initTimeouts_005EBAA4()
+func 005EBAD0 void initTimeouts_005EBAD0()
+func 005EBAFC void initUserInstanceSLinkStatics()
+func 005EBB28 void initUserResourceSLinkStatics()
+func 005EBB54 void initMasterSettingsStatics()
+func 005EBB8C void initSequenceSoundStatics()
+func 005EBBA4 void initSoundThreadStatics()
+func 005EBBD0 void initAdshrCurveStatics()
+func 005EBBFC void initPlayerCameraStatics()
+func 005EBD18 void initCameraShakeStatics()
+func 005EBD44 void initShadowLinkMedalsStatics()
+func 005EBD70 void initEventPlayerStatics()
+func 005EBD9C void initEnemyKnuckleMasterStatics()
+func 005EBF04 void initEnemySandBossChildStatics()
+func 005EC0CC void initMojJewelRockCandleStatics()
+func 005EC214 void initMojWaterMoveStatueStatics()
+func 005EC2FC void initTalkerStatics()
+func 005EC3AC void initObjJewelRockBulletStatics()
+func 005EC4A8 void initObjMediumGanonBallStatics()
+func 005EC59C void initPlayerMgrStatics()
+func 005EC64C void initPlayerCollidersStatics()
+func 005EC678 void initPlayerActionStatics()
+func 005EC6A4 void initGetItemModelParamStatics()
+func 005EC720 void initPlayerStateDamageStatics()
+func 005EC7EC void initPlayerStateFireRodStatics()
+func 005EC818 void initPlayerStateSandRodStatics()
+func 005EC844 void initPlayerStateTornadeStatics()
+func 005EC870 void initTimeouts_005EC870()
+func 005EC89C void initTimeouts_005EC89C()
+func 005EC8C8 void initTimeouts_005EC8C8()
+func 005EC8F4 void initTagActivateCheckerStatics()
+func 005ECA88 void initTimeouts_005ECA88()
+func 005ECAB4 void initTimeouts_005ECAB4()
+func 005ECAE0 void initTimeouts_005ECAE0()
+func 005ECB0C void initLiverCounterStatics()
+func 005ECD74 void initRupeeCounterStatics()
+func 005ECE5C void initTimeouts_005ECE5C()
+func 005ECE88 void initLoadIconStatics()
+func 005ECEEC void initTimeUpStatics()
+func 005ED128 void initLinkCheckerStatics()
+func 005ED294 void initPinStatics()
+func 005ED378 void initMiniGameTextStatics()
+func 005ED4FC void initItemGuideStatics()
+func 005ED528 void initSelectFrameStatics()
+func 005ED5C8 void initSellKimoStatics()
+func 005ED80C void initSelectWarpPointStatics()
+func 005ED8FC void initItemIconStatics()
+func 005ED9D0 void initBossEventStatics()
+func 005EDA80 void initTimeouts_005EDA80()
+func 005EDAAC void initParticleRendererStatics()
+func 005EDAEC void initTimeouts_005EDAEC()
+func 005EDB18 void initTimeouts_005EDB18()
+func 005EDB44 void initTimeouts_005EDB44()
+func 005EDB70 void initTimeouts_005EDB70()
+func 005EDB9C void initTimeouts_005EDB9C()
+func 005EDBC8 void initTimeouts_005EDBC8()
+func 005EDBF4 void initTimeouts_005EDBF4()
+func 005EDC20 void initTimeouts_005EDC20()
+func 005EDC4C void initTimeouts_005EDC4C()
+func 005EDC78 void initRegexNfaBuilderStatics()
+func 005EDCA4 void initTimeouts_005EDCA4()
+func 005EDCD0 void initAudioPlayerStatics()
+func 005EDD30 void initAudioSystemStatics()
+func 005EDD90 void initControllerBaseStatics()
+func 005EDDE0 void initTimeouts_005EDDE0()
+func 005EDE0C void initTimeouts_005EDE0C()
+func 005EDE38 void initFrameBufferCtrStatics()
+func 005EDE6C void initTimeouts_005EDE6C()
+func 005EDE98 void initTimeouts_005EDE98()
+func 005EDEC4 void initMessageProjectStatics()
+func 005EDEF0 void initTimeouts_005EDEF0()
+func 005EDF1C void initSound3DManagerStatics()
+func 005EDF44 void initActorHeapStatics()
+func 005EDF70 void initRotationTrackerStatics()
+func 005EDF9C void initActorTalkerStatics()
+func 005EDFC8 void initAreaEventTalkTutorialStatics()
+func 005EE298 void initPlayerCameraOffsetStatics()
+func 005EE2E8 void initTimeouts_005EE2E8()
+func 005EE314 void initTimeouts_005EE314()
+func 005EE340 void initMassBlockColorWidthStatics()
+func 005EE4D4 void initMojColiseumAudienceStatics()
+func 005EE5B4 void initObjBlackShueyesBallStatics()
+func 005EE6B8 void initObjEventStoneBeautyStatics()
+func 005EE7D4 void initStaffrollPictureStatics()
+func 005EE888 void initPlayerPathCheckStatics()
+func 005EE8B4 void initPlayerActionInfoStatics()
+func 005EEBB8 void initPlayerBellStatics()
+func 005EEBE4 void initPlayerStateHookShotStatics()
+func 005EEC10 void initPlayerStatePushPullStatics()
+func 005EEC3C void initTimeouts_005EEC3C()
+func 005EEC68 void initTimeouts_005EEC68()
+func 005EEC94 void initTagCameraFocusEnemyStatics()
+func 005EED74 void initTagCaveBombEntranceStatics()
+func 005EEE54 void initTagHolocaustCheckerStatics()
+func 005EEFE8 void initTagOverwriteRestartStatics()
+func 005EF0C8 void initTaskCircleWipeStatics()
+func 005EF0F4 void initTaskFileFormatCheckStatics()
+func 005EF120 void initTimeouts_005EF120()
+func 005EF14C void initKinStaCounterStatics()
+func 005EF34C void initPinStickedStatics()
+func 005EF438 void initSRCSignBoardStatics()
+func 005EF5EC void initFileSelectTStatics()
+func 005EF844 void initGetWindowStatics()
+func 005EF8F4 void initItemShortCutStatics()
+func 005EF9A4 void initWipeStatics()
+func 005EFA00 void initTimeouts_005EFA00()
+func 005EFA2C void initTimeouts_005EFA2C()
+func 005EFA58 void initTimeouts_005EFA58()
+func 005EFA84 void initAppletNotificationStatics()
+func 005EFB30 void initTimeouts_005EFB30()
+func 005EFB5C void initTextWriterBaseStatics()
+func 005EFC00 void initTimeouts_005EFC00()
+func 005EFD8C void initTimeouts_005EFD8C()
+func 005EFDB8 void initAudio3DActorStatics()
+func 005EFDE4 void initAudioFxParamStatics()
+func 005EFF48 void initTimeouts_005EFF48()
+func 005EFF74 void initDebugFontMgrStatics()
+func 005EFFA0 void initTimeouts_005EFFA0()
+func 005EFFCC void initTimeouts_005EFFCC()
+func 005EFFF8 void initTimeouts_005EFFF8()
+func 005F0024 void initTimeouts_005F0024()
+func 005F0050 void initTimeouts_005F0050()
+func 005F007C void initTimeouts_005F007C()
+func 005F00A8 void initHardwareManagerStatics()
+func 005F01A4 void initPickupItemStatics()
+func 005F0590 void initReactionReleaseStatics()
+func 005F05BC void initAreaFixedAngleCameraStatics()
+func 006077BC void createMojDoorBossGanon(ActorParam* param)
+func 006077E8 void createMojDoorHolocaust(ActorParam* param)
+func 00607C70 void createNpcFairyBigRupee(ActorParam* param)
+func 00607D7C void createNpcMilkBarMaster(ActorParam* param)
+func 006091F8 void createNpcMilkBarMasterUra(ActorParam* param)
+func 00607DD0 void createNpcShopManKinSta(ActorParam* param)
+func 00607DF8 void createNpcShopManRental(ActorParam* param)
+func 00607F84 void createTagCameraVsGanon(ActorParam* param)
+func 0060804C void createAreaDisableWallIn(ActorParam* param)
+func 0060817C void createAreaNoCalcWallNrm(ActorParam* param)
+func 00605BC0 void createMojCandleFloor(ActorParam* param)
+func 00604D78 void createMojCandleWall(ActorParam* param)
+func 00609568 void createMojCandleFloorHyrule(ActorParam* param)
+func 006090E0 void createMojCandleWallDokuro(ActorParam* param)
+func 0060A208 void createMojCandleWallWindOutSide(ActorParam* param)
+func 00608408 void createMojDoorHyruleGate(ActorParam* param)
+func 0060862C void createMojPushPull(ActorParam* param)
+func 0060406C void createNpcDanpeiUra(ActorParam* param)
+func 0060B410 void createNpcPriest(ActorParam* param)
+func 006042E4 void createNpcPriestUra(ActorParam* param)
+func 00602D08 void createNpcOldLady(ActorParam* param)
+func 0060529C void createNpcOldLadyUra(ActorParam* param)
+func 0060B2F4 void createNpcBugBoy(ActorParam* param)
+func 0060421C void createNpcMiddleMan(ActorParam* param)
+func 00605238 void createNpcMiddleLady(ActorParam* param)
+func 006053A4 void createNpcWoodcutter(ActorParam* param)
+func 006050B4 void createNpcBlacksmith(ActorParam* param)
+func 00607B84 void createNpcBlacksmithUra(ActorParam* param)
+func 00608704 void createNpcBlacksmithWife(ActorParam* param)
+func 00602C2C void createNpcLakeMan(ActorParam* param)
+func 00607124 void createNpcKakarikoGirl(ActorParam* param)
+func 006060F0 void createNpcKakarikoBoy(ActorParam* param)
+func 00607D18 void createNpcMiddleLadyUra(ActorParam* param)
+func 00607188 void createNpcMiddleManUra(ActorParam* param)
+func 00604280 void createNpcMobManUra(ActorParam* param)
+func 006061B8 void createNpcMobWomanUra(ActorParam* param)
+func 0060ABE8 void createNpcDwarf(ActorParam* param)
+func 006034A8 void createNpcDwarfUra(ActorParam* param)
+func 00606154 void createNpcMediumGanon(ActorParam* param)
+func 00603FCC void createNpcBridgeMan(ActorParam* param)
+func 00606E54 void createNpcBridgeManUra(ActorParam* param)
+func 0060340C void createNpcCustomer(ActorParam* param)
+func 00605ED8 void createNpcCustomerUra(ActorParam* param)
+func 00605118 void createNpcDressWoman(ActorParam* param)
+func 00606084 void createNpcItemHusband(ActorParam* param)
+func 006051A8 void createNpcMaskPriest(ActorParam* param)
+func 006041B8 void createNpcMaskWoman(ActorParam* param)
+func 00602CA4 void createNpcMaskMan(ActorParam* param)
+func 0060924C void createNpcShopManGoldenBee(ActorParam* param)
+func 00602DA4 void createNpcScholar(ActorParam* param)
+func 00604128 void createNpcGossipMan(ActorParam* param)
+func 00606F68 void createNpcDungeonStart(ActorParam* param)
+func 00605F44 void createNpcDungeonGoal(ActorParam* param)
+func 00602B90 void createNpcBardUra(ActorParam* param)
+func 00606DE8 void createNpcBardFluteUra(ActorParam* param)
+func 00606EC8 void createNpcCommanderUra(ActorParam* param)
+func 00607E24 void createNpcThiefGirlMask(ActorParam* param)
+func 0060A04C void createNpcTreasureHunterLight(ActorParam* param)
+func 00609E38 void createNpcTreasureHunterDark(ActorParam* param)
+func 0060A010 void createNpcTreasureHunterGrave(ActorParam* param)
+func 00608944 void createObjMoriblinShield(ActorParam* param)
+func 00608970 void createObjSalamanderFire(ActorParam* param)
+func 0060899C void createObjStopGoroNeedle(ActorParam* param)
+func 006089C8 void createTagCameraAdjuster(ActorParam* param)
+func 00608A98 void createEnemyKnuckleMaster(ActorParam* param)
+func 00608AC4 void createEnemySandBossChild(ActorParam* param)
+func 00608C30 void createMojJewelRockCandle(ActorParam* param)
+func 00608D08 void createMojWaterMoveStatue(ActorParam* param)
+func 00608F54 void createObjJewelRockBullet(ActorParam* param)
+func 00608F80 void createObjMediumGanonBall(ActorParam* param)
+func 00608FAC void createTagActivateChecker(ActorParam* param)
+func 0060A088 void createMassBlockColorWidthBlue(ActorParam* param)
+func 00609F74 void createMassBlockColorWidthRed(ActorParam* param)
+func 006092BC void createObjBlackShueyesBall(ActorParam* param)
+func 006093CC void createTagHolocaustChecker(ActorParam* param)
+func 0060A410 void createTagHolocaustOnEventChecker(ActorParam* param)
+func 006093F8 void createTagOverwriteRestart(ActorParam* param)
+func 00609428 void createAreaFixedAngleCamera(ActorParam* param)
+func 0048BD40 static void sead::AssertConfig::registerCallback(sead::AssertEventSlot* slot)
+func 005E17EC void initArrowPaneNames40()
+func 005E50C0 void initArrowPaneNames36()
+func 005EA89C void initArrowPaneNames28()
+func 005EAF6C void initArrowPaneNames8()
+func 005EF29C void initArrowPaneNames35()
+func 005E495C void initTypeInfo_005E495C()
+func 005EB744 void initTypeInfo_005EB744()
+func 005EB758 void initTypeInfo_005EB758()
+var 0070BF18 TimeoutConstants sMojDoorBossGanonTimeouts
+var 00753838 ActionSlotNames sMojDoorBossGanonActionSlotNames
+var 00753858 ActorProfile sMojDoorBossGanonProfile
+var 0070BF60 TimeoutConstants sMojDoorHolocaustTimeouts
+var 00754700 ActionSlotNames sMojDoorHolocaustActionSlotNames
+var 00754720 ActorProfile sMojDoorHolocaustProfile
+var 0070C0E8 TimeoutConstants sMojLoruleBarrierTimeouts
+var 0075A160 ActionSlotNames sMojLoruleBarrierActionSlotNames
+var 0075A180 ActorProfile sMojLoruleBarrierProfile
+var 0070D5D8 TimeoutConstants sFlowPlayerTimeouts
+var 0070D838 TimeoutConstants sArrowPaneNames40Timeouts
+var 0070DCC0 TimeoutConstants sNpcFairyBigRupeeTimeouts
+var 00771FA4 ActionSlotNames sNpcFairyBigRupeeActionSlotNames
+var 00771FC4 ActorProfile sNpcFairyBigRupeeProfile
+var 0070E4D8 TimeoutConstants sNpcMilkBarMasterTimeouts
+var 0077629C ActionSlotNames sNpcMilkBarMasterActionSlotNames
+var 007762BC ActorProfile sNpcMilkBarMasterProfile
+var 00776504 ActionSlotNames sNpcMilkBarMasterUraActionSlotNames
+var 00776524 ActorProfile sNpcMilkBarMasterUraProfile
+var 0070EC10 TimeoutConstants sNpcShopManKinStaTimeouts
+var 0077E4B0 ActionSlotNames sNpcShopManKinStaActionSlotNames
+var 0077E4D0 ActorProfile sNpcShopManKinStaProfile
+var 0070ECF8 TimeoutConstants sNpcShopManRentalTimeouts
+var 0077ECA0 ActionSlotNames sNpcShopManRentalActionSlotNames
+var 0077ECC0 ActorProfile sNpcShopManRentalProfile
+var 0070F1F8 TimeoutConstants sNpcZoraAttendantTimeouts
+var 00781550 ActionSlotNames sNpcZoraAttendantActionSlotNames
+var 00781570 ActorProfile sNpcZoraAttendantProfile
+var 0070F430 TimeoutConstants sObjEnemyFireBallTimeouts
+var 00784E9C ActionSlotNames sObjEnemyFireBallActionSlotNames
+var 00784EBC ActorProfile sObjEnemyFireBallProfile
+var 00785104 ActionSlotNames sObjMedusaBallActionSlotNames
+var 00785124 ActorProfile sObjMedusaBallProfile
+var 0078536C ActionSlotNames sObjWizFireBallActionSlotNames
+var 0078538C ActorProfile sObjWizFireBallProfile
+var 007855D4 ActionSlotNames sObjWizIceBallActionSlotNames
+var 007855F4 ActorProfile sObjWizIceBallProfile
+var 0070F7E8 TimeoutConstants sObjMediumSummonsTimeouts
+var 0078C494 ActionSlotNames sObjMediumSummonsActionSlotNames
+var 0078C4B4 ActorProfile sObjMediumSummonsProfile
+var 0070F7F8 TimeoutConstants sObjMediumThunderTimeouts
+var 0078C74C ActionSlotNames sObjMediumThunderActionSlotNames
+var 0078C76C ActorProfile sObjMediumThunderProfile
+var 0070FA98 TimeoutConstants sTitleTriforceTimeouts
+var 0070FAD0 TimeoutConstants sObjTriForceBraveTimeouts
+var 00794BB8 ActionSlotNames sObjTriForceBraveActionSlotNames
+var 00794BD8 ActorProfile sObjTriForceBraveProfile
+var 0070FAE8 TimeoutConstants sObjTurtleBulliedTimeouts
+var 00794E64 ActionSlotNames sObjTurtleBulliedActionSlotNames
+var 00794E84 ActorProfile sObjTurtleBulliedProfile
+var 00710DD0 TimeoutConstants sPlayerInputTimeouts
+var 00711D60 TimeoutConstants sPlayerStateSwordTimeouts
+var 00711E48 TimeoutConstants sGameAudioPlayerTimeouts
+var 00711E58 TimeoutConstants sGameAudioRendererTimeouts
+var 00711F30 TimeoutConstants sTimeouts_00711F30
+var 00711FB8 TimeoutConstants sEventSoundCommandsTimeouts
+var 007121A0 TimeoutConstants sTimeouts_007121A0
+var 007123C0 TimeoutConstants sTimeouts_007123C0
+var 00712648 TimeoutConstants sTagCameraVsGanonTimeouts
+var 00797B6C ActionSlotNames sTagCameraVsGanonActionSlotNames
+var 00797B8C ActorProfile sTagCameraVsGanonProfile
+var 00712688 TimeoutConstants sTagDisableWallInTimeouts
+var 0079850C ActionSlotNames sTagDisableWallInActionSlotNames
+var 0079852C ActorProfile sTagDisableWallInProfile
+var 00712770 TimeoutConstants sTagRupeeFountainTimeouts
+var 0079A728 ActionSlotNames sTagRupeeFountainActionSlotNames
+var 0079A748 ActorProfile sTagRupeeFountainProfile
+var 007128B0 TimeoutConstants sCapFaderUraOmoteTimeouts
+var 00712EF8 TimeoutConstants sTimeouts_00712EF8
+var 00713210 TimeoutConstants sTimeouts_00713210
+var 007132F0 TimeoutConstants sTimeouts_007132F0
+var 007134E8 TimeoutConstants sDungeonMapTimeouts
+var 00713578 TimeoutConstants sItemMenuTimeouts
+var 007135F8 TimeoutConstants sCollectMenuTimeouts
+var 00713648 TimeoutConstants sCollectTutorialTimeouts
+var 00713730 TimeoutConstants sSRCJudgeTimeouts
+var 00713890 TimeoutConstants sTimeouts_00713890
+var 007138A0 TimeoutConstants sTimeouts_007138A0
+var 007138B0 TimeoutConstants sTimeouts_007138B0
+var 007138D0 TimeoutConstants sTimeouts_007138D0
+var 00713B90 TimeoutConstants sHomeButtonIconTimeouts
+var 00713BA8 TimeoutConstants sTimeouts_00713BA8
+var 00713D28 TimeoutConstants sMaskKinstaButtonTimeouts
+var 007141C0 TimeoutConstants sWarpChoicesTimeouts
+var 00714500 TimeoutConstants sTimeouts_00714500
+var 00714538 TimeoutConstants sSRCRecordPanelTimeouts
+var 007146C0 TimeoutConstants sDirectionVectorsTimeouts
+var 007147B0 TimeoutConstants sTimeouts_007147B0
+var 007147C0 TimeoutConstants sTimeouts_007147C0
+var 007147D0 TimeoutConstants sTimeouts_007147D0
+var 00725700 TimeoutConstants sTimeouts_00725700
+var 00725710 TimeoutConstants sTimeouts_00725710
+var 00714B18 TimeoutConstants sTimeouts_00714B18
+var 00715938 TimeoutConstants sGxlowTimeouts
+var 00715B18 TimeoutConstants sRegexLexerTimeouts
+var 00714F28 TimeoutConstants sAssertConfigTimeouts
+var 00716570 TimeoutConstants sTimeouts_00716570
+var 00716590 TimeoutConstants sTimeouts_00716590
+var 00716708 TimeoutConstants sTimeouts_00716708
+var 00715390 TimeoutConstants sGlobalRandomTimeouts
+var 00716640 TimeoutConstants sTimeouts_00716640
+var 007150F0 TimeoutConstants sTimeouts_007150F0
+var 00706D10 TimeoutConstants sTimeouts_00706D10
+var 00706D20 TimeoutConstants sTimeouts_00706D20
+var 00708680 TimeoutConstants sActorShapeTableTimeouts
+var 007086B0 TimeoutConstants sPushPullActorTimeouts
+var 00708778 TimeoutConstants sMojTreasureBoxBaseTimeouts
+var 007087E0 TimeoutConstants sAreaDisableWallInTimeouts
+var 0072BB20 ActionSlotNames sAreaDisableWallInActionSlotNames
+var 0072BB40 ActorProfile sAreaDisableWallInProfile
+var 0072BD88 ActionSlotNames sAreaNoCalcWallNrmActionSlotNames
+var 0072BDA8 ActorProfile sAreaNoCalcWallNrmProfile
+var 00708A58 TimeoutConstants sSceneCameraParamMgrTimeouts
+var 00709D10 TimeoutConstants sDynamicMeshTimeouts
+var 00709DB8 TimeoutConstants sCheckRayBoxTimeouts
+var 00709ED8 TimeoutConstants sTimeouts_00709ED8
+var 00709F80 TimeoutConstants sArrowPaneNames36Timeouts
+var 00709F90 TimeoutConstants sTimeouts_00709F90
+var 0070A680 TimeoutConstants sEnemyBlackShueyesTimeouts
+var 00737D48 ActionSlotNames sEnemyBlackShueyesActionSlotNames
+var 00737D68 ActorProfile sEnemyBlackShueyesProfile
+var 0070A850 TimeoutConstants sWallRingTimeouts
+var 0070A9E8 TimeoutConstants sEnemyHagureShieldTimeouts
+var 0073D394 ActionSlotNames sEnemyHagureShieldActionSlotNames
+var 0073D3B4 ActorProfile sEnemyHagureShieldProfile
+var 0070B660 TimeoutConstants sShadowLinkResultEventTimeouts
+var 0070BD48 TimeoutConstants sPauseMenuTimeouts
+var 0070BE50 TimeoutConstants sMojCandleBaseTimeouts
+var 00751328 ActionSlotNames sMojCandleFloorActionSlotNames
+var 00751348 ActorProfile sMojCandleFloorProfile
+var 00751590 ActionSlotNames sMojCandleWallActionSlotNames
+var 007515B0 ActorProfile sMojCandleWallProfile
+var 007517F8 ActionSlotNames sMojCandleFloorHyruleActionSlotNames
+var 00751818 ActorProfile sMojCandleFloorHyruleProfile
+var 00751A60 ActionSlotNames sMojCandleWallDokuroActionSlotNames
+var 00751A80 ActorProfile sMojCandleWallDokuroProfile
+var 00751CC8 ActionSlotNames sMojCandleWallWindActionSlotNames
+var 00751CE8 ActorProfile sMojCandleWallWindProfile
+var 00751F30 ActionSlotNames sMojCandleWallWindOutSideActionSlotNames
+var 00751F50 ActorProfile sMojCandleWallWindOutSideProfile
+var 0070BE60 TimeoutConstants sMojCaveZoraPillarTimeouts
+var 00752198 ActionSlotNames sMojCaveZoraPillarActionSlotNames
+var 007521B8 ActorProfile sMojCaveZoraPillarProfile
+var 0070BE70 TimeoutConstants sMojCaveZoraSpringTimeouts
+var 00752400 ActionSlotNames sMojCaveZoraSpringActionSlotNames
+var 00752420 ActorProfile sMojCaveZoraSpringProfile
+var 0070BF80 TimeoutConstants sMojDoorHyruleGateTimeouts
+var 00755358 ActionSlotNames sMojDoorHyruleGateActionSlotNames
+var 00755378 ActorProfile sMojDoorHyruleGateProfile
+var 0070C010 TimeoutConstants sMojHeartTimeouts
+var 00757EC8 ActionSlotNames sMojHeartContainerActionSlotNames
+var 00757EE8 ActorProfile sMojHeartContainerProfile
+var 00758130 ActionSlotNames sMojHeartPieceActionSlotNames
+var 00758150 ActorProfile sMojHeartPieceProfile
+var 0070C148 TimeoutConstants sMojPushPullTimeouts
+var 0075B290 ActionSlotNames sMojPushPullStatueActionSlotNames
+var 0075B2B0 ActorProfile sMojPushPullStatueProfile
+var 0075B4F8 ActionSlotNames sMojPushPullLowralStatueActionSlotNames
+var 0075B518 ActorProfile sMojPushPullLowralStatueProfile
+var 0070C1A8 TimeoutConstants sMojSagesPlaceStepTimeouts
+var 0075CFA4 ActionSlotNames sMojSagesPlaceStepActionSlotNames
+var 0075CFC4 ActorProfile sMojSagesPlaceStepProfile
+var 0070C208 TimeoutConstants sMojSignboardStoneTimeouts
+var 0075DA44 ActionSlotNames sMojSignboardStoneActionSlotNames
+var 0075DA64 ActorProfile sMojSignboardStoneProfile
+var 0070C2C0 TimeoutConstants sMojSwitchSunlightTimeouts
+var 0075F00C ActionSlotNames sMojSwitchSunlightActionSlotNames
+var 0075F02C ActorProfile sMojSwitchSunlightProfile
+var 0070C440 TimeoutConstants sMojWindowSunlightTimeouts
+var 00766270 ActionSlotNames sMojWindowSunlightActionSlotNames
+var 00766290 ActorProfile sMojWindowSunlightProfile
+var 0070E690 TimeoutConstants sNpcStandardActorsTimeouts
+var 00777058 ActionSlotNames sNpcDanpeiUraActionSlotNames
+var 00777078 ActorProfile sNpcDanpeiUraProfile
+var 007772C0 ActionSlotNames sNpcPriestActionSlotNames
+var 007772E0 ActorProfile sNpcPriestProfile
+var 00777528 ActionSlotNames sNpcPriestUraActionSlotNames
+var 00777548 ActorProfile sNpcPriestUraProfile
+var 00777790 ActionSlotNames sNpcOldLadyActionSlotNames
+var 007777B0 ActorProfile sNpcOldLadyProfile
+var 007779F8 ActionSlotNames sNpcOldLadyUraActionSlotNames
+var 00777A18 ActorProfile sNpcOldLadyUraProfile
+var 00777C60 ActionSlotNames sNpcBugBoyActionSlotNames
+var 00777C80 ActorProfile sNpcBugBoyProfile
+var 00777EC8 ActionSlotNames sNpcMiddleManActionSlotNames
+var 00777EE8 ActorProfile sNpcMiddleManProfile
+var 00778130 ActionSlotNames sNpcMiddleLadyActionSlotNames
+var 00778150 ActorProfile sNpcMiddleLadyProfile
+var 00778398 ActionSlotNames sNpcWoodcutterActionSlotNames
+var 007783B8 ActorProfile sNpcWoodcutterProfile
+var 00778600 ActionSlotNames sNpcBlacksmithActionSlotNames
+var 00778620 ActorProfile sNpcBlacksmithProfile
+var 00778868 ActionSlotNames sNpcBlacksmithUraActionSlotNames
+var 00778888 ActorProfile sNpcBlacksmithUraProfile
+var 00778AD0 ActionSlotNames sNpcBlacksmithWifeActionSlotNames
+var 00778AF0 ActorProfile sNpcBlacksmithWifeProfile
+var 00778D38 ActionSlotNames sNpcLakeManActionSlotNames
+var 00778D58 ActorProfile sNpcLakeManProfile
+var 00778FA0 ActionSlotNames sNpcKakarikoGirlActionSlotNames
+var 00778FC0 ActorProfile sNpcKakarikoGirlProfile
+var 00779208 ActionSlotNames sNpcKakarikoBoyActionSlotNames
+var 00779228 ActorProfile sNpcKakarikoBoyProfile
+var 00779470 ActionSlotNames sNpcMiddleLadyUraActionSlotNames
+var 00779490 ActorProfile sNpcMiddleLadyUraProfile
+var 007796D8 ActionSlotNames sNpcMiddleManUraActionSlotNames
+var 007796F8 ActorProfile sNpcMiddleManUraProfile
+var 00779940 ActionSlotNames sNpcMobManUraActionSlotNames
+var 00779960 ActorProfile sNpcMobManUraProfile
+var 00779BA8 ActionSlotNames sNpcMobWomanUraActionSlotNames
+var 00779BC8 ActorProfile sNpcMobWomanUraProfile
+var 00779E10 ActionSlotNames sNpcDwarfActionSlotNames
+var 00779E30 ActorProfile sNpcDwarfProfile
+var 0077A078 ActionSlotNames sNpcDwarfUraActionSlotNames
+var 0077A098 ActorProfile sNpcDwarfUraProfile
+var 0077A2E0 ActionSlotNames sNpcMediumGanonActionSlotNames
+var 0077A300 ActorProfile sNpcMediumGanonProfile
+var 0077A548 ActionSlotNames sNpcBridgeManActionSlotNames
+var 0077A568 ActorProfile sNpcBridgeManProfile
+var 0077A7B0 ActionSlotNames sNpcBridgeManUraActionSlotNames
+var 0077A7D0 ActorProfile sNpcBridgeManUraProfile
+var 0077AA18 ActionSlotNames sNpcCustomerActionSlotNames
+var 0077AA38 ActorProfile sNpcCustomerProfile
+var 0077AC80 ActionSlotNames sNpcCustomerUraActionSlotNames
+var 0077ACA0 ActorProfile sNpcCustomerUraProfile
+var 0077AEE8 ActionSlotNames sNpcDressWomanActionSlotNames
+var 0077AF08 ActorProfile sNpcDressWomanProfile
+var 0077B150 ActionSlotNames sNpcItemHusbandActionSlotNames
+var 0077B170 ActorProfile sNpcItemHusbandProfile
+var 0077B3B8 ActionSlotNames sNpcMaskPriestActionSlotNames
+var 0077B3D8 ActorProfile sNpcMaskPriestProfile
+var 0077B620 ActionSlotNames sNpcMaskWomanActionSlotNames
+var 0077B640 ActorProfile sNpcMaskWomanProfile
+var 0077B888 ActionSlotNames sNpcMaskManActionSlotNames
+var 0077B8A8 ActorProfile sNpcMaskManProfile
+var 0077BAF0 ActionSlotNames sNpcShopManGoldenBeeActionSlotNames
+var 0077BB10 ActorProfile sNpcShopManGoldenBeeProfile
+var 0077BD58 ActionSlotNames sNpcScholarActionSlotNames
+var 0077BD78 ActorProfile sNpcScholarProfile
+var 0077BFC0 ActionSlotNames sNpcGossipManActionSlotNames
+var 0077BFE0 ActorProfile sNpcGossipManProfile
+var 0077C228 ActionSlotNames sNpcDungeonStartActionSlotNames
+var 0077C248 ActorProfile sNpcDungeonStartProfile
+var 0077C490 ActionSlotNames sNpcDungeonGoalActionSlotNames
+var 0077C4B0 ActorProfile sNpcDungeonGoalProfile
+var 0077C6F8 ActionSlotNames sNpcBardUraActionSlotNames
+var 0077C718 ActorProfile sNpcBardUraProfile
+var 0077C960 ActionSlotNames sNpcBardFluteUraActionSlotNames
+var 0077C980 ActorProfile sNpcBardFluteUraProfile
+var 0077CBC8 ActionSlotNames sNpcCommanderUraActionSlotNames
+var 0077CBE8 ActorProfile sNpcCommanderUraProfile
+var 0077CE30 ActionSlotNames sNpcThiefGirlMaskActionSlotNames
+var 0077CE50 ActorProfile sNpcThiefGirlMaskProfile
+var 0070EF40 TimeoutConstants sNpcTreasureHunterTimeouts
+var 00780280 ActionSlotNames sNpcTreasureHunterLightActionSlotNames
+var 007802A0 ActorProfile sNpcTreasureHunterLightProfile
+var 007804E8 ActionSlotNames sNpcTreasureHunterDarkActionSlotNames
+var 00780508 ActorProfile sNpcTreasureHunterDarkProfile
+var 00780750 ActionSlotNames sNpcTreasureHunterGraveActionSlotNames
+var 00780770 ActorProfile sNpcTreasureHunterGraveProfile
+var 0070F420 TimeoutConstants sObjDropRentalItemTimeouts
+var 00784C28 ActionSlotNames sObjDropRentalItemActionSlotNames
+var 00784C48 ActorProfile sObjDropRentalItemProfile
+var 0070F4C8 TimeoutConstants sObjFlatLightArrowTimeouts
+var 007865BC ActionSlotNames sObjFlatLightArrowActionSlotNames
+var 007865DC ActorProfile sObjFlatLightArrowProfile
+var 0070F840 TimeoutConstants sObjMoriblinShieldTimeouts
+var 0078CEAC ActionSlotNames sObjMoriblinShieldActionSlotNames
+var 0078CECC ActorProfile sObjMoriblinShieldProfile
+var 0070F998 TimeoutConstants sObjSalamanderFireTimeouts
+var 00790F0C ActionSlotNames sObjSalamanderFireActionSlotNames
+var 00790F2C ActorProfile sObjSalamanderFireProfile
+var 0070FA50 TimeoutConstants sObjStopGoroNeedleTimeouts
+var 00793CE8 ActionSlotNames sObjStopGoroNeedleActionSlotNames
+var 00793D08 ActorProfile sObjStopGoroNeedleProfile
+var 00710CC0 TimeoutConstants sFollowParamTimeouts
+var 00710D50 TimeoutConstants sTimeouts_00710D50
+var 00710FF0 TimeoutConstants sArrowPaneNames28Timeouts
+var 00711040 TimeoutConstants sTimeouts_00711040
+var 00711148 TimeoutConstants sPlayerStateHammerTimeouts
+var 00711178 TimeoutConstants sPlayerStateIceRodTimeouts
+var 00711CC8 TimeoutConstants sPlayerStateMoveTimeouts
+var 00711D30 TimeoutConstants sPlayerStateShieldTimeouts
+var 00712488 TimeoutConstants sGameCoinThreadTimeouts
+var 007125F8 TimeoutConstants sTagCameraAdjusterTimeouts
+var 00796F64 ActionSlotNames sTagCameraAdjusterActionSlotNames
+var 00796F84 ActorProfile sTagCameraAdjusterProfile
+var 00712898 TimeoutConstants sBootLoadFaderTimeouts
+var 00713190 TimeoutConstants sTimeouts_00713190
+var 00713240 TimeoutConstants sTimeouts_00713240
+var 00713370 TimeoutConstants sTimeouts_00713370
+var 007134C8 TimeoutConstants sDungeonMapIconTimeouts
+var 007135B0 TimeoutConstants sWarpBalloonTimeouts
+var 007135E8 TimeoutConstants sScreenBTimeouts
+var 00713860 TimeoutConstants sDungeonNameTimeouts
+var 00713D40 TimeoutConstants sLoadingWindowTimeouts
+var 00713D60 TimeoutConstants sMainSystemBaseTimeouts
+var 00713D70 TimeoutConstants sArrowPaneNames8Timeouts
+var 00713E18 TimeoutConstants sPauseWindowTimeouts
+var 00713E60 TimeoutConstants sSRCResultTimeouts
+var 00713FE8 TimeoutConstants sGuideWindowTimeouts
+var 00714178 TimeoutConstants sTimeouts_00714178
+var 007143E0 TimeoutConstants sTimeouts_007143E0
+var 007162D8 TimeoutConstants sEmitterVolumeTimeouts
+var 00716328 TimeoutConstants sEmitterTablesTimeouts
+var 00714AB8 TimeoutConstants sUserInstanceELinkTimeouts
+var 007161C8 TimeoutConstants sUserResourceELinkTimeouts
+var 00725690 TimeoutConstants sTimeouts_00725690
+var 00714F60 TimeoutConstants sTimeouts_00714F60
+var 00714D30 TimeoutConstants sAudio3DMgrTimeouts
+var 00714DF8 TimeoutConstants sAudioFxObjectTimeouts
+var 00714E10 TimeoutConstants sAudioFxSocketTimeouts
+var 007258C8 TimeoutConstants sTimeouts_007258C8
+var 00714FE8 TimeoutConstants sTimeouts_00714FE8
+var 00714EF0 TimeoutConstants sControllerMgrTimeouts
+var 00714F98 TimeoutConstants sFileDeviceMgrTimeouts
+var 00715038 TimeoutConstants sTimeouts_00715038
+var 00715290 TimeoutConstants sTimeouts_00715290
+var 00716628 TimeoutConstants sTimeouts_00716628
+var 00716678 TimeoutConstants sTimeouts_00716678
+var 007152B0 TimeoutConstants sTimeouts_007152B0
+var 00714D10 TimeoutConstants sUserInstanceSLinkTimeouts
+var 00716528 TimeoutConstants sUserResourceSLinkTimeouts
+var 00716168 TimeoutConstants sSoundThreadTimeouts
+var 00708A08 TimeoutConstants sPlayerCameraTimeouts
+var 00709A28 TimeoutConstants sCameraShakeTimeouts
+var 00709F70 TimeoutConstants sShadowLinkMedalsTimeouts
+var 0070A540 TimeoutConstants sEventPlayerTimeouts
+var 0070ABE0 TimeoutConstants sEnemyKnuckleMasterTimeouts
+var 00740668 ActionSlotNames sEnemyKnuckleMasterActionSlotNames
+var 00740688 ActorProfile sEnemyKnuckleMasterProfile
+var 0070AFA0 TimeoutConstants sEnemySandBossChildTimeouts
+var 00746838 ActionSlotNames sEnemySandBossChildActionSlotNames
+var 00746858 ActorProfile sEnemySandBossChildProfile
+var 0070C088 TimeoutConstants sMojJewelRockCandleTimeouts
+var 00758D88 ActionSlotNames sMojJewelRockCandleActionSlotNames
+var 00758DA8 ActorProfile sMojJewelRockCandleProfile
+var 0070C420 TimeoutConstants sMojWaterMoveStatueTimeouts
+var 00765B18 ActionSlotNames sMojWaterMoveStatueActionSlotNames
+var 00765B38 ActorProfile sMojWaterMoveStatueProfile
+var 0070D5A8 TimeoutConstants sTalkerTimeouts
+var 0070F640 TimeoutConstants sObjJewelRockBulletTimeouts
+var 00789484 ActionSlotNames sObjJewelRockBulletActionSlotNames
+var 007894A4 ActorProfile sObjJewelRockBulletProfile
+var 0070F788 TimeoutConstants sObjMediumGanonBallTimeouts
+var 0078B82C ActionSlotNames sObjMediumGanonBallActionSlotNames
+var 0078B84C ActorProfile sObjMediumGanonBallProfile
+var 0070FB68 TimeoutConstants sPlayerMgrTimeouts
+var 00710D78 TimeoutConstants sPlayerCollidersTimeouts
+var 00710DF0 TimeoutConstants sPlayerActionTimeouts
+var 00710F98 TimeoutConstants sGetItemModelParamTimeouts
+var 007110B8 TimeoutConstants sPlayerStateDamageTimeouts
+var 00711110 TimeoutConstants sPlayerStateFireRodTimeouts
+var 00711D08 TimeoutConstants sPlayerStateSandRodTimeouts
+var 00711D80 TimeoutConstants sPlayerStateTornadeTimeouts
+var 00711F10 TimeoutConstants sTimeouts_00711F10
+var 007124E0 TimeoutConstants sTimeouts_007124E0
+var 00712578 TimeoutConstants sTimeouts_00712578
+var 007125D8 TimeoutConstants sTagActivateCheckerTimeouts
+var 0079682C ActionSlotNames sTagActivateCheckerActionSlotNames
+var 0079684C ActorProfile sTagActivateCheckerProfile
+var 00796A94 ActionSlotNames sTagActivateOnEventCheckerActionSlotNames
+var 00796AB4 ActorProfile sTagActivateOnEventCheckerProfile
+var 007131F0 TimeoutConstants sTimeouts_007131F0
+var 007132C0 TimeoutConstants sTimeouts_007132C0
+var 007133C0 TimeoutConstants sTimeouts_007133C0
+var 00713440 TimeoutConstants sLiverCounterTimeouts
+var 007134A0 TimeoutConstants sRupeeCounterTimeouts
+var 00713588 TimeoutConstants sTimeouts_00713588
+var 007135D0 TimeoutConstants sLoadIconTimeouts
+var 00713688 TimeoutConstants sTimeUpTimeouts
+var 007138F8 TimeoutConstants sLinkCheckerTimeouts
+var 00713940 TimeoutConstants sPinTimeouts
+var 00713B10 TimeoutConstants sMiniGameTextTimeouts
+var 00713CD8 TimeoutConstants sItemGuideTimeouts
+var 00713FB8 TimeoutConstants sSelectFrameTimeouts
+var 00714000 TimeoutConstants sSellKimoTimeouts
+var 007141A8 TimeoutConstants sSelectWarpPointTimeouts
+var 007143F0 TimeoutConstants sItemIconTimeouts
+var 00714730 TimeoutConstants sBossEventTimeouts
+var 00714790 TimeoutConstants sTimeouts_00714790
+var 00716258 TimeoutConstants sParticleRendererTimeouts
+var 007162A0 TimeoutConstants sTimeouts_007162A0
+var 007162B0 TimeoutConstants sTimeouts_007162B0
+var 00714AF8 TimeoutConstants sTimeouts_00714AF8
+var 00714B08 TimeoutConstants sTimeouts_00714B08
+var 00716470 TimeoutConstants sTimeouts_00716470
+var 00714A80 TimeoutConstants sTimeouts_00714A80
+var 00722A98 TimeoutConstants sTimeouts_00722A98
+var 00725878 TimeoutConstants sTimeouts_00725878
+var 007159B8 TimeoutConstants sTimeouts_007159B8
+var 007159D8 TimeoutConstants sRegexNfaBuilderTimeouts
+var 007256E0 TimeoutConstants sTimeouts_007256E0
+var 00714D98 TimeoutConstants sAudioPlayerTimeouts
+var 00714DD0 TimeoutConstants sAudioSystemTimeouts
+var 00714ED8 TimeoutConstants sControllerBaseTimeouts
+var 00716770 TimeoutConstants sTimeouts_00716770
+var 00715008 TimeoutConstants sTimeouts_00715008
+var 007150B8 TimeoutConstants sFrameBufferCtrTimeouts
+var 00716608 TimeoutConstants sTimeouts_00716608
+var 007152C0 TimeoutConstants sTimeouts_007152C0
+var 00715320 TimeoutConstants sMessageProjectTimeouts
+var 00714CD8 TimeoutConstants sTimeouts_00714CD8
+var 00706CB8 TimeoutConstants sActorHeapTimeouts
+var 00706E68 TimeoutConstants sRotationTrackerTimeouts
+var 00708728 TimeoutConstants sActorTalkerTimeouts
+var 00708810 TimeoutConstants sAreaEventTalkTutorialTimeouts
+var 0072DAB4 ActionSlotNames sAreaEventTalkTutorialActionSlotNames
+var 0072DAD4 ActorProfile sAreaEventTalkTutorialProfile
+var 0072DD1C ActionSlotNames sAreaEventTalkMSGetAfterActionSlotNames
+var 0072DD3C ActorProfile sAreaEventTalkMSGetAfterProfile
+var 0072DF84 ActionSlotNames sAreaEventTalkCollectSandRodActionSlotNames
+var 0072DFA4 ActorProfile sAreaEventTalkCollectSandRodProfile
+var 00708938 TimeoutConstants sPlayerCameraOffsetTimeouts
+var 0070A198 TimeoutConstants sTimeouts_0070A198
+var 0070BB40 TimeoutConstants sTimeouts_0070BB40
+var 0070D2B0 TimeoutConstants sMassBlockColorWidthTimeouts
+var 007693D0 ActionSlotNames sMassBlockColorWidthBlueActionSlotNames
+var 007693F0 ActorProfile sMassBlockColorWidthBlueProfile
+var 00769638 ActionSlotNames sMassBlockColorWidthRedActionSlotNames
+var 00769658 ActorProfile sMassBlockColorWidthRedProfile
+var 0070BEA8 TimeoutConstants sMojColiseumAudienceTimeouts
+var 00752930 ActionSlotNames sMojColiseumAudienceActionSlotNames
+var 00752950 ActorProfile sMojColiseumAudienceProfile
+var 0070F318 TimeoutConstants sObjBlackShueyesBallTimeouts
+var 007825A0 ActionSlotNames sObjBlackShueyesBallActionSlotNames
+var 007825C0 ActorProfile sObjBlackShueyesBallProfile
+var 0070F448 TimeoutConstants sObjEventStoneBeautyTimeouts
+var 00785850 ActionSlotNames sObjEventStoneBeautyActionSlotNames
+var 00785870 ActorProfile sObjEventStoneBeautyProfile
+var 0070F8D0 TimeoutConstants sStaffrollPictureTimeouts
+var 00710D88 TimeoutConstants sPlayerPathCheckTimeouts
+var 00710E00 TimeoutConstants sPlayerActionInfoTimeouts
+var 00710FA8 TimeoutConstants sPlayerBellTimeouts
+var 00711168 TimeoutConstants sPlayerStateHookShotTimeouts
+var 00711CE0 TimeoutConstants sPlayerStatePushPullTimeouts
+var 00711F20 TimeoutConstants sTimeouts_00711F20
+var 007123D0 TimeoutConstants sTimeouts_007123D0
+var 00712618 TimeoutConstants sTagCameraFocusEnemyTimeouts
+var 00797434 ActionSlotNames sTagCameraFocusEnemyActionSlotNames
+var 00797454 ActorProfile sTagCameraFocusEnemyProfile
+var 00712658 TimeoutConstants sTagCaveBombEntranceTimeouts
+var 00797DD4 ActionSlotNames sTagCaveBombEntranceActionSlotNames
+var 00797DF4 ActorProfile sTagCaveBombEntranceProfile
+var 007126D8 TimeoutConstants sTagHolocaustCheckerTimeouts
+var 00799134 ActionSlotNames sTagHolocaustCheckerActionSlotNames
+var 00799154 ActorProfile sTagHolocaustCheckerProfile
+var 0079939C ActionSlotNames sTagHolocaustOnEventCheckerActionSlotNames
+var 007993BC ActorProfile sTagHolocaustOnEventCheckerProfile
+var 00712740 TimeoutConstants sTagOverwriteRestartTimeouts
+var 0079A258 ActionSlotNames sTagOverwriteRestartActionSlotNames
+var 0079A278 ActorProfile sTagOverwriteRestartProfile
+var 007128E0 TimeoutConstants sTaskCircleWipeTimeouts
+var 00712930 TimeoutConstants sTaskFileFormatCheckTimeouts
+var 00713260 TimeoutConstants sTimeouts_00713260
+var 00713418 TimeoutConstants sKinStaCounterTimeouts
+var 007134B8 TimeoutConstants sArrowPaneNames35Timeouts
+var 00713540 TimeoutConstants sPinStickedTimeouts
+var 007136D8 TimeoutConstants sSRCSignBoardTimeouts
+var 00713A38 TimeoutConstants sFileSelectTTimeouts
+var 00713C50 TimeoutConstants sGetWindowTimeouts
+var 00713CB0 TimeoutConstants sItemShortCutTimeouts
+var 007141F8 TimeoutConstants sWipeTimeouts
+var 007145B0 TimeoutConstants sTimeouts_007145B0
+var 00714770 TimeoutConstants sTimeouts_00714770
+var 007157E8 TimeoutConstants sTimeouts_007157E8
+var 00715818 TimeoutConstants sAppletNotificationTimeouts
+var 00714A90 TimeoutConstants sTimeouts_00714A90
+var 00725848 TimeoutConstants sTimeouts_00725848
+var 00714A10 TimeoutConstants sTimeouts_00714A10
+var 00714D20 TimeoutConstants sAudio3DActorTimeouts
+var 00714D58 TimeoutConstants sAudioFxParamTimeouts
+var 007165E8 TimeoutConstants sTimeouts_007165E8
+var 007257E0 TimeoutConstants sDebugFontMgrTimeouts
+var 007150C8 TimeoutConstants sTimeouts_007150C8
+var 00715180 TimeoutConstants sTimeouts_00715180
+var 00716760 TimeoutConstants sTimeouts_00716760
+var 007153E8 TimeoutConstants sTimeouts_007153E8
+var 007153F8 TimeoutConstants sTimeouts_007153F8
+var 00714CE8 TimeoutConstants sTimeouts_00714CE8
+var 007086D0 TimeoutConstants sPickupItemTimeouts
+var 007086E8 TimeoutConstants sReactionReleaseTimeouts
+var 00708840 TimeoutConstants sAreaFixedAngleCameraTimeouts
+var 0072E71C ActionSlotNames sAreaFixedAngleCameraActionSlotNames
+var 0072E73C ActorProfile sAreaFixedAngleCameraProfile
+var 0077EF28 NpcParam sNpcShopManRentalParam
+var 0077EF64 f32 sNpcShopManRentalAppearOffsetY
+var 0077EF68 f32 sNpcShopManRentalAppearOffsetZ
+var 0077EF6C sead::Vector3f sNpcShopManRentalAppearCameraAt
+var 0077EF78 sead::Vector3f sNpcShopManRentalSaleOffset
+var 0077EF84 sead::Vector3f sNpcShopManRentalSoldOutShadowScale
+var 0070ECF0 s32 sNpcShopManRentalFilterColorGuard
+var 0070ECF4 sead::Color4u8 sNpcShopManRentalFilterColor
+var 007809D8 NpcParam sNpcTreasureHunterLightParam
+var 00780A00 NpcParam sNpcTreasureHunterDarkParam
+var 00780A28 NpcParam sNpcTreasureHunterGraveParam
+var 00794E58 sead::Vector3f sObjTriForceBravePosition
+var 00710DB4 s32 sStickSlantMax
+var 00710DB8 s32 sStickSlantMin
+var 00710DBC s32 sStickAngleOffset
+var 007960F8 sead::Vector3f sGetItemEffectOffset
+var 00710F90 s32 sGetItemWobbleStep
+var 007110B0 s32 sDamageTornadeTurnStep
+var 0070C140 s32 sMojPushPullMaxAxisAngle
+var 0070C418 s32 sMojWaterMoveStatueMaxAxisAngle
+var 0070F440 s32 sObjEventStoneBeautyShadowAngle
+var 0079BC80 sead::Vector3f sItemMenuEffectStartPosition
+var 0070B670 sead::SafeString sCrossBattleResultFlowName
+var 00713950 sead::SafeString sPinLayoutName
+var 007134F8 sead::SafeString sDungeonMapLayoutName
+var 00713508 sead::SafeString sDungeonMapNamePaneName
+var 00713510 sead::SafeString sDungeonMapSamplePaneName
+var 00713518 sead::SafeString sDungeonMapMaskPaneName
+var 00713610 sead::SafeString sCollectContentsLayoutName
+var 00713618 sead::SafeString sCollectRupeePaneName
+var 00713620 sead::SafeString sCollectKinstaPaneName
+var 00713628 sead::SafeString sCollectKimoBluePaneName
+var 00713630 sead::SafeString sCollectKimoYellowPaneName
+var 00713638 sead::SafeString sCollectKimoPurplePaneName
+var 00713640 sead::SafeString sCollectKousekiPaneName
+var 00713E38 sead::SafeString sPauseWindowGameOverPaneName
+var 00714D40 sead::SafeString sAudio3DMgrName
+var 00714DA8 sead::SafeString sAudioPlayerName
+var 00714DE0 sead::SafeString sAudioSystemName
+var 00714E08 sead::SafeString sAudioFxObjectName
+var 00714E20 sead::SafeString sAudioFxSocketName
+var 00714D68 sead::SafeString sNwReverbParamName
+var 00714D70 sead::SafeString sNwDelayParamName
+var 00714D78 sead::SafeString sSdkReverbParamName
+var 00714D80 sead::SafeString sSdkDelayParamName
+var 00714D88 sead::SafeString sDspReverbParamName
+var 00714D90 sead::SafeString sDspDelayParamName
+var 0070A638 f32* sEnemyBlackShueyesBaseScale
+var 0069554C f32 sEnemyBlackShueyesDefaultBaseScale
+var 0070A678 EnemyShapeIndices sEnemyBlackShueyesShapeIndices
+var 0070A9D8 f32* sEnemyHagureShieldBaseScale
+var 00696B8C f32 sEnemyHagureShieldDefaultBaseScale
+var 0070ABD8 f32* sEnemyKnuckleMasterBaseScale
+var 00697510 f32 sEnemyKnuckleMasterDefaultBaseScale
+var 0070AF98 f32* sEnemySandBossChildBaseScale
+var 00699110 f32 sEnemySandBossChildDefaultBaseScale
+var 00737FB0 BlackShueyesFormationStateInfo sBlackShueyesFormationStates[12]
+var 00714400 ItemIconInfo sItemIconInfos[32]
+var 00710E10 PlayerActionInfo sActionInfos[28]
+var 0079DB90 sead::AssertEvent sAssertEvent
+var 007270F0 s32 sIdentityMtx33Guard
+var 007AF280 f32 sIdentityMtx33[9]
+var 00716480 s32 sTypeInfo_00716480
+var 00716484 s32 sTypeInfo_00716484
+var 00716144 s32 sTypeInfo_00716144
+var 0071614C s32 sTypeInfo_0071614C
+var 00725960 C_006F0A2C sDefaultCharTagProcessor
+var 0072595C s32 sDefaultCharTagProcessorGuard
+var 00725968 nw::font::TagProcessorBase sDefaultTagProcessor
+var 00725964 s32 sDefaultTagProcessorGuard
+var 00711F90 const char* sBgmFieldLightFirst
+var 00711F94 const char* sBgmZoraSpring
+var 00711F98 const char* sBgmEventDanger
+var 00711F9C const char* sBgmEventRento
+var 00711FA0 const char* sBgmEventTriforce
+var 00711FA4 const char* sBgmEventMedium
+var 00711FA8 const char* sBgmEscape
+var 00711FAC const char* sFanfareTriforce
+var 00711FB0 const char* sInterruptingBgm
+var 00710CD0 CameraFollowParam sFollowParams[9]
+local 005E36E4 lowAngle=0,0.12.r0 highAngle=0,0.18.r0
+local 005E4BF4 newImpl=14,1.0.r0 index=0,0.10.r5 newVoice=b,0.0.r0 slot=e,0.2.r8
+local 005E4CE8 sizeX=0,0.15.r2 sizeY=0,0.15.r3
+local 005E54B8 spinSpeedMax=0,0.279.r0 spinAcceleration=0,0.285.r0 baseScale=0,0.361.r1
+local 005E5BA4 shapes=b18 noSpeed=0,0.11.r0 baseScale=0,0.55.r1
+local 005EA2B8 tiltAngle=0,0.10.r0
+local 005EBD9C shapes=b20 baseScale=0,0.24.r1
+local 005EBF04 shapes=b28 baseScale=0,0.59.r1

@@ -20,7 +20,7 @@
  *   --preload-shaders=off   do not build the shaders of earlier sessions at start-up (pwr_shaders.bin)
  *   --settings    the player's settings (default user/albw/settings.ini, or ../albw/settings.ini from user/native)
  *   --texture-pack <folder>   a texture pack to use (repeatable, highest priority first; the launcher passes the enabled ones)
- * Save data goes to $PWR_SAVE_DIR (default user/native-save). PWR_TRACE=1 logs kernel calls and IPC.
+ * Save data goes to $PWR_SAVE_DIR (default user/native-save/albs). PWR_TRACE=1 logs kernel calls and IPC.
  * The guest main thread runs on its own host thread; this thread owns the window and drives VBlank at 60 Hz. */
 #ifndef _WIN32
 #define _GNU_SOURCE   /* glibc's dladdr, Dl_info and REG_RIP (the crash report, crash_report) */
@@ -62,6 +62,10 @@
 #endif
 #ifdef __APPLE__
 #include <sys/sysctl.h>
+#endif
+#ifdef __SWITCH__
+#include "nx.h"
+#include "android.h"
 #endif
 #ifdef __ANDROID__
 #include "android.h"
@@ -239,7 +243,10 @@ static double now_s(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t
    Windows (DWM) gives the refresh period and the time of the last vblank. PWR_NO_DISPLAY_SYNC=1: the host clock. */
 #ifdef _WIN32
 #include <dwmapi.h>
-static int display_timing(double *period, double *vblank) {
+int display_clock(double *period, double *vblank);   /* display_clock.c: the window's own display's */
+double video_display_hz(void);
+static const char *display_from = "";
+static int dwm_timing(double *period, double *vblank) {
     DWM_TIMING_INFO ti; memset(&ti, 0, sizeof ti); ti.cbSize = sizeof ti;
     if (DwmGetCompositionTimingInfo(NULL, &ti) != S_OK || !ti.qpcRefreshPeriod || !ti.qpcVBlank) return 0;
     LARGE_INTEGER f, c; QueryPerformanceFrequency(&f); QueryPerformanceCounter(&c);
@@ -248,28 +255,44 @@ static int display_timing(double *period, double *vblank) {
     *vblank = now - (double)(c.QuadPart - (LONGLONG)ti.qpcVBlank) / (double)f.QuadPart;
     return *period > 1.0 / 400 && *period < 1.0 / 20;
 }
+static int display_timing(double *period, double *vblank) {
+    static double test = -1; if (test < 0) { const char *e = getenv("PWR_TEST_DISPLAY_HZ"); test = e ? atof(e) : 0; }
+    if (test > 0) { *period = 1.0 / test; *vblank = floor(now_s() * test) / test; return 1; }   /* (a test: a display of that rate) */
+    static int own = -1; if (own < 0) own = getenv("PWR_OWN_VBLANKS") != NULL;
+    const double hz = video_display_hz();
+    if (!own && GetSystemMetrics(SM_CMONITORS) < 2) {
+        display_from = "";
+        const int ok = dwm_timing(period, vblank);
+        return ok && !(hz > 0 && fabs(1.0 / *period - hz) > 1.5 + hz * 0.01);
+    }
+    /* several displays: DWM's clock may be another one's (#48) */
+    display_from = ", its own vblanks";
+    return display_clock(period, vblank) && !(hz > 0 && fabs(1.0 / *period - hz) > 1.5 + hz * 0.01);   /* (a variable refresh follows the game) */
+}
 #else
+static const char *const display_from = "";
 static int display_timing(double *period, double *vblank) { (void)period; (void)vblank; return 0; }
 #endif
 /* the next VBlank tick after one at `next`: the frame period on the host clock, or the display's next vblank less 2 ms.
    The display is followed when the frame period is a whole number of its refresh periods (60 FPS on a 120 or 240 Hz
    display too: on the host clock that drifted across a vblank every few seconds, frames then 1 or 3 vblanks apart, a
-   judder that came and went, #49), and when DWM's clock is the window's display's: DWM times the desktop's composition,
-   which with several monitors (or VRR) need not be the one the game is on (its refresh from SDL, video.c). */
-double video_display_hz(void);
+   judder that came and went, #49), and when the clock is the window's display's: DWM times the desktop's composition,
+   which with several monitors (or VRR) need not be the one the game is on (its refresh from SDL, video.c; with several,
+   its own vblanks are asked for: display_clock.c). */
 static double next_tick(double next, int fps) {
     double step = fps > 60 ? 1.0 / fps : 1.0 / 60.0;
     static int off = -1; if (off < 0) off = getenv("PWR_NO_DISPLAY_SYNC") != NULL;
-    static double period, vblank, checked; static int ok, logged;
+    static double period, vblank, checked, logged; static int ok;
     double t = now_s();
     if (!off && t - checked > 0.5) {
         checked = t; ok = display_timing(&period, &vblank);
-        const double hz = video_display_hz();
-        if (ok && hz > 0 && fabs(1.0 / period - hz) > 1.5 + hz * 0.01) ok = 0;   /* another display's clock */
     }
     const double n = ok ? floor(step / period + 0.5) : 0;   /* vblanks a frame */
     if (off || !ok || n < 1 || fabs(n * period - step) > step * 0.015) return next + step;
-    if (!logged) { logged = 1; fprintf(stderr, "native: VBlank follows the display (%.3f Hz%s)\n", 1.0 / period, n > 1 ? ", every other vblank or more" : ""); }
+    if (fabs(logged - 1.0 / period) > .05) {   /* (once, and again on another display) */
+        logged = 1.0 / period;
+        fprintf(stderr, "native: VBlank follows the display (%.3f Hz%s%s): the game's 60 frames a second at %.3f\n", 1.0 / period, n > 1 ? ", every other vblank or more" : "", display_from, 1.0 / (n * period) * (fps > 60 ? 60.0 / fps : 1.0));
+    }
     const double lead = 0.002, want = next + step + lead;   /* the display vblank nearest to one frame on, less the lead */
     double k = floor((want - vblank) / period + 0.5);
     double tick = vblank + k * period - lead;
@@ -428,6 +451,9 @@ static void *watchdog(void *arg) {
         usleep(25000);
 #endif
         const double t = now_s();
+#ifdef __SWITCH__
+        { static double mem_t; static int mem_n; if (mem_n < 20 && t - mem_t >= 2) { mem_t = t; mem_n++; albw_nx_memory_line("every 2 s"); } }
+#endif
         log_tick();   /* the log's lines so far, to its writer every 100 ms (log.c) */
         if (g_booted) long_frames(t);
         {   /* the GPU lost and the session not over 6 s later: the driver holds the main thread (gpu_lost_end) */
@@ -452,7 +478,8 @@ static void *watchdog(void *arg) {
             fprintf(stderr, "watchdog: %s has been %s for %.0f s%s\n", stage_name[i], w, t - since, times[i] > 1 ? " (still)" : "");
             stages_print();
             fflush(stderr);   /* (before the reports: they read the game's state as it is) */
-            if (g_booted && times[i] == 1) { k_hang_report(); gsp_hang_report(); }
+            extern int pica_vk_starting(void);   /* (the saved shaders built again: slow, not stuck) */
+            if (g_booted && times[i] == 1 && !pica_vk_starting()) { k_hang_report(); gsp_hang_report(); }
             fflush(stderr);
         }
     }
@@ -547,6 +574,8 @@ static LONG WINAPI log_flush_on_crash(EXCEPTION_POINTERS *e) {
 #endif
     fflush(stderr); return EXCEPTION_CONTINUE_SEARCH;
 }
+#elif defined(__SWITCH__)
+static void crash_report(void) { albw_nx_crash_report(); }   /* (nx.c: libnx's exception handler) */
 #else
 /* A crash (Linux, Android, macOS): the log so far, then the signal, where it struck and the calls that led there (each
    as library+offset and the nearest exported name), before the system's own handling carries on (Android's tombstone,
@@ -640,6 +669,8 @@ static double process_cpu_s(void) {
     ULARGE_INTEGER k, u; k.LowPart = kernel.dwLowDateTime; k.HighPart = kernel.dwHighDateTime;
     u.LowPart = user.dwLowDateTime; u.HighPart = user.dwHighDateTime;
     return (double)(k.QuadPart + u.QuadPart) * 1e-7;
+#elif defined(__SWITCH__)
+    return 0;   /* (no such count for a whole process there) */
 #else
     struct rusage r; if (getrusage(RUSAGE_SELF, &r)) return 0;
     return (double)(r.ru_utime.tv_sec + r.ru_stime.tv_sec) + (r.ru_utime.tv_usec + r.ru_stime.tv_usec) * 1e-6;
@@ -656,6 +687,8 @@ static void cpu_name(char *out, size_t n) {
     }
 #elif defined(__APPLE__)
     size_t size = n; if (sysctlbyname("machdep.cpu.brand_string", out, &size, NULL, 0)) out[0] = 0;
+#elif defined(__SWITCH__)
+    snprintf(out, n, "NVIDIA Tegra X1 (4 Cortex-A57 cores, 3 of them the game's)");
 #else
     FILE *f = fopen("/proc/cpuinfo", "r"); char line[256];
     while (f && fgets(line, sizeof line, f)) {   /* x86's "model name"; on ARM "Hardware", where there is one */
@@ -673,6 +706,10 @@ static double memory_gb(void) {
 #ifdef _WIN32
     MEMORYSTATUSEX m; memset(&m, 0, sizeof m); m.dwLength = sizeof m;
     return GlobalMemoryStatusEx(&m) ? (double)m.ullTotalPhys / 1073741824.0 : 0;
+#elif defined(__SWITCH__)
+    uint64_t total, used;   /* what this program may use (an application's share of the 4 GB) */
+    albw_nx_memory(&total, &used);
+    return (double)total / 1073741824.0;
 #else
     long pages = sysconf(_SC_PHYS_PAGES), size = sysconf(_SC_PAGESIZE);
     return pages > 0 && size > 0 ? (double)pages * (double)size / 1073741824.0 : 0;
@@ -687,6 +724,10 @@ static double memory_free_gb(void) {   /* what the computer has left at the star
     while (f && fgets(l, sizeof l, f)) sscanf(l, "MemAvailable: %ld kB", &avail);
     if (f) fclose(f);
     return avail > 0 ? (double)avail / 1048576.0 : 0;
+#elif defined(__SWITCH__)
+    uint64_t total, used;
+    albw_nx_memory(&total, &used);
+    return total > used ? (double)(total - used) / 1073741824.0 : 0;
 #else
     return 0;
 #endif
@@ -813,6 +854,22 @@ static void load_line(double seconds, unsigned game_frames, double frame_max_ms,
             threads_busy, threads, limit);
 }
 
+#if defined(__ANDROID__) || defined(__SWITCH__)
+/* user/env.txt: test switches (PWR_..., one NAME=value a line, # comments), as a PC's environment would give them; a
+   phone or a Switch has no other way to set them */
+static void user_env_file(void) {
+    FILE *ef = fopen("user/env.txt", "r"); char line[512];
+    while (ef && fgets(line, sizeof line, ef)) {
+        char *e = line + strcspn(line, "\r\n"); *e = 0;
+        char *eq = strchr(line, '=');
+        if (line[0] == '#' || !eq || eq == line) continue;
+        *eq = 0; setenv(line, eq + 1, 1);
+        fprintf(stderr, "native: user/env.txt: %s=%s\n", line, eq + 1);
+    }
+    if (ef) fclose(ef);
+}
+#endif
+
 #ifdef __ANDROID__
 /* The Android app runs one of the two in each process (android.c): the launcher (no arguments), whose Play starts the
    app again with the game's arguments, or the game, after which the app comes back as the launcher (Quit, the game's
@@ -832,17 +889,7 @@ int main(int argc, char **argv) {   /* SDL_main */
         mkdir("user", 0777);
         log_start("user/logs");   /* this session's own log (log.c); the launcher's is its own */
         video_keep_crashed_log(log_path());   /* (a start that ended while opening the graphics: video.c) */
-        /* user/env.txt: test switches (PWR_..., one NAME=value a line, # comments), as a PC's environment would give them;
-           a phone has no other way to set them */
-        FILE *ef = fopen("user/env.txt", "r"); char line[512];
-        while (ef && fgets(line, sizeof line, ef)) {
-            char *e = line + strcspn(line, "\r\n"); *e = 0;
-            char *eq = strchr(line, '=');
-            if (line[0] == '#' || !eq || eq == line) continue;
-            *eq = 0; setenv(line, eq + 1, 1);
-            fprintf(stderr, "native: user/env.txt: %s=%s\n", line, eq + 1);
-        }
-        if (ef) fclose(ef);
+        user_env_file();
     }
     g_android_argc = argc; g_android_argv = (const char *const *)argv;
     const int r = albw_main(argc, argv);
@@ -853,6 +900,35 @@ int main(int argc, char **argv) {   /* SDL_main */
        refused with VK_ERROR_NATIVE_WINDOW_IN_USE_KHR) */
     fflush(NULL);
     _exit(r);
+}
+#undef main
+#define main albw_main
+#endif
+
+#ifdef __SWITCH__
+/* The Switch (nx.c) starts no second program, so the launcher (no arguments) and the game run one after the other in this
+   one: Play closes the launcher's window (albw_nx_play keeps the game's arguments), then the game opens its own. One log
+   has both. The end of either ends the whole program (Quit, Restart, a failure to start), back to the Switch's HOME
+   menu: its threads cannot all be stopped, and the homebrew loader would start the next .nro beside them. */
+static int albw_main(int argc, char **argv);
+int main(int argc, char **argv) {
+    albw_nx_start(&argc, &argv);   /* the .nro's folder (user/ beside it), nxlink's console, user/switch-args.txt */
+    mkdir("user", 0777);
+    log_start("user/logs");   /* this session's log (log.c), the launcher's lines in it too */
+    video_keep_crashed_log(log_path());   /* (a start that ended while opening the graphics: video.c) */
+    user_env_file();
+    albw_nx_clocks();
+    const int launcher = argc <= 1 || !strcmp(argv[1], "--launcher") || !strcmp(argv[1], "--direct");
+    int r = albw_main(argc, argv);
+    if (launcher && albw_nx_play_args(&argc, &argv)) {   /* Play: the game (it ends the program itself) */
+        extern void albw_overlay_launcher_done(void);
+        albw_overlay_launcher_done();
+        r = albw_main(argc, argv);
+    }
+    else if (launcher) { log_finish("the launcher was closed"); albw_nx_game_end(); }
+    fflush(NULL);
+    log_finish("the game could not start"); albw_nx_game_end();   /* (the log says why) */
+    return r;
 }
 #undef main
 #define main albw_main
@@ -897,6 +973,12 @@ int main(int argc, char **argv) {
     /* the log's first lines: which release, build and package this is, how it was started, the folder and the system
        (a player's log said nothing of the release; launcher.log does) */
     log_start_lines();
+    {   /* the options it was started with: the launcher's from the settings, then the player's own (RecompLauncher's launch options,
+           which win): a report's saved 9x ran at 4x, and its log could not say why (discussion #31) */
+        char line[1024]; size_t at = 0; line[0] = 0;
+        for (int i = 1; i < argc && at < sizeof line - 1; i++) { const int w = snprintf(line + at, sizeof line - at, " %s", argv[i]); if (w > 0) at += (size_t)w; }
+        fprintf(stderr, "start: options:%s\n", argc > 1 ? line : " none");
+    }
     int scale = 2, fps = 0, volume = 100, packs_given = 0, saving = -1;
     const char *dump = getenv("ALBW_DUMP"), *module = NULL, *settings = NULL;
     static char game_path[4096], module_path[4096], save_path[4096];
@@ -942,8 +1024,8 @@ int main(int argc, char **argv) {
     if (!module) {
 #ifdef _WIN32
         snprintf(module_path, sizeof module_path, "user/albw/recomp/albw_aot.dll");
-#elif defined(__ANDROID__)
-        snprintf(module_path, sizeof module_path, "user/albw/recomp-android/libalbw_aot.so");   /* built on a PC */
+#elif defined(__ANDROID__) || defined(__SWITCH__)
+        snprintf(module_path, sizeof module_path, "user/albw/recomp-android/libalbw_aot.so");   /* built on a PC (the Switch runs Android's) */
 #elif defined(__APPLE__)
         snprintf(module_path, sizeof module_path, "user/albw/recomp/libalbw_aot.dylib");
 #else
@@ -951,18 +1033,26 @@ int main(int argc, char **argv) {
 #endif
         module = module_path;
     }
+    /* user/albw's, also when there is none yet (a first start past the launcher): mods, save states and what the menu saves go
+       by its folder. ../albw's only for a start from user/native */
+    if (!settings) settings = !exists("user/albw/settings.ini") && !exists("user/albw/recomp") && exists("../albw/settings.ini")
+                              ? "../albw/settings.ini" : "user/albw/settings.ini";
+    {   /* online co-op's own save, with the player's setting (albw/coop_share.cpp) */
+        extern void albw_coop_save_start(const char *settings);
+        albw_coop_save_start(settings);
+    }
     if (!getenv("PWR_SAVE_DIR")) {
-        snprintf(save_path, sizeof save_path, "PWR_SAVE_DIR=%s", "user/native-save");
+        albw_save_own();   /* (the saves of before, into this game's own folder: launcher.cpp) */
+        snprintf(save_path, sizeof save_path, "PWR_SAVE_DIR=%s", albw_save_default());
         putenv(save_path);
     }
     /* save sync (albw/save_sync.cpp), when the user folder has save_server.json: its look at the server starts now (unless
        the launcher's just made it), and the game waits for it before it first reads its save (k_start_main below) */
     albw_save_sync_start("user", g_input_none);
-    if (!settings) settings = exists("user/albw/settings.ini") ? "user/albw/settings.ini" : "../albw/settings.ini";
     albw_settings_load(settings);
     if (albw_original_3ds_start()) video_option("layout", "stacked");   /* 3DS mode: both screens as the console has them, in
                                                                          place of the launcher's --layout=single */
-    else if (albw_settings_aspect_4_3()) video_option("window_aspect", "4:3");   /* 4:3 mode: a window of its shape */
+    else if (albw_settings_window_aspect()) video_option("window_aspect", albw_settings_window_aspect());   /* 4:3 or 5:3 mode: a window of its shape */
     albw_discord_start(0);   /* Discord Rich Presence, when the player's setting has it (albw/discord.cpp) */
     {   /* the game mods and texture packs, found as the launcher finds them: <user>/mods, <user>/albw/settings.ini */
         char albw_dir[4096], user_dir[4096];
@@ -975,7 +1065,7 @@ int main(int argc, char **argv) {
         albw_mods_boot(packs_given);
     }
     {   /* code the module lacks goes beside the settings, where the launcher's next build of the native code reads it; the
-           European game's addresses are its own, so its list too */
+           European and Japanese games' addresses are their own, so their lists too */
         static char entries[4096]; const char *slash = strrchr(settings, '/'), *bslash = strrchr(settings, '\\');
         if (bslash && (!slash || bslash > slash)) slash = bslash;
         snprintf(entries, sizeof entries, "%.*srecomp-jit-entries-%s-native.txt", slash ? (int)(slash - settings + 1) : 0, settings,
@@ -995,6 +1085,9 @@ int main(int argc, char **argv) {
     module = albw_android_module(module);   /* to the app's private folder, where Android loads code from */
 #endif
     if (rt_module_load(module, g_text_sha256)) return 1;
+#ifdef __SWITCH__
+    albw_nx_memory_line("the native code loaded");
+#endif
     albw_patches_module_loaded();
     if (g_code_orig) {   /* a game mod changed the code: the functions it changed run on the interpreter */
         rt_code_changed(g_code_base, g_code_orig, g_code_orig_size, g_code_mod, g_code_mod_size);
@@ -1013,7 +1106,13 @@ int main(int argc, char **argv) {
     dsp_set_volume(g_mute ? 0.f : (float)volume / 100.f);
     albw_overlay_start(video_fullscreen(), video_resolution(), video_vsync(), g_mute ? 0 : volume, video_aniso(), video_filter_fsr(),
                       power_saving);
+#ifdef __SWITCH__
+    albw_nx_memory_line("before the graphics");
+#endif
     if (video_init(scale)) { fprintf(stderr, "native: video init failed\n"); video_explain(log_path()[0] ? log_path() : "user/logs"); return 1; }
+#ifdef __SWITCH__
+    albw_nx_memory_line("the graphics open");
+#endif
 #ifdef ALBW_DRM_LEASE
     second_display_start();
 #endif
@@ -1021,8 +1120,15 @@ int main(int argc, char **argv) {
     fprintf(stderr, "native: boot (input=%s, audio=%s)\n", g_input_none ? "none" : "default", g_mute ? "muted" : "on");
 
     recomp_saves_before_boot();   /* save sync's look at the server done (a few seconds at most): the save is the game's now */
+#ifdef __SWITCH__
+    albw_nx_sample_me("main");
+#endif
+    { extern void albw_archipelago_start(void); albw_archipelago_start(); }   /* a multiworld's client may ask (albw/archipelago.cpp) */
     volatile int *done = k_start_main(0x100000);
     g_booted = 1;
+#ifdef _WIN32
+    k_game_thread();   /* (#43) the main thread too (the VBlank loop, the presentation) */
+#endif
 #ifdef __ANDROID__
     albw_android_perf_thread();   /* the main thread (the VBlank loop, the presentation): in the performance hints (#37) */
     /* (#37, 2.5.4) and at the game's threads' priority (nice -8, kernel.c k_game_thread), not SDL's display priority (-4):
@@ -1042,7 +1148,7 @@ int main(int argc, char **argv) {
             prev = t;
         }
         fps = g_fps;
-        { extern double g_gsp_frame_period_ms; g_gsp_frame_period_ms = fps <= 30 ? 1000.0 / 30 : 1000.0 / fps; }   /* (gsp.c: frames that missed their VBlank) */
+        { extern double g_gsp_frame_period_ms; g_gsp_frame_period_ms = 1000.0 / 60; }   /* (gsp.c: frames that missed their VBlank) */
         extern double g_main_part_max[5]; double pt0 = now_s(), pt1, pt2, pt3, pt4;   /* PWR_HITCH: each part's longest */
         stage_set(STAGE_MAIN, "reading input");
         input_update(); pt1 = now_s();
@@ -1092,6 +1198,7 @@ int main(int argc, char **argv) {
         { extern void albw_rumble_frame(void); albw_rumble_frame(); }             /* the controller's rumble (albw/rumble_glue.cpp) */
         { extern void albw_memscan_tick(void); albw_memscan_tick(); }   /* PWR_ALBW_MEMSCAN, PWR_ALBW_POKE: tests (state.c) */
         { extern void albw_watch_tick(void); albw_watch_tick(); }   /* PWR_ALBW_WATCH: a test (dispatch.cpp) */
+        { extern void albw_coop_tick(void); albw_coop_tick(); }   /* online co-op: what the others are told while Link stands still (albw/coop.cpp) */
         albw_camera_frame(now_s());   /* the camera zoom: the game's field of view widened for it (albw/camera_fov.cpp) */
         pt3 = now_s();
         if (fi_enabled() && !video_stereo() && !fast_forward) {   /* frame interpolation: the picture for this moment, made by the GX worker
@@ -1181,6 +1288,11 @@ int main(int argc, char **argv) {
                     frames, lists, draws, g_vid_presented, g_vid_acquire_fail, g_vid_present_fail, g_vid_last_err, (g_gsp_top_swaps - block_swaps) / span,
                     block_max_ms, block_over[0], block_over[1], block_over[2], span, dip ? ", a dip in its last 2 s" : "");
             load_line(span, g_gsp_top_swaps - block_swaps, block_max_ms, fps);
+            {   /* the frames the game, behind, left its touch screen out of (pica.c top_frame_begins) */
+                extern unsigned g_frames_no_touch; static unsigned told;
+                if (g_frames_no_touch != told) fprintf(stderr, "native: behind: the game left its touch screen out of %u of %u frames\n", g_frames_no_touch - told, g_gsp_top_swaps - block_swaps);
+                told = g_frames_no_touch;
+            }
             fi_stats(fi_asked, fi_missed, fi_missed_begun, fi_missed_behind); fi_asked = fi_missed = fi_missed_begun = fi_missed_behind = 0;
             missed_line();
             if (!video_gl()) gx_line(g_gsp_top_swaps - block_swaps);
@@ -1305,6 +1417,7 @@ int main(int argc, char **argv) {
     if (vk_diag_lost_where()) gpu_lost_end(how, 1);   /* (no shutdown: the driver may never let go of it) */
     video_shutdown();
     albw_discord_stop();   /* the Discord presence cleared */
+    { extern void albw_coop_stop(void); albw_coop_stop(); }   /* out of the co-op room, its connections closed */
     albw_report_stop();    /* a bug report under way stopped (albw/launcher.cpp) */
     recomp_saves_finish();   /* save sync: a save not sent yet goes to the server (a few seconds at most, the window closed) */
 #ifndef _WIN32
@@ -1317,6 +1430,8 @@ int main(int argc, char **argv) {
     fflush(NULL);
 #ifdef __ANDROID__
     android_after_game(g_exit == ALBW_EXIT_RESTART, *done || g_exit == 0);   /* the window closed: the app stays closed */
+#elif defined(__SWITCH__)
+    albw_nx_game_end();   /* the whole program, its threads with it (Restart and Quit too: started again from the homebrew menu) */
 #endif
     _exit(g_exit > 0 ? g_exit : 0);
 #endif

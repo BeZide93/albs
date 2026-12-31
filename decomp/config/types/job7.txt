@@ -1,0 +1,930 @@
+class S_00115544 sead::Matrix33f
+class S_00115234 sead::Vector4f
+class S_00115268 sead::Matrix22f
+class S_00496A28 sead::Color4f
+class C_006F7E40 xlink::SystemELink
+same S_00111188 C_006F7E40
+class S_0010F958 xlink::UserInstanceELink
+class S_00110848 xlink::EventELink
+class S_00110DF0 xlink::LocatorELink
+class S_00111008_ xlink::ResAssetSetELink
+class S_00111AA0 xlink::ResAssetELink
+class S_004A21EC xlink::UserResourceELink
+class S_004A21EC_0 xlink::ResUserHeaderELink
+class S_0011130C_ xlink::UserResourceNodeELink
+class S_00111C58 xlink::ErrorMgr
+class C_006F7FE4 xlink::SystemSLink
+same S_00110EE8 C_006F7FE4
+class S_0010F9AC xlink::UserInstanceSLink
+class S_00110EE8_ xlink::EventSLink
+class S_001108B0 xlink::LocatorSLink
+class S_00110B44_ xlink::ResAssetSLink
+class S_00110118 xlink::ResTriggerSLink
+class S_00110B44 xlink::UserResourceSLink
+class S_00110080 xlink::HandleSLink
+class C_006EFE74 nw::eft::System
+class S_00111F1C nw::eft::Handle
+class S_00112D2C nw::eft::EmitterSet
+class S_00112394 nw::eft::EmitterInstance
+class S_001124C8 nw::eft::EmitterData
+class S_00112394_1C nw::eft::EmitterController
+class S_001132CC nw::eft::Resource
+class S_00112F38 nw::eft::EmitterCommands
+class S_00110B44_0 xlink::ResUserHeaderSLink
+class S_00112D70 nn::gr::BindSymbol
+class S_00112D70_ nn::gr::Vertex
+class S_003CD2EC nn::gr::InterleaveInfo
+class S_001132E8__ nn::gr::IndexStream
+class S_00562B24 nn::gr::Shader
+class S_003CD388 nn::gr::TextureUnit
+class S_00563918 nn::gr::Combiner
+class S_003CD524 nn::gr::CombinerUnit
+class C_006EFBA4 nn::fs::RomFsArchive
+class C_006EFCEC nn::fnd::UnitHeap
+same S_0010F240 nn::fs::ServerFile
+class C_006F6DBC sead::PrimitiveRendererCtr
+class S_00496C18 sead::PrimitiveBufferCtr
+class S_00115268__ sead::PrimitiveVertex
+class S_00115244___ nn::gr::ConstAttribute
+class C_006EE450 GameLayout
+same S_0012F4D4__ GameTextBox
+class S_00112354 nw::lyt::GroupContainer
+class S_00112354_ nw::lyt::Group
+class S_0040001C nw::lyt::CalculateContext
+class S_C_006EE450_10 nw::lyt::BuildArgSet
+class S_00404664___10 nw::lyt::BuildResSet
+class S_C_006EE450_10_ nw::lyt::PartsBuildDataSet
+class S_003FD69C nw::lyt::ControlSource
+class S_003FD69C_ nw::lyt::ResControl
+class S_0012F4D4 nw::lyt::ResTextBox
+class S_00400540 nw::lyt::ResBlock
+class S_00115244_ xlink::HandleELink
+class S_0010F970 xlink::ActionSlotELink
+class S_0010FD9C_ xlink::ResActionELink
+class S_0010F958_58 xlink::TriggerStateELink
+class S_004A21EC_10 xlink::ResTriggerELink
+class S_0011307C nw::eft::Heap
+class S_001132CC_18 nw::eft::ResEmitterSet
+class S_001132CC_18_4 nw::eft::ResEmitter
+class S_00112F74 nw::eft::ResTexture
+class S_00404664 nw::lyt::ResourceAccessor
+class S_00404664__10 nw::lyt::ControlCreator
+class S_0026E7D4 nw::lyt::ResPicture
+class S_004A6868__ xlink::UserResourceNodeSLink
+class S_004A6354 xlink::ActionSlotSLink
+class S_004A6354_0 xlink::ResActionSLink
+class S_00110118_C xlink::ResAssetSetSLink
+same S_0011593C sead::Matrix34f
+same S_00115244 sead::Matrix44f
+same S_00115244__ sead::Vector3f
+same S_00112EA0 sead::Vector4f
+same S_004A210C_ xlink::UserInstanceELink
+same S_00111188_ xlink::EventELink
+same S_001113A0 xlink::ResAssetSetELink
+same S_00110848_C xlink::ResAssetELink
+same S_00111008 xlink::UserResourceELink
+same S_004A3C5C xlink::ErrorMgr
+same S_004A6528 xlink::UserInstanceSLink
+same S_004A6DE0 xlink::EventSLink
+same S_001118B8 xlink::LocatorSLink
+same S_005648EC nw::eft::System
+same S_00110848_20 nw::eft::EmitterSet
+same S_001124C8_ nw::eft::EmitterInstance
+same S_00112394_D8 nw::eft::EmitterData
+same S_00112EA0_ nn::gr::Vertex
+same S_001138EC nn::gr::Vertex
+same S_001132E8_ nn::gr::Vertex
+same S_004968B4 nn::gr::Vertex
+same S_003CC530 nn::gr::Shader
+same S_003CD588 nn::gr::Combiner
+same S_003CD45C nn::gr::CombinerUnit
+same S_003CD4B4 nn::gr::CombinerUnit
+same S_00115544_ sead::Matrix33f
+same S_00115570 sead::Matrix33f
+same S_00115218 sead::Matrix34f
+same S_00115218_ sead::Matrix34f
+same S_001156D4 sead::Matrix34f
+same S_001156D4_ sead::Matrix34f
+same S_001158E0 sead::Matrix34f
+same S_001158E0_ sead::Matrix34f
+same S_0011591C sead::Matrix34f
+same S_00115268_ sead::Matrix22f
+same S_004A323C_ xlink::UserInstanceELink
+same S_004A19EC_ xlink::UserInstanceELink
+same S_001113A0_ xlink::ResAssetELink
+same S_001114C0 xlink::LocatorSLink
+same S_00111610 xlink::LocatorSLink
+same S_001118F8 xlink::LocatorSLink
+same S_00111F1C__14 nw::eft::EmitterSet
+same S_0010EF18 sead::Heap
+same S_0010FB48_ nn::fnd::UnitHeap
+same S_0049790C sead::PrimitiveBufferCtr
+same S_0040001C_ nw::lyt::DrawInfo
+same S_00404664_ nw::lyt::BuildArgSet
+same S_0012F4D4_ nw::lyt::BuildArgSet
+same S_0026E7D4_ nw::lyt::BuildArgSet
+same S_003CD328 nn::gr::InterleaveInfo
+same S_003E6600 nw::ut::BinaryFileHeader
+same S_00110AC0 xlink::EventSLink
+same S_0010FD9C xlink::UserResourceELink
+same S_00110318 xlink::UserResourceSLink
+same S_003E70C8 nw::eft::Heap
+same S_001132C0 nw::eft::EmitterController
+same S_001132C0_10 nw::eft::EmitterInstance
+same S_003C9420_0 nn::fs::ServerFile
+same S_00496CBC sead::Camera
+same S_004A6868_ xlink::UserInstanceSLink
+same S_004A6868 xlink::SystemSLink
+same S_004A6C38 xlink::UserResourceSLink
+same S_004A693C xlink::UserResourceSLink
+same S_004A210C xlink::SystemELink
+same S_004A210C__ xlink::UserResourceNodeELink
+same S_004A1D4C xlink::TriggerStateELink
+same S_004A6510 xlink::ActionSlotSLink
+enum Gfx/PrimitiveDrawMode u8 { cPrimitiveDrawMode_Color = 0, cPrimitiveDrawMode_Texture = 1, cPrimitiveDrawMode_Line = 2, cPrimitiveDrawMode_None = 3 }
+size nw::eft::Handle 8
+size xlink::ResAssetELink 68
+size xlink::ResAssetSetELink 14
+size xlink::ResAssetSLink 44
+size xlink::ResTriggerSLink 3C
+size nw::eft::EmitterController 14
+size nn::fnd::UnitHeap 3C
+size nn::gr::CombinerUnit 18
+size sead::PrimitiveVertex 24
+size nn::gr::ConstAttribute 14
+size sead::PrimitiveBufferCtr 7AC
+size nn::gr::IndexStream C
+size nn::gr::BindSymbol 8
+size nn::gr::Vertex 790
+size nn::gr::InterleaveInfo 70
+size nn::gr::TextureUnit A8
+size nn::gr::Combiner 94
+size nw::lyt::Group 34
+size nw::lyt::GroupContainer C
+size nw::lyt::CalculateContext 18
+size nw::lyt::ResControl 28
+size xlink::HandleELink 8
+size xlink::ActionSlotELink C
+size xlink::ResActionELink C
+size xlink::TriggerStateELink 10
+size xlink::ResTriggerELink 3C
+size nw::eft::ResEmitterSet 3C
+size nw::eft::ResEmitter 8
+size xlink::ResActionSLink C
+size xlink::ActionSlotSLink C
+size xlink::ResAssetSetSLink C
+file F_00114F58 Math/InvertMatrix34
+file F_001150B8 Math/CopyMatrix44
+file F_00115154 Math/SinCos
+file F_00115244 Math/Matrix
+file F_00110848 Effect/EffectLink
+file F_00110AEC Sound/SoundLink
+file F_00111F1C Effect/EffectSystem
+file F_00112388 Effect/Emitter
+file F_00110384 System/DivideByZero
+file F_00110490 System/RuntimeDivide
+file F_00114600 System/RuntimeFloat
+file F_0010EF18 Heap/FindContainHeap
+file F_0010F240 Library/RomFsArchiveInit
+file C_006EFBA4 Library/RomFsArchive
+file F_0010F7EC Library/OpenFileDirectly
+file C_006EFCEC Library/UnitHeap
+file C_006F6DBC Gfx/PrimitiveRenderer
+file C_006EE450 Layout/GameLayout
+note sead::Matrix33f Three rows of three numbers: a rotation, perhaps with a scale.
+note 00114F58 Returns false, and leaves out as it is, if the matrix has no inverse.
+note 00115194 The tangent of an angle; a full turn is 1 << 32.
+note 00115154 Sine and cosine of an angle, from a table of 256 steps with what is between them; a full turn is 1 << 32.
+note 001151D8 Leaves the last column, the position, away.
+note 0011529C Gives the identity if the matrix has no inverse.
+note 001153A0 The transpose of the inverse, which turns normals; the identity if the matrix has no inverse.
+note 0011558C Gives the identity if the matrix has no inverse.
+note 001156D4 The transpose of the inverse, without a position; the identity if the matrix has no inverse.
+note xlink::SystemELink Nintendo's effect link: plays the effects that a data file gives for a name.
+note xlink::SystemSLink Nintendo's sound link: plays the sounds that a data file gives for a name.
+note xlink::UserInstanceELink One object that plays effects by name.
+note xlink::UserInstanceSLink One object that plays sounds by name.
+note xlink::EventELink One effect that is being played.
+note xlink::EventSLink One sound that is being played.
+note xlink::LocatorELink What an effect was started from: a name, one of its effects or a trigger.
+note xlink::LocatorSLink What a sound was started from: a name's sound, a trigger or both.
+note xlink::ErrorMgr The last errors of the effect link, to be shown on the screen.
+note nw::eft::System Nintendo's effect library: keeps the emitters and lets them make particles.
+note nw::eft::Handle Refers to an emitter set as long as its number is still the one it was made with.
+note nw::eft::EmitterSet One effect: up to 16 emitters that move together.
+note nw::eft::EmitterInstance One source of particles.
+note nw::eft::EmitterData How an emitter looks and behaves, from the effect file.
+note nw::eft::EmitterCommands The drawing commands of an emitter, two sets of them that take turns.
+note 00112388 The random numbers that all emitters share.
+note xlink::ResAssetELink One effect of a name, played when the object's conditions fit; -1 fits everything.
+note xlink::ResAssetSLink One sound of a name, played when the object's conditions fit; FFFF fits everything.
+note 00110848 Lets the effect end; one that never ends by itself makes no new particles from now on.
+note 001108B0 Keeps a sound going: starts it only if it is not being played already.
+note 00110AEC The kind says where the sound's values come from: 1 the sound, 2 the trigger, 3 both.
+note 00110B44 One of a name's sounds: by chance if they have weights, otherwise the one whose conditions fit best.
+note 001113A0 The effect of a set whose conditions fit best.
+note 00111C58 Adds an error unless it is there already; there is room for six.
+note 001118B8 A held sound stops as soon as nobody asks for it any more.
+note 00113A34 Takes over what depends on the emitter's data.
+note 00113F2C Finds out what the emitter's particles need, to choose the shader and the calculation for them.
+note 0011410C Makes the emitter's own matrices, with a random share of rotation and position.
+note nn::gr::BindSymbol Where a shader keeps one of its inputs or uniforms.
+note nn::gr::Vertex Where the vertex data come from, and the commands that tell the GPU.
+note nn::gr::IndexStream The indices of a mesh.
+note nn::gr::Shader A shader binary with the commands that load it.
+note nn::gr::TextureUnit The settings of the four texture units.
+note nn::gr::Combiner The six steps that mix textures and colors.
+note 00112EA0 The same value for every vertex.
+note 00562D5C Sends words to one register, at most 128 with each command.
+note 00562DFC Finds an input or uniform of the shader by its name.
+note 003CD4B4 Texture 0 times the vertex color.
+note 00110384 Called for a division by zero; gives back what it gets.
+note 001138B4 Takes a double apart for the decimal conversion: exponent and mantissa.
+note 001145C0 The C library's __ARM_fpclassify: whether a double is zero, normal, infinite and so on.
+note 00114608 The C library's __aeabi_f2lz: float to 64-bit integer.
+note 001104E4 Also gives the remainder, in the second register.
+note 00110710 Also gives the remainder, in the second register.
+note 0010EF18 The innermost heap that holds an address, starting at heap; NULL if it is outside.
+note nn::fnd::UnitHeap Hands out pieces of one size.
+note nn::fs::RomFsArchive The files inside a RomFS image, found by the hash tables at its start.
+note 00110778 The destructor of all of nn::fnd's heaps: takes the heap out of its parent and lets its children go.
+note 003C9420 Wraps an open file; closes it if there is no room left.
+note 0010F240 Reads the header at the start of the image; with a cache, the tables are read into the work buffer.
+note 0010F620 Memory for one archive; there is room for 16.
+note 0010F7EC Asks the file system to open an archive and a file in it at once.
+note sead::PrimitiveRendererCtr Draws simple shapes in one color or with a texture: quads, boxes, spheres, disks, cylinders and lines.
+note sead::PrimitiveBufferCtr The vertices and indices of one shape.
+note sead::PrimitiveVertex Only the red part of the color is used: it mixes the two colors of the shape.
+note 004979CC Adds the shader and texture commands of a mode, unless it is the one in use.
+note GameLayout The game's nw::lyt::Layout, which makes the game's own pictures and text boxes.
+note GameTextBox The game's nw::lyt::TextBox, with a tag processor of its own.
+note nw::lyt::Group Panes that belong together, by a name.
+note nw::lyt::BuildArgSet What every pane needs while a layout is being made.
+note nw::lyt::PartsBuildDataSet What a parts pane changes in the layout that it shows.
+note nw::lyt::ResBlock Any block of a layout file: a pane, a group, a list of textures and so on.
+note 00404664 Goes through the blocks of the file: every pane becomes a child of the current one, and a property of the parts data takes the place of a pane's own block.
+note 00404500 Finds a layout file by its name, without the extension.
+note 005037FC Makes the pane for a block: the game's own classes for pictures and text boxes, the library's for the rest.
+note 0050389C Makes the layout that a parts pane shows.
+note xlink::HandleELink Refers to an effect as long as the event still has the same number.
+note 001139FC The physical address for one in linear memory, VRAM or DSP memory; 0 for any other.
+note 00111A14 The C library's data for the locale.
+note 00112D6C Prints a floating-point number for printf: %f, %e and %g.
+note 001146F8 Division of the C library's decimal conversion.
+note 00114B1C Multiplication of the C library's decimal conversion.
+note 00114D80 Picks the result of a floating-point function for unusual operands, from a word behind the call.
+note 0011466C The part of __aeabi_f2lz for numbers that are too large.
+note xlink::ResTriggerSLink When a sound of an action plays, in frames. Flags: 1 once only, 8 held, 16 a sound id instead of a name.
+note xlink::ResActionELink A named course of effects, which its triggers start at their frames.
+note 0010FD9C Lets the effects of the old action end and starts those that belong to the frame.
+note 00110AC0 Ends the sound if this trigger started it.
+note xlink::TriggerStateELink What a trigger of an object's actions has started.
+note xlink::ResTriggerELink When an effect of an action plays, in frames. Two actions share an effect if the triggers have the same id.
+note nw::eft::Heap What the effect library gets its memory from.
+note nw::lyt::ResourceAccessor Finds the files that a layout uses, by their type and name.
+note 00496CBC Keeps a copy of the camera's matrix.
+note 00496F2C Keeps a copy of the projection's matrix for the screen.
+note 00496958 Loads the shader file and prepares with it.
+note 00496DE4 Splits the vertices into one array for each attribute and tells the GPU where they are.
+note 004968B4 Adds the commands that draw a mesh; those of the vertex data only if they differ from the last mesh.
+note 004988D4 The last vertex is the center.
+note 00498B18 The last two vertices are the bottom and the top.
+note 00498E5C The top circle with its center, then the bottom one.
+note 00497DBC Adds the commands that let all vertex attributes start from scratch.
+note 004A1828 Sets one register of the vertex shader.
+note 00110470 The destructor.
+note xlink::UserResourceNodeSLink Keeps the sound data of one kind of object for all objects that use it.
+note xlink::UserResourceNodeELink Keeps the effect data of one kind of object for all objects that use it.
+note 001132C0 0: particles stay tied to the emitter's matrices; otherwise each keeps a copy from the moment it appears.
+field sead::Matrix33f 0 f32 m[3][3]
+field sead::Vector4f 0 f32 x
+field sead::Vector4f 4 f32 y
+field sead::Vector4f 8 f32 z
+field sead::Vector4f C f32 w
+field sead::Matrix22f 0 f32 m[2][2]
+field sead::Color4f 0 f32 r
+field sead::Color4f 4 f32 g
+field sead::Color4f 8 f32 b
+field sead::Color4f C f32 a
+field xlink::SystemELink 14 xlink::EventELink* mEvents
+field xlink::SystemELink 18 s32 mEventNum
+field xlink::SystemELink 1C s32 mNextEvent
+field xlink::SystemELink 24 xlink::ErrorMgr* mErrorMgr
+field xlink::UserInstanceELink 8 xlink::SystemELink* mSystem
+field xlink::UserInstanceELink C xlink::UserResourceNodeELink* mResource
+field xlink::UserInstanceELink 14 sead::Matrix34f* mRootMatrix
+field xlink::UserInstanceELink 20 sead::Vector3f* mRootScale
+field xlink::UserInstanceELink 38 xlink::ActionSlotELink* mActionSlots
+field xlink::UserInstanceELink 3C s32 mActionSlotNum
+field xlink::EventELink 18 xlink::UserInstanceELink* mUser
+field xlink::EventELink 1C s32 mId
+field xlink::EventELink 3C s32 mFlags
+field xlink::LocatorELink 0 xlink::ResAssetSetELink* mSet
+field xlink::LocatorELink 4 xlink::ResAssetELink* mAsset
+field xlink::LocatorELink 8 xlink::ResTriggerELink* mTrigger
+field xlink::ResAssetSetELink 4 const char* mName
+field xlink::ResUserHeaderELink 4 s32 mAssetNum
+field xlink::ResUserHeaderELink 8 s32 mTriggerNum
+field xlink::ResUserHeaderELink C s32 mSetNum
+field xlink::ResUserHeaderELink 10 s32 mActionNum
+field xlink::UserResourceNodeELink 8 const char* mUserName
+field xlink::UserResourceNodeELink C xlink::UserResourceELink* mResource
+field xlink::ErrorMgr 3C4 s32 mCallback
+field xlink::SystemSLink 14 xlink::EventSLink* mEvents
+field xlink::SystemSLink 18 s32 mEventNum
+field xlink::SystemSLink 1C s32 mNextEvent
+field xlink::UserInstanceSLink 8 xlink::SystemSLink* mSystem
+field xlink::UserInstanceSLink 24 xlink::ActionSlotSLink* mActionSlots
+field xlink::UserInstanceSLink 34 u8* mTriggerFlags
+field xlink::EventSLink 8 xlink::LocatorSLink mLocator
+field xlink::EventSLink 1C xlink::UserInstanceSLink* mUser
+field xlink::EventSLink 24 u8 mState
+field xlink::EventSLink 28 f32 mVolume
+field xlink::EventSLink 2C f32 mPitch
+field xlink::EventSLink 34 s32 mDelay
+field xlink::EventSLink 3C s32 mId
+field xlink::EventSLink 44 nw::snd::SoundHandle mSoundHandle
+field xlink::LocatorSLink 4 xlink::ResAssetSLink* mAsset
+field xlink::LocatorSLink 8 xlink::ResTriggerSLink* mTrigger
+field xlink::LocatorSLink 10 u8 mKind
+field xlink::ResTriggerSLink 10 s32 mStartFrame
+field xlink::ResTriggerSLink 14 s32 mEndFrame
+field xlink::ResTriggerSLink 18 u16 mFlags
+field xlink::UserResourceSLink 8 xlink::ResAssetSetSLink* mSets
+field xlink::UserResourceSLink 10 xlink::ResAssetSLink* mAssets
+field xlink::UserResourceSLink 14 xlink::ResTriggerSLink* mTriggers
+field xlink::HandleSLink 0 xlink::EventSLink* mEvent
+field nw::eft::Handle 0 nw::eft::EmitterSet* mEmitterSet
+field nw::eft::Handle 4 s32 mCreateId
+field nw::eft::System 10 s32 mResourceNum
+field nw::eft::System 18 s32 mEmitterSetNum
+field nw::eft::System 1C s32 mEmitterSetMask
+field nw::eft::System 324 s32 mCurrentEmitter
+field nw::eft::System 328 s32 mFreeEmitterNum
+field nw::eft::System 440 s32 mCurrentEmitterSet
+field nw::eft::System 448 s32 mEmitterNum
+field nw::eft::System 454 s32 mEmitterMask
+field nw::eft::System 490 s32 mCreateId
+field nw::eft::EmitterSet 4 s32 mEmitterNum
+field nw::eft::EmitterSet 8 s32 mCreatedEmitterNum
+field nw::eft::EmitterSet C s32 mCreateId
+field nw::eft::EmitterSet 190 s32 mResourceId
+field nw::eft::EmitterSet 194 s32 mEmitterSetId
+field nw::eft::EmitterSet 198 s32 mGroupId
+field nw::eft::EmitterSet 278 nw::eft::EmitterSet* mNext
+field nw::eft::EmitterSet 27C nw::eft::EmitterSet* mPrev
+field nw::eft::EmitterSet 280 u8 mIsFading
+field nw::eft::EmitterInstance 14 s32 mGroupId
+field nw::eft::EmitterInstance 18 nw::eft::EmitterSet* mEmitterSet
+field nw::eft::EmitterInstance 1C nw::eft::EmitterController* mController
+field nw::eft::EmitterInstance 20 s32 mCreateId
+field nw::eft::EmitterInstance CC nw::eft::EmitterInstance* mNext
+field nw::eft::EmitterInstance D0 nw::eft::EmitterInstance* mPrev
+field nw::eft::EmitterController 10 nw::eft::EmitterInstance* mEmitter
+field xlink::EventELink 8 xlink::ResAssetSetELink* mSet
+field xlink::EventELink C xlink::ResAssetELink* mAsset
+field xlink::EventELink 10 xlink::ResTriggerELink* mTrigger
+field xlink::EventELink 14 xlink::ActionSlotELink* mActionSlot
+field xlink::EventELink 20 nw::eft::Handle mEffect
+field xlink::EventELink 28 f32 mColor[4]
+field xlink::LocatorELink C xlink::ActionSlotELink* mActionSlot
+field xlink::UserInstanceELink 24 s32 mConditions[3]
+field xlink::UserInstanceELink 34 u8 mGroupId
+field xlink::UserInstanceELink 42 u8 mIsClipped
+field xlink::SystemELink 20 nw::eft::System* mEffectSystem
+field xlink::SystemELink 28 S_00581048* mGroupNames
+field xlink::ResAssetSetELink C u8 mHasLoop
+field xlink::ResAssetSetELink 10 s16 mFirstAsset
+field xlink::ResAssetSetELink 12 s16 mLastAsset
+field xlink::ResAssetELink 0 s32 mIndex
+field xlink::ResAssetELink 4 xlink::ResAssetSetELink* mSet
+field xlink::ResAssetELink C s32 mCondition0
+field xlink::ResAssetELink 14 s32 mCondition1
+field xlink::ResAssetELink 1C s32 mCondition2
+field xlink::ResAssetELink 20 s32 mEmitterSetName
+field xlink::ResAssetELink 24 u16 mResourceId
+field xlink::ResAssetELink 26 u16 mEmitterSetId
+field xlink::ResAssetELink 28 s32 mBoneName
+field xlink::ResAssetELink 2C s32 mGroupName
+field xlink::ResAssetELink 30 u8 mIsFollow
+field xlink::ResAssetELink 33 u8 mGroupId
+field xlink::ResAssetELink 34 u8 mIsLoop
+field xlink::ResAssetELink 37 u8 mClipType
+field xlink::ResAssetELink 38 s16 mDuration
+field xlink::ResUserHeaderELink 18 s32 mParamNum
+field xlink::UserResourceELink 0 xlink::ResUserHeaderELink* mHeader
+field xlink::UserResourceELink 8 xlink::ResAssetELink* mAssets
+field xlink::UserResourceELink C s32 mParams
+field xlink::UserResourceELink 14 xlink::ResAssetSetELink* mSets
+field xlink::UserResourceELink 1C const char* mNames
+field xlink::UserResourceELink 24 xlink::SystemELink* mSystem
+field xlink::UserResourceNodeELink 30 s32 mIgnoredErrors
+field xlink::UserInstanceSLink 1C s32 mCondition0
+field xlink::UserInstanceSLink 20 s32 mCondition1
+field xlink::UserInstanceSLink 38 bool mIsPlayedByHost
+field xlink::ResAssetSLink C s32 mCondition0
+field xlink::ResAssetSLink 14 s32 mCondition1
+field xlink::ResAssetSLink 20 f32 mMinVolume
+field xlink::ResAssetSLink 24 f32 mMaxVolume
+field xlink::ResAssetSLink 28 f32 mMinPitch
+field xlink::ResAssetSLink 2C f32 mMaxPitch
+field xlink::ResAssetSLink 38 s16 mMinDelay
+field xlink::ResAssetSLink 3A s16 mMaxDelay
+field xlink::ResAssetSLink 42 u8 mIsRandom
+field xlink::ResTriggerSLink 1C f32 mMinVolume
+field xlink::ResTriggerSLink 20 f32 mMaxVolume
+field xlink::ResTriggerSLink 24 f32 mMinPitch
+field xlink::ResTriggerSLink 28 f32 mMaxPitch
+field xlink::ResTriggerSLink 34 s16 mMinDelay
+field xlink::ResTriggerSLink 36 s16 mMaxDelay
+field xlink::HandleSLink 4 s32 mHostHandle
+field xlink::ResUserHeaderSLink C s32 mSetNum
+field xlink::UserResourceSLink 0 xlink::ResUserHeaderSLink* mHeader
+field xlink::ResAssetSLink 40 u8 mIsHold
+field xlink::EventSLink 38 u8 mIsHeld
+field nw::eft::EmitterInstance D4 s32 mCalc
+field nw::eft::EmitterInstance D8 nw::eft::EmitterData* mData
+field nw::eft::EmitterInstance 88 s32 mRandom
+field nw::eft::EmitterInstance 23C nw::eft::EmitterCommands mCommands
+field nw::eft::EmitterData 0 s32 mType
+field nw::eft::EmitterSet 10 nw::eft::EmitterInstance* mEmitters[16]
+field nw::eft::EmitterSet 50 nw::eft::EmitterController mControllers[16]
+field nw::eft::EmitterSet 19C sead::Matrix34f mMatrixSRT
+field nw::eft::EmitterSet 1CC sead::Matrix34f mMatrixRT
+field nw::eft::System 14 nw::eft::EmitterSet* mEmitterSets
+field nw::eft::System 20 nw::eft::EmitterInstance* mEmitterGroups[64]
+field nw::eft::System 120 nw::eft::EmitterSet* mEmitterSetGroupHeads[64]
+field nw::eft::System 220 nw::eft::EmitterSet* mEmitterSetGroupTails[64]
+field nw::eft::System 320 nw::eft::EmitterInstance* mEmitters
+field nw::eft::System 494 s32 mEmitterCalcs[2]
+field nw::eft::EmitterCommands 30 nw::eft::Heap* mHeap
+field nn::gr::BindSymbol 0 u8 mShaderType
+field nn::gr::BindSymbol 1 u8 mSymbolType
+field nn::gr::BindSymbol 2 u8 mStart
+field nn::gr::BindSymbol 3 u8 mEnd
+field nn::gr::BindSymbol 4 const char* mName
+field nn::gr::InterleaveInfo 0 s32 mAddress
+field nn::gr::InterleaveInfo 4 u8 mDataTypes[12]
+field nn::gr::InterleaveInfo 10 s32 mSizes[12]
+field nn::gr::InterleaveInfo 40 s32 mRegisters[12]
+field nn::gr::Vertex 0 s32 mCommandSize
+field nn::gr::Vertex 4 u32 mCommand[84]
+field nn::gr::Vertex 154 u8 mIsAttributeEnabled[12]
+field nn::gr::Vertex 160 nn::gr::InterleaveInfo mInterleaveInfos[12]
+field nn::gr::IndexStream 0 s32 mAddress
+field nn::gr::IndexStream 4 s32 mCount
+field nn::gr::IndexStream 8 u8 mIsByte
+field nn::fnd::UnitHeap 14 s32 mOptions
+field nn::fnd::UnitHeap 18 s32 mUnitSize
+field nn::fnd::UnitHeap 1C s32 mStart
+field nn::fnd::UnitHeap 20 s32 mSize
+field nn::fnd::UnitHeap 24 s32 mFreeUnits
+field nn::fnd::UnitHeap 28 s32 mAlignment
+field nn::fnd::UnitHeap 2C s32 mUsedNum
+field nn::fnd::UnitHeap 30 nn::os::CriticalSection mLock
+field nn::fs::RomFsArchive 4 s32 mPriority
+field nn::fs::RomFsArchive 8 nn::fs::ServerFile* mStorage
+field nn::fs::RomFsArchive C nn::fs::ServerFile* mStoragesByPriority[5]
+field nn::fs::RomFsArchive B0 s32 mBodyOffset
+field nn::fs::RomFsArchive B8 nn::fnd::UnitHeap mFileHeap
+field nn::fs::RomFsArchive F4 nn::fnd::UnitHeap mDirectoryHeap
+field nn::gr::TextureUnit 0 s32 mAddress
+field nn::gr::TextureUnit 4 u16 mWidth
+field nn::gr::TextureUnit 6 u16 mHeight
+field nn::gr::TextureUnit 8 u8 mFormat
+field nn::gr::TextureUnit 9 u8 mWrapT
+field nn::gr::TextureUnit A u8 mWrapS
+field nn::gr::TextureUnit B u8 mMagFilter
+field nn::gr::TextureUnit C u8 mMinFilter
+field nn::gr::TextureUnit 10 f32 mLodBias
+field nn::gr::TextureUnit 14 u8 mMinLod
+field nn::gr::TextureUnit 15 u8 mMaxLod
+field nn::gr::TextureUnit 16 u8 mBorderColor[4]
+field nn::gr::TextureUnit 1C u8 mType
+field nn::gr::Shader 0 s32 mVertexProgram
+field nn::gr::Shader 4 s32 mGeometryProgram
+field nn::gr::Shader 8 u8 mProgramNum
+field nn::gr::Shader C s32 mPrograms[32]
+field nn::gr::Shader 8C s32 mCode
+field nn::gr::Shader 90 s32 mCodeSize
+field nn::gr::Shader 94 s32 mSwizzles[128]
+field nn::gr::Shader 294 s32 mSwizzleNum
+field nn::gr::Shader 298 u8 mPrimitiveMode
+field nn::gr::Shader 29C s32 mVertexBools
+field nn::gr::Shader 2A0 s32 mGeometryBools
+field nn::gr::Shader 2A4 u32 mOutputCommand[48]
+field nn::gr::Shader 364 s32 mOutputCommandSize
+field nn::gr::Shader 368 u32 mConstantCommands[32][586]
+field nn::gr::Shader 12868 s32 mConstantCommandSizes[32]
+field nn::gr::CombinerUnit 0 u8 mRgbFunction
+field nn::gr::CombinerUnit 1 u8 mRgbOperands[3]
+field nn::gr::CombinerUnit 4 u8 mRgbSources[3]
+field nn::gr::CombinerUnit 7 u8 mRgbScale
+field nn::gr::CombinerUnit 9 u8 mAlphaFunction
+field nn::gr::CombinerUnit A u8 mAlphaOperands[3]
+field nn::gr::CombinerUnit D u8 mAlphaSources[3]
+field nn::gr::CombinerUnit 10 u8 mAlphaScale
+field nn::gr::CombinerUnit 12 u8 mConstantColor[4]
+field nn::gr::CombinerUnit 16 u16 mRegister
+field nn::gr::Combiner 0 nn::gr::CombinerUnit mUnits[6]
+field nn::gr::Combiner 90 u8 mBufferColor[4]
+field sead::PrimitiveVertex 0 sead::Vector3f mPosition
+field sead::PrimitiveVertex C sead::Vector2f mTexCoord
+field nn::gr::ConstAttribute 0 u8 mDimension
+field nn::gr::ConstAttribute 4 f32 mValue[4]
+field nn::gr::Vertex 6A0 nn::gr::ConstAttribute mConstAttributes[12]
+field sead::PrimitiveBufferCtr 0 nn::gr::Vertex mVertex
+field sead::PrimitiveBufferCtr 790 u16* mIndices
+field sead::PrimitiveBufferCtr 794 nn::gr::IndexStream mIndexStream
+field sead::PrimitiveBufferCtr 7A0 sead::Vector3f* mPositions
+field sead::PrimitiveBufferCtr 7A4 sead::Vector2f* mTexCoords
+field sead::PrimitiveBufferCtr 7A8 f32* mColorRates
+field sead::PrimitiveRendererCtr 4 u32* mCommand
+field sead::PrimitiveRendererCtr 8 s32 mCommandSize
+field sead::PrimitiveRendererCtr C nn::gr::BindSymbol mWvpSymbol
+field sead::PrimitiveRendererCtr 14 nn::gr::BindSymbol mUserSymbol
+field sead::PrimitiveRendererCtr 1C nn::gr::BindSymbol mColor0Symbol
+field sead::PrimitiveRendererCtr 24 nn::gr::BindSymbol mColor1Symbol
+field sead::PrimitiveRendererCtr 2C nn::gr::BindSymbol mTexCoordStartSymbol
+field sead::PrimitiveRendererCtr 34 nn::gr::BindSymbol mTexCoordSizeSymbol
+field sead::PrimitiveRendererCtr 3C nn::gr::BindSymbol mVertexSymbol
+field sead::PrimitiveRendererCtr 44 nn::gr::BindSymbol mTexCoordSymbol
+field sead::PrimitiveRendererCtr 4C nn::gr::BindSymbol mColorRateSymbol
+field sead::PrimitiveRendererCtr 54 u32* mLineCommand
+field sead::PrimitiveRendererCtr 58 s32 mLineCommandSize
+field sead::PrimitiveRendererCtr 5C nn::gr::BindSymbol mLineWvpSymbol
+field sead::PrimitiveRendererCtr 64 nn::gr::BindSymbol mLineUserSymbol
+field sead::PrimitiveRendererCtr 6C nn::gr::BindSymbol mLineColor0Symbol
+field sead::PrimitiveRendererCtr 74 nn::gr::BindSymbol mLineColor1Symbol
+field sead::PrimitiveRendererCtr 7C nn::gr::BindSymbol mLineTexCoordStartSymbol
+field sead::PrimitiveRendererCtr 84 nn::gr::BindSymbol mLineTexCoordSizeSymbol
+field sead::PrimitiveRendererCtr 8C nn::gr::BindSymbol mLineVertexSymbol
+field sead::PrimitiveRendererCtr 94 nn::gr::BindSymbol mLineTexCoordSymbol
+field sead::PrimitiveRendererCtr 9C nn::gr::BindSymbol mLineColorRateSymbol
+field sead::PrimitiveRendererCtr A4 nn::gr::BindSymbol mLineWidthSymbol
+field sead::PrimitiveRendererCtr AC nn::gr::TextureUnit mNoTexture
+field sead::PrimitiveRendererCtr 154 nn::gr::TextureUnit mTexture
+field sead::PrimitiveRendererCtr 1FC nn::gr::Combiner mColorCombiner
+field sead::PrimitiveRendererCtr 290 nn::gr::Combiner mTextureCombiner
+field sead::PrimitiveRendererCtr 324 PrimitiveDrawMode mDrawMode
+field sead::PrimitiveRendererCtr 328 C_00727714* mLastTexture
+field sead::PrimitiveRendererCtr 32C sead::PrimitiveBufferCtr mQuad
+field sead::PrimitiveRendererCtr AD8 sead::PrimitiveBufferCtr mLine
+field sead::PrimitiveRendererCtr 1284 sead::PrimitiveBufferCtr mCube
+field sead::PrimitiveRendererCtr 1A30 sead::PrimitiveBufferCtr mSphere4x8
+field sead::PrimitiveRendererCtr 21DC sead::PrimitiveBufferCtr mSphere8x16
+field sead::PrimitiveRendererCtr 2988 sead::PrimitiveBufferCtr mDisk16
+field sead::PrimitiveRendererCtr 3134 sead::PrimitiveBufferCtr mDisk32
+field sead::PrimitiveRendererCtr 38E0 u16* mBoxIndices
+field sead::PrimitiveRendererCtr 38E4 nn::gr::IndexStream mBoxIndexStream
+field sead::PrimitiveRendererCtr 38F0 u16* mWireCubeIndices
+field sead::PrimitiveRendererCtr 38F4 nn::gr::IndexStream mWireCubeIndexStream
+field sead::PrimitiveRendererCtr 3900 u16* mCircle16Indices
+field sead::PrimitiveRendererCtr 3904 nn::gr::IndexStream mCircle16IndexStream
+field sead::PrimitiveRendererCtr 3910 u16* mCircle32Indices
+field sead::PrimitiveRendererCtr 3914 nn::gr::IndexStream mCircle32IndexStream
+field sead::PrimitiveRendererCtr 3920 sead::PrimitiveBufferCtr mCylinder16
+field sead::PrimitiveRendererCtr 40CC sead::PrimitiveBufferCtr mCylinder32
+field sead::PrimitiveRendererCtr 4878 nn::gr::Vertex* mCurrentVertex
+field sead::PrimitiveRendererCtr 487C u32* mCommandPtr
+field sead::PrimitiveRendererCtr 4880 u32* mCommandStart
+field sead::PrimitiveRendererCtr 4884 sead::Matrix34f mViewMatrix
+field sead::PrimitiveRendererCtr 48B4 sead::Matrix44f mProjectionMatrix
+field sead::PrimitiveVertex 14 sead::Color4f mColor
+field GameTextBox 114 C_006DC714 mGameTagProcessor
+field nw::lyt::GroupContainer 0 nw::ut::internal::LinkListImpl mGroups
+field nw::lyt::Group 4 nw::ut::internal::LinkListNode mLink
+field nw::lyt::Group C nw::ut::internal::LinkListImpl mPanes
+field nw::lyt::Group 18 char mName[25]
+field nw::lyt::CalculateContext 4 sead::Matrix34f* mViewMtx
+field nw::lyt::BuildArgSet 0 sead::Vector2f mPartsScale
+field nw::lyt::BuildArgSet 8 sead::Vector2f mPartsSize
+field nw::lyt::BuildArgSet 10 S_00404664__10* mControlCreator
+field nw::lyt::BuildArgSet 18 GameLayout* mLayout
+field nw::lyt::BuildArgSet 1C nw::lyt::BuildResSet* mResSet
+field nw::lyt::BuildArgSet 20 nw::lyt::BuildResSet* mOverrideResSet
+field nw::lyt::BuildArgSet 2C nw::lyt::Pane* mParentPane
+field nw::lyt::BuildArgSet 30 S_00400540* mUserData
+field nw::lyt::BuildArgSet 34 S_00400540* mOverrideBlock
+field nw::lyt::BuildArgSet 38 s32 mGroupDepth
+field nw::lyt::BuildResSet 0 S_00400540* mTextureList
+field nw::lyt::BuildResSet 4 S_00400540* mFontList
+field nw::lyt::BuildResSet 8 S_00400540* mMaterialList
+field nw::lyt::BuildResSet C S_00404664* mResourceAccessor
+field nw::lyt::BuildResSet 18 s32 mIsGroupStarted
+field nw::lyt::PartsBuildDataSet 0 s32 mPropertyNum
+field nw::lyt::PartsBuildDataSet 4 s32 mProperties
+field nw::lyt::PartsBuildDataSet 8 nw::lyt::Pane* mPartsPane
+field nw::lyt::PartsBuildDataSet C s32 mPartsBlock
+field nw::lyt::PartsBuildDataSet 10 nw::lyt::BuildResSet* mResSet
+field nw::lyt::PartsBuildDataSet 14 sead::Vector2f mScale
+field nw::lyt::ControlSource 0 const char* mName
+field nw::lyt::ControlSource 4 u16 mPaneNum
+field nw::lyt::ControlSource 6 u16 mAnimNum
+field nw::lyt::ControlSource 8 s32 mPaneNames
+field nw::lyt::ControlSource C s32 mAnimNames
+field nw::ut::BinaryFileHeader 4 u16 mByteOrder
+field nw::ut::BinaryFileHeader 6 u16 mHeaderSize
+field nw::ut::BinaryFileHeader 8 s32 mVersion
+field nw::ut::BinaryFileHeader C s32 mFileSize
+field GameLayout 4 nw::ut::internal::LinkListImpl mAnimTransforms
+field GameLayout 10 nw::lyt::Pane* mRootPane
+field GameLayout 14 nw::lyt::GroupContainer* mGroupContainer
+field GameLayout 18 sead::Vector2f mSize
+field GameLayout 20 const char* mName
+field GameLayout 24 S_00404664* mResourceAccessor
+field GameLayout 28 nw::ut::internal::LinkListImpl mPartsLayouts
+field nw::lyt::ResBlock 0 s32 mKind
+field nw::lyt::ResBlock 4 s32 mSize
+field nw::lyt::ResControl 0 s32 mKind
+field nw::lyt::ResControl 4 s32 mSize
+field nw::lyt::ResControl 8 s32 mPaneNameOffset
+field nw::lyt::ResControl C u16 mPaneNum
+field nw::lyt::ResControl E u16 mAnimNum
+field nw::lyt::ResControl 10 char mName[24]
+field nw::lyt::ResTextBox 0 s32 mKind
+field nw::lyt::ResTextBox 4 s32 mSize
+field nw::eft::EmitterData 8 s32 mRandomSeed
+field nw::eft::EmitterData 138 s32 mAnims
+field nw::eft::EmitterData 208 sead::Vector3f mScale
+field nw::eft::EmitterData 214 sead::Vector3f mRotation
+field nw::eft::EmitterData 220 sead::Vector3f mPosition
+field nw::eft::EmitterData 22C sead::Vector3f mRandomRotation
+field nw::eft::EmitterData 238 sead::Vector3f mRandomPosition
+field nw::eft::EmitterData 2D0 s32 mInterval
+field nw::eft::EmitterData 2D4 s32 mRandomInterval
+field nw::eft::EmitterInstance 8 s32 mAnimFlags
+field nw::eft::EmitterInstance 8C s32 mInterval
+field nw::eft::EmitterInstance B0 sead::Vector3f mRandomRotation
+field nw::eft::EmitterInstance BC sead::Vector3f mRandomPosition
+field nw::eft::EmitterInstance EC s32 mShaderPrograms[2]
+field nw::eft::EmitterInstance FC s32 mAnims
+field nw::eft::EmitterInstance 100 s32 mAnimNum
+field nw::eft::EmitterInstance 170 sead::Vector3f mScale
+field nw::eft::EmitterInstance 17C sead::Vector3f mRotation
+field nw::eft::EmitterInstance 188 sead::Vector3f mPosition
+field nw::eft::EmitterInstance 1CC sead::Matrix34f mLocalMatrixRT
+field nw::eft::EmitterInstance 1FC sead::Matrix34f mLocalMatrixSRT
+field xlink::HandleELink 0 xlink::EventELink* mEvent
+field xlink::HandleELink 4 s32 mId
+field xlink::EventSLink 30 f32 mLowPassFilter
+field xlink::ResAssetSLink 30 f32 mMinLowPassFilter
+field xlink::ResAssetSLink 34 f32 mMaxLowPassFilter
+field xlink::ResTriggerSLink 2C f32 mMinLowPassFilter
+field xlink::ResTriggerSLink 30 f32 mMaxLowPassFilter
+field xlink::LocatorSLink C s32 mSoundId
+field xlink::ResAssetSLink 1C s32 mSoundId
+field xlink::ResTriggerSLink 8 s32 mSoundId
+field xlink::ResTriggerSLink 1A s16 mFadeFrames
+field xlink::ResAssetELink 58 f32 mColor[4]
+field xlink::ActionSlotELink 0 xlink::ResActionELink* mAction
+field xlink::ActionSlotELink 4 s32 mFrame
+field xlink::ActionSlotELink 8 s32 mLastFrame
+field xlink::ResActionELink 4 const char* mName
+field xlink::ResActionELink 8 s16 mFirstTrigger
+field xlink::ResActionELink A s16 mLastTrigger
+field xlink::ResUserHeaderSLink 10 s32 mActionNum
+field xlink::UserResourceELink 18 xlink::ResActionELink* mActions
+field xlink::UserResourceSLink C xlink::ResActionSLink* mActions
+field xlink::UserInstanceSLink C xlink::UserResourceNodeSLink* mResource
+field xlink::TriggerStateELink 0 sead::Matrix34f* mBoneMatrix
+field xlink::TriggerStateELink 4 xlink::HandleELink mHandle
+field xlink::TriggerStateELink C bool mIsStarted
+field xlink::UserInstanceELink 58 xlink::TriggerStateELink* mTriggerStates
+field xlink::ResTriggerELink 4 s32 mId
+field xlink::ResTriggerELink C const char* mSetName
+field xlink::ResTriggerELink 10 s32 mStartFrame
+field xlink::ResTriggerELink 14 s32 mEndFrame
+field xlink::ResTriggerELink 1C s32 mBoneName
+field xlink::UserResourceELink 10 xlink::ResTriggerELink* mTriggers
+field nw::eft::System 8 nw::eft::Heap* mHeap
+field nw::eft::ResEmitterSet 8 s32 mEmitterNum
+field nw::eft::Resource 18 nw::eft::ResEmitterSet* mEmitterSets
+field nw::eft::ResEmitterSet 34 s32 mPrimitiveNum
+field nw::eft::ResEmitterSet 38 s32 mTextures
+field nw::eft::ResEmitter 4 nw::eft::EmitterData* mData
+field nw::eft::ResEmitterSet 4 nw::eft::ResEmitter* mEmitters
+field xlink::SystemELink 38 S_00111188_38* mCallback
+field xlink::SystemSLink 24 S_00110EE8_24* mCallback
+field xlink::UserInstanceSLink 10 S_0010F9AC_10* mHost
+field xlink::UserInstanceSLink 28 s32 mActionSlotNum
+field sead::Camera 4 sead::Matrix34f mMatrix
+field xlink::UserResourceNodeSLink C xlink::UserResourceSLink* mResource
+field xlink::UserResourceNodeSLink 8 const char* mUserName
+field xlink::ResActionSLink 4 const char* mName
+field xlink::ResActionSLink 8 s16 mFirstTrigger
+field xlink::ResActionSLink A s16 mLastTrigger
+field xlink::ActionSlotSLink 0 xlink::ResActionSLink* mAction
+field xlink::ActionSlotSLink 4 s32 mFrame
+field xlink::ActionSlotSLink 8 s32 mLastFrame
+field xlink::ResAssetSetSLink 4 const char* mName
+field xlink::ResAssetSetSLink 8 s16 mFirstAsset
+field xlink::ResAssetSetSLink A s16 mLastAsset
+field xlink::ResTriggerSLink C xlink::ResAssetSetSLink* mAssetSet
+field nw::eft::EmitterData 190 s32 mFollowType
+field nw::eft::EmitterInstance C8 s32 mFollowType
+slot C_006EFBA4 30 void destroy()
+slot C_006EFBA4 3C s32 createStorage(nn::fs::ServerFile** out, s32 file)
+slot C_006F6DBC 00 void prepareFromBinaryImpl(sead::Heap* heap, const void* binary)
+slot C_006F6DBC 04 void prepareImpl(sead::Heap* heap, const sead::SafeString& path)
+slot C_006F6DBC 08 void setCameraImpl(S_00496CBC* camera)
+slot C_006F6DBC 0C void setProjectionImpl(C_006F67AC* projection)
+slot C_006F6DBC 10 void beginImpl()
+slot C_006F6DBC 14 void endImpl()
+slot C_006F6DBC 18 void drawQuadImpl(const sead::Matrix34f& matrix, const sead::Color4f& color0, const sead::Color4f& color1)
+slot C_006F6DBC 1C void drawTexturedQuadImpl(const sead::Matrix34f& matrix, C_00727714* texture, const sead::Color4f& color0, const sead::Color4f& color1, const sead::Vector2f& uvStart, const sead::Vector2f& uvSize)
+slot C_006F6DBC 34 void drawSphere8x16Impl(const sead::Matrix34f& matrix, const sead::Color4f& color0, const sead::Color4f& color1)
+slot GameLayout 24 void animate()
+slot GameLayout 30 void calculate(const nw::lyt::DrawInfo* drawInfo, bool isForced)
+slot GameLayout 38 bool buildImpl(const nw::ut::BinaryFileHeader* resource, S_00404664* resourceAccessor, const nw::lyt::BuildArgSet* args, const nw::lyt::PartsBuildDataSet* partsData)
+slot GameLayout 3C nw::lyt::Pane* buildPane(s32 kind, const S_00400540* block, const S_00400540* overrideBlock, const nw::lyt::BuildArgSet* args)
+slot GameLayout 40 GameLayout* buildPartsLayout(const char* name, const nw::lyt::PartsBuildDataSet* partsData, const nw::lyt::BuildArgSet* args)
+func 001150B8 void nn::math::MTX44Copy(sead::Matrix44f* out, const sead::Matrix44f* in)
+func 001119F4 void nn::math::MTX34Copy(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 00114F58 bool nn::math::MTX34Inverse(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 00115194 f32 tanOf(s32 angle)
+func 001151CC void copyMatrix(sead::Matrix33f* out, const sead::Matrix33f* in)
+func 001151D8 void copyRotation(sead::Matrix33f* out, const sead::Matrix34f* in)
+func 001151EC void copyMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 001151F8 void makeMatrix(sead::Matrix34f* out, const sead::Matrix33f* rotation, const sead::Vector3f* position)
+func 00115218 void copyMatrix2(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 00115224 void copyMatrix(sead::Matrix44f* out, const sead::Matrix44f* in)
+func 00115234 void makeMatrix(sead::Matrix44f* out, const sead::Matrix34f* rows, const sead::Vector4f* lastRow)
+func 00115960 void multiplyMatrix(sead::Matrix44f* out, const sead::Matrix44f* a, const sead::Matrix44f* b)
+func 00115244 void makeMatrix(sead::Matrix44f* out, const sead::Matrix33f* rotation, const sead::Vector3f* position, const sead::Vector4f* lastRow)
+func 00115268 void multiplyMatrix(sead::Matrix22f* out, const sead::Matrix22f* a, const sead::Matrix22f* b)
+func 0011529C void invertMatrix(sead::Matrix33f* out, const sead::Matrix33f* in)
+func 001153A0 void invertTransposeMatrix(sead::Matrix33f* out, const sead::Matrix33f* in)
+func 0011549C void multiplyMatrix(sead::Matrix33f* out, const sead::Matrix33f* a, const sead::Matrix33f* b)
+func 00115544 void transposeMatrix(sead::Matrix33f* out, const sead::Matrix33f* in)
+func 00115570 void clearMatrix(sead::Matrix33f* out)
+func 0011558C void invertMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 001156D4 void invertTransposeMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 001157FC void multiplyMatrix(sead::Matrix34f* out, const sead::Matrix34f* a, const sead::Matrix34f* b)
+func 001158E0 void transposeMatrix(sead::Matrix34f* out, const sead::Matrix34f* in)
+func 0011591C void clearMatrix(sead::Matrix34f* out)
+func 0011593C void makeIdentity(sead::Matrix34f* out)
+func 00111F1C bool nw::eft::System::createEmitterSetID(nw::eft::Handle* handle, const sead::Matrix34f* mtx, s32 emitterSetId, s32 resourceId, u8 groupId, s32 emitterMask)
+func 00112394 nw::eft::EmitterInstance* nw::eft::System::allocEmitter(u8 groupId)
+func 00112448 nw::eft::EmitterSet* nw::eft::System::allocEmitterSet(nw::eft::Handle* handle)
+func 00112D2C void nw::eft::System::addEmitterSetToDrawList(nw::eft::EmitterSet* emitterSet, u8 groupId)
+func 00112388 sead::Random* nw::eft::getRandom()
+func 00110848 void xlink::EventELink::fade()
+func 001108B0 static void xlink::UserInstanceSLink::hold(xlink::HandleSLink* out, xlink::UserInstanceSLink* user, xlink::LocatorSLink* locator)
+func 00110988 static void xlink::UserInstanceSLink::emit(xlink::HandleSLink* out, xlink::UserInstanceSLink* user, xlink::LocatorSLink* locator)
+func 00110AEC void xlink::LocatorSLink::updateKind()
+func 00110B44 xlink::ResAssetSLink* xlink::UserResourceSLink::searchAsset(const char* name, s32 condition0, s32 condition1)
+func 00110EE8 void xlink::EventSLink::init(xlink::UserInstanceSLink* user, const xlink::LocatorSLink* locator, xlink::SystemSLink* system, s32 id)
+func 00110FA0 xlink::EventSLink* xlink::SystemSLink::allocEvent()
+func 00111008 xlink::ResAssetSetELink* xlink::UserResourceELink::searchSet(const char* name)
+func 00111188 void xlink::EventELink::init(xlink::UserInstanceELink* user, const xlink::LocatorELink* locator, xlink::SystemELink* system, s32 id)
+func 001112A8 xlink::EventELink* xlink::SystemELink::allocEvent()
+func 0011130C void xlink::SystemELink::addError(u8 type, xlink::UserResourceNodeELink* user, const char* format, ...)
+func 001113A0 xlink::ResAssetELink* xlink::UserResourceELink::searchAsset(const xlink::ResAssetSetELink* set, s32 condition0, s32 condition1, s32 condition2)
+func 00111610 f32 xlink::LocatorSLink::calcPitch(sead::Random* random)
+func 00111764 f32 xlink::LocatorSLink::calcVolume(sead::Random* random)
+func 001118F8 s32 xlink::LocatorSLink::calcDelay(sead::Random* random)
+func 00111AA0 void xlink::EventELink::createEmitterSet(const xlink::ResAssetELink* asset)
+func 00111C58 void xlink::ErrorMgr::add(u8 type, xlink::UserResourceNodeELink* user, const char* message)
+func 001118B8 bool xlink::LocatorSLink::isHold()
+func 001130F4 nw::eft::EmitterInstance* nw::eft::EmitterInstance::init(nw::eft::EmitterData* data)
+func 00113A34 void nw::eft::EmitterInstance::updateResInfo()
+func 00113F2C void nw::eft::EmitterInstance::selectVariant()
+func 0011410C void nw::eft::EmitterInstance::initMatrix()
+func 0011307C void nw::eft::EmitterCommands::init(S_0011307C* heap)
+func 0011300C void nw::eft::EmitterCommands::allocate(s32 size, s32 index)
+func 00112F38 void nw::eft::EmitterCommands::copyFrom(const void* commands, s32 size, s32 index)
+func 00112F68 void nw::eft::EmitterCommands::setHasPrimitive(bool hasPrimitive, s32 index)
+func 00112F74 void nw::eft::EmitterCommands::setTexture(const S_00112F74* texture, s32 address, s32 index)
+func 00112D70 void nn::gr::Vertex::enableAttribute(const nn::gr::BindSymbol& symbol, s32 address, u8 dataType)
+func 00112EA0 void nn::gr::Vertex::enableAttribute(const nn::gr::BindSymbol& symbol, u8 dimension, const sead::Vector4f& value)
+func 001138EC void nn::gr::Vertex::disableAttribute(s32 index)
+func 00113388 u32* nn::gr::Vertex::makeFullCommand(u32* command)
+func 001132E8 u32* nn::gr::Vertex::makeDrawCommand(u32* command, const nn::gr::IndexStream& stream)
+func 005630C8 u32* nn::gr::Vertex::makeDisableCommand(u32* command)
+func 003CD2EC void nn::gr::InterleaveInfo::clear()
+func 003CC530 void nn::gr::Shader::setupBinary(const void* binary, s32 vertexProgram, s32 geometryProgram)
+func 00562B24 u32* nn::gr::Shader::makeFullCommand(u32* command)
+func 003CD000 u32* nn::gr::makeShaderPrologueCommand(u32* command, bool isGeometryUsed, s32 mode)
+func 00562D5C u32* nn::gr::Shader::makeUploadCommand(u32* command, s32 reg, const u32* data, s32 size)
+func 00562DFC bool nn::gr::Shader::searchBindSymbol(nn::gr::BindSymbol* symbol, const char* name)
+func 003CD0F0 void nn::gr::Shader::makeConstantCommand()
+func 003CD350 u32* nn::gr::makeDisableTextureCommand(u32* command, bool isDummyUsed)
+func 00563918 u32* nn::gr::Combiner::makeCommand(u32* command)
+func 003CD45C void nn::gr::CombinerUnit::setPrimaryColor()
+func 003CD4B4 void nn::gr::CombinerUnit::setModulate()
+func 001139F8 s32 nngxGetPhysicalAddr(const void* address)
+func 00110384 s32 __aeabi_idiv0(s32 value)
+func 00110490 void __aeabi_memclr(void* dst, u32 size)
+func 001104E4 s32 __aeabi_idivmod(s32 dividend, s32 divisor)
+func 00110CFC s32 _get_lc_numeric(s32 unused, const char* locale)
+func 00111074 s32 _get_lc_ctype(s32 unused, const char* locale)
+func 00111A14 S_007A912C* __rt_locale()
+func 001138B4 void _btod_d2e(s32 high, s32 low, s32 unused)
+func 00110D44 void* memcpy(void* dst, const void* src, u32 size, s32 unused)
+func 00114690 s32 _d2e_norm_op1(s32 exponent, s32 high, s32 low)
+func 00114E20 s32 _d2e_denorm_low(s32 exponent, s32 high, s32 low)
+func 00114B1C s32 _btod_mult_common(s32 exponentA, s32 highA, s32 highB, s32 exponentB)
+func 0010EF18 sead::Heap* findContainHeap(sead::Heap* heap, const void* address)
+func 0010FC88 void nn::fnd::UnitHeap::initialize(s32 unitSize, s32 start, s32 size, s32 alignment, s32 options)
+func 0010FB48 void* nn::fnd::UnitHeap::allocate()
+func 00110778 nn::fnd::UnitHeap* destroyHeapBase(nn::fnd::UnitHeap* heap)
+func 0010F240 s32 nn::fs::RomFsArchive::initialize(nn::fs::ServerFile* storage, s32 maxFiles, s32 maxDirectories, s32 workBuffer, s32 workBufferSize, bool isCacheUsed)
+func 0010F620 static nn::fs::RomFsArchive* nn::fs::RomFsArchive::allocate()
+func 0010F7EC s32 nn::fs::openFileDirectly(s32* session, s32* file, s32 transaction, s32 archiveId, s32 archivePathType, s32 archivePath, s32 archivePathSize, s32 filePathType, s32 filePath, s32 filePathSize, s32 openFlags, s32 attributes)
+func 00110740 s32 nn::fs::getPriority(s32* session, s32* priority)
+func 00563710 u32* nn::gr::TextureUnit::makeFullCommand(u32* command, bool isEnableIncluded)
+func 003CD388 void nn::gr::TextureUnit::initTexture()
+func 004968B4 void sead::PrimitiveRendererCtr::draw(nn::gr::Vertex* vertex, const nn::gr::IndexStream& stream)
+func 00496C18 void sead::PrimitiveRendererCtr::allocBuffer(sead::Heap* heap, sead::PrimitiveBufferCtr* buffer, s32 vertexNum, s32 indexNum)
+func 00496CCC void sead::PrimitiveRendererCtr::createLine(sead::Heap* heap)
+func 00496FEC void sead::PrimitiveRendererCtr::createWireCubeIndices(sead::Heap* heap)
+func 004979CC void sead::PrimitiveRendererCtr::changeMode(PrimitiveDrawMode mode, C_00727714* texture)
+func 00496DE4 void sead::PrimitiveRendererCtr::setupBuffer(sead::PrimitiveBufferCtr* buffer, const sead::PrimitiveVertex* vertices, s32 vertexNum, s32 indexNum)
+func 00498700 void sead::setCubeVertex(sead::PrimitiveVertex* vertices, u16* indices)
+func 004988D4 void sead::setDiskVertex(sead::PrimitiveVertex* vertices, u16* indices, u16 divisions)
+func 004989EC void sead::setQuadVertex(sead::PrimitiveVertex* vertices, u16* indices)
+func 00498B18 void sead::setSphereVertex(sead::PrimitiveVertex* vertices, u16* indices, s32 divisionsX, s32 divisionsY)
+func 00498E5C void sead::setCylinderVertex(sead::PrimitiveVertex* vertices, u16* indices, u16 divisions)
+func 004A1828 u32* sead::makeUniformCommand(u32* command, s32 reg, const sead::Color4f& color)
+func 00404500 const nw::ut::BinaryFileHeader* GameLayout::getLayoutResource(const char* name)
+func 00112354 void nw::lyt::GroupContainer::appendGroup(nw::lyt::Group* group)
+func 00400540 nw::lyt::Group* nw::lyt::Group::construct(const S_00400540* block, nw::lyt::Pane* rootPane)
+func 003FD69C void nw::lyt::ControlSource::init(const nw::lyt::ResControl* block)
+func 0040001C void nw::lyt::CalculateContext::set(const nw::lyt::DrawInfo* drawInfo)
+func 0012F4D4 GameTextBox* GameTextBox::construct(const nw::lyt::ResTextBox* block, const nw::lyt::ResTextBox* overrideBlock, const nw::lyt::BuildArgSet* args)
+func 003CD294 nn::gr::Shader::Shader()
+func 00110DDC void nw::snd::SoundHandle::stop(s32 fadeFrames)
+func 00111EA8 f32 nw::snd::internal::MoveValue::getValue()
+func 00110DF0 static void xlink::UserInstanceELink::emit(xlink::HandleELink* out, xlink::UserInstanceELink* user, xlink::LocatorELink* locator, s32 condition0, s32 condition1, s32 condition2)
+func 001114C0 f32 xlink::LocatorSLink::calcLowPassFilter(sead::Random* random)
+func 0010F958 void xlink::UserInstanceELink::changeAction(const char* name, s32 frame, s32 slot)
+func 0010F970 void xlink::ActionSlotELink::changeAction(const char* name, s32 frame, xlink::UserInstanceELink* user)
+func 0010FD9C void xlink::ActionSlotELink::changeAction(xlink::ResActionELink* action, s32 frame, xlink::UserInstanceELink* user, const xlink::UserResourceELink* resource)
+func 001102AC xlink::ResActionELink* xlink::UserResourceELink::searchAction(const char* name)
+func 001107D8 static void xlink::UserInstanceELink::emit(xlink::HandleELink* out, xlink::UserInstanceELink* user, const char* name, xlink::ResTriggerELink* trigger, xlink::ActionSlotELink* actionSlot)
+func 004A1CC8 void xlink::UserInstanceELink::setActionFrame(s32 frame, s32 slot)
+func 0010F9AC void xlink::UserInstanceSLink::changeAction(const char* name, s32 frame, s32 slot)
+func 00110318 xlink::ResActionSLink* xlink::UserResourceSLink::searchAction(const char* name)
+func 00110080 static void xlink::UserInstanceSLink::hold(xlink::HandleSLink* out, xlink::UserInstanceSLink* user, xlink::ResTriggerSLink* trigger)
+func 001100CC static void xlink::UserInstanceSLink::emit(xlink::HandleSLink* out, xlink::UserInstanceSLink* user, xlink::ResTriggerSLink* trigger)
+func 001101DC static void xlink::UserInstanceSLink::hold(xlink::HandleSLink* out, xlink::UserInstanceSLink* user, const char* name, xlink::ResTriggerSLink* trigger)
+func 00110244 static void xlink::UserInstanceSLink::emit(xlink::HandleSLink* out, xlink::UserInstanceSLink* user, const char* name, xlink::ResTriggerSLink* trigger)
+func 00110118 void xlink::UserInstanceSLink::fadeTrigger(xlink::ResTriggerSLink* trigger)
+func 00110AC0 void xlink::EventSLink::fadeTrigger(xlink::ResTriggerSLink* trigger)
+func 001132C0 void nw::eft::EmitterController::setFollowType(s32 followType)
+var 00714AB0 s32 sNextEffectEventId
+var 00714D08 s32 sNextSoundEventId
+var 0071499C nn::fnd::UnitHeap* sArchiveHeap
+var 0079CD98 nn::fnd::UnitHeap sArchiveUnitHeap
+var 0079CE88 nn::os::CriticalSection sArchiveHeapLock
+var 0079CE10 nn::fnd::UnitHeap sFileStorageUnitHeap
+local 00115194 entry=0,0.5.r0 rest=0,0.7.s6
+local 00115154 entry=0,0.5.r2 rest=0,0.7.s6
+local 00110848 emitterSet=6,0.0.r1
+local 001108B0 event=2b,0.2.r0 node=17,1.0.r0
+local 001112A8 event=7,0.3.r2
+local 00110FA0 event=7,0.4.r2
+local 00111008 low=0,0.3.r7 high=0,0.5.r5 middle=8,0.2.r4 set=8,0.5.r6 order=8,0.9.F0
+local 001113A0 best=0,0.0.r6 bestFit=0,0.1.r5 index=0,0.2.r4 last=0,0.3.r9 asset=45,0.0.r0 fit=13,0.1.r12 assetCondition0=9,0.3.r1
+local 00404664 buildArgs=bd4 resSet=b6c pane=b98 kind=23,0.6.r1 container=3a,0.1.r6 groupDepth=64,1.0.r0 paneName=8f,0.5.r1 property=9b,0.2.r2 property2=b1,1.0.r8 basicInfo=c7,0.0.r0 userDataOffset=c7,0.1.r2 partsPane=db,0.1.r0 partsBlock=df,0.1.r1
+local 00404500 fileName=b50
+local 00110DF0 newEvent=19,0.2.r9 event=0,0.8.r5 out=0,0.2.r8
+local 00110988 event=0,0.0.r6 newEvent=2f,0.2.r9
+local 00111188 red=0,0.5.r12 green=0,0.14.r3 blue=0,0.14.r1 hasEmitterSet=0,0.14.r12 flags=18,0.4.r1
+local 00110B44 low=0,0.5.r7 high=0,0.6.r0 middle=0,0.7.r6 set=b,0.2.r5 first=b,0.9.F0 last=1a,0.0.r0 index=1d,0.1.r3 bestFit=1d,0.0.r0
+local 001114C0 lowPassFilter=2c,0.0.s0
+local 00111610 pitch=2c,0.0.s0
+local 00111764 volume=2c,0.0.s0
+local 001118F8 delay=22,0.0.r0
+local 00111AA0 matrix=b70 args=b40 callback=0,0.6.r6 groupId=22,0.0.r7 emitterSetId=27,0.3.r11 resourceId=27,0.4.r9
+local 0011130C text=b130
+local 00111F1C resource=0,0.7.r0 emitterNum=11,0.3.r4 i=11,0.11.r6 index=62,0.16.r0 controller=62,0.22.r0 randomValue=24,0.0.s3
+local 00112394 count=0,0.0.r3 index=0,0.2.r4 emitter=16,0.2.r3 group=16,0.3.r2 head=1b,0.0.r1
+local 00112448 count=0,0.2.r4 index=0,0.3.r12 result=18,0.0.r0
+local 0011410C flags=0,0.5.r3 scaleX=67,0.11.s30 scaleY=67,0.14.s20 scaleZ=67,0.12.s23 rotationX=67,0.19.s29 rotationY=67,0.22.s27 rotationZ=67,0.24.s28 positionX=67,0.33.s21 positionY=67,0.77.s11 positionZ=67,0.29.s24
+local 00112D2C group=0,0.0.r0
+local 00111C58 error=b,0.1.r5 errorType=b,0.2.r0 index=3b,0.0.r1 error2=3b,0.1.r4
+local 0010EF18 node=12,0.0.r0 nodeOffset=12,0.1.r7
+local 0010F240 header=b78 readSize=b7c directoryHashSize=a6,0.1.r11 fileHashSize=a6,0.2.r3 directoryEntrySize=a6,0.3.r10 fileEntrySize=a6,0.4.r14 neededSize=1c,0.12.r1 result=0,0.16.r0
+local 0010F7EC result=0,0.32.r0
+local 001124C8 commands=ba38 seed=0,0.9.r1
+local 00498B18 latitude=10,0.8.s17 y=10,0.11.s16 radius=10,0.15.s20 longitude=24,0.7.s18 positionX=31,0.2.s17 positionZ=31,0.7.s0 top=4a,0.12.r0 bottomVertex=4a,0.4.r0 topVertex=4a,0.14.r0 vertex=31,0.10.r0
+local 004988D4 angle=d,0.5.s18 vertex=d,0.10.r4 centerVertex=26,0.1.r0
+local 00498E5C angle=11,0.5.s17 topVertex=11,0.10.r4 bottomVertex=11,0.27.r6 topCenter=3c,0.1.r0 bottomCenter=3c,0.11.r0 indexNum=0,0.6.k-80 last=3c,0.9.r0
+local 004970E8 vertices=b1298 shader=a,0.3.k-4768 commandSize=4c,0.2.r2 lineCommandSize=9b,0.2.r2
+local 00496DE4 vertex=c,0.2.r0 colorRate=c,0.19.r1 position=c,0.5.r12
+local 00496958 fileName=b48 lastHeap=7,1.0.r4 resource=c,0.11.r0
+local 00496A28 command=0,0.10.r6 colorCommand=0,0.25.r0
+local 00496ABC command=1b,0.7.r8 colorCommand=1b,0.22.r0 texCoordCommand=1b,0.26.r0 ctrTexture=14,0.1000.r0
+local 004979CC viewMatrix=ba8 wvpMatrix=b68
+local 003CC530 programNum=0,0.5.r12 swizzleNum=13,0.5.r1 swizzles=13,0.8.r0 swizzle=1f,0.0.r3 primitiveMode=25,0.0.r8
+local 00562D5C firstWord=6,0.0.r0 restSize=0,0.3.r5
+local 00562DFC program=6,0.1.r5 names=6,0.4.r8 symbols=6,0.6.r9 entry=14,0.0.r6 lastCharacter=1d,0.1.r0 start=28,0.4.r0 end=28,0.9.r1 order=14,0.5.r0 nameEnd=6,0.8.r11
+local 0010FD9C handle=b40
+local 0010F9AC index=15,0.1.r4 index2=2b,0.1.r4
+local 001102AC low=0,0.3.r7 high=0,0.5.r5 middle=8,0.2.r4 action=8,0.5.r6 order=8,0.9.F0
+local 00110318 low=0,0.3.r7 high=0,0.5.r5 middle=8,0.2.r4 action=8,0.5.r6 order=8,0.8.r0
+local 004968B4 command=f,0.1.r6
+local 00496F50 command=0,0.10.r6 colorCommand=0,0.25.r0
+same S_00111F1C_ nw::eft::System

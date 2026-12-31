@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <pthread.h>
 
+#include <stdatomic.h>
 #include "state.h"
 #include "albw/albw.h"
 #define R(i) pica_regs[i]
@@ -30,7 +31,9 @@ static uint32_t fixed_idx, fixed_buf[3], fixed_n;
    goes back to configuration mode (0x245 bit 0) or the command list ends (pica_sw_imm_flush) */
 #define IMM_MAX 4096
 static V4 imm_v[IMM_MAX][12];
-static uint32_t imm_n, imm_attr;
+uint32_t pica_imm_n;   /* (pica.c looks before each register write) */
+#define imm_n pica_imm_n
+static uint32_t imm_attr;
 static int imm_active;   /* pica_fetch_attrs reads imm_v while the batch is drawn */
 void pica_sw_draw(int indexed);
 void pica_sw_imm_flush(void) {
@@ -55,14 +58,14 @@ static V4 unpack_f24x4(const uint32_t w[3]) {
     return r;
 }
 
+static int getenv_sample(void) { static int on = -1; if (on < 0) on = getenv("PWR_SW_SAMPLE") != NULL; return on; }
 /* register side effects of the shader/attribute upload ports */
 void pica_sw_write(uint32_t id, uint32_t v) {
     switch (id) {
     case 0x2C0: uni_idx = v & 0xff; uni_n = 0; break;
     case 0x2C1: case 0x2C2: case 0x2C3: case 0x2C4: case 0x2C5: case 0x2C6: case 0x2C7: case 0x2C8:
         uni_buf[uni_n++] = v;
-        static int sample_dbg = -1; if (sample_dbg < 0) sample_dbg = getenv("PWR_SW_SAMPLE") != NULL;
-        if (sample_dbg) { static int nn; uint32_t ex = (v >> 23) & 0xff;
+        if (getenv_sample()) { static int nn; uint32_t ex = (v >> 23) & 0xff;
             if (nn < 6 && (R(0x2C0) >> 31) && ex == 0xff) { nn++; fprintf(stderr, "sw: NaN uniform word %08x idx=%u n=%u mode=%08x reg=%03x\n", v, uni_idx, uni_n, R(0x2C0), id); } }
         if (R(0x2C0) >> 31) {   /* f32 mode: w, z, y, x */
             if (uni_n == 4) { if (uni_idx < 96) cf[uni_idx] = (V4){ f32u(uni_buf[3]), f32u(uni_buf[2]), f32u(uni_buf[1]), f32u(uni_buf[0]) }; uni_idx++; uni_n = 0; }
@@ -93,6 +96,23 @@ void pica_sw_write(uint32_t id, uint32_t v) {
         }
         break;
     case 0x245: if (v & 1) pica_sw_imm_flush(); break;
+    }
+}
+
+/* n words for the float uniform port (0x2C1-0x2C8), as pica_sw_write takes them one by one */
+void pica_sw_uniforms(const void *words, uint32_t n) {
+    const uint8_t *w = words;
+    if (getenv_sample()) { for (; n; n--, w += 4) { uint32_t v; memcpy(&v, w, 4); pica_sw_write(0x2C1, v); } return; }
+    const int f32 = R(0x2C0) >> 31; const uint32_t per = f32 ? 4 : 3;
+    while (n) {
+        if (!uni_n && n >= per) {   /* a whole register */
+            uint32_t b[4]; memcpy(b, w, per * 4); w += per * 4; n -= per;
+            if (uni_idx < 96) cf[uni_idx] = f32 ? (V4){ f32u(b[3]), f32u(b[2]), f32u(b[1]), f32u(b[0]) } : unpack_f24x4(b);
+            uni_idx++; memcpy(uni_buf, b, per * 4);
+            continue;
+        }
+        uint32_t v; memcpy(&v, w, 4); w += 4; n--;
+        pica_sw_write(0x2C1, v);
     }
 }
 
@@ -131,6 +151,75 @@ static int cmp_op(float a, float b, int op) {
     return 0;
 }
 
+#ifdef __aarch64__
+/* The arithmetic instructions four components at a time (the HUD's and the 2D's corners are shaded here: a quarter of the
+   GX thread's time on a Cortex-A57). The same results to the bit as the code in vs_run, which still runs the rest: sums in
+   the same order, no fused multiply-adds, 0 times anything 0. */
+#include <arm_neon.h>
+static uint8x16_t vs_swz[256]; static uint32x4_t vs_dmask[16]; static int vs_tables;
+static void vs_make_tables(void) {
+    for (int i = 0; i < 256; i++) { uint8_t t[16]; for (int c = 0; c < 4; c++) for (int k = 0; k < 4; k++) t[4 * c + k] = (uint8_t)((i >> (6 - 2 * c) & 3) * 4 + k); vs_swz[i] = vld1q_u8(t); }
+    for (int i = 0; i < 16; i++) { uint32_t m[4] = { i & 8 ? ~0u : 0, i & 4 ? ~0u : 0, i & 2 ? ~0u : 0, i & 1 ? ~0u : 0 }; vs_dmask[i] = vld1q_u32(m); }
+    __atomic_store_n(&vs_tables, 1, __ATOMIC_RELEASE);
+}
+static inline float32x4_t vs_src(const VS *s, uint32_t idx, uint32_t sel, uint32_t neg, uint32_t rel) {
+    static const V4 ones = { 1, 1, 1, 1 };
+    const V4 *p;
+    if (idx < 0x10) p = &s->in[idx];
+    else if (idx < 0x20) p = &s->r[idx - 0x10];
+    else {
+        const int ci = (int)idx - 0x20 + (rel == 1 ? s->a0x : rel == 2 ? s->a0y : rel == 3 ? s->aL : 0);
+        p = ci >= 0 && ci < 96 ? &cf[ci] : &ones;
+    }
+    const uint32x4_t v = vreinterpretq_u32_u8(vqtbl1q_u8(vld1q_u8((const uint8_t *)p), vs_swz[sel]));
+    return vreinterpretq_f32_u32(veorq_u32(v, vdupq_n_u32(neg << 31)));
+}
+static inline float32x4_t vs_mul(float32x4_t a, float32x4_t b) {   /* pmul */
+    return vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(vmulq_f32(a, b)), vorrq_u32(vceqzq_f32(a), vceqzq_f32(b))));
+}
+static inline void vs_put(VS *s, uint32_t d, uint32_t mask, float32x4_t v) {
+    V4 *t = d < 0x10 ? &s->out[d] : &s->r[(d - 0x10) & 15];
+    vst1q_f32(&t->x, vbslq_f32(vs_dmask[mask], v, vld1q_f32(&t->x)));
+}
+/* 1: the instruction was run here */
+static inline int vs_neon(VS *s, uint32_t ins, uint32_t op) {
+    if (op >= 0x30) {   /* MAD / MADI */
+        const uint32_t d = swz[ins & 0x1f], rel = (ins >> 22) & 3; const int madi = op < 0x38;
+        const float32x4_t a = vs_src(s, (ins >> 17) & 0x1f, (d >> 5) & 0xff, (d >> 4) & 1, 0);
+        const float32x4_t b = vs_src(s, madi ? (ins >> 12) & 0x1f : (ins >> 10) & 0x7f, (d >> 14) & 0xff, (d >> 13) & 1, madi ? 0 : rel);
+        const float32x4_t c = vs_src(s, madi ? (ins >> 5) & 0x7f : (ins >> 5) & 0x1f, (d >> 23) & 0xff, (d >> 22) & 1, madi ? rel : 0);
+        vs_put(s, (ins >> 24) & 0x1f, d & 0xf, vaddq_f32(vs_mul(a, b), c));
+        return 1;
+    }
+    if (op >= 0x20 || !(0x0d08ff0fu >> op & 1)) return 0;   /* (the others: vs_run) */
+    const uint32_t d = swz[ins & 0x7f], rel = (ins >> 19) & 3; const int inv = op >= 0x18;
+    const float32x4_t a = vs_src(s, inv ? (ins >> 14) & 0x1f : (ins >> 12) & 0x7f, (d >> 5) & 0xff, (d >> 4) & 1, inv ? 0 : rel);
+    if (op == 0x13) { vs_put(s, (ins >> 21) & 0x1f, d & 0xf, a); return 1; }   /* MOV */
+    const float32x4_t b = vs_src(s, inv ? (ins >> 7) & 0x7f : (ins >> 7) & 0x1f, (d >> 14) & 0xff, (d >> 13) & 1, inv ? rel : 0);
+    const float32x4_t one = vdupq_n_f32(1.0f);
+    float32x4_t r;
+    switch (op) {
+    case 0x00: r = vaddq_f32(a, b); break;
+    case 0x01: case 0x02: case 0x03: case 0x18: {   /* DP3, DP4, DPH, DPHI */
+        const float32x4_t m = vs_mul(a, b);
+        float t = vgetq_lane_f32(m, 0) + vgetq_lane_f32(m, 1); t = t + vgetq_lane_f32(m, 2);
+        if (op == 0x02) t = t + vgetq_lane_f32(m, 3); else if (op != 0x01) t = t + vgetq_lane_f32(b, 3);
+        r = vdupq_n_f32(t); break; }
+    case 0x08: r = vs_mul(a, b); break;
+    case 0x09: case 0x1a: r = vreinterpretq_f32_u32(vandq_u32(vcgeq_f32(a, b), vreinterpretq_u32_f32(one))); break;
+    case 0x0b: r = vrndmq_f32(a); break;
+    case 0x0c: r = vbslq_f32(vcgtq_f32(a, b), a, b); break;
+    case 0x0d: r = vbslq_f32(vcltq_f32(a, b), a, b); break;
+    case 0x0e: r = vdupq_n_f32(1.0f / vgetq_lane_f32(a, 0)); break;
+    case 0x0f: r = vdupq_n_f32(1.0f / sqrtf(vgetq_lane_f32(a, 0))); break;
+    case 0x0a: case 0x1b: r = vreinterpretq_f32_u32(vandq_u32(vcltq_f32(a, b), vreinterpretq_u32_f32(one))); break;
+    default: return 0;
+    }
+    vs_put(s, (ins >> 21) & 0x1f, d & 0xf, r);
+    return 1;
+}
+#endif
+
 /* run [pc, end) ; returns 1 when END reached */
 static int vs_run(VS *s, uint32_t pc, uint32_t end, int depth) {
     if (depth > 8) return 1;
@@ -138,6 +227,9 @@ static int vs_run(VS *s, uint32_t pc, uint32_t end, int depth) {
         uint32_t ins = prog[pc], op = ins >> 26;
         if (op < 0x20 || (op >= 0x2e)) {
             /* arithmetic */
+#ifdef __aarch64__
+            if (vs_neon(s, ins, op)) { pc++; continue; }
+#endif
             if (op >= 0x30) {   /* MAD / MADI */
                 uint32_t d = swz[ins & 0x1f], dest = (ins >> 24) & 0x1f, rel = (ins >> 22) & 3;
                 int madi = op < 0x38;
@@ -328,8 +420,348 @@ static void load_vertex(uint32_t index, VS *s) {
     for (int a = 0; a < nattr; a++) s->in[(perm >> (4 * a)) & 15] = attr[a];
 }
 
+#ifdef __aarch64__
+/* The same, up to sixteen vertices at a time: each instruction is taken apart once for a program and once run over all of
+   them, uniforms are fetched once for the batch, and dot products are added up four vertices at a time. The results are
+   those of vs_run to the bit (PWR_VS_CHECK=1 shades every vertex both ways and counts the differences). Branches on
+   uniforms are the same for every vertex; where the vertices of a batch do not agree on a condition, or an instruction
+   is one of the few not written here, vs_run takes the batch over from its start. The Switch shades everything here (its
+   OpenGL runs no PICA vertex shaders); elsewhere PWR_VS_BATCH=1 turns it on. */
+#define VB 16
+typedef struct {
+    uint8_t op, mask, rel, cond;         /* op: the PICA's, MAD and MADI as 0x30, compares as 0x2e */
+    uint8_t s[3], dst;                   /* registers: 0-15 inputs, 16-31 temporaries, 32- uniforms; dst: 0-15 outputs, 16-31 temporaries */
+    uint8_t sel[3], neg, relsrc;         /* swizzles; a bit for each negated source; the source the address register is for */
+    uint8_t nsrc;
+} VOp;
+static VOp vop[4096]; static uint32_t vop_version = UINT32_MAX; static uint8_t vop_have[4096];
+typedef struct {
+    float32x4_t reg[32][VB];             /* inputs, temporaries */
+    float32x4_t out[16][VB];
+    int a0x[VB], a0y[VB], aL; uint32_t cx, cy;   /* cx, cy: a bit a vertex */
+    uint32_t n, n4, all;                 /* vertices; the same rounded up to four; a bit for each */
+} VBatch;
+
+static int vop_decode(uint32_t pc) {     /* 0: not one for vb_run */
+    const uint32_t ins = prog[pc], op = ins >> 26;
+    VOp v; memset(&v, 0, sizeof v);
+    uint32_t d;
+    if (op >= 0x30) {
+        const int madi = op < 0x38;
+        d = swz[ins & 0x1f]; v.op = 0x30; v.dst = (ins >> 24) & 0x1f; v.nsrc = 3; v.rel = (ins >> 22) & 3; v.relsrc = madi ? 2 : 1;
+        v.s[0] = (ins >> 17) & 0x1f; v.s[1] = madi ? (ins >> 12) & 0x1f : (ins >> 10) & 0x7f; v.s[2] = madi ? (ins >> 5) & 0x7f : (ins >> 5) & 0x1f;
+    } else {
+        const int inv = op >= 0x18 && op <= 0x1b;
+        d = swz[ins & 0x7f]; v.op = (uint8_t)(op == 0x2f ? 0x2e : op); v.dst = (ins >> 21) & 0x1f; v.rel = (ins >> 19) & 3; v.relsrc = inv ? 1 : 0;
+        v.s[0] = inv ? (ins >> 14) & 0x1f : (ins >> 12) & 0x7f; v.s[1] = inv ? (ins >> 7) & 0x7f : (ins >> 7) & 0x1f;
+        v.cond = (uint8_t)(((ins >> 24) & 7) << 3 | ((ins >> 21) & 7));
+        switch (op) {
+        case 0x0b: case 0x0e: case 0x0f: case 0x12: case 0x13: v.nsrc = 1; break;
+        case 0x00: case 0x01: case 0x02: case 0x03: case 0x18: case 0x08: case 0x09: case 0x0a: case 0x0c: case 0x0d: case 0x1a: case 0x1b: case 0x2e: case 0x2f: v.nsrc = 2; break;
+        default: __atomic_store_n(&vop_have[pc], 2, __ATOMIC_RELEASE); return 0;
+        }
+    }
+    v.sel[0] = (d >> 5) & 0xff; v.sel[1] = (d >> 14) & 0xff; v.sel[2] = (d >> 23) & 0xff;
+    v.neg = (uint8_t)((d >> 4 & 1) | (d >> 13 & 1) << 1 | (d >> 22 & 1) << 2);
+    v.mask = d & 0xf;
+    if (v.s[v.relsrc] < 0x20) v.rel = 0;
+    vop[pc] = v; __atomic_store_n(&vop_have[pc], 1, __ATOMIC_RELEASE);
+    return 1;
+}
+/* a source for the batch: the registers themselves where nothing changes them, else t */
+static inline __attribute__((always_inline)) const float32x4_t *vb_src(const VBatch *b, const VOp *v, int k, float32x4_t *t) {
+    const uint32_t idx = v->s[k], sel = v->sel[k], n = b->n4; const uint32x4_t neg = vdupq_n_u32((uint32_t)(v->neg >> k & 1) << 31);
+    if (idx < 0x20) {
+        const float32x4_t *p = b->reg[idx];
+        if (sel == 0x1b && !(v->neg >> k & 1)) return p;
+        const uint8x16_t z = vs_swz[sel];
+        for (uint32_t i = 0; i < n; i++) t[i] = vreinterpretq_f32_u32(veorq_u32(vreinterpretq_u32_u8(vqtbl1q_u8(vreinterpretq_u8_f32(p[i]), z)), neg));
+        return t;
+    }
+    static const V4 ones = { 1, 1, 1, 1 };
+    const uint8x16_t z = vs_swz[sel];
+    if (k != v->relsrc || !v->rel || v->rel == 3) {
+        const int ci = (int)idx - 0x20 + (k == v->relsrc && v->rel == 3 ? b->aL : 0);
+        const V4 *p = ci >= 0 && ci < 96 ? &cf[ci] : &ones;
+        const float32x4_t c = vreinterpretq_f32_u32(veorq_u32(vreinterpretq_u32_u8(vqtbl1q_u8(vld1q_u8((const uint8_t *)p), z)), neg));
+        for (uint32_t i = 0; i < n; i++) t[i] = c;
+        return t;
+    }
+    const int *a = v->rel == 1 ? b->a0x : b->a0y;
+    for (uint32_t i = 0; i < n; i++) {
+        const int ci = (int)idx - 0x20 + a[i];
+        const V4 *p = ci >= 0 && ci < 96 ? &cf[ci] : &ones;
+        t[i] = vreinterpretq_f32_u32(veorq_u32(vreinterpretq_u32_u8(vqtbl1q_u8(vld1q_u8((const uint8_t *)p), z)), neg));
+    }
+    return t;
+}
+static inline uint32x4_t vb_cmp(float32x4_t a, float32x4_t b, uint32_t op) {   /* cmp_op */
+    switch (op) {
+    case 0: return vceqq_f32(a, b);
+    case 1: return vmvnq_u32(vceqq_f32(a, b));
+    case 2: return vcltq_f32(a, b);
+    case 3: return vcleq_f32(a, b);
+    case 4: return vcgtq_f32(a, b);
+    case 5: return vcgeq_f32(a, b);
+    }
+    return vdupq_n_u32(0);
+}
+static int vb_cond(const VBatch *b, uint32_t ins, int *same) {   /* cond_ok for the batch */
+    const uint32_t x = (ins >> 25 & 1) ? b->cx : ~b->cx, y = (ins >> 24 & 1) ? b->cy : ~b->cy, op = (ins >> 22) & 3;
+    const uint32_t r = (op == 0 ? x | y : op == 1 ? x & y : op == 2 ? x : y) & b->all;
+    if (r != 0 && r != b->all) *same = 0;
+    return r != 0;
+}
+#define VB_DIFFERS 9   /* the vertices do not agree, or an instruction for vs_run */
+static int vb_run(VBatch *b, uint32_t pc, uint32_t end, int depth) {
+    if (depth > 8) return 1;
+    const uint32_t n = b->n4;
+    while (pc < end && pc < 4096) {
+        const uint32_t ins = prog[pc], op = ins >> 26;
+        if (op < 0x20 || op >= 0x2e) {
+            const uint8_t have = __atomic_load_n(&vop_have[pc], __ATOMIC_ACQUIRE);
+            if (have != 1 && (have == 2 || !vop_decode(pc))) return VB_DIFFERS;
+            const VOp *v = &vop[pc];
+            float32x4_t ta[VB], tb[VB], tc[VB], r[VB];
+            const float32x4_t *a = vb_src(b, v, 0, ta), *c = v->nsrc > 1 ? vb_src(b, v, 1, tb) : a;
+            switch (v->op) {
+            case 0x30: { const float32x4_t *e = vb_src(b, v, 2, tc); for (uint32_t i = 0; i < n; i++) r[i] = vaddq_f32(vs_mul(a[i], c[i]), e[i]); break; }
+            case 0x00: for (uint32_t i = 0; i < n; i++) r[i] = vaddq_f32(a[i], c[i]); break;
+            case 0x01: case 0x02: case 0x03: case 0x18:
+                for (uint32_t i = 0; i < n; i += 4) {   /* four vertices' products side by side, added in vs_run's order */
+                    const float32x4_t m0 = vs_mul(a[i], c[i]), m1 = vs_mul(a[i + 1], c[i + 1]), m2 = vs_mul(a[i + 2], c[i + 2]), m3 = vs_mul(a[i + 3], c[i + 3]);
+                    const float32x4_t l0 = vzip1q_f32(m0, m1), l1 = vzip1q_f32(m2, m3), h0 = vzip2q_f32(m0, m1), h1 = vzip2q_f32(m2, m3);
+                    const float32x4_t X = vreinterpretq_f32_f64(vzip1q_f64(vreinterpretq_f64_f32(l0), vreinterpretq_f64_f32(l1)));
+                    const float32x4_t Y = vreinterpretq_f32_f64(vzip2q_f64(vreinterpretq_f64_f32(l0), vreinterpretq_f64_f32(l1)));
+                    const float32x4_t Z = vreinterpretq_f32_f64(vzip1q_f64(vreinterpretq_f64_f32(h0), vreinterpretq_f64_f32(h1)));
+                    float32x4_t t = vaddq_f32(vaddq_f32(X, Y), Z);
+                    if (v->op == 0x02) t = vaddq_f32(t, vreinterpretq_f32_f64(vzip2q_f64(vreinterpretq_f64_f32(h0), vreinterpretq_f64_f32(h1))));
+                    else if (v->op != 0x01) {   /* DPH: b's w as it is */
+                        const float32x4_t w0 = vzip2q_f32(c[i], c[i + 1]), w1 = vzip2q_f32(c[i + 2], c[i + 3]);
+                        t = vaddq_f32(t, vreinterpretq_f32_f64(vzip2q_f64(vreinterpretq_f64_f32(w0), vreinterpretq_f64_f32(w1))));
+                    }
+                    r[i] = vdupq_laneq_f32(t, 0); r[i + 1] = vdupq_laneq_f32(t, 1); r[i + 2] = vdupq_laneq_f32(t, 2); r[i + 3] = vdupq_laneq_f32(t, 3);
+                }
+                break;
+            case 0x08: for (uint32_t i = 0; i < n; i++) r[i] = vs_mul(a[i], c[i]); break;
+            case 0x09: case 0x1a: { const uint32x4_t one = vreinterpretq_u32_f32(vdupq_n_f32(1.0f)); for (uint32_t i = 0; i < n; i++) r[i] = vreinterpretq_f32_u32(vandq_u32(vcgeq_f32(a[i], c[i]), one)); break; }
+            case 0x0a: case 0x1b: { const uint32x4_t one = vreinterpretq_u32_f32(vdupq_n_f32(1.0f)); for (uint32_t i = 0; i < n; i++) r[i] = vreinterpretq_f32_u32(vandq_u32(vcltq_f32(a[i], c[i]), one)); break; }
+            case 0x0b: for (uint32_t i = 0; i < n; i++) r[i] = vrndmq_f32(a[i]); break;
+            case 0x0c: for (uint32_t i = 0; i < n; i++) r[i] = vbslq_f32(vcgtq_f32(a[i], c[i]), a[i], c[i]); break;
+            case 0x0d: for (uint32_t i = 0; i < n; i++) r[i] = vbslq_f32(vcltq_f32(a[i], c[i]), a[i], c[i]); break;
+            case 0x0e: for (uint32_t i = 0; i < n; i++) r[i] = vdupq_n_f32(1.0f / vgetq_lane_f32(a[i], 0)); break;
+            case 0x0f: for (uint32_t i = 0; i < n; i++) r[i] = vdupq_n_f32(1.0f / sqrtf(vgetq_lane_f32(a[i], 0))); break;
+            case 0x12:
+                for (uint32_t i = 0; i < n; i++) { if (v->mask & 8) b->a0x[i] = (int)vgetq_lane_f32(a[i], 0); if (v->mask & 4) b->a0y[i] = (int)vgetq_lane_f32(a[i], 1); }
+                pc++; continue;
+            case 0x13: {   /* MOV (its source may be its destination's own array: copied first) */
+                if (a != ta) { memcpy(r, a, n * sizeof *r); break; }
+                memcpy(r, ta, n * sizeof *r); break; }
+            default: {     /* compares */
+                uint32_t x = 0, y = 0;
+                for (uint32_t i = 0; i < n; i++) { x |= (vgetq_lane_u32(vb_cmp(a[i], c[i], v->cond >> 3), 0) & 1) << i; y |= (vgetq_lane_u32(vb_cmp(a[i], c[i], v->cond & 7), 1) & 1) << i; }
+                b->cx = x; b->cy = y; pc++; continue; }
+            }
+            float32x4_t *d = v->dst < 0x10 ? b->out[v->dst] : b->reg[v->dst];
+            if (v->mask == 0xf) memcpy(d, r, n * sizeof *r);
+            else { const uint32x4_t m = vs_dmask[v->mask]; for (uint32_t i = 0; i < n; i++) d[i] = vbslq_f32(m, r[i], d[i]); }
+            pc++; continue;
+        }
+        const uint32_t dst = (ins >> 10) & 0xfff, num = ins & 0xff;
+        int same = 1;
+        switch (op) {   /* as vs_run */
+        case 0x21: pc++; break;
+        case 0x22: return 1;
+        case 0x20: return 2;
+        case 0x23: { const int c = vb_cond(b, ins, &same); if (!same) return VB_DIFFERS; if (c) return 2; pc++; break; }
+        case 0x24: case 0x25: case 0x26: {
+            const int take = op == 0x24 ? 1 : op == 0x25 ? vb_cond(b, ins, &same) : (int)((R(0x2B0) >> ((ins >> 22) & 15)) & 1);
+            if (!same) return VB_DIFFERS;
+            if (take) { const int r = vb_run(b, dst, dst + num, depth + 1); if (r == 1 || r == VB_DIFFERS) return r; }
+            pc++; break;
+        }
+        case 0x27: case 0x28: {
+            const int c = op == 0x27 ? (int)((R(0x2B0) >> ((ins >> 22) & 15)) & 1) : vb_cond(b, ins, &same);
+            if (!same) return VB_DIFFERS;
+            const int r = c ? vb_run(b, pc + 1, dst, depth + 1) : vb_run(b, dst, dst + num, depth + 1);
+            if (r) return r;
+            pc = dst + num; break;
+        }
+        case 0x29: {
+            const uint32_t iu = R(0x2B1 + ((ins >> 22) & 3));
+            const int count = (int)(iu & 0xff), step = (int8_t)(iu >> 16);
+            b->aL = (int)((iu >> 8) & 0xff);
+            for (int i = 0; i <= count; i++) {
+                const int r = vb_run(b, pc + 1, dst + 1, depth + 1);
+                if (r == 1 || r == VB_DIFFERS) return r;
+                if (r == 2) break;
+                b->aL += step;
+            }
+            pc = dst + 1; break;
+        }
+        case 0x2c: { const int c = vb_cond(b, ins, &same); if (!same) return VB_DIFFERS; if (c) pc = dst; else pc++; break; }
+        case 0x2d: if ((int)((R(0x2B0) >> ((ins >> 22) & 15)) & 1) != (int)(num & 1)) pc = dst; else pc++; break;
+        default: pc++; break;
+        }
+    }
+    return 0;
+}
+
+/* a draw's set-up for the batches: the attributes' fetches and the output map, once */
+#ifdef __SWITCH__
+#include "pica_vsjit.h"
+#else
+typedef void (*VjFn)(void *, const void *, const uint32_t *, const void *, const void *, const void *);
+#endif
+static struct { int on, nop, nattr; FetchOp op[48]; V4 def[16]; uint8_t in[16]; int16_t sem[24]; VjFn jit; } vbd;   /* sem: output register * 4 + component; -1: 0, -2: 1 */
+static int vb_enabled(void) {
+    static int on = -1;
+    if (on < 0) {
+#ifdef __SWITCH__
+        on = getenv("PWR_VS_NO_BATCH") == NULL;
+#else
+        on = getenv("PWR_VS_BATCH") != NULL;
+#endif
+    }
+    return on;
+}
+static void vb_draw(void) {   /* (before the draw's vertices are shaded: the GX thread) */
+    vbd.on = 0;
+    if (!vb_enabled() || getenv_sample()) return;
+    if (!__atomic_load_n(&vs_tables, __ATOMIC_ACQUIRE)) vs_make_tables();
+    if (vop_version != pica_vs_version) { memset(vop_have, 0, sizeof vop_have); vop_version = pica_vs_version; }
+    vbd.nattr = imm_active ? (int)(R(0x242) & 0xf) + 1 : pica_num_attrs();
+    if (vbd.nattr > 16) return;
+    if (imm_active && vbd.nattr > 12) vbd.nattr = 12;
+    vbd.nop = imm_active ? -1 : pica_fetch_ops(vbd.op, vbd.def);
+    const uint64_t perm = (uint64_t)R(0x2BB) | (uint64_t)R(0x2BC) << 32;
+    for (int a = 0; a < vbd.nattr; a++) vbd.in[a] = (perm >> (4 * a)) & 15;
+    for (int i = 0; i < 24; i++) vbd.sem[i] = -1;
+    vbd.sem[3] = vbd.sem[11] = -2;
+    const int nout = (int)(R(0x04F) & 7);
+    for (int i = 0, o = 0; i < 16 && o < nout; i++) {
+        if (!((R(0x2BD) >> i) & 1)) continue;
+        const uint32_t m = R(0x050 + o);
+        for (int c = 0; c < 4; c++) { const uint32_t se = (m >> (8 * c)) & 0x1f; if (se < 24) vbd.sem[se] = (int16_t)(4 * i + c); }
+        o++;
+    }
+    /* (the programs' instructions are taken apart by whichever worker meets them first: each writes the same) */
+    vbd.jit = NULL;
+#ifdef __SWITCH__
+    {   /* the program as code (pica_vsjit.h), looked up again when the game has uploaded words or moved the entry */
+        static int jit_on = -1; if (jit_on < 0) jit_on = getenv("PWR_VS_NO_JIT") == NULL;
+        static uint32_t ver = UINT32_MAX, entry = UINT32_MAX; static VjFn fn;
+        if (jit_on && (ver != pica_vs_version || entry != (R(0x2BA) & 0xffff))) { ver = pica_vs_version; entry = R(0x2BA) & 0xffff; fn = vj_get(pica_vs_prog, entry); }
+        if (jit_on) vbd.jit = fn;
+    }
+#endif
+    vbd.on = 1;
+}
+/* the draw's vertices with the program's code: one at a time, its registers in st (inputs, temporaries, outputs) */
+static void shade_jit(const uint32_t *index, const uint32_t *slot, uint32_t n, Vtx *to) {
+    static __thread struct { V4 in[16], r[16], out[16], ta, tb, tr; int cx, cy, pad[2]; } st __attribute__((aligned(16)));   /* (ta-cy: pica_vsjit.h's calls) */
+    static const V4 ones = { 1, 1, 1, 1 };
+    const VjFn fn = vbd.jit;
+    for (uint32_t i = 0; i < n; i++) {
+        memset(&st, 0, sizeof st);
+        if (vbd.nop < 0) for (int a = 0; a < vbd.nattr; a++) st.in[vbd.in[a]] = imm_v[index[i]][a];
+        else {
+            V4 at[16];
+            memcpy(at, vbd.def, (size_t)vbd.nattr * sizeof(V4));
+            for (int o = 0; o < vbd.nop; o++) {
+                const FetchOp *f = &vbd.op[o];
+                const uint8_t *p = g_mem + f->addr + index[i] * f->stride;
+                float v[4] = { 0, 0, 0, 1 };
+                switch (f->type) {
+                case 0: for (int k = 0; k < f->n; k++) v[k] = (float)(int8_t)p[k]; break;
+                case 1: for (int k = 0; k < f->n; k++) v[k] = (float)p[k]; break;
+                case 2: for (int k = 0; k < f->n; k++) { int16_t s; memcpy(&s, p + 2 * k, 2); v[k] = (float)s; } break;
+                default: memcpy(v, p, (size_t)f->n * 4); break;
+                }
+                memcpy(&at[f->dst], v, sizeof v);
+            }
+            for (int a = 0; a < vbd.nattr; a++) st.in[vbd.in[a]] = at[a];
+        }
+        fn(&st, cf, pica_regs, vs_swz, vs_dmask, &ones);
+        float sem[24];
+        for (int k = 0; k < 24; k++) { const int s = vbd.sem[k]; if (s >= 0) memcpy(&sem[k], (const uint8_t *)&st.out[s >> 2] + 4 * (s & 3), 4); else sem[k] = s == -1 ? 0.f : 1.f; }
+        Vtx v;
+        v.pos = (V4){ sem[0], sem[1], sem[2], sem[3] };
+        v.col = (V4){ fminf(fabsf(sem[8]), 1), fminf(fabsf(sem[9]), 1), fminf(fabsf(sem[10]), 1), fminf(fabsf(sem[11]), 1) };
+        v.uv[0][0] = sem[12]; v.uv[0][1] = sem[13]; v.uv[1][0] = sem[14]; v.uv[1][1] = sem[15];
+        v.uv[2][0] = sem[22]; v.uv[2][1] = sem[23]; v.tw = sem[16];
+        v.quat = (V4){ sem[4], sem[5], sem[6], sem[7] };
+        v.view[0] = sem[18]; v.view[1] = sem[19]; v.view[2] = sem[20];
+        to[slot[i]] = v;
+    }
+}
+static Vtx shade_vertex(uint32_t index);
+static void shade_batch(const uint32_t *index, const uint32_t *slot, uint32_t n, Vtx *to) {
+    static __thread VBatch b;
+    b.n = n; b.n4 = (n + 3) & ~3u; b.all = (1u << n) - 1;
+    memset(b.reg, 0, sizeof b.reg); memset(b.out, 0, sizeof b.out);
+    memset(b.a0x, 0, sizeof b.a0x); memset(b.a0y, 0, sizeof b.a0y); b.aL = 0; b.cx = b.cy = 0;
+    if (vbd.nop < 0) {   /* immediate mode */
+        for (uint32_t i = 0; i < n; i++) for (int a = 0; a < vbd.nattr; a++) b.reg[vbd.in[a]][i] = vld1q_f32(&imm_v[index[i]][a].x);
+    } else {
+        V4 at[16][VB];
+        for (int a = 0; a < vbd.nattr; a++) for (uint32_t i = 0; i < n; i++) at[a][i] = vbd.def[a];
+        for (int o = 0; o < vbd.nop; o++) {
+            const FetchOp *f = &vbd.op[o]; V4 *d = at[f->dst];
+            for (uint32_t i = 0; i < n; i++) {
+                const uint8_t *p = g_mem + f->addr + index[i] * f->stride;
+                float v[4] = { 0, 0, 0, 1 };
+                switch (f->type) {
+                case 0: for (int k = 0; k < f->n; k++) v[k] = (float)(int8_t)p[k]; break;
+                case 1: for (int k = 0; k < f->n; k++) v[k] = (float)p[k]; break;
+                case 2: for (int k = 0; k < f->n; k++) { int16_t s; memcpy(&s, p + 2 * k, 2); v[k] = (float)s; } break;
+                default: memcpy(v, p, (size_t)f->n * 4); break;
+                }
+                memcpy(&d[i], v, sizeof v);
+            }
+        }
+        for (int a = 0; a < vbd.nattr; a++) for (uint32_t i = 0; i < n; i++) b.reg[vbd.in[a]][i] = vld1q_f32(&at[a][i].x);
+    }
+    if (vb_run(&b, R(0x2BA) & 0xffff, 4096, 0) == VB_DIFFERS) {
+        for (uint32_t i = 0; i < n; i++) to[slot[i]] = shade_vertex(index[i]);
+        return;
+    }
+    for (uint32_t i = 0; i < n; i++) {
+        float sem[24];
+        for (int k = 0; k < 24; k++) { const int s = vbd.sem[k]; if (s >= 0) memcpy(&sem[k], (const uint8_t *)&b.out[s >> 2][i] + 4 * (s & 3), 4); else sem[k] = s == -1 ? 0.f : 1.f; }
+        Vtx v;
+        v.pos = (V4){ sem[0], sem[1], sem[2], sem[3] };
+        v.col = (V4){ fminf(fabsf(sem[8]), 1), fminf(fabsf(sem[9]), 1), fminf(fabsf(sem[10]), 1), fminf(fabsf(sem[11]), 1) };
+        v.uv[0][0] = sem[12]; v.uv[0][1] = sem[13]; v.uv[1][0] = sem[14]; v.uv[1][1] = sem[15];
+        v.uv[2][0] = sem[22]; v.uv[2][1] = sem[23]; v.tw = sem[16];
+        v.quat = (V4){ sem[4], sem[5], sem[6], sem[7] };
+        v.view[0] = sem[18]; v.view[1] = sem[19]; v.view[2] = sem[20];
+        to[slot[i]] = v;
+    }
+}
+/* PWR_VS_CHECK=1 (a test): the batch's vertices against vs_run's, to the bit */
+static void vb_check(const uint32_t *index, const uint32_t *slot, uint32_t n, const Vtx *got) {
+    static atomic_uint checked, wrong, told;
+    for (uint32_t i = 0; i < n; i++) {
+        const Vtx want = shade_vertex(index[i]);
+        const unsigned c = atomic_fetch_add(&checked, 1) + 1;
+        if (memcmp(&want, &got[slot[i]], sizeof want)) {
+            atomic_fetch_add(&wrong, 1);
+            if (atomic_fetch_add(&told, 1) < 8) {
+                const uint32_t *a = (const uint32_t *)&want, *b = (const uint32_t *)&got[slot[i]]; int k = 0; while (a[k] == b[k]) k++;
+                fprintf(stderr, "vscheck: program %03x vertex %u: word %d is %08x, not %08x\n", R(0x2BA) & 0xffff, index[i], k, b[k], a[k]);
+            }
+        }
+        if (c % 1000000 == 0) fprintf(stderr, "vscheck: %u vertices both ways, %u differ\n", c, atomic_load(&wrong));
+    }
+}
+#endif
+
 static Vtx shade_vertex(uint32_t index) {
     VS s; memset(&s, 0, sizeof s);
+#ifdef __aarch64__
+    if (!__atomic_load_n(&vs_tables, __ATOMIC_ACQUIRE)) vs_make_tables();
+#endif
     load_vertex(index, &s);
     vs_run(&s, R(0x2BA) & 0xffff, 4096, 0);
     /* output map: register 0x50+i holds the semantics of output register i's x,y,z,w */
@@ -593,7 +1025,7 @@ static float lut_lookup(int lut, int index, float delta) {
 }
 /* LUT samplers that each lighting configuration (config0 bits 4-7) provides; bit n = sampler n */
 static int sampler_ok(int cfg, int smp) {
-    static const uint8_t ok[16] = { 0x41, 0x49, 0x43, 0x4a, 0, 0x73, 0x79, 0x4b, 0x7b };
+    static const uint8_t ok[16] = { 0x41, 0x48, 0x43, 0x0b, 0x73, 0x79, 0x4b, 0x4b, 0x7b };
     return (ok[cfg & 15] >> smp) & 1;
 }
 static const float lut_scales[8] = { 1, 2, 4, 8, 0, 0, 0.25f, 0.5f };
@@ -973,8 +1405,9 @@ static void triangle(const Vtx *a, const Vtx *b, const Vtx *c) {
 /* ---------------- worker pool ----------------
  * pica_sw_draw splits a draw's vertex shading and rasterization over workers. Rasterization is split by 8-row
  * bands, so every pixel is written by one worker in triangle order (depth test and blending stay ordered).
- * PWR_GPU_THREADS sets the worker count (default 4, counting the GX thread). */
+ * PWR_GPU_THREADS sets the worker count (default 4, counting the GX thread; no more than the processor has). */
 typedef void (*JobFn)(int id, int n);
+int k_cpu_threads(void);
 static int pool_n;
 static JobFn pool_job;
 static unsigned pool_gen, pool_left;
@@ -998,7 +1431,7 @@ static void *pool_worker(void *arg) {
 }
 static void pool_run(JobFn job) {
     if (!pool_n) {
-        const char *e = getenv("PWR_GPU_THREADS"); pool_n = e ? atoi(e) : 4;
+        const char *e = getenv("PWR_GPU_THREADS"); pool_n = e ? atoi(e) : k_cpu_threads() < 4 ? k_cpu_threads() : 4;
         if (pool_n < 1) pool_n = 1; if (pool_n > 32) pool_n = 32;
         for (int i = 1; i < pool_n; i++) { pthread_t t; pthread_create(&t, NULL, pool_worker, (void *)(intptr_t)i); pthread_detach(t); }
     }
@@ -1020,6 +1453,18 @@ static uint32_t vlist_index[65536], vlist_slot[65536], nvlist;   /* what to shad
 static uint32_t vstamp[65536], draw_stamp;
 
 static void job_shade(int id, int n) {
+#ifdef __aarch64__
+    if (vbd.on) {   /* a run of the vertices each, in batches */
+        static int check = -1; if (check < 0) check = getenv("PWR_VS_CHECK") != NULL;
+        const uint32_t per = (nvlist / (uint32_t)n + VB - 1) / VB * VB, lo = (uint32_t)id * per, hi = id == n - 1 || lo + per > nvlist ? nvlist : lo + per;
+        for (uint32_t i = lo; i < hi; i += VB) {
+            const uint32_t k = hi - i < VB ? hi - i : VB;
+            if (vbd.jit) shade_jit(vlist_index + i, vlist_slot + i, k, vcache); else shade_batch(vlist_index + i, vlist_slot + i, k, vcache);
+            if (check) vb_check(vlist_index + i, vlist_slot + i, k, vcache);
+        }
+        return;
+    }
+#endif
     for (uint32_t i = (uint32_t)id; i < nvlist; i += (uint32_t)n) vcache[vlist_slot[i]] = shade_vertex(vlist_index[i]);
 }
 
@@ -1039,13 +1484,15 @@ static void job_shade(int id, int n) {
    landing, 12 frames): such a projection was not found, so the world went unscaled for its shake, as wide as the widened
    camera (the camera seemed to jump far back: 2026-12-06, the user's clip). */
 static float world_lens_x, world_lens_y;   /* the projection last found: its shift (down the screen, across) */
+static float world_p11;   /* the projection pica_world_aspect last found: its scale up the screen (P11) */
+float pica_world_p11(void) { return world_p11; }
 float pica_world_aspect(void) {
     static int last = 86;
     for (int pass = 0; pass < 2; pass++)
         for (int k = pass ? 0 : last; k + 3 < 96; k++) {
             const V4 *a = &pica_vs_cf[k], *b = &pica_vs_cf[k + 1], *d = &pica_vs_cf[k + 3];
             if (a->x == 0.f && a->y > 0.f && fabsf(a->z) < .25f && a->w == 0.f && b->x < 0.f && b->y == 0.f && fabsf(b->z) < .25f && b->w == 0.f &&
-                d->x == 0.f && d->y == 0.f && d->z == -1.f && d->w == 0.f) { last = k; world_lens_x = a->z; world_lens_y = b->z; return a->y / -b->x; }
+                d->x == 0.f && d->y == 0.f && d->z == -1.f && d->w == 0.f) { last = k; world_lens_x = a->z; world_lens_y = b->z; world_p11 = a->y; return a->y / -b->x; }
             if (!pass) break;
         }
     return 0.f;
@@ -1098,8 +1545,88 @@ unsigned g_pica_ui_frame;
    its side and smaller (2026-12-10, the user's zelda8.png; in play, zelda9.png, it is large in the middle): after the
    dim, the middle is play's. */
 static int top_dim_seen[2];
-void pica_top_dim_reset(int picture) { top_dim_seen[picture ? 1 : 0] = 0; }
+/* The HUD's pieces at the left (the hearts, the energy gauge), remembered by their texture, their height across the screen
+   and which of those they are in their picture: where each stands at rest (its middle, clip x). Two things happen to them
+   as a dialog opens: the game slides its HUD down off the screen (10 frames), and the dialog's window comes up where the
+   3DS has them, the lower left. Told by their group alone (below) they became the window's while they touched it, and
+   jumped from their place at the view's top to the 3DS's and back for those frames (2026-12-12, the user's state at the
+   cucco girl's). Remembered, they stay the HUD's, and their slide goes up past the view's top where they are placed there. */
+#define HUD_KEPT 48
+static struct { uint32_t key; int nth, still, known; unsigned seen; float y, x, rest, hx, hy; } hud_kept[HUD_KEPT];   /* (hx, hy: half its box) */
+static int hud_nth_n[2]; static struct { uint32_t key; float y; int n; } hud_nth[2][HUD_KEPT];
+/* ...the energy gauge's slide is its frame's, the first of its pieces drawn and never the bar's height (0.72 to 0.80 of the
+   screen, its inside 0.63 to 0.70): the bar in it, and the green that shows what an item took, change their height with the
+   energy, and so their middles. Taken for a slide, that drew them off their place, the green below the frame, until the
+   energy had stood still for 20 frames (2026-12-23, #47). Each picture's: whether its frame was drawn, and its slide. */
+#define HUD_GAUGE_FRAME .6f
+/* ...and the red glow that blinks round the gauge once it is empty (16 x 64 A4, 1.01 to 1.06 of the screen tall; the longer
+   gauge has one of its own): it goes with the gauge and places nothing. Too tall for the HUD's (not_hud), it was drawn alone
+   at the 3DS's place, the lower left. */
+#define HUD_GAUGE_GLOW 0x278ef957u
+#define HUD_GAUGE_GLOW_LONG 0x7147ee95u
+static struct { int drawn; float slide; } hud_gauge[2];
+/* The sign with the floor's name as Link comes to another floor of a dungeon ("5F", 2.5 seconds, growing and shrinking about
+   its middle): its rim (64 x 32 A4), drawn first, in each picture; the rest of it is within the rim's box. Its plate's top
+   and left edge at its full size, the game's clip units. It is at the 3DS's upper left, where the game has nothing of its HUD:
+   still for 3 frames it was taken for the hearts, and they went down to the middle of the view, under it, until it was gone
+   (2026-12-23). */
+#define HUD_SIGN 0xb1eff8e6u
+#define HUD_SIGN_TOP .883f
+#define HUD_SIGN_LEFT .965f
+static struct { int drawn; float x0, x1, y0, y1; } hud_sign[2];
+/* How far the game has slid the hearts this picture, by the first of their pieces that is remembered: behind the Items and
+   Gear screens a piece not remembered yet (a heart lost just before) goes with them. */
+static struct { int drawn; float slide; } hud_row[2];
+/* The Items and Gear screens' description: its box so far in each picture, its frame drawn first */
+static struct { int drawn; float x0, x1, y0, y1; } equip_box[2];
+void pica_top_dim_reset(int picture) {
+    const int p = picture ? 1 : 0;
+    top_dim_seen[p] = 0; hud_nth_n[p] = 0;
+    hud_gauge[p].drawn = hud_sign[p].drawn = hud_row[p].drawn = equip_box[p].drawn = 0;
+}
+/* the entry of the piece drawn now (its texture's key, its middle), -1 none; counts it in its picture: once a draw */
+static int hud_kept_nth;
+static int hud_kept_find(uint32_t key, float y, int picture) {
+    int n = 0, i;
+    for (i = 0; i < hud_nth_n[picture]; i++) if (hud_nth[picture][i].key == key && fabsf(hud_nth[picture][i].y - y) < .012f) break;
+    if (i < hud_nth_n[picture]) n = ++hud_nth[picture][i].n;
+    else if (i < HUD_KEPT) { hud_nth[picture][i].key = key; hud_nth[picture][i].y = y; hud_nth[picture][i].n = 0; hud_nth_n[picture]++; }
+    hud_kept_nth = n;
+    for (i = 0; i < HUD_KEPT; i++) if (hud_kept[i].key == key && hud_kept[i].nth == n && fabsf(hud_kept[i].y - y) < .012f) return i;
+    return -1;
+}
+/* whether a piece new at the left may be the HUD's while the HUD is there: one of its textures, or within what the hearts or
+   the gauge (the column at the left edge) cover at rest (a heart lost, a quarter's). Else it is something else's: a dialog's
+   window comes up there, its pieces told from the HUD's by their group from their second frame on only. */
+static int hud_kept_like(uint32_t key, float x0, float x1, float y0, float y1) {
+    const int column = (y0 + y1) * .5f >= .8f;
+    float b[4] = { 1e9f, -1e9f, 1e9f, -1e9f };
+    for (int i = 0; i < HUD_KEPT; i++) {
+        if (!hud_kept[i].known || g_pica_ui_frame - hud_kept[i].seen > 30) continue;
+        if (hud_kept[i].key == key) return 1;
+        if ((hud_kept[i].y >= .8f) != column) continue;
+        b[0] = fminf(b[0], hud_kept[i].rest - hud_kept[i].hx); b[1] = fmaxf(b[1], hud_kept[i].rest + hud_kept[i].hx);
+        b[2] = fminf(b[2], hud_kept[i].y - hud_kept[i].hy); b[3] = fmaxf(b[3], hud_kept[i].y + hud_kept[i].hy);
+    }
+    return b[0] > b[1] || (x0 >= b[0] - .03f && x1 <= b[1] + .03f && y0 >= b[2] - .03f && y1 <= b[3] + .03f);
+}
+/* ...a piece the layout placed at the left, in the game's own frames: at rest once it has stood still on the screen for 20
+   (but for the beating heart's few thousandths) */
+static void hud_kept_note(int at, uint32_t key, float y, float x, float hx, float hy) {
+    if (at < 0) {
+        at = 0;
+        for (int i = 0; i < HUD_KEPT; i++) { if (!hud_kept[i].key) { at = i; break; } if (hud_kept[i].seen < hud_kept[at].seen) at = i; }
+        memset(&hud_kept[at], 0, sizeof hud_kept[at]);
+        hud_kept[at].key = key; hud_kept[at].nth = hud_kept_nth; hud_kept[at].y = y; hud_kept[at].x = x;
+    }
+    hud_kept[at].still = x > -1.f && fabsf(hud_kept[at].x - x) < .008f && g_pica_ui_frame - hud_kept[at].seen <= 2 ? hud_kept[at].still + 1 : 0;
+    if (hud_kept[at].still >= 20) { hud_kept[at].rest = x; hud_kept[at].hx = hx; hud_kept[at].hy = hy; hud_kept[at].known = 1; }
+    hud_kept[at].x = x; hud_kept[at].seen = g_pica_ui_frame;
+}
 static float hud_tr[4]; static unsigned hud_tr_frame = ~0u;   /* the HUD's upper-right group this frame (x0, x1, y0, y1 placed) */
+/* (The left side's measures here are in the game's own clip units, its size and place of the player's put on them where they
+   are used: kept as placed, a beat's reach over the last seconds (hud_envelope) was still the old size's after "Hearts and
+   energy size" changed, and they came back to the view's top seconds later: 2026-12-12, the user.) */
 /* The port's HUD layout (albw/screen.cpp albw_hud_layout), from the frame before: the top of the lower left's pieces as
    the game places them (the energy gauge's, or the hearts' without it), their bottom, and their left and right edges
    (clip y: hb_l the larger); the game's counters' box the same way */
@@ -1111,6 +1638,9 @@ static float cn_t = -1e9f, cn_t_now = -1e9f, cn_b = 1e9f, cn_b_now = 1e9f, cn_l 
    hearts' place after a file was loaded, and the hearts sat in the middle of the view for seconds: 2026-12-10, the user's
    clip at 13 s.) */
 static float hh_top = -1e9f, hh_top_now = -1e9f;
+/* ...the hearts' height, and how far in from the edge the gauge reaches (0: no gauge), as last drawn: the floor's sign goes
+   below the hearts, beside the gauge */
+static float hh_bot_now = 1e9f, hh_high, ga_r_now = 1e9f, ga_in;
 static unsigned ll_frame = ~0u;
 /* ...the energy gauge drawn: a column at the left edge with a piece 0.45 of the screen tall or more (its frame), seen in
    the HUD's frames until 30 of them came without it. Before the player has the gauge the game puts the first hearts and
@@ -1118,10 +1648,25 @@ static unsigned ll_frame = ~0u;
    key's top, the two hearts a row below the beating one (2026-12-11, the user's state in the cave under the Sanctuary:
    "the key is sitting over the hearts"). */
 static int gauge_shown, gauge_seen_now, left_drawn_now, gauge_miss;
-/* ...and the small keys (their icon, 32 x 32 ETC1A4, one a key): at the top they go below the hearts (the game has them
-   above, the hearts at the screen's bottom), their top and bottom as the game places them */
+/* ...and the keys (their icons, 32 x 32 ETC1A4: a small key each, and the big key beside them): at the top they go below
+   the hearts (the game has them above, the hearts at the screen's bottom), their top and bottom as the game places them.
+   (The big key was not known until 2026-12-19: it stood over the hearts, and they went a row down for it) */
 #define HUD_SMALL_KEY 0x76a51947u
+#define HUD_BIG_KEY 0x98cc5be1u
+/* ...and the action prompt (the A button's disc and what it does), always in this box of the game's clip units (up the
+   screen, then from its right edge): placed as a whole by it, whatever of it is drawn (it pops up about its middle) */
+#define HUD_PROMPT_LOW (-.955f)
+#define HUD_PROMPT_HIGH (-.523f)
+#define HUD_PROMPT_RIGHT (-.946f)
+#define HUD_PROMPT_LEFT (-.687f)
+/* ...and the star that flashes over a key's icon as it appears (64 x 64, half a second, 0.54 to 0.66 of the screen tall): it
+   goes with the key and places nothing. As tall as a gauge at the left edge, it was taken for one: the two first hearts went
+   down below it, the beating one stayed (2026-12-19, the user's state at the chest under the Sanctuary) */
+#define HUD_SPARKLE 0x84395ea0u
+static int hud_key(uint32_t k) { return k == HUD_SMALL_KEY || k == HUD_BIG_KEY || k == HUD_SPARKLE; }
 static float kk_top = -1e9f, kk_top_now = -1e9f, kk_bot = 1e9f, kk_bot_now = 1e9f;
+/* ...and the tops and the bottom as the remembered pieces (hud_kept) last had them, for the first frame they come back in */
+static float ll_top_held = -1e9f, hh_top_held = -1e9f, ll_bot_held = 1e9f; static int held_now, held_prev;
 /* ...each piece's box as the most it covered while it stayed in its place (its texture, its middle within 0.01; the last
    two windows of 2 s): the beating heart (the last full one) grows and shrinks about its middle in three layers, and the
    one of them left out by its texture (32 x 16, LA4) let the other two move the hearts' top and bottom with each beat:
@@ -1159,12 +1704,16 @@ static void hud_envelope(uint32_t key, float *top, float *bot, float *left, floa
     *left = p[2] > c[2] ? p[2] : c[2]; *right = p[3] < c[3] ? p[3] : c[3];
 }
 
-static void hud_layout_frame(void) {
+static void hud_layout_frame(float k) {   /* (k: the left side's size now, for its height) */
     if (ll_frame == g_pica_ui_frame) return;
     ll_frame = g_pica_ui_frame;
     ll_top = ll_top_now; ll_top_now = -1e9f;
     ll_bot = ll_bot_now; ll_bot_now = 1e9f;
     hh_top = hh_top_now; hh_top_now = -1e9f;
+    if (hh_top > -1e8f && hh_bot_now < 1e8f) { hh_high = hh_top - hh_bot_now; ga_in = ga_r_now < 1e8f ? 1.f - ga_r_now : 0.f; }
+    hh_bot_now = ga_r_now = 1e9f;
+    held_prev = held_now; held_now = 0;
+    if (held_prev) { ll_top_held = ll_top; hh_top_held = hh_top; ll_bot_held = ll_bot; }
     hb_l = hb_l_now; hb_l_now = -1e9f; hb_r = hb_r_now; hb_r_now = 1e9f; hb_vb = hb_vb_now; hb_vb_now = 1e9f;
     cn_t = cn_t_now; cn_t_now = -1e9f; cn_b = cn_b_now; cn_b_now = 1e9f;
     cn_l = cn_l_now; cn_l_now = -1e9f; cn_r = cn_r_now; cn_r_now = 1e9f;
@@ -1184,7 +1733,7 @@ static void hud_layout_frame(void) {
             if (albw_hud_place(0) < 3) h += kk_top - kk_bot;
             else if (kk_top > top) h = kk_top - hb_vb;
         }
-        albw_hud_note(0, h);
+        albw_hud_note(0, h * k);
     }
     {   /* PWR_ALBW_HUDSTACK=1 (a test): the pieces' boxes as the game places them, once a second */
         static int on = -1; if (on < 0) on = getenv("PWR_ALBW_HUDSTACK") != NULL;
@@ -1596,13 +2145,85 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
     extern int albw_hud_layout(void);
     extern int albw_hud_place(int piece);   /* (albw/screen.cpp: P::HudPlace, -1 left out; pieces 0 the hearts, 3 the counters) */
     extern float albw_hud_stack(int piece);
-    const int layout = albw_hud_layout();
+    int layout = albw_hud_layout();
     /* (not the HUD: what is taller than its tallest piece, the energy gauge's frame at 0.83 of the screen; a dialog's
        shimmer, sweeping over its window's curled ends in a quad 1.07 tall (e2c3977d, 128 x 64 A4), went to the hearts'
        place at the view's top, the left one, as the gauge: 2026-12-11, the user's state at the lamp's chest) */
     extern uint32_t pica_tex_key(void);
-    const int not_hud = x1 - x0 > .95f || pica_tex_key() == 0xe2c3977du;
-    const int left_block = not_hud ? 0 : layout == 2 ? (y0 + y1) * .5f > 1.f / 3 && !ui_in_wide_stack(x0, x1, y0, y1) : layout && cy > 1.f / 3;
+    const int glow = (pica_tex_key() == HUD_GAUGE_GLOW || pica_tex_key() == HUD_GAUGE_GLOW_LONG) && (y0 + y1) * .5f >= .8f;
+    const int not_hud = (x1 - x0 > .95f && !glow) || pica_tex_key() == 0xe2c3977du;
+    /* a piece of the HUD remembered (above), whatever it touches now; also with nothing on the touch screen yet, as the game
+       fades in (its first frames back from a minigame: the HUD at the 3DS's places for two) */
+    int kept = -1, kept_known = 0, dialogs = 0, sign = 0; float slide = 0.f;   /* (slide: how far the game has slid it down from its rest; up, less than 0) */
+    extern int g_fi_replaying; extern int albw_hud_fading_in(void);
+    /* The hearts' last ones, drawn on their own (the beating heart, empty ones, a second row's end), reach into the middle
+       third of the screen: the eighth to the tenth of a row. Remembered as the others are: in play their row's group has
+       them at the left; as the Items and Gear screens came up the rows slid without them, a little down the view, and
+       behind those screens they stood in its middle (2026-12-29, the user's clip: two hearts by the Close bar). */
+    const int font = pica_tex_key() == 0x7a9729ccu || pica_tex_key() == 0xda019ec5u || pica_tex_key() == 0x95a18b9au;
+    const int row_end = (y0 + y1) * .5f <= 1.f / 3 && y0 > .02f && y1 - y0 < .6f && x1 - x0 < .3f && (x0 + x1) * .5f <= .25f && !font;
+    /* (behind the Items and Gear screens too, where the game has its HUD a quarter of the screen up: placed by where they
+       are there, the hearts and the gauge jumped past the view's top for the frame those screens came up) */
+    if (!not_hud && ((y0 + y1) * .5f > 1.f / 3 || row_end) && (layout || albw_hud_fading_in())) {
+        static int off = -1; if (off < 0) off = getenv("PWR_ALBW_HUD_BY_GROUP") != NULL;   /* (=1: by its group alone, as before; a test) */
+        const uint32_t k = pica_tex_key();
+        if ((x0 + x1) * .5f > .25f && !off) {   /* (the upper left: none of the game's HUD) */
+            const int p = g_fi_replaying ? 1 : 0;
+            dialogs = 1;
+            if (layout == 2) ;   /* (the description's) */
+            else if (k == HUD_SIGN) { hud_sign[p].drawn = 1; hud_sign[p].x0 = x0; hud_sign[p].x1 = x1; hud_sign[p].y0 = y0; hud_sign[p].y1 = y1; }
+            const float m = .01f;
+            sign = layout != 2 && hud_sign[p].drawn && x0 >= hud_sign[p].x0 - m && x1 <= hud_sign[p].x1 + m && y0 >= hud_sign[p].y0 - m && y1 <= hud_sign[p].y1 + m;
+            if (sign && !layout) layout = 1;
+        } else if (font && !off) dialogs = !hud_kept_like(k, x0, x1, y0, y1);   /* (the game's font, the Japanese game's and its furigana: a dialog's speaker) */
+        else if (glow && !off) {   /* (drawn after the gauge's frame) */
+            const int p = g_fi_replaying ? 1 : 0;
+            if (hud_gauge[p].drawn) { kept_known = 1; slide = hud_gauge[p].slide; if (!layout) layout = 1; }
+        } else if (k && !off) {
+            kept = hud_kept_find(k, (y0 + y1) * .5f, g_fi_replaying ? 1 : 0);
+            kept_known = kept >= 0 && hud_kept[kept].known;
+            if (kept_known) { slide = hud_kept[kept].rest - (x0 + x1) * .5f; if (fabsf(slide) < .012f) slide = 0.f; if (!layout) layout = 1; }
+            if (!hud_key(k) && (y0 + y1) * .5f >= .8f) {   /* (the column at the left edge) */
+                const int p = g_fi_replaying ? 1 : 0;
+                if (!hud_gauge[p].drawn && x1 - x0 >= HUD_GAUGE_FRAME) { hud_gauge[p].drawn = 1; hud_gauge[p].slide = slide; }
+                else if (hud_gauge[p].drawn && kept_known) slide = hud_gauge[p].slide;
+            }
+            else if (!hud_key(k) && !row_end && (kept < 0 || hud_kept[kept].still < 3)) dialogs = !hud_kept_like(k, x0, x1, y0, y1);
+            if (!hud_key(k) && (y0 + y1) * .5f < .8f) {   /* (the hearts) */
+                const int p = g_fi_replaying ? 1 : 0;
+                if (kept_known && !hud_row[p].drawn) { hud_row[p].drawn = 1; hud_row[p].slide = slide; }
+                else if (!kept_known && layout == 2 && hud_row[p].drawn && hud_kept_like(k, x0 + hud_row[p].slide, x1 + hud_row[p].slide, y0, y1)) { kept_known = 1; slide = hud_row[p].slide; }
+            }
+            if (!g_fi_replaying && layout == 1 && k != HUD_SPARKLE && (kept_known || cy > 1.f / 3))
+                hud_kept_note(kept, k, (y0 + y1) * .5f, (x0 + x1) * .5f, (x1 - x0) * .5f, (y1 - y0) * .5f);
+        }
+    }
+    /* The Items and Gear screens' description, from its first frame: what lies within its frame, which is drawn first. (By
+       its groups, known from the second frame on, its icon was taken for one of the hearts for a frame, and they were
+       placed below its top in the next.) Left out while the screen comes or goes (albw/screen.cpp
+       albw_equip_moving): shown with the board only. */
+    int described = 0;
+    {
+        extern int albw_equip_moving(void); extern int pica_overlay_between(void);   /* (a picture between: whether it has the board) */
+        const int p = g_fi_replaying ? 1 : 0, moving = layout == 1 ? albw_equip_moving() : layout == 2 && g_fi_replaying && !pica_overlay_between();
+        if ((layout == 2 || moving) && !kept_known && !top_dim_seen[p]) {
+            const float m = .05f;
+            const int wide = y1 - y0 >= 1.5f && x0 > -.6f;
+            described = wide || (equip_box[p].drawn && x0 >= equip_box[p].x0 - m && x1 <= equip_box[p].x1 + m && y0 >= equip_box[p].y0 - m && y1 <= equip_box[p].y1 + m);
+            if (wide && !equip_box[p].drawn) { equip_box[p].drawn = 1; equip_box[p].x0 = x0; equip_box[p].x1 = x1; equip_box[p].y0 = y0; equip_box[p].y1 = y1; }
+            else if (wide) {
+                equip_box[p].x0 = fminf(equip_box[p].x0, x0); equip_box[p].x1 = fmaxf(equip_box[p].x1, x1);
+                equip_box[p].y0 = fminf(equip_box[p].y0, y0); equip_box[p].y1 = fmaxf(equip_box[p].y1, y1);
+            }
+            if (described && moving) {
+                if (told) fprintf(stderr, "uidbg: the Items description, left out: x %.3f..%.3f y %.3f..%.3f key %08x frame %u\n", x0, x1, y0, y1, pica_tex_key(), g_pica_ui_frame);
+                return 3;
+            }
+            if (described) cy = 0.f;
+        }
+    }
+    const int left_block = not_hud || described ? 0 : layout == 2 ? kept_known || ((y0 + y1) * .5f > 1.f / 3 && !ui_in_wide_stack(x0, x1, y0, y1)) : layout && (kept_known || (cy > 1.f / 3 && !dialogs));
+    if (kept_known) { x0 += slide; x1 += slide; }   /* (placed as at rest; its slide after) */
     *msy = sy; *msx = sx;
     *moy = left_block || cy > 1.f / 3 ? ey - sy : cy < -1.f / 3 ? sy - ey : 0.f;
     *mox = left_block || ux < -1.f / 3 ? sx - ex : ux > 1.f / 3 ? ex - sx : 0.f;
@@ -1627,10 +2248,10 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
            gauge's, or the hearts' without the gauge) 4 pixels below the view's top; at the bottom its bottom where the
            game has it in play (also where the game has slid it up); at the right or in the middle, as far in from that
            edge as the game has it from the left, or about the middle. The game's counts at its upper right (the rupees
-           rolling, and the like) the same way, past what stacks before them in their place. The lower right (the action
-           prompt) keeps its place. */
+           rolling, and the like) the same way, past what stacks before them in their place, and the lower right (the
+           action prompt). */
         extern int g_fi_replaying;
-        hud_layout_frame();
+        { extern float albw_hud_size_now(void); hud_layout_frame(sx * albw_hud_size_now()); }
         if (layout) {
             const float margin = 4.f / 120.f;
             if (left_block) {
@@ -1639,15 +2260,15 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
                 /* at the top the gauge and the hearts each along the view's top (the hearts beside the gauge's top,
                    not its bottom, where the game has them: 2026-12-10, the user's clip at 22 s); the gauge is the column
                    at the left edge (its pieces' middles 0.8 or more across from the middle) once it is drawn (gauge_shown),
-                   the small keys below them, the rest the hearts */
+                   the keys below them, the rest the hearts */
                 extern uint32_t pica_tex_key(void);
                 const uint32_t tkey = pica_tex_key();
-                const int column = (y0 + y1) * .5f >= .8f, tall = x1 - x0 >= .45f, key = tkey == HUD_SMALL_KEY;
+                const int column = (y0 + y1) * .5f >= .8f, tall = x1 - x0 >= .45f, sparkle = tkey == HUD_SPARKLE, key = hud_key(tkey);
                 const int gauge = !key && column && (tall || gauge_shown);   /* (gauge_shown: its pieces short of 0.45 too) */
-                if (!g_fi_replaying) {
-                    float top = x1 * *msx + *mox, bot = x0 * *msx + *mox, left = y1 * *msy + *moy, right = y0 * *msy + *moy;
+                if (!g_fi_replaying && !sparkle && !glow) {
+                    float top = x1, bot = x0, left = y1, right = y0;   /* (the game's units) */
                     hud_envelope(tkey, &top, &bot, &left, &right);   /* (a beat's reach: hud_envelope) */
-                    left_drawn_now = 1;
+                    left_drawn_now = 1; if (kept_known) held_now = 1;
                     if (!key && column && tall) gauge_seen_now = 1;
                     if (key) {
                         if (top > kk_top_now) kk_top_now = top;
@@ -1656,25 +2277,48 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
                         const int beating = (R(0x08E) & 15) == 9 && R(0x082) == 0x00200010u;   /* (the beating heart's glow: 32 x 16, LA4) */
                         if (gauge) { if (top > ll_top_now) ll_top_now = top; }
                         else if (!beating && top > hh_top_now) hh_top_now = top;
+                        if (gauge) { if (right < ga_r_now) ga_r_now = right; }
+                        else if (!beating && bot < hh_bot_now) hh_bot_now = bot;
                         if (bot < ll_bot_now) ll_bot_now = bot;
                         if (left > hb_l_now) hb_l_now = left;
                         if (!beating && bot < hb_vb_now) hb_vb_now = bot;
                         if (right < hb_r_now) hb_r_now = right;
                     }
                 }
-                /* (a small key at the top: its top at the hearts' (and the gauge's) bottom, as placed) */
+                /* (a key at the top: its top at the hearts' (and the gauge's) bottom, as placed) */
                 const float block = (ll_top > hh_top ? ll_top : hh_top) - hb_vb;
                 float at = key ? (kk_top > -1e8f && hb_vb < 1e8f ? kk_top + block : -1e9f) : gauge ? ll_top : hh_top;
+                const int back = kept_known && !key && !held_prev && hh_top_held > -1e8f;   /* (not there the frame before) */
+                if (back) at = gauge ? ll_top_held : hh_top_held;
                 /* the first hearts, at the left edge, taken for the gauge (a file without it loaded after one with it, for
                    gauge_shown's 30 frames): one row, they keep the game's line */
-                if (!key && ll_top > -1e8f && hh_top > -1e8f && fabsf(ll_top - hh_top) < .03f) at = ll_top > hh_top ? ll_top : hh_top;
-                if (place < 3) { if (at > -1e8f) *mox += ex - margin - at; }
-                else if (ll_bot < 1e8f) *mox += -ex + .044f * *msx - ll_bot;   /* (the hearts' bottom in play: 0.956 of the way down) */
-                if (place % 3 && hb_l > -1e8f && hb_r < 1e8f) *moy -= place % 3 == 2 ? hb_l + hb_r : (hb_l + hb_r) * .5f;
+                if (!key && ll_top > -1e8f && hh_top > -1e8f && fabsf(ll_top - hh_top) < .04f) at = ll_top > hh_top ? ll_top : hh_top;
+                /* (from here as placed, at the size they have now) */
+                const float bot = back ? ll_bot_held : ll_bot;
+                const float stack = albw_hud_stack(0);   /* (what the player put nearer the edge) */
+                if (place < 3) { if (at > -1e8f) *mox = ex - margin - at * *msx - stack; }
+                else if (bot < 1e8f) *mox = -ex + (.044f - bot) * *msx + stack;   /* (the hearts' bottom in play: 0.956 of the way down) */
+                /* its slide: down as the game has it, at the view's top up instead; none behind the Items and Gear screens (up there) */
+                if (kept_known) *mox += slide <= 0.f || place < 3 ? slide * *msx : 0.f;
+                if (kept_known && slide > 0.f && place < 3) *mox += slide * *msx;
+                if (place % 3 && hb_l > -1e8f && hb_r < 1e8f) {
+                    const float both = (hb_l + hb_r) * *msy + 2.f * *moy;   /* (its edges as placed, added up) */
+                    *moy -= place % 3 == 2 ? both : both * .5f;
+                }
             } else if (layout == 2 && cy >= -1.f / 3 && cy <= 1.f / 3 && !top_dim_seen[g_fi_replaying ? 1 : 0]) {   /* the Items and Gear screens' description */
                 extern int albw_equip_panel(float *k, float *oy, float *ox);
                 float k = 1.f, oy = 0.f, ox = 0.f;
                 if (albw_equip_panel(&k, &oy, &ox)) { *msy = sy * k; *msx = sx * k; *moy = oy; *mox = ox; }
+            } else if (sign) {   /* the floor's sign: clear of what the player has at the upper left */
+                extern float albw_hud_size_now(void); extern float albw_hud_height(int place);
+                const float k = albw_hud_size_now();
+                if (albw_hud_place(0) == 0 && ga_in > 0.f && albw_hud_stack(0) <= 0.f) {   /* the hearts and the gauge: below the hearts, beside the gauge */
+                    *mox = ex - margin - hh_high * sx * k - margin - HUD_SIGN_TOP * sx;
+                    *moy = ey - ga_in * sy * k - margin * .6f - HUD_SIGN_LEFT * sy;
+                } else {   /* below it all */
+                    const float h = albw_hud_height(0);
+                    if (h > 0.f) *mox = ex - margin - h - margin - HUD_SIGN_TOP * sx;
+                }
             } else if (ux > 1.f / 3 && cy < -1.f / 3) {   /* the upper right: the game's counts */
                 const int place = albw_hud_place(3);
                 if (place < 0) return 3;
@@ -1687,6 +2331,13 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
                 const float stack = albw_hud_stack(3);
                 *mox += place < 3 ? -stack : stack - (cn_t + cn_b);   /* (at the bottom as far up as the game has it down) */
                 if (place % 3 != 2) *moy -= place % 3 == 0 ? cn_l + cn_r : (cn_l + cn_r) * .5f;
+            } else if (ux < -1.f / 3 && cy < -1.f / 3) {   /* the lower right: the action prompt (#49) */
+                const int place = albw_hud_place(5);
+                if (place < 0) return 3;
+                const float stack = albw_hud_stack(5);
+                const float up = (HUD_PROMPT_LOW + HUD_PROMPT_HIGH) * *msx + 2.f * *mox, across = (HUD_PROMPT_LEFT + HUD_PROMPT_RIGHT) * *msy + 2.f * *moy;
+                *mox += place < 3 ? -up - stack : stack;   /* (at the top as far down as the game has it up) */
+                if (place % 3 != 2) *moy -= place % 3 == 0 ? across : across * .5f;
             }
         }
     }
@@ -1700,8 +2351,8 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
         }
     }
     if (told) { extern uint32_t g_pica_list_va; extern uint64_t pica_vsgen_key(void); extern uint32_t pica_tex_key(void); extern int g_fi_replaying;
-                fprintf(stderr, "uidbg: box x %.3f..%.3f y %.3f..%.3f w %.1f..%.1f scale %.3f %.3f edges %.3f %.3f -> off %.3f %.3f (%u vertices, tex %08x key %08x dim %08x fmt %u, frame %u, list %08x, shader %016llx, blend %08x, world aspect %.3f, color buffer %08x%s)\n",
-                        x0, x1, y0, y1, w0, w1, sx, sy, ex, ey, *mox, *moy, count, R(0x085) << 3, pica_tex_key(), R(0x082), R(0x08E) & 15, g_pica_ui_frame, g_pica_list_va, (unsigned long long)pica_vsgen_key(), R(0x101), pica_world_aspect(),
+                fprintf(stderr, "uidbg: box x %.3f..%.3f y %.3f..%.3f w %.1f..%.1f scale %.3f %.3f edges %.3f %.3f -> off %.3f %.3f (slid %.3f size %.3f) (%u vertices, tex %08x key %08x dim %08x fmt %u, frame %u, list %08x, shader %016llx, blend %08x, world aspect %.3f, color buffer %08x%s)\n",
+                        x0, x1, y0, y1, w0, w1, sx, sy, ex, ey, *mox, *moy, slide, *msx, count, R(0x085) << 3, pica_tex_key(), R(0x082), R(0x08E) & 15, g_pica_ui_frame, g_pica_list_va, (unsigned long long)pica_vsgen_key(), R(0x101), pica_world_aspect(),
                         (R(0x11D) & 0x0fffffffu) << 3, g_fi_replaying ? ", a picture between" : "");
                 static uint64_t uni_seen[16]; static int uni_n;   /* PWR_ALBW_UIDBG_UNI=1: each shader's float uniforms, once */
                 const uint64_t key = pica_vsgen_key(); int known = 0;
@@ -1712,6 +2363,10 @@ int pica_top_ui_scale(const Vtx *shaded, const uint32_t *slots, uint32_t count, 
                     for (int i = 0; i < 96; i++) fprintf(stderr, " c%d(%g %g %g %g)", i, pica_vs_cf[i].x, pica_vs_cf[i].y, pica_vs_cf[i].z, pica_vs_cf[i].w);
                     fprintf(stderr, " bool %04x int0 %08x\n", R(0x2B0) & 0xffff, R(0x2B1));
                 } }
+    if (frame_across) {   /* a talk window's frame: where it is in the view, for the HUD pieces the port places (#9) */
+        extern int g_fi_replaying; extern void albw_dialog_note(float lo, float hi);
+        if (!g_fi_replaying) albw_dialog_note(x0 * *msx + *mox, x1 * *msx + *mox);
+    }
     return 1;
 }
 /* pica_vk.c / pica_gl.c: a panel's vertices as they are sent, its pattern's texture coordinates extended (each moved as
@@ -1848,9 +2503,9 @@ static void draw_debug(uint32_t n, int topo, const uint32_t *idx, int shaded) {
         fprintf(stderr, "    tex1 dim=%x addr=%08x fmt=%x param=%x lod=%x  tex2 dim=%x addr=%08x fmt=%x param=%x lod=%x  t0 param=%x lod=%x\n",
                 R(0x092), pa_to_va(R(0x095) << 3), R(0x096), R(0x093), R(0x094), R(0x09A), pa_to_va(R(0x09D) << 3), R(0x09E), R(0x09B), R(0x09C),
                 R(0x083), R(0x084));
-        fprintf(stderr, "    regs cull=%x vp=%x,%x scissor=%x tex=%x t0 dim=%x addr=%x fmt=%x blend=%x/%x alpha=%x stencil=%x depth=%x lighting=%x tev0=%x,%x,%x,%x dscale=%x dofs=%x wbuf=%x\n",
+        fprintf(stderr, "    regs cull=%x vp=%x,%x scissor=%x tex=%x t0 dim=%x addr=%x fmt=%x blend=%x/%x alpha=%x stencil=%x depth=%x lighting=%x tev0=%x,%x,%x,%x dscale=%x dofs=%x wbuf=%x logic=%x bcol=%x sop=%x\n",
                 R(0x040), R(0x041), R(0x043), R(0x065), R(0x080), R(0x082), R(0x085), R(0x08E), R(0x100), R(0x101), R(0x104), R(0x105),
-                R(0x107), R(0x08F), R(0x0C0), R(0x0C1), R(0x0C2), R(0x0C3), R(0x04D), R(0x04E), R(0x06D));
+                R(0x107), R(0x08F), R(0x0C0), R(0x0C1), R(0x0C2), R(0x0C3), R(0x04D), R(0x04E), R(0x06D), R(0x102), R(0x103), R(0x106));
         {   static const uint16_t tev[6] = { 0xC0, 0xC8, 0xD0, 0xD8, 0xF0, 0xF8 };
             fprintf(stderr, "    tev");
             for (int t = 0; t < 6; t++) fprintf(stderr, " [%x %x %x %x %x]", R(tev[t]), R(tev[t] + 1), R(tev[t] + 2), R(tev[t] + 3), R(tev[t] + 4));
@@ -1911,12 +2566,18 @@ static float screen_quad_k = 1.f;   /* (its scale across the view: 1 for one ove
    2026-12-10, the user's clip at 1:41). The camera's zoom (albw/screen.cpp ZoomOut, its frustum widened) shrank it to that
    fraction of the view, a dark box in the middle of the picture; stretched by the fraction's inverse it covers the view
    again. (Not the interface's: the layouts' camera, c0 (0, 0, cot, 0), w about 1508.) */
+static int mist_like(void) {   /* a blended draw without depth test or stencil, textured */
+    return !(R(0x107) & 1) && (R(0x100) >> 8 & 1) && (R(0x101) >> 16 & 0xFF) == 0x16 && !(R(0x105) & 1) && (R(0x080) & 1);
+}
 static int screen_quad_probe(void) {
     {   /* PWR_SQPROBE=1 (a test): each top-screen world draw's extent in clip units, its vertices and w, once per
-           shader, texture and vertex count (what a layer over the picture is that screen_quad_probe does not take) */
-        static int on = -1; if (on < 0) on = getenv("PWR_SQPROBE") != NULL;
+           shader, texture and vertex count (what a layer over the picture is that screen_quad_probe does not take);
+           PWR_SQPROBE=<s>: from that many seconds after the first top-screen draw */
+        static int on = -1; static double from, t0; if (on < 0) { const char *e = getenv("PWR_SQPROBE"); on = e != NULL; if (e) from = atof(e);
+                                                                 struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); t0 = (double)ts.tv_sec + ts.tv_nsec * 1e-9; }
+        if (on && from > 0.) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); if ((double)ts.tv_sec + ts.tv_nsec * 1e-9 - t0 < from) on = 2; else on = 1; }   /* (PWR_SQPROBE=<s>: from then on) */
         static uint64_t seen[256]; static int ns;
-        if (on && albw_single() && nvlist && nvlist <= 4096 && f24(R(0x041)) == 120.f && f24(R(0x043)) == 200.f && !pica_overlay_replaying() && ns < 256) {
+        if (on == 1 && albw_single() && nvlist && nvlist <= 4096 && f24(R(0x041)) == 120.f && f24(R(0x043)) == 200.f && !pica_overlay_replaying() && ns < 256) {
             const uint64_t key = (uint64_t)(R(0x2BA) & 0xffff) << 48 ^ (uint64_t)R(0x085) << 16 ^ nvlist;
             int dup = 0; for (int i = 0; i < ns; i++) dup |= seen[i] == key;
             if (!dup) {
@@ -1956,7 +2617,7 @@ static int screen_quad_probe(void) {
            more; most of the world's small draws, their buffers new each frame, stop here) */
         const uint32_t all = nvlist; nvlist = 1; job_shade(0, 1); nvlist = all;
         const float w = vcache[vlist_slot[0]].pos.w;
-        if (!(w > 1e-6f) || w > 4.f) return 0;
+        if (!(w > 1e-6f) || (w > 4.f && !mist_like())) return 0;
     }
     {   /* PWR_SQSTAT=1 (a test): how many draws of 9 to 64 vertices are shaded to look at, each second */
         static int st = -1; static unsigned shaded, skipped; static double last;
@@ -1996,9 +2657,26 @@ static int screen_quad_probe(void) {
     if (curved) {
         extern float albw_zoom_factor(void);
         const float zf = albw_zoom_factor();
+        /* The Lost Woods' mist (#33, 2026-12-19, the reporter's picture at zoom 0.7): a see-through sheet of 48 vertices
+           about the camera, without depth test, as far off as the ground (w 19 to 23) and 1.27 times the 3DS's own view
+           both ways. The camera zoomed out, or a wider view, saw past its edges: a lighter box in the middle of the
+           picture. Laid over the view when it covers the 3DS's frame and not all of this one, never smaller. */
+        if (mist_like()) {
+            const float native = 400.f / 240.f, au = pica_world_aspect();
+            const float nv = zf > 1.f ? 1.f / zf : 1.f, na = nv * (au > native + .01f ? native / au : 1.f);
+            const int mist = fabsf(x0 + x1) < .05f * hx && fabsf(y0 + y1) < .05f * hy && w1 <= w0 * 1.5f && w0 < 500.f && hx >= .97f * nv && hy >= .97f * na;   /* (x runs up the screen, y across it) */
+            if (mslot >= 0) { mesh_key[mslot] = mkey; mesh_is[mslot] = mist; }
+            extern void albw_world_scale(float *msx, float *msy);
+            float sx = 1.f, sy = 1.f; albw_world_scale(&sx, &sy);   /* (how the world is placed in a wider view: the sheet with it) */
+            if (!mist || fminf(hx, hy) * fminf(sx, sy) >= 1.f) return 0;   /* (it covers the view as it is) */
+            screen_quad_k = fmaxf(1.f, fmaxf(1.f / hx, 1.f / hy) * 1.02f);
+            static int told; if (told < 3) { told++; fprintf(stderr, "pica: a mist over the 3DS's whole picture, %.3f by %.3f of the screen (%u vertices): %.2f times larger, over the view\n", hx, hy, nvlist, screen_quad_k); }
+            return 1;
+        }
         if (shape && w0 < 500.f && fabsf(x0 + x1) < .02f && fabsf(y0 + y1) < .02f && hx >= .3f && fabsf(hx - hy) < .03f * hx) {
             screen_quad_k = zf > 1.f ? zf : 2.f / (hx + hy) > 1.f ? 2.f / (hx + hy) : 1.f;
             if (mslot >= 0) { mesh_key[mslot] = mkey; mesh_is[mslot] = 1; }
+            { extern void albw_crossing_note(void); albw_crossing_note(); }   /* (a fissure's crossing: the camera zoom held off, albw/screen.cpp) */
             static int told; if (told < 4) { told++; fprintf(stderr, "pica: a curved layer about the camera, %.3f of the screen (%u vertices): %.2f times larger, across the view\n", .5f * (hx + hy), nvlist, screen_quad_k); }
             return 1;
         }
@@ -2012,19 +2690,32 @@ static int screen_quad_probe(void) {
         static int told; if (told < 3) { told++; fprintf(stderr, "pica: a flat quad over the camera's whole picture, %.3f of the screen (%u vertices, %s depth test): stretched across the view\n", .5f * (hx + hy), nvlist, depth ? "with" : "no"); }
         return 1;
     }
+    /* ...and a flat layer without depth test over all of the 3DS's own picture, of another shape than the camera's: the
+       final battle's flash and darkening as Yuga Ganon is struck (two quads before him, larger up the screen than across,
+       sized to cover the game's own framing as its camera closes in). The camera zoom (its frustum widened) and a wider
+       view left the view's sides bright beside a dark middle, the dark ~60% of a 21:9 view at zoom 0.6 (2026-12-16, the
+       user's state). One that covers the 3DS's frame (its half-extents there: the zoom's 1/factor, and across that over
+       the camera's widening) is made as large as covers the view, about its middle, never smaller. */
+    if (!depth && flat && nvlist >= 4 && w0 < 500.f && fabsf(x0 + x1) < .05f * hx && fabsf(y0 + y1) < .05f * hy) {
+        extern float albw_zoom_factor(void);
+        const float zf = albw_zoom_factor(), native = 400.f / 240.f, au = pica_world_aspect();
+        const float nv = zf > 1.f ? 1.f / zf : 1.f, na = nv * (au > native + .01f ? native / au : 1.f);
+        if (hx >= .97f * nv && hy >= .97f * na && (hx < 1.f || hy < 1.f)) {
+            screen_quad_k = fmaxf(1.f / hx, 1.f / hy);
+            static int told; if (told < 3) { told++; fprintf(stderr, "pica: a flat layer over the 3DS's whole picture, %.3f by %.3f of the screen (%u vertices, no depth test): %.2f times larger, over the view\n", hx, hy, nvlist, screen_quad_k); }
+            return 1;
+        }
+    }
     return 0;
 }
 float pica_screen_quad_k(void) { return screen_quad_k; }
 /* pica.c, before a draw: whether it is the top screen's dim, the game's 8x8 black (dc38d7a7, L4) as one quad over its
    whole screen (a dialog's, the pause's over the Items and Gear screens). Shaded here to tell (only such a texture's
    draws are); the draw itself starts over after. */
-int pica_top_dim_draw(int indexed) {
-    if (!albw_single() || imm_active || !(R(0x080) & 1) || R(0x082) != 0x00080008u || (R(0x08E) & 15) != 10) return 0;
-    if (f24(R(0x041)) != 120.f || f24(R(0x043)) != 200.f) return 0;
+static int whole_quad(int indexed, float half, float *alpha, float *light) {   /* one quad over the whole of a screen: its least alpha, its most color */
+    if (imm_active || f24(R(0x041)) != 120.f || f24(R(0x043)) != half) return 0;
     const uint32_t n = R(0x228);
     if (n < 3 || n > 6) return 0;
-    extern uint32_t pica_tex_key(void);
-    if (pica_tex_key() != 0xdc38d7a7u) return 0;
     const uint32_t first = R(0x22A), ib = R(0x227), ibase = vtx_va(ib & 0x0fffffff);
     const int idx16 = (int)(ib >> 31);
     if (++draw_stamp == 0) { memset(vstamp, 0, sizeof vstamp); draw_stamp = 1; }
@@ -2034,15 +2725,38 @@ int pica_top_dim_draw(int indexed) {
         if (vstamp[slot] != draw_stamp) { vstamp[slot] = draw_stamp; vlist_index[nvlist] = v; vlist_slot[nvlist++] = slot; }
     }
     job_shade(0, 1);
-    float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f;
+    float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f, a = 1.f, l = 0.f;
     for (uint32_t i = 0; i < nvlist; i++) {
         const Vtx *v = &vcache[vlist_slot[i]];
         if (!(v->pos.w > 1e-6f)) return 0;
         const float x = v->pos.x / v->pos.w, y = v->pos.y / v->pos.w;
         if (x < x0) x0 = x; if (x > x1) x1 = x;
         if (y < y0) y0 = y; if (y > y1) y1 = y;
+        if (v->col.w < a) a = v->col.w;
+        l = fmaxf(l, fmaxf(v->col.x, fmaxf(v->col.y, v->col.z)));
     }
+    if (alpha) *alpha = a;
+    if (light) *light = l;
     return x0 <= -.99f && x1 >= .99f && y0 <= -.99f && y1 >= .99f;
+}
+static int whole_black(int indexed, float half, float *alpha) {
+    if (!albw_single() || !(R(0x080) & 1) || R(0x082) != 0x00080008u || (R(0x08E) & 15) != 10) return 0;
+    if (imm_active || f24(R(0x041)) != 120.f || f24(R(0x043)) != half || R(0x228) > 6) return 0;
+    extern uint32_t pica_tex_key(void);
+    return pica_tex_key() == 0xdc38d7a7u && whole_quad(indexed, half, alpha, NULL);
+}
+/* pica.c, before a draw without a texture: how far it blackens the whole top screen (its alpha), 0 if it does not (the plain
+   black sheet the game fades with as it leaves an area; it draws one of another color, solid, in every picture) */
+float pica_fade_draw(int indexed) {
+    float a = 0.f, l = 1.f;
+    return whole_quad(indexed, 200.f, &a, &l) && l < .05f ? a : 0.f;
+}
+int pica_top_dim_draw(int indexed) { return whole_black(indexed, 200.f, NULL); }
+/* pica.c, before a draw: whether it paints the whole touch screen over in that black, solid (its vertices' alpha, and
+   the fourth combiner's constant it takes its color from: a dialog's dim there is the same quad at 0.78) */
+int pica_touch_cover_draw(int indexed) {
+    float a = 0.f;
+    return whole_black(indexed, 160.f, &a) && a > .995f && R(0x0DB) >> 24 == 0xffu;
 }
 int pica_screen_quad(void) { return screen_quad_probe_last; }
 static int ui_world_probe(void) {
@@ -2063,6 +2777,21 @@ void pica_sw_draw(int indexed) {
         static int st = -1; static uint32_t tex;
         if (st < 0) { const char *e = getenv("PWR_SKIP_TEX"); st = e != NULL; if (e) tex = (uint32_t)strtoul(e, NULL, 16); }
         if (st && R(0x085) == tex) return;
+    }
+    {   /* PWR_SKIP_BLEND=<hex>: drop the draws with that blend function (0x101), to see what they are */
+        static int sb = -1; static uint32_t bl;
+        if (sb < 0) { const char *e = getenv("PWR_SKIP_BLEND"); sb = e != NULL; if (e) bl = (uint32_t)strtoul(e, NULL, 16); }
+        if (sb && R(0x101) == bl && (R(0x100) >> 8 & 1)) return;
+    }
+    {   /* PWR_SKIP_ENTRY=<hex>[,r]: drop the draws with that vertex shader entry (0x2BA); r: only those the port replays (pica.c) */
+        static int se = -1, ronly; static uint32_t ev;
+        if (se < 0) { const char *e = getenv("PWR_SKIP_ENTRY"); se = e != NULL; if (e) { ev = (uint32_t)strtoul(e, NULL, 16); ronly = strchr(e, 'r') != NULL; } }
+        if (se && (R(0x2BA) & 0xffff) == ev && (!ronly || pica_overlay_replaying())) return;
+    }
+    {   /* PWR_SKIP_STENCIL=<hex>: drop the draws with that stencil test (0x105) */
+        static int ss = -1; static uint32_t sv;
+        if (ss < 0) { const char *e = getenv("PWR_SKIP_STENCIL"); ss = e != NULL; if (e) sv = (uint32_t)strtoul(e, NULL, 16); }
+        if (ss && R(0x105) == sv) return;
     }
     {   /* PWR_SKIP=<first>-<last>: drop those draws of every game frame (counted from each top-screen swap), to find
            which draw makes an artifact by bisection */
@@ -2107,6 +2836,9 @@ void pica_sw_draw(int indexed) {
        needs none, its groups placed by the viewport: on the GPU, as the rest. Shaded here for each picture it was ~1.5 ms
        of a Steam Deck's GX thread a picture, 2026-12-07) */
     extern int pica_hud_placing(void);
+#ifdef __aarch64__
+    vb_draw();
+#endif
     screen_quad_probe_last = screen_quad_probe();
     if (!screen_quad_probe_last && pica_vk_enabled() && pica_vk_gpu_vs() && pica_vk_vs_ready() && !pica_top_ui() && (!pica_overlay_replaying() || pica_hud_placing()) && !ui_world_probe()) { draw_debug(n, topo, idx, 0); pica_vk_draw(NULL, vlist_index, vlist_slot, nvlist, idx, n, topo); return; }
     if (screen_quad_probe_last) ;   /* (shaded already) */

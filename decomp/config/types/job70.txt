@@ -1,0 +1,444 @@
+class C_006F7760 BossEventDelegate
+class C_006F7B54 BossEventCalcDelegate
+class C_006E4B7C EnemyMediumGanonWait
+class C_006F7770 EnemyMediumGanonWaitDelegate
+class C_006F7B60 EnemyMediumGanonWaitCalcDelegate
+class S_C_006E4B68_2C BossCameraDelegate
+class S_C_006EE328_14 EventCallback
+class C_006EF7DC PlayerMgrDisposer
+class C_006E49B4 PlayerStateFireRod
+class C_006F26E4 GameOverButton
+class C_006E36C8 BlackShueyesFirePillarFilter
+class C_006E36D4 LoadedLayoutAccessor
+class C_006E36FC EffectErrorCallback
+class C_006E372C MassBlockColorBase
+class S_0035A070 MassBlockColorUnit
+class C_006F7CD4 MapBlockTouchDelegate
+class C_006E4150 NpcGameStadiumBase
+class C_006F4B24 ObjJewelRockBulletDelegate
+class C_006E4A44 MojSeesawJointCallback
+class S_0068A3CC ActivateTarget
+same S_0036C0B0_2C BossCameraDelegate
+same S_C_006EE328_18 EventCallback
+same S_0036B668 BossEvent
+same S_0036B668_4 Actor
+same S_0036B6E4 BossEvent
+same S_0036B868 BossEvent
+same S_0036B868_8 EnemyBase
+same S_0036BA50 BossEvent
+same S_0036BA50_4 Actor
+same S_0036BA50_8 EnemyBase
+same S_0036BA50_C CameraEvent
+same S_0036C0B0 BossEvent
+same S_0036C0B0_4 Actor
+same S_0036C0B0_C CameraEvent
+same S_0036BC6C sead::BoundBox3f
+same S_0036BC6C_ EnemyBase
+same S_0036BDF4 EnemyBlackShueyes
+same S_0036CBF0 EnemyMediumGanonWait
+same S_0036CC60 EnemyMediumGanonWait
+same S_C_006E4B7C_8 WaitEvent
+same S_0046A7AC GameOverButton
+same S_004D1114 ActorParam
+same S_0035A3B8 ActorParam
+same S_0035BE50 ActorParam
+same S_0035E210 ContactInfo
+same S_0035E484 ActorParam
+same S_0068A3CC_ ActivateTarget
+enum Actor/Boss/BossCameraMode u8 { cBossCameraMode_Fixed = 0, cBossCameraMode_Models = 1, cBossCameraMode_Target = 2, cBossCameraMode_Delegate = 3 }
+enum Scene/ColorFadeColor s32 { cColorFadeColor_Black = 0, cColorFadeColor_White = 1, cColorFadeColor_LightGray = 2 }
+enum Actor/ActivateCondition u16 { cActivateCondition_All = 0, cActivateCondition_InOrder = 1, cActivateCondition_Number = 2, cActivateCondition_NumberClears = 3 }
+size BossEventDelegate 10
+size BossEventCalcDelegate 10
+size EnemyMediumGanonWaitDelegate 10
+size EnemyMediumGanonWaitCalcDelegate 10
+size MassBlockColorUnit 18
+size MapBlockTouchDelegate 10
+size ObjJewelRockBulletDelegate 10
+size MojSeesawJointCallback 10
+size ActivateTarget 10
+file C_006E4B68 Actor/Boss/BossEvent
+file C_006E4B7C Actor/Boss/EnemyMediumGanonWait
+file F_0036B668 Actor/Boss/BossEventCalc
+file F_0036143C Actor/Player/PlayerMgrStop
+file C_006EF7DC Actor/Player/PlayerMgrDisposer
+file F_00361574 Actor/Player/PlayerMgrItems
+file F_003615F0 Actor/Player/PlayerMgrEscape
+file F_00361634 Actor/Player/PlayerMgrWallIn
+file F_00361658 Actor/Player/PlayerMgrActive
+file F_0036167C Actor/Player/PlayerMgrItemSlots
+file F_0036174C Actor/Player/PlayerMgrGetDemo
+file F_00361784 Actor/Player/PlayerMgrMoveBlock
+file F_00362830 Actor/Player/PlayerAction
+file C_006E495C Actor/Player/PlayerBow
+file C_006E49B4 Actor/Player/PlayerStateFireRod
+file F_0036720C Scene/ColorFadeStart
+file C_006E4A50 Scene/ColorFade
+file C_006E6DEC Actor/Player/WarpFloorFade
+file C_006F2728 Menu/GameOver
+file C_006F1EE4 Menu/SRCSignBoard
+file C_006E4B10 Hud/RupeeCounter
+file C_006E36C8 Actor/Boss/BlackShueyesFirePillarFilter
+file C_006E36D4 Layout/LoadedLayoutAccessor
+file C_006E36FC Effect/EffectErrorCallback
+file C_006E3708 Actor/Enemy/EnemyKuLandJointCallback
+file C_006E372C Actor/Object/MassBlockColorBase
+file MassBlockColorBlue Actor/Object/MassBlockColorBlue
+file MapBlock Actor/Object/MapBlock
+file C_006E38DC Actor/Boss/EnemyMediumJointCallback
+file MojBossSandThrough Actor/Object/MojBossSandThrough
+file MojDoorHyruleSmall Actor/Object/MojDoorHyruleSmall
+file MojDoorSwitchGanon Actor/Object/MojDoorSwitchGanon
+file MojFloorBreakGanon Actor/Object/MojFloorBreakGanon
+file MojFloorBreakWater Actor/Object/MojFloorBreakWater
+file MojJewelRockCandle Actor/Object/MojJewelRockCandle
+file F_0035BAFC Actor/Object/MojQuicksandFlowAppear
+file MojQuicksand_ Actor/Object/MojQuicksandFlow
+file MojWallBreakHagure Actor/Object/MojWallBreakHagure
+file F_0035C6B8 Actor/Object/MojWaterMoveStatueStates
+file NpcGameGiriGiriUra Actor/Npc/NpcGameGiriGiriUra
+file C_006E4150 Actor/Npc/NpcGameStadiumBase
+file NpcGameStadiumGirl Actor/Npc/NpcGameStadiumGirl
+file NpcGameTreasureUra Actor/Npc/NpcGameTreasureUra
+file NpcShopManItemLake Actor/Npc/NpcShopManItemLake
+file NpcShopManMagicUra Actor/Npc/NpcShopManMagicUra
+file ObjBoomerangRental Actor/Object/ObjBoomerangRental
+file ObjJewelRockBullet Actor/Boss/ObjJewelRockBullet
+file F_0035E958 Actor/Boss/ObjMediumGanonBallStates
+file C_006E4A44 Actor/Object/MojSeesawJointCallback
+file TagActivateChecker Actor/TagActivateChecker
+note EnemyMediumGanonWait Stops the game for some frames without a camera of its own.
+note BossEvent.mIsEndDelayed Set in every frame by a boss that wants to keep the camera after its explosion.
+note BossEvent.mWatchesLife The explosion starts by itself when the boss has no life left.
+note BossEvent.mIsPlayerStopped The player was in the air when the event stopped them; released when the camera goes back.
+note 0036BC6C Makes the box bigger until all visible models of the enemy are in it.
+note 0036BA50 Called in every frame: starts the last hit, the explosion's camera and the camera of the other scenes when they are due.
+note EnemyMediumGanonWait.mStep 0: nothing to do, 1: asked for, 2: running.
+note PlayerObject.mIsEscapeDisabled The escape fruit does nothing, in the middle of some battles.
+note 00362830 The destructor of an entry of the table of actions: there is nothing to do.
+note ColorFade A plain color that covers the screens, stays and goes away again.
+note ColorFade.mScreens Bit 0: the upper screen, bit 1: the lower one.
+note 0036720C Registered fades are drawn and updated by the fader manager; the others by their owner.
+note ColorFade::update True in the frame in which the fade is over.
+note ColorFade::onCovered The screens are fully covered now.
+note WarpFloorFade Moves the player to the other warp tile when the screen is covered.
+note GameOverButton One of the two buttons of the game over screen.
+note GameOver.mButtons The left one and the right one.
+note GameOver.mResult Flags: 1 continue, 2 quit, 4 back to the dungeon, 8 back to the house, 16 the house is the blacksmith's.
+note RupeeCounter The counter of the player's rupees: it runs quickly to one short of the new number, then turns the last one slowly.
+note RupeeCounter.mRupeeNum What the counter shows or is running to; -1 when it must read it again.
+note RupeeCounter.mCountGoal Where the quick counting ends: one short of mRupeeNum.
+note RupeeCounter.mChangedDigits A bit for each digit that turns for the last one.
+note RupeeCounter.mHeldLiverCounter The place where the counter for monster parts keeps the one that is shown with the rupees.
+note 0036A638 True when the goal is reached.
+note BlackShueyesFirePillarFilter Finds the fire pillars that stand in the triangle between the three balls, or touch it.
+note LoadedLayoutAccessor Looks for a file, font or texture in every layout archive that is loaded.
+note EffectErrorCallback Told of every error of the effect link; does nothing in the finished game.
+note MapBlock One red or blue block with a model of the map's own, which sinks or rises like those of MassBlockColorBase.
+note MojQuicksand_ The quicksand that falls or flows (MojQuicksandFall, MojQuicksandFlow, MojQuicksandF3W); hidden until its flag is on.
+note NpcGameStadiumBase The people of the Octoball Derby; NpcGameStadium swings the bat now and then while nobody is near.
+note ObjJewelRockBullet A splinter that EnemyJewelRock shoots at the player.
+note ObjJewelRockBullet.mMinHeight The height of the boss's feet; below it the splinter disappears.
+note TagActivateChecker Sets its own flag, or clears it, when the flags of the actors linked to it are on.
+note TagActivateChecker.mNeededNum How many of the targets must be on, for the last two conditions.
+note 003B7194 The name of the place where a Shadow Link is met; an unknown room counts as room 0.
+note ObjMediumGanonBall.mIsConstructing Only on while the constructor runs.
+note EffectSystem.mIsPausedInEvents Stops every effect but those that their resource marks to keep moving.
+note 0070F780 How far to either side the two balls of a pair fly.
+field BossEventDelegate 4 BossEvent* mOwner
+field BossEventDelegate 8 s32 mFunction[2]
+field BossEventCalcDelegate 4 BossEvent* mOwner
+field BossEventCalcDelegate 8 s32 mFunction[2]
+field EnemyMediumGanonWaitDelegate 4 EnemyMediumGanonWait* mOwner
+field EnemyMediumGanonWaitDelegate 8 s32 mFunction[2]
+field EnemyMediumGanonWaitCalcDelegate 4 EnemyMediumGanonWait* mOwner
+field EnemyMediumGanonWaitCalcDelegate 8 s32 mFunction[2]
+field BossEvent 2C BossCameraDelegate* mCameraDelegate
+field BossEvent 30 sead::BoundBox3f mModelBox
+field BossEvent 84 BossEventDelegate mWaitStartDelegate
+field BossEvent 94 BossEventDelegate mWaitEndDelegate
+field BossEvent A4 BossEventDelegate mDieCameraEndDelegate
+field BossEvent B4 BossEventDelegate mCameraEndDelegate
+field BossEvent F4 BossCameraMode mCameraMode
+field BossEvent F6 bool mIsEndDelayed
+field BossEvent F7 bool mSkipsExplosion
+field BossEvent F9 bool mWatchesLife
+field BossEvent FA bool mCanInterrupt
+field BossEvent FB bool mIsPlayerStopped
+field BossEvent FC bool mHasCheckedEnemies
+field EnemyMediumGanonWait 4 EnemyMediumGanon* mOwner
+field EnemyMediumGanonWait 8 WaitEvent* mWaitEvent
+field EnemyMediumGanonWait 48 EnemyMediumGanonWaitDelegate mStartDelegate
+field EnemyMediumGanonWait 58 EnemyMediumGanonWaitDelegate mEndDelegate
+field EnemyMediumGanonWait 68 Timer mTimer
+field EnemyMediumGanonWait 74 s32 mFrames
+field EnemyMediumGanonWait 78 s32 mStep
+field EnemyMediumGanon A6C EnemyMediumGanonWait mWait
+field PlayerObject 6C4 bool mIsEscapeDisabled
+field PlayerStateFireRod 71 bool mIsReleased
+field ColorFade 17 u8 mScreens
+field ColorFade 30 sead::ListNode mListNode
+field GameOverButton 20 LayoutAnim mSelectAnim
+field GameOverButton 2C LayoutAnim mLoopAnim
+field GameOverButton 38 LayoutAnim mDecideAnim
+field GameOverButton 44 GameTextBox* mText
+field GameOverButton 48 bool mIsSelected
+field GameOverButton 49 bool mIsDecided
+field GameOver BC GameOverButton* mButtons[2]
+field GameOver C5 bool mIsWaiting
+field GameOver C8 GameTextBox* mWindowText
+field GameOver CC MessageWriter* mMessageWriter
+field SRCSignBoard A4 LayoutAnim mPosAnim
+field RupeeCounter 60 NumberWidget* mNumberWidget
+field RupeeCounter 64 LiverNumberCounter** mHeldLiverCounter
+field RupeeCounter 68 s32 mRupeeNum
+field RupeeCounter 6C s32 mCountGoal
+field RupeeCounter 70 s32 mFramesLeft
+field RupeeCounter 74 f32 mShownNumber
+field RupeeCounter 78 u8 mChangedDigits
+field RupeeCounter 79 u8 mDigitModes[4]
+field RupeeCounter 80 f32 mShownDigits[4]
+field RupeeCounter 90 bool mHasCounted
+field BlackShueyesFirePillarFilter 4 BlackShueyesBallGroup* mBallGroup
+field LoadedLayoutAccessor 4 s32* mLoadedIndices
+field LoadedLayoutAccessor 8 s32 mLoadedMax
+field LoadedLayoutAccessor C s32 mLoadedHead
+field LoadedLayoutAccessor 10 s32 mLoadedNum
+field LoadedLayoutAccessor 14 s32 mLoadedBuffer[17]
+field LoadedLayoutAccessor 58 LayoutResourceAccessor* mAccessors[17]
+field EffectMgr 28 EffectErrorCallback mErrorCallback
+field MassBlockColorUnit 0 ActorModel* mModel
+field MassBlockColorUnit 4 CollisionShape* mShape
+field MassBlockColorUnit 8 CollisionBody* mCollisionBody
+field MassBlockColorUnit C sead::Vector3f mPosition
+field MassBlockColorBase 61C f32 mHalfHeight
+field MassBlockColorBase 620 f32 mOffsetY
+field MassBlockColorBase 638 MassBlockColorState mState
+field MapBlockTouchDelegate 4 MapBlock* mOwner
+field MapBlockTouchDelegate 8 s32 mFunction[2]
+field MapBlock 478 ActorModel* mModel
+field MapBlock 47C CollisionBody* mCollisionBody
+field MapBlock 484 f32 mOffsetY
+field MapBlock 488 s32 mMoveFrameNum
+field MapBlock 48C f32 mHeight
+field MapBlock 490 f32 mMoveSpeed
+field MapBlock 494 f32 mRatePerFrame
+field MapBlock 498 s32 mMoveFrames
+field MapBlock 49C s32 mColorMaterial
+field MapBlock 4A0 MassBlockColorState mState
+field MapBlock 4A1 bool mIsInverted
+field MapBlock 4A2 bool mIsLiftingPlayer
+field MapBlock 4A8 MapBlockTouchDelegate mTouchDelegate
+field MojBossSandThrough 40C ActorModel* mModel
+field MojBossSandThrough 410 Animator* mAnimator
+field MojBossSandThrough 414 CollisionBody* mCollisionBody
+field MojJewelRockCandle 430 ActorModel* mModel
+field MojJewelRockCandle 434 Animator* mIgnitionAnimator
+field MojJewelRockCandle 438 Animator* mFireAnimator
+field MojJewelRockCandle 43C Animator* mMaterialAnimator
+field MojQuicksand_ 40C ActorModel* mModel
+field MojQuicksand_ 410 Animator* mAnimator
+field MojQuicksand_ 414 Animator* mWaitAnimator
+field MojQuicksand_ 43C Timer mTimer
+field MojQuicksand_ 448 bool mIsShown
+field MojQuicksand_ 44C CollisionBody* mCollisionBody
+field NpcGameTreasureUra 9FC u16 mLastItem
+field ObjJewelRockBulletDelegate 4 ObjJewelRockBullet* mOwner
+field ObjJewelRockBulletDelegate 8 s32 mFunction[2]
+field ObjJewelRockBullet 430 ActorModel* mModel
+field ObjJewelRockBullet 434 CollisionShape* mShape
+field ObjJewelRockBullet 438 Collider* mCollider
+field ObjJewelRockBullet 43C Shadow* mShadow
+field ObjJewelRockBullet 440 s32 mAngleX
+field ObjJewelRockBullet 444 f32 mMinHeight
+field ObjJewelRockBullet 448 ObjJewelRockBulletDelegate mHitDelegate
+field MojSeesawJointCallback 4 MojSeesaw* mOwner
+field MojSeesawJointCallback 8 s32 mJoint
+field MojSeesawJointCallback C s32 mAngle
+field MojSeesaw 470 MojSeesawJointCallback mJointCallback
+field ActivateTarget 0 s32 mActorId
+field ActivateTarget 4 s16 mOrder
+field ActivateTarget 6 bool mIsOn
+field ActivateTarget 8 sead::ListNode mListNode
+field TagActivateChecker 320 sead::ListImpl mTargets
+field TagActivateChecker 32C ActivateTarget* mFreeTarget
+field TagActivateChecker 330 ActivateTarget* mTargetMemory
+field TagActivateChecker 334 s32 mTargetMax
+field TagActivateChecker 938 ActivateCondition mCondition
+field TagActivateChecker 93A s16 mDelay
+field TagActivateChecker 93C bool mHasTargets
+field TagActivateChecker 93D bool mIsFulfilled
+field TagActivateChecker 93E bool mIsDone
+field TagActivateChecker 93F u8 mNeededNum
+field ObjMediumGanonBall 513 bool mIsConstructing
+field EffectSystem A1 bool mIsPausedInEvents
+field LiverNumberCounter 44 bool mIsDone
+slot BossEventDelegate 0 void invoke()
+slot BossEventCalcDelegate 0 void invoke()
+slot EnemyMediumGanonWaitDelegate 0 void invoke()
+slot EnemyMediumGanonWaitCalcDelegate 0 void invoke()
+slot ColorFade 8 bool update()
+slot ColorFade C void onCovered()
+slot ColorFade 10 void onEnd()
+slot BlackShueyesFirePillarFilter 0 bool isMatch(ActorBase* actor)
+slot LoadedLayoutAccessor C void* getResource(u32 type, const char* name, s32* outSize)
+slot LoadedLayoutAccessor 10 C_006F0AF8* getFont(const char* name)
+slot LoadedLayoutAccessor 14 nw::lyt::TextureInfo* getTexture(const char* name)
+slot EffectErrorCallback 0 void onError(void* error)
+slot MapBlockTouchDelegate 0 void invoke(s32* actorId)
+slot EnemyMediumJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot MojSeesawJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+func 0036C884 BossEvent::BossEvent(ActorBase* owner, bool watchesLife)
+func 0036B868 void BossEvent::onWaitEnd()
+func 0036B668 void BossEvent::onDieCameraEnd()
+func 0036B6E4 void BossEvent::onCameraEnd()
+func 0036B76C void BossEvent::startCamera()
+func 0036C1E4 void BossEvent::updateDelegateCamera()
+func 0036C2DC void BossEvent::updateModelCamera()
+func 0036C0B0 bool BossEvent::requestCamera()
+func 0036BC6C void BossEvent::addModelsToBox(sead::BoundBox3f* box, EnemyBase* enemy)
+func 0036CC94 EnemyMediumGanonWait::EnemyMediumGanonWait(EnemyMediumGanon* owner)
+func 0036CBF0 void EnemyMediumGanonWait::onWaitEnd()
+func 0036143C void PlayerMgr::stopPlayer()
+func 00361580 void PlayerMgr::setItemsDisabled(bool isDisabled)
+func 00361610 void PlayerMgr::setEscapeDisabled(bool isDisabled)
+func 00361784 void PlayerMgr::setMoveBlocked(bool isBlocked)
+func 00362830 void destroyActionInfo()
+func 00366118 PlayerStateFireRod::PlayerStateFireRod(PlayerStateArg* arg)
+func 0054CAB4 bool PlayerInput::isFireRodReleased()
+func 003673F4 ColorFade::ColorFade(s32 nullOption)
+func 0036720C void ColorFade::start(u16 inFrames, u16 holdFrames, u16 outFrames, ColorFadeColor color, u8 screens, bool isRegistered)
+func 0046A86C GameOverButton::GameOverButton(AnimLayout* parent, const sead::SafeString& name)
+func 0046A7AC void GameOverButton::setText(const sead::SafeString& label)
+func 0036B150 RupeeCounter::RupeeCounter(LiverNumberCounter** heldLiverCounter)
+func 0036A638 bool RupeeCounter::updateCount()
+func 00533048 bool LayoutWidget::holdSE(const sead::SafeString& name, SoundHandle* handle)
+func 00587970 bool SoundMgr::holdPanePositionSE(const sead::SafeString& name, LayoutWidget* widget, SoundHandle* handle)
+func 0035A070 MassBlockColorUnit::MassBlockColorUnit()
+func 00359D98 void MassBlockColorBase::createUnits()
+func 003306C0 MassBlockColorRed::MassBlockColorRed(ActorParam* param)
+func 0035A0AC MassBlockColorBlue::MassBlockColorBlue(ActorParam* param)
+func 00359D8C f32 getColorBlockHeight()
+func 004D0C80 void MapBlock::updateBlock()
+func 004D0F4C void MapBlock::updatePosition()
+func 004D1064 void MapBlock::setColorRate(f32 rate)
+func 004D1114 MapBlock::MapBlock(ActorParam* param)
+func 0035A3B8 MojBossSandThrough::MojBossSandThrough(ActorParam* param)
+func 0035A62C MojDoorHyruleSmall::MojDoorHyruleSmall(ActorParam* param)
+func 0035B338 MojJewelRockCandle::MojJewelRockCandle(ActorParam* param)
+func 0035BCBC void MojQuicksand_::updateModel()
+func 0035BE50 MojQuicksand_::MojQuicksand_(ActorParam* param)
+func 0035D864 NpcGameStadiumBase::NpcGameStadiumBase(ActorParam* param, s32 firstState, s8 runAnim)
+func 0035E210 bool ObjJewelRockBullet::onHit(ContactInfo* contact)
+func 0035E368 void ObjJewelRockBullet::move()
+func 0035E484 ObjJewelRockBullet::ObjJewelRockBullet(ActorParam* param)
+func 003674D0 void TagActivateChecker::update()
+func 0036772C void TagActivateChecker::checkInOrder()
+func 003677EC void TagActivateChecker::checkAll()
+func 003678E0 void TagActivateChecker::findTargets()
+func 00367A18 TagActivateChecker::TagActivateChecker(ActorParam* param)
+func 0068A3CC s32 compareTargetOrder(ActivateTarget* a, ActivateTarget* b)
+func 003B7194 bool getShadowLinkRoomMessage(MessageInfo* outMessage, s32 room)
+var 0070FB64 sead::IDisposer* sPlayerMgrDisposer
+var 00713B50 sead::SafeString sGameOverLayoutName
+var 00713B58 sead::SafeString sGameOverMessagePaneName
+var 007136F0 sead::SafeString sSRCSignBoardTMessagePaneName
+var 007134B0 sead::SafeString sRupeeNumPaneName
+var 006A2038 s32 sGanonBallMoveFrames[4]
+var 006A2048 f32 sGanonBallEndSpeedRates[4]
+var 0070F780 s32 sGanonBallPairAngle
+var 0070F638 s32 sJewelRockBulletMaxPitch
+local 00358FB8 vectors=bc0 pillar=18,0.1000.r0 mask=2e,0.2.r8 corner=2e,0.6.r7 nearest=91,0.7.r4 outsideEdge=68,1.0.r4 insideNum=67,1.0.r0 position=91,0.24.r0 isInside=b6,0.0.r0 radius=91,0.6.s16 distanceX=91,0.29.s1 distanceZ=91,0.30.s0
+local 003592C4 slot=c,0.1.r0 loadedIndex=a,1.0.r0 accessor=12,0.1.r0
+local 00359344 slot=e,0.1.r0 loadedIndex=c,1.0.r0 accessor=14,0.3.r0
+local 003593D4 slot=c,0.1.r0 loadedIndex=a,1.0.r0 accessor=12,0.1.r0
+local 00359D98 attribute=b54 ownerId=b38 body=3f,1.0.r7 blockPosition=20,0.6.r1 blockY=20,0.9.s1 blockZ=20,0.9.s2 end=14,0.3.r0 block=6b,0.0.r1
+local 00359F80 color=b20
+local 0035A0AC model=3a,1.1.r0 litModel=43,1.1.r0 materialState=46,0.6.r0 isDown=53,0.5.r0
+local 004D0C80 carryAngle=b38 carryMove=b2c alpha=c,0.1.s0 frames=78,0.8.r1
+local 004D1114 createArg=b114 ownerId=bd4 modelPath=bc8 kclPath=b7c frameNum=0,0.19.s1 material=6c,0.6.r0 materialState=74,0.5.r0 body=74,0.10.r0
+local 004D0F4C attribute=b10 isEnabled=0,0.43.r1
+local 004D1064 color=b20 materialState=0,0.30.r0
+local 0035A2AC matrix=b70 rotation=b40
+local 00359720 matrix=b70 rotation=b40
+local 0035A388 inRange=0,0.2.r5
+local 0035A3B8 request=bd0 rotation=b74 ownerId=b30
+local 0035A62C matrix=bf4 rotation=bcc ownerId=b44 path=b90 isSameRotation=b5,1.0.r0 isSameScale=fe,1.0.r1
+local 0035B01C request=b68
+local 0035B10C request=b70
+local 0035B19C request=b70
+local 0035B338 request=b88
+local 0035BBC4 request=b68
+local 0035BC48 request=b70
+local 0035BD4C inRange=0,0.2.r5
+local 0035BE50 ownerId=b10f0 path=b108c rotation=bd4 fileName=e9,1.0.r0 length=f0,0.2.r7 pathMax=11f,0.0.r0 body=d1,0.1.r0
+local 0035D864 modelInfo=b38
+local 0035DDF4 item=9,0.1.r2
+local 0035E020 sine=b28 outCosine=b24 toPlayer=b20 pitch=b14 distance=0,0.14.s2 pitchToPlayer=18,1.0.r0 maxPitch=59,0.2.r2 shotPitch=59,0.6.r2 cosine=59,0.12.s0
+local 0035E240 param=b2d8
+local 0035E40C offset=b18 halfHeight=0,0.3.s0
+local 0035E484 ownerId=b3c attackDirection=1c,0.66.r5 rock=1c,0.78.r0 rockProfile=1c,0.26.r11
+local 0035E958 param=b2e0
+local 0035EE90 param=b2e0
+local 0035EA04 playerPosition=10,0.2.r5 ganon=1b,0.4.r0 rootJoint=22,0.1.r0 matrix=22,0.5.r0 distance=2b,0.12.s1 recoil=39,0.0.s0 minRecoil=2b,0.1.s3 isHandled=7,1.0.r0
+local 0035EBD0 ganonState=b,0.2.r0 height=2a,0.8.s0
+local 0035ECD4 sound=b1080 isAccepted=66,0.0.r0 colorDifference=7,0.3.r2 nextRallyNum=16,1.0.r0 nextHitChance=22,1.0.r0 nextColorLevel=c,1.0.r0 rallyMax=10,0.2.r0
+local 0035EFF8 sound=b78 isAccepted=5,1.0.r0 nextColorLevel=b,1.0.r0 nextRallyNum=17,1.0.r0 nextHitChance=23,1.0.r0 rallyMax=12,0.1.r0
+local 0035F158 breakEffect=b18 breakId=27,1.0.r0 breakEvent=0,0.8.r5 moveEvent=c,0.0.r0 ganon=0,0.6.r0 effectUser=24,0.0.r1
+local 0035F25C ganon=0,0.6.r0 joint=23,0.1.r0 matrix=23,0.5.r0 height=23,0.8.s0
+local 0035F330 rate=20,1.0.s4 level=29,0.9.s0 speedRate=3a,0.6.s0 ganon=4b,0.4.r0 otherBall=0,0.7.r6 distanceAhead=65,0.16.s0 movedX=88,0.6.s1 movedZ=88,0.7.s0 movedDistance=88,0.10.s0 heightTime=96,0.2.s0 heightRate=9d,0.3.s0
+local 0035F5FC endRates=b28 rate=17,1.0.s4 level=20,0.6.s2
+local 0035F734 ganon=0,0.14.r0
+local 0035F7B4 direction=b34 rate=17,1.0.s4 level=20,0.6.s0 speedRate=2c,0.7.s17 ganon=40,0.6.r8 otherBall=54,0.0.r6 distanceAhead=59,0.16.s0 movedX=7c,0.6.s0 movedZ=7c,0.7.s1 movedDistance=7c,0.10.s1 heightTime=8a,0.2.s4 heightRate=92,0.1.s0
+local 0035FA4C vectors=b90 ganon=0,0.16.r0 rootOwner=26,0.4.r0 joint=2e,0.1.r0 matrix=2e,0.5.r0 pairAngle=5c,0.3.r1 frames0=65,0.6.r2 frames1=65,0.6.r3 frames2=65,0.6.r12 level=65,0.8.s0 frames=76,0.2.r0 randomNum=be,0.5.r0 hitsGanon=c6,1.0.r0 rallyMax=b9,0.1.r0 colorLevel=dc,0.3.s16 colorRate=dc,0.7.s0 clampedRate=dc,0.8.s16 effectUser=cf,0.0.r1 moveEvent=12d,0.0.r0
+local 0035FF54 direction=b58 speed=1d,0.3.s1 level=1d,0.7.s0 ganon=4a,0.4.r0 joint=52,0.1.r0 matrix=52,0.5.r0 frameLevel=78,0.13.s0 frames1=78,0.5.r3 frames2=78,0.5.r5 frames3=78,0.5.r12 frames=88,0.2.r0
+local 003601FC vectors=b90 ganon=0,0.4.r7 foundGanon=6a,0.17.r0 rootOwner=a1,0.4.r0 effectUser=3b,0.0.r1 newEvent=45,0.0.r0 moveEvent=59,0.0.r0 colorLevel=10,0.3.s20 colorRate=10,0.8.s1 joint=a9,0.1.r0 matrix=a9,0.5.r0 moveAngle=c1,0.7.r0 pairAngle=ce,0.3.r2 frames0=d6,0.11.r2 frames1=d6,0.11.r3 frames2=d6,0.11.r12 level=d6,0.18.s0 frames=ea,0.2.r0
+local 00361494 gameOverNum=0,0.3.r1
+local 0046AB44 button=23,0.0.r0
+local 0046AC50 isDone=0,0.2.r6 button=8,0.0.r0 shownButton=11,0.1.r0
+local 0046AD44 track=b,1.0.r0
+local 0046C018 button=11,0.0.r0 shownButton=1a,0.0.r6
+local 0046C0FC messageWriter=0,0.37.r0 leftMemory=2c,0.62.r0 leftButton=6d,1.0.r1 rightButton=76,0.2.r0 textPane=cb,0.304.r5 typeInfo=24b,0.3.r0
+local 00363978 createArg=b48
+local 00365EE0 hasFireRod=0,0.4.r0 isFalling=37,0.1.r0 isReleased=5b,0.1.r0 endFrame=18,0.4.s17 frame=18,0.6.s0 isAnimEnd=66,0.2.r0 isShotFrame=72,0.3.r0 nextState=2f,0.0.r1
+local 00367188 rotation=b1040 matrix=b70 model=0,0.12.r4
+local 0046A7AC message=b20 buffer=b70 length=14,0.12.r5 string=14,0.16.r0
+local 0046A86C layout=1e,1.0.r5 textPane=22,0.54.r5 typeInfo=5a,0.3.r0
+local 003674D0 onNum=66,1.0.r7 onNum2=36,0.1.r7 target=67,0.1.r4 target2=36,0.2.r4 isOn=6b,0.2.r0 isOn2=4c,0.2.r0
+local 0036772C target=0,0.4.r4 lastTarget=1e,0.1.r0
+local 003677EC isOn=0,0.2.r0 target=0,0.7.r4
+local 003678E0 linkIndex=a,0.0.r0 link=a,0.2.r6 placementId=10,0.2.r1 orderBits=1a,0.9.r9 target=28,0.0.r6
+local 00367E18 typeInfo=17,0.3.r0 textTypeInfo=20,0.3.r0
+local 00367EE8 line=4,1.0.r0 lineAnim=6,0.0.r1 index=d,0.0.r0 heartPane=19,0.1.r1
+local 00367FB4 message=b20
+local 00368074 message=b30 nameString=b20 length=1b,0.15.r0
+local 00453C40 isDone=a,1.0.r0
+local 00453CE0 playerName=b38 roomMessage=b28
+local 00453FE4 isDone=10,1.0.r0
+local 00454394 touchArea=e9,0.14.r0 rankAnim=170,1.2.r0 level=164,0.1.r5
+local 0036959C messageWriter=0,0.12.r0 rewardCounter=14,0.7.r0
+local 00369FDC shareName=b48 paneName=f,0.20.r0
+local 0036A0F0 lastNumber=0,0.12.r5 number=1f,0.2.r0 heldTimer=37,0.4.r0
+local 0036A20C difference=f,0.4.r0
+local 0036A370 difference=15,0.4.r0 digitValue=76,0.1.s0
+local 0036A638 sound=ba8 soundName=bd8 distance=0,0.9.s2 neededSpeed=11,0.1.s3 speed=0,0.6.s1 step=16,0.1.s2 nextNumber=1c,0.0.s2 numberLeft=34,0.5.s0 number=46,0.4.s0 goalLeft=46,0.6.r6 wholeNumber=63,0.0.s0 goalDigit=63,0.15.r0 shownDigit=a0,0.0.s1 nextDigit=a5,0.1.s2 digitDifference=c7,0.2.s0 digitValue=e4,0.1.s0 digit=e4,0.4.r2 length=115,0.10.r8 start=12a,0.2.r6 addedLength=130,0.3.r4 space=13e,0.1.r0 end=144,0.9.r0
+local 0036AC08 upSound=b1088 downSound=b88 index=0,0.15.r0 goalDigit=14,0.7.r5 rupeesLeft=1f,0.4.r12
+local 0036ADB8 newRupeeNum=0,0.5.r2 rate=0,0.20.s0 numberLeft=2a,0.5.r8 digit=32,0.3.s1
+local 0036AEEC difference=11,0.4.r0
+local 0036AFA8 wholeNumber=0,0.6.r1 wholeShown=0,0.9.s0
+local 0036B06C difference=a,0.4.r0
+local 0036B150 numberWidget=0,0.17.r0
+local 00587970 ownHandle=b88 soundInfo=b28 isPlaying=11,1.0.r0 hasPan=13,0.3.r8 isHeld=2a,1.0.r5 soundName=0,0.9.r4 usedHandle=13,0.2.r4
+local 0036B76C target=b10 paramIndex=2e,0.1.r1
+local 0036BA50 param=b50 target=b24
+local 0036BC6C positionX=10,0.0.s0 positionY=10,0.1.s3 positionZ=10,0.2.s2 minX=10,0.13.s2 minZ=10,0.21.s9 maxX=10,0.22.s6 maxZ=10,0.17.s7
+local 0036BE78 target=b18 frames=b,1.0.r0 paramIndex=3b,0.1.r1 isDone=4e,1.0.r0
+local 0036C0B0 param=b48 target=b1c isAccepted=2b,0.6.r0
+local 0036C1E4 param=b40 target=b14 paramIndex=0,0.2.r0
+local 0036C2DC box=b50 center=b38 target=b2c paramIndex=7,0.42.r0
+local 0036C45C target=b30 isDone=ee,1.0.r0 explosionFrames=0,0.3.F1 wasOver=a,1.0.r7 targetParamIndex=2f,0.1.r1 paramIndex=af,0.1.r0 frames=af,0.6.r5 isAccepted=b8,0.2.r0
+local 0036C884 cameraEvent=20,0.2.r0 waitEvent=37,1.0.r1
+local 0036CB64 wasPlayerStopped=0,0.4.F0
+local 0036CC94 waitEvent=0,0.5.r0
+field BossEvent 48 EventReceiver mEventReceiver
+field EnemyMediumGanonWait C EventReceiver mEventReceiver

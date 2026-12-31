@@ -1,0 +1,2701 @@
+class S_0070C4B4 FieldAreaInfo
+class S_0011E674 LMS_Message
+class S_0011E770 LMS_Flowchart
+class S_0011E694 LMS_Project
+class S_0011E694_C LMS_Block
+class S_0011E694_C_0 LMS_BlockData
+class S_0011E7CC LMS_Color
+class C_006D3C04 CtpkResource
+class S_0011E4B4 CtpkFile
+class S_0011E5E0 CtpkTexture
+class C_006DBAC0 MapSlits
+class S_002C0AB4_50 MapSlit
+class S_002C0CF4 MapSlitPosition
+class C_006DF750 FlowPlayer
+class S_C_006DF750_F0 LMS_FlowNode
+class S_C_006DF750_130 FlowBranchHandler
+class S_0058FB38 FlowFileEntry
+same S_0011EB40 LMS_Message
+same S_0011EBA8 LMS_Message
+same S_0011EC9C LMS_Message
+same S_0011E840 LMS_Project
+same S_0011E674_C LMS_Block
+same S_0011EB40_C LMS_Block
+same S_0011EC9C_C LMS_Block
+same S_0011E840_C LMS_Block
+same S_0011E674_C_0 LMS_BlockData
+same S_0011EB40_C_0 LMS_BlockData
+same S_0011EC9C_C_0 LMS_BlockData
+same S_0011E840_C_0 LMS_BlockData
+same S_0011E55C CtpkFile
+same S_002C0AB4 MapSlits
+same S_002C0B34 MapSlits
+same S_002C02C4 MapSlits
+same S_002C0E38 C_006F0008
+same S_0030A578 FlowPlayer
+same S_0028F1C0 PlayerMgr
+same S_0028F1C8 PlayerStateMgr
+same S_0030A200 sead::Vector3f
+same S_0011EB7C MessageFile
+same S_004ED18C CameraMgr
+same S_00584AA0 EventMgr
+enum Event/FlowNodeType u8 { cFlowNodeType_Message = 1, cFlowNodeType_Branch = 2, cFlowNodeType_Event = 3, cFlowNodeType_Entry = 4, cFlowNodeType_Jump = 5 }
+enum Event/FlowEventResult s32 { cFlowEventResult_Done = 0, cFlowEventResult_DoneThisFrame = 1, cFlowEventResult_Wait = 2 }
+enum Event/FlowEventKind u16 { cFlowEventKind_SetEventFlag = 0, cFlowEventKind_ClearEventFlag = 1, cFlowEventKind_TalkerString = 2, cFlowEventKind_TalkerNumber = 3, cFlowEventKind_SetEventTalker = 4, cFlowEventKind_AddTalker = 5, cFlowEventKind_RemoveTalker = 6, cFlowEventKind_SetSpeaker = 7, cFlowEventKind_WalkOnRail = 8, cFlowEventKind_WaitForWalk = 9, cFlowEventKind_WarpToRail = 10, cFlowEventKind_GiveItem = 11, cFlowEventKind_TakeItem = 12, cFlowEventKind_SetMapDestination = 13, cFlowEventKind_SetEventFlag2 = 14, cFlowEventKind_Wait = 15, cFlowEventKind_CloseMessage = 16, cFlowEventKind_CameraToActor = 17, cFlowEventKind_CameraFollowsWalk = 18, cFlowEventKind_CameraTrail = 19, cFlowEventKind_DontWaitForTrail = 20, cFlowEventKind_WaitForTrail = 21, cFlowEventKind_ReleaseCamera = 22, cFlowEventKind_ShakeCamera = 23, cFlowEventKind_SetMapFlag0 = 24, cFlowEventKind_ClearMapFlag0 = 25, cFlowEventKind_SetMapFlag1 = 26, cFlowEventKind_ClearMapFlag1 = 27, cFlowEventKind_SetMapFlag2 = 28, cFlowEventKind_ClearMapFlag2 = 29, cFlowEventKind_SetMapFlag3 = 30, cFlowEventKind_ClearMapFlag3 = 31, cFlowEventKind_SceneChange = 32, cFlowEventKind_SceneChangeTo = 33, cFlowEventKind_SetTalkTarget = 34, cFlowEventKind_ClearTalkTarget = 35, cFlowEventKind_DontWaitForCamera = 36, cFlowEventKind_AddRupees = 37, cFlowEventKind_OpenItemTutorial = 38, cFlowEventKind_CloseItemTutorial = 39, cFlowEventKind_SetSpeakerKind = 40, cFlowEventKind_TelepathyStart = 41, cFlowEventKind_TelepathyEnd = 42, cFlowEventKind_Sound = 43, cFlowEventKind_MenuFade = 44, cFlowEventKind_Fade = 45, cFlowEventKind_EndStartCameraRequest = 48, cFlowEventKind_SetWalkSpeed = 49 }
+enum Event/FlowBranchKind u16 { cFlowBranchKind_Choice2 = 3, cFlowBranchKind_Choice3 = 4, cFlowBranchKind_Choice4 = 5, cFlowBranchKind_Rupees = 6, cFlowBranchKind_Random2 = 7, cFlowBranchKind_Random3 = 8, cFlowBranchKind_Random4 = 9, cFlowBranchKind_EventFlag = 10, cFlowBranchKind_MapFlag0 = 11, cFlowBranchKind_MapFlag1 = 12, cFlowBranchKind_MapFlag2 = 13, cFlowBranchKind_MapFlag3 = 14, cFlowBranchKind_FlagNum = 15 }
+size LMS_Message 20
+size LMS_Flowchart 1C
+size LMS_Project 40
+size LMS_Block 10
+size CtpkFile 20
+size CtpkTexture 20
+size MapSlits 2A0C
+size MapSlit 54
+size LMS_FlowNode 10
+file F_001164F4 System/StaticArrays1
+file F_00116B90 System/StaticArrays2
+file F_00117220 System/StaticArrays3
+file F_001178B0 System/StaticArrays4
+file F_00117F40 System/StaticArrays5
+file F_001185D8 System/StaticArrays6
+file F_00118C50 System/StaticArrays7
+file F_001192E0 System/StaticArrays8
+file F_00119970 System/StaticArrays9
+file F_0011A020 System/StaticArrays10
+file F_0011A6B0 System/StaticArrays11
+file F_0011AD40 System/StaticArrays12
+file F_0011B3D0 System/StaticArrays13
+file F_0011BA60 System/StaticArrays14
+file F_0011C0F0 System/StaticArrays15
+file F_0011C780 System/StaticArrays16
+file F_0011CE10 System/StaticArrays17
+file F_0011D4A0 System/StaticArrays18
+file F_0011DB30 System/StaticArrays19
+file F_0011E1C0 System/StaticArrays20
+file F_0011E674 Library/MessageStudio
+file C_006D3C04 Resource/CtpkResource
+file C_006DBAC0 Menu/MapSlits
+file C_006DF750 Event/FlowPlayer
+note 00116538 The compiler makes one such function for each static array with a destructor; the static initializer registers it for the end of the program.
+note FieldAreaInfo One screen of the overworld's grid of 8 by 8; a large one covers two by two.
+note LMS_Message A file of texts (.msbt) that Message Studio, Nintendo's tool for a game's texts, has made.
+note LMS_Flowchart A file of flowcharts (.msbf): which message, branch or event follows which.
+note LMS_Project A file with what all texts of a game share (.msbp): colors, styles, tags, attributes.
+note LMS_Block One of the parts a file consists of, found by the four letters of its name. The index -1 stands for a missing one.
+note 0011F064 Lists the blocks of a file. Messages, flowcharts and projects begin alike, so this serves all three.
+note 0011EC9C In bytes; a tag (0E or 0F) counts with its parameters.
+note 0011E770 The nodes that a branch node leads to, one for each of its results.
+note 0011E728 -11 if the style has none; the font index does the same.
+note CtpkResource A package of textures (.ctpk), with a finished texture unit and its commands for each of them.
+note CtpkFile The head of the package; a CtpkTexture for each texture follows it.
+note 006019B8 The table is sorted by the hash of the path; among equal hashes the path decides.
+note MapSlits The cracks between the two worlds that the field map shows, as two meshes that pulse in rainbow colors: a small and a large picture, and while the map zooms one fades into the other.
+note MapSlit While it is free its first word leads to the next free one.
+note 0041E918 Tells the call that leads to this part of the commands how long it is.
+note 002C0B34 Writes the mesh that isn't being drawn, 29 slits at most of each size.
+note FlowPlayer Plays a flowchart of a .msbf file node by node: messages, questions, and events such as setting a flag, walking an actor or moving the camera.
+note LMS_FlowNode One step of a flowchart. What mKind and mParam mean depends on the type: event kind and its argument, branch kind and its argument, or for messages and jumps the number of the file in the message project.
+note 00715300 Set only while a flowchart is created: the Message Studio library asks for memory without saying from which heap.
+note 0030C4D0 0 is the speaker, 0x64 the player, 0x65 Zelda, 0xC8 to 0xCA the three NpcAttention, 1 to 0x4F a row of the table of actor kinds. Of several actors of a kind the one nearest to the player.
+note 0030BCD4 A branch goes on at the answer's node; 0xFFFF is the end of the flowchart.
+note 0030A434 Runs nodes until one has to wait: a message being read, a question not answered yet, or an event that takes time.
+note 0030A5B4 The low byte or half of the node's argument is mostly a number of an actor, rail or flag, the bytes above are its options. Map flags of kind 1, 2 and 3 are written as 1000, 2000 and 3000 plus the number.
+note 0030BE08 The file's name is cut out of the path of the .msflow file it was made from.
+note 004ED18C The trail is the actor TagCameraTrail that stands at the first point of the rail; 0 if there is none.
+note FlowBranchHandler Answers the branches of kind 0 to 2 for whoever has set it; without one the player's items decide.
+note 0070D61C Kinds of actors by the numbers that the flowcharts use for them, from 1.
+note 0070D5E8 Rows of the table of camera parameters by the number in the event cFlowEventKind_CameraToActor.
+note 0070D75C The event flags that branch kind 15 counts, one every 20 flags from 536 to 656.
+note 00708AA0 Row 0 is not used: it stands for the camera of the scene.
+note 0043C48C Does nothing in scenes 9 to 21 or while another page of the map is open.
+note 00584AA0 Is an event that moves the camera waiting or suspended? Then the one that ends does not wait until the camera is back.
+field FieldAreaInfo 4 sead::SafeString mName
+field FieldAreaInfo C u8 mRow
+field FieldAreaInfo D u8 mColumn
+field FieldAreaInfo E bool mIsLarge
+field FieldAreaInfo 10 sead::SafeString mLabel
+field LMS_Block 0 LMS_BlockData* mData
+field LMS_Block 4 char mName[4]
+field LMS_Block 8 s32 mSize
+field LMS_BlockData 0 s32 mNum
+field LMS_Message 0 void* mData
+field LMS_Message 4 s32 mDataSize
+field LMS_Message 8 u8 mEncoding
+field LMS_Message A u16 mBlockNum
+field LMS_Message C LMS_Block* mBlocks
+field LMS_Message 10 s32 mLabelBlock
+field LMS_Message 14 s32 mTextBlock
+field LMS_Message 18 s32 mAttributeBlock
+field LMS_Message 1C s32 mStyleBlock
+field LMS_Flowchart 0 void* mData
+field LMS_Flowchart 4 s32 mDataSize
+field LMS_Flowchart 8 u8 mEncoding
+field LMS_Flowchart A u16 mBlockNum
+field LMS_Flowchart C LMS_Block* mBlocks
+field LMS_Flowchart 10 s32 mFlowBlock
+field LMS_Flowchart 14 s32 mEntryBlock
+field LMS_Flowchart 18 s32 mReferenceBlock
+field LMS_Project 0 void* mData
+field LMS_Project 4 s32 mDataSize
+field LMS_Project 8 u8 mEncoding
+field LMS_Project A u16 mBlockNum
+field LMS_Project C LMS_Block* mBlocks
+field LMS_Project 10 s32 mColorLabelBlock
+field LMS_Project 14 s32 mColorBlock
+field LMS_Project 18 s32 mAttributeLabelBlock
+field LMS_Project 1C s32 mAttributeBlock
+field LMS_Project 20 s32 mAttributeListBlock
+field LMS_Project 24 s32 mTagGroupBlock
+field LMS_Project 28 s32 mTagBlock
+field LMS_Project 2C s32 mTagParameterBlock
+field LMS_Project 30 s32 mTagListBlock
+field LMS_Project 34 s32 mStyleBlock
+field LMS_Project 38 s32 mStyleLabelBlock
+field LMS_Project 3C s32 mContentsBlock
+field LMS_Color 0 u8 mR
+field LMS_Color 1 u8 mG
+field LMS_Color 2 u8 mB
+field LMS_Color 3 u8 mA
+field CtpkFile 6 u16 mTextureNum
+field CtpkFile 8 s32 mDataOffset
+field CtpkFile 10 s32 mHashTableOffset
+field CtpkTexture 0 s32 mPathOffset
+field CtpkTexture 4 s32 mDataSize
+field CtpkTexture 8 s32 mDataOffset
+field CtpkTexture C s32 mFormat
+field CtpkTexture 10 u16 mWidth
+field CtpkTexture 12 u16 mHeight
+field CtpkTexture 14 u8 mMipLevelNum
+field CtpkTexture 15 u8 mType
+field CtpkTexture 16 u16 mCubeDirection
+field CtpkTexture 18 s32 mMipSizesOffset
+field CtpkTexture 1C s32 mTimeStamp
+field CtpkResource B4 s32 mCommandBufferNum
+field CtpkResource B8 CommandBuffer* mCommandBuffers
+field CtpkResource BC s32 mTextureUnitNum
+field CtpkResource C0 nn::gr::TextureUnit* mTextureUnits
+field MapSlits 44 sead::ListNode mSlits
+field MapSlits 4C s32 mSlitNum
+field MapSlits 50 MapSlit* mFreeSlits
+field MapSlits 54 MapSlit* mSlitBufferStart
+field MapSlits 58 s32 mSlitMax
+field MapSlits 266C nn::gr::BindSymbol* mWorldMatrixSymbol
+field MapSlits 26F0 nn::gr::Combiner mCombiner
+field MapSlits 2784 nn::gr::BindSymbol mColorSymbol
+field MapSlits 278C nn::gr::TextureUnit mTextureUnits[2]
+field MapSlits 28FC sead::LookAtCamera mCamera
+field MapSlits 2954 sead::OrthoProjection mProjection
+field MapSlits 2A00 f32 mPhase
+field MapSlits 2A04 f32 mSmallAlpha
+field MapSlits 2A08 s32 mBufferIndex
+field MapSlit 0 sead::Vector3f mVertices[6]
+field MapSlit 48 s32 mIsLarge
+field MapSlit 4C sead::ListNode mListNode
+field MapSlitPosition 0 f32 mX
+field MapSlitPosition 4 f32 mY
+field LMS_FlowNode 0 FlowNodeType mType
+field LMS_FlowNode 4 s32 mParam
+field LMS_FlowNode 8 u16 mNextNode
+field LMS_FlowNode A u16 mKind
+field LMS_FlowNode C u16 mBranchNum
+field FlowPlayer 4 LMS_Flowchart* mFlowchart
+field FlowPlayer 8 s32 mNodeNum
+field FlowPlayer 1C Talker* mSpeaker
+field FlowPlayer 20 Talker* mMainTalker
+field FlowPlayer 24 Talker* mEventTalker
+field FlowPlayer 28 CameraRequest mStartCameraRequest
+field FlowPlayer 30 CameraRequest mCameraRequest
+field FlowPlayer 38 sead::Vector3f mCameraPosition
+field FlowPlayer 44 CameraParam mCameraParam
+field FlowPlayer 70 u16 mCameraFrames
+field FlowPlayer 74 f32 mCameraOffsetX
+field FlowPlayer 78 f32 mCameraOffsetZ
+field FlowPlayer 7C u16 mNodeFrames
+field FlowPlayer 80 Actor* mCameraActor
+field FlowPlayer 84 f32 mWalkSpeed
+field FlowPlayer 88 s32 mWalkParam
+field FlowPlayer 8C s32 mWalkActor
+field FlowPlayer 94 C_006E4A50 mFade
+field FlowPlayer CC bool mIsFadeDone
+field FlowPlayer D0 s32 mCameraTrailId
+field FlowPlayer D4 bool mCameraFollowsWalk
+field FlowPlayer D5 bool mIsCameraWaitSkipped
+field FlowPlayer D6 bool mIsTrailWaitSkipped
+field FlowPlayer D7 bool mIsItemRequested
+field FlowPlayer D8 bool mIsItemGiven
+field FlowPlayer D9 bool mHasFlowchart
+field FlowPlayer DA bool mIsSceneChangeRequested
+field FlowPlayer DB bool mIsSceneChangeStarted
+field FlowPlayer DC bool mIsSingleMessageShown
+field FlowPlayer DD bool mIsStarted
+field FlowPlayer E8 void* mFlowData
+field FlowPlayer EC u16 mStartNode
+field FlowPlayer EE u16 mNodeIndex
+field FlowPlayer F0 LMS_FlowNode* mNode
+field FlowPlayer 130 FlowBranchHandler* mBranchHandler
+field FlowPlayer 134 void* mEventHandler
+field FlowPlayer 138 s8 mNextScene
+field FlowPlayer 13C s32 mNextSceneArg1
+field FlowPlayer 140 u16 mNextSceneArg2
+field FlowFileEntry 0 sead::SafeString* mName
+field FlowFileEntry 4 s8 mArchive
+field CameraMgr 7C s32 mTrailId
+field Event 10 bool mUsesCamera
+slot FlowPlayer 10 void start(const sead::SafeString& label)
+slot FlowPlayer 14 void end()
+slot FlowPlayer 18 bool isMessageDone()
+slot FlowPlayer 1C s32 executeEvent()
+slot FlowPlayer 20 s32 evaluateBranch()
+slot FlowPlayer 24 void beginNode()
+slot FlowPlayer 28 bool isAtEnd()
+slot FlowPlayer 2C void finish()
+slot FlowPlayer 30 void closeMessage()
+slot FlowPlayer 34 void showMessage()
+slot FlowPlayer 38 void leaveMessage()
+slot FlowPlayer 3C void updateItemRequest()
+slot FlowPlayer 40 bool isActorInvolved(Actor* actor)
+slot FlowPlayer 44 Actor* getSpeakerActor()
+slot FlowPlayer 48 bool showSingleMessage(const sead::SafeString& fileName, const sead::SafeString& label)
+func 00116538 void destroyObjDemonBlueModelFileNames()
+func 0011AD94 void destroyActorNames()
+func 00116554 void destroyEnemyBubbleMaterialAnimNames()
+func 00116570 void destroyEnemyGueldManAnimNames()
+func 0011658C void destroyEnemyHinoxChargeAnimNames()
+func 001165A8 void destroyShadowModelNames()
+func 001165C4 void destroyMojJewelRockCandleMaterialAnimNames()
+func 001165E0 void destroyNpcFairyBigRupeeExtraAnimNames()
+func 001165FC void destroyGiriGiriResultTAnimNames()
+func 00116618 void destroyObjPictureZeldaModelFileNames()
+func 00116634 void destroyEnemyGueldManMaterialAnimNames()
+func 00116650 void destroyEnemyHinoxChargeMaterialAnimNames()
+func 0011666C void destroyObjPictureSahasPupilModelFileNames()
+func 00116688 void destroyEnemyGiiboAnimNames()
+func 001166A4 void destroyNpcMountaineerArrowPaneNames()
+func 001166C0 void destroyStaffRollCharacters()
+func 001166DC void destroyObjKinSta10ModelFileNames()
+func 001166F8 void destroyEnemyKuLandAnimNames()
+func 00116714 void destroyMojCurtainAnimNames()
+func 00116730 void destroyMojTelephoneArrowPaneNames()
+func 0011674C void destroyNpcMountaineerAnimTable()
+func 00116768 void destroyObjGtEvBottleMessageModelFileNames()
+func 00116784 void destroyEnemyOctorokAnimNames()
+func 001167A0 void destroyItemNames1()
+func 001167BC void destroyItemNames2()
+func 001167D8 void destroyMojCurtainMaterialAnimNames()
+func 001167F4 void destroyMojTelephoneAnimNames()
+func 00116810 void destroyMiniGameRSMgrArrowPaneNames()
+func 0011682C void destroyNpcMountaineerExtraAnimNames()
+func 00116848 void destroyObjMedusaModelFileNames()
+func 00116864 void destroyEnemyOmugaiAnimNames()
+func 00116880 void destroyMojTelephoneMaterialAnimNames()
+func 0011689C void destroyMiniGameRSMgrAnimNames()
+func 001168B8 void destroyNpcMountaineerLeftHandJointNames()
+func 001168D4 void destroyObjMapleArrowPaneNames()
+func 001168F0 void destroyObjGtEvSwordAModelFileNames()
+func 0011690C void destroyEnemyRupeeLikeAnimNames()
+func 00116928 void destroyItemNames3()
+func 00116944 void destroyMojBoardFallAnimNames()
+func 00116960 void destroyNpcMountaineerRightHandJointNames()
+func 0011697C void destroyObjMapleAnimNames()
+func 00116998 void destroyObjScarecrowAnimNames()
+func 001169B4 void destroyObjTurtleTurnModelFileNames()
+func 001169D0 void destroyEnemyZoraAnimNames()
+func 001169EC void destroyObjMapleBroomAnimNames()
+func 00116A08 void destroyObjTurtleWallModelFileNames()
+func 00116A24 void destroyMojDoorChurchArrowPaneNames()
+func 00116A40 void destroyObjOmugaiShellAnimNames()
+func 00116A5C void destroyArrowPaneNames1()
+func 00116A78 void destroyObjTurtleBulliedModelFileNames()
+func 00116A94 void destroyMojDoorChurchAnimNames()
+func 00116AB0 void destroyMojTombAnimNames()
+func 00116ACC void destroyMojWaterExitAnimNames()
+func 00116AE8 void destroyMojPushPullLowralStatueModelFileNames()
+func 00116B04 void destroyObjFlatLightArrowModelFileNames()
+func 00116B20 void destroyEnemyGapuraAnimNames()
+func 00116B3C void destroyEnemySoldierBombAnimNames()
+func 00116B58 void destroyObjPouchModelFileNames()
+func 00116B74 void destroyAreaDropArrowPaneNames()
+func 00116B90 void destroyArrowPaneNames2()
+func 00116BAC void destroyItemNames4()
+func 00116BC8 void destroyItemNames5()
+func 00116BE4 void destroyMojWindLArrowPaneNames()
+func 00116C00 void destroyObjTurtleBulliedArrowPaneNames()
+func 00116C1C void destroyObjTriForceModelFileNames()
+func 00116C38 void destroyMojSeesawMaterialAnimNames()
+func 00116C54 void destroyObjLittleBirdArrowPaneNames()
+func 00116C70 void destroyObjTurtleBulliedAnimNames()
+func 00116C8C void destroyObjJewelMaskModelFileNames()
+func 00116CA8 void destroyEnemyHipLoopAnimNames()
+func 00116CC4 void destroyMojDoorSwitchAnimNames()
+func 00116CE0 void destroyObjLittleBirdAnimNames()
+func 00116CFC void destroyObjBowOfLightModelFileNames()
+func 00116D18 void destroyMojDoorSwitchMaterialAnimNames()
+func 00116D34 void destroyNpcMediumArrowPaneNames()
+func 00116D50 void destroyObjLittleBirdMaterialAnimNames()
+func 00116D6C void destroyObjMapleBroomModelFileNames()
+func 00116D88 void destroyArrowPaneNames3()
+func 00116DA4 void destroyNpcMediumSubModelAnimTable()
+func 00116DC0 void destroyObjBoomerangItemNames()
+func 00116DDC void destroyObjTurtleTurnArrowPaneNames()
+func 00116DF8 void destroyTagCrossLavaGeneratorModelFileNames()
+func 00116E14 void destroyObjTurtleTurnAnimNames()
+func 00116E30 void destroyMiniGameRSPeaceModelFileNames()
+func 00116E4C void destroyMiniGameRSCrowlyModelFileNames()
+func 00116E68 void destroyEnemyBigIceGimosAnimNames()
+func 00116E84 void destroyEnemyGibdoAnimNames()
+func 00116EA0 void destroyNpcTurtleMotherArrowPaneNames()
+func 00116EBC void destroyMojHeartContainerModelFileNames()
+func 00116ED8 void destroyEnemyDeadRockAnimNames()
+func 00116EF4 void destroyNpcTurtleMotherAnimTable()
+func 00116F10 void destroyObjTriForceBraveArrowPaneNames()
+func 00116F2C void destroyMojWaterMoveStatueModelFileNames()
+func 00116F48 void destroyMojHeartPieceModelFileNames()
+func 00116F64 void destroyEnemyDeadRockMaterialAnimNames()
+func 00116F80 void destroyEnemyEyegoreAnimNames()
+func 00116F9C void destroyEnemyKuChaseAnimNames()
+func 00116FB8 void destroyObjTriForceBraveAnimNames()
+func 00116FD4 void destroyMojDoorBossModelFileNames()
+func 00116FF0 void destroyEnemyShooterAnimNames()
+func 0011700C void destroyArrowPaneNames4()
+func 00117028 void destroyMojDoorBossGanonModelFileNames()
+func 00117044 void destroyEnemyShooterBowAnimNames()
+func 00117060 void destroyNpcShopManKinStaArrowPaneNames()
+func 0011707C void destroyObjIceRodItemNames()
+func 00117098 void destroyMojDoorKeyModelFileNames()
+func 001170B4 void destroyMojSagesPlaceStepArrowPaneNames()
+func 001170D0 void destroyNpcShopManKinStaAnimTable()
+func 001170EC void destroyMojDoorHolocaustModelFileNames()
+func 00117108 void destroyMojSagesPlaceStepJointNames()
+func 00117124 void destroyNpcZoraQueenBigArrowPaneNames()
+func 00117140 void destroySRCSettingTArrowPaneNames()
+func 0011715C void destroyPinArrowPaneNames()
+func 00117178 void destroyMojDoorSwitchModelFileNames()
+func 00117194 void destroyMojSagesPlaceStepAnimNames()
+func 001171B0 void destroyNpcZoraQueenBigAnimTable()
+func 001171CC void destroySRCSettingTAnimNames()
+func 001171E8 void destroyMojDoorSwitchWindModelFileNames()
+func 00117204 void destroyNpcZoraQueenSmallAnimTable()
+func 00117220 void destroySRCSettingTPartsNames()
+func 0011723C void destroyMojDoorSwitchEastModelFileNames()
+func 00117258 void destroyObjTurtleWallArrowPaneNames()
+func 00117274 void destroySRCSettingTItemButtonNames()
+func 00117290 void destroyMojDoorSwitchGanonModelFileNames()
+func 001172AC void destroyObjTurtleWallAnimNames()
+func 001172C8 void destroySRCSettingTShoulderButtonNames()
+func 001172E4 void destroyMojDoorHouseModelFileNames()
+func 00117300 void destroyEnemyWirtShieldAnimNames()
+func 0011731C void destroySRCSettingTLevelAnimNames()
+func 00117338 void destroyMojMokuzouModelFileNames()
+func 00117354 void destroyMojDoorOreModelFileNames()
+func 00117370 void destroyHeartIconAnimNames()
+func 0011738C void destroyMojDoorChurchModelFileNames()
+func 001173A8 void destroyItemNames6()
+func 001173C4 void destroyMojSignboardArrowPaneNames()
+func 001173E0 void destroyNpcGuardManArrowPaneNames()
+func 001173FC void destroyMojDoorChurchSModelFileNames()
+func 00117418 void destroyMojDoorBossGanonAnimNames()
+func 00117434 void destroyMojSignboardModelNames()
+func 00117450 void destroyWallBreakBaseCollisionPaths()
+func 0011746C void destroyNpcGuardManAnimTable()
+func 00117488 void destroySelectWarpPointTArrowPaneNames()
+func 001174A4 void destroyMojDoorGanonModelFileNames()
+func 001174C0 void destroyMojDoorBossGanonMaterialAnimNames()
+func 001174DC void destroyMojDoorHyruleModelFileNames()
+func 001174F8 void destroyMojDoorHyruleSmallModelFileNames()
+func 00117514 void destroyMojDoorHyruleGateModelFileNames()
+func 00117530 void destroyEnemyLynelAnimNames()
+func 0011754C void destroyObjSandPillarItemNames()
+func 00117568 void destroyMojDoorWallHideWaterModelFileNames()
+func 00117584 void destroyEnemyDevilandItemNames()
+func 001175A0 void destroyItemNames7()
+func 001175BC void destroyMojDoorWallHideDokuroModelFileNames()
+func 001175D8 void destroyEnemyDevilandAnimNames()
+func 001175F4 void destroyMojCrossBoardArrowPaneNames()
+func 00117610 void destroyMojDoorWallHideCastleModelFileNames()
+func 0011762C void destroyMojCrossBoardModelNames()
+func 00117648 void destroyMojLavaUpAnimNames()
+func 00117664 void destroyObjFairyItemNames()
+func 00117680 void destroyMojWaterExitModelFileNames()
+func 0011769C void destroyNpcAttentionArrowPaneNames()
+func 001176B8 void destroyMojArrowWallModelFileNames()
+func 001176D4 void destroyMojLavaUpMaterialAnimNames()
+func 001176F0 void destroyObjFairyAnimNames()
+func 0011770C void destroyObjRentalItemArrowPaneNames()
+func 00117728 void destroyMojEyeStandModelFileNames()
+func 00117744 void destroyObjRentalItemMaterialAnimNames()
+func 00117760 void destroyMojBlockBoundModelFileNames()
+func 0011777C void destroyItemNames8()
+func 00117798 void destroyObjRentalItemAnimNames()
+func 001177B4 void destroyArrowPaneNames5()
+func 001177D0 void destroyMojFloorBreakHeraModelFileNames()
+func 001177EC void destroyMojFloorBreakDokuroModelFileNames()
+func 00117808 void destroyObjBombLMaterialAnimNames()
+func 00117824 void destroyMojFloorBreakDarkModelFileNames()
+func 00117840 void destroyObjBombLAnimNames()
+func 0011785C void destroyMojFloorBreakWaterModelFileNames()
+func 00117878 void destroyMojFloorBreakGanonModelFileNames()
+func 00117894 void destroyMojWallBreakDarkModelFileNames()
+func 001178B0 void destroyMojWallBreakHagureModelFileNames()
+func 001178CC void destroyNpcTurtleMotherModelFileNames()
+func 001178E8 void destroyArrowPaneNames6()
+func 00117904 void destroyMojWallBreakFieldLightModelFileNames()
+func 00117920 void destroyArrowPaneNames7()
+func 0011793C void destroyMojWallBreakFieldDarkModelFileNames()
+func 00117958 void destroyEnemySalamanderAnimNames()
+func 00117990 void destroyMojWallBreakBigMModelFileNames()
+func 001179AC void destroyEnemySalamanderMaterialAnimNames()
+func 001179E4 void destroyMojWallBreakBigLModelFileNames()
+func 00117A00 void destroyEnemyZazakkuAnimNames()
+func 00117A1C void destroyArrowPaneNames8()
+func 00117A38 void destroyMojWallBreakBigGanonModelFileNames()
+func 00117A54 void destroyEnemyZazakkuMaterialAnimNames()
+func 00117A70 void destroyNpcZeldaArrowPaneNames()
+func 00117A8C void destroyMojWallBreakCaveModelFileNames()
+func 00117AA8 void destroyNpcZeldaAnimTable()
+func 00117AC4 void destroyMojWallBreakO37ModelFileNames()
+func 00117AE0 void destroyMojSwitchWaterAnimNames()
+func 00117AFC void destroyNpcZeldaDemoAnimTable()
+func 00117B18 void destroyObjPictureZeldaArrowPaneNames()
+func 00117B34 void destroyMojWallBreakO33AModelFileNames()
+func 00117B50 void destroyMojSwitchWaterMaterialAnimNames()
+func 00117B6C void destroyObjPictureZeldaAnimNames()
+func 00117B88 void destroyMojWallBreakO33BModelFileNames()
+func 00117BA4 void destroyObjPictureZeldaMaterialAnimNames()
+func 00117BC0 void destroyMojWallBreakHouseDarkModelFileNames()
+func 00117BDC void destroyEnemyKodongoAnimNames()
+func 00117BF8 void destroyArrowPaneNames9()
+func 00117C14 void destroyEnemyTogegomaModelFileNames()
+func 00117C30 void destroyArrowPaneNames10()
+func 00117C4C void destroyMojWallBreakGateDarkModelFileNames()
+func 00117C68 void destroyMojPillarUpModelFileNames()
+func 00117C84 void destroyMojPillarUpLModelFileNames()
+func 00117CA0 void destroyMojSeesawModelFileNames()
+func 00117CBC void destroyEnemyHinoxAnimNames()
+func 00117CD8 void destroyMojCubeBreakModelFileNames()
+func 00117CF4 void destroyNpcFollowerArrowPaneNames()
+func 00117D10 void destroyObjSquirrelAnimNames()
+func 00117D2C void destroyMojBoardFallModelFileNames()
+func 00117D48 void destroyNpcFollowerAnimTable()
+func 00117D64 void destroyMojTrapFloatModelFileNames()
+func 00117D80 void destroyMojLavaUpModelFileNames()
+func 00117D9C void destroyEnemyBiriAnimNames()
+func 00117DB8 void destroyMojSwitchColorModelFileNames()
+func 00117DD4 void destroyItemNames9()
+func 00117DF0 void destroyMojSwitchHitModelFileNames()
+func 00117E0C void destroyEnemyGimosAnimNames()
+func 00117E28 void destroyEnemyFallMasterModelFileNames()
+func 00117E44 void destroyArrowPaneNames11()
+func 00117E60 void destroyMojSwitchTileDokuroOctagonModelFileNames()
+func 00117E7C void destroyEnemyGimosMaterialAnimNames()
+func 00117E98 void destroyMojSwitchTileEastOctagonModelFileNames()
+func 00117EB4 void destroyMojSwitchTileEastSquareModelFileNames()
+func 00117ED0 void destroyMojSwitchTileSandOctagonModelFileNames()
+func 00117EEC void destroyMojSwitchTileGanonOctagonModelFileNames()
+func 00117F08 void destroyMojSwitchTileHagureOctagonModelFileNames()
+func 00117F24 void destroyMojBeamosAnimNames()
+func 00117F40 void destroyObjBombItemNames()
+func 00117F5C void destroySellKimoTAnimNames()
+func 00117F78 void destroyMojSwitchStepModelFileNames()
+func 00117F94 void destroyMojBeamosMaterialAnimNames()
+func 00117FB0 void destroySellKimoTPartsNames()
+func 00117FCC void destroyMojSwitchCandleModelFileNames()
+func 00117FE8 void destroySellKimoTShoulderButtonNames()
+func 00118004 void destroyMojSwitchSunlightModelFileNames()
+func 00118020 void destroyNpcBirdLiftArrowPaneNames()
+func 0011803C void destroyGameOverTArrowPaneNames()
+func 00118058 void destroySellKimoTTextPaneNames()
+func 00118074 void destroyMojCandleFloorModelFileNames()
+func 00118090 void destroyNpcBirdLiftAnimNames()
+func 001180AC void destroyEnemyLikeLikeModelFileNames()
+func 001180C8 void destroyMojCandleFloorHyruleModelFileNames()
+func 001180E4 void destroyPauseTArrowPaneNames()
+func 00118100 void destroyMojCandleWallModelFileNames()
+func 0011811C void destroyPauseTFirstButtonNames()
+func 00118138 void destroyMojCandleWallDokuroModelFileNames()
+func 00118154 void destroyArrowPaneNames12()
+func 00118170 void destroyPauseTSecondButtonNames()
+func 0011818C void destroyMojCandleWallWindModelFileNames()
+func 001181A8 void destroyEnemyBeeItemNames()
+func 001181C4 void destroyMojCandleWallWindOutSideModelFileNames()
+func 001181E0 void destroyEnemyBeeAnimNames()
+func 001181FC void destroyMojNeedleRollerModelFileNames()
+func 00118218 void destroyEnemyBeeMaterialAnimNames()
+func 00118234 void destroyNpcStandardDefaultArrowPaneNames()
+func 00118250 void destroyNpcStandardWalkAnimTable()
+func 0011826C void destroyMojTreasureBoxLModelFileNames()
+func 00118288 void destroyMojTreasureBoxSModelFileNames()
+func 001182A4 void destroyMojCrossBoardModelFileNames()
+func 001182C0 void destroyMojBoardHookModelFileNames()
+func 001182DC void destroyEnemyRupeeLikeModelFileNames()
+func 001182F8 void destroyObjFirePillarModelNames()
+func 00118314 void destroyTagItemEventArrowPaneNames()
+func 00118330 void destroyStadiumBArrowPaneNames()
+func 0011834C void destroyScreenBArrowPaneNames()
+func 00118368 void destroyMojIcePillarModelFileNames()
+func 00118384 void destroyFlatLinkModelPaths()
+func 001183A0 void destroyMojTombNormalModelFileNames()
+func 001183BC void destroyMojTombBoneAModelFileNames()
+func 001183D8 void destroyMojTombStairsModelFileNames()
+func 001183F4 void destroyMojFanSModelFileNames()
+func 00118410 void destroyMojFanLModelFileNames()
+func 0011842C void destroyMojOutFanSModelFileNames()
+func 00118448 void destroyEnemySandBossAnimNames()
+func 00118464 void destroyMojJumpStandAnimNames()
+func 00118480 void destroyMojOutFanLModelFileNames()
+func 0011849C void destroyEnemySandBossMaterialAnimNames()
+func 001184B8 void destroyMojJumpStandMaterialAnimNames()
+func 001184D4 void destroyMojWindSModelFileNames()
+func 001184F0 void destroyMojWaterFlowModelFileNames()
+func 0011850C void destroyObjMapleModelFileNames()
+func 0011854C void destroyReactionDamageNames()
+func 00118568 void destroyReactionGroupNames()
+func 00118584 void destroyReactionWeaponNames()
+func 001185A0 void destroyEffectFileNames()
+func 001185BC void destroyItemNames10()
+func 001185D8 void destroyLayoutUserDataNames()
+func 001185F4 void destroyLightNames()
+func 00118610 void destroyExtraNames()
+func 0011862C void destroyActionInfos()
+func 00118668 void destroyMojWaterModel1ModelFileNames()
+func 00118684 void destroyMojWaterModel2ModelFileNames()
+func 001186A0 void destroyEnemyMoldwormModelNames()
+func 001186BC void destroyMojWaterModel3ModelFileNames()
+func 001186D8 void destroyEnemyMoldwormAnimNames()
+func 001186F4 void destroyMojWaterModel4ModelFileNames()
+func 00118710 void destroyEnemyMoldwormDamageAnimNames()
+func 0011872C void destroyMojWaterModel5ModelFileNames()
+func 00118748 void destroyArrowPaneNames13()
+func 00118764 void destroyMojWaterModel6ModelFileNames()
+func 00118780 void destroyEnemyPoeArrowPaneNames()
+func 0011879C void destroyMojWaterModel7ModelFileNames()
+func 001187B8 void destroyEnemyPoeAnimNames()
+func 001187D4 void destroyMojWaterModel8ModelFileNames()
+func 001187F0 void destroyMojQuicksandModelFileNames()
+func 0011880C void destroyMojQuicksandFallModelFileNames()
+func 00118828 void destroyEnemyHagureHeadModelFileNames()
+func 00118844 void destroyArrowPaneNames14()
+func 00118860 void destroyAreaMapArrowArrowPaneNames()
+func 0011887C void destroyMojQuicksandFlowModelFileNames()
+func 00118898 void destroyEnemyStalfosAnimNames()
+func 001188B4 void destroyMojQuicksandF3SModelFileNames()
+func 001188D0 void destroyMojQuicksandF3WModelFileNames()
+func 001188EC void destroyNpcStandardArrowPaneNames()
+func 00118908 void destroyMojQuicksandBossModelFileNames()
+func 00118924 void destroyNpcPriestAnimTable()
+func 00118940 void destroyMojBossSandModelFileNames()
+func 0011895C void destroyNpcOldLadyAnimTable()
+func 00118978 void destroyMojBossSandThroughModelFileNames()
+func 00118994 void destroyItemNames11()
+func 001189B0 void destroyNpcBugBoyAnimTable()
+func 001189CC void destroyObjKinStaArrowPaneNames()
+func 001189E8 void destroyArrowPaneNames15()
+func 00118A04 void destroyMojJumpStandSModelFileNames()
+func 00118A20 void destroyNpcBlacksmithUraAnimTable()
+func 00118A3C void destroyObjKinStaAnimNames()
+func 00118A58 void destroyMojJumpStandLModelFileNames()
+func 00118A74 void destroyNpcBlacksmithWifeAnimTable()
+func 00118A90 void destroyObjKinStaMaterialAnimNames()
+func 00118AAC void destroyMojLiftJumpStandLModelFileNames()
+func 00118AC8 void destroyNpcLakeManAnimTable()
+func 00118AE4 void destroyObjKinStaWaterAnimNames()
+func 00118B00 void destroyMojLiftJumpStandCaveModelFileNames()
+func 00118B1C void destroyNpcMobWomanUraAnimTable()
+func 00118B38 void destroyObjKinStaWaterMaterialAnimNames()
+func 00118B54 void destroyArrowPaneNames16()
+func 00118B70 void destroyEnemyHagureShieldModelFileNames()
+func 00118B8C void destroyArrowPaneNames17()
+func 00118BA8 void destroyAreaMapArrowInAnimNames()
+func 00118BC4 void destroyMojLiftIceModelFileNames()
+func 00118BE0 void destroyEnemyIronSoldierAnimNames()
+func 00118BFC void destroyNpcDwarfAnimTable()
+func 00118C18 void destroyMojVolcanicRockModelFileNames()
+func 00118C34 void destroyEnemyIronSoldierModelNames()
+func 00118C50 void destroyNpcDwarfUraAnimTable()
+func 00118C6C void destroyMojSignboardModelFileNames()
+func 00118C88 void destroyEnemyIronSoldierGreatModelNames()
+func 00118CA4 void destroyNpcCustomerAnimTable()
+func 00118CC0 void destroyMojSignboardRentalModelFileNames()
+func 00118CDC void destroyNpcCustomerUraAnimTable()
+func 00118CF8 void destroyMojSignboardStoneModelFileNames()
+func 00118D14 void destroyNpcItemHusbandAnimTable()
+func 00118D30 void destroyMojTelephoneModelFileNames()
+func 00118D4C void destroyNpcMaskPriestAnimTable()
+func 00118D68 void destroyMojTelephoneDarkModelFileNames()
+func 00118D84 void destroyNpcBardFluteUraAnimTable()
+func 00118DA0 void destroyMojSagesPlaceStepModelFileNames()
+func 00118DBC void destroyNpcCommanderUraAnimTable()
+func 00118DD8 void destroyMojGuruGuruBarModelFileNames()
+func 00118DF4 void destroyNpcStandardStepAnimTable()
+func 00118E10 void destroyMojIceCubeModelFileNames()
+func 00118E2C void destroyNpcStandardTalkAnimTable()
+func 00118E48 void destroyObjHookShotItemNames()
+func 00118E64 void destroyEnemyHagureBossModelFileNames()
+func 00118E80 void destroyMojSignboardStoneArrowPaneNames()
+func 00118E9C void destroyTagRupeeFountainAmountNames()
+func 00118EB8 void destroyAreaMapArrowOutAnimNames()
+func 00118ED4 void destroyMojBarrierModelFileNames()
+func 00118EF0 void destroyMojLoruleBarrierModelFileNames()
+func 00118F0C void destroyObjKokkoArrowPaneNames()
+func 00118F28 void destroyMojSwitchPullModelFileNames()
+func 00118F44 void destroyObjKokkoAnimNames()
+func 00118F60 void destroyMojStatueHintModelFileNames()
+func 00118F7C void destroyMojBeamosModelFileNames()
+func 00118F98 void destroyMojWindowSunlightModelFileNames()
+func 00118FB4 void destroyMojSunlightModelFileNames()
+func 00118FD0 void destroyMojJewelRockCandleModelFileNames()
+func 00118FEC void destroyMojRaftModelFileNames()
+func 00119008 void destroyMojLargeRaftModelFileNames()
+func 00119024 void destroySoundItemNames()
+func 00119040 void destroyObjSandPillarModelFileNames()
+func 0011905C void destroySRCJudgeTPaneNames()
+func 00119078 void destroyMojSoliderPaintModelFileNames()
+func 00119094 void destroyMojHeartPaintModelFileNames()
+func 001190B0 void destroyMojRupeePaintModelFileNames()
+func 001190CC void destroyMojTileTornadoModelFileNames()
+func 001190E8 void destroyMojCaveZoraSpringModelFileNames()
+func 00119104 void destroyPlayerObjectArrowPaneNames()
+func 00119120 void destroyMojPebbleLightModelFileNames()
+func 0011913C void destroyArrowPaneNames18()
+func 00119158 void destroyMojPebbleDarkModelFileNames()
+func 00119174 void destroyArrowPaneNames19()
+func 00119190 void destroyMojSwitchTongueModelFileNames()
+func 001191AC void destroyMojCaveZoraPillarModelFileNames()
+func 001191C8 void destroyMojHyruleSoliderPaintModelFileNames()
+func 001191E4 void destroyObjIceFloorModelFileNames()
+func 00119200 void destroyPauseMenuArrowPaneNames()
+func 0011921C void destroyMojDoorKeyAnimNames()
+func 00119238 void destroySRCJudgeTAnimNames()
+func 00119254 void destroyMojBarrierIbaraModelFileNames()
+func 00119270 void destroyMojCurtainModelFileNames()
+func 0011928C void destroyMojCloudModelFileNames()
+func 001192A8 void destroyMojDiaryModelFileNames()
+func 001192C4 void destroyMassYukaByunHeraModelFileNames()
+func 001192E0 void destroyMassYukaByunGanonModelFileNames()
+func 001192FC void destroyMassYukaByunSandModelFileNames()
+func 00119318 void destroyMassGrassModelFileNames()
+func 00119334 void destroyMassGrassDarkModelFileNames()
+func 00119350 void destroyMassGrassHoleModelFileNames()
+func 0011936C void destroyObjIcicleModelFileNames()
+func 00119388 void destroyCrossBattleResultArrowPaneNames()
+func 001193A4 void destroyPauseMenuItemNames()
+func 001193C0 void destroyMassLawnLightModelFileNames()
+func 001193DC void destroyMassLawnDarkModelFileNames()
+func 001193F8 void destroyMassShrubLightModelFileNames()
+func 00119414 void destroyMassIceBlockModelFileNames()
+func 00119430 void destroyMassRockModelFileNames()
+func 0011944C void destroyMassRockLModelFileNames()
+func 00119468 void destroyMassRockSDarkModelFileNames()
+func 00119484 void destroyMassRockLDarkModelFileNames()
+func 001194A0 void destroyMassPotLightModelFileNames()
+func 001194BC void destroyMassPotSkullModelFileNames()
+func 001194D8 void destroyObjIceFloatingModelFileNames()
+func 001194F4 void destroyItemNames12()
+func 00119510 void destroyCrossBattleResultItemNames()
+func 0011952C void destroyArrowPaneNames20()
+func 00119548 void destroyTagMiniGameTowerStartArrowPaneNames()
+func 00119564 void destroyMassPillarUpModelFileNames()
+func 00119580 void destroyObjSandRodItemNames()
+func 0011959C void destroyMassPillarUpLModelFileNames()
+func 001195B8 void destroyMassHammerStopLightModelFileNames()
+func 001195D4 void destroyMassHammerStopDarkModelFileNames()
+func 001195F0 void destroyMassTreeModelFileNames()
+func 0011960C void destroyMassTreeDModelFileNames()
+func 00119628 void destroyMassTreeSmallModelFileNames()
+func 00119644 void destroyMassTreeStumpModelFileNames()
+func 00119660 void destroyMassTreeStumpDModelFileNames()
+func 0011967C void destroyMassTreeLightYellowModelFileNames()
+func 00119698 void destroyPlayerObjectModelFileNames()
+func 001196B4 void destroyCongratulationWindowTAnimNames()
+func 001196D0 void destroyMassTreeDarkYellowModelFileNames()
+func 001196EC void destroyMassTreeDarkRedModelFileNames()
+func 00119708 void destroyMassTreeAppleModelFileNames()
+func 00119724 void destroyMassYukaPeraWindModelFileNames()
+func 00119740 void destroyMassYukaPeraDarkModelFileNames()
+func 0011975C void destroyMassTileIceModelFileNames()
+func 00119778 void destroyMassRupeeModelFileNames()
+func 00119794 void destroyMapVRSimpleModelFileNames()
+func 001197B0 void destroyAreaChangeSceneModelFileNames()
+func 001197CC void destroySceneEnvCharacterLightKeys()
+func 001197E8 void destroyAreaWarpTileModelFileNames()
+func 00119804 void destroySceneEnvBackgroundLightKeys()
+func 00119820 void destroyMiniGameRSMgrModelFileNames()
+func 0011983C void destroyArrowPaneNames21()
+func 00119858 void destroyNpcMobmanModelFileNames()
+func 00119874 void destroySceneEnvFixedLightKeys()
+func 00119890 void destroyNpcMobwomanModelFileNames()
+func 001198AC void destroySceneEnvFogKeys()
+func 001198C8 void destroyNpcCrossOldManModelFileNames()
+func 001198E4 void destroySceneEnvScopeKeys()
+func 00119900 void destroyNpcShadowLinkModelFileNames()
+func 0011991C void destroyNpcShopManItemModelFileNames()
+func 00119938 void destroyNpcShopManItemUraModelFileNames()
+func 00119954 void destroyArrowPaneNames22()
+func 00119970 void destroyNpcShopManItemLakeModelFileNames()
+func 0011998C void destroyNpcShopManItemLakeUraModelFileNames()
+func 001199A8 void destroyNpcShopManRentalModelFileNames()
+func 001199C4 void destroyNpcZeldaModelFileNames()
+func 001199E0 void destroyMiniGameRSObjModelFileNames()
+func 001199FC void destroyArrowPaneNames23()
+func 00119A54 void destroyReactionReleaseNames()
+func 00119A70 void destroyFontInfos()
+func 00119A8C void destroyPlayerAnimInfos()
+func 00119AA8 void destroyNpcZeldaDemoModelFileNames()
+func 00119AC4 void destroyItemNames13()
+func 00119AE0 void destroyNpcSoldierModelFileNames()
+func 00119AFC void destroyNpcFortuneGirlModelFileNames()
+func 00119B18 void destroyNpcShopManFortuneUraModelFileNames()
+func 00119B34 void destroyNpcDanpeiModelFileNames()
+func 00119B50 void destroyNpcDanpeiUraModelFileNames()
+func 00119B6C void destroyNpcMediumModelFileNames()
+func 00119B88 void destroyNpcPriestGirlModelFileNames()
+func 00119BA4 void destroyNpcPriestModelFileNames()
+func 00119BC0 void destroyNpcPriestUraModelFileNames()
+func 00119BDC void destroyObjAppleRedModelFileNames()
+func 00119BF8 void destroyArrowPaneNames24()
+func 00119C14 void destroyTimeUpTAnimNames()
+func 00119C30 void destroyMGCommonTextArrowPaneNames()
+func 00119C4C void destroySRCShadowLinkInfoBArrowPaneNames()
+func 00119C68 void destroyNpcOldLadyModelFileNames()
+func 00119C84 void destroyNpcOldLadyUraModelFileNames()
+func 00119CA0 void destroyWarpChoicesArrowPaneNames()
+func 00119CBC void destroyNpcBugBoyModelFileNames()
+func 00119CD8 void destroyNpcMiddleManModelFileNames()
+func 00119CF4 void destroyNpcMiddleLadyModelFileNames()
+func 00119D10 void destroyEnemySoldierAnimNames()
+func 00119D2C void destroyNpcSahasrahlaModelFileNames()
+func 00119D48 void destroyEnemyTogegomaAnimNames()
+func 00119D64 void destroyNpcSahasGirlModelFileNames()
+func 00119D80 void destroyEnemyTogegomaEyeAnimNames()
+func 00119D9C void destroyNpcWoodcutterModelFileNames()
+func 00119DB8 void destroyEnemyTogegomaMaterialAnimNames()
+func 00119DD4 void destroyPlayerStateMgrArrowPaneNames()
+func 00119DF0 void destroyNpcWoodGirlModelFileNames()
+func 00119E0C void destroyPlayerStateInfos()
+func 00119E28 void destroyNpcShopManMagicModelFileNames()
+func 00119E44 void destroyObjAppleGreenModelFileNames()
+func 00119E60 void destroyMojHeartContainerArrowPaneNames()
+func 00119E7C void destroyTimeUpTPaneNames()
+func 00119E98 void destroyMGCommonTextPaneNames()
+func 00119EB4 void destroySRCShadowLinkInfoBAnimNames()
+func 00119ED0 void destroyNpcShopManMagicUraModelFileNames()
+func 00119EEC void destroyNpcShopManStallkeeperModelFileNames()
+func 00119F08 void destroyNpcZoraQueenBigModelFileNames()
+func 00119F24 void destroyNpcZoraQueenSmallModelFileNames()
+func 00119F40 void destroyEnemyWirtBodyAnimNames()
+func 00119F5C void destroyNpcZoraAttendantModelFileNames()
+func 00119F78 void destroyEnemyWirtBodyMaterialAnimNames()
+func 00119F94 void destroyNpcThiefModelFileNames()
+func 00119FB0 void destroyNpcInpaModelFileNames()
+func 00119FCC void destroyNpcMapleModelFileNames()
+func 00119FE8 void destroyEnemyJewelRockAnimNames()
+func 0011A004 void destroyNpcBlacksmithModelFileNames()
+func 0011A020 void destroyEnemyJewelRockMaterialAnimNames()
+func 0011A03C void destroyNpcBlacksmithUraModelFileNames()
+func 0011A058 void destroyEnemyHagureBossModelNames()
+func 0011A074 void destroyEnemyJewelRockMaskModelNames()
+func 0011A090 void destroyMojSwitchWaterModelFileNames()
+func 0011A0AC void destroyTimeUpTPicturePaneNames()
+func 0011A0C8 void destroyLinkCheckerArrowPaneNames()
+func 0011A0E4 void destroySRCShadowLinkInfoBLevelAnimNames()
+func 0011A100 void destroyNpcHintGhostModelFileNames()
+func 0011A11C void destroyEnemyHagureBossAnimNames()
+func 0011A138 void destroyEnemyHockBockAnimNames()
+func 0011A154 void destroyEnemyJewelRockSecondMaskNames()
+func 0011A170 void destroyNpcFairyBigModelFileNames()
+func 0011A18C void destroyEnemyHagureBossHardFireNames()
+func 0011A1A8 void destroyEnemyHockBockBodyAnimNames()
+func 0011A1C4 void destroyEnemyJewelRockMaskJointNames()
+func 0011A1E0 void destroyNpcFairyBigRupeeModelFileNames()
+func 0011A1FC void destroyEnemyHagureBossSoftFireNames()
+func 0011A218 void destroyEnemyJewelRockLimbMeshNames()
+func 0011A234 void destroyNpcBirdLiftModelFileNames()
+func 0011A250 void destroyEnemyJewelRockPartJointNames()
+func 0011A26C void destroyNpcBlacksmithWifeModelFileNames()
+func 0011A288 void destroyEnemyJewelRockLimbBreakEffectNames()
+func 0011A2A4 void destroyNpcBlacksmithWifeUraModelFileNames()
+func 0011A2C0 void destroyEnemyJewelRockLimbBreakNEffectNames()
+func 0011A2DC void destroyNpcLakeManModelFileNames()
+func 0011A2F8 void destroyEnemyJewelRockDarkEffectNames()
+func 0011A314 void destroyNpcGuardManModelFileNames()
+func 0011A330 void destroyEnemyJewelRockHeadJointNames()
+func 0011A34C void destroyNpcShopManKinStaModelFileNames()
+func 0011A368 void destroyNpcGhostGanonModelFileNames()
+func 0011A384 void destroyObjEyeBallModelFileNames()
+func 0011A3A0 void destroyArrowPaneNames25()
+func 0011A3BC void destroyTutorialItemsB()
+func 0011A3D8 void destroyNpcKakarikoGirlModelFileNames()
+func 0011A3F4 void destroyNpcKakarikoBoyModelFileNames()
+func 0011A410 void destroyEnemyShadowLinkItemNames()
+func 0011A42C void destroyNpcHildaModelFileNames()
+func 0011A448 void destroyNpcMiddleLadyUraModelFileNames()
+func 0011A464 void destroyNpcMiddleManUraModelFileNames()
+func 0011A480 void destroyNpcMobManUraModelFileNames()
+func 0011A49C void destroyArrowPaneNames26()
+func 0011A4B8 void destroyNpcMobWomanUraModelFileNames()
+func 0011A4D4 void destroyNpcCommanderModelFileNames()
+func 0011A4F0 void destroyNpcMountaineerModelFileNames()
+func 0011A50C void destroyNpcDwarfModelFileNames()
+func 0011A528 void destroyObjKeySmallModelFileNames()
+func 0011A544 void destroyItemNames14()
+func 0011A560 void destroyMojDoorBossAnimNames()
+func 0011A57C void destroyDigitalTimerTAnimNames()
+func 0011A598 void destroyNpcDwarfUraModelFileNames()
+func 0011A5B4 void destroyNpcClimberModelFileNames()
+func 0011A5D0 void destroyNpcMilkBarMasterModelFileNames()
+func 0011A5EC void destroyNpcMilkBarMasterUraModelFileNames()
+func 0011A608 void destroyNpcBridgeManModelFileNames()
+func 0011A624 void destroyEnemyDegTailModelNames()
+func 0011A640 void destroyNpcBridgeManUraModelFileNames()
+func 0011A65C void destroyEnemyDegTailBody1AnimNames()
+func 0011A678 void destroyNpcShopManBombModelFileNames()
+func 0011A694 void destroyEnemyDegTailBody2AnimNames()
+func 0011A6B0 void destroyNpcCustomerModelFileNames()
+func 0011A6CC void destroyEnemyDegTailBody3AnimNames()
+func 0011A6E8 void destroyNpcCustomerUraModelFileNames()
+func 0011A704 void destroyEnemyDegTailBody1MaterialAnimNames()
+func 0011A720 void destroyNpcDressWomanModelFileNames()
+func 0011A73C void destroyEnemyDegTailBody2MaterialAnimNames()
+func 0011A758 void destroyMiniGameRSPotModelFileNames()
+func 0011A774 void destroyAreaEventTalkTutorialArrowPaneNames()
+func 0011A790 void destroyMojCaveZoraSpringMaterialAnimNames()
+func 0011A7AC void destroyTutorialItemsA()
+func 0011A7C8 void destroyNpcItemHusbandModelFileNames()
+func 0011A7E4 void destroyEnemyDegTailBody3MaterialAnimNames()
+func 0011A800 void destroyNpcMaskPriestModelFileNames()
+func 0011A81C void destroyNpcMaskWomanModelFileNames()
+func 0011A838 void destroyNpcMaskManModelFileNames()
+func 0011A854 void destroyNpcShopManGoldenBeeModelFileNames()
+func 0011A870 void destroyNpcScholarModelFileNames()
+func 0011A88C void destroyNpcGossipManModelFileNames()
+func 0011A8A8 void destroyNpcDungeonStartModelFileNames()
+func 0011A8C4 void destroyNpcDungeonGoalModelFileNames()
+func 0011A8E0 void destroyNpcBardUraModelFileNames()
+func 0011A8FC void destroyObjPotLightModelFileNames()
+func 0011A918 void destroyArrowPaneNames27()
+func 0011A934 void destroyNpcBardFluteUraModelFileNames()
+func 0011A950 void destroyNpcCommanderUraModelFileNames()
+func 0011A96C void destroyNpcThiefGirlMaskModelFileNames()
+func 0011A988 void destroyEnemyBlackShueyesAnimNames()
+func 0011A9A4 void destroyNpcGameKokkoModelFileNames()
+func 0011A9C0 void destroyEnemyBlackShueyesMaterialAnimNames()
+func 0011A9DC void destroyNpcGameGiriGiriModelFileNames()
+func 0011A9F8 void destroyNpcGameGiriGiriUraModelFileNames()
+func 0011AA14 void destroyNpcGameRaceStartModelFileNames()
+func 0011AA30 void destroyNpcGameRaceGoalModelFileNames()
+func 0011AA4C void destroyNpcGameTreasureModelFileNames()
+func 0011AA68 void destroyNpcGameTreasureUraModelFileNames()
+func 0011AA84 void destroyObjPotSkullModelFileNames()
+func 0011AAA0 void destroyNpcGameTowerModelFileNames()
+func 0011AABC void destroyNpcGameStadiumModelFileNames()
+func 0011AAD8 void destroyNpcGameStadiumGirlModelFileNames()
+func 0011AAF4 void destroyNpcGameOctorokModelFileNames()
+func 0011AB10 void destroyNpcMediumGanonModelFileNames()
+func 0011AB2C void destroyItemNames15()
+func 0011AB48 void destroyNpcFollowerModelFileNames()
+func 0011AB64 void destroyNpcHinoxModelFileNames()
+func 0011AB80 void destroyNpcBardModelFileNames()
+func 0011AB9C void destroyNpcBardLuteModelFileNames()
+func 0011ABB8 void destroyNpcTreasureHunterLightModelFileNames()
+func 0011ABD4 void destroyObjHeartModelFileNames()
+func 0011ABF0 void destroyNpcTreasureHunterDarkModelFileNames()
+func 0011AC0C void destroyNpcTreasureHunterGraveModelFileNames()
+func 0011AC28 void destroyNpcKinStaModelFileNames()
+func 0011AC44 void destroyNpcKokkoBigModelFileNames()
+func 0011AC60 void destroyEnemyShadowLinkModelFileNames()
+func 0011AC7C void destroyEnemyAmosModelFileNames()
+func 0011AC98 void destroyEnemyGimosModelFileNames()
+func 0011ACB4 void destroyEnemyMediumArrowPaneNames()
+func 0011ACD0 void destroyEnemyIceGimosModelFileNames()
+func 0011ACEC void destroyEnemyMediumAnimNames()
+func 0011AD08 void destroyEnemyBigIceGimosModelFileNames()
+func 0011AD24 void destroyEnemyMediumStickAnimNames()
+func 0011AD40 void destroyEnemyFireGimosModelFileNames()
+func 0011AD5C void destroyEnemyMediumFlatAnimNames()
+func 0011AD78 void destroyObjFirePillarModelFileNames()
+func 0011ADB0 void destroyReactionDamageAttrNames()
+func 0011ADCC void destroySceneEnvNames()
+func 0011ADE8 void destroyCrossBoardHints()
+func 0011AE04 void destroyArrowPaneNames28()
+func 0011AE20 void destroyResourceHeapNames()
+func 0011AE3C void destroyEnemyGueldManModelFileNames()
+func 0011AE58 void destroyEnemyBuzzBlobModelFileNames()
+func 0011AE74 void destroyEnemyLeeverModelFileNames()
+func 0011AE90 void destroyEnemyIronBallModelFileNames()
+func 0011AEAC void destroyEnemyStalModelFileNames()
+func 0011AEC8 void destroyEnemyStalfosModelFileNames()
+func 0011AEE4 void destroyEnemyTektightModelFileNames()
+func 0011AF00 void destroyEnemyPametModelFileNames()
+func 0011AF1C void destroyEnemyRopaModelFileNames()
+func 0011AF38 void destroyEnemyRopeModelFileNames()
+func 0011AF54 void destroyObjTornadeModelFileNames()
+func 0011AF70 void destroyEnemyPawnModelFileNames()
+func 0011AF8C void destroyEnemyCrowlyModelFileNames()
+func 0011AFA8 void destroyEnemyKyuneModelFileNames()
+func 0011AFC4 void destroyEnemyTailModelFileNames()
+func 0011AFE0 void destroyEnemyUraTailModelFileNames()
+func 0011AFFC void destroyEnemyDegTailModelFileNames()
+func 0011B018 void destroyEnemyDegTail2ModelFileNames()
+func 0011B034 void destroyEnemyEyegoreModelFileNames()
+func 0011B050 void destroyEnemyBlueEyegoreModelFileNames()
+func 0011B06C void destroyEnemyRedEyegoreModelFileNames()
+func 0011B088 void destroyObjIceBlockModelFileNames()
+func 0011B0A4 void destroyAreaEventTalkEpilogueArrowPaneNames()
+func 0011B0C0 void destroyItemNames16()
+func 0011B0DC void destroyEnemySoldierGreenModelFileNames()
+func 0011B0F8 void destroyEnemySoldierBlueModelFileNames()
+func 0011B114 void destroyEnemySoldierDaggerModelFileNames()
+func 0011B130 void destroyEnemySoldierGreenSpearModelFileNames()
+func 0011B14C void destroyEnemySoldierRedSpearModelFileNames()
+func 0011B168 void destroyEnemyShooterArrowModelFileNames()
+func 0011B184 void destroyEnemyShooterSpearModelFileNames()
+func 0011B1A0 void destroyEnemyMoriblinSwordModelFileNames()
+func 0011B1BC void destroyEnemyMoriblinSpearModelFileNames()
+func 0011B1D8 void destroyEnemyMoriblinShooterSpearModelFileNames()
+func 0011B1F4 void destroyObjGrassLiftModelFileNames()
+func 0011B210 void destroyEnemyTarosBlueModelFileNames()
+func 0011B22C void destroyEnemyTarosRedModelFileNames()
+func 0011B248 void destroyEnemySoldierGreatModelFileNames()
+func 0011B264 void destroyEnemyShooterGreatModelFileNames()
+func 0011B280 void destroyEnemyGoozeModelFileNames()
+func 0011B29C void destroyEnemyKnuckleMasterModelFileNames()
+func 0011B2B8 void destroyEnemyDeadRockModelFileNames()
+func 0011B2D4 void destroyEnemySalamanderModelFileNames()
+func 0011B2F0 void destroyEnemyBiriModelFileNames()
+func 0011B30C void destroyEnemyBariModelFileNames()
+func 0011B328 void destroyObjGrassLiftDarkModelFileNames()
+func 0011B344 void destroyItemNames17()
+func 0011B360 void destroyItemNames18()
+func 0011B37C void destroyTagEventTalkArrowPaneNames()
+func 0011B398 void destroyEnemyKatabiriModelFileNames()
+func 0011B3B4 void destroyEnemyKatabariModelFileNames()
+func 0011B3D0 void destroyEnemyGigabariModelFileNames()
+func 0011B3EC void destroyEnemyPopoModelFileNames()
+func 0011B408 void destroyEnemyRedPopoModelFileNames()
+func 0011B424 void destroyEnemyBubbleModelFileNames()
+func 0011B440 void destroyEnemyIceBubbleModelFileNames()
+func 0011B45C void destroyEnemyGibdoModelFileNames()
+func 0011B478 void destroyEnemySandBossModelFileNames()
+func 0011B494 void destroyEnemySandBossChildModelFileNames()
+func 0011B4B0 void destroyObjRockModelFileNames()
+func 0011B4CC void destroyArrowPaneNames29()
+func 0011B4E8 void destroyEnemyMediumModelFileNames()
+func 0011B504 void destroyEnemyMediumGanonModelFileNames()
+func 0011B520 void destroyObjMediumGanonTridentModelFileNames()
+func 0011B53C void destroyEnemyZoraModelFileNames()
+func 0011B558 void destroyEnemyZazakkuModelFileNames()
+func 0011B574 void destroyEnemyZazakkuRedModelFileNames()
+func 0011B590 void destroyEnemyOctorokModelFileNames()
+func 0011B5AC void destroyEnemySlarokModelFileNames()
+func 0011B5C8 void destroyFieldMapArrowPaneNames()
+func 0011B5E4 void destroyEnemyDevilandModelFileNames()
+func 0011B600 void destroyEnemyGraveyardPoeModelFileNames()
+func 0011B61C void destroyObjRockLModelFileNames()
+func 0011B638 void destroyMiniGameRSObjArrowPaneNames()
+func 0011B654 void destroyEnemyForestPoeModelFileNames()
+func 0011B670 void destroyEnemyHyuModelFileNames()
+func 0011B68C void destroyEnemyGhiniModelFileNames()
+func 0011B6A8 void destroyEnemyLightGhiniModelFileNames()
+func 0011B6C4 void destroyEnemyWirtBodyModelFileNames()
+func 0011B6E0 void destroyEnemyWirtShieldModelFileNames()
+func 0011B6FC void destroyEnemyUraWirtBodyModelFileNames()
+func 0011B718 void destroyEnemyUraWirtShieldModelFileNames()
+func 0011B734 void destroyEnemyPeaceModelFileNames()
+func 0011B750 void destroyEnemyGooModelFileNames()
+func 0011B76C void destroyObjRockSDarkModelFileNames()
+func 0011B788 void destroyNpcGhostGanonArrowPaneNames()
+func 0011B7A4 void destroyNpcInpaArrowPaneNames()
+func 0011B7C0 void destroyNpcMobwomanArrowPaneNames()
+func 0011B7DC void destroyNpcPriestGirlArrowPaneNames()
+func 0011B7F8 void destroyEnemyCoppiModelFileNames()
+func 0011B814 void destroyEnemyHipLoopModelFileNames()
+func 0011B830 void destroyEnemyKodongoModelFileNames()
+func 0011B84C void destroyEnemyJewelRockModelFileNames()
+func 0011B868 void destroyEnemyDeguRockModelFileNames()
+func 0011B884 void destroyEnemyBeeModelFileNames()
+func 0011B8A0 void destroyEnemyHinoxModelFileNames()
+func 0011B8BC void destroyEnemyIceHinoxModelFileNames()
+func 0011B8D8 void destroyEnemyClioneModelFileNames()
+func 0011B8F4 void destroyEnemyCreepeeModelFileNames()
+func 0011B910 void destroyObjRockLDarkModelFileNames()
+func 0011B92C void destroyNpcGhostGanonAnimTable()
+func 0011B948 void destroyNpcInpaAnimTable()
+func 0011B964 void destroyNpcMobwomanAnimTable()
+func 0011B980 void destroyNpcPriestGirlAnimTable()
+func 0011B99C void destroyEnemyIceCreepeeModelFileNames()
+func 0011B9B8 void destroyEnemyTendolModelFileNames()
+func 0011B9D4 void destroyEnemyHoverModelFileNames()
+func 0011B9F0 void destroyEnemyMoldwormModelFileNames()
+func 0011BA0C void destroyEnemyFireMoldwormModelFileNames()
+func 0011BA28 void destroyEnemyHockBockModelFileNames()
+func 0011BA44 void destroyEnemyIronSoldierModelFileNames()
+func 0011BA60 void destroyEnemyIronSoldierSilverModelFileNames()
+func 0011BA7C void destroyEnemyIronSoldierFireModelFileNames()
+func 0011BA98 void destroyEnemyBubbleRopeModelFileNames()
+func 0011BAB4 void destroyObjRupeeModelFileNames()
+func 0011BAD0 void destroyNpcMobmanArrowPaneNames()
+func 0011BAEC void destroyPlayerRootJointNames()
+func 0011BB08 void destroyEnemyKuModelFileNames()
+func 0011BB24 void destroyEnemyGapuraModelFileNames()
+func 0011BB40 void destroyEnemyKyameronModelFileNames()
+func 0011BB5C void destroyEnemyOmugaiModelFileNames()
+func 0011BB78 void destroyEnemyGeezeModelFileNames()
+func 0011BB94 void destroyObjOmugaiShellModelFileNames()
+func 0011BBB0 void destroyEnemyKeeseModelFileNames()
+func 0011BBCC void destroyEnemyChasupaModelFileNames()
+func 0011BBE8 void destroyEnemySoldierBombModelFileNames()
+func 0011BC04 void destroyEnemyBombZakoModelFileNames()
+func 0011BC20 void destroyObjMagicBottleModelFileNames()
+func 0011BC3C void destroyNpcGameOctorokArrowPaneNames()
+func 0011BC58 void destroyNpcHildaArrowPaneNames()
+func 0011BC74 void destroyNpcKinStaArrowPaneNames()
+func 0011BC90 void destroyNpcMobmanAnimTable()
+func 0011BCAC void destroyNpcSahasGirlArrowPaneNames()
+func 0011BCC8 void destroyMassBlockColorRedModelFileNames()
+func 0011BCE4 void destroyArrowPaneNames30()
+func 0011BD00 void destroyGetItemModelNames()
+func 0011BD1C void destroyMassTreeJointNames()
+func 0011BD38 void destroyArrowPaneNames31()
+func 0011BD54 void destroyObjTainonWallModelFileNames()
+func 0011BD70 void destroyEnemyTainonModelFileNames()
+func 0011BD8C void destroyEnemyTainonFakeModelFileNames()
+func 0011BDA8 void destroyEnemyBlackShueyesModelFileNames()
+func 0011BDC4 void destroyObjBlackShueyesBallModelFileNames()
+func 0011BDE0 void destroyEnemyWizrobeFireModelFileNames()
+func 0011BDFC void destroyEnemyWizrobeIceModelFileNames()
+func 0011BE18 void destroyEnemyLynelModelFileNames()
+func 0011BE34 void destroyEnemyNuranuruModelFileNames()
+func 0011BE50 void destroyEnemyFunguinModelFileNames()
+func 0011BE6C void destroyObjFairyModelFileNames()
+func 0011BE88 void destroyAreaFirstSaveArrowPaneNames()
+func 0011BEA4 void destroyItemNames19()
+func 0011BEC0 void destroyNpcBlacksmithWifeUraArrowPaneNames()
+func 0011BEDC void destroyNpcCommanderArrowPaneNames()
+func 0011BEF8 void destroyNpcGameOctorokAnimTable()
+func 0011BF14 void destroyNpcHildaAnimTable()
+func 0011BF30 void destroyNpcKinStaAnimTable()
+func 0011BF4C void destroyNpcSahasGirlSubModelAnimTable()
+func 0011BF68 void destroyAppletEvents()
+func 0011BF84 void destroyEnemyGiiboModelFileNames()
+func 0011BFA0 void destroyEnemyJellyGiiboModelFileNames()
+func 0011BFBC void destroyEnemyHinoxChargeModelFileNames()
+func 0011BFD8 void destroyEnemyKuChaseModelFileNames()
+func 0011BFF4 void destroyEnemyKuLandModelFileNames()
+func 0011C010 void destroyTagKyameronGeneratorModelFileNames()
+func 0011C02C void destroyObjMeganeLavaModelFileNames()
+func 0011C048 void destroyNpcBlacksmithWifeUraAnimTable()
+func 0011C064 void destroyNpcClimberArrowPaneNames()
+func 0011C080 void destroyNpcCommanderAnimTable()
+func 0011C09C void destroyNpcHildaSubModelAnimTable()
+func 0011C0B8 void destroyNpcSahasGirlAnimTable()
+func 0011C0D4 void destroyObjVolcanicBombModelFileNames()
+func 0011C0F0 void destroyNpcClimberSubModelAnimTable()
+func 0011C10C void destroyNpcCommanderExtraAnimNames()
+func 0011C128 void destroyNpcDanpeiArrowPaneNames()
+func 0011C144 void destroyNpcMilkBarMasterArrowPaneNames()
+func 0011C160 void destroyObjGoroIwaModelFileNames()
+func 0011C17C void destroyNpcDanpeiAnimTable()
+func 0011C198 void destroyNpcGameKokkoArrowPaneNames()
+func 0011C1B4 void destroyNpcMilkBarMasterAnimTable()
+func 0011C1D0 void destroyArrowPaneNames32()
+func 0011C1EC void destroyObjGoroIronModelFileNames()
+func 0011C208 void destroyItemNames20()
+func 0011C224 void destroyNpcGameKokkoAnimTable()
+func 0011C240 void destroyNpcSoldierArrowPaneNames()
+func 0011C25C void destroyGetMedalAnimNames()
+func 0011C278 void destroyObjGoroNeedleModelFileNames()
+func 0011C294 void destroyItemNames21()
+func 0011C2B0 void destroyItemNames22()
+func 0011C2CC void destroyItemNames23()
+func 0011C2E8 void destroyMojRaftAnimNames()
+func 0011C304 void destroyMojSwitchHitMaterialAnimNames()
+func 0011C320 void destroyNpcSoldierAnimTable()
+func 0011C33C void destroyNpcWoodGirlArrowPaneNames()
+func 0011C358 void destroyObjStopGoroNeedleModelFileNames()
+func 0011C374 void destroyLayoutArchiveNames()
+func 0011C390 void destroyMojDiaryArrowPaneNames()
+func 0011C3AC void destroyMojPebbleLightMaterialAnimNames()
+func 0011C3C8 void destroyNpcSoldierExtraAnimNames()
+func 0011C3E4 void destroyNpcWoodGirlAnimTable()
+func 0011C400 void destroyObjRentalItemModelFileNames()
+func 0011C41C void destroyMojDiaryAnimNames()
+func 0011C438 void destroyNpcShopManBombArrowPaneNames()
+func 0011C454 void destroyObjTriForceAnimNames()
+func 0011C470 void destroyObjCrystalModelFileNames()
+func 0011C48C void destroyNpcShopManBombAnimTable()
+func 0011C4A8 void destroyArrowPaneNames33()
+func 0011C4C4 void destroyArrowPaneNames34()
+func 0011C4E0 void destroyAuxBusNames()
+func 0011C4FC void destroyObjPictureMapleModelFileNames()
+func 0011C518 void destroyItemNames24()
+func 0011C534 void destroyNpcGameTowerArrowPaneNames()
+func 0011C550 void destroyNpcKokkoBigArrowPaneNames()
+func 0011C56C void destroyObjHeartItemNames()
+func 0011C588 void destroyObjKinSta10ArrowPaneNames()
+func 0011C5A4 void destroyArrowPaneNames35()
+func 0011C5C0 void destroySRCSettingBArrowPaneNames()
+func 0011C5DC void destroyMassBlockColorBlueModelFileNames()
+func 0011C5F8 void destroyArrowPaneNames36()
+func 0011C614 void destroyDebugHeapNames()
+func 0011C630 void destroyObjPictureBlacksmithBoyModelFileNames()
+func 0011C64C void destroyNpcGameTowerAnimTable()
+func 0011C668 void destroyNpcKokkoBigAnimTable()
+func 0011C684 void destroyNpcTreasureHunterArrowPaneNames()
+func 0011C6A0 void destroyObjKinSta10AnimNames()
+func 0011C6BC void destroySRCSettingBAnimNames()
+func 0011C6D8 void destroyEnemyDeguRockArrowPaneNames()
+func 0011C6F4 void destroyEnemyDeguRockAnimNames()
+func 0011C710 void destroyEnemyDeguRockMaterialAnimNames()
+func 0011C72C void destroyEnemyDeguRockLavaMaterialAnimNames()
+func 0011C748 void destroyObjPictureSahasPupilWarpModelFileNames()
+func 0011C764 void destroyNpcKokkoBigExtraAnimNames()
+func 0011C780 void destroyNpcTreasureHunterLightAnimTable()
+func 0011C79C void destroyObjMediumSummonsAnimNames()
+func 0011C7B8 void destroyArrowPaneNames37()
+func 0011C7D4 void destroySRCSettingBPartsNames()
+func 0011C7F0 void destroyObjPicturePriestGirlModelFileNames()
+func 0011C80C void destroyArrowPaneNames38()
+func 0011C828 void destroyNpcTreasureHunterDarkAnimTable()
+func 0011C844 void destroySRCSettingBLevelAnimNames()
+func 0011C860 void destroyObjPictureInpaModelFileNames()
+func 0011C87C void destroyAreaEventTalkArrowPaneNames()
+func 0011C898 void destroyItemNames25()
+func 0011C8B4 void destroyEnemyStalAnimNames()
+func 0011C8D0 void destroyMojHeartPaintMaterialAnimNames()
+func 0011C8EC void destroyMiniGameRSPotArrowPaneNames()
+func 0011C908 void destroyNpcTreasureHunterGraveAnimTable()
+func 0011C924 void destroyFileSelectBPaneNames()
+func 0011C940 void destroyFileSelectBBoundPaneNames()
+func 0011C95C void destroyObjPictureMountaineerModelFileNames()
+func 0011C978 void destroyArrowPaneNames39()
+func 0011C994 void destroyEffectOptionNames()
+func 0011C9B0 void destroyItemNames26()
+func 0011C9CC void destroyMojCloudMaterialAnimNames()
+func 0011C9E8 void destroyMojHyruleSoliderPaintMaterialAnimNames()
+func 0011CA04 void destroyArrowPaneNames40()
+func 0011CA20 void destroyMiniGameRSPeaceArrowPaneNames()
+func 0011CA3C void destroyMiniGameRSPotMaterialAnimNames()
+func 0011CA58 void destroyNpcGameStadiumArrowPaneNames()
+func 0011CA74 void destroyAnalogTimerTArrowPaneNames()
+func 0011CA90 void destroyFileSelectBPartsNames()
+func 0011CAAC void destroyObjPictureZoraQueenModelFileNames()
+func 0011CAC8 void destroyMojCloudAnimNames()
+func 0011CAE4 void destroyMojDoorSwitchWindAnimNames()
+func 0011CB00 void destroyMiniGameRSPeaceAnimNames()
+func 0011CB1C void destroyNpcGameStadiumAnimTable()
+func 0011CB38 void destroyAnalogTimerTAnimNames()
+func 0011CB54 void destroyObjTriForceBraveModelFileNames()
+func 0011CB70 void destroyMojBlockBoundAnimNames()
+func 0011CB8C void destroyMojDoorSwitchWindMaterialAnimNames()
+func 0011CBA8 void destroyMojRupeePaintMaterialAnimNames()
+func 0011CBC4 void destroyNpcGameStadiumGirlAnimTable()
+func 0011CBE0 void destroyObjJewelMaskAnimNames()
+func 0011CBFC void destroyPinMenuWindowArrowPaneNames()
+func 0011CC18 void destroyPlayRecordTAnimNames()
+func 0011CC34 void destroyArrowButtonAnimNames()
+func 0011CC50 void destroyObjCrystalBallModelFileNames()
+func 0011CC6C void destroyEnemyHagureHeadAnimNames()
+func 0011CC88 void destroyNpcBardArrowPaneNames()
+func 0011CCA4 void destroyNpcFortuneGirlArrowPaneNames()
+func 0011CCC0 void destroyNpcGameGiriGiriArrowPaneNames()
+func 0011CCDC void destroyNpcShopManMagicArrowPaneNames()
+func 0011CCF8 void destroyObjJewelMaskMaterialAnimNames()
+func 0011CD14 void destroyObjGtEvBottleEmptyModelFileNames()
+func 0011CD30 void destroyNpcBardAnimTable()
+func 0011CD4C void destroyNpcFortuneGirlAnimTable()
+func 0011CD68 void destroyNpcGameGiriGiriAnimTable()
+func 0011CD84 void destroyNpcGameRaceArrowPaneNames()
+func 0011CDA0 void destroyNpcShopManMagicSubModelAnimTable()
+func 0011CDBC void destroySRCResultTArrowPaneNames()
+func 0011CDD8 void destroyObjPotShopModelFileNames()
+func 0011CDF4 void destroyEnemyHoverAnimNames()
+func 0011CE10 void destroyNpcBardLuteAnimTable()
+func 0011CE2C void destroyNpcFairyBigArrowPaneNames()
+func 0011CE48 void destroyNpcGameRaceAnimTable()
+func 0011CE64 void destroyNpcShopManMagicAnimTable()
+func 0011CE80 void destroySRCResultTAnimNames()
+func 0011CE9C void destroyMassBlockColorWidthRedModelFileNames()
+func 0011CEB8 void destroyItemNames27()
+func 0011CED4 void destroyItemNames28()
+func 0011CEF0 void destroyObjHeartShopModelFileNames()
+func 0011CF0C void destroyArrowPaneNames41()
+func 0011CF28 void destroyNpcFairyBigAnimTable()
+func 0011CF44 void destroyNpcGameRaceSubModelExtraAnimNames()
+func 0011CF60 void destroySRCResultTLevelAnimNames()
+func 0011CF7C void destroyRupeeTPaneNames()
+func 0011CF98 void destroyObjStoneBeautyModelFileNames()
+func 0011CFB4 void destroyNpcFairyBigExtraAnimNames()
+func 0011CFD0 void destroyNpcGameRaceSubModelAnimTable()
+func 0011CFEC void destroySRCMainSystemBaseBArrowPaneNames()
+func 0011D008 void destroyArrowPaneNames42()
+func 0011D024 void destroyObjGtEvShieldModelFileNames()
+func 0011D040 void destroyEnemyKyameronAnimNames()
+func 0011D05C void destroyNpcThiefArrowPaneNames()
+func 0011D078 void destroyNpcZoraAttendantArrowPaneNames()
+func 0011D094 void destroySRCMainSystemBaseBAnimNames()
+func 0011D0B0 void destroyObjFruitEscapeModelFileNames()
+func 0011D0CC void destroyEnemyKyameronMaterialAnimNames()
+func 0011D0E8 void destroyEnemyPawnAnimNames()
+func 0011D104 void destroyEnemyTendolAnimNames()
+func 0011D120 void destroyMojSoliderPaintMaterialAnimNames()
+func 0011D13C void destroyNpcThiefAnimTable()
+func 0011D158 void destroyNpcZoraAttendantAnimTable()
+func 0011D174 void destroySRCMainSystemBaseBLevelAnimNames()
+func 0011D190 void destroySRCStartTAnimNames()
+func 0011D1AC void destroyEnemyMediumGanonArrowPaneNames()
+func 0011D1C8 void destroyEnemyMediumGanonAnimNames()
+func 0011D1E4 void destroyEnemyMediumGanonFlatAnimNames()
+func 0011D200 void destroyEnemyMediumGanonMaterialAnimNames()
+func 0011D21C void destroyObjFruitStopModelFileNames()
+func 0011D238 void destroyEnemyLikeLikeAnimNames()
+func 0011D254 void destroyEnemyPawnMaterialAnimNames()
+func 0011D270 void destroyItemNames29()
+func 0011D28C void destroyArrowPaneNames43()
+func 0011D2A8 void destroyNpcHintGhostArrowPaneNames()
+func 0011D2C4 void destroyNpcZoraAttendantExtraAnimNames()
+func 0011D2E0 void destroyArrowPaneNames44()
+func 0011D2FC void destroySRCMainSystemBaseBPartsNames()
+func 0011D318 void destroySRCStartTPartsNames()
+func 0011D334 void destroyObjGtEvHintGlassesModelFileNames()
+func 0011D350 void destroyMojDoorHouseArrowPaneNames()
+func 0011D36C void destroyMojDoorWallHideAnimNames()
+func 0011D388 void destroyNpcHintGhostAnimTable()
+func 0011D3A4 void destroySRCMainSystemBaseBPicturePaneNames()
+func 0011D3C0 void destroySRCStartTLevelAnimNames()
+func 0011D3DC void destroyObjDisplayBeeModelFileNames()
+func 0011D3F8 void destroyEnemyPeaceAnimNames()
+func 0011D414 void destroyEnemyPopoAnimNames()
+func 0011D430 void destroyMojDoorHouseAnimNames()
+func 0011D44C void destroyNpcShopManItemArrowPaneNames()
+func 0011D468 void destroySRCMainSystemBaseBItemPicturePaneNames()
+func 0011D484 void destroySRCRecordListTArrowPaneNames()
+func 0011D4A0 void destroySRCStartTPicturePaneNames()
+func 0011D4BC void destroyObjDisplayFairyModelFileNames()
+func 0011D4D8 void destroyItemNames30()
+func 0011D4F4 void destroyMojWaterFlowMaterialAnimNames()
+func 0011D510 void destroyMiniGameRSCrowlyArrowPaneNames()
+func 0011D52C void destroyNpcGameTreasureArrowPaneNames()
+func 0011D548 void destroyNpcHinoxArrowPaneNames()
+func 0011D564 void destroyNpcShopManItemWalkAnimTable()
+func 0011D580 void destroyArrowPaneNames45()
+func 0011D59C void destroyArrowPaneNames46()
+func 0011D5B8 void destroySRCMainSystemBaseBPaneNames()
+func 0011D5D4 void destroySRCRecordListTAnimNames()
+func 0011D5F0 void destroySRCStartTPaneNames()
+func 0011D60C void destroyObjPotMagicModelFileNames()
+func 0011D628 void destroyArrowPaneNames47()
+func 0011D644 void destroyMiniGameRSCrowlyAnimNames()
+func 0011D660 void destroyNpcGameTreasureAnimTable()
+func 0011D67C void destroyNpcHinoxAnimTable()
+func 0011D698 void destroyNpcShopManItemTalkAnimTable()
+func 0011D6B4 void destroySRCResultTimeUpTArrowPaneNames()
+func 0011D6D0 void destroyObjPotMagicSModelFileNames()
+func 0011D6EC void destroyNpcHinoxMaterialAnimNames()
+func 0011D708 void destroyNpcShopManItemStepAnimTable()
+func 0011D724 void destroySRCResultTimeUpTAnimNames()
+func 0011D740 void destroyStadiumTArrowPaneNames()
+func 0011D75C void destroyMassBlockColorWidthBlueModelFileNames()
+func 0011D778 void destroyArrowPaneNames48()
+func 0011D794 void destroyObjOctorokRockModelFileNames()
+func 0011D7B0 void destroyEnemyGoozeAnimNames()
+func 0011D7CC void destroyMojBarrierMaterialAnimNames()
+func 0011D7E8 void destroyNpcShopManStallkeeperMessageLabels()
+func 0011D804 void destroyObjPictureSahasPupilArrowPaneNames()
+func 0011D820 void destroySRCResultTimeUpTPaneNames()
+func 0011D83C void destroyStadiumTAnimNames()
+func 0011D858 void destroyObjSlarokRockModelFileNames()
+func 0011D874 void destroyEnemyCoppiAnimNames()
+func 0011D890 void destroyNpcCrossOldManArrowPaneNames()
+func 0011D8AC void destroyNpcShopManItemMessageLabels()
+func 0011D8C8 void destroyObjPictureArrowPaneNames()
+func 0011D8E4 void destroyObjPictureSahasPupilAnimNames()
+func 0011D900 void destroySRCResultTimeUpTLevelAnimNames()
+func 0011D91C void destroyObjRupeeGoldModelFileNames()
+func 0011D938 void destroyMojBeltConveyorMaterialAnimNames()
+func 0011D954 void destroyMojSwitchTongueAnimNames()
+func 0011D970 void destroyNpcCrossOldManAnimTable()
+func 0011D98C void destroyNpcSahasrahlaArrowPaneNames()
+func 0011D9A8 void destroyNpcShopManItemLakeMessageLabels()
+func 0011D9C4 void destroyObjCrystalBallMaterialAnimNames()
+func 0011D9E0 void destroyObjPictureMessageLabels()
+func 0011D9FC void destroyObjPictureSahasPupilMaterialAnimNames()
+func 0011DA18 void destroySRCResultTimeUpTTextPaneNames()
+func 0011DA34 void destroyObjRupeeSilverModelFileNames()
+func 0011DA50 void destroyMojSwitchPullAnimNames()
+func 0011DA6C void destroyNpcCrossOldManSubModelAnimTable()
+func 0011DA88 void destroyNpcSahasrahlaAnimTable()
+func 0011DAA4 void destroyNpcShopManItemUraMessageLabels()
+func 0011DAC0 void destroyObjPendantModelFileNames()
+func 0011DADC void destroyArrowPaneNames49()
+func 0011DAF8 void destroyEnemyRopaAnimNames()
+func 0011DB14 void destroyEnemyTainonAnimNames()
+func 0011DB30 void destroyNpcShadowLinkArrowPaneNames()
+func 0011DB4C void destroyNpcShopManItemLakeUraMessageLabels()
+func 0011DB68 void destroyObjGtEvSwordBModelFileNames()
+func 0011DB84 void destroyNpcShadowLinkAnimTable()
+func 0011DBA0 void destroyObjBombSModelFileNames()
+func 0011DBBC void destroyEnemyBombZakoAnimNames()
+func 0011DBD8 void destroyNpcMapleArrowPaneNames()
+func 0011DBF4 void destroyPinStickedArrowPaneNames()
+func 0011DC10 void destroyObjBombIceModelFileNames()
+func 0011DC2C void destroyEnemyLeeverAnimNames()
+func 0011DC48 void destroyEnemyPametAnimNames()
+func 0011DC64 void destroyMojLoruleBarrierArrowPaneNames()
+func 0011DC80 void destroyNpcMapleSubModelAnimTable()
+func 0011DC9C void destroyObjGtEvSwordBArrowPaneNames()
+func 0011DCB8 void destroyObjMeganeLavaAnimNames()
+func 0011DCD4 void destroyArrowPaneNames50()
+func 0011DCF0 void destroyObjBombLModelFileNames()
+func 0011DD0C void destroyEnemyKeeseAnimNames()
+func 0011DD28 void destroyMojLoruleBarrierMaterialAnimNames()
+func 0011DD44 void destroyNpcMaplePotSubModelAnimTable()
+func 0011DD60 void destroyNpcShopManRentalArrowPaneNames()
+func 0011DD7C void destroyObjGtEvSwordBAnimNames()
+func 0011DD98 void destroyObjKokkoModelFileNames()
+func 0011DDB4 void destroyItemNames31()
+func 0011DDD0 void destroyItemNames32()
+func 0011DDEC void destroyEffectLightInfos()
+func 0011DE08 void destroyNpcShopManRentalAnimTable()
+func 0011DE24 void destroyObjAppleItemNames()
+func 0011DE40 void destroySRCRecordListScrollTArrowPaneNames()
+func 0011DE5C void destroyMojBeltConveyorModelFileNames()
+func 0011DE78 void destroyFieldAreaInfoTable()
+func 0011DE94 void destroyArrowPaneNames51()
+func 0011DEB0 void destroyArrowPaneNames52()
+func 0011DECC void destroyObjHonekkoModelFileNames()
+func 0011DEE8 void destroyEnemyJellyGiiboAnimNames()
+func 0011DF04 void destroyNpcShopManRentalSurpriseAnimNames()
+func 0011DF20 void destroyItemSlotAnimNames()
+func 0011DF3C void destroySRCRecordListScrollTAnimNames()
+func 0011DF58 void destroyKimoSelectorAnimNames()
+func 0011DF74 void destroyObjKokkoBigModelFileNames()
+func 0011DF90 void destroyEnemyFunguinAnimNames()
+func 0011DFAC void destroyEnemySandBossChildAnimNames()
+func 0011DFC8 void destroyEnemyTektightAnimNames()
+func 0011DFE4 void destroyTagSageRoomCameraMgrArrowPaneNames()
+func 0011E000 void destroyObjKokkoMiniGameModelFileNames()
+func 0011E01C void destroyEnemyCrowlyAnimNames()
+func 0011E038 void destroyEnemyTektightMaterialAnimNames()
+func 0011E054 void destroyObjLittleBirdModelFileNames()
+func 0011E070 void destroyEnemyRopeAnimNames()
+func 0011E08C void destroyItemNames33()
+func 0011E0A8 void destroyItemNames34()
+func 0011E0C4 void destroySRCSignBoardTAnimNames()
+func 0011E0E0 void destroySelectPowerUpTArrowPaneNames()
+func 0011E0FC void destroyObjSquirrelModelFileNames()
+func 0011E118 void destroyEnemyWizrobeFireAnimNames()
+func 0011E134 void destroyMojPillarUpAnimNames()
+func 0011E150 void destroySRCSignBoardTLevelAnimNames()
+func 0011E16C void destroySelectPowerUpTAnimNames()
+func 0011E188 void destroyObjEventStoneBeautyModelFileNames()
+func 0011E1A4 void destroyObjPendantArrowPaneNames()
+func 0011E1C0 void destroyObjKinStaModelFileNames()
+func 0011E1DC void destroyItemNames35()
+func 0011E1F8 void destroyItemNames36()
+func 0011E214 void destroyMojDoorHolocaustAnimNames()
+func 0011E230 void destroyObjPendantMaterialAnimNames()
+func 0011E24C void destroyMainSystemCollectBArrowPaneNames()
+func 0011E268 void destroyObjScarecrowModelFileNames()
+func 0011E284 void destroyEnemyNuranuruAnimNames()
+func 0011E2A0 void destroyItemNames37()
+func 0011E2BC void destroyMojDoorHolocaustMaterialAnimNames()
+func 0011E2D8 void destroyMainSystemCollectBPartsNames()
+func 0011E2F4 void destroyObjDemonPurpleModelFileNames()
+func 0011E310 void destroyEnemyCreepeeAnimNames()
+func 0011E32C void destroyEnemyIceBubbleAnimNames()
+func 0011E348 void destroyNpcFairyBigRupeeArrowPaneNames()
+func 0011E364 void destroyObjDemonYellowModelFileNames()
+func 0011E380 void destroyEnemyBubbleAnimNames()
+func 0011E39C void destroyEnemyClioneAnimNames()
+func 0011E3B8 void destroyEnemyIceBubbleMaterialAnimNames()
+func 0011E3D4 void destroyNpcFairyBigRupeeAnimTable()
+func 0011E3F0 void destroyArrowPaneNames53()
+func 0011E40C void destroyGiriGiriResultTArrowPaneNames()
+func 0011E428 void destroyArrowPaneNames54()
+func 0011E444 void destroyMojPushPullStatueModelFileNames()
+func 0011E460 void destroyAreaSimpleTalkArrowPaneNames()
+func 0011E47C void destroyItemNames38()
+func 0011E498 void destroyArrowPaneNames55()
+func 001B9688 void initFieldAreaInfos()
+func 001B975C FieldAreaInfo* findFieldAreaInfo(const sead::SafeString& name)
+func 00688D9C sead::SafeString::~SafeString()
+func 004C18C0 NpcAnimEntry::~NpcAnimEntry()
+func 0011E674 void LMS_CloseMessage(LMS_Message* message)
+func 0011EE2C LMS_Message* LMS_InitMessage(void* data)
+func 0011EB40 const char* LMS_GetText(LMS_Message* message, s32 index)
+func 0011EBA8 s32 LMS_GetTextIndexByLabel(LMS_Message* message, const char* label)
+func 0011EC80 s32 LMS_GetTextNum(LMS_Message* message)
+func 0011EC9C s32 LMS_GetTextSize(LMS_Message* message, s32 index)
+func 0011EED0 LMS_Project* LMS_InitProject(void* data)
+func 0011E694 s32 LMS_GetAttributeNum(LMS_Project* project)
+func 0011E6B0 s32 LMS_GetAttributeOffset(LMS_Project* project, s32 index)
+func 0011E6EC s32 LMS_GetAttributeType(LMS_Project* project, s32 index)
+func 0011E7CC s32 LMS_GetColor(LMS_Project* project, s32 index, LMS_Color* color)
+func 0011E824 s32 LMS_GetColorNum(LMS_Project* project)
+func 0011E840 const char* LMS_GetContentPath(LMS_Project* project, s32 index)
+func 0011E87C s32 LMS_GetContentNum(LMS_Project* project)
+func 0011EB24 s32 LMS_GetStyleNum(LMS_Project* project)
+func 0011EAE8 s32 LMS_GetStyleRegionWidth(LMS_Project* project, s32 index)
+func 0011EA68 s32 LMS_GetStyleLineNum(LMS_Project* project, s32 index)
+func 0011E9A4 s32 LMS_GetStyleFontIndex(LMS_Project* project, s32 index)
+func 0011E728 s32 LMS_GetStyleBaseColorIndex(LMS_Project* project, s32 index)
+func 0011EDA4 LMS_Flowchart* LMS_InitFlowchart(void* data)
+func 0011F168 void LMS_CloseFlowchart(LMS_Flowchart* flowchart)
+func 0011EACC s32 LMS_GetNodeNum(LMS_Flowchart* flowchart)
+func 0011E898 s32 LMS_GetEntryNodeByLabel(LMS_Flowchart* flowchart, const char* label)
+func 0011E770 u16* LMS_GetBranchNodes(LMS_Flowchart* flowchart, s32 nodeIndex)
+func 0011E974 const char* LMS_GetFlowString(LMS_Flowchart* flowchart, s32 offset)
+func 0011F054 void LMS_SetMemFuncs(void* alloc, void* free)
+func 0011F064 s32 LMSi_AnalyzeMessageBinary(LMS_Project* file)
+func 0011F188 void LMSi_Free(void* memory)
+func 0011F1D8 void* LMSi_Malloc(s32 size)
+func 0011F198 s32 LMSi_GetHashTableIndexFromLabel(const char* label, s32 num)
+func 0011F2BC s32 LMSi_SearchBlockByName(LMS_Project* file, const char* name)
+func 0011E668 s32 getCtpkTextureNum(CtpkFile* file)
+func 0011E5E0 bool getCtpkTexture(CtpkTexture* texture, CtpkFile* file, s32 index)
+func 0011E4B4 void* getCtpkTextureData(s32* mipLevelNum, s32* mipSizes, CtpkFile* file, s32 index)
+func 0011E55C s32 findCtpkTexture(CtpkFile* file, const char* path)
+func 005FEE34 u32 calcCrc32(const char* data, s32 size)
+func 006019B8 s32 findCtpkHash(void* table, s32 num, s32 entrySize, u32 hash, void* args)
+func 0011F1E8 s32 LMSi_MemCmp(const char* a, const char* b, s32 size, s32 a3)
+func 002C0AEC void MapSlits::clear()
+func 002C0AB4 void MapSlits::setSmallAlpha(f32 alpha)
+func 002C0CF4 void MapSlits::add(MapSlitPosition* position, s32 isLarge)
+func 002C0B34 void MapSlits::updateMeshes()
+func 0054391C void MapSlits::writeCommands(u32** writer)
+func 0041E918 void endCommandPart(C_006F0008* drawer, u32* commands)
+func 0030CE3C FlowPlayer::FlowPlayer()
+func 0030D010 FlowPlayer::~FlowPlayer()
+func 0030A200 CameraMgr* FlowPlayer::startCamera(sead::Vector3f* position, s32 paramIndex, CameraRequest* request)
+func 0030A434 void FlowPlayer::update()
+func 0030B1D0 s32 FlowPlayer::evaluateItemBranch()
+func 0030BCC8 CameraMgr* FlowPlayer::startTalkCamera(sead::Vector3f* position)
+func 0030BCD4 void FlowPlayer::goToNextNode(s32 branch)
+func 0030BE08 void FlowPlayer::jumpToFlow(s32 fileIndex, u16 node)
+func 0030C4D0 Actor* FlowPlayer::findActor(s32 number)
+func 0030C908 bool FlowPlayer::walkOnRail(s32 rail, s32 isReversed, s32 actor, s32 isWaitSkipped)
+func 0030CA68 void FlowPlayer::warpToRail(s32 rail, s32 isAtEnd, s32 actor)
+func 0030CBE4 bool FlowPlayer::moveCamera(sead::Vector3f* position)
+func 00494104 bool FlowPlayer::createFlowchart(void* data, sead::Heap* heap)
+func 00494194 void FlowPlayer::destroyFlowchart()
+func 0011EAA4 LMS_FlowNode* LMS_GetNode(LMS_Flowchart* flowchart, s32 nodeIndex)
+func 0058FB38 FlowFileEntry* MessageMgr::findFlowFile(FlowFileEntry* out, const sead::SafeString& label)
+func 0028F1C0 bool PlayerMgr::isWalkingOnRail()
+func 0028F1C8 bool PlayerStateMgr::isWalkingOnRail()
+func 00290240 void PlayerMgr::walkOnRail(u8 rail, u8 isReversed, f32 speed)
+func 00292738 void PlayerMgr::startTelepathy(s32 a1)
+func 00292460 void PlayerMgr::endTelepathy(s32 a1)
+func 00255AB4 s32 PlayerMgr::addRupees(s32 num)
+func 005568D4 s32 PlayerMgr::getRupeeNum()
+func 00255484 void PlayerMgr::setItemLevel(s32 item, s32 level)
+func 00537C00 s32 PlayerMgr::getBottleContent(s32 bottle)
+func 0032178C void SoundMgr::runFlowSound(s32 kind, s32 param)
+func 0051D514 bool MainCamera::isShaking()
+func 00351BF0 s32 MainCamera::shake(s32 kind)
+func 00584A80 bool EventMgr::isFlagOnByIndex(s32 index)
+func 0058D8B4 s32 MenuMgr::getMessageChoice()
+func 0051ACB0 void MenuMgr::clearMessageChoice()
+func 00440F00 void MessageWindow::clearChoice()
+func 0058DA24 bool MenuMgr::isMessageClosed()
+func 0051AA44 void MenuMgr::closeMessage()
+func 00519E70 void MenuMgr::showMessage(S_001788DC_* message)
+func 0051C63C void MenuMgr::openItemTutorial(s32 kind)
+func 0051C8D0 void MenuMgr::closeItemTutorial()
+func 0011EB7C s32 MessageFile::getTextIndex(const sead::SafeString& label)
+func 004ED18C s32 CameraMgr::startTrail(s32 rail)
+func 0058FB74 void FlowFileEntry::copyFrom(S_004FC5F8* other)
+func 00494180 void* allocateForFlowchart(s32 size)
+func 0049417C void freeForFlowchart(void* memory)
+func 00519580 void MenuMgr::onMapDestinationSet()
+func 0043C48C void S_0043C48C::onMapDestinationSet()
+func 0044A9F8 void S_004458B4::onMapDestinationSet()
+func 00584AA0 bool EventMgr::isCameraEventPending()
+var 00707100 sead::SafeString sObjDemonBlueModelFileNames[1]
+var 00729028 sead::SafeString sActorNames[640]
+var 00707C80 sead::SafeString* sActorModelFileNames[640]
+var 0070A6C0 sead::SafeString sEnemyBubbleMaterialAnimNames[1]
+var 0073CB54 sead::SafeString sEnemyGueldManAnimNames[8]
+var 0073DE3C sead::SafeString sEnemyHinoxChargeAnimNames[8]
+var 0074F7E8 sead::SafeString sShadowModelNames[8]
+var 00758FF0 sead::SafeString sMojJewelRockCandleMaterialAnimNames[3]
+var 0077222C sead::SafeString sNpcFairyBigRupeeExtraAnimNames[2]
+var 0079C4BC sead::SafeString sGiriGiriResultTAnimNames[6]
+var 00707108 sead::SafeString sObjPictureZeldaModelFileNames[1]
+var 0070A908 sead::SafeString sEnemyGueldManMaterialAnimNames[1]
+var 0070AA30 sead::SafeString sEnemyHinoxChargeMaterialAnimNames[1]
+var 00707110 sead::SafeString sObjPictureSahasPupilModelFileNames[1]
+var 0073C2F0 sead::SafeString sEnemyGiiboAnimNames[9]
+var 00776FB4 sead::SafeString sNpcMountaineerArrowPaneNames[4]
+var 00707118 sead::SafeString sObjKinSta10ModelFileNames[1]
+var 007411B0 sead::SafeString sEnemyKuLandAnimNames[8]
+var 00753310 sead::SafeString sMojCurtainAnimNames[3]
+var 00760AB4 sead::SafeString sMojTelephoneArrowPaneNames[4]
+var 0070E608 NpcAnimEntry sNpcMountaineerAnimTable[11]
+var 00707120 sead::SafeString sObjGtEvBottleMessageModelFileNames[1]
+var 0074352C sead::SafeString sEnemyOctorokAnimNames[9]
+var 00748294 sead::SafeString sItemNames1[32]
+var 00749094 sead::SafeString sItemNames2[32]
+var 00753328 sead::SafeString sMojCurtainMaterialAnimNames[2]
+var 00760AD4 sead::SafeString sMojTelephoneAnimNames[5]
+var 0076F678 sead::SafeString sMiniGameRSMgrArrowPaneNames[4]
+var 00776FD4 sead::SafeString sNpcMountaineerExtraAnimNames[4]
+var 00707128 sead::SafeString sObjMedusaModelFileNames[1]
+var 00743824 sead::SafeString sEnemyOmugaiAnimNames[16]
+var 00760AFC sead::SafeString sMojTelephoneMaterialAnimNames[2]
+var 0076F698 sead::SafeString sMiniGameRSMgrAnimNames[3]
+var 0070E5F8 sead::SafeString sNpcMountaineerLeftHandJointNames[1]
+var 0078B2C4 sead::SafeString sObjMapleArrowPaneNames[4]
+var 00707130 sead::SafeString sObjGtEvSwordAModelFileNames[1]
+var 007460F0 sead::SafeString sEnemyRupeeLikeAnimNames[11]
+var 007471F4 sead::SafeString sItemNames3[32]
+var 0070BE28 sead::SafeString sMojBoardFallAnimNames[1]
+var 0070E600 sead::SafeString sNpcMountaineerRightHandJointNames[1]
+var 0078B2E4 sead::SafeString sObjMapleAnimNames[4]
+var 00791D14 sead::SafeString sObjScarecrowAnimNames[3]
+var 00707138 sead::SafeString sObjTurtleTurnModelFileNames[1]
+var 0074EFC4 sead::SafeString sEnemyZoraAnimNames[11]
+var 0078B304 sead::SafeString sObjMapleBroomAnimNames[2]
+var 00707140 sead::SafeString sObjTurtleWallModelFileNames[1]
+var 007546D0 sead::SafeString sMojDoorChurchArrowPaneNames[4]
+var 0078D858 sead::SafeString sObjOmugaiShellAnimNames[4]
+var 007965F0 sead::SafeString sArrowPaneNames1[4]
+var 00707148 sead::SafeString sObjTurtleBulliedModelFileNames[1]
+var 007546F0 sead::SafeString sMojDoorChurchAnimNames[2]
+var 0070C368 sead::SafeString sMojTombAnimNames[1]
+var 0070C3F0 sead::SafeString sMojWaterExitAnimNames[1]
+var 00706EA8 sead::SafeString sMojPushPullLowralStatueModelFileNames[1]
+var 00707150 sead::SafeString sObjFlatLightArrowModelFileNames[1]
+var 0073BCA4 sead::SafeString sEnemyGapuraAnimNames[19]
+var 0074B97C sead::SafeString sEnemySoldierBombAnimNames[12]
+var 00707158 sead::SafeString sObjPouchModelFileNames[1]
+var 0072D80C sead::SafeString sAreaDropArrowPaneNames[4]
+var 00735364 sead::SafeString sArrowPaneNames2[4]
+var 00747C6C sead::SafeString sItemNames4[32]
+var 00748894 sead::SafeString sItemNames5[32]
+var 00766250 sead::SafeString sMojWindLArrowPaneNames[4]
+var 007950CC sead::SafeString sObjTurtleBulliedArrowPaneNames[4]
+var 00707160 sead::SafeString sObjTriForceModelFileNames[1]
+var 0075D504 sead::SafeString sMojSeesawMaterialAnimNames[2]
+var 0078AB3C sead::SafeString sObjLittleBirdArrowPaneNames[4]
+var 007950EC sead::SafeString sObjTurtleBulliedAnimNames[7]
+var 00707168 sead::SafeString sObjJewelMaskModelFileNames[1]
+var 0073E12C sead::SafeString sEnemyHipLoopAnimNames[12]
+var 00755CF8 sead::SafeString sMojDoorSwitchAnimNames[2]
+var 0078AB5C sead::SafeString sObjLittleBirdAnimNames[6]
+var 00707170 sead::SafeString sObjBowOfLightModelFileNames[1]
+var 00755D08 sead::SafeString sMojDoorSwitchMaterialAnimNames[2]
+var 00776248 sead::SafeString sNpcMediumArrowPaneNames[4]
+var 0070F6E8 sead::SafeString sObjLittleBirdMaterialAnimNames[1]
+var 00707178 sead::SafeString sObjMapleBroomModelFileNames[1]
+var 00768050 sead::SafeString sArrowPaneNames3[4]
+var 0070E438 NpcAnimEntry sNpcMediumSubModelAnimTable[13]
+var 00783070 sead::SafeString sObjBoomerangItemNames[32]
+var 0079538C sead::SafeString sObjTurtleTurnArrowPaneNames[4]
+var 00707180 sead::SafeString sTagCrossLavaGeneratorModelFileNames[1]
+var 007953AC sead::SafeString sObjTurtleTurnAnimNames[6]
+var 00707188 sead::SafeString sMiniGameRSPeaceModelFileNames[1]
+var 00707190 sead::SafeString sMiniGameRSCrowlyModelFileNames[1]
+var 00736FD4 sead::SafeString sEnemyBigIceGimosAnimNames[5]
+var 0073BFEC sead::SafeString sEnemyGibdoAnimNames[9]
+var 00780CB8 sead::SafeString sNpcTurtleMotherArrowPaneNames[4]
+var 00707198 sead::SafeString sMojHeartContainerModelFileNames[1]
+var 00739D94 sead::SafeString sEnemyDeadRockAnimNames[9]
+var 0070EFF0 NpcAnimEntry sNpcTurtleMotherAnimTable[6]
+var 00794E20 sead::SafeString sObjTriForceBraveArrowPaneNames[4]
+var 00706EB0 sead::SafeString sMojWaterMoveStatueModelFileNames[1]
+var 007071A0 sead::SafeString sMojHeartPieceModelFileNames[1]
+var 00739DDC sead::SafeString sEnemyDeadRockMaterialAnimNames[3]
+var 0073B3B8 sead::SafeString sEnemyEyegoreAnimNames[9]
+var 00740EB0 sead::SafeString sEnemyKuChaseAnimNames[10]
+var 00794E40 sead::SafeString sObjTriForceBraveAnimNames[3]
+var 007071A8 sead::SafeString sMojDoorBossModelFileNames[1]
+var 00749D4C sead::SafeString sEnemyShooterAnimNames[15]
+var 0079603C sead::SafeString sArrowPaneNames4[4]
+var 007071B0 sead::SafeString sMojDoorBossGanonModelFileNames[1]
+var 00749DC4 sead::SafeString sEnemyShooterBowAnimNames[2]
+var 0077E718 sead::SafeString sNpcShopManKinStaArrowPaneNames[4]
+var 007889BC sead::SafeString sObjIceRodItemNames[32]
+var 007071B8 sead::SafeString sMojDoorKeyModelFileNames[1]
+var 0075D20C sead::SafeString sMojSagesPlaceStepArrowPaneNames[4]
+var 0070EC38 NpcAnimEntry sNpcShopManKinStaAnimTable[7]
+var 007071C0 sead::SafeString sMojDoorHolocaustModelFileNames[1]
+var 0075D22C sead::SafeString sMojSagesPlaceStepJointNames[7]
+var 00781CE0 sead::SafeString sNpcZoraQueenBigArrowPaneNames[4]
+var 0079C24C sead::SafeString sSRCSettingTArrowPaneNames[4]
+var 0079C3C4 sead::SafeString sPinArrowPaneNames[4]
+var 007071C8 sead::SafeString sMojDoorSwitchModelFileNames[1]
+var 0075D264 sead::SafeString sMojSagesPlaceStepAnimNames[7]
+var 0070F278 NpcAnimEntry sNpcZoraQueenBigAnimTable[6]
+var 0079C26C sead::SafeString sSRCSettingTAnimNames[8]
+var 007071D0 sead::SafeString sMojDoorSwitchWindModelFileNames[1]
+var 0070F2C0 NpcAnimEntry sNpcZoraQueenSmallAnimTable[4]
+var 0079C2AC sead::SafeString sSRCSettingTPartsNames[3]
+var 007071D8 sead::SafeString sMojDoorSwitchEastModelFileNames[1]
+var 00795644 sead::SafeString sObjTurtleWallArrowPaneNames[4]
+var 0079C2C4 sead::SafeString sSRCSettingTItemButtonNames[2]
+var 007071E0 sead::SafeString sMojDoorSwitchGanonModelFileNames[1]
+var 00795664 sead::SafeString sObjTurtleWallAnimNames[7]
+var 0079C2D4 sead::SafeString sSRCSettingTShoulderButtonNames[2]
+var 0072A630 sead::SafeString sMojDoorHouseModelFileNames[4]
+var 0074DF34 sead::SafeString sEnemyWirtShieldAnimNames[15]
+var 0079C2E4 sead::SafeString sSRCSettingTLevelAnimNames[4]
+var 00706EB8 sead::SafeString sMojMokuzouModelFileNames[1]
+var 007071E8 sead::SafeString sMojDoorOreModelFileNames[1]
+var 0079C8DC sead::SafeString sHeartIconAnimNames[12]
+var 007071F0 sead::SafeString sMojDoorChurchModelFileNames[1]
+var 00748E94 sead::SafeString sItemNames6[32]
+var 0075DA14 sead::SafeString sMojSignboardArrowPaneNames[4]
+var 00774C9C sead::SafeString sNpcGuardManArrowPaneNames[4]
+var 007071F8 sead::SafeString sMojDoorChurchSModelFileNames[1]
+var 0070BF28 sead::SafeString sMojDoorBossGanonAnimNames[1]
+var 0075DA34 sead::SafeString sMojSignboardModelNames[2]
+var 00763FFC sead::SafeString sWallBreakBaseCollisionPaths[5]
+var 0070E098 NpcAnimEntry sNpcGuardManAnimTable[6]
+var 0079C83C sead::SafeString sSelectWarpPointTArrowPaneNames[4]
+var 00707200 sead::SafeString sMojDoorGanonModelFileNames[1]
+var 00753AA0 sead::SafeString sMojDoorBossGanonMaterialAnimNames[5]
+var 00707208 sead::SafeString sMojDoorHyruleModelFileNames[1]
+var 00707210 sead::SafeString sMojDoorHyruleSmallModelFileNames[1]
+var 00707218 sead::SafeString sMojDoorHyruleGateModelFileNames[1]
+var 00741D50 sead::SafeString sEnemyLynelAnimNames[14]
+var 007913DC sead::SafeString sObjSandPillarItemNames[32]
+var 00707220 sead::SafeString sMojDoorWallHideWaterModelFileNames[1]
+var 0073A880 sead::SafeString sEnemyDevilandItemNames[32]
+var 00748594 sead::SafeString sItemNames7[32]
+var 00707228 sead::SafeString sMojDoorWallHideDokuroModelFileNames[1]
+var 0073ABE8 sead::SafeString sEnemyDevilandAnimNames[10]
+var 00752E00 sead::SafeString sMojCrossBoardArrowPaneNames[4]
+var 00707230 sead::SafeString sMojDoorWallHideCastleModelFileNames[1]
+var 00752E20 sead::SafeString sMojCrossBoardModelNames[4]
+var 00759C38 sead::SafeString sMojLavaUpAnimNames[2]
+var 00785D2C sead::SafeString sObjFairyItemNames[32]
+var 00706EC0 sead::SafeString sMojWaterExitModelFileNames[1]
+var 00770678 sead::SafeString sNpcAttentionArrowPaneNames[4]
+var 00707238 sead::SafeString sMojArrowWallModelFileNames[1]
+var 00759C48 sead::SafeString sMojLavaUpMaterialAnimNames[3]
+var 007860B8 sead::SafeString sObjFairyAnimNames[2]
+var 00793A18 sead::SafeString sObjRentalItemArrowPaneNames[4]
+var 0072A650 sead::SafeString sMojEyeStandModelFileNames[2]
+var 00793A38 sead::SafeString sObjRentalItemMaterialAnimNames[3]
+var 00707240 sead::SafeString sMojBlockBoundModelFileNames[1]
+var 00748B94 sead::SafeString sItemNames8[32]
+var 00793A50 sead::SafeString sObjRentalItemAnimNames[2]
+var 0079C61C sead::SafeString sArrowPaneNames5[4]
+var 00707248 sead::SafeString sMojFloorBreakHeraModelFileNames[1]
+var 00707250 sead::SafeString sMojFloorBreakDokuroModelFileNames[1]
+var 00782A70 sead::SafeString sObjBombLMaterialAnimNames[2]
+var 00707258 sead::SafeString sMojFloorBreakDarkModelFileNames[1]
+var 00782A80 sead::SafeString sObjBombLAnimNames[4]
+var 00707260 sead::SafeString sMojFloorBreakWaterModelFileNames[1]
+var 00707268 sead::SafeString sMojFloorBreakGanonModelFileNames[1]
+var 00707270 sead::SafeString sMojWallBreakDarkModelFileNames[1]
+var 00707278 sead::SafeString sMojWallBreakHagureModelFileNames[1]
+var 00706EC8 sead::SafeString sNpcTurtleMotherModelFileNames[1]
+var 0076F0B0 sead::SafeString sArrowPaneNames6[4]
+var 00707280 sead::SafeString sMojWallBreakFieldLightModelFileNames[1]
+var 0079C67C sead::SafeString sArrowPaneNames7[4]
+var 00707288 sead::SafeString sMojWallBreakFieldDarkModelFileNames[1]
+var 007463F8 sead::SafeString sEnemySalamanderAnimNames[10]
+var 00707290 sead::SafeString sMojWallBreakBigMModelFileNames[1]
+var 00746448 sead::SafeString sEnemySalamanderMaterialAnimNames[3]
+var 00707298 sead::SafeString sMojWallBreakBigLModelFileNames[1]
+var 0074EA40 sead::SafeString sEnemyZazakkuAnimNames[12]
+var 0079C65C sead::SafeString sArrowPaneNames8[4]
+var 007072A0 sead::SafeString sMojWallBreakBigGanonModelFileNames[1]
+var 0070B628 sead::SafeString sEnemyZazakkuMaterialAnimNames[1]
+var 00781480 sead::SafeString sNpcZeldaArrowPaneNames[4]
+var 007072A8 sead::SafeString sMojWallBreakCaveModelFileNames[1]
+var 0070F0F8 NpcAnimEntry sNpcZeldaAnimTable[14]
+var 007072B0 sead::SafeString sMojWallBreakO37ModelFileNames[1]
+var 007605B4 sead::SafeString sMojSwitchWaterAnimNames[6]
+var 0070F1A0 NpcAnimEntry sNpcZeldaDemoAnimTable[7]
+var 0078F180 sead::SafeString sObjPictureZeldaArrowPaneNames[4]
+var 007072B8 sead::SafeString sMojWallBreakO33AModelFileNames[1]
+var 0070C318 sead::SafeString sMojSwitchWaterMaterialAnimNames[1]
+var 0078F1A0 sead::SafeString sObjPictureZeldaAnimNames[10]
+var 007072C0 sead::SafeString sMojWallBreakO33BModelFileNames[1]
+var 0070F908 sead::SafeString sObjPictureZeldaMaterialAnimNames[1]
+var 007072C8 sead::SafeString sMojWallBreakHouseDarkModelFileNames[1]
+var 00740B8C sead::SafeString sEnemyKodongoAnimNames[13]
+var 007279F0 sead::SafeString sArrowPaneNames9[4]
+var 0072A428 sead::SafeString sEnemyTogegomaModelFileNames[2]
+var 00796104 sead::SafeString sArrowPaneNames10[4]
+var 007072D0 sead::SafeString sMojWallBreakGateDarkModelFileNames[1]
+var 007072D8 sead::SafeString sMojPillarUpModelFileNames[1]
+var 007072E0 sead::SafeString sMojPillarUpLModelFileNames[1]
+var 007072E8 sead::SafeString sMojSeesawModelFileNames[1]
+var 0073DB14 sead::SafeString sEnemyHinoxAnimNames[15]
+var 007072F0 sead::SafeString sMojCubeBreakModelFileNames[1]
+var 007724DC sead::SafeString sNpcFollowerArrowPaneNames[4]
+var 00793CC8 sead::SafeString sObjSquirrelAnimNames[4]
+var 007072F8 sead::SafeString sMojBoardFallModelFileNames[1]
+var 0070DD18 NpcAnimEntry sNpcFollowerAnimTable[11]
+var 00707300 sead::SafeString sMojTrapFloatModelFileNames[1]
+var 00707308 sead::SafeString sMojLavaUpModelFileNames[1]
+var 00737C58 sead::SafeString sEnemyBiriAnimNames[9]
+var 00707310 sead::SafeString sMojSwitchColorModelFileNames[1]
+var 00748394 sead::SafeString sItemNames9[32]
+var 00707318 sead::SafeString sMojSwitchHitModelFileNames[1]
+var 007367EC sead::SafeString sEnemyGimosAnimNames[6]
+var 00706ED0 sead::SafeString sEnemyFallMasterModelFileNames[1]
+var 0079CA54 sead::SafeString sArrowPaneNames11[4]
+var 00707320 sead::SafeString sMojSwitchTileDokuroOctagonModelFileNames[1]
+var 0073681C sead::SafeString sEnemyGimosMaterialAnimNames[2]
+var 00707328 sead::SafeString sMojSwitchTileEastOctagonModelFileNames[1]
+var 00707330 sead::SafeString sMojSwitchTileEastSquareModelFileNames[1]
+var 00707338 sead::SafeString sMojSwitchTileSandOctagonModelFileNames[1]
+var 00707340 sead::SafeString sMojSwitchTileGanonOctagonModelFileNames[1]
+var 00707348 sead::SafeString sMojSwitchTileHagureOctagonModelFileNames[1]
+var 0070BDD8 sead::SafeString sMojBeamosAnimNames[1]
+var 00782AA0 sead::SafeString sObjBombItemNames[32]
+var 0079C77C sead::SafeString sSellKimoTAnimNames[4]
+var 00707350 sead::SafeString sMojSwitchStepModelFileNames[1]
+var 0070BDE0 sead::SafeString sMojBeamosMaterialAnimNames[1]
+var 0079C79C sead::SafeString sSellKimoTPartsNames[3]
+var 00707358 sead::SafeString sMojSwitchCandleModelFileNames[1]
+var 0079C7B4 sead::SafeString sSellKimoTShoulderButtonNames[2]
+var 00707360 sead::SafeString sMojSwitchSunlightModelFileNames[1]
+var 00770E7C sead::SafeString sNpcBirdLiftArrowPaneNames[4]
+var 0079C534 sead::SafeString sGameOverTArrowPaneNames[4]
+var 0079C7C4 sead::SafeString sSellKimoTTextPaneNames[4]
+var 00707368 sead::SafeString sMojCandleFloorModelFileNames[1]
+var 00770EE4 sead::SafeString sNpcBirdLiftAnimNames[14]
+var 00706ED8 sead::SafeString sEnemyLikeLikeModelFileNames[1]
+var 00707370 sead::SafeString sMojCandleFloorHyruleModelFileNames[1]
+var 0079C6BC sead::SafeString sPauseTArrowPaneNames[4]
+var 00707378 sead::SafeString sMojCandleWallModelFileNames[1]
+var 0079C6DC sead::SafeString sPauseTFirstButtonNames[2]
+var 00707380 sead::SafeString sMojCandleWallDokuroModelFileNames[1]
+var 0079644C sead::SafeString sArrowPaneNames12[4]
+var 0079C6EC sead::SafeString sPauseTSecondButtonNames[2]
+var 00707388 sead::SafeString sMojCandleWallWindModelFileNames[1]
+var 007369AC sead::SafeString sEnemyBeeItemNames[32]
+var 00707390 sead::SafeString sMojCandleWallWindOutSideModelFileNames[1]
+var 00736D14 sead::SafeString sEnemyBeeAnimNames[2]
+var 00707398 sead::SafeString sMojNeedleRollerModelFileNames[1]
+var 0070A5F0 sead::SafeString sEnemyBeeMaterialAnimNames[1]
+var 00770BD8 sead::SafeString sNpcStandardDefaultArrowPaneNames[4]
+var 0070D9A8 NpcAnimEntry sNpcStandardWalkAnimTable[4]
+var 007073A0 sead::SafeString sMojTreasureBoxLModelFileNames[1]
+var 007073A8 sead::SafeString sMojTreasureBoxSModelFileNames[1]
+var 007073B0 sead::SafeString sMojCrossBoardModelFileNames[1]
+var 007073B8 sead::SafeString sMojBoardHookModelFileNames[1]
+var 0072A438 sead::SafeString sEnemyRupeeLikeModelFileNames[3]
+var 00786330 sead::SafeString sObjFirePillarModelNames[3]
+var 0079986C sead::SafeString sTagItemEventArrowPaneNames[4]
+var 0079C554 sead::SafeString sStadiumBArrowPaneNames[4]
+var 0079C69C sead::SafeString sScreenBArrowPaneNames[4]
+var 007073C0 sead::SafeString sMojIcePillarModelFileNames[1]
+var 00796078 sead::SafeString sFlatLinkModelPaths[4]
+var 007073C8 sead::SafeString sMojTombNormalModelFileNames[1]
+var 007073D0 sead::SafeString sMojTombBoneAModelFileNames[1]
+var 007073D8 sead::SafeString sMojTombStairsModelFileNames[1]
+var 007073E0 sead::SafeString sMojFanSModelFileNames[1]
+var 007073E8 sead::SafeString sMojFanLModelFileNames[1]
+var 007073F0 sead::SafeString sMojOutFanSModelFileNames[1]
+var 00746710 sead::SafeString sEnemySandBossAnimNames[28]
+var 007599A8 sead::SafeString sMojJumpStandAnimNames[3]
+var 007073F8 sead::SafeString sMojOutFanLModelFileNames[1]
+var 0070AF90 sead::SafeString sEnemySandBossMaterialAnimNames[1]
+var 007599C0 sead::SafeString sMojJumpStandMaterialAnimNames[2]
+var 00707400 sead::SafeString sMojWindSModelFileNames[1]
+var 00707408 sead::SafeString sMojWaterFlowModelFileNames[1]
+var 0072A450 sead::SafeString sObjMapleModelFileNames[2]
+var 007306DC sead::SafeString sReactionDamageNames[11]
+var 0073075C sead::SafeString sReactionGroupNames[16]
+var 00734F8C sead::SafeString sReactionWeaponNames[19]
+var 0070A528 sead::SafeString sEffectFileNames[1]
+var 00747E7C sead::SafeString sItemNames10[32]
+var 0074F5A8 sead::SafeString sLayoutUserDataNames[3]
+var 0074F698 sead::SafeString sLightNames[5]
+var 0076EDC8 sead::SafeString sExtraNames[85]
+var 00707410 sead::SafeString sMojWaterModel1ModelFileNames[1]
+var 00707418 sead::SafeString sMojWaterModel2ModelFileNames[1]
+var 00742CE4 sead::SafeString sEnemyMoldwormModelNames[4]
+var 00707420 sead::SafeString sMojWaterModel3ModelFileNames[1]
+var 00742D04 sead::SafeString sEnemyMoldwormAnimNames[4]
+var 00707428 sead::SafeString sMojWaterModel4ModelFileNames[1]
+var 0070ADE8 sead::SafeString sEnemyMoldwormDamageAnimNames[1]
+var 00707430 sead::SafeString sMojWaterModel5ModelFileNames[1]
+var 0079652C sead::SafeString sArrowPaneNames13[4]
+var 00707438 sead::SafeString sMojWaterModel6ModelFileNames[1]
+var 00745020 sead::SafeString sEnemyPoeArrowPaneNames[4]
+var 00707440 sead::SafeString sMojWaterModel7ModelFileNames[1]
+var 00745040 sead::SafeString sEnemyPoeAnimNames[5]
+var 00707448 sead::SafeString sMojWaterModel8ModelFileNames[1]
+var 00707450 sead::SafeString sMojQuicksandModelFileNames[1]
+var 00707458 sead::SafeString sMojQuicksandFallModelFileNames[1]
+var 00706EE0 sead::SafeString sEnemyHagureHeadModelFileNames[1]
+var 0074F518 sead::SafeString sArrowPaneNames14[4]
+var 0079C324 sead::SafeString sAreaMapArrowArrowPaneNames[4]
+var 00707460 sead::SafeString sMojQuicksandFlowModelFileNames[1]
+var 0074C1DC sead::SafeString sEnemyStalfosAnimNames[11]
+var 00707468 sead::SafeString sMojQuicksandF3SModelFileNames[1]
+var 00707470 sead::SafeString sMojQuicksandF3WModelFileNames[1]
+var 0077D098 sead::SafeString sNpcStandardArrowPaneNames[4]
+var 00707478 sead::SafeString sMojQuicksandBossModelFileNames[1]
+var 0070E6DC NpcAnimEntry sNpcPriestAnimTable[4]
+var 00707480 sead::SafeString sMojBossSandModelFileNames[1]
+var 0070E70C NpcAnimEntry sNpcOldLadyAnimTable[5]
+var 00707488 sead::SafeString sMojBossSandThroughModelFileNames[1]
+var 00749194 sead::SafeString sItemNames11[32]
+var 0070E748 NpcAnimEntry sNpcBugBoyAnimTable[4]
+var 00789BBC sead::SafeString sObjKinStaArrowPaneNames[4]
+var 0079C63C sead::SafeString sArrowPaneNames15[4]
+var 00707490 sead::SafeString sMojJumpStandSModelFileNames[1]
+var 0070E778 NpcAnimEntry sNpcBlacksmithUraAnimTable[5]
+var 00789BDC sead::SafeString sObjKinStaAnimNames[11]
+var 00707498 sead::SafeString sMojJumpStandLModelFileNames[1]
+var 0070E7B4 NpcAnimEntry sNpcBlacksmithWifeAnimTable[6]
+var 00789C34 sead::SafeString sObjKinStaMaterialAnimNames[2]
+var 007074A0 sead::SafeString sMojLiftJumpStandLModelFileNames[1]
+var 0070E7FC NpcAnimEntry sNpcLakeManAnimTable[4]
+var 0070F670 sead::SafeString sObjKinStaWaterAnimNames[1]
+var 007074A8 sead::SafeString sMojLiftJumpStandCaveModelFileNames[1]
+var 0070E82C NpcAnimEntry sNpcMobWomanUraAnimTable[3]
+var 0070F678 sead::SafeString sObjKinStaWaterMaterialAnimNames[1]
+var 0079656C sead::SafeString sArrowPaneNames16[4]
+var 00706EE8 sead::SafeString sEnemyHagureShieldModelFileNames[1]
+var 0074F1A4 sead::SafeString sArrowPaneNames17[4]
+var 0079C344 sead::SafeString sAreaMapArrowInAnimNames[4]
+var 007074B0 sead::SafeString sMojLiftIceModelFileNames[1]
+var 0073F760 sead::SafeString sEnemyIronSoldierAnimNames[16]
+var 0070E850 NpcAnimEntry sNpcDwarfAnimTable[5]
+var 0072A660 sead::SafeString sMojVolcanicRockModelFileNames[2]
+var 0073F7E0 sead::SafeString sEnemyIronSoldierModelNames[4]
+var 0070E88C NpcAnimEntry sNpcDwarfUraAnimTable[5]
+var 007074B8 sead::SafeString sMojSignboardModelFileNames[1]
+var 0073F800 sead::SafeString sEnemyIronSoldierGreatModelNames[4]
+var 0070E8C8 NpcAnimEntry sNpcCustomerAnimTable[4]
+var 007074C0 sead::SafeString sMojSignboardRentalModelFileNames[1]
+var 0070E8F8 NpcAnimEntry sNpcCustomerUraAnimTable[4]
+var 007074C8 sead::SafeString sMojSignboardStoneModelFileNames[1]
+var 0070E928 NpcAnimEntry sNpcItemHusbandAnimTable[4]
+var 007074D0 sead::SafeString sMojTelephoneModelFileNames[1]
+var 0070E958 NpcAnimEntry sNpcMaskPriestAnimTable[4]
+var 007074D8 sead::SafeString sMojTelephoneDarkModelFileNames[1]
+var 0070E988 NpcAnimEntry sNpcBardFluteUraAnimTable[5]
+var 007074E0 sead::SafeString sMojSagesPlaceStepModelFileNames[1]
+var 0070E9C4 NpcAnimEntry sNpcCommanderUraAnimTable[4]
+var 007074E8 sead::SafeString sMojGuruGuruBarModelFileNames[1]
+var 0070E6A0 NpcAnimEntry sNpcStandardStepAnimTable[3]
+var 007074F0 sead::SafeString sMojIceCubeModelFileNames[1]
+var 0070E6C4 NpcAnimEntry sNpcStandardTalkAnimTable[2]
+var 00787F1C sead::SafeString sObjHookShotItemNames[32]
+var 00706EF0 sead::SafeString sEnemyHagureBossModelFileNames[1]
+var 0075DCAC sead::SafeString sMojSignboardStoneArrowPaneNames[4]
+var 0079A990 sead::SafeString sTagRupeeFountainAmountNames[5]
+var 0079C364 sead::SafeString sAreaMapArrowOutAnimNames[4]
+var 007074F8 sead::SafeString sMojBarrierModelFileNames[1]
+var 00707500 sead::SafeString sMojLoruleBarrierModelFileNames[1]
+var 0078A86C sead::SafeString sObjKokkoArrowPaneNames[4]
+var 00707508 sead::SafeString sMojSwitchPullModelFileNames[1]
+var 0078A88C sead::SafeString sObjKokkoAnimNames[9]
+var 00707510 sead::SafeString sMojStatueHintModelFileNames[1]
+var 0072A670 sead::SafeString sMojBeamosModelFileNames[2]
+var 00707518 sead::SafeString sMojWindowSunlightModelFileNames[1]
+var 00707520 sead::SafeString sMojSunlightModelFileNames[1]
+var 00707528 sead::SafeString sMojJewelRockCandleModelFileNames[1]
+var 00707530 sead::SafeString sMojRaftModelFileNames[1]
+var 00707538 sead::SafeString sMojLargeRaftModelFileNames[1]
+var 00796674 sead::SafeString sSoundItemNames[32]
+var 0072A460 sead::SafeString sObjSandPillarModelFileNames[2]
+var 0079C114 sead::SafeString sSRCJudgeTPaneNames[3]
+var 0072A680 sead::SafeString sMojSoliderPaintModelFileNames[3]
+var 00707540 sead::SafeString sMojHeartPaintModelFileNames[1]
+var 00707548 sead::SafeString sMojRupeePaintModelFileNames[1]
+var 00707550 sead::SafeString sMojTileTornadoModelFileNames[1]
+var 00707558 sead::SafeString sMojCaveZoraSpringModelFileNames[1]
+var 007963F8 sead::SafeString sPlayerObjectArrowPaneNames[4]
+var 00707560 sead::SafeString sMojPebbleLightModelFileNames[1]
+var 0079646C sead::SafeString sArrowPaneNames18[4]
+var 00707568 sead::SafeString sMojPebbleDarkModelFileNames[1]
+var 007687A8 sead::SafeString sArrowPaneNames19[4]
+var 00707570 sead::SafeString sMojSwitchTongueModelFileNames[1]
+var 00707578 sead::SafeString sMojCaveZoraPillarModelFileNames[1]
+var 00707580 sead::SafeString sMojHyruleSoliderPaintModelFileNames[1]
+var 00706EF8 sead::SafeString sObjIceFloorModelFileNames[1]
+var 0074FAB0 sead::SafeString sPauseMenuArrowPaneNames[4]
+var 0070BFA0 sead::SafeString sMojDoorKeyAnimNames[1]
+var 0079C12C sead::SafeString sSRCJudgeTAnimNames[3]
+var 00707588 sead::SafeString sMojBarrierIbaraModelFileNames[1]
+var 00707590 sead::SafeString sMojCurtainModelFileNames[1]
+var 00707598 sead::SafeString sMojCloudModelFileNames[1]
+var 007075A0 sead::SafeString sMojDiaryModelFileNames[1]
+var 007075A8 sead::SafeString sMassYukaByunHeraModelFileNames[1]
+var 007075B0 sead::SafeString sMassYukaByunGanonModelFileNames[1]
+var 007075B8 sead::SafeString sMassYukaByunSandModelFileNames[1]
+var 007075C0 sead::SafeString sMassGrassModelFileNames[1]
+var 007075C8 sead::SafeString sMassGrassDarkModelFileNames[1]
+var 0072A698 sead::SafeString sMassGrassHoleModelFileNames[2]
+var 00706F00 sead::SafeString sObjIcicleModelFileNames[1]
+var 0074F164 sead::SafeString sCrossBattleResultArrowPaneNames[4]
+var 0074FAD0 sead::SafeString sPauseMenuItemNames[2]
+var 007075D0 sead::SafeString sMassLawnLightModelFileNames[1]
+var 007075D8 sead::SafeString sMassLawnDarkModelFileNames[1]
+var 007075E0 sead::SafeString sMassShrubLightModelFileNames[1]
+var 007075E8 sead::SafeString sMassIceBlockModelFileNames[1]
+var 0072A6A8 sead::SafeString sMassRockModelFileNames[2]
+var 0072A6B8 sead::SafeString sMassRockLModelFileNames[2]
+var 0072A6C8 sead::SafeString sMassRockSDarkModelFileNames[2]
+var 0072A6D8 sead::SafeString sMassRockLDarkModelFileNames[2]
+var 007075F0 sead::SafeString sMassPotLightModelFileNames[1]
+var 007075F8 sead::SafeString sMassPotSkullModelFileNames[1]
+var 00706F08 sead::SafeString sObjIceFloatingModelFileNames[1]
+var 00748C94 sead::SafeString sItemNames12[32]
+var 0074F064 sead::SafeString sCrossBattleResultItemNames[32]
+var 0077E1E0 sead::SafeString sArrowPaneNames20[4]
+var 0079A238 sead::SafeString sTagMiniGameTowerStartArrowPaneNames[4]
+var 00707600 sead::SafeString sMassPillarUpModelFileNames[1]
+var 00791744 sead::SafeString sObjSandRodItemNames[32]
+var 00707608 sead::SafeString sMassPillarUpLModelFileNames[1]
+var 00707610 sead::SafeString sMassHammerStopLightModelFileNames[1]
+var 00707618 sead::SafeString sMassHammerStopDarkModelFileNames[1]
+var 00707620 sead::SafeString sMassTreeModelFileNames[1]
+var 00707628 sead::SafeString sMassTreeDModelFileNames[1]
+var 00707630 sead::SafeString sMassTreeSmallModelFileNames[1]
+var 00707638 sead::SafeString sMassTreeStumpModelFileNames[1]
+var 00707640 sead::SafeString sMassTreeStumpDModelFileNames[1]
+var 00707648 sead::SafeString sMassTreeLightYellowModelFileNames[1]
+var 0072A470 sead::SafeString sPlayerObjectModelFileNames[21]
+var 0079BD7C sead::SafeString sCongratulationWindowTAnimNames[3]
+var 00707650 sead::SafeString sMassTreeDarkYellowModelFileNames[1]
+var 00707658 sead::SafeString sMassTreeDarkRedModelFileNames[1]
+var 00707660 sead::SafeString sMassTreeAppleModelFileNames[1]
+var 00707668 sead::SafeString sMassYukaPeraWindModelFileNames[1]
+var 00707670 sead::SafeString sMassYukaPeraDarkModelFileNames[1]
+var 00707678 sead::SafeString sMassTileIceModelFileNames[1]
+var 00707680 sead::SafeString sMassRupeeModelFileNames[1]
+var 00707688 sead::SafeString sMapVRSimpleModelFileNames[1]
+var 00707690 sead::SafeString sAreaChangeSceneModelFileNames[1]
+var 0074F73C sead::SafeString sSceneEnvCharacterLightKeys[3]
+var 00707698 sead::SafeString sAreaWarpTileModelFileNames[1]
+var 0074F754 sead::SafeString sSceneEnvBackgroundLightKeys[3]
+var 0072A518 sead::SafeString sMiniGameRSMgrModelFileNames[4]
+var 0074F1C4 sead::SafeString sArrowPaneNames21[4]
+var 007076A0 sead::SafeString sNpcMobmanModelFileNames[1]
+var 0074F76C sead::SafeString sSceneEnvFixedLightKeys[2]
+var 007076A8 sead::SafeString sNpcMobwomanModelFileNames[1]
+var 0074F77C sead::SafeString sSceneEnvFogKeys[2]
+var 0072A6E8 sead::SafeString sNpcCrossOldManModelFileNames[2]
+var 0074F78C sead::SafeString sSceneEnvScopeKeys[4]
+var 007076B0 sead::SafeString sNpcShadowLinkModelFileNames[1]
+var 007076B8 sead::SafeString sNpcShopManItemModelFileNames[1]
+var 007076C0 sead::SafeString sNpcShopManItemUraModelFileNames[1]
+var 007965C4 sead::SafeString sArrowPaneNames22[4]
+var 007076C8 sead::SafeString sNpcShopManItemLakeModelFileNames[1]
+var 007076D0 sead::SafeString sNpcShopManItemLakeUraModelFileNames[1]
+var 007076D8 sead::SafeString sNpcShopManRentalModelFileNames[1]
+var 007076E0 sead::SafeString sNpcZeldaModelFileNames[1]
+var 00706F10 sead::SafeString sMiniGameRSObjModelFileNames[1]
+var 0079C5BC sead::SafeString sArrowPaneNames23[4]
+var 0072AB94 sead::SafeString sReactionReleaseNames[26]
+var 007076E8 sead::SafeString sNpcZeldaDemoModelFileNames[1]
+var 00746EC4 sead::SafeString sItemNames13[32]
+var 007076F0 sead::SafeString sNpcSoldierModelFileNames[1]
+var 007076F8 sead::SafeString sNpcFortuneGirlModelFileNames[1]
+var 00707700 sead::SafeString sNpcShopManFortuneUraModelFileNames[1]
+var 00707708 sead::SafeString sNpcDanpeiModelFileNames[1]
+var 00707710 sead::SafeString sNpcDanpeiUraModelFileNames[1]
+var 0072A6F8 sead::SafeString sNpcMediumModelFileNames[2]
+var 00707718 sead::SafeString sNpcPriestGirlModelFileNames[1]
+var 00707720 sead::SafeString sNpcPriestModelFileNames[1]
+var 00707728 sead::SafeString sNpcPriestUraModelFileNames[1]
+var 00706F18 sead::SafeString sObjAppleRedModelFileNames[1]
+var 0074F4EC sead::SafeString sArrowPaneNames24[4]
+var 0079BD94 sead::SafeString sTimeUpTAnimNames[6]
+var 0079C4EC sead::SafeString sMGCommonTextArrowPaneNames[4]
+var 0079C7E4 sead::SafeString sSRCShadowLinkInfoBArrowPaneNames[4]
+var 00707730 sead::SafeString sNpcOldLadyModelFileNames[1]
+var 00707738 sead::SafeString sNpcOldLadyUraModelFileNames[1]
+var 0079C85C sead::SafeString sWarpChoicesArrowPaneNames[4]
+var 00707740 sead::SafeString sNpcBugBoyModelFileNames[1]
+var 00707748 sead::SafeString sNpcMiddleManModelFileNames[1]
+var 00707750 sead::SafeString sNpcMiddleLadyModelFileNames[1]
+var 0074B5FC sead::SafeString sEnemySoldierAnimNames[13]
+var 00707758 sead::SafeString sNpcSahasrahlaModelFileNames[1]
+var 0074D3A4 sead::SafeString sEnemyTogegomaAnimNames[20]
+var 0072A708 sead::SafeString sNpcSahasGirlModelFileNames[2]
+var 0074D444 sead::SafeString sEnemyTogegomaEyeAnimNames[2]
+var 00707760 sead::SafeString sNpcWoodcutterModelFileNames[1]
+var 0070B540 sead::SafeString sEnemyTogegomaMaterialAnimNames[1]
+var 0079654C sead::SafeString sPlayerStateMgrArrowPaneNames[4]
+var 00707768 sead::SafeString sNpcWoodGirlModelFileNames[1]
+var 0072A718 sead::SafeString sNpcShopManMagicModelFileNames[2]
+var 00706F20 sead::SafeString sObjAppleGreenModelFileNames[1]
+var 00758398 sead::SafeString sMojHeartContainerArrowPaneNames[4]
+var 0079BDC4 sead::SafeString sTimeUpTPaneNames[6]
+var 0079C50C sead::SafeString sMGCommonTextPaneNames[5]
+var 0079C804 sead::SafeString sSRCShadowLinkInfoBAnimNames[3]
+var 00707770 sead::SafeString sNpcShopManMagicUraModelFileNames[1]
+var 00707778 sead::SafeString sNpcShopManStallkeeperModelFileNames[1]
+var 0072A728 sead::SafeString sNpcZoraQueenBigModelFileNames[2]
+var 00707780 sead::SafeString sNpcZoraQueenSmallModelFileNames[1]
+var 0074D924 sead::SafeString sEnemyWirtBodyAnimNames[13]
+var 00707788 sead::SafeString sNpcZoraAttendantModelFileNames[1]
+var 0070B5C0 sead::SafeString sEnemyWirtBodyMaterialAnimNames[1]
+var 00707790 sead::SafeString sNpcThiefModelFileNames[1]
+var 00707798 sead::SafeString sNpcInpaModelFileNames[1]
+var 0072A738 sead::SafeString sNpcMapleModelFileNames[3]
+var 0073FE08 sead::SafeString sEnemyJewelRockAnimNames[25]
+var 007077A0 sead::SafeString sNpcBlacksmithModelFileNames[1]
+var 0070ABA0 sead::SafeString sEnemyJewelRockMaterialAnimNames[1]
+var 007077A8 sead::SafeString sNpcBlacksmithUraModelFileNames[1]
+var 0073CE50 sead::SafeString sEnemyHagureBossModelNames[3]
+var 0073FED0 sead::SafeString sEnemyJewelRockMaskModelNames[2]
+var 00706F28 sead::SafeString sMojSwitchWaterModelFileNames[1]
+var 0079BDF4 sead::SafeString sTimeUpTPicturePaneNames[6]
+var 0079C384 sead::SafeString sLinkCheckerArrowPaneNames[4]
+var 0079C81C sead::SafeString sSRCShadowLinkInfoBLevelAnimNames[4]
+var 007077B0 sead::SafeString sNpcHintGhostModelFileNames[1]
+var 0073CE68 sead::SafeString sEnemyHagureBossAnimNames[33]
+var 0073E6A4 sead::SafeString sEnemyHockBockAnimNames[6]
+var 0070ABA8 sead::SafeString sEnemyJewelRockSecondMaskNames[1]
+var 007077B8 sead::SafeString sNpcFairyBigModelFileNames[1]
+var 0073CF70 sead::SafeString sEnemyHagureBossHardFireNames[5]
+var 0073E6D4 sead::SafeString sEnemyHockBockBodyAnimNames[7]
+var 0073FEE0 sead::SafeString sEnemyJewelRockMaskJointNames[2]
+var 0072A750 sead::SafeString sNpcFairyBigRupeeModelFileNames[2]
+var 0073CF98 sead::SafeString sEnemyHagureBossSoftFireNames[5]
+var 0073FEF0 sead::SafeString sEnemyJewelRockLimbMeshNames[4]
+var 007077C0 sead::SafeString sNpcBirdLiftModelFileNames[1]
+var 0073FF10 sead::SafeString sEnemyJewelRockPartJointNames[5]
+var 007077C8 sead::SafeString sNpcBlacksmithWifeModelFileNames[1]
+var 0073FF38 sead::SafeString sEnemyJewelRockLimbBreakEffectNames[4]
+var 007077D0 sead::SafeString sNpcBlacksmithWifeUraModelFileNames[1]
+var 0073FF58 sead::SafeString sEnemyJewelRockLimbBreakNEffectNames[4]
+var 007077D8 sead::SafeString sNpcLakeManModelFileNames[1]
+var 0073FF78 sead::SafeString sEnemyJewelRockDarkEffectNames[4]
+var 0072A760 sead::SafeString sNpcGuardManModelFileNames[2]
+var 0073FF98 sead::SafeString sEnemyJewelRockHeadJointNames[2]
+var 0072A770 sead::SafeString sNpcShopManKinStaModelFileNames[22]
+var 0072A820 sead::SafeString sNpcGhostGanonModelFileNames[2]
+var 00706F30 sead::SafeString sObjEyeBallModelFileNames[1]
+var 00735344 sead::SafeString sArrowPaneNames25[4]
+var 007077E0 sead::SafeString sNpcKakarikoGirlModelFileNames[1]
+var 007077E8 sead::SafeString sNpcKakarikoBoyModelFileNames[1]
+var 00746B08 sead::SafeString sEnemyShadowLinkItemNames[32]
+var 0072A830 sead::SafeString sNpcHildaModelFileNames[2]
+var 007077F0 sead::SafeString sNpcMiddleLadyUraModelFileNames[1]
+var 007077F8 sead::SafeString sNpcMiddleManUraModelFileNames[1]
+var 00707800 sead::SafeString sNpcMobManUraModelFileNames[1]
+var 0079C8BC sead::SafeString sArrowPaneNames26[4]
+var 00707808 sead::SafeString sNpcMobWomanUraModelFileNames[1]
+var 00707810 sead::SafeString sNpcCommanderModelFileNames[1]
+var 0072A840 sead::SafeString sNpcMountaineerModelFileNames[2]
+var 00707818 sead::SafeString sNpcDwarfModelFileNames[1]
+var 00706F38 sead::SafeString sObjKeySmallModelFileNames[1]
+var 00735244 sead::SafeString sItemNames14[32]
+var 0070BF10 sead::SafeString sMojDoorBossAnimNames[1]
+var 0079C484 sead::SafeString sDigitalTimerTAnimNames[3]
+var 00707820 sead::SafeString sNpcDwarfUraModelFileNames[1]
+var 0072A850 sead::SafeString sNpcClimberModelFileNames[2]
+var 00707828 sead::SafeString sNpcMilkBarMasterModelFileNames[1]
+var 00707830 sead::SafeString sNpcMilkBarMasterUraModelFileNames[1]
+var 00707838 sead::SafeString sNpcBridgeManModelFileNames[1]
+var 0073A30C sead::SafeString sEnemyDegTailModelNames[3]
+var 00707840 sead::SafeString sNpcBridgeManUraModelFileNames[1]
+var 0073A324 sead::SafeString sEnemyDegTailBody1AnimNames[7]
+var 00707848 sead::SafeString sNpcShopManBombModelFileNames[1]
+var 0073A35C sead::SafeString sEnemyDegTailBody2AnimNames[7]
+var 00707850 sead::SafeString sNpcCustomerModelFileNames[1]
+var 0073A394 sead::SafeString sEnemyDegTailBody3AnimNames[7]
+var 00707858 sead::SafeString sNpcCustomerUraModelFileNames[1]
+var 0073A3CC sead::SafeString sEnemyDegTailBody1MaterialAnimNames[2]
+var 00707860 sead::SafeString sNpcDressWomanModelFileNames[1]
+var 0073A3DC sead::SafeString sEnemyDegTailBody2MaterialAnimNames[2]
+var 00706F40 sead::SafeString sMiniGameRSPotModelFileNames[1]
+var 0072E1EC sead::SafeString sAreaEventTalkTutorialArrowPaneNames[4]
+var 0070BE80 sead::SafeString sMojCaveZoraSpringMaterialAnimNames[1]
+var 00707868 sead::SafeString sNpcItemHusbandModelFileNames[1]
+var 0073A3EC sead::SafeString sEnemyDegTailBody3MaterialAnimNames[2]
+var 00707870 sead::SafeString sNpcMaskPriestModelFileNames[1]
+var 00707878 sead::SafeString sNpcMaskWomanModelFileNames[1]
+var 00707880 sead::SafeString sNpcMaskManModelFileNames[1]
+var 00707888 sead::SafeString sNpcShopManGoldenBeeModelFileNames[1]
+var 00707890 sead::SafeString sNpcScholarModelFileNames[1]
+var 00707898 sead::SafeString sNpcGossipManModelFileNames[1]
+var 007078A0 sead::SafeString sNpcDungeonStartModelFileNames[1]
+var 007078A8 sead::SafeString sNpcDungeonGoalModelFileNames[1]
+var 007078B0 sead::SafeString sNpcBardUraModelFileNames[1]
+var 00706F48 sead::SafeString sObjPotLightModelFileNames[1]
+var 0079C89C sead::SafeString sArrowPaneNames27[4]
+var 007078B8 sead::SafeString sNpcBardFluteUraModelFileNames[1]
+var 007078C0 sead::SafeString sNpcCommanderUraModelFileNames[1]
+var 007078C8 sead::SafeString sNpcThiefGirlMaskModelFileNames[1]
+var 007380D0 sead::SafeString sEnemyBlackShueyesAnimNames[20]
+var 007078D0 sead::SafeString sNpcGameKokkoModelFileNames[1]
+var 00738170 sead::SafeString sEnemyBlackShueyesMaterialAnimNames[4]
+var 007078D8 sead::SafeString sNpcGameGiriGiriModelFileNames[1]
+var 007078E0 sead::SafeString sNpcGameGiriGiriUraModelFileNames[1]
+var 0072A860 sead::SafeString sNpcGameRaceStartModelFileNames[2]
+var 0072A870 sead::SafeString sNpcGameRaceGoalModelFileNames[2]
+var 0072A880 sead::SafeString sNpcGameTreasureModelFileNames[2]
+var 0072A890 sead::SafeString sNpcGameTreasureUraModelFileNames[3]
+var 00706F50 sead::SafeString sObjPotSkullModelFileNames[1]
+var 007078E8 sead::SafeString sNpcGameTowerModelFileNames[1]
+var 007078F0 sead::SafeString sNpcGameStadiumModelFileNames[1]
+var 007078F8 sead::SafeString sNpcGameStadiumGirlModelFileNames[1]
+var 00707900 sead::SafeString sNpcGameOctorokModelFileNames[1]
+var 00707908 sead::SafeString sNpcMediumGanonModelFileNames[1]
+var 00748F94 sead::SafeString sItemNames15[32]
+var 00707910 sead::SafeString sNpcFollowerModelFileNames[1]
+var 00707918 sead::SafeString sNpcHinoxModelFileNames[1]
+var 00707920 sead::SafeString sNpcBardModelFileNames[1]
+var 00707928 sead::SafeString sNpcBardLuteModelFileNames[1]
+var 00707930 sead::SafeString sNpcTreasureHunterLightModelFileNames[1]
+var 00706F58 sead::SafeString sObjHeartModelFileNames[1]
+var 00707938 sead::SafeString sNpcTreasureHunterDarkModelFileNames[1]
+var 00707940 sead::SafeString sNpcTreasureHunterGraveModelFileNames[1]
+var 00707948 sead::SafeString sNpcKinStaModelFileNames[1]
+var 00707950 sead::SafeString sNpcKokkoBigModelFileNames[1]
+var 0072A8A8 sead::SafeString sEnemyShadowLinkModelFileNames[2]
+var 00707958 sead::SafeString sEnemyAmosModelFileNames[1]
+var 00707960 sead::SafeString sEnemyGimosModelFileNames[1]
+var 0074207C sead::SafeString sEnemyMediumArrowPaneNames[4]
+var 00707968 sead::SafeString sEnemyIceGimosModelFileNames[1]
+var 007420A8 sead::SafeString sEnemyMediumAnimNames[17]
+var 00707970 sead::SafeString sEnemyBigIceGimosModelFileNames[1]
+var 00742130 sead::SafeString sEnemyMediumStickAnimNames[17]
+var 00707978 sead::SafeString sEnemyFireGimosModelFileNames[1]
+var 007421B8 sead::SafeString sEnemyMediumFlatAnimNames[2]
+var 00706F60 sead::SafeString sObjFirePillarModelFileNames[1]
+var 00730734 sead::SafeString sReactionDamageAttrNames[5]
+var 00735044 sead::SafeString sSceneEnvNames[64]
+var 00796124 sead::SafeString sArrowPaneNames28[4]
+var 007967EC sead::SafeString sResourceHeapNames[4]
+var 00707980 sead::SafeString sEnemyGueldManModelFileNames[1]
+var 00707988 sead::SafeString sEnemyBuzzBlobModelFileNames[1]
+var 00707990 sead::SafeString sEnemyLeeverModelFileNames[1]
+var 00707998 sead::SafeString sEnemyIronBallModelFileNames[1]
+var 007079A0 sead::SafeString sEnemyStalModelFileNames[1]
+var 007079A8 sead::SafeString sEnemyStalfosModelFileNames[1]
+var 007079B0 sead::SafeString sEnemyTektightModelFileNames[1]
+var 007079B8 sead::SafeString sEnemyPametModelFileNames[1]
+var 007079C0 sead::SafeString sEnemyRopaModelFileNames[1]
+var 007079C8 sead::SafeString sEnemyRopeModelFileNames[1]
+var 00706F68 sead::SafeString sObjTornadeModelFileNames[1]
+var 007079D0 sead::SafeString sEnemyPawnModelFileNames[1]
+var 007079D8 sead::SafeString sEnemyCrowlyModelFileNames[1]
+var 007079E0 sead::SafeString sEnemyKyuneModelFileNames[1]
+var 007079E8 sead::SafeString sEnemyTailModelFileNames[1]
+var 007079F0 sead::SafeString sEnemyUraTailModelFileNames[1]
+var 007079F8 sead::SafeString sEnemyDegTailModelFileNames[1]
+var 00707A00 sead::SafeString sEnemyDegTail2ModelFileNames[1]
+var 00707A08 sead::SafeString sEnemyEyegoreModelFileNames[1]
+var 00707A10 sead::SafeString sEnemyBlueEyegoreModelFileNames[1]
+var 00707A18 sead::SafeString sEnemyRedEyegoreModelFileNames[1]
+var 00706F70 sead::SafeString sObjIceBlockModelFileNames[1]
+var 0072E474 sead::SafeString sAreaEventTalkEpilogueArrowPaneNames[4]
+var 00747624 sead::SafeString sItemNames16[32]
+var 00707A20 sead::SafeString sEnemySoldierGreenModelFileNames[1]
+var 00707A28 sead::SafeString sEnemySoldierBlueModelFileNames[1]
+var 00707A30 sead::SafeString sEnemySoldierDaggerModelFileNames[1]
+var 00707A38 sead::SafeString sEnemySoldierGreenSpearModelFileNames[1]
+var 00707A40 sead::SafeString sEnemySoldierRedSpearModelFileNames[1]
+var 00707A48 sead::SafeString sEnemyShooterArrowModelFileNames[1]
+var 00707A50 sead::SafeString sEnemyShooterSpearModelFileNames[1]
+var 00707A58 sead::SafeString sEnemyMoriblinSwordModelFileNames[1]
+var 00707A60 sead::SafeString sEnemyMoriblinSpearModelFileNames[1]
+var 00707A68 sead::SafeString sEnemyMoriblinShooterSpearModelFileNames[1]
+var 00706F78 sead::SafeString sObjGrassLiftModelFileNames[1]
+var 00707A70 sead::SafeString sEnemyTarosBlueModelFileNames[1]
+var 00707A78 sead::SafeString sEnemyTarosRedModelFileNames[1]
+var 00707A80 sead::SafeString sEnemySoldierGreatModelFileNames[1]
+var 00707A88 sead::SafeString sEnemyShooterGreatModelFileNames[1]
+var 00707A90 sead::SafeString sEnemyGoozeModelFileNames[1]
+var 0072A8B8 sead::SafeString sEnemyKnuckleMasterModelFileNames[2]
+var 00707A98 sead::SafeString sEnemyDeadRockModelFileNames[1]
+var 00707AA0 sead::SafeString sEnemySalamanderModelFileNames[1]
+var 00707AA8 sead::SafeString sEnemyBiriModelFileNames[1]
+var 0072A8C8 sead::SafeString sEnemyBariModelFileNames[2]
+var 00706F80 sead::SafeString sObjGrassLiftDarkModelFileNames[1]
+var 0072AA68 sead::SafeString sItemNames17[32]
+var 0074740C sead::SafeString sItemNames18[32]
+var 00799114 sead::SafeString sTagEventTalkArrowPaneNames[4]
+var 00707AB0 sead::SafeString sEnemyKatabiriModelFileNames[1]
+var 0072A8D8 sead::SafeString sEnemyKatabariModelFileNames[2]
+var 0072A8E8 sead::SafeString sEnemyGigabariModelFileNames[2]
+var 00707AB8 sead::SafeString sEnemyPopoModelFileNames[1]
+var 00707AC0 sead::SafeString sEnemyRedPopoModelFileNames[1]
+var 00707AC8 sead::SafeString sEnemyBubbleModelFileNames[1]
+var 00707AD0 sead::SafeString sEnemyIceBubbleModelFileNames[1]
+var 0072A8F8 sead::SafeString sEnemyGibdoModelFileNames[2]
+var 0072A908 sead::SafeString sEnemySandBossModelFileNames[2]
+var 00707AD8 sead::SafeString sEnemySandBossChildModelFileNames[1]
+var 00706F88 sead::SafeString sObjRockModelFileNames[1]
+var 0072AB68 sead::SafeString sArrowPaneNames29[4]
+var 0072A918 sead::SafeString sEnemyMediumModelFileNames[3]
+var 0072A930 sead::SafeString sEnemyMediumGanonModelFileNames[5]
+var 00707AE0 sead::SafeString sObjMediumGanonTridentModelFileNames[1]
+var 00707AE8 sead::SafeString sEnemyZoraModelFileNames[1]
+var 00707AF0 sead::SafeString sEnemyZazakkuModelFileNames[1]
+var 00707AF8 sead::SafeString sEnemyZazakkuRedModelFileNames[1]
+var 0072A958 sead::SafeString sEnemyOctorokModelFileNames[2]
+var 0072A968 sead::SafeString sEnemySlarokModelFileNames[2]
+var 0079BBC0 sead::SafeString sFieldMapArrowPaneNames[4]
+var 0072A978 sead::SafeString sEnemyDevilandModelFileNames[2]
+var 00707B00 sead::SafeString sEnemyGraveyardPoeModelFileNames[1]
+var 00706F90 sead::SafeString sObjRockLModelFileNames[1]
+var 0076F974 sead::SafeString sMiniGameRSObjArrowPaneNames[4]
+var 00707B08 sead::SafeString sEnemyForestPoeModelFileNames[1]
+var 00707B10 sead::SafeString sEnemyHyuModelFileNames[1]
+var 00707B18 sead::SafeString sEnemyGhiniModelFileNames[1]
+var 00707B20 sead::SafeString sEnemyLightGhiniModelFileNames[1]
+var 0072A988 sead::SafeString sEnemyWirtBodyModelFileNames[2]
+var 00707B28 sead::SafeString sEnemyWirtShieldModelFileNames[1]
+var 0072A998 sead::SafeString sEnemyUraWirtBodyModelFileNames[2]
+var 00707B30 sead::SafeString sEnemyUraWirtShieldModelFileNames[1]
+var 00707B38 sead::SafeString sEnemyPeaceModelFileNames[1]
+var 00707B40 sead::SafeString sEnemyGooModelFileNames[1]
+var 00706F98 sead::SafeString sObjRockSDarkModelFileNames[1]
+var 007749EC sead::SafeString sNpcGhostGanonArrowPaneNames[4]
+var 0077575C sead::SafeString sNpcInpaArrowPaneNames[4]
+var 00776CF4 sead::SafeString sNpcMobwomanArrowPaneNames[4]
+var 0077D960 sead::SafeString sNpcPriestGirlArrowPaneNames[4]
+var 00707B48 sead::SafeString sEnemyCoppiModelFileNames[1]
+var 00707B50 sead::SafeString sEnemyHipLoopModelFileNames[1]
+var 00707B58 sead::SafeString sEnemyKodongoModelFileNames[1]
+var 0072A9A8 sead::SafeString sEnemyJewelRockModelFileNames[3]
+var 0072A9C0 sead::SafeString sEnemyDeguRockModelFileNames[2]
+var 00707B60 sead::SafeString sEnemyBeeModelFileNames[1]
+var 0072A9D0 sead::SafeString sEnemyHinoxModelFileNames[2]
+var 0072A9E0 sead::SafeString sEnemyIceHinoxModelFileNames[2]
+var 0072A9F0 sead::SafeString sEnemyClioneModelFileNames[2]
+var 00707B68 sead::SafeString sEnemyCreepeeModelFileNames[1]
+var 00706FA0 sead::SafeString sObjRockLDarkModelFileNames[1]
+var 0070E058 NpcAnimEntry sNpcGhostGanonAnimTable[4]
+var 0070E2A8 NpcAnimEntry sNpcInpaAnimTable[4]
+var 0070E588 NpcAnimEntry sNpcMobwomanAnimTable[6]
+var 0070EA08 NpcAnimEntry sNpcPriestGirlAnimTable[4]
+var 00707B70 sead::SafeString sEnemyIceCreepeeModelFileNames[1]
+var 00707B78 sead::SafeString sEnemyTendolModelFileNames[1]
+var 00707B80 sead::SafeString sEnemyHoverModelFileNames[1]
+var 00707B88 sead::SafeString sEnemyMoldwormModelFileNames[1]
+var 00707B90 sead::SafeString sEnemyFireMoldwormModelFileNames[1]
+var 00707B98 sead::SafeString sEnemyHockBockModelFileNames[1]
+var 00707BA0 sead::SafeString sEnemyIronSoldierModelFileNames[1]
+var 00707BA8 sead::SafeString sEnemyIronSoldierSilverModelFileNames[1]
+var 00707BB0 sead::SafeString sEnemyIronSoldierFireModelFileNames[1]
+var 00707BB8 sead::SafeString sEnemyBubbleRopeModelFileNames[1]
+var 00706FA8 sead::SafeString sObjRupeeModelFileNames[1]
+var 00776A44 sead::SafeString sNpcMobmanArrowPaneNames[4]
+var 00796068 sead::SafeString sPlayerRootJointNames[2]
+var 00707BC0 sead::SafeString sEnemyKuModelFileNames[1]
+var 00707BC8 sead::SafeString sEnemyGapuraModelFileNames[1]
+var 00707BD0 sead::SafeString sEnemyKyameronModelFileNames[1]
+var 0072AA00 sead::SafeString sEnemyOmugaiModelFileNames[2]
+var 00707BD8 sead::SafeString sEnemyGeezeModelFileNames[1]
+var 00707BE0 sead::SafeString sObjOmugaiShellModelFileNames[1]
+var 00707BE8 sead::SafeString sEnemyKeeseModelFileNames[1]
+var 00707BF0 sead::SafeString sEnemyChasupaModelFileNames[1]
+var 0072AA10 sead::SafeString sEnemySoldierBombModelFileNames[2]
+var 0072AA20 sead::SafeString sEnemyBombZakoModelFileNames[2]
+var 00706FB0 sead::SafeString sObjMagicBottleModelFileNames[1]
+var 007734CC sead::SafeString sNpcGameOctorokArrowPaneNames[4]
+var 00774F4C sead::SafeString sNpcHildaArrowPaneNames[4]
+var 00775A0C sead::SafeString sNpcKinStaArrowPaneNames[4]
+var 0070E520 NpcAnimEntry sNpcMobmanAnimTable[7]
+var 0077DC10 sead::SafeString sNpcSahasGirlArrowPaneNames[4]
+var 00706E78 sead::SafeString sMassBlockColorRedModelFileNames[1]
+var 0072AC64 sead::SafeString sArrowPaneNames30[4]
+var 0074F1E4 sead::SafeString sGetItemModelNames[97]
+var 0076CB58 sead::SafeString sMassTreeJointNames[20]
+var 00796610 sead::SafeString sArrowPaneNames31[4]
+var 00707BF8 sead::SafeString sObjTainonWallModelFileNames[1]
+var 00707C00 sead::SafeString sEnemyTainonModelFileNames[1]
+var 00707C08 sead::SafeString sEnemyTainonFakeModelFileNames[1]
+var 0072AA30 sead::SafeString sEnemyBlackShueyesModelFileNames[5]
+var 00707C10 sead::SafeString sObjBlackShueyesBallModelFileNames[1]
+var 00707C18 sead::SafeString sEnemyWizrobeFireModelFileNames[1]
+var 00707C20 sead::SafeString sEnemyWizrobeIceModelFileNames[1]
+var 00707C28 sead::SafeString sEnemyLynelModelFileNames[1]
+var 00707C30 sead::SafeString sEnemyNuranuruModelFileNames[1]
+var 00707C38 sead::SafeString sEnemyFunguinModelFileNames[1]
+var 00706FB8 sead::SafeString sObjFairyModelFileNames[1]
+var 0072E6FC sead::SafeString sAreaFirstSaveArrowPaneNames[4]
+var 007472F4 sead::SafeString sItemNames19[32]
+var 007711BC sead::SafeString sNpcBlacksmithWifeUraArrowPaneNames[4]
+var 0077171C sead::SafeString sNpcCommanderArrowPaneNames[4]
+var 0070DE78 NpcAnimEntry sNpcGameOctorokAnimTable[4]
+var 0070E0F8 NpcAnimEntry sNpcHildaAnimTable[6]
+var 0070E2E8 NpcAnimEntry sNpcKinStaAnimTable[4]
+var 0070EA50 NpcAnimEntry sNpcSahasGirlSubModelAnimTable[9]
+var 00707C40 sead::SafeString sEnemyGiiboModelFileNames[1]
+var 00707C48 sead::SafeString sEnemyJellyGiiboModelFileNames[1]
+var 00707C50 sead::SafeString sEnemyHinoxChargeModelFileNames[1]
+var 00707C58 sead::SafeString sEnemyKuChaseModelFileNames[1]
+var 00707C60 sead::SafeString sEnemyKuLandModelFileNames[1]
+var 00707C68 sead::SafeString sTagKyameronGeneratorModelFileNames[1]
+var 00706FC0 sead::SafeString sObjMeganeLavaModelFileNames[1]
+var 0070DA10 NpcAnimEntry sNpcBlacksmithWifeUraAnimTable[3]
+var 0077146C sead::SafeString sNpcClimberArrowPaneNames[4]
+var 0070DB20 NpcAnimEntry sNpcCommanderAnimTable[6]
+var 0070E140 NpcAnimEntry sNpcHildaSubModelAnimTable[6]
+var 0070EABC NpcAnimEntry sNpcSahasGirlAnimTable[5]
+var 0072A538 sead::SafeString sObjVolcanicBombModelFileNames[2]
+var 0070DA50 NpcAnimEntry sNpcClimberSubModelAnimTable[15]
+var 0070DB18 sead::SafeString sNpcCommanderExtraAnimNames[1]
+var 00771C9C sead::SafeString sNpcDanpeiArrowPaneNames[4]
+var 0077676C sead::SafeString sNpcMilkBarMasterArrowPaneNames[4]
+var 0072A548 sead::SafeString sObjGoroIwaModelFileNames[3]
+var 0070DC00 NpcAnimEntry sNpcDanpeiAnimTable[8]
+var 0077321C sead::SafeString sNpcGameKokkoArrowPaneNames[4]
+var 0070E4E8 NpcAnimEntry sNpcMilkBarMasterAnimTable[3]
+var 00796630 sead::SafeString sArrowPaneNames32[4]
+var 00706FC8 sead::SafeString sObjGoroIronModelFileNames[1]
+var 00747724 sead::SafeString sItemNames20[32]
+var 0070DE40 NpcAnimEntry sNpcGameKokkoAnimTable[3]
+var 0077FF78 sead::SafeString sNpcSoldierArrowPaneNames[4]
+var 0079C93C sead::SafeString sGetMedalAnimNames[5]
+var 00706FD0 sead::SafeString sObjGoroNeedleModelFileNames[1]
+var 00746FC4 sead::SafeString sItemNames21[32]
+var 0074783C sead::SafeString sItemNames22[32]
+var 00747F7C sead::SafeString sItemNames23[32]
+var 0075CAAC sead::SafeString sMojRaftAnimNames[2]
+var 0070C290 sead::SafeString sMojSwitchHitMaterialAnimNames[1]
+var 0070EE50 NpcAnimEntry sNpcSoldierAnimTable[7]
+var 00780F68 sead::SafeString sNpcWoodGirlArrowPaneNames[4]
+var 00706FD8 sead::SafeString sObjStopGoroNeedleModelFileNames[1]
+var 0074F5C0 sead::SafeString sLayoutArchiveNames[17]
+var 007535A0 sead::SafeString sMojDiaryArrowPaneNames[4]
+var 0070C128 sead::SafeString sMojPebbleLightMaterialAnimNames[1]
+var 0070EE48 sead::SafeString sNpcSoldierExtraAnimNames[1]
+var 0070F050 NpcAnimEntry sNpcWoodGirlAnimTable[7]
+var 0072A560 sead::SafeString sObjRentalItemModelFileNames[12]
+var 007535C0 sead::SafeString sMojDiaryAnimNames[2]
+var 0077E468 sead::SafeString sNpcShopManBombArrowPaneNames[4]
+var 0070FAC8 sead::SafeString sObjTriForceAnimNames[1]
+var 00706FE0 sead::SafeString sObjCrystalModelFileNames[1]
+var 0070EBE0 NpcAnimEntry sNpcShopManBombAnimTable[4]
+var 007964EC sead::SafeString sArrowPaneNames33[4]
+var 0079C304 sead::SafeString sArrowPaneNames34[4]
+var 0079D780 sead::SafeString sAuxBusNames[2]
+var 00706FE8 sead::SafeString sObjPictureMapleModelFileNames[1]
+var 007470DC sead::SafeString sItemNames24[32]
+var 007741FC sead::SafeString sNpcGameTowerArrowPaneNames[4]
+var 00775CBC sead::SafeString sNpcKokkoBigArrowPaneNames[4]
+var 00787BB4 sead::SafeString sObjHeartItemNames[32]
+var 00789EAC sead::SafeString sObjKinSta10ArrowPaneNames[4]
+var 0079BA94 sead::SafeString sArrowPaneNames35[4]
+var 0079C198 sead::SafeString sSRCSettingBArrowPaneNames[4]
+var 00706E80 sead::SafeString sMassBlockColorBlueModelFileNames[1]
+var 00735484 sead::SafeString sArrowPaneNames36[4]
+var 0079680C sead::SafeString sDebugHeapNames[4]
+var 00706FF0 sead::SafeString sObjPictureBlacksmithBoyModelFileNames[1]
+var 0070DFD0 NpcAnimEntry sNpcGameTowerAnimTable[3]
+var 0070E330 NpcAnimEntry sNpcKokkoBigAnimTable[4]
+var 007809B8 sead::SafeString sNpcTreasureHunterArrowPaneNames[4]
+var 0070F690 sead::SafeString sObjKinSta10AnimNames[1]
+var 0079C1B8 sead::SafeString sSRCSettingBAnimNames[5]
+var 0073A6B8 sead::SafeString sEnemyDeguRockArrowPaneNames[4]
+var 0073A720 sead::SafeString sEnemyDeguRockAnimNames[33]
+var 0070A7D8 sead::SafeString sEnemyDeguRockMaterialAnimNames[1]
+var 0073A828 sead::SafeString sEnemyDeguRockLavaMaterialAnimNames[2]
+var 00706FF8 sead::SafeString sObjPictureSahasPupilWarpModelFileNames[1]
+var 0070E328 sead::SafeString sNpcKokkoBigExtraAnimNames[1]
+var 0070EF50 NpcAnimEntry sNpcTreasureHunterLightAnimTable[4]
+var 0078C6FC sead::SafeString sObjMediumSummonsAnimNames[10]
+var 0079658C sead::SafeString sArrowPaneNames37[4]
+var 0079C1E0 sead::SafeString sSRCSettingBPartsNames[5]
+var 00707000 sead::SafeString sObjPicturePriestGirlModelFileNames[1]
+var 0074F538 sead::SafeString sArrowPaneNames38[4]
+var 0070EF80 NpcAnimEntry sNpcTreasureHunterDarkAnimTable[4]
+var 0079C208 sead::SafeString sSRCSettingBLevelAnimNames[4]
+var 00707008 sead::SafeString sObjPictureInpaModelFileNames[1]
+var 0072DA94 sead::SafeString sAreaEventTalkArrowPaneNames[4]
+var 00749294 sead::SafeString sItemNames25[32]
+var 0074BC8C sead::SafeString sEnemyStalAnimNames[7]
+var 0070C030 sead::SafeString sMojHeartPaintMaterialAnimNames[1]
+var 0076FF10 sead::SafeString sMiniGameRSPotArrowPaneNames[4]
+var 0070EFB0 NpcAnimEntry sNpcTreasureHunterGraveAnimTable[3]
+var 0079C3E4 sead::SafeString sFileSelectBPaneNames[3]
+var 0079C3FC sead::SafeString sFileSelectBBoundPaneNames[3]
+var 00707010 sead::SafeString sObjPictureMountaineerModelFileNames[1]
+var 00735024 sead::SafeString sArrowPaneNames39[4]
+var 00735DE4 sead::SafeString sEffectOptionNames[10]
+var 00747954 sead::SafeString sItemNames26[32]
+var 0070BE98 sead::SafeString sMojCloudMaterialAnimNames[1]
+var 0070C048 sead::SafeString sMojHyruleSoliderPaintMaterialAnimNames[1]
+var 0076F0D0 sead::SafeString sArrowPaneNames40[4]
+var 0076FC28 sead::SafeString sMiniGameRSPeaceArrowPaneNames[4]
+var 0076FF30 sead::SafeString sMiniGameRSPotMaterialAnimNames[2]
+var 00773F24 sead::SafeString sNpcGameStadiumArrowPaneNames[4]
+var 0079C444 sead::SafeString sAnalogTimerTArrowPaneNames[4]
+var 0079C414 sead::SafeString sFileSelectBPartsNames[6]
+var 00707018 sead::SafeString sObjPictureZoraQueenModelFileNames[1]
+var 0070BEA0 sead::SafeString sMojCloudAnimNames[1]
+var 0070BF40 sead::SafeString sMojDoorSwitchWindAnimNames[1]
+var 0076FC48 sead::SafeString sMiniGameRSPeaceAnimNames[3]
+var 0070DF50 NpcAnimEntry sNpcGameStadiumAnimTable[6]
+var 0079C464 sead::SafeString sAnalogTimerTAnimNames[4]
+var 00707020 sead::SafeString sObjTriForceBraveModelFileNames[1]
+var 0070BE08 sead::SafeString sMojBlockBoundAnimNames[1]
+var 0070BF48 sead::SafeString sMojDoorSwitchWindMaterialAnimNames[1]
+var 0075CF8C sead::SafeString sMojRupeePaintMaterialAnimNames[3]
+var 0070DF98 NpcAnimEntry sNpcGameStadiumGirlAnimTable[3]
+var 00789474 sead::SafeString sObjJewelMaskAnimNames[2]
+var 0079C3A4 sead::SafeString sPinMenuWindowArrowPaneNames[4]
+var 0079C6FC sead::SafeString sPlayRecordTAnimNames[4]
+var 0079C9A4 sead::SafeString sArrowButtonAnimNames[4]
+var 00707028 sead::SafeString sObjCrystalBallModelFileNames[1]
+var 0073D33C sead::SafeString sEnemyHagureHeadAnimNames[2]
+var 00770B68 sead::SafeString sNpcBardArrowPaneNames[4]
+var 00772A04 sead::SafeString sNpcFortuneGirlArrowPaneNames[4]
+var 00772F44 sead::SafeString sNpcGameGiriGiriArrowPaneNames[4]
+var 0077EC30 sead::SafeString sNpcShopManMagicArrowPaneNames[4]
+var 0070F630 sead::SafeString sObjJewelMaskMaterialAnimNames[1]
+var 0072A5C0 sead::SafeString sObjGtEvBottleEmptyModelFileNames[2]
+var 0070D920 NpcAnimEntry sNpcBardAnimTable[5]
+var 0070DDD0 NpcAnimEntry sNpcFortuneGirlAnimTable[2]
+var 0070DDF8 NpcAnimEntry sNpcGameGiriGiriAnimTable[4]
+var 007739E4 sead::SafeString sNpcGameRaceArrowPaneNames[4]
+var 0070ECB0 NpcAnimEntry sNpcShopManMagicSubModelAnimTable[2]
+var 0079C71C sead::SafeString sSRCResultTArrowPaneNames[4]
+var 00707030 sead::SafeString sObjPotShopModelFileNames[1]
+var 0073EA10 sead::SafeString sEnemyHoverAnimNames[5]
+var 0070D95C NpcAnimEntry sNpcBardLuteAnimTable[3]
+var 00771F4C sead::SafeString sNpcFairyBigArrowPaneNames[4]
+var 0070DEC8 NpcAnimEntry sNpcGameRaceAnimTable[5]
+var 0070ECC8 NpcAnimEntry sNpcShopManMagicAnimTable[3]
+var 0079C73C sead::SafeString sSRCResultTAnimNames[4]
+var 00706E88 sead::SafeString sMassBlockColorWidthRedModelFileNames[1]
+var 00735384 sead::SafeString sItemNames27[32]
+var 00747A6C sead::SafeString sItemNames28[32]
+var 00707038 sead::SafeString sObjHeartShopModelFileNames[1]
+var 0076F0F0 sead::SafeString sArrowPaneNames41[4]
+var 0070DC78 NpcAnimEntry sNpcFairyBigAnimTable[5]
+var 0070DEB8 sead::SafeString sNpcGameRaceSubModelExtraAnimNames[1]
+var 0079C75C sead::SafeString sSRCResultTLevelAnimNames[4]
+var 0079C87C sead::SafeString sRupeeTPaneNames[4]
+var 0072A5D0 sead::SafeString sObjStoneBeautyModelFileNames[2]
+var 0070DC70 sead::SafeString sNpcFairyBigExtraAnimNames[1]
+var 0070DF04 NpcAnimEntry sNpcGameRaceSubModelAnimTable[5]
+var 0079BE24 sead::SafeString sSRCMainSystemBaseBArrowPaneNames[4]
+var 0079BC60 sead::SafeString sArrowPaneNames42[4]
+var 00707040 sead::SafeString sObjGtEvShieldModelFileNames[1]
+var 007414A0 sead::SafeString sEnemyKyameronAnimNames[2]
+var 00780238 sead::SafeString sNpcThiefArrowPaneNames[4]
+var 007817B8 sead::SafeString sNpcZoraAttendantArrowPaneNames[4]
+var 0079BE44 sead::SafeString sSRCMainSystemBaseBAnimNames[5]
+var 00707048 sead::SafeString sObjFruitEscapeModelFileNames[1]
+var 0070AC68 sead::SafeString sEnemyKyameronMaterialAnimNames[1]
+var 00743E58 sead::SafeString sEnemyPawnAnimNames[5]
+var 0074D054 sead::SafeString sEnemyTendolAnimNames[11]
+var 0070C238 sead::SafeString sMojSoliderPaintMaterialAnimNames[1]
+var 0070EEB8 NpcAnimEntry sNpcThiefAnimTable[11]
+var 0070F210 NpcAnimEntry sNpcZoraAttendantAnimTable[7]
+var 0079BE6C sead::SafeString sSRCMainSystemBaseBLevelAnimNames[4]
+var 0079C06C sead::SafeString sSRCStartTAnimNames[6]
+var 00742478 sead::SafeString sEnemyMediumGanonArrowPaneNames[4]
+var 00742498 sead::SafeString sEnemyMediumGanonAnimNames[43]
+var 007425F0 sead::SafeString sEnemyMediumGanonFlatAnimNames[12]
+var 00742650 sead::SafeString sEnemyMediumGanonMaterialAnimNames[4]
+var 00707050 sead::SafeString sObjFruitStopModelFileNames[1]
+var 00741A40 sead::SafeString sEnemyLikeLikeAnimNames[12]
+var 0070AE70 sead::SafeString sEnemyPawnMaterialAnimNames[1]
+var 0074750C sead::SafeString sItemNames29[32]
+var 0074F184 sead::SafeString sArrowPaneNames43[4]
+var 007754AC sead::SafeString sNpcHintGhostArrowPaneNames[4]
+var 0070F208 sead::SafeString sNpcZoraAttendantExtraAnimNames[1]
+var 0079B9B0 sead::SafeString sArrowPaneNames44[4]
+var 0079BE8C sead::SafeString sSRCMainSystemBaseBPartsNames[7]
+var 0079C09C sead::SafeString sSRCStartTPartsNames[5]
+var 00707058 sead::SafeString sObjGtEvHintGlassesModelFileNames[1]
+var 00755328 sead::SafeString sMojDoorHouseArrowPaneNames[4]
+var 0070BFC8 sead::SafeString sMojDoorWallHideAnimNames[1]
+var 0070E250 NpcAnimEntry sNpcHintGhostAnimTable[6]
+var 0079BEC4 sead::SafeString sSRCMainSystemBaseBPicturePaneNames[5]
+var 0079C0C4 sead::SafeString sSRCStartTLevelAnimNames[4]
+var 00707060 sead::SafeString sObjDisplayBeeModelFileNames[1]
+var 00744398 sead::SafeString sEnemyPeaceAnimNames[7]
+var 00745580 sead::SafeString sEnemyPopoAnimNames[8]
+var 00755348 sead::SafeString sMojDoorHouseAnimNames[2]
+var 0077FB98 sead::SafeString sNpcShopManItemArrowPaneNames[4]
+var 0079BEEC sead::SafeString sSRCMainSystemBaseBItemPicturePaneNames[3]
+var 0079C03C sead::SafeString sSRCRecordListTArrowPaneNames[4]
+var 0079C0E4 sead::SafeString sSRCStartTPicturePaneNames[3]
+var 00707068 sead::SafeString sObjDisplayFairyModelFileNames[1]
+var 00748A94 sead::SafeString sItemNames30[32]
+var 0076478C sead::SafeString sMojWaterFlowMaterialAnimNames[2]
+var 0076F378 sead::SafeString sMiniGameRSCrowlyArrowPaneNames[4]
+var 00774714 sead::SafeString sNpcGameTreasureArrowPaneNames[4]
+var 007751FC sead::SafeString sNpcHinoxArrowPaneNames[4]
+var 0070EDC8 NpcAnimEntry sNpcShopManItemWalkAnimTable[4]
+var 0079650C sead::SafeString sArrowPaneNames45[4]
+var 0079BA54 sead::SafeString sArrowPaneNames46[4]
+var 0079BF04 sead::SafeString sSRCMainSystemBaseBPaneNames[3]
+var 0079C05C sead::SafeString sSRCRecordListTAnimNames[2]
+var 0079C0FC sead::SafeString sSRCStartTPaneNames[3]
+var 00707070 sead::SafeString sObjPotMagicModelFileNames[1]
+var 0076F070 sead::SafeString sArrowPaneNames47[4]
+var 0076F398 sead::SafeString sMiniGameRSCrowlyAnimNames[6]
+var 0070E018 NpcAnimEntry sNpcGameTreasureAnimTable[3]
+var 0070E1A8 NpcAnimEntry sNpcHinoxAnimTable[11]
+var 0070EDF8 NpcAnimEntry sNpcShopManItemTalkAnimTable[2]
+var 0079BF1C sead::SafeString sSRCResultTimeUpTArrowPaneNames[4]
+var 00707078 sead::SafeString sObjPotMagicSModelFileNames[1]
+var 0070E1A0 sead::SafeString sNpcHinoxMaterialAnimNames[1]
+var 0070EE10 NpcAnimEntry sNpcShopManItemStepAnimTable[3]
+var 0079BF3C sead::SafeString sSRCResultTimeUpTAnimNames[7]
+var 0079C574 sead::SafeString sStadiumTArrowPaneNames[4]
+var 00706E90 sead::SafeString sMassBlockColorWidthBlueModelFileNames[1]
+var 0076EDA8 sead::SafeString sArrowPaneNames48[4]
+var 00707080 sead::SafeString sObjOctorokRockModelFileNames[1]
+var 0073C850 sead::SafeString sEnemyGoozeAnimNames[9]
+var 0074FFB0 sead::SafeString sMojBarrierMaterialAnimNames[2]
+var 0077FC80 sead::SafeString sNpcShopManStallkeeperMessageLabels[10]
+var 0078EEA4 sead::SafeString sObjPictureSahasPupilArrowPaneNames[4]
+var 0079BF74 sead::SafeString sSRCResultTimeUpTPaneNames[7]
+var 0079C594 sead::SafeString sStadiumTAnimNames[5]
+var 00707088 sead::SafeString sObjSlarokRockModelFileNames[1]
+var 00738FD4 sead::SafeString sEnemyCoppiAnimNames[8]
+var 007719DC sead::SafeString sNpcCrossOldManArrowPaneNames[4]
+var 0077FCD0 sead::SafeString sNpcShopManItemMessageLabels[2]
+var 0078EBE4 sead::SafeString sObjPictureArrowPaneNames[4]
+var 0078EEC4 sead::SafeString sObjPictureSahasPupilAnimNames[3]
+var 0079BFAC sead::SafeString sSRCResultTimeUpTLevelAnimNames[4]
+var 00707090 sead::SafeString sObjRupeeGoldModelFileNames[1]
+var 00750710 sead::SafeString sMojBeltConveyorMaterialAnimNames[2]
+var 0070C2F0 sead::SafeString sMojSwitchTongueAnimNames[1]
+var 0070DB98 NpcAnimEntry sNpcCrossOldManAnimTable[4]
+var 0077DEC0 sead::SafeString sNpcSahasrahlaArrowPaneNames[4]
+var 0077FCE0 sead::SafeString sNpcShopManItemLakeMessageLabels[2]
+var 007844BC sead::SafeString sObjCrystalBallMaterialAnimNames[5]
+var 0078EC04 sead::SafeString sObjPictureMessageLabels[7]
+var 0070F8B8 sead::SafeString sObjPictureSahasPupilMaterialAnimNames[1]
+var 0079BFCC sead::SafeString sSRCResultTimeUpTTextPaneNames[2]
+var 00707098 sead::SafeString sObjRupeeSilverModelFileNames[1]
+var 0070C2A8 sead::SafeString sMojSwitchPullAnimNames[1]
+var 0070DBC8 NpcAnimEntry sNpcCrossOldManSubModelAnimTable[3]
+var 0070EB18 NpcAnimEntry sNpcSahasrahlaAnimTable[6]
+var 0077FCF0 sead::SafeString sNpcShopManItemUraMessageLabels[2]
+var 007070A0 sead::SafeString sObjPendantModelFileNames[1]
+var 0072AC84 sead::SafeString sArrowPaneNames49[4]
+var 00745894 sead::SafeString sEnemyRopaAnimNames[9]
+var 0074CA74 sead::SafeString sEnemyTainonAnimNames[7]
+var 0077E188 sead::SafeString sNpcShadowLinkArrowPaneNames[4]
+var 0077FD00 sead::SafeString sNpcShopManItemLakeUraMessageLabels[2]
+var 0072A5E0 sead::SafeString sObjGtEvSwordBModelFileNames[2]
+var 0070EB80 NpcAnimEntry sNpcShadowLinkAnimTable[4]
+var 0072A5F0 sead::SafeString sObjBombSModelFileNames[4]
+var 00738464 sead::SafeString sEnemyBombZakoAnimNames[4]
+var 00775F7C sead::SafeString sNpcMapleArrowPaneNames[4]
+var 0079BC40 sead::SafeString sPinStickedArrowPaneNames[4]
+var 007070A8 sead::SafeString sObjBombIceModelFileNames[1]
+var 00741760 sead::SafeString sEnemyLeeverAnimNames[6]
+var 00743B60 sead::SafeString sEnemyPametAnimNames[9]
+var 0075A3C8 sead::SafeString sMojLoruleBarrierArrowPaneNames[4]
+var 0070E378 NpcAnimEntry sNpcMapleSubModelAnimTable[9]
+var 00787B94 sead::SafeString sObjGtEvSwordBArrowPaneNames[4]
+var 0078CE90 sead::SafeString sObjMeganeLavaAnimNames[2]
+var 007354A4 sead::SafeString sArrowPaneNames50[4]
+var 007070B0 sead::SafeString sObjBombLModelFileNames[1]
+var 007405EC sead::SafeString sEnemyKeeseAnimNames[5]
+var 0075A3E8 sead::SafeString sMojLoruleBarrierMaterialAnimNames[2]
+var 0070E3E4 NpcAnimEntry sNpcMaplePotSubModelAnimTable[5]
+var 0077EF08 sead::SafeString sNpcShopManRentalArrowPaneNames[4]
+var 00787B7C sead::SafeString sObjGtEvSwordBAnimNames[3]
+var 007070B8 sead::SafeString sObjKokkoModelFileNames[1]
+var 00748094 sead::SafeString sItemNames31[32]
+var 00748494 sead::SafeString sItemNames32[32]
+var 0070ED18 NpcAnimEntry sNpcShopManRentalAnimTable[12]
+var 00781D50 sead::SafeString sObjAppleItemNames[32]
+var 0079C144 sead::SafeString sSRCRecordListScrollTArrowPaneNames[4]
+var 00706E98 sead::SafeString sMojBeltConveyorModelFileNames[1]
+var 0079BA08 sead::SafeString sArrowPaneNames51[4]
+var 0079BA28 sead::SafeString sArrowPaneNames52[4]
+var 007070C0 sead::SafeString sObjHonekkoModelFileNames[1]
+var 0073FB18 sead::SafeString sEnemyJellyGiiboAnimNames[8]
+var 0077EF50 sead::SafeString sNpcShopManRentalSurpriseAnimNames[2]
+var 0079B9D0 sead::SafeString sItemSlotAnimNames[7]
+var 0079C164 sead::SafeString sSRCRecordListScrollTAnimNames[2]
+var 0079C964 sead::SafeString sKimoSelectorAnimNames[8]
+var 007070C8 sead::SafeString sObjKokkoBigModelFileNames[1]
+var 0073B978 sead::SafeString sEnemyFunguinAnimNames[14]
+var 00746AA0 sead::SafeString sEnemySandBossChildAnimNames[4]
+var 0074CD5C sead::SafeString sEnemyTektightAnimNames[9]
+var 0079AC20 sead::SafeString sTagSageRoomCameraMgrArrowPaneNames[4]
+var 0072A610 sead::SafeString sObjKokkoMiniGameModelFileNames[2]
+var 00739AB4 sead::SafeString sEnemyCrowlyAnimNames[6]
+var 0070B500 sead::SafeString sEnemyTektightMaterialAnimNames[1]
+var 007070D0 sead::SafeString sObjLittleBirdModelFileNames[1]
+var 00745E00 sead::SafeString sEnemyRopeAnimNames[8]
+var 00748994 sead::SafeString sItemNames33[32]
+var 00748D94 sead::SafeString sItemNames34[32]
+var 0079BFDC sead::SafeString sSRCSignBoardTAnimNames[8]
+var 0079C5DC sead::SafeString sSelectPowerUpTArrowPaneNames[4]
+var 007070D8 sead::SafeString sObjSquirrelModelFileNames[1]
+var 0074E4DC sead::SafeString sEnemyWizrobeFireAnimNames[8]
+var 0075B280 sead::SafeString sMojPillarUpAnimNames[2]
+var 0079C01C sead::SafeString sSRCSignBoardTLevelAnimNames[4]
+var 0079C5FC sead::SafeString sSelectPowerUpTAnimNames[4]
+var 007070E0 sead::SafeString sObjEventStoneBeautyModelFileNames[1]
+var 0078DAE0 sead::SafeString sObjPendantArrowPaneNames[4]
+var 0072A620 sead::SafeString sObjKinStaModelFileNames[2]
+var 00748194 sead::SafeString sItemNames35[32]
+var 00748794 sead::SafeString sItemNames36[32]
+var 00754968 sead::SafeString sMojDoorHolocaustAnimNames[2]
+var 0070F890 sead::SafeString sObjPendantMaterialAnimNames[1]
+var 0079BC8C sead::SafeString sMainSystemCollectBArrowPaneNames[4]
+var 007070E8 sead::SafeString sObjScarecrowModelFileNames[1]
+var 00742FD4 sead::SafeString sEnemyNuranuruAnimNames[8]
+var 00748694 sead::SafeString sItemNames37[32]
+var 00754978 sead::SafeString sMojDoorHolocaustMaterialAnimNames[2]
+var 0079BCAC sead::SafeString sMainSystemCollectBPartsNames[26]
+var 007070F0 sead::SafeString sObjDemonPurpleModelFileNames[1]
+var 0073952C sead::SafeString sEnemyCreepeeAnimNames[5]
+var 0073ECE8 sead::SafeString sEnemyIceBubbleAnimNames[9]
+var 0077220C sead::SafeString sNpcFairyBigRupeeArrowPaneNames[4]
+var 007070F8 sead::SafeString sObjDemonYellowModelFileNames[1]
+var 00738734 sead::SafeString sEnemyBubbleAnimNames[9]
+var 00738CE8 sead::SafeString sEnemyClioneAnimNames[6]
+var 0070AAB8 sead::SafeString sEnemyIceBubbleMaterialAnimNames[1]
+var 0070DCD0 NpcAnimEntry sNpcFairyBigRupeeAnimTable[4]
+var 0079BA74 sead::SafeString sArrowPaneNames53[4]
+var 0079C49C sead::SafeString sGiriGiriResultTArrowPaneNames[4]
+var 0079CA98 sead::SafeString sArrowPaneNames54[4]
+var 00706EA0 sead::SafeString sMojPushPullStatueModelFileNames[1]
+var 0072F598 sead::SafeString sAreaSimpleTalkArrowPaneNames[4]
+var 00747B6C sead::SafeString sItemNames38[32]
+var 0074F558 sead::SafeString sArrowPaneNames55[4]
+var 0070C4B0 s32 sFieldAreaInfoNum
+var 0070C4B4 FieldAreaInfo* sFieldAreaInfos
+var 0070C4C8 FieldAreaInfo sFieldAreaInfoTable[40]
+var 00766C10 FieldAreaInfo* sFieldAreaGrid[64]
+var 007166D8 void* sLmsAlloc
+var 007166DC void* sLmsFree
+var 00715300 sead::Heap* sFlowchartHeap
+var 006B4970 u32 sCrc32Table[256]
+var 0070D61C s32 sFlowActorIds[80]
+var 0070D5E8 u8 sFlowCameraParams[50]
+var 0070D75C u16 sFlowCountedFlags[7]
+var 00708AA0 CameraParam sCameraParams[90]
+local 0030A434 branch=2c,0.3.r0 result=38,0.3.r0
+local 0030A0A4 fileName=b70 entry=b20 node=36,0.7.r1
+local 0030A200 at=b2c param=15,0.4.r0 x=32,0.3.r0
+local 0030B934 choice=66,0.1.r4 result=70,0.0.r0 random=7a,0.5.r0 random2=85,0.5.r0 random3=95,0.5.r0 secondNum=a0,0.1.r2 flagIndex=ab,0.3.r4
+local 0030BE08 path=11,1.1.r0 fileName=bc8 extensionPos=14,0.17.r0 slashPos=28,0.5.r0 pos=64,0.0.r4 length=4c,0.5.r0 nameLength=67,0.10.r6 copyLength=82,0.3.r4 end=96,0.10.r0 isCreated=a3,0.11.r0
+local 0030CC80 path=a,1.0.r0 fileName=b60 extensionPos=c,0.18.r0 slashPos=20,0.5.r0 pos=29,0.1.r4 length=44,0.5.r0
+local 0030CA68 position=b20 rails=15,0.1.r0 railData=1a,0.1.r0 points=1e,0.0.r1 point=26,1.0.r0 pointNum=23,0.0.r2
+local 0030CBE4 at=b18 x=8,0.7.r0 isThere=6,1.0.r0
+local 0030C144 at=b20 atX=30,0.25.r1 targetX=4e,0.2.r1
+local 0030C4D0 actorId=16,1.1.r10 namedId=c,1.0.r0 first=20,0.5.r0 nearest=72,1.1.r7 it=74,0.4.r4 actor=48,0.1.r5 nearestDistance=72,1.0.s16 dx=66,0.6.s0 dz=66,0.7.s1 distance=66,0.9.s0
+local 0030C908 isDone=1d,1.0.r0 walker=8,0.1.r0
+local 004ED18C rails=9,0.1.r0 railData=e,0.1.r0 points=12,0.0.r1 pointNum=12,0.3.F0 trail=28,0.0.r4 it=1d,0.3.r5
+local 0058FB38 entry=0,0.4.r0 fileIndex=7,0.1.r0
+local 0011E4B4 mipNum=c,0.1.r3 sizes=c,0.3.r4 outSizes=12,0.2.r1 pairNum=18,0.1.r0
+local 0011E55C args=b1c hash=6,0.5.r0 hashIndex=6,0.17.r0
+local 0023480C texture=bb0 mipSizes=b90 mipNum=53,0.12.r0 commandSize=78,0.6.r1
+local 005FEE34 crc=0,0.1.r2 bytes=e,0.3.r0 pairNum=c,0.0.r1
+local 006019B8 high=0,0.4.r2 low=0,0.7.r12 middle=a,0.2.r4 middleHash=a,0.5.F0 entry=22,0.0.r0 file=26,0.1.r0
+local 0011E898 labelLength=0,0.0.r4 slot=e,0.6.r1 entryNum=e,0.12.r10 entryOffset=e,0.13.r5 entryLength=1f,0.1.r6 node=2b,0.3.r0
+local 0011EBA8 labelLength=0,0.0.r4 slot=e,0.5.r0 entryNum=e,0.11.r10 entryOffset=e,0.12.r5 entryLength=1e,0.1.r6 textIndex=2a,0.3.r0
+local 0011EC9C pos=1f,1.0.r1 start=f,1.0.r2 c=19,0.0.r0 c16=26,0.0.r0 c32=33,0.0.r0
+local 0011F064 offset=6,0.5.r5 blockOffset=11,0.8.r0 blockSize=1b,0.26.r3
+local 0011F198 hash=0,0.1.r0 i=0,0.2.r2 c=4,0.0.r3
+local 002C02C4 smallTexture=0,0.39.r4 largeTexture=0,0.43.r5 smallTextureData=0,0.48.r0 largeTextureData=0,0.63.r0 meshes=6d,0.2.r10 memory=70,0.1.r0 mesh=73,1.0.r4
+local 002C0938 phase=5,0.3.s0 angle=5,0.10.r0 redSin=5,0.18.r1 greenSin=5,0.29.r1 blueSin=5,0.38.r0 red=5,0.27.s0 green=5,0.39.s1 blue=5,0.48.s2 largeAlpha=5,0.57.s3 meshes=5,0.65.r0 mesh=5,0.66.r4 meshEnd=5,0.68.r7
+local 002C0E38 bufferAddress=b38 writer=b34 size=28,0.13.r0
+local 0054391C meshes=73,0.41.r0 mesh=73,0.42.r4 meshEnd=73,0.44.r9
+local 00584AA0 waiting=0,0.0.r1 waitingOffset=0,0.1.r3 event=2,0.2.r1 suspended=12,1.1.r1 suspendedOffset=7,1.1.r2 event2=17,0.2.r1
+field FlowPlayer F4 EventReceiver mEventReceiver

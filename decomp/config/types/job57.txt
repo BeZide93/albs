@@ -1,0 +1,545 @@
+class 006D956C NpcFortuneShopBase
+class 006D968C NpcShopManRentalBase
+class 006D98CC NpcShopManItemBase
+class 00726D8C NpcShopManItemCommon
+class 006DA3C4 AnimTouchButton
+class 006DA434 PlayerStateBow
+class C_006F48E4 MojTileTornadoDelegate
+class C_006F48F0 NpcShopManBombDelegate
+class C_006F48FC ObjCreepeeBombDelegate
+class C_006F4908 ObjIceFloatingDelegate
+class C_006F7C74 ObjIceFloatingTouchDelegate
+class C_006F7700 ObjMagicBottleDelegate
+class C_006F4914 ObjOctorokRockDelegate
+class C_006F4920 ObjOmugaiShellDelegate
+class C_006F4C38 MojRaftDelegate
+class C_006F7CC8 MojRaftTouchDelegate
+same S_002810A0 ActorParam
+same S_00280B64 MojTileTornado
+same S_00286658 ActorParam
+same S_002864D4 ContactInfo
+same S_00287A3C ActorParam
+same S_002879C8 ContactInfo
+same S_002879C8_2C ColliderAttr
+same S_00556AC4 PlayerMgr
+same S_002898AC ActorParam
+same S_00289404 ContactInfo
+same S_00289404_34 HitAttr
+same S_ObjOctorokRock_430 Collider
+same S_0028B220 ActorParam
+same S_0028B164 ContactInfo
+same S_0028C81C PlayerModel
+same S_0028F2A8 PlayerMgr
+same S_0028F2B0 PlayerStateMgr
+same S_00584D1C ActorModel
+same S_004BC368 ActorParam
+same S_004BBC2C ActorParam
+same S_006528D0 NpcFortuneShopBase
+enum Actor/Object/TileTornadoKind u8 { cTileTornadoKind_Normal = 0, cTileTornadoKind_Rupee = 1, cTileTornadoKind_Switch = 2 }
+enum Actor/Npc/ThrownRockState u8 { cThrownRockState_Fly = 0, cThrownRockState_Hide = 1, cThrownRockState_Break = 2, cThrownRockState_None = 3 }
+enum Actor/Npc/ItemShopGoods u8 { cItemShopGoods_PotionRed = 0, cItemShopGoods_Bottle = 1, cItemShopGoods_Heart = 2, cItemShopGoods_StoneBeauty = 3, cItemShopGoods_Shield = 4, cItemShopGoods_EscapeFruit = 5, cItemShopGoods_StopFruit = 6, cItemShopGoods_Bee = 7, cItemShopGoods_GoldenBee = 8, cItemShopGoods_Fairy = 9 }
+enum Actor/Object/RaftReturnStep u8 { cRaftReturnStep_None = 0, cRaftReturnStep_Sink = 1, cRaftReturnStep_Rise = 2 }
+file MojTileTornado Actor/Object/MojTileTornado
+file MojWaterModel1 Actor/Object/MojWaterModel1
+file MojWaterModel2 Actor/Object/MojWaterModel2
+file MojWaterModel3 Actor/Object/MojWaterModel3
+file MojWaterModel4 Actor/Object/MojWaterModel4
+file MojWaterModel5 Actor/Object/MojWaterModel5
+file MojWaterModel6 Actor/Object/MojWaterModel6
+file MojWaterModel7 Actor/Object/MojWaterModel7
+file MojWaterModel8 Actor/Object/MojWaterModel8
+file NpcCustomerUra Actor/Npc/NpcCustomerUra
+file NpcDungeonGoal Actor/Npc/NpcDungeonGoal
+file NpcFortuneGirl Actor/Npc/NpcFortuneGirl
+file NpcGameOctorok Actor/Npc/NpcGameOctorok
+file NpcGameStadium Actor/Npc/NpcGameStadium
+file NpcItemHusband Actor/Npc/NpcItemHusband
+file NpcKakarikoBoy Actor/Npc/NpcKakarikoBoy
+file NpcMediumGanon Actor/Npc/NpcMediumGanon
+file NpcMobWomanUra Actor/Npc/NpcMobWomanUra
+file NpcMountaineer Actor/Npc/NpcMountaineer
+file C_006D956C Actor/Npc/NpcFortuneShopBase
+file C_006D968C Actor/Npc/NpcShopManRentalBase
+file C_006D98CC Actor/Npc/NpcShopManItemBase
+file NpcShopManBomb Actor/Npc/NpcShopManBomb
+file NpcShopManItem Actor/Npc/NpcShopManItem
+file ObjCreepeeBomb Actor/Object/ObjCreepeeBomb
+file F_00286BDC Actor/Object/ObjCrystalBallExecuteTwinkle
+file ObjCrystalBall Actor/Object/ObjCrystalBall
+file F_00286DE8 Actor/Object/ObjCrystalBallTwinkle
+file ObjDemonPurple Actor/Object/ObjDemonPurple
+file ObjDemonYellow Actor/Object/ObjDemonYellow
+file ObjIceFloating Actor/Object/ObjIceFloating
+file ObjMagicBottle Actor/Object/ObjMagicBottle
+file ObjOctorokRock Actor/Object/ObjOctorokRock
+file F_00288C88 Actor/Object/ObjOctorokRockBreak
+file F_00289F10 Actor/Object/ObjOmugaiShellWater
+file ObjOmugaiShell Actor/Object/ObjOmugaiShell
+file F_00289FCC Actor/Object/ObjOmugaiShellFall
+file F_0028AA38 Actor/Object/ObjOmugaiShellWait
+file F_0028AAA0 Actor/Object/ObjOmugaiShellStates
+file ObjRupeeSilver Actor/Object/ObjRupeeSilver
+file ObjWizFireBall Actor/Object/ObjWizFireBall
+file C_006DA3C4 Layout/AnimTouchButton
+file F_0028C76C Actor/Player/PlayerModelGlow
+file F_0028C81C Actor/Player/PlayerModelColor
+file C_006DA424 Actor/Player/PlayerModel
+file F_0028E064 Actor/Player/PlayerAnimName
+file C_006DA434 Actor/Player/PlayerStateBow
+file F_0028F1C8 Actor/Player/PlayerStateMgrRailWalk
+file F_0028F220 Actor/Player/PlayerStateMgrBroomRide
+file MojRaft Actor/Object/MojRaft
+file F_0028F248 Actor/Player/PlayerStateMgrHookShotEnd
+file F_0028F7C0 Actor/Player/PlayerStateMgrWallInSide
+file F_0028F7EC Actor/Player/PlayerStateMgrLikeLike
+file F_0028FBD0 Actor/Player/PlayerStateMgrHookShotMove
+file F_0028FC40 Actor/Player/PlayerStateMgrEndTalk
+note MojTileTornado A floor tile that the wind of the tornado rod tears out: it shakes, rises while circling the player, and breaks when it hits a wall or falls. Something may lie under it.
+note MojTileTornado.mSwitchId The MojSwitchStep under the tile, whose pressed model stays hidden until the tile is gone.
+note MojTileTornado.mTilePosition Where the tile lies before it rises.
+note 00280948 The higher the tile, the bigger.
+note 002809C4 Shows what was under the tile: a Maiamai if the last argument is 1, a rupee, or a switch.
+note NpcMountaineer Rosso, who carries a rock, strikes a pose with it and throws it away.
+note NpcMountaineer.mKind Argument 3: 10 is the one in the Chamber of Sages.
+note NpcMountaineer.mIsInStaffroll He walks through the staff roll with a rock in each hand.
+note NpcMountaineer.mAction The talk action (0 to 2) that is under way, 3 for none.
+note 00283DD8 The rock lies between both hands, or one in each hand in the staff roll; once thrown it flies by itself.
+note 00284528 Goes on with the talk action: 0 takes the rock, 1 turns and lifts it, 2 throws it.
+note 00519D4C Without the animation in which it moves in.
+note NpcFortuneShopBase The template that the keepers of the shops share, made for the fortune-tellers: which goods the player looks at, what they cost, and the talk about them.
+note NpcShopManItemBase The template that the keepers of the shops share, made for the item shops and the stall: which goods the player looks at, what they cost, and the talk about them.
+note NpcShopManItemCommon What the item shops of both worlds and the stall have in common: how each of their goods is sold.
+note 00374974 What the player gets for the goods and which text the shopkeeper says about it.
+note NpcShopManBomb Sells the big bomb; says something when the player wants to leave the area while it follows them.
+note 00285AA4 The ways out of the area ask this when the player touches them: a big bomb that follows the player must not leave.
+note ObjCreepeeBomb The bomb that a Creepee throws.
+note ObjIceFloating The ice floe that the ice rod makes on water or lava; it shrinks and melts after a while.
+note ObjIceFloating.mIsMelting Something hot touched it: its time runs out ten times as fast.
+note ObjMagicBottle A bottle of magic that bounces when it is dropped and fills up the whole gauge.
+note ObjOctorokRock The rock that an Octorok spits.
+note ObjOmugaiShell The shell that the magnet of a Metal Glove or a hammer blow takes off an Omugai.
+note AnimTouchButton A touch button whose look is made of animations: TouchOnOff, TouchDecide and Disable.
+note 00584D1C The animator leaves alone this joint and all that hang on it.
+note PlayerStateBow Draws the bow and shoots; at level 3 three arrows at once.
+note 0051D134 Turns the angle to the nearest of so many directions.
+note MojRaft The raft that the hookshot pulls over the water; the large one returns to a shore by itself when it is left behind.
+note 004BBB88 The shore where the player is: where the raft started, or the other one.
+note 0028F248 Called while the player stands on the raft; true while the hookshot is out, that is, while it pulls them and the raft.
+field MojTileTornadoDelegate 4 MojTileTornado* mOwner
+field MojTileTornadoDelegate 8 s32 mFunction[2]
+field NpcShopManBombDelegate 4 NpcShopManBomb* mOwner
+field NpcShopManBombDelegate 8 s32 mFunction[2]
+field ObjCreepeeBombDelegate 4 ObjCreepeeBomb* mOwner
+field ObjCreepeeBombDelegate 8 s32 mFunction[2]
+field ObjIceFloatingDelegate 4 ObjIceFloating* mOwner
+field ObjIceFloatingDelegate 8 s32 mFunction[2]
+field ObjIceFloatingTouchDelegate 4 ObjIceFloating* mOwner
+field ObjIceFloatingTouchDelegate 8 s32 mFunction[2]
+field ObjMagicBottleDelegate 4 ObjMagicBottle* mOwner
+field ObjMagicBottleDelegate 8 s32 mFunction[2]
+field ObjOctorokRockDelegate 4 ObjOctorokRock* mOwner
+field ObjOctorokRockDelegate 8 s32 mFunction[2]
+field ObjOmugaiShellDelegate 4 ObjOmugaiShell* mOwner
+field ObjOmugaiShellDelegate 8 s32 mFunction[2]
+field MojRaftDelegate 4 MojRaft* mOwner
+field MojRaftDelegate 8 s32 mFunction[2]
+field MojRaftTouchDelegate 4 MojRaft* mOwner
+field MojRaftTouchDelegate 8 s32 mFunction[2]
+field MojTileTornado 40C ActorModel* mModel
+field MojTileTornado 410 CollisionShape* mShape
+field MojTileTornado 414 Shadow* mShadow
+field MojTileTornado 43C Timer mShakeTimer
+field MojTileTornado 448 HitInfo* mHitInfo
+field MojTileTornado 44C s32 mSpinSpeed
+field MojTileTornado 450 s32 mOrbitSpeed
+field MojTileTornado 454 TileTornadoKind mKind
+field MojTileTornado 455 RupeeKind mRupeeKind
+field MojTileTornado 458 sead::Vector3f mScale
+field MojTileTornado 464 sead::Vector3f mTilePosition
+field MojTileTornado 470 s32 mSwitchId
+field MojTileTornado 474 MojTileTornadoDelegate mHitDelegate
+field NpcMountaineer 98C Shadow* mLeftRockShadow
+field NpcMountaineer 990 Shadow* mRightRockShadow
+field NpcMountaineer 994 sead::Vector3f mRockPosition
+field NpcMountaineer 9A0 sead::Vector3f mRockVelocity
+field NpcMountaineer 9AC s32 mCameraRequestId
+field NpcMountaineer 9B0 CameraParam mCameraParam
+field NpcMountaineer 9DC s32 mLeftHandJoint
+field NpcMountaineer 9E0 s32 mRightHandJoint
+field NpcMountaineer 9E4 s32 mActionFrames
+field NpcMountaineer 9E8 s32 mRockFrames
+field NpcMountaineer 9EC u8 mAction
+field NpcMountaineer 9ED u8 mActionStep
+field NpcMountaineer 9EE u8 mKind
+field NpcMountaineer 9EF bool mIsRockThrown
+field NpcMountaineer 9F0 ThrownRockState mRockState
+field NpcMountaineer 9F1 bool mIsInStaffroll
+field NpcFortuneShopBase 98C ShopTalker mGoodsTalker
+field NpcFortuneShopBase 9BC s32 mGoodsId
+field NpcFortuneShopBase 9C0 sead::Vector3f mGoodsPosition
+field NpcFortuneShopBase 9CC u16 mRentalPrice
+field NpcFortuneShopBase 9CE u16 mPrice
+field NpcFortuneShopBase 9D0 u8 mGoods
+field NpcFortuneShopBase 9D1 bool mTalksAboutGoods
+field NpcFortuneShopBase 9D2 ShopKind mShopKind
+field NpcFortuneShopBase 9D3 ShopEventState mShopEventState
+field NpcFortuneShopBase 9D4 bool mIsTutorialClosed
+field NpcShopManItemBase 98C ShopTalker mGoodsTalker
+field NpcShopManItemBase 9BC s32 mGoodsId
+field NpcShopManItemBase 9C0 sead::Vector3f mGoodsPosition
+field NpcShopManItemBase 9CC u16 mRentalPrice
+field NpcShopManItemBase 9CE u16 mPrice
+field NpcShopManItemBase 9D0 ItemShopGoods mGoods
+field NpcShopManItemBase 9D1 bool mTalksAboutGoods
+field NpcShopManItemBase 9D2 ShopKind mShopKind
+field NpcShopManItemBase 9D3 ShopEventState mShopEventState
+field NpcShopManItemBase 9D4 bool mIsTutorialClosed
+field NpcShopManBomb 98C NpcShopManBombDelegate mExitDelegate
+field NpcShopManBomb 99C bool mIsExitTried
+field ObjCreepeeBomb 430 Collider* mCollider
+field ObjCreepeeBomb 434 CollisionShape* mShape
+field ObjCreepeeBomb 438 ObjCreepeeBombDelegate mAttackDelegate
+field ObjCreepeeBomb 448 ObjCreepeeBombDelegate mMoveDelegate
+field ObjCreepeeBomb 458 ActorModel* mModel
+field ObjCreepeeBomb 45C Shadow* mShadow
+field ObjCrystalBall 40C ModelResource* mModelResource
+field ObjCrystalBall 410 ActorModel* mModel
+field ObjCrystalBall 43C CollisionShape* mShape
+field ObjCrystalBall 440 CollisionBody* mBody
+field ObjIceFloating 40C ActorModel* mModel
+field ObjIceFloating 410 Animator* mAnimator
+field ObjIceFloating 414 bool mIsLv2
+field ObjIceFloating 415 bool mIsMelting
+field ObjIceFloating 418 f32 mRadius
+field ObjIceFloating 41C f32 mFramesLeft
+field ObjIceFloating 420 s32 mShrinkFrames
+field ObjIceFloating 424 bool mHasBody
+field ObjIceFloating 425 bool mIsBodyRemoved
+field ObjIceFloating 428 CollisionBody* mBody
+field ObjIceFloating 42C CollisionShape* mShape
+field ObjIceFloating 430 ObjIceFloatingDelegate mHitDelegate
+field ObjIceFloating 440 ObjIceFloatingTouchDelegate mTouchDelegate
+field ObjMagicBottle 4D4 ActorModel* mBottleModel
+field ObjMagicBottle 4D8 Shadow* mBottleShadow
+field ObjMagicBottle 500 Timer mBoundTimer
+field ObjMagicBottle 514 f32 mPrevBoundHeight
+field ObjMagicBottle 51C f32 mBoundHeight
+field ObjMagicBottle 520 ObjMagicBottleDelegate mGetDemoDelegate
+field ObjMagicBottle 530 bool mIsBoundSoundReady
+field ObjMagicBottle 531 bool mNeedsGetDemo
+field ObjMagicBottle 534 Timer mFallTimer
+field ObjOctorokRock 430 Collider* mCollider
+field ObjOctorokRock 434 CollisionShape* mShape
+field ObjOctorokRock 438 ObjOctorokRockDelegate mHitDelegate
+field ObjOctorokRock 448 ObjOctorokRockDelegate mAttackDelegate
+field ObjOctorokRock 458 ActorModel* mModel
+field ObjOctorokRock 45C s32 mRollAngle
+field ObjOctorokRock 460 Timer mTimer
+field ObjOctorokRock 46C Timer mIdleTimer
+field ObjOctorokRock 478 sead::Vector3f mMoveOffset
+field ObjOctorokRock 484 bool mStartsInWall
+field ObjOmugaiShell 518 Collider mCollider
+field ObjOmugaiShell 57C Shadow* mShadow
+field ObjOmugaiShell 580 Animator* mAnimator
+field ObjOmugaiShell 584 CollisionShape* mShape
+field ObjOmugaiShell 588 ObjOmugaiShellDelegate mMoveDelegate
+field ObjOmugaiShell 598 ObjOmugaiShellDelegate mAttackDelegate
+field ObjOmugaiShell 5A8 sead::Vector3f mScale
+field ObjOmugaiShell 5B4 sead::Vector3f mHitNormal
+field ObjOmugaiShell 5C0 FallMotion mFallMotion
+field ObjOmugaiShell 5D4 bool mIsGone
+field ObjOmugaiShell 5D5 bool mHasCheckedValley
+field ObjOmugaiShell 5D7 bool mHasLanded
+field ObjOmugaiShell 5D8 bool mHasHitOmugai
+field AnimTouchButton 60 LayoutAnim mAnim
+field AnimTouchButton 6C s32 mShortcutButtons
+field PlayerStateBow 70 PlayerArrow* mArrow
+field PlayerStateBow 74 bool mIsReleased
+field PlayerArrow 1C PlayerPart* mBow
+field PlayerArrow 20 s32 mArrowJoint
+field PlayerArrow 24 sead::Vector3f mPosition
+field MojRaft 40C xlink::HandleELink mWaitEffect
+field MojRaft 414 xlink::HandleELink mMoveEffect
+field MojRaft 41C MojRaftDelegate mMoveDelegate
+field MojRaft 42C MojRaftTouchDelegate mTouchDelegate
+field MojRaft 43C ActorModel* mModel
+field MojRaft 440 Animator* mAnimator
+field MojRaft 444 CollisionBody* mBody
+field MojRaft 448 RaftReturnStep mReturnStep
+field MojRaft 449 u8 mReturnFrames
+field MojRaft 44A bool mIsPlayerOn
+field MojRaft 44B bool mWasPlayerOn
+field MojRaft 44C bool mIsPulled
+field MojRaft 44D bool mIsSinkAnimPlaying
+field MojRaft 44E bool mIsMoveEffectOn
+field MojRaft 44F bool mIsReturnWanted
+field PlayerStateMgr C1 bool mIsOnRaft
+field PlayerStateMgr C2 bool mWasOnRaft
+field PlayerStateMgr CA bool mHasFallenIntoLava
+field PlayerModel 34 PlayerModelJointCallback mJointCallback
+field ObjCreepeeBomb 460 bool mHasHitIron
+field ObjMagicBottle 50C f32 mHalfSizeY
+slot NpcFortuneShopBase B0 bool isRentalHalfPrice()
+slot NpcShopManItemBase B0 bool isRentalHalfPrice()
+slot TalkActor 5C bool playAnimByName(const sead::SafeString& name)
+func 002810A0 MojTileTornado::MojTileTornado(ActorParam* param)
+func 00280948 void MojTileTornado::updateScale()
+func 002809C4 void MojTileTornado::uncover()
+func 00280B64 s32 MojTileTornado::onHit(ContactInfo* contact)
+func 002836D0 NpcGameOctorok::NpcGameOctorok(ActorParam* param)
+func 00284F18 NpcMountaineer::NpcMountaineer(ActorParam* param)
+func 00283DD8 void NpcMountaineer::updateRocks()
+func 00284528 bool NpcMountaineer::updateAction()
+func 00284D7C void NpcMountaineer::advanceRockState()
+func 004C0684 void NpcBase::createSubModel2(const sead::SafeString& jointName, s32 modelIndex)
+func 00519D4C void MenuMgr::showMainSystemBase()
+func 00652BF4 NpcFortuneShopBase::NpcFortuneShopBase(ActorParam* param, ShopKind shopKind)
+func 006528D0 void NpcFortuneShopBase::setGoods(s32* actorId, sead::Vector3f* position, u8 item, s32 rentalPrice, u16 price)
+func 006527B8 void NpcFortuneShopBase::updateShopEvent(Event* event, s32 getItem, sead::SafeString* label, bool isRental)
+func 006540C8 NpcShopManItemBase::NpcShopManItemBase(ActorParam* param, ShopKind shopKind)
+func 00653DA4 void NpcShopManItemBase::setGoods(s32* actorId, sead::Vector3f* position, s32 item, s32 rentalPrice, u16 price)
+func 00653BB0 void NpcShopManItemBase::updateShopEvent(Event* event, s32 getItem, sead::SafeString* label, bool isRental)
+func 00653CC8 void NpcShopManItemBase::openItemTutorial(s32 item)
+func 00653D2C bool NpcShopManItemBase::updateGetDemo()
+func 00653D5C bool NpcShopManItemBase::closeItemTutorial()
+func 00653B60 bool NpcShopManItemBase::pay(bool isSale)
+func 00653E38 void NpcShopManItemBase::enterShopBaseWait()
+func 00653D58 void NpcShopManItemBase::executeShopBaseWait()
+func 003746A4 bool NpcShopManItemCommon::updateTalkAction(s32 action)
+func 00374814 s32 NpcShopManItemCommon::checkTalkBranch(s32 a1, s32 a2, s32 branch)
+func 00374974 void NpcShopManItemCommon::onEventCalc(Event* event)
+func 006539CC void NpcShopManItemCommon::updateNpc()
+func 00285BA4 NpcShopManBomb::NpcShopManBomb(ActorParam* param)
+func 00285AA4 bool NpcShopManBomb::blocksExit()
+func 003615E8 void PlayerMgr::refillMagic()
+func 00286658 ObjCreepeeBomb::ObjCreepeeBomb(ActorParam* param)
+func 002864D4 bool ObjCreepeeBomb::onAttackContact(ContactInfo* contact)
+func 00286388 bool ObjCreepeeBomb::onMoveContact(ContactInfo* contact)
+func 00287A3C ObjIceFloating::ObjIceFloating(ActorParam* param)
+func 0028765C void ObjIceFloating::updateModel()
+func 002879C8 bool ObjIceFloating::onHit(ContactInfo* contact)
+func 00288168 void ObjMagicBottle::onGetDemoStart()
+func 002898AC ObjOctorokRock::ObjOctorokRock(ActorParam* param)
+func 00288C80 bool ObjOctorokRock::onHit(ContactInfo* contact)
+func 00289404 bool ObjOctorokRock::onAttackContact(ContactInfo* contact)
+func 0028B220 ObjOmugaiShell::ObjOmugaiShell(ActorParam* param)
+func 00289F70 void ObjOmugaiShell::updateTransform()
+func 0028A7F0 void ObjOmugaiShell::setDetached()
+func 0028AAA8 bool ObjOmugaiShell::isInFrontOfWall()
+func 0028AFD8 bool ObjOmugaiShell::onMoveContact(ContactInfo* contact)
+func 0028B164 bool ObjOmugaiShell::onAttackContact(ContactInfo* contact)
+func 00287098 ObjCrystalBall::ObjCrystalBall(ActorParam* param)
+func 0028C81C void PlayerModel::copyGroundTo(ActorModel* model)
+func 0028C814 void PlayerObject::copyGroundTo(ActorModel* model)
+func 00584D1C void ActorModel::excludeBones(Animator* animator, const sead::SafeString& jointName)
+func 0028E064 sead::SafeString* getPlayerAnimName(s32 anim)
+func 0028E3D0 PlayerStateBow::PlayerStateBow(PlayerStateArg* arg)
+func 006541C0 void PlayerStateMgr::createStateBow()
+func 0054CA3C bool PlayerInput::isBowReleased()
+func 0051D134 void snapAngle(s32* angle, s32 stepNum)
+func 002D3B74 void PlayerMagic::useBow()
+func 004BC368 MojRaft::MojRaft(ActorParam* param)
+func 004BB0C0 bool MojRaft::onMoveContact(ContactInfo* contact)
+func 004BB144 void MojRaft::updateEffects()
+func 004BB59C void MojRaft::updateAnim()
+func 004BB708 void MojRaft::updatePull()
+func 004BB8E4 void MojRaft::updateReturn()
+func 004BBA60 void MojRaft::placeOnWater()
+func 004BBB88 F3 MojRaft::getReturnPosition()
+func 004BBC2C void MojRaft::createBody(ActorParam* param)
+func 004BC28C void MojRaft::createAnimator()
+func 0028F240 bool PlayerMgr::pullRaft()
+func 0028F248 bool PlayerStateMgr::pullRaft()
+func 0028F2A8 bool PlayerMgr::isOnRaft()
+func 0028F2B0 bool PlayerStateMgr::isOnRaft()
+func 00556BC8 bool PlayerMgr::hasFallenIntoLava()
+func 00556E94 sead::Vector3f* PlayerMgr::getPrevPosition()
+func 0028F81C bool PlayerMgr::grabByLikeLike(sead::Matrix34f* matrix, bool struggles, s32 damage)
+func 0028F924 void PlayerMgr::turnBack()
+func 0028F92C void PlayerStateMgr::turnBack()
+func 0028FCC8 bool PlayerMgr::belchByLikeLike()
+func 0028FCD0 bool PlayerStateMgr::belchByLikeLike()
+func 0028BE38 AnimTouchButton::AnimTouchButton(AnimLayout* layout, const sead::SafeString& partName)
+func 004BF7DC static bool NpcBase::hasBottle()
+func 004C0C80 static bool NpcBase::hasEmptyBottle()
+func 00588A88 bool SoundMgr::playSystemSound(const sead::SafeString& name, SoundHandle* handle)
+func 00590EC8 f32 powf(f32 x, f32 y)
+func 003AE524 void addOctorokRock(sead::ListImpl* rocks, ObjOctorokRock* rock)
+func 00652964 void NpcFortuneShopBase::enterShopBaseWait()
+func 00556AC4 bool PlayerMgr::isSwimming()
+func 0028BAD0 ObjRupeeSilver::ObjRupeeSilver(ActorParam* param)
+func 00288698 ObjMagicBottle::ObjMagicBottle(ActorParam* param)
+var 0069DBC0 RupeeKind sTileTornadoRupeeKinds[6]
+var 0070C330 s32 sTileTornadoOrbitAccel
+var 0070C334 s32 sTileTornadoOrbitSpeedMax
+var 0070C338 s32 sTileTornadoSpinAccel
+var 0070C33C s32 sTileTornadoSpinSpeedMax
+var 0070C340 s32 sTileTornadoSpinBrake
+var 007734EC NpcParam sNpcGameOctorokParam
+var 0070E5D0 s32 sMountaineerRockAngleX
+var 0070E5D4 s32 sMountaineerRockAngleY
+var 0070E5D8 s32 sMountaineerRockAngleZ
+var 0070E5DC s32 sMountaineerThrowAngle
+var 0070E5E0 s32 sMountaineerTurnSpeed
+var 0070E5E4 s32 sMountaineerRockFlyAngle
+var 00776FA4 NpcModelInfo sNpcMountaineerModelInfo
+var 00776FF4 sead::Vector3f sMountaineerRockOffset
+var 00777000 sead::Vector3f sMountaineerRockShadowScale
+var 0077700C sead::Vector3f sMountaineerRightRockOffset
+var 00777018 sead::Vector3f sMountaineerLeftRockOffset
+var 00777024 sead::Vector3f sMountaineerHandRockShadowScale
+var 00777030 NpcParam sNpcMountaineerParam
+var 006A03DC GetItem sItemShopGetItems[10]
+var 006A0037 u8 sMagicShopTutorials[4]
+var 006A003B u8 sRentalShopTutorials[10]
+var 006A0045 u8 sItemShopTutorials[10]
+var 0070EBD0 sead::SafeString sBigBombDomeLabel
+var 0070EBD8 sead::SafeString sBigBombDarkDomeLabel
+var 0077E488 NpcParam sNpcShopManBombParam
+var 00783FE0 sead::Vector3f sCreepeeBombMoveOffset
+var 0070F850 s32 sOctorokRockRollSpeed
+var 0078D5E4 sead::Vector3f sOctorokRockMoveOffset
+var 0070FBA0 sead::SafeString sPlayerRootJointName
+var 0070FBA8 sead::SafeString sPlayerCenterJointName
+var 0070FBB0 sead::SafeString sPlayerChestJointName
+var 0070FBB8 sead::SafeString sPlayerHeadJointName
+var 0070FBC0 sead::SafeString sPlayerNeckJointName
+var 0070FBC8 sead::SafeString sPlayerLeftHandJointName
+var 0070FBD0 sead::SafeString sPlayerRightHandJointName
+var 0070FBD8 sead::SafeString sPlayerLeftShoulderJointName
+var 0070FBE0 sead::SafeString sPlayerLeftLegJointName
+var 0070FBE8 sead::SafeString sPlayerRightLegJointName
+var 0070FBF0 s32 sPlayerTextureWidth
+var 0070FBF4 s32 sPlayerTextureHeight
+var 0079605C sead::Vector3f sPlayerTextureCenter
+var 0070FC08 sead::SafeString sPlayerUpperBodyJointName
+var 0070FC10 sead::SafeString sPlayerLowerBodyJointName
+var 0070FC28 sead::SafeString sPlayerUnknownAnimName
+var 00711088 s32 sBowSideArrowAngle
+var 0075C5D0 sead::Vector3f sRaftOtherShorePosition
+var 0069EC3C ItemId sBottleItems[5]
+local 002806D4 actorMgr=8,0.2.r0 it=6b,0.0.r4 actor=16,0.1.r5 tileX=34,0.0.s0 switchX=34,0.1.s2 switchZ=34,0.2.s1 tileZ=3f,0.0.s0
+local 00280948 height=0,0.5.s1 scale=0,0.6.s0
+local 002809C4 finder=b20 actorMgr=0,0.2.r1 kinStaId=1b,0.3.r2 found=1b,0.19.r0 kinSta=32,0.0.r0 switchActor=10,0.2.r4 switchStep=4b,0.1000.r0
+local 00280BB8 correction=b18 timer=12,0.3.r0 radius=46,0.3.s0
+local 00280D30 velocityY=0,0.5.s0 newSpinSpeed=12,0.2.r1 velocityZ=1c,0.5.s0
+local 00280E64 toPlayer=b38 velocityY=0,0.6.s0 spinSpeed=f,0.3.r2 spinSpeedMax=f,0.5.r1 orbitSpeed=17,0.6.r2 orbitSpeedMax=17,0.8.r0 height=22,0.11.r5 actorMgr=22,0.21.r0 it=22,0.25.r4 actor=43,0.0.r5
+local 002810A0 hitInfo=0,0.35.r0 kind=186,0.26.r0
+local 002836D0 modelInfo=b38
+local 006200D8 walkWaitTime=e,1.0.r0
+local 00283C3C result=a,0.0.r0
+local 00283D34 timer=10,0.3.r0
+local 00284460 prevAction=5,0.1.F0
+local 00284528 limit=b2c frames=3b,0.4.r0 frame=3b,0.5.s1 prevFrame=3b,0.5.s2 endFrame=3b,0.6.s3 rockFrames=8c,0.8.r0
+local 0028482C request=be8 textureRequest=b8c isPlaying=0,0.2.r0 entry=12,0.2.r4 isSame=12,0.15.r0
+local 00284B24 request=b88 track=57,0.3.r3 frame=5e,0.0.r1 endFrame=69,0.0.r12 track2=31,0.3.r3 frame2=37,0.1.r2 endFrame2=42,0.0.r12
+local 00284D7C newState=a,0.0.r1
+local 00283DD8 leftHand=99,0.5.r0 rightHand=101,0.5.r0 rightHand2=19,0.20.r0 leftOffsetX=ac,0.15.s0 rightOffsetX=114,0.17.s0 shadowScale=86,0.13.r1 rockY=172,0.11.s0 rockShadow=86,0.14.r0
+local 00284F18 isInStaffroll=145,0.2.r0 leftShadow=17c,0.16.r0 rightShadow=1a3,0.5.r0
+local 004C0684 subModel=0,0.9.r0
+local 00620C18 timeLeft=68,0.1.r0
+local 00620F6C walkWaitTime=e,1.0.r0
+local 006526AC attentionId=5,0.2.r1 attention=a,0.5.r0
+local 0065273C actorMgr=b,0.1.r0 goods=f,0.3.r0
+local 006528D0 rentalCost=0,0.2.r5 isHalfPrice=0,0.8.r0 goodsId=0,0.10.r0
+local 00652BF4 modelInfo=b28
+local 00652D04 attentionId=5,0.2.r1 attention=a,0.5.r0
+local 00652D94 actorMgr=b,0.1.r0 goods=f,0.3.r0
+local 0065310C modelInfo=b28
+local 003746A4 isDone=f,0.2.r7 actorMgr=21,0.0.r6 it=24,0.8.r4 bottle=30,0.0.r0 goods=4d,0.3.r0
+local 00374814 isPaid=14,0.1.r0 playerMgr=1a,0.1.r4 life=1e,0.2.r5 ownsBottle=43,0.0.r0 ownsEmptyBottle=4a,0.0.r0
+local 00374974 getItem=0,0.4.r5 itemShopId=16,0.2.r3 labelIndex=16,0.3.r2
+local 006539CC timer=10,0.3.r0
+local 00653A54 attentionId=5,0.2.r1 attention=a,0.5.r0
+local 00653AE4 actorMgr=b,0.1.r0 goods=f,0.3.r0
+local 00653B60 cost=4,1.0.r6 isPaid=e,0.3.r0
+local 00653BB0 option=b20 isStarted=1e,0.0.r0 playerMgr=18,0.4.r0
+local 00653CC8 tutorials=a,1.0.r0 tutorial=d,1.1.r1
+local 00653D5C isClosed=f,0.0.r0
+local 00653DA4 rentalCost=0,0.2.r5 isHalfPrice=0,0.8.r0 goodsId=0,0.10.r0
+local 006540C8 modelInfo=b28
+local 00285950 actorMgr=0,0.3.r0 it=0,0.4.r4 exit=f,0.0.r5
+local 00285FA8 actorMgr=0,0.7.r0 it=0,0.9.r4 exit=12,0.0.r5
+local 00285A24 timer=10,0.3.r0
+local 00285AA4 actorMgr=0,0.4.r0 it=0,0.7.r0 bomb=f,0.0.r1
+local 00285B34 label=11,1.0.r1
+local 00285BA4 modelInfo=b38
+local 00621AAC timeLeft=68,0.1.r0
+local 00621E00 walkWaitTime=e,1.0.r0
+local 0028610C isNear=0,0.5.r5 isActive=0,0.8.F0 result=c,1.1.r0
+local 0028614C diffX=0,0.6.s0 diffZ=0,0.8.s1 distance=0,0.3.s3 sinCos=2c,0.5.r1 cos=2c,0.13.s4 cosStep=2c,0.13.s5 speed=13,0.3.s3 sinCos2=13,0.7.r1 cos2=13,0.15.s5 cosStep2=13,0.15.s6 distance=0,0.13.s1
+local 00286298 shapeSize=0,0.11.r0
+local 002862E4 param=b2d8
+local 00286548 correction=b20 radius=0,0.5.s16 maxFallSpeed=2f,0.3.s1 velocityY=2f,0.5.s0
+local 00286658 shape=3b,1.24.r0 shapeY=3b,1.30.s0 attr=74,0.4.r0 attackDirection=74,0.23.r5
+local 00286FF8 timer=11,0.3.r0
+local 00286DE8 request=b68
+local 00286EF8 request=b68
+local 00286F30 request=b68
+local 00286F68 request=b68
+local 00286FA0 request=b68
+local 00286E20 track=0,0.1.r1
+local 00286E8C track=0,0.1.r1
+local 00287098 position=bbc request=ba0 id=b38
+local 0028765C rate=5,0.17.s0 scaleRate=1f,0.1.s0 scale=23,0.5.s0
+local 0028787C meltSpeed=a,1.0.s1 rate=1d,0.4.s0 scaleRate=29,0.1.s0
+local 00287A3C request=ba4 startRadius=30,0.3.r0 track=58,0.41.r0 id=b44
+local 00287D70 rate=b,1.0.s17 wave=14,0.4.s0 damping=14,0.5.s18 swing=14,0.9.s1 height=22,0.1.s16 sound=b88 timeNow=14,0.8.r0 durationNow=14,0.8.r1 onGround=4d,0.1.r0 hasSound=33,0.11.r0
+local 00287F44 nextState=a,1.0.r1
+local 00288090 stopVelocity=0,0.2.r0
+local 00288604 stopVelocity=0,0.2.r0
+local 0028838C modelPosition=b18 timer=12,0.3.r0
+local 002884A4 velocityY=0,0.6.s0
+local 00288D68 isNear=5,0.4.r5 result=13,1.0.r0
+local 00289120 isStarted=7,1.0.r0
+local 002892AC timer=12,0.3.r0
+local 00289404 result=7,1.0.r0 attr=6a,0.0.r0 otherRock=2d,0.1000.r0
+local 00289658 owner=1e,0.1000.r0
+local 00289FF0 correction=b18
+local 0028A0DC correction=b80 request=b74 track=0,0.13.r0 landEffect=b70 tilt=6e,0.2.s0
+local 0028A2E8 correction=b18 track=0,0.2.r0
+local 0028A424 correction=b18
+local 0028A510 correction=b38 landEffect=b40 velocityZ=1e,0.4.s0 radius=25,0.4.s1 halfRadius=25,0.7.s0 normalX=39,0.2.s0 normalSpeed=4f,0.7.s0 velocityX=60,0.0.s0 velocityY=60,0.4.s1 nowVelocityZ=60,0.4.s2
+local 0028A7F0 isAtWall=0,0.9.r0
+local 0028A880 correction=b20
+local 0028AAA8 start=b48 query=b3c end=b10 isHit=0,0.47.r0 startY=0,0.29.s0
+local 0028AB9C request=b68
+local 0028ABE8 request=b68
+local 0028AC40 request=b68
+local 0028AC94 request=b68 i=0,0.18.r2 track=1c,0.3.r3 frame=22,0.1.r1 lastFrame=2d,0.0.r5
+local 0028AD8C request=b68 height=0,0.14.s0
+local 0028AE5C request=b68
+local 0028B110 isThrown=0,0.1.r0
+local 0028B164 isFirstHit=11,1.0.r0
+local 0028B1C8 isLifted=a,0.1.r0
+local 0028B220 request=b90 id=b9c
+local 0028BAD0 request=b88 animator=0,0.13.r0 track=16,0.46.r0
+local 0028BC74 isPlaying=b,1.0.r0 track=4,0.1.r0
+local 0028BE38 memory=0,0.17.r0 layoutMemory=14,1.0.r5
+local 0028C788 index17=7,0.1.r4 state=7,0.5.r2 flags2=e,0.0.r4
+local 0028DD64 request=b80 animator=0,0.10.r0 joint=39,0.4.r2
+local 0028E084 snappedAngle=b28 arrowPosition=d,0.9.r0 leftAngle=32,0.7.r1 rightAngle=32,0.18.r1
+local 0028E210 nextState=2d,0.0.r1 lastFrame=17,0.4.s17
+local 0028E3D0 part=0,0.5.r5 arrow=14,0.1000.r0
+local 0054CA3C buttons=0,0.2.r0
+local 004BB0C0 result=13,1.0.r0
+local 004BB144 isShown=cf,0.1.F0 wanted=cf,0.1.F1
+local 004BB59C request=b70 track=0,0.4.r0
+local 004BB708 raftMove=b38 correction=b2c radius=18,0.12.s16 reach=3c,0.14.s16 playerX=52,0.4.s0 playerZ=5e,0.5.s0 minusReach=5a,0.0.s17
+local 004BB8E4 step=4d,0.7.r0 sinkFrames=2d,0.0.r1 riseFrames=3f,0.0.r1 height=3a,0.3.s0
+local 004BBA60 end=b58 correction=b4c query=b40 start=b14
+local 004BBB88 shoreX=1b,1.1.s0 shoreZ=1b,1.1.s2 shoreY=1b,1.1.s1 playerZ=11,0.5.r0
+local 004BBC2C rotation=b98 pathFormat=8b,0.1.k-40 path=b74 body=0,0.3.r0 isSameRotation=7f,1.0.r0 isSameScale=ce,1.0.r1 flags=84,0.1.r0 newFlags=ad,0.3.r0 scaleFlags=f1,0.7.r1
+local 004BC158 request=b78
+local 004BC28C request=b70 animResource=0,0.8.r6
+local 0028F220 arg=0,0.3.r0
+local 0028F7EC arg=0,0.2.r0
+local 0028F824 arg=34,0.2.r0
+local 0028F92C arg=7,0.2.r0
+local 0028FBD0 arg=0,0.3.r0
+local 0028FCD0 isBelched=a,0.0.r0
+local 003AE524 node=7,0.0.r1
+local 002D3B74 amount=0,0.0.s0
+local 0061FD84 timeLeft=68,0.1.r0
+local 00288EAC ownerX=18,0.23.s0 ownerY=18,0.25.s2 attackDirection=59,0.3.r5
+local 002808CC move=b18

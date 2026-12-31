@@ -1,0 +1,3 @@
+ActorProfile::~ActorProfile()
+{
+}

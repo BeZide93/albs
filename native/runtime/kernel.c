@@ -21,6 +21,9 @@
 #include <sys/resource.h>
 #include <unistd.h>
 #endif
+#ifdef __SWITCH__
+#include "nx.h"
+#endif
 #if defined(__linux__)
 #include <sys/syscall.h>
 #include <fcntl.h>
@@ -29,6 +32,14 @@
 #endif
 
 #define MAX_HANDLES 4096
+/* A guest thread's host stack: 64 MiB of address space, which Linux, macOS and Windows commit only as it is used. The
+   Switch commits a thread's whole stack at once, and each of the game's ~14 threads took 64 MiB of the program's memory
+   (the homebrew menu started from the album has ~200 MiB in all): 4 MiB there. */
+#ifdef __SWITCH__
+#define GUEST_HOST_STACK (4u << 20)
+#else
+#define GUEST_HOST_STACK (64u << 20)
+#endif
 #define MAX_THREADS 32
 #define TICKS_PER_SEC 268111856ull
 
@@ -122,7 +133,7 @@ static __thread int k_host_id = K_HOST_OTHER;
 void k_name_host_thread(int id) { k_host_id = id; }
 int k_who(void) { return cur ? cur->index : -1 - k_host_id; }
 static volatile int k_holder = -1 - K_HOST_OTHER;
-static uint64_t lock_wait_by[2][MAX_THREADS + K_HOSTS];   /* [the kernel's, the GSP's][holder]: only the frame thread adds */
+static uint64_t lock_wait_by[3][MAX_THREADS + K_HOSTS];   /* [the kernel's, the GSP's, the run token (its turn)][holder]: only the frame thread adds */
 volatile uint64_t g_k_frame_klock_ns;
 void k_lock_note(int lock, int holder, uint64_t ns) {
     const int i = holder >= 0 ? holder : MAX_THREADS + (-1 - holder);
@@ -680,10 +691,10 @@ static void holders(char *out, size_t n, int lock, const uint64_t *was, double f
 /* main.c, after its missed-VBlank lines, since the last call: the sampler's tallies (print: a block with a missed frame)
    and who held the locks the frame thread waited for (any block with frames, the others' waits being the comparison) */
 void k_late_line(int print, unsigned frames, const char *more) {
-    static uint64_t was[2][MAX_THREADS + K_HOSTS];
-    char locks[2][200] = { "", "" };
+    static uint64_t was[3][MAX_THREADS + K_HOSTS];
+    char locks[3][200] = { "", "", "" };
     double any = 0;
-    for (int l = 0; l < 2; l++) {
+    for (int l = 0; l < 3; l++) {
         for (int i = 0; i < MAX_THREADS + K_HOSTS; i++) any += (double)(lock_wait_by[l][i] - was[l][i]);
         holders(locks[l], sizeof locks[l], l, was[l], frames ? frames : 1);
     }
@@ -713,7 +724,7 @@ void k_late_line(int print, unsigned frames, const char *more) {
     if (print && s[0])
         fprintf(stderr, "native: the game's thread at its own work, sampled every 4 ms, %s\n", s);
     if (frames && any > 0)
-        fprintf(stderr, "native: the game's thread's waits for the kernel's lock: %s; for the GSP's lock: %s%s\n", locks[0], locks[1], more ? more : "");
+        fprintf(stderr, "native: the game's thread's waits for its turn: %s; for the kernel's lock: %s; for the GSP's lock: %s%s\n", locks[2], locks[0], locks[1], more ? more : "");
     memcpy(was, lock_wait_by, sizeof was);
 }
 
@@ -764,10 +775,16 @@ extern int g_k_frame_thread; extern volatile uint64_t g_k_frame_idle_ns, g_k_fra
 extern volatile int g_k_cpu_clock_ok;
 /* (#37) this thread's processor time (0 where the system has no such clock) */
 static uint64_t thread_cpu_ns(void) {
+#ifdef __SWITCH__
+    const uint64_t ns = albw_nx_thread_cpu_ns();
+    if (ns) g_k_cpu_clock_ok = 1;
+    return ns;
+#else
     struct timespec t;
     if (clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t) != 0) return 0;
     g_k_cpu_clock_ok = 1;
     return (uint64_t)t.tv_sec * 1000000000ull + (uint64_t)t.tv_nsec;
+#endif
 }
 static int kwait_until_(uint64_t deadline);
 static int kwait_until(uint64_t deadline) {   /* the frame thread's time in it: main.c's load line */
@@ -819,7 +836,13 @@ int g_main_prio = 0x30;
    the game's threads there; here it comes after every one of them, so a loop of its that waits without a system call
    (Randovania's game connection, msr-remote-connector: its network thread waits so for the game thread to run the Lua
    it received) cannot keep them from running. It still runs whenever they all wait, as each frame they do. */
-static int sched_prio(const KThread *t) { return t->beside ? 0x40 + t->prio : t->prio; }
+/* The game's own threads for the other core (svcCreateThread processor 1) ran beside the main thread there too; here they
+   share one with it, and one of the main thread's own priority kept it waiting to its end: the culling thread (prio 48, a
+   part of a millisecond every frame; the game takes what it did last when it isn't done), up to 14 ms where Windows had put
+   it aside meanwhile (#43). So such a thread gives way to its equals on the first core, wherever it is. */
+static int sched_prio(const KThread *t) { return (t->beside ? 0x40 + t->prio : t->prio) * 2 + t->core1; }
+
+static int core1_off(void) { static int v = -1; if (v < 0) v = getenv("PWR_CORE1_EQUAL") != NULL; return v; }   /* (a test: as before) */
 
 static int best_ready(KThread *self) {
     for (int i = 0; i < MAX_THREADS; i++) { KThread *o = threads[i]; if (o && o != self && o->ready && sched_prio(o) < sched_prio(self)) return 0; }
@@ -837,6 +860,7 @@ static void wake_obj(KObject *o) {
         for (int k = 0; k < t_nwo[i]; k++) if (t_wo[i][k] == o) { pthread_cond_signal(&tcv[i]); break; }
     }
 }
+static volatile uint64_t frame_waits_since;
 static uint64_t ks_wait_ns, ks_waits, ks_pre_ns, ks_pres;   /* PWR_GX_STATS: ready threads waiting for the token (k_stats) */
 static void take_token(KThread *self) {
     if (running == self) return;
@@ -848,11 +872,14 @@ static void take_token(KThread *self) {
     if (!(running == NULL && best_ready(self))) { w0 = now_ns(); lower = running && sched_prio(running) > sched_prio(self); }
     if (w0) k_ev(4, running ? (uint32_t)running->index : 0xff, 0);
     const int frame = w0 && self->index == g_k_frame_thread, was = frame ? k_frame_at_set(K_AT_TOKEN) : 0;
+    if (frame) frame_waits_since = w0;
     while (!self->abandon && !(running == NULL && best_ready(self) && (!freeze_req || self->nest > 1))) {
+        const int holder = running ? running->index : -1; const uint64_t h0 = frame ? now_ns() : 0;
         t_blocked[self->index] = 1; pthread_cond_wait(&tcv[self->index], &K); t_blocked[self->index] = 0;
         k_held();
+        if (frame && holder >= 0) lock_wait_by[2][holder] += now_ns() - h0;   /* (#43: which thread its turn waited behind) */
     }
-    if (frame) g_k_frame_at = was;
+    if (frame) { g_k_frame_at = was; frame_waits_since = 0; }
     if (w0) k_ev(5, 0, 0);
     if (w0) { uint64_t d = now_ns() - w0; if (lower) { ks_pre_ns += d; ks_pres++; } else { ks_wait_ns += d; ks_waits++; }
               if (self->index == g_k_frame_thread) g_k_frame_token_ns += d; }   /* (#37: gsp.c's frames that missed their VBlank) */
@@ -882,7 +909,19 @@ static void sched_point(KThread *self) {
 }
 
 /* dispatch.cpp: the running thread used up its time slice in guest code */
-void k_slice_end(void) { if (cur) sched_point(cur); }
+
+void k_slice_end(void) {
+    static int log_it = -1; if (log_it < 0) log_it = getenv("PWR_TURN_LOG") != NULL;   /* (#43, a test: what runs while the game's thread waits for its turn) */
+    if (log_it && cur && frame_waits_since && cur->index != g_k_frame_thread) {
+        const uint32_t sp = cur->cpu.r[13]; char s[400]; int at = 0, found = 0;
+        for (uint32_t a = sp; a < sp + 0x400u && found < 14 && at < 380; a += 4) {   /* (return addresses on its stack) */
+            const uint32_t v = k_region_state(a) ? rd32(a) : 0;
+            if (v >= 0x100000u && v < 0x6A0000u && !(v & 3)) { const uint32_t w = rd32(v - 4); if ((w & 0x0F000000u) == 0x0B000000u || (w & 0x0FFFFFF0u) == 0x012FFF30u) { at += snprintf(s + at, sizeof s - at, " %06x", v); found++; } }
+        }
+        fprintf(stderr, "[turn] %.2f ms behind k%d (priority %d) at %06x lr %06x:%s\n", (now_ns() - frame_waits_since) / 1e6, cur->index, cur->prio, cur->cpu.r[15], cur->cpu.r[14], found ? s : " ?");
+    }
+    if (cur) sched_point(cur);
+}
 
 /* ---- waitable objects ---- */
 static int ready(KObject *o, KThread *t) {
@@ -1003,6 +1042,9 @@ static int nregions;
 void k_add_region(uint32_t base, uint32_t size, uint32_t perm, uint32_t state) {
     size = (size + 0xfff) & ~0xfffu;
     if (!size) return;
+#ifdef __SWITCH__
+    rt_mem_commit(base, size);   /* (nothing is behind the 3DS's memory there until it is given: nx.c) */
+#endif
     for (int i = 0; i < nregions; i++)          /* grow an allocation that continues one */
         if (regions[i].base + regions[i].size == base && regions[i].state == state && regions[i].perm == perm) { regions[i].size += size; return; }
     if (nregions < MAX_REGIONS) regions[nregions++] = (Region){ base, size, perm, state };
@@ -1013,6 +1055,10 @@ uint32_t k_region_state(uint32_t addr) {
     k_lock();
     for (int i = 0; i < nregions; i++) if (addr >= regions[i].base && addr - regions[i].base < regions[i].size) { st = regions[i].state; break; }
     pthread_mutex_unlock(&K);
+    if (!st) {   /* the decompiled code's own constants: a name the game keeps a pointer to is one of its own there, or of these */
+        uint32_t lo, hi; rt_decomp_range(&lo, &hi);
+        if (addr >= lo && addr < hi) st = 4;
+    }
     return st;
 }
 int k_region_list(uint32_t *base, uint32_t *size, uint32_t *state, int max) {
@@ -1099,6 +1145,9 @@ KFrameSvc g_k_frame_svc_max[2];
 /* (#37) the ARM11 cycles the frame thread's game code ran (dispatch.cpp, each slice and before each svc): a slow frame
    with as many as the others ran as much of the game's code, on a slower or busier processor */
 volatile uint64_t g_k_frame_ticks;
+/* albw/neighbours.cpp, from the game's frame function: this thread is the frame thread (A Link Between Worlds has no frame
+   limiter's sleep to know it by, so the log could not say why a frame came late: #43) */
+void k_frame_thread_note(void) { if (cur) { g_k_frame_thread = cur->index; frame_tid_note(); } }
 void k_ticks_note(uint64_t ticks) { if (ticks && cur && cur->index == g_k_frame_thread) g_k_frame_ticks += ticks; }
 static void frame_svc_note(const KThread *t, uint32_t num, uint64_t span, uint64_t i0, uint64_t k0, uint64_t x0) {
     extern volatile uint64_t g_gsp_frame_gx_ns; extern unsigned g_gsp_top_swaps;
@@ -1133,10 +1182,25 @@ void k_sleep_ns(int64_t ns) {
 #endif
 }
 
+/* A Link Between Worlds has a thread that sleeps 1 ms at a time, all the time: under k_sleep_ns's last-millisecond loop
+   that was a whole processor core spinning (Windows; elsewhere nanosleep never did). */
+void k_sleep_loose_ns(int64_t ns) {
+#ifdef _WIN32
+    static __thread HANDLE timer; static __thread int tried;
+    if (ns <= 0) return;
+    if (!tried) { tried = 1; timer = CreateWaitableTimerExW(NULL, NULL, 0x00000002 /* CREATE_WAITABLE_TIMER_HIGH_RESOLUTION */, TIMER_ALL_ACCESS); }
+    LARGE_INTEGER due; due.QuadPart = -((ns + 99) / 100);
+    if (timer && SetWaitableTimer(timer, &due, 0, NULL, NULL, FALSE)) { WaitForSingleObject(timer, INFINITE); return; }
+#endif
+    k_sleep_ns(ns);
+}
+
 int k_cpu_threads(void) {
 #ifdef _WIN32
     DWORD n = GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
     return n ? (int)n : 1;
+#elif defined(__SWITCH__)
+    return 3;   /* an application's cores (the fourth is the system's) */
 #else
     long n = sysconf(_SC_NPROCESSORS_ONLN);
     return n > 0 ? (int)n : 1;
@@ -1162,7 +1226,11 @@ void k_background_thread(void) {
    busy threads of another program's (2026-11-18), 95 FPS on average with frames of 33-42 ms; user-interactive, 119 with
    none over 22 ms. Elsewhere unchanged. */
 void k_game_thread(void) {
-#ifdef __APPLE__
+#ifdef _WIN32
+    /* (#43) above other programs' ordinary threads: on a busy PC each of these waited its turn among them, and the frame
+       with it */
+    if (!getenv("PWR_NORMAL_THREADS")) SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
+#elif defined(__APPLE__)
     pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
 #elif defined(__ANDROID__)
     { extern void albw_android_perf_thread(void); albw_android_perf_thread(); }   /* its performance hints (#37, android.c) */
@@ -1258,8 +1326,8 @@ static int thread_where(const KThread *t, char *out, size_t n) {
     }
 }
 void k_frame_where(char *out, size_t n) {
-    const int fi = g_k_frame_thread;
-    const KThread *t = fi >= 0 && fi < MAX_THREADS ? threads[fi] : NULL;
+    const int fi = g_k_frame_thread >= 0 ? g_k_frame_thread : 0;   /* (none has reached the frame limit, as at the game's own 60 FPS: its first thread, #34) */
+    const KThread *t = fi < MAX_THREADS ? threads[fi] : NULL;
     if (!t) { snprintf(out, n, "not identified yet (the game has not reached its frame limit)"); return; }
     if (freeze_req) { snprintf(out, n, "stopped for a save state"); return; }
     const int k = thread_where(t, out, n);
@@ -1301,12 +1369,12 @@ static void svc_body(CPU *c, uint32_t num, uint32_t pc) {
         if (added) fprintf(stderr, "kernel: thread at %08x: no recompiled code there, interpreted%s\n", c->r[1],
                            beside ? "; beside the game's threads (it asked for the 3DS's other core)" : "");
         k_lock(); KThread *nt = new_thread(); pthread_mutex_unlock(&K);
-        nt->prio = (int)c->r[0]; nt->beside = beside;
+        nt->prio = (int)c->r[0]; nt->beside = beside; nt->core1 = !added && (int)c->r[4] == 1 && !core1_off();
         rt_cpu_init(&nt->cpu, c->r[1]);
         nt->cpu.tls = VA_TLS + 0x200u * (uint32_t)nt->index;
         nt->cpu.r[0] = c->r[2]; nt->cpu.r[13] = c->r[3]; nt->cpu.r[14] = EXIT_MAGIC;
         ThreadStart *s = malloc(sizeof *s); s->t = nt;
-        pthread_t th; pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, 64u << 20);
+        pthread_t th; pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, GUEST_HOST_STACK);
         pthread_create(&th, &at, thread_main, s); pthread_detach(th);
         k_trace("CreateThread entry=%08x prio=%d cpu=%d lr=%08x -> %x", c->r[1], (int)c->r[0], (int)c->r[4], c->r[14], nt->handle);
         c->r[0] = RES_OK; c->r[1] = nt->handle; return;
@@ -1320,11 +1388,12 @@ static void svc_body(CPU *c, uint32_t num, uint32_t pc) {
         if (limiter) { g_k_frame_thread = t->index; frame_tid_note(); }   /* the load line's frame thread */
         const int frame = t && t->index == g_k_frame_thread;
         if (frame) g_k_frame_cpu_ns = thread_cpu_ns();
+        static int precise = -1; if (precise < 0) precise = getenv("PWR_SLEEP_PRECISE") != NULL;   /* (a test: every sleep to the microsecond, as before) */
         const uint64_t s0 = now_ns();
         k_lock(); give_token(t); pthread_mutex_unlock(&K);   /* sleep(0) = yield; sched_point re-takes it */
         const int was = frame ? k_frame_at_set(limiter ? K_AT_LIMITER : K_AT_WAIT) : 0;
         if (ns <= 0) sched_yield();
-        while (ns > 0 && !(t && t->abandon)) { int64_t piece = ns > 20000000 ? 20000000 : ns; k_sleep_ns(piece); ns -= piece; }   /* a load ends it */
+        while (ns > 0 && !(t && t->abandon)) { int64_t piece = ns > 20000000 ? 20000000 : ns; if (limiter || frame || precise) k_sleep_ns(piece); else k_sleep_loose_ns(piece); ns -= piece; }   /* a load ends it */
         if (frame) { g_k_frame_idle_ns += now_ns() - s0; g_k_frame_at = was; }
         return;
     }
@@ -1555,12 +1624,16 @@ void k_init(void) {
 }
 
 typedef struct { uint32_t entry; volatile int done; int ret; } MainStart;
-static void *main_thread(void *p) { MainStart *m = p; k_game_thread(); guest_begin(); m->ret = k_run_main(m->entry); m->done = 1; return NULL; }
+static void *main_thread(void *p) { 
+#ifdef __SWITCH__
+    albw_nx_sample_me("game");
+#endif
+    MainStart *m = p; k_game_thread(); guest_begin(); m->ret = k_run_main(m->entry); m->done = 1; return NULL; }
 
 /* run the guest main thread on its own host thread (recompiled code nests deeply on the host stack) */
 volatile int *k_start_main(uint32_t entry) {
     static MainStart m; m.entry = entry;
-    pthread_t th; pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, 64u << 20);
+    pthread_t th; pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, GUEST_HOST_STACK);
     pthread_create(&th, &at, main_thread, &m); pthread_detach(th);
     return &m.done;
 }
@@ -1660,6 +1733,16 @@ static void rec_to_cpu(const ThreadRec *t, CPU *c) {
     c->cpsr_rest = t->cpsr_rest; c->thumb = t->thumb; memcpy(c->s, t->s, sizeof c->s); c->fpscr = t->fpscr; c->tls = t->tls; c->tls_rw = t->tls_rw;
 }
 
+/* the end of what is mapped from an address on, `most` bytes at most; the address itself when it is in no region */
+static uint32_t k_region_end(uint32_t a, uint32_t most) {
+    for (int i = 0; i < nregions; i++)
+        if (a >= regions[i].base && a - regions[i].base < regions[i].size) {
+            const uint32_t left = regions[i].size - (a - regions[i].base);
+            return a + (left < most ? left : most);
+        }
+    return a;
+}
+
 int k_state_mem_fixups(uint32_t *addr, int max) {
     int n = 0;
     for (int i = 0; i < MAX_THREADS && n < max; i++) {
@@ -1686,7 +1769,7 @@ void k_state_save(SBuf *b) {
         KThread *t = threads[i]; if (!t) continue;
         ThreadRec r; memset(&r, 0, sizeof r);
         r.index = t->index; r.handle = t->handle; r.obj = ks_id(t->obj); r.finished = (uint32_t)t->finished;
-        r.prio = (uint32_t)t->prio | (t->beside ? 0x100u : 0u);   /* (bit 8: beside the game's threads; older states lack it) */
+        r.prio = (uint32_t)t->prio | (t->beside ? 0x100u : 0u) | 0x200u | (t->core1 ? 0x400u : 0u);   /* (bit 8: beside the game's threads; 10: core1, with 9: older states lack them) */
         cpu_to_rec(&t->cpu, &r);
         if (!t->finished && t->in_svc) {
             int woken = t->svc_num == 0x22 && t->arb && ((ArbWaiter *)t->arb)->wake;
@@ -1710,6 +1793,40 @@ typedef struct {   /* an object in the state */
 
 /* the slot of the thread an object names: -1 none, -2 a finished one whose slot another thread has now (new_thread) */
 static int32_t ks_slot(const KThread *t) { return !t ? -1 : threads[t->index] == t ? t->index : -2; }
+/* The game's threads that stand in decompiled functions (dispatch.cpp rt_decomp_code_at): each return address of theirs, in
+   the registers and up the stack, and which code it goes back to. Those addresses are this program's, not the game's: a
+   state is only good where they lead to the same code (k_state_frames_fit). The stacks are scanned word by word, since
+   nothing says where the frames are: 64 KB at most, and a word that is one by chance does no harm. */
+void k_state_save_frames(SBuf *b) {
+    uint32_t lo, hi, n = 0; rt_decomp_range(&lo, &hi);
+    SBuf list = { 0 };
+    k_lock();
+    for (int i = 0; i < MAX_THREADS && hi; i++) {
+        KThread *t = threads[i]; if (!t || t->finished) continue;
+        for (int k = 0; k < 16; k++) {
+            const uint32_t v = t->cpu.r[k], code = v >= lo && v < hi ? rt_decomp_code_at(v) : 0;
+            if (code) { sb_u32(&list, v); sb_u32(&list, code); n++; }
+        }
+        const uint32_t sp = t->cpu.r[13] & ~3u, end = k_region_end(sp, 0x10000u);
+        for (uint32_t a = sp; sp && a < end; a += 4) {
+            const uint32_t v = rd32(a), code = v >= lo && v < hi ? rt_decomp_code_at(v) : 0;
+            if (code) { sb_u32(&list, v); sb_u32(&list, code); n++; }
+        }
+    }
+    pthread_mutex_unlock(&K);
+    sb_u32(b, n); if (list.n) sb_put(b, list.p, list.n);
+    free(list.p);
+}
+/* whether this program has the code that a state's threads stand in; fills in the first address where it has not */
+int k_state_frames_fit(SRd *r, uint32_t *where) {
+    const uint32_t n = sr_u32(r);
+    for (uint32_t i = 0; i < n && !r->bad; i++) {
+        const uint32_t pc = sr_u32(r), code = sr_u32(r);
+        if (rt_decomp_code_at(pc) != code) { *where = pc; return 0; }
+    }
+    return !r->bad;
+}
+
 void k_state_save_objects(SBuf *b) {
     k_lock();
     sb_u32(b, ks_n);
@@ -1783,6 +1900,8 @@ int k_state_load(SRd *r) {
         threads[i] = t;
         t->handle = rec->handle; t->obj = ks_obj(rec->obj); t->finished = (int)rec->finished; t->prio = (int)(rec->prio & 0xFF);
         t->beside = (int)(rec->prio >> 8) & 1;
+        /* (a state from before the bit: a thread of the main thread's own priority is the culling thread) */
+        t->core1 = !core1_off() && (rec->prio & 0x200u ? (int)(rec->prio >> 10) & 1 : i != 0 && t->prio == g_main_prio);
         t->ready = 0; t->in_svc = 0; t->preempt = 0; t->arb = NULL; t->nest = 0;
         t->resume_svc = rec->resume_svc;
         rec_to_cpu(rec, &t->cpu);
@@ -1819,7 +1938,7 @@ void k_state_resume(void) {
         if (!t || t->finished) continue;
         if (t->spawn) {
             t->spawn = 0;
-            pthread_t th; pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, 64u << 20);
+            pthread_t th; pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setstacksize(&at, GUEST_HOST_STACK);
             pthread_create(&th, &at, thread_resume_main, t); pthread_detach(th);
         } else { t->abandon = 0; pthread_cond_signal(&tcv[i]); }
     }

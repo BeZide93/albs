@@ -1,0 +1,420 @@
+class C_006EE49C MapVRBase
+class C_006EEAA0 FlowMessageFile
+class C_006F4CEC MojSeesawDelegate
+class C_006F7CE0 MojSeesawTouchDelegate
+class C_006F4CF8 ObjIceRodDelegate
+class C_006F4D1C ObjMedusaDelegate
+class C_006F4D28 ObjWinderDelegate
+class S_00517888 ObjWinderSegment
+same S_00505604 ActorParam
+same S_0050574C ActorParam
+same S_0050C740 ActorParam
+same S_00511624 ActorParam
+same S_005164EC ActorParam
+same S_00517CBC ActorParam
+same S_0050BCA0 ContactInfo
+same S_0050BE40 ContactInfo
+same S_00511414 ContactInfo
+same S_00516118 ContactInfo
+same S_0051769C ContactInfo
+same S_005106D8 ObjIceRod
+same S_00511A18 ObjIcicle
+same S_00517218 ObjWinder
+same S_00516F28 ObjWinder
+same S_002CB110_60 FlowMessageFile
+same S_005585C4 DemoMgr
+same S_00518490 RailPoint
+same S_00518490_ RailPoint
+same S_0052EB40 PlayerObject
+struct IcicleOffset C
+size MapVRBase 410
+size MojSeesawDelegate 10
+size MojSeesawTouchDelegate 10
+size ObjIceRodDelegate 10
+size ObjMedusaDelegate 10
+size ObjWinderDelegate 10
+size ObjWinderSegment 24
+file MapVRHera Field/MapVRHera
+file F_0050574C Field/MapVRBaseCreateModel
+file C_006EE49C Field/MapVRBase
+file MassGrass Actor/Object/MassGrass
+file F_00509E24 Actor/Object/MojLavaUpFreeze
+file MojPebble Actor/Object/MojPebble
+file MojSeesaw Actor/Object/MojSeesaw
+file C_006EEAA0 Message/FlowMessageFile
+file NpcDanpei Actor/Npc/NpcDanpei
+file F_0050DC94 Actor/Npc/NpcKinStaExecuteSample
+file NpcKinSta Actor/Npc/NpcKinSta
+file NpcMobman Actor/Npc/NpcMobman
+file NpcPriest Actor/Npc/NpcPriest
+file F_0051027C Actor/Object/ObjIceRodStates
+file ObjIceRod Actor/Object/ObjIceRod
+file F_00511A18 Actor/Object/ObjIcicleShadowLink
+file F_00512C0C Actor/Object/ObjKinStaStates1
+file F_00513144 Actor/Object/ObjKinStaStates2
+file F_00515F40 Actor/Object/ObjMedusaRecover
+file ObjMedusa Actor/Object/ObjMedusa
+file F_00516F24 Actor/Object/ObjWinderSegmentHit
+file ObjWinder Actor/Object/ObjWinder
+file C_006F8174 Actor/Player/PlayerObjectMgrDisposer
+file F_00518490 Field/RailMoverCurve
+file F_00518B3C Scene/TaskStageRequest
+file C_006F8184 Menu/MenuMgrDisposer
+file C_006EF588 Menu/MenuMgr
+file C_006E4F44 Cutscene/DemoSetPushACommand
+file C_006F34B4 Actor/EventPlayerHostJointMatrix
+file C_006E9D90 Minigame/GiriGiriTalker
+file F_005191CC Menu/MenuMgrOpenPinMenu
+file F_005194D8 Menu/MenuMgrItemShortCutClose
+file F_00519594 Menu/MenuMgrPrepareStage
+file F_00519D74 Menu/MenuMgrShowMessage
+file F_0051AA0C Menu/MenuMgrCloseMessage
+file F_0051ABC8 Menu/MenuMgrStartSaveIcon
+file F_0051AC40 Menu/MenuMgrLinkCheckerPlace
+file F_0051ACC4 Menu/MenuMgrDestroyCollectMenu
+file F_0051AE40 Menu/MenuMgrEndSaveIcon
+file F_0051AE88 Menu/MenuMgrWarpMap
+file F_0051B0B4 Menu/MenuMgrSpeaker
+file F_0051B20C Menu/MenuMgrDungeonMapMask
+file F_0051B2AC Menu/MenuMgrItemSelectBalloon
+file F_0051B524 Menu/MenuMgrFieldIcons
+file F_0051B670 Menu/MenuMgrHideMessage
+file F_0051B7D8 Menu/MenuMgrRaceGoalIconShown
+file F_0051B8B0 Menu/MenuMgrCloseLinkChecker
+file F_0051BAEC Menu/MenuMgrHideRaceGoal
+file F_0051BB74 Menu/MenuMgrGetItemMessage
+file F_0051BD54 Menu/MenuMgrCloseTopWindow
+file F_0051BF44 Menu/MenuMgrItemMessage
+file F_0051C034 Menu/MenuMgrMapTouch
+file F_0051C218 Menu/MenuMgrHideMapState
+file F_0051C240 Menu/MenuMgrWarpPointArrows
+file F_0051C2C4 Menu/MenuMgrAnalogTimer
+file F_0051C32C Menu/MenuMgrDigitalTimer
+file F_0051CD84 Math/RandomSpread
+file F_0051CE88 Math/EaseAndAngle
+file F_0051D50C Camera/CameraMgrIsShaking
+file F_0051D530 Camera/MainCameraParam
+file F_0051E4EC Layout/LayoutMgrHomeButton
+file F_0051E5B8 Gfx/WorldRendererView
+file F_0051E84C Gfx/WorldRendererTiltAngle
+file F_0051E940 Actor/AnimDataMaterials
+file F_00520770 Actor/Object/ObjSandRodGetPillar
+file F_00520A8C Gfx/FaderMgrIsCovering
+file F_00520E34 Menu/ShadowLinkMenuRecordAccess
+file F_00520FC0 Actor/ActorPlayerPosition
+file F_00521040 Actor/Enemy/EnemyBasePlayerPosition
+file F_00521238 Actor/ActorPlayerDistance
+file F_00521380 Gfx/ShadowIsVisible
+file F_00521608 Net/ShadowLinkMgrIsRegistered
+file F_00522828 Menu/WindowFocusCheck
+file F_00522958 Menu/WindowTouchedCheck
+file F_005229E8 Actor/AnimatorNames
+file F_00523958 Minigame/MiniGameMgrProgress
+file F_005246D8 Message/MessageWriterState
+file F_00525BE0 Actor/Object/ObjHookShotTip
+file F_005278B4 Message/DefaultPlayerName
+file F_00527A04 Actor/ActorProfileKinds
+file F_00529C1C Field/MapIconMessage
+file F_0052A024 Field/CourseInfoKinStaFound
+file F_0052A07C Field/CourseInfoStageFlag
+file F_0052A1B4 Field/CourseInfoCourseFlag
+file F_0052A438 Field/CourseInfoOtherWorldIcons
+file F_0052E32C Actor/Player/PlayerMgrHands
+file F_0052E410 Save/HardModeCheck
+file F_0052E448 Actor/Player/PlayerObjectWallPosition
+file F_0052E8B4 Actor/Player/PlayerObjectKandelaar
+file F_0052E94C Actor/Player/PlayerMgrCameraInfo
+file F_0052EB40 Actor/Player/PlayerObjectFindItemSlot
+file F_0052ED30 Actor/Player/PlayerObjectStick
+file F_0052EF04 Sound/SndObjState
+file F_0052F654 Math/EaseOutAngle
+note MapVRBase The parent of the backgrounds that are drawn behind everything (the sky, the Tower of Hera's surroundings).
+note MapVRHera The clouds, the mountain and the tower that show around the Tower of Hera.
+note FlowMessageFile The message file that the playing message flow takes its texts from.
+note DemoPushACommand Shows the A button at its frame of a cutscene and waits until it is pressed.
+note MojPebble A pebble that lies on the ground as an obstacle; its material has a light animation.
+note MojSeesaw A seesaw that tips to the side where the player stands or an ice shot hits it; ice on its middle freezes it for a while.
+note MojSeesaw.mAnimator Animation 1 is the ice on the seesaw; it plays backward when the ice melts.
+note MojSeesaw.mHasReachedTarget After that the seesaw bounces back a little and then falls again.
+note NpcDanpei Danpei (Dampe), the gravekeeper of Hyrule.
+note NpcDanpei.mHomeAngle Where it looks while it does the animation "open": the angle it had when the talk started.
+note 0050D548 The actor's links are pairs of enemies: it is afraid while flag 0 of a pair's first one is on and that of its second one is not.
+note NpcKinSta A lost baby Maiamai that can be talked to.
+note NpcMobman An ordinary man.
+note NpcPriest The priest of the sanctuary.
+note ObjIceRod The ice rod's aim: it follows the player, or a shadow Link, places the icicles over the ground in front of him and drops them.
+note IcicleOffset Where one of the four icicles of the ice rod Lv. 2 is.
+note IcicleOffset.mCanDropFirst One of the icicles with this falls at once, the others one after the other.
+note ObjIceRod.mTopHeight The highest thing under the icicle that is placed.
+note ObjIceRod.mLineTopHeight The highest thing on the line that is checked; each icicle has four.
+note 00511094 The sight is kept on whole units of the ground.
+note 00511A18 For the icicles of a shadow Link: they hit the player.
+note ObjMedusa A Medusa statue: shoots a ball at the player at a fixed interval while it is in view; ice stops it for a while.
+note ObjWinder The Winder of the dungeons: a chain of electric segments that moves along the walls and turns when it hits one.
+note ObjWinderSegment One of the segments behind the head of a Winder.
+note ObjWinder.mTrail The last positions of the head; the segments follow them.
+note ObjWinder.mHitIndex What was hit in this frame: -1 for nothing, 0 for the head, otherwise a segment.
+note ObjWinder.mTurnsLeft The way it turns when it hits a wall; where the wall ends it turns the other way.
+note ObjWinder.mCanReverse At some walls it turns around instead, and follows them the other way.
+note DemoSetPushACommand Shows the A button at its frame of a cutscene and waits until it is pressed.
+note 00518490 The Bezier curve between two points of a rail; backward it takes the other control points.
+note 0051D034 The average of several random numbers up to range, so values near its middle come up more often.
+note 00522BE4 The lantern's light in a dark room, as a sphere; false without the lantern or while a torch is lit.
+note 0052ED30 The Circle Pad is pushed nearly all the way, in the direction of the position.
+note MenuMgr.mCreateFlags What the stage needs: 1 SelectPowerUp, 4 Stadium, 8 GiriGiriResult, 16 DigitalTimer, 32 DemoSkipButton, 64 SellKimo.
+note MenuMgr.unk33C Nothing but the constructor sets it.
+note MapVRHera.unk42E Nothing but the constructor sets it.
+note 0052EBA0 By the direction of the Circle Pad, not of the body.
+note MojSeesaw.mTargetAngle Tipped to one side or the other; it never comes to rest level.
+note NpcDanpei.mKind From the placement: 1 waits frightened, 2 is afraid of the enemies nearby; 1 and 3 come and go with flags.
+field MapVRBase 40C f32 mHeight
+field MapVRHera 410 ActorModel* mCloudModel
+field MapVRHera 414 ActorModel* mTowerModel
+field MapVRHera 418 ActorModel* mMountainModel
+field MapVRHera 41C Animator* mCloudAnimator
+field MapVRHera 424 s32 mCloudAngle
+field MapVRHera 428 s32 mTowerAngle
+field MapVRHera 42C bool mIsShownInRoom
+field MapVRHera 42D bool mIsShown
+field FlowMessageFile 10 MessageFile* mFile
+field MessageMgr 60 FlowMessageFile* mFlowMessageFile
+field MojPebble 40C ActorModel* mModel
+field MojPebble 410 Animator* mAnimator
+field MojPebble 438 CollisionShape* mShape
+field MojPebble 43C CollisionBody mBody
+field MojSeesawDelegate 4 MojSeesaw* mOwner
+field MojSeesawDelegate 8 s32 mFunction[2]
+field MojSeesawTouchDelegate 4 MojSeesaw* mOwner
+field MojSeesawTouchDelegate 8 s32 mFunction[2]
+field ObjIceRodDelegate 4 ObjIceRod* mOwner
+field ObjIceRodDelegate 8 s32 mFunction[2]
+field ObjMedusaDelegate 4 ObjMedusa* mOwner
+field ObjMedusaDelegate 8 s32 mFunction[2]
+field ObjWinderDelegate 4 ObjWinder* mOwner
+field ObjWinderDelegate 8 s32 mFunction[2]
+field MojSeesaw 40C ActorModel* mModel
+field MojSeesaw 410 Animator* mAnimator
+field MojSeesaw 414 CollisionBody* mBody
+field MojSeesaw 418 CollisionBody* mModelBody
+field MojSeesaw 41C CollisionShapeOrientedBox* mShape
+field MojSeesaw 420 CollisionShapeOrientedBox* mHitShape
+field MojSeesaw 424 s32 mTargetAngle
+field MojSeesaw 428 bool mHasReachedTarget
+field MojSeesaw 429 bool mHasBounced
+field MojSeesaw 42A bool mIsAtRest
+field MojSeesaw 42C sead::Vector3f mShakeOffset
+field MojSeesaw 438 Timer mRecoverTimer
+field MojSeesaw 444 s32 mShakeAngle
+field MojSeesaw 448 f32 mShakeRate
+field MojSeesaw 480 MojSeesawDelegate mHitDelegate
+field MojSeesaw 490 MojSeesawDelegate mHitFilter
+field MojSeesaw 4A0 MojSeesawTouchDelegate mTouchDelegate
+field NpcDanpei 98C s32 mHomeAngle
+field NpcDanpei 990 u16 mFearCheckTimer
+field NpcDanpei 992 u8 mKind
+field IcicleOffset 0 f32 mSide
+field IcicleOffset 4 f32 mFront
+field IcicleOffset 8 bool mCanDropFirst
+field ObjIceRod 40C ObjIceRodDelegate mGroundDelegate
+field ObjIceRod 440 ObjIceRodDelegate mUnusedDelegate
+field ObjIceRod 450 sead::Vector3f mSightPosition
+field ObjIceRod 45C f32 mLavaHeight
+field ObjIceRod 460 f32 mIceHeight
+field ObjIceRod 464 f32 mTopHeight
+field ObjIceRod 468 f32 mLineTopHeight
+field ObjIceRod 46C bool mHasGround
+field ObjIceRod 46D bool mHasLava
+field ObjIceRod 46E bool mHasIce
+field ObjIceRod 46F bool mIsPlaced[4]
+field ObjIceRod 473 bool mCanDropFirst[4]
+field ObjIceRod 477 bool mIsLv2
+field ObjIceRod 488 s32 mShadowLinkId
+field ObjIceRod 48C xlink::HandleELink mSightEffects[4]
+field ObjMedusa 40C ActorModel* mModel
+field ObjMedusa 410 CollisionBody* mBody
+field ObjMedusa 438 HitInfo* mHit
+field ObjMedusa 43C ObjMedusaDelegate mHitDelegate
+field ObjMedusa 44C CollisionShape* mShape
+field ObjMedusa 450 Collider* mCollider
+field ObjMedusa 454 Timer mShotTimer
+field ObjMedusa 460 sead::Vector3f mShakeOffset
+field ObjMedusa 46C Timer mRecoverTimer
+field ObjMedusa 478 s32 mShakeAngle
+field ObjMedusa 47C f32 mShakeRate
+field ObjWinderSegment 0 sead::Vector3f mPosition
+field ObjWinderSegment C CollisionShape* mShape
+field ObjWinderSegment 10 Collider* mCollider
+field ObjWinderSegment 14 xlink::HandleELink mEffect
+field ObjWinderSegment 1C f32 mAlpha
+field ObjWinderSegment 20 ObjWinderDelegate* mHitDelegate
+field ObjWinder 40C ObjWinderSegment mSegments[10]
+field ObjWinder 574 sead::Vector3f mTrail[150]
+field ObjWinder C7C HitInfo* mHit
+field ObjWinder C80 s32 mTrailIndex
+field ObjWinder C84 xlink::HandleELink mEffect
+field ObjWinder C8C ObjWinderDelegate mMoveDelegate
+field ObjWinder C9C ObjWinderDelegate mHitDelegate
+field ObjWinder CAC CollisionShape* mShape
+field ObjWinder CB0 Collider* mCollider
+field ObjWinder CB4 bool mIsFast
+field ObjWinder CB8 StateMachine<ObjWinder> mStateMachine
+field ObjWinder CDC f32 mAlpha
+field ObjWinder CE0 s16 mLength
+field ObjWinder CE2 u8 mTurnCount
+field ObjWinder CE4 s16 mHitIndex
+field ObjWinder CE8 Timer mTurnTimer
+field ObjWinder CF6 bool mHasEffects
+field ObjWinder CB5 bool mTurnsLeft
+field ObjWinder CF4 bool mFollowsWall
+field ObjWinder CF5 bool mCanReverse
+field MenuMgr 340 u8 mCreateFlags
+field PlayerCameraInfo 10 sead::Vector3f mCarryMove
+field SharedMessageSlot 2C s32 mEntryNum
+field SharedMessageSlot 30 SharedWindowEntry* mEntries
+slot MojSeesawDelegate 00 bool invoke(ContactInfo* contact)
+slot MojSeesawTouchDelegate 00 void invoke(s32* actorId)
+slot ObjIceRodDelegate 00 bool invoke(ContactInfo* contact)
+slot ObjMedusaDelegate 00 bool invoke(ContactInfo* contact)
+slot ObjWinderDelegate 00 bool invoke(ContactInfo* contact)
+slot ObjIceRod 4C bool onGroundContact(ContactInfo* contact)
+func 00505B6C MapVRHera::MapVRHera(ActorParam* param)
+func 00505604 ActorModel* MapVRHera::createModel(ActorParam* param, const sead::SafeString& name, s32 flags)
+func 0050574C ActorModel* MapVRBase::createModel(ActorParam* param, s32 modelIndex, s32 flags)
+func 0050D454 FlowMessageFile::FlowMessageFile()
+func 0051BB3C void MenuMgr::showDemoAButton()
+func 0050B78C MojPebble::MojPebble(ActorParam* param)
+func 0050B61C void MojPebble::playAnim(s32 anim, f32 frame, f32 speed)
+func 0050C740 MojSeesaw::MojSeesaw(ActorParam* param)
+func 0050BCA0 bool MojSeesaw::onHit(ContactInfo* contact)
+func 0050BE40 bool MojSeesaw::isIceContact(ContactInfo* contact)
+func 0050BE88 void MojSeesaw::updateTilt()
+func 0050C3B4 void MojSeesaw::updateShapes()
+func 0050D6C0 NpcDanpei::NpcDanpei(ActorParam* param)
+func 0050D548 void NpcDanpei::updateFear()
+func 006376C4 bool NpcDanpei::updateWait(bool looksAtPlayer)
+func 0050DD68 NpcKinSta::NpcKinSta(ActorParam* param)
+func 00638564 bool NpcKinSta::updateWait(bool looksAtPlayer)
+func 0050FDAC NpcMobman::NpcMobman(ActorParam* param)
+func 0063A28C bool NpcMobman::updateWait(bool looksAtPlayer)
+func 00511624 ObjIceRod::ObjIceRod(ActorParam* param)
+func 005106DC void ObjIceRod::updateSight()
+func 00511094 void ObjIceRod::placeSight(sead::Vector3f* start, IcicleOffset* offsets, s32 index, f32 distance)
+func 00511A18 void ObjIcicle::setShadowLinkAttack()
+func 005164EC ObjMedusa::ObjMedusa(ActorParam* param)
+func 00516118 bool ObjMedusa::onHit(ContactInfo* contact)
+func 00516174 void ObjMedusa::updateModel()
+func 00517CBC ObjWinder::ObjWinder(ActorParam* param)
+func 00516F44 void ObjWinder::updateSegmentHits()
+func 005173A4 bool ObjWinder::onHit(ContactInfo* contact)
+func 00517480 void ObjWinder::enterMove()
+func 00517CB8 void ObjWinder::executeMove()
+func 00517484 void ObjWinder::updateMove()
+func 0051769C void ObjWinder::onMoveContact(ContactInfo* contact)
+func 00517218 void ObjWinder::createSegments()
+func 00516F28 bool ObjWinder::onSegmentHit(ContactInfo* contact)
+func 00518490 sead::Vector3f* calcRailCurve(sead::Vector3f* out, RailPoint* from, RailPoint* to, bool isReverse, f32 rate)
+func 0051C240 void MenuMgr::closeWarpPointArrows()
+func 0051D034 f32 getRandomAverage(sead::Random* random, f32 range)
+func 00522BE4 bool LightMgr::getKandelaarLight(CollisionShapeSphere* outSphere)
+func 00527AC0 bool ActorProfile::isMap()
+func 00527B5C bool ActorProfile::isMapVR()
+func 0052E448 sead::Vector3f* PlayerObject::getWallPosition()
+func 0052E954 void PlayerObject::getCameraInfo(PlayerCameraInfo* outInfo)
+func 0052EB40 s32 PlayerObject::findItemSlot(s32 item)
+func 0052ED30 bool PlayerObject::isPushingToward(sead::Vector3f* position)
+func 0052ED28 bool PlayerMgr::isPlayerPushingToward(sead::Vector3f* position)
+func 0052EBA0 bool PlayerObject::isFacing(sead::Vector3f* position)
+template 0066BBD4 StateMachine<ObjWinder>::change(s32 state)
+var 0070D280 s32 sMapVRHeraCloudRotateSpeed
+var 0070D284 s32 sMapVRHeraTowerRotateSpeed
+var 0070C1B8 s32 sMojSeesawTiltAngle
+var 0070C1BC s32 sMojSeesawTiltSpeedMax
+var 0070C1C0 s32 sMojSeesawTiltSpeedMin
+var 0070C1C4 s32 sMojSeesawBounceAngle
+var 0070C1C8 s32 sMojSeesawBounceSpeedMax
+var 0070C1CC s32 sMojSeesawBounceSpeedMin
+var 0070C1D0 s32 sMojSeesawShakeSpeed
+var 0075D514 sead::Vector3f sMojSeesawShapeOffset
+var 0075D520 sead::Vector3f sMojSeesawShapeSize
+var 0075D52C sead::Vector3f sMojSeesawHitShapeOffset
+var 0075D538 sead::Vector3f sMojSeesawHitShapeSize
+var 0070F598 IcicleOffset sIcicleOffsetsStraight[4]
+var 0070F5C8 IcicleOffset sIcicleOffsetsDiagonal[4]
+var 0070F808 s32 sObjMedusaShakeSpeed
+var 0078CC1C sead::Vector3f sObjMedusaShotOffset
+var 007142E0 SharedWindowEntry sMessageWindowEntries[17]
+var 00714368 SharedWindowEntry sBottomWindowEntries[6]
+var 00714398 SharedWindowEntry sTopWindowEntries[4]
+var 00771CBC NpcParam sNpcDanpeiParam
+var 00775A2C NpcParam sNpcKinStaParam
+var 00776A64 NpcParam sNpcMobmanParam
+local 00505604 arg=bc0 path=b84 rotation=b38
+local 0050574C arg=b90 rotation=b48 path=be0 name=32,0.4.r0 resource=48,0.4.r0 modelNum=48,0.7.F0
+local 005059A4 towerRotation=b1040 cloudRotation=b40
+local 00505B6C request=be8 path=b7c animatorName=44,1.0.r0
+local 00505E00 spawnParam=b2d8 index=0,0.3.r5 unit=b,1.0.r1
+local 00506068 actorId=0,0.2.r10 prevHeap=e,1.0.r6 unitBuffer=18,0.3.r0 unitNumToMake=13,0.0.r5 blocks=183,0.0.r7 blocksEnd=2f,0.3.r11 textureHook=fc,0.2.r0 frozenTextureHook=122,0.2.r0
+local 0050B61C request=b78
+local 0050BCA0 right=b30 offset=b24 hitPosition=b18 offsetX=1b,0.4.s0 offsetZ=1b,0.6.s1 side=37,0.21.G2
+local 0050BE88 hasReachedTarget=3a,0.7.r0 isAtRestNow=16,0.3.r0
+local 0050BFE0 rate=b,1.0.s1 framesToEnd=32,0.3.r1 framesToFull=1e,0.4.r1 sinEntry=3f,0.7.r3 shake=3f,0.18.s0
+local 0050C204 request=b78
+local 0050C29C position=b18
+local 0050C3B4 shapePosition=b1020 hitShapePosition=b2020
+local 0050C4B0 offset=b38 right=b24 side=1f,0.21.G2
+local 0050C678 request=b68
+local 0050C740 startAngle=30d,1.0.r0 joint=93,0.33.r0
+local 0050D548 isAfraid=2a,0.0.r6 index=38,0.1.r4 enemyId=10,0.3.r1
+local 00510288 isCanceled=5,1.0.r0 icicleNum=35,1.0.r0 icicleId=d,0.0.r1
+local 00510388 delays=b38 firstNum=11,0.8.r4 firstPick=27,0.4.r1 firstIndex=27,0.5.r10 swapNum=44,0.8.r4 index1=4a,0.4.r5 index2=4a,0.9.r0 swappedDelay=4a,0.13.r2 firstDelay=5c,0.0.r0 icicleNum=c3,1.0.r0 icicleId=7b,0.1.r1 delay=9d,0.0.r1
+local 005106DC startPosition=bc8 startHeight=37,0.1.s16 ceilingHeight=47,0.5.s0 roundedAngle=59,0.4.r0 index=66,0.2.k-304 lineBottom=66,0.15.s21 lineTop=66,0.16.s23 sightHeight=84,0.0.s19 lavaMin=84,0.2.s17 lavaMax=84,0.6.s16 sightSize=bbc query=b100 cornerMin=b98 cornerMax=bd4 lavaNum=84,0.72.r8 hasAnyGround=84,0.76.r7 column=84,0.77.r9 row=d1,0.3.r5 isPlaceable=84,0.68.k-116 lineStart=b8c lineEnd=b80 isLava=da,0.22.r0 lavaRange=125,0.2.s1 prevLavaHeight=da,0.10.s18 wasPlaced=14a,0.6.r7 isPlacedNow=169,0.0.r0 newEffect=b118 icicleId=1cd,0.9.r1 oldIcicleId=22f,0.3.r1 icicleNum=25c,1.0.r1
+local 00511094 sin=b30 cos=b2c offsetSin=b38 offsetCos=b34 targetX=0,0.16.s17 targetZ=0,0.17.s18 roundedAngle=16,0.8.r0 gridSize=31,0.5.s0 gridScale=31,0.8.s1 gridX=31,0.12.s2 gridZ=31,0.13.s1 column=31,0.15.r0 row=48,0.3.r0
+local 00511414 isHit=31,1.0.r0 isLava=0,0.3.r6 isIce=0,0.6.r7 heightOffset=0,0.5.s16 typeBit=0,0.8.r0 height=48,0.3.s0
+local 00515F40 rate=b,1.0.s1 framesToEnd=32,0.4.r1 framesToFull=1e,0.4.r1 sinEntry=40,0.7.r3 shake=40,0.17.s0
+local 00516174 position=b18
+local 00516330 shotPosition=b1020 shotOffset=b2c toPlayer=b102c ownerId=b14 fireOwnerId=b1014 heightDiff=13,0.5.s0 shotAngle=5a,0.2.r1 fireShotAngle=44,0.2.r1
+local 00516F44 segmentNum=d,1.0.r8 segment=18,0.1.r4 alpha=2d,0.2.s0 index=e,0.2.r6
+local 005173A4 alpha=11,0.3.s0
+local 00517218 segmentNum=0,0.6.r7 segment=12,0.1.r4 trailPoint=51,0.2.r2
+local 00517484 spacing=0,0.5.s0 segmentNum=0,0.10.r10 pointIndex=14,0.5.r4 headPoint=14,0.7.r1 trail=14,0.8.k-80 spacingFrames=26,1.0.s16 point=33,0.2.r7 segment=33,0.4.r5 newEffect=b60
+local 0051769C wallAngle=16,1.0.r0 isReverseWall=60,1.0.r0
+local 00517894 trailIndex=0,0.6.r0 speed=2b,0.1.s0 shapeOffset=b38 isTouching=3e,0.10.r0 alpha=9b,0.2.s16 wallEndAngle=64,0.5.r1
+local 00517CBC length=74,1.0.s16 turnKind=89,0.6.r0
+local 00518490 work=b90 rate3=0,0.3.s2 restRate=0,0.4.s1 toWeight=0,0.9.s16 fromWeight=0,0.16.s0 fromControlWeight=0,0.15.s18 toControlWeight=0,0.17.s17
+local 00518B3C classId=b18
+local 00519594 hidesScene=87,0.0.r6 prevHeap=14,1.0.r10 epilogue=26,0.5.r0 demoSkipButton=3f,0.5.r0 selectPowerUp=e6,0.5.r0 maskKinstaButton=101,0.5.r0 stadium=111,0.5.r0 stadiumBottom=11b,0.2.r0 giriGiriResult=134,0.1.r0 digitalTimer=140,0.1.r0 sellKimo=14c,0.5.r0
+local 00519B4C isClosed=7,1.0.r1
+local 00519B8C state=e,0.0.r3 prevState=2a,0.1.r2 events=2a,0.0.r3 exitTable=16,0.0.r0 enterTable=44,0.1.r0 newState=44,0.0.r2
+local 00519E70 label=b20
+local 0051CD84 sum=0,0.5.s17 average=23,0.2.s2 spread=1c,0.1.s1 wrapNum=1c,0.4.r0
+local 0051D034 sum=0,0.5.s16 average=11,0.1.s0
+local 0051CE88 actor=12,0.0.r5 isFound=4,1.0.r0
+local 0051CF68 rate=0,0.2.s2 angle=16,0.6.r0 sinCosEntry=16,0.10.r0
+local 0051D0B0 fromDegrees=0,0.8.s1 toDegrees=0,0.9.s2 diff=0,0.10.s3
+local 0051D134 stepAngle=0,0.10.r4
+local 0051D588 viewPosition=b10
+local 0051E5F8 quat=b20 exactAngle=10,0.6.s0 angle=10,0.8.r2
+local 0051E8AC rate=13,0.4.s0 frontDot=13,0.0.s2
+local 00520A8C fader=3,0.1.r0 coversTop=10,0.3.r4 colorFade=10,0.4.r0 listEnd=10,0.5.r2 coversBottom=10,0.7.r12 screenFlags=1f,0.0.r3
+local 00521238 diffX=0,0.7.s0 diffY=0,0.8.s2 diffZ=0,0.9.s1
+local 00522828 windowNum=0,0.0.r2 focusWindow=7,1.1.r3 padIndex=13,0.1.r0 isClicked=13,0.8.r0
+local 005228A4 windowNum=0,0.0.r2 focusWindow=6,1.1.r0 hasFocus=a,1.0.r0
+local 00522958 windowNum=0,0.0.r2 isTouched=12,1.0.r0 padIndex=9,0.1.r0
+local 00522A28 index=0,0.4.r4 isMatch=3c,0.0.r0 isEqual=1b,0.16.r0 matchIndex=3f,0.1.F0
+local 00522BE4 range=b10 hasRange=12,0.1.r0 light=f,1.1.r0
+local 00522D28 transition=17,1.1.r3 slot=22,0.0.r0
+local 00523958 kind=0,0.3.F0
+local 00523AD0 seconds=e,1.0.s0 result=f,0.2.r0
+local 00523D88 centiseconds=11,1.0.s0 exactCentiseconds=4,0.10.s2 result=2,1.0.r0 roundedCentiseconds=12,0.1.r0
+local 00524708 lastIndex=17,0.0.r1 prevIndex=e,0.0.r0
+local 00525BE0 offsetZ=e,0.8.s1 distanceX=55,0.5.s0 distanceZ=55,0.6.s1
+local 005278B4 info=b20
+local 00529C1C separator=7,0.6.r0 copyLength=11,0.2.r4
+local 00529D00 separator=7,0.7.r6 messageLength=11,0.6.r0 labelLength=22,0.2.r9 copyLength=22,0.10.r4 label=22,0.12.r0
+local 0052A024 isFound=c,0.0.r0 nums=2,0.1.F0
+local 0052A07C isOn=0,0.6.r0
+local 0052A1B4 isOn=0,0.5.r0
+local 0052EF04 result=17,1.0.r0 isAttached=a,0.1.r0
+local 0052EF6C result=4,0.1.r0
+local 0052EF94 name=b80 namePart=b28 nameBuffer=b1078 nameText=35,0.5001.r0 nameLength=12,0.19.r5 copiedLength=35,0.14.r5 textLength=12,0.8.r9 lastStart=5d,0.0.r10 start=95,0.0.r5 compareLength=76,1.0.r6 isEqual=8c,0.0.r0
+local 0052F210 isAttached=0,0.2.r0

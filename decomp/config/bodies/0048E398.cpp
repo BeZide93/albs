@@ -1,0 +1,3 @@
+sead::FaderTaskBase::~FaderTaskBase()
+{
+}

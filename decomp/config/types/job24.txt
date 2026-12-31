@@ -1,0 +1,532 @@
+class 006D6928 SaveThread
+class 006C7FAC EnemyBubble
+class 006C8094 EnemyClione
+class 006C817C EnemyCrowly
+class 006C8264 EnemyGapura
+class 006C834C EnemyKuLand
+class 006C8434 EnemyLeever
+class C_006F44D0 EnemyBubbleDelegate
+class C_006F7650 EnemyBubbleModelDelegate
+class C_006F44DC EnemyKuLandDelegate
+class C_006F44E8 EnemyLeeverDelegate
+class C_006E4F20 EnemyClioneJointCallback
+class C_006E3708 EnemyKuLandJointCallback
+class S_0032427C BlockedDirections
+class S_003241A4 BlockedDirection
+class S_0036CE40 RandomSelector
+class S_0052F654 EaseOutAngle
+class S_0029386C SaveData
+class S_003C7D28 nn::fs::FileOutputStream
+class S_003C7CFC nn::fs::FileInputStream
+class S_003C8874 nn::fs::FileBase
+class C_006EAC08 SandDiver
+class C_006E90CC EnemyLeeverSandDiver
+class S_004C5D80 CrossBox
+class S_004C6494 CrossBoxParam
+class S_004C5F84 CrossMessageParam
+class S_003D3554 nn::cec::DateTime
+class S_00328938 CrossOwnPacket
+class 006DAF94 FileSelectShadowLinkList
+class C_006F4C20 SandDiverDelegate
+same S_003243A8 BlockedDirections
+same S_003242F8 BlockedDirections
+same S_00323DFC BlockedDirection
+same S_00324030 BlockedDirection
+same S_0036CF6C RandomSelector
+same S_0025C464 SaveThread
+same S_00293AE4 SaveData
+same S_003C23B8 SandDiver
+same S_00323DF0 BlockedDirections
+same S_004C6478 CrossBox
+same S_004C65A0 CrossBox
+same S_00152220 CrossMgr
+same S_00152218 FileSelectShadowLinkList
+enum Save/SaveRequest s32 { cSaveRequest_None = 0, cSaveRequest_Format = 1, cSaveRequest_Mount = 2, cSaveRequest_Load = 3, cSaveRequest_Create = 4, cSaveRequest_Save = 5, cSaveRequest_SaveCommon = 6 }
+enum Save/SaveState s32 { cSaveState_None = 0, cSaveState_Idle = 1, cSaveState_Format = 2, cSaveState_Mount = 3, cSaveState_Load = 4, cSaveState_Loading = 5, cSaveState_Loaded = 6, cSaveState_Save = 7, cSaveState_SaveCommon = 8, cSaveState_Saving = 9, cSaveState_Saved = 10 }
+enum Actor/Enemy/SandDiverState s32 { cSandDiverState_Dive = 0, cSandDiverState_Under = 1, cSandDiverState_Rise = 2, cSandDiverState_Above = 3, cSandDiverState_Held = 4 }
+enum Net/CrossBoxResult u8 { cCrossBoxResult_Ok = 0, cCrossBoxResult_Busy = 1, cCrossBoxResult_NoBox = 2, cCrossBoxResult_NotAuthorized = 3, cCrossBoxResult_OpenFailed = 4, cCrossBoxResult_BoxExists = 5, cCrossBoxResult_TooManyBoxes = 6, cCrossBoxResult_CreateFailed = 7, cCrossBoxResult_ReadFailed = 8, cCrossBoxResult_EulaNotAccepted = 9, cCrossBoxResult_BoxFull = 11, cCrossBoxResult_WriteFailed = 12 }
+size BlockedDirection 10
+size BlockedDirections 110
+size RandomSelector 18
+size SaveData 4420
+size CrossBox 8C0
+size CrossMessageParam 1C
+size nn::cec::Message 168
+size SandDiverDelegate 10
+file C_006D6928 Save/SaveThread
+file F_00152220 Net/CrossMgrRemoveBox
+file C_006DA4E4 Net/CrossThread
+file C_006C7F9C Net/CrossMgr
+file F_00152CD4 Actor/Enemy/EnemyBubbleStates
+file C_006C7FAC Actor/Enemy/EnemyBubble
+file F_00154460 Actor/Enemy/EnemyClioneStates
+file C_006C8094 Actor/Enemy/EnemyClione
+file F_0015593C Actor/Enemy/EnemyCrowlyStates
+file C_006C817C Actor/Enemy/EnemyCrowly
+file F_00156FA0 Actor/Enemy/EnemyGapuraStates
+file C_006C8264 Actor/Enemy/EnemyGapura
+file F_001588A0 Actor/Enemy/EnemyKuLandStates
+file C_006C834C Actor/Enemy/EnemyKuLand
+file F_00159980 Actor/Enemy/EnemyLeeverStates
+file C_006C8434 Actor/Enemy/EnemyLeever
+file F_0015ABE8 Actor/Enemy/MediumStates
+note BlockedDirections Remembers in which of the eight directions a walking enemy got stuck, and finds a free one.
+note RandomSelector Picks one of its values at random; a value with a higher weight comes up more often.
+note EaseOutAngle An angle that turns from a start to an end, fast at first and slow at the end.
+note SaveThread Does one request at a time and then goes back to sleep. Every request ends with a commit of the save data.
+note SaveData The three save files, what belongs to all of them, and which parts still have to be written.
+note nn::fs::FileBase The lowest bit of the file's address says that something still has to be flushed.
+note SandDiver Lets an enemy dive into the sand and come up again, and holds it while a sand pillar comes up below it.
+note CrossBox The game's StreetPass box, with results of its own instead of the system's.
+note 004C5F84 Replaces the message that has the same tag; when the box is full and there is none, the oldest message makes room.
+note 00152220 Called after the save data was formatted.
+note EnemyGapura Armored guard that patrols in four directions and rams the player. States: 0 WalkSt, 1 WalkMd, 2 WalkEd, 3 Wait, 4 AttackPlayerSt, 5 AttackPlayerMd, 6 AttackPlayerEd, 7 RotateSt, 8 Rotate, 9 Reaction, 10 Die.
+note 00521A50 The player has to be in front of it, within 2.8 units and at about the same height.
+note EnemyBubble Flaming skull that bounces off walls. A tornado puts its fire out; it then hops away and lights up again after three hops.
+note 00153C18 Bounces off a wall like light off a mirror.
+note 001535E4 One big hop and two small ones; true once they are over.
+note EnemyClione Floats above the player's reach, circles the player in swimming strokes and lays three bombs at a time.
+note 001546BC Aims at a point some way along an ellipse around the player, so that it keeps circling.
+note EnemyCrowly Crow that takes off when the player comes near and dives at them. The Kyune (actor 518) is made of the same class.
+note 00156528 Looks for ground below it every 25 frames; without any it gets a taller body, so that the player can still hit it.
+note 0058AB90 True when the player touched it without hitting it in the same frame.
+note EnemyKuLand The Ku that has come out of the water and walks after the player. It tries to stay at the player's side until its time is nearly up.
+note EnemyLeever Comes out of the sand near the player, chases them for a few seconds and goes back under.
+note 0025C4BC Formats the save data when it has never been formatted or is broken; what is not allowed is a fatal error.
+note 0025C5FC Writes only the parts of the file that changed: 1 the player's save, 2 the Shadow Link list, 4 the last block, 8 everything.
+note 0025C9CC A file with a wrong size or checksum has all three created again; a broken Shadow Link list is only cleared.
+note 001DF478 The file id also marks the file's StreetPass message.
+note CrossBoxParam What a new StreetPass box is made from.
+note CrossMessageParam What a StreetPass message is made from.
+note 004C6354 The place of the outgoing message with this tag, or -1.
+note 00152444 Reads back the packet that this file has in the outbox.
+note 001525B8 Takes the packets out of the inbox; broken ones are thrown away.
+note CrossOwnPacket Whether this file has a packet of its own in the outbox, and that packet.
+note FileSelectShadowLinkList The list that the file select uses; it only takes care of the StreetPass box and the messages of deleted files.
+note 003C26D0 While hidden it passes through sand pillars.
+note 003C2D00 Pushes the hidden enemy out of walls and the ground at the depth where it is; true when it was pushed.
+field EnemyBubbleDelegate 4 EnemyBubble* mOwner
+field EnemyBubbleDelegate 8 s32 mFunction[2]
+field EnemyBubbleModelDelegate 4 EnemyBubble* mOwner
+field EnemyBubbleModelDelegate 8 s32 mFunction[2]
+field EnemyKuLandDelegate 4 EnemyKuLand* mOwner
+field EnemyKuLandDelegate 8 s32 mFunction[2]
+field EnemyLeeverDelegate 4 EnemyLeever* mOwner
+field EnemyLeeverDelegate 8 s32 mFunction[2]
+field EnemyClioneJointCallback 4 EnemyClione* mOwner
+field EnemyClioneJointCallback 8 s32 mHeadJoint
+field EnemyClioneJointCallback C sead::Vector3f mHeadPosition
+field EnemyKuLandJointCallback 4 EnemyKuLand* mOwner
+field EnemyKuLandJointCallback 8 s32 mHeadJoint
+field EnemyKuLandJointCallback C s32 mAngle
+field EnemyBubble 8BC EnemyBubbleDelegate mCollideDelegate
+field EnemyBubble 8CC EnemyBubbleModelDelegate mUpdateModelDelegate
+field EnemyBubble 8DC EnemyBubbleDelegate mOwnHitFilterDelegate
+field EnemyBubble 8EC f32 mHopTime
+field EnemyBubble 8F0 f32 mHopSpeed
+field EnemyBubble 8F4 s32 mModelAngle
+field EnemyBubble 8F8 s32 mBounceAngle
+field EnemyBubble 8FC u32 mTimer
+field EnemyBubble 900 s32 mHopWaitFrames
+field EnemyBubble 904 HitAttr* mBurningHitAttr
+field EnemyBubble 908 HitAttr* mPutOutHitAttr
+field EnemyBubble 930 bool mHasBounced
+field EnemyBubble 931 bool mIsCameraFocused
+field EnemyClione 8E0 EnemyClioneJointCallback mJointCallback
+field EnemyClione 8F8 s32 mStrokePhase
+field EnemyClione 8FC s32 mFloatPhase
+field EnemyClione 900 s32 mDistancePhase
+field EnemyClione 908 f32 mStrokeSpeed
+field EnemyClione 90C f32 mGroundHeight
+field EnemyClione 910 Timer mChaseTimer
+field EnemyClione 91C Timer mAppearTimer
+field EnemyClione 92C bool mIsCirclingBackward
+field EnemyCrowly 8E0 Timer mDiveTimer
+field EnemyCrowly 8F8 sead::Vector3f mTargetDirection
+field EnemyCrowly 904 sead::Vector3f mNormalBodySize
+field EnemyCrowly 910 f32 mClimbAcceleration
+field EnemyCrowly 914 f32 mMovedDistanceSq
+field EnemyCrowly 918 f32 mGroundHeight
+field EnemyCrowly 91C s32 mStep
+field EnemyCrowly 920 u16 mWallClimbFrames
+field EnemyCrowly 922 u16 mBodyCheckWaitFrames
+field BlockedDirection 0 bool mIsBlocked
+field BlockedDirection 4 sead::Vector3f mPosition
+field BlockedDirections 0 BlockedDirection mDirections[8]
+field BlockedDirections 80 sead::Vector3f* mPositions
+field BlockedDirections 84 s32 mPositionNumMax
+field BlockedDirections 88 s32 mFirstPosition
+field BlockedDirections 8C s32 mPositionNum
+field BlockedDirections 90 sead::Vector3f mPositionBuffer[10]
+field BlockedDirections 108 f32 mRadius
+field BlockedDirections 10C f32 mSpeed
+field RandomSelector 0 s32 mNum
+field RandomSelector 4 sead::PtrArray<RandomSelectorEntry> mEntries
+field EaseOutAngle 0 f32 mFrom
+field EaseOutAngle 4 f32 mTo
+field EaseOutAngle 8 f32 mStep
+field EaseOutAngle C f32 mProgress
+field EaseOutAngle 10 f32 mValue
+field EaseOutAngle 14 s32 mStartAngle
+field EaseOutAngle 18 s32 mEndAngle
+field EnemyGapura 8E0 s8 mDirection
+field EnemyGapura 8E4 Timer mTimer
+field EnemyGapura 8F0 BlockedDirections mBlockedDirections
+field EnemyGapura A00 bool mHasHitActor
+field EnemyGapura A04 RandomSelector* mDirectionSelector
+field EnemyGapura A08 sead::Vector3f mLastPosition
+field EnemyGapura A14 sead::Vector3f mHomePosition
+field EnemyGapura A20 s32 mTargetAngle
+field EnemyGapura A24 EaseOutAngle* mEaseOutAngle
+field EnemyGapura A28 bool mIsApproachingPlayer
+field EnemyGapura A29 bool mTurnsRight
+field EnemyGapura A2C s32 mNextState
+field EnemyGapura A30 bool mIsFirstWait
+field EnemyGapura A34 Timer mAttackWaitTimer
+field EnemyGapura A40 f32 mAttackSpeed
+field EnemyGapura A48 f32 mModelHeight
+field EnemyKuLand 8E4 Timer mWaitTimer
+field EnemyKuLand 8F0 f32 mSpeed
+field EnemyKuLand 8F4 Timer mChaseTimer
+field EnemyKuLand 900 Timer mTargetTimer
+field EnemyKuLand 90C sead::Vector3f mTargetOffset
+field EnemyKuLand 91C EnemyKuLandDelegate mDelegate
+field EnemyKuLand 92C EnemyKuLandJointCallback mJointCallback
+field EnemyKuLand 93C s32 mTargetHeadAngle
+field SaveThread B0 SaveRequest mRequest
+field SaveMgr 10 SaveThread* mThread
+field SaveFile C0 PlayerSaveData mPlayer
+field SaveFile 260 ShadowLinkProgressSaveData mShadowLinkProgress
+field SaveFile E00 ShadowLinkListSaveData mShadowLinkList
+field SaveFile 15FC s32 mLastBlockChecksum
+field SaveFile 1600 bool mIsInactive
+field ShadowLinkListSaveData 5FC s32 mChecksum
+field ShadowLinkProgressSaveData 0 u16 mFileId
+field SaveMgr 9C0 SaveState mState
+field SaveData 0 SaveFile mFiles[3]
+field SaveData 420C s32 mVersion
+field SaveData 4210 s32 mLastFile
+field SaveData 4408 s32 mCommonChecksum
+field SaveData 4418 u16 mFileIds[3]
+field nn::fs::FileBase 0 s32 mFile
+field nn::fs::FileBase 4 s32 mPosition[2]
+field nn::fs::FileBase C s32 mSize[2]
+field nn::fs::FileOutputStream 0 s32 unk0
+field nn::fs::FileOutputStream 4 nn::fs::FileBase mFileBase
+field nn::fs::FileInputStream 4 nn::fs::FileBase mFileBase
+field SandDiver 4 EnemyBase* mOwner
+field SandDiver 8 sead::Vector3f* mPosition
+field SandDiver C sead::Vector3f mHeldPosition
+field SandDiver 28 ContactDelegate* mContactDelegate
+field SandDiver 2C s32 mSandPillarId
+field SandDiver 30 SandDiverState mState
+field SandDiver 34 s32 mLiftDuration
+field SandDiver 38 s32 mIgnoredActorId
+field SandDiver 3C Timer mTimer
+field SandDiver 48 Timer mLiftTimer
+field SandDiver 54 f32 mMaxDepth
+field SandDiver 58 f32 mDepth
+field SandDiver 5C f32 mRadius
+field SandDiver 60 sead::Vector3f mWallOffset
+field SandDiver 6C f32 mWallRadius
+field SandDiver 70 bool mTouchesSandPillar
+field SandDiver 71 bool mTouchesSand
+field SandDiver 74 bool mIsOwnerEnemy
+field SandDiver 76 bool mIsLiftedOnSandPillar
+field EnemyLeever 95C Timer mTimer
+field EnemyLeever 968 Timer mTargetTimer
+field EnemyLeever 974 bool mIsOnSand
+field EnemyLeever 978 f32 mSpeed
+field EnemyLeever 97C s32 mMoveAngle
+field EnemyLeever 980 sead::Vector3f mTargetPosition
+field EnemyLeever 98C xlink::HandleELink mAppearEffect
+field EnemyLeever 994 s32 mSandPillarId
+field EnemyLeever 998 EnemyLeeverDelegate mCollideDelegate
+field CrossBox 0 nn::cec::MessageBox mBox
+field CrossBox 8BC bool mIsInitialized
+field CrossBoxParam 0 s32 mUniqueId
+field CrossBoxParam 4 s32 mPrivateId
+field CrossBoxParam 8 const char* mHmacKey
+field CrossBoxParam C const void* mIcon
+field CrossBoxParam 10 s32 mIconSize
+field CrossBoxParam 14 const char16* mTitle
+field CrossBoxParam 18 s32 mTitleSize
+field CrossMessageParam 0 s32 mUniqueId
+field CrossMessageParam 4 const void* mBody
+field CrossMessageParam 8 s32 mBodySize
+field CrossMessageParam C const void* mIcon
+field CrossMessageParam 10 s32 mIconSize
+field CrossMessageParam 14 const char16* mTitle
+field CrossMessageParam 18 s32 mTitleSize
+field CrossMgr 20 CrossBox mBox
+field CrossMgr DEC CrossBoxResult mBoxResult
+field nn::cec::MessageHeader 60 nn::cec::DateTime mCreateDate
+field nn::cec::MessageHeader 6E u16 mTag
+field nn::cec::DateTime 0 s32 mYear
+field nn::cec::DateTime 4 s8 mMonth
+field nn::cec::DateTime 5 s8 mDay
+field nn::cec::DateTime 7 s8 mHour
+field nn::cec::DateTime 8 s8 mMinute
+field nn::cec::DateTime 9 s8 mSecond
+field nn::cec::DateTime A s16 mMilliSecond
+field CrossMgr 18 CrossHeapAllocator mAllocator
+field CrossOwnPacket 0 CrossOwnState mState
+field CrossOwnPacket 4 ShadowLinkPacket mPacket
+field BackgroundThread 8C bool mIsStarted
+field BackgroundThread 8E bool mIsAsleep
+field BackgroundThread 8F bool mIsSleepRequested
+field SandDiverDelegate 4 SandDiver* mOwner
+field SandDiverDelegate 8 s32 mFunction[2]
+field SandDiver 18 SandDiverDelegate mOwnContactDelegate
+slot EnemyClioneJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot EnemyKuLandJointCallback 0 s32 updateJoint(s32 a1, s32 joint)
+slot BackgroundThread 48 void execute()
+slot SandDiver 0 void onSandPillarStart()
+slot SandDiver 4 void onSandPillarEnd()
+slot SandDiver 8 void onSandPillarHold()
+slot BackgroundThread 44 void wakeUp()
+func 00153D98 EnemyBubble::EnemyBubble(ActorParam* param)
+func 001551C4 EnemyClione::EnemyClione(ActorParam* param)
+func 001569E8 EnemyCrowly::EnemyCrowly(ActorParam* param)
+func 0015807C EnemyGapura::EnemyGapura(ActorParam* param)
+func 00159374 EnemyKuLand::EnemyKuLand(ActorParam* param)
+func 0015A578 EnemyLeever::EnemyLeever(ActorParam* param)
+func 00157744 void EnemyGapura::enterWalkSt()
+func 0015736C void EnemyGapura::executeWalkSt()
+func 0015762C void EnemyGapura::enterWalkMd()
+func 00157038 void EnemyGapura::executeWalkMd()
+func 001575B8 void EnemyGapura::enterWalkEd()
+func 00156FF4 void EnemyGapura::executeWalkEd()
+func 001573C8 void EnemyGapura::enterWait()
+func 00157E0C void EnemyGapura::executeWait()
+func 00157AF0 void EnemyGapura::enterAttackPlayerSt()
+func 0015793C void EnemyGapura::executeAttackPlayerSt()
+func 00157A24 void EnemyGapura::enterAttackPlayerMd()
+func 001578B8 void EnemyGapura::executeAttackPlayerMd()
+func 00157964 void EnemyGapura::enterAttackPlayerEd()
+func 00157890 void EnemyGapura::executeAttackPlayerEd()
+func 001577F8 void EnemyGapura::enterRotateSt()
+func 00157534 void EnemyGapura::executeRotateSt()
+func 0015755C void EnemyGapura::enterRotate()
+func 00156FA0 void EnemyGapura::executeRotate()
+func 00157764 void EnemyGapura::enterReaction()
+func 0015749C void EnemyGapura::executeReaction()
+func 00157394 void EnemyGapura::enterDie()
+func 00157DFC void EnemyGapura::executeDie()
+func 00521A50 bool EnemyGapura::canAttackPlayer()
+func 00153C18 bool EnemyBubble::onCollide(ContactInfo* contact)
+func 004F8200 bool EnemyBubble::filterHit(ContactInfo* contact)
+func 004F5BC8 void EnemyBubble::updateOwnModel()
+func 004F4A50 bool EnemyLeever::onCollide(ContactInfo* contact)
+func 00153230 void EnemyBubble::updateFallHeight()
+func 001535E4 bool EnemyBubble::updateHopHeight()
+func 001534C0 static f32 EnemyBubble::getFallHeight(f32 top, f32 bottom, f32 time, f32 startTime, f32 endTime)
+func 00153528 static f32 EnemyBubble::getRiseHeight(f32 top, f32 bottom, f32 time, f32 startTime, f32 endTime)
+func 001546BC s32 EnemyClione::chooseMoveAngle(bool isNewStroke)
+func 00156528 void EnemyCrowly::updateBodySize()
+func 001566B4 void EnemyCrowly::extendBody()
+func 00158D0C F3 EnemyKuLand::chooseTargetOffset()
+func 00159E10 bool EnemyLeever::moveTo(sead::Vector3f* target)
+func 00603028 void createEnemyBubble(ActorParam* param)
+func 00603054 void createEnemyClione(ActorParam* param)
+func 0060307C void createEnemyCrowly(ActorParam* param)
+func 006030A8 void createEnemyGapura(ActorParam* param)
+func 006030D4 void createEnemyKuLand(ActorParam* param)
+func 006030FC void createEnemyLeever(ActorParam* param)
+func 0032427C void BlockedDirections::initialize(f32 radius, f32 speed)
+func 003243A8 bool BlockedDirections::update(sead::Vector3f* position, sead::Vector3f* velocity)
+func 003242F8 void BlockedDirections::getLastMove(sead::Vector3f* out)
+func 00323DFC bool BlockedDirections::isBlocked(s32 direction, s32* blockedNum)
+func 00324030 s32 BlockedDirections::chooseDirection(s32 direction, sead::Random* random)
+func 003241A4 void BlockedDirections::forgetFarDirections(sead::Vector3f* position, f32 radius)
+func 0036CF6C RandomSelector::RandomSelector(s32 numMax)
+func 0036CF20 void RandomSelector::clear()
+func 0036CF2C void RandomSelector::add(s32 value, f32 weight)
+func 0036CE40 s32 RandomSelector::select(sead::Random* random)
+func 0052F654 s32 EaseOutAngle::getAngle()
+func 004C4110 bool SaveMgr::update()
+func 004C4218 bool SaveMgr::requestFormat()
+func 0025D3D8 bool SaveThread::requestFormat()
+func 0025D328 bool SaveThread::requestMount()
+func 0025D430 bool SaveThread::requestLoad()
+func 0025D380 bool SaveThread::requestSave()
+func 0025C464 bool SaveThread::requestSaveCommon()
+func 0025C9CC void SaveThread::load()
+func 0025CF08 void SaveThread::createFiles()
+func 0025C5FC void SaveThread::save()
+func 0025C32C void SaveThread::saveCommon()
+func 0025C92C void SaveThread::commit(bool isLoad)
+func 006522F4 void SaveThread::createFile(const sead::SafeString& path, SaveFile* file)
+func 0025D488 SaveThread::SaveThread(sead::Heap* heap)
+func 0029386C void SaveData::reset()
+func 00293AE4 void SaveData::resetFile(s32 file)
+func 0029383C void SaveData::deactivateFiles()
+func 001DF478 void SaveFile::reset(u16 fileId)
+func 00256810 void ShadowLinkListSaveData::reset()
+func 003C7C28 s32 nn::fs::commitSaveData(const char* archiveName)
+func 003C7C84 s32 nn::fs::formatSaveData(s32 fileNumMax, s32 directoryNumMax, bool isDuplicateAll)
+func 003C7D28 s32 nn::fs::FileOutputStream::tryInitialize(const char* path, bool createsIfMissing)
+func 003C95F8 s32 nn::fs::openArchive(void** outArchive, s32 archiveId)
+func 003C98E4 s32 nn::fs::cmdControlArchive(s32* session, s32 a1, s32 archiveLow, s32 archiveHigh, s32 action, void* input, s32 inputSize, void* output, s32 outputSize)
+func 003C9950 s32 nn::fs::cmdFormatSaveData(s32* session, s32 archiveId, s32 pathType, void* path, s32 pathSize, s32 blockNum, s32 directoryNumMax, s32 fileNumMax, s32 directoryBucketNum, s32 fileBucketNum, bool isDuplicateAll)
+func 003C9764 s32 nn::fs::cmdOpenArchive(s32* session, s32* outArchive, s32 archiveId, s32 pathType, void* path, s32 pathSize)
+func 003C97C4 s32 nn::fs::cmdCloseArchive(s32* session, s32 a1, s32 archiveLow, s32 archiveHigh)
+func 003E30DC s32 nn::fs::getBucketNum(s32 num)
+func 006760E0 void* nn::fs::findArchive(const char* path)
+func 006761A0 void* nn::fs::findArchive(const char16* path)
+func 003C9DCC s32 nn::fs::FileBase::tryWrite(s32* outSize, const void* buffer, s32 size, bool isFlushed)
+func 003C9C94 s32 nn::fs::FileBase::tryRead(s32* outSize, void* buffer, s32 size)
+func 003C9D1C s32 nn::fs::FileBase::trySetPosition(s32 a1, s32 positionLow, s32 positionHigh, s32 origin)
+func 003C8BA4 s32 nn::fs::FileBase::tryFlush()
+func 003C8874 s32 nn::fs::FileBase::tryOpen(const char16* path, s32 openMode)
+func 003C8BD8 void nn::fs::closeFile(void* file)
+func 003C89CC s32 nn::fs::tryCreateFile(const char16* path, s32 a1, s32 sizeLow, s32 sizeHigh)
+func 003C8A48 s32 nn::fs::tryDeleteFile(const char16* path)
+func 0025C4BC s32 SaveThread::mount()
+func 003C7BAC s32 nn::fs::mountSaveData(const char* archiveName)
+func 003C7CFC s32 nn::fs::FileInputStream::read(void* buffer, s32 size, s32 a3)
+func 003C30DC SandDiver::SandDiver(EnemyBase* owner, sead::Vector3f* position, bool a3, f32 depth, f32 radius)
+func 003C23B8 void SandDiver::rise(s32 duration)
+func 003C240C void SandDiver::dive(s32 duration)
+func 003C2464 void SandDiver::dive(s32 duration, f32 depth)
+func 003C2630 void SandDiver::hide()
+func 003C24B8 void SandDiver::onRiseEnd()
+func 003C2554 void SandDiver::onDiveStart()
+func 003C2680 void SandDiver::useNormalContacts()
+func 003C26B8 void SandDiver::useHiddenContacts()
+func 003C26D0 bool SandDiver::onHiddenContact(ContactInfo* contact)
+func 003C2828 bool SandDiver::onContact(ContactInfo* contact)
+func 003C29D8 void SandDiver::update()
+func 003C2D00 bool SandDiver::collide(sead::Vector3f* velocity)
+func 00323DF0 bool BlockedDirections::isBlocked4(s32 direction, s32* blockedNum)
+func 00323E88 s32 BlockedDirections::chooseDirection4(s32 direction, sead::Random* random)
+func 0043672C void getDirectionVector(s32 direction, sead::Vector3f* out)
+func 0051D020 void copyXZ(sead::Vector3f* out, const sead::Vector3f* in)
+func 0051CD84 f32 getRandomSpread(sead::Random* random, f32 range)
+func 004F944C f32 getGroundVelocityY()
+func 00556990 bool PlayerMgr::isBlinking()
+func 004C65A0 CrossBox::CrossBox()
+func 004C5D80 void CrossBox::initialize(nn::fnd::IAllocator* allocator)
+func 004C6478 void CrossBox::finalize()
+func 004C63C4 CrossBoxResult CrossBox::open(s32 uniqueId, s32 privateId, bool stopsDaemon)
+func 004C6454 void CrossBox::close()
+func 004C6494 CrossBoxResult CrossBox::create(CrossBoxParam* param, bool stopsDaemon)
+func 004C5F84 CrossBoxResult CrossBox::writeMessage(CrossMessageParam* param, u16 tag, u8 isOutbox)
+func 004C5DA8 CrossBoxResult CrossBox::readMessage(s32 isOutbox, s32 index, nn::cec::Message* outMessage)
+func 004C62C4 void CrossBox::deleteMessage(s32 tag)
+func 004C6354 s32 CrossBox::findMessage(s32 tag)
+func 004C6584 bool CrossBox::remove()
+func 00152220 void CrossMgr::removeBox()
+func 00152B6C CrossMgr::CrossMgr(ShadowLinkList* list, CrossIcons* icons, bool a3)
+func 00297A04 CrossThread::CrossThread(sead::Heap* heap, CrossMgr* mgr)
+func 003D3554 void nn::cec::toTime(s64* outTime, nn::cec::DateTime* date)
+func 003D22CC nn::cec::MessageId* nn::cec::copyMessageId(nn::cec::MessageId* out, nn::cec::MessageId* in)
+func 003D2288 void nn::cec::getMessageId(nn::cec::MessageId* out, nn::cec::Message* message, nn::cec::MessageId* out2)
+func 0058FB28 void nn::cec::MessageId::clear()
+func 00563BFC s32 nn::cec::MessageBox::getMessageId(nn::cec::MessageId* out, s32 isOutbox, s32 index)
+func 003D1FB4 s32 nn::cec::Message::setBody(s32 body, s32 size)
+func 003D213C s32 nn::cec::Message::getBody(s32* outBody, s32* outSize)
+func 003D2210 nn::cec::Message::Message()
+func 003CE8AC void nn::cec::initialize(nn::fnd::IAllocator* allocator)
+func 003CE8BC s32 nn::cec::initialize()
+func 00676AFC bool nn::fs::isNotFound(s32 result)
+func 00676B30 bool nn::fs::isMediaNotFound(s32 result)
+func 0058AB90 bool EnemyBase::isTouchingPlayer()
+func 00188BE4 void spawnBomb(sead::Vector3f* position, s32 angle, s16 kind, s32 parentId, f32 speed)
+func 00556B3C bool PlayerMgr::isFallingIntoHole()
+func 00328938 CrossOwnPacket::CrossOwnPacket()
+func 00152218 void FileSelectShadowLinkList::removeBox()
+func 003C9BCC s32 nn::fs::checkInitialized()
+var 00711DF0 const char* sSaveArchiveName
+var 00712560 const char* sSaveCommonFileName
+var 007149A0 void* sSaveArchive
+var 00709E80 sead::SafeString sCrossMessageFileName
+var 00709E88 sead::SafeString sCrossBoxTitleLabel
+var 00709E90 sead::SafeString sCrossMessageTitleLabel
+local 00157BF0 isPlayerScaled=0,0.3.r0 grownHeight=12,0.2.s0 shrunkHeight=d,0.1.s0 fallSpeed=67,0.3.s1
+local 00157E0C toTarget=b58 directionVector=b4c blockedNum=b40 toPlayer=b3c homeX=21,0.19.s0 homeZ=21,0.20.s1 playerX=5d,0.0.s0 playerZ=5d,0.1.s1 playerDirection=65,0.7.r4 homeDirection=3e,0.0.r7 bestDot=3e,0.1.s16 candidate=41,0.3.r6 dot=4b,0.8.s0
+local 00521A50 angleDiff=b18 toPlayer=b14 playerAngle=0,0.8.r0 toPlayerX=13,0.0.s0 toPlayerZ=13,0.1.s1 heightDiff=1b,0.3.G0 canAttack=28,1.0.r0
+local 00157038 vector=b48 newVelocity=b3c scaled=b30 candidate=48,0.2.r7 newDirection=69,0.4.r0 freeDirection=1e,0.4.r0 velocityX=6f,0.2.s0 velocityZ=6f,0.6.s0 velocityX2=1e,0.7.s0 velocityZ2=1e,0.11.s0
+local 0015762C directionVector=b38 newVelocity=b2c scaled=b20
+local 001577F8 diffPlus=b20 diffMinus=b1c distancePlus=0,0.10.r7
+local 001573C8 duration=10,0.6.r0
+local 00157964 frame=13,0.0.s16
+local 0015395C hitAngle=1f,0.2.r0
+local 00153A18 angleDiff=25,0.6.r1 bounceAngle=2f,0.4.r1
+local 00153C18 normalY=8,0.3.G0 normalAngle=11,0.1.r0 angleDiff=11,0.5.r0 bounceAngle=1a,0.4.r0
+local 00153CB4 table=b,0.7.r2
+local 00152D40 landEffect=b28 isHopEnd=10,0.8.r7 table=57,0.7.r1 hopNum=73,0.1.r0 effectUser=47,0.0.r1
+local 00152F90 frame=16,0.5.s5 height=16,0.6.s0
+local 00153094 fallArg=b10 time=23,0.7.s2 height=23,0.9.s0
+local 00153230 frame=0,0.5.s2 phaseStart=0,0.2.s3 phaseTop=11,0.2.s5 top=11,0.3.s6 height=0,0.6.s0
+local 00153408 height=12,0.0.s0 heightDiff=12,0.2.s3
+local 001534C0 angle=0,0.8.r0 table=0,0.14.r0
+local 00153528 angle=0,0.8.r0 table=0,0.13.r0
+local 001535E4 height=0,0.4.s0 isEnd=0,0.12.r4
+local 0015358C order=0,0.14.r0
+local 00154F1C heightRate=0,0.8.s0 scale=0,0.6.s1
+local 001550F8 table=0,0.11.r0 toPlayerX=0,0.26.s0 toPlayerY=0,0.29.s2 toPlayerZ=0,0.30.s1
+local 001551C4 startY=0,0.52.s2 headJoint=4c,0.32.r0
+local 00154460 isStrokeEnd=0,0.11.r5 moveAngle=11,0.3.r0 strokeTable=11,0.11.r1 speed=11,0.21.s1 angleTable=11,0.23.r1 cosBase=11,0.29.s5 cosStep=11,0.29.s6 newY=11,0.50.G0 targetY=11,0.46.s3 oldY=11,0.47.s4 step=11,0.49.s0 currentY=4f,0.0.s3 toPlayerX=65,0.8.s0 toPlayerY=65,0.13.s2 toPlayerZ=65,0.14.s1 isTimeUp=82,1.1.r0 startsBomb=85,0.0.F0
+local 001546BC center=b58 fromCenter=b4c target=b3c playerX=0,0.4.r3 playerZ=0,0.5.r0 angle=0,0.20.r0 fromCenterX=0,0.21.s0 fromCenterZ=0,0.25.s0 circleAngle=0,0.28.r6 strokeSpeed=23,0.5.s1 random=23,0.8.s0 distance=67,1.0.s0 random2=42,0.8.s0 distancePhase=42,0.14.r1 table=42,0.19.r0 distanceRate=42,0.27.s1
+local 00154918 alpha=f,1.0.s0
+local 001549FC target=b18 startY=0,0.3.r1 startZ=0,0.3.r2 currentY=0,0.11.s4 targetY=0,0.13.s2 step=0,0.15.s3 clampedStep=14,0.0.s0 newY=1d,0.0.s0 toHomeX=31,0.11.s0 toHomeZ=31,0.13.s1 toPlayerX=4b,0.6.s0 toPlayerY=4b,0.9.s2 toPlayerZ=4b,0.10.s1
+local 00154C60 random=0,0.17.s1 duration=0,0.18.s0 durationFrames=1f,0.2.r0
+local 00154DA8 random=0,0.22.s0 speed2=0,0.32.s18 angle2=0,0.34.r0 speed3=0,0.47.s16 angle3=0,0.49.r0
+local 0015593C targetAngle=11,0.18.r0 homeToPlayerX=73,0.5.s0 homeToPlayerZ=73,0.7.s1
+local 00155BCC distance=1b,0.20.r7 targetAngle=1b,0.22.r0 velocityY=54,0.3.s0
+local 00155DC4 targetAngle=2b,0.11.r0
+local 00155F30 homeToPlayerX=21,0.5.s0 homeToPlayerZ=21,0.7.s1
+local 00156024 toTarget=ba4 moved=b98 request=b8c track=b80 scaled=b30 playerPosition=0,0.4.r5 toTargetX=0,0.25.s0 toTargetZ=0,0.28.s0 duration=0,0.32.s0 frames=0,0.34.r5 toTargetY=2d,0.0.s17
+local 0015626C toTarget=b40 moved=b34 scaled=b28 toTargetX=0,0.24.s0 toTargetZ=0,0.27.s0 duration=0,0.31.s0 frames=0,0.33.r5 toTargetY=2b,0.0.s17
+local 00156528 query=b60 lineEnd=b34 lineStart=b28 push=b1c positionY=3e,0.10.G2 positionZ=a,0.30.r2
+local 001566F4 heightRate=0,0.9.s0 movedX=4f,0.12.s0 movedZ=4f,0.13.s1
+local 001568CC toPlayerX=0,0.6.s0 toPlayerZ=0,0.8.s1
+local 001569E8 groundHeight=3b,0.3.s0 heightRate=3b,0.10.s16
+local 00158D0C offset=b50 fromPlayer=b44 difference=b38 rest=b34 angleDiff=b2c fromPlayerY=0,0.11.r1 fromPlayerZ=0,0.11.r2 fromPlayerAngle=0,0.17.r7 random=25,0.10.s0 distance=25,0.12.s16 distanceLeft=25,0.14.r7
+local 00158FCC fallSpeed=5b,0.3.s1
+local 001591E4 toPlayer=b30 difference=b18 distanceX=1f,0.5.s0 distanceZ=1f,0.6.s1 distanceX2=c,0.5.s0 distanceZ2=c,0.6.s1
+local 00159374 headJoint=94,0.181.r0
+local 001588A0 target=b50 headAngle=b44 toTarget=b40 moved=b34 vector=b28 toPlayer=b1c targetY=35,0.29.G0 targetX=0,0.9.s0 targetZ=0,0.10.s1 toTargetX=0,0.16.s0 toTargetZ=0,0.17.s1 offsetX=19,0.1.s0 offsetY=19,0.1.s1 offsetZ=19,0.1.s2 speed=35,0.26.s0 playerAngle=55,0.23.r0 newHeadAngle=75,1.0.r0 angle=77,0.0.r1
+local 00158AF0 duration=0,0.13.r0
+local 00158BE4 offsetX=0,0.23.s0 offsetY=0,0.23.s1 offsetZ=0,0.23.s2
+local 00159E10 cos=b30 sin=b2c toTarget=b28 targetAngle=11,1.0.r0 toTargetZ=0,0.8.s2 toTargetX=0,0.9.s1
+local 00159FB8 effect=b28 positionY=42,0.7.G0 isAbove=37,1.0.r0 fallSpeed=42,0.2.s16 fallSpeedMin=42,0.4.s0
+local 0015A2C8 isPlayerNear=0,0.4.r0 duration=1c,0.7.r0 randomAngle=2d,0.4.r5 table=3f,0.9.r1 distance=3f,0.15.s0 playerY=b,0.2.r1 playerX=b,0.3.r2 framesLeft=64,0.4.r5 newSpeed=6d,0.4.s0
+local 00159988 duration=0,0.28.r0
+local 00159A94 duration=0,0.15.r0 targetDuration=1b,0.8.r0
+local 0025C32C writtenSize=b6c stream=b68 streamBase=b64 path=b50 vtable=0,0.26.r2 handle=3e,0.0.r0
+local 0025C4BC result=0,0.3.r0 lastResult=0,0.6.r5 module=9,0.1.r1 description=d,0.1.r2 description2=1d,0.1.r2 description3=26,0.2.r2 description4=2f,0.1.r1 errorAddress=35,0.0.r1 formatResult=13,0.3.r0
+local 0025C5FC writtenSize=b94 stream=b90 commonWrittenSize=b34 listWrittenSize=b2c path=b78 vtable=19,1.7.r2 openError=19,1.21.F0 missingFlags=40,0.2.F0 handle=77,0.0.r0 commonHandle=9f,0.0.r0
+local 0025C92C result=0,0.6.r0
+local 0025C9CC stream=b2b8 streamBase=b2b4 widePath=b264 path=b2a0 vtable=0,0.20.r2 baseOffset=0,0.23.r2 baseVtable=0,0.24.r0 character=0,0.36.r6 wideCharacter=0,0.39.r5 length=2e,0.3.r0 openError=3e,0.10.F0 saveMgr=57,0.0.r0 readError=57,0.11.F0 savedChecksum=77,0.0.r5 checksum=77,0.3.r0 version=7d,1.0.r0 fileIndex=93,0.1.r3 character2=93,0.10.r6 wideCharacter2=93,0.13.r5 length2=a5,0.3.r0 openResult=b5,0.8.r0 saveFile=ca,0.7.r4 readSize=e0,0.0.r0 isValid=fa,0.1.r5 playerChecksum=fa,0.5.r0 savedPlayerChecksum=fa,0.6.F0 savedListChecksum=103,1.4.r7 listChecksum=103,1.6.r0 savedLastChecksum=110,0.2.r7 lastChecksum=110,0.4.r0
+local 0025CF08 stack=b2d0 character=0,0.37.r7 wideCharacter=0,0.46.r6 length=32,0.3.r0 result=42,0.4.r0 module=4a,0.1.r1 character2=6c,0.4.r7 wideCharacter2=6c,0.6.r6 length2=77,0.3.r0 character3=8d,0.4.r7 wideCharacter3=8d,0.9.r6 length3=9c,0.3.r0 vtable=b1,0.6.r2 openError=b1,0.21.F0 handle=cf,0.2.F0
+local 006522F4 stack=b270 character=0,0.10.r6 wideCharacter=0,0.14.r5 length=15,0.3.r0 result=25,0.4.r0 module=2d,0.1.r1 character2=68,1.1.r6 wideCharacter2=68,1.0.r5 length2=5b,0.3.r0 character3=71,0.4.r6 wideCharacter3=71,0.8.r5 length3=7e,0.3.r0 vtable=93,0.6.r2 openError=93,0.21.F0 handle=b1,0.2.F0
+local 0029386C fileId=a,0.2.r1 fileIdSlot=19,0.0.r0 fileFlags=22,0.18.r0
+local 003C7BAC archive=b18 result=7,0.2.r0 lastResult=d,0.5.r5 registerResult=d,0.4.r0 archivePointer=d,0.8.r0
+local 003C7C28 session=b14 input=b10 output=bc archive=0,0.0.r0 archiveLow=6,0.1.r2 archiveHigh=6,0.1.r3 result=4,1.0.r0
+local 003C7C84 path=b28 session=b20 directoryBucketNum=0,0.6.r6 fileBucketNum=0,0.9.r1
+local 003C7CFC readSize=b8 result=0,0.5.r0
+local 003C7D28 widePath=b238 convertState=b28 character=1c,1.1.r6 wideCharacter=1c,1.0.r5 length=f,0.3.r0
+local 003C95F8 path=b38 archiveHandle=b30 emptyPath=b24 session=b1c archive=13,0.4.r0 result=0,0.15.r0 handleHigh=13,0.0.r4 handleLow=13,0.1.r5
+local 003C98E4 result=0,0.25.r0
+local 003C9950 result=0,0.23.r0
+local 003E30DC candidate=f,0.0.r0
+local 006760E0 nameLow=0,0.0.r2 nameHigh=0,0.1.r1 length=0,0.2.r3 character=4,0.0.r12 i=12,1.1.r12 mount=15,0.0.r4
+local 00152444 body=b20 bodySize=b1c openResult=6,0.13.r0 readResult=35,0.6.r0 bodyData=49,0.4.r1 size=50,0.0.r2
+local 001525B8 body=b1e4 bodySize=b1d8 packet=b1cc messageId=b28 message=b190 openResult=0,0.30.r0 readResult=2d,0.6.r0 bodyData=37,0.4.r1 size=3e,0.0.r2 slot=4d,0.4.r1
+local 0015287C titleBuffer=bd0 param=b50 paramRest=b44 messageText=b30 title=b20 writeResult=44,0.3.r0
+local 00152A08 titleBuffer=bd8 param=b58 paramRest=b4c messageText=b28 title=b18 createResult=35,0.8.r0 isCreated=3e,1.0.r0
+local 00152220 openResult=0,0.8.r0
+local 003D1FB4 messageId2=b28 messageId=b20 id=b30 headerSize=27,0.1.r2 exHeaderSize=30,0.5.r3
+local 003D2288 messageId=b18
+local 004C5DA8 buffer=b2850 messageId=b58 messageNum=3,1.0.r0 readResult=a,0.17.r0 result=1e,1.0.r0
+local 004C5F84 stack=b488 result=a8,1.0.r0 titleId=0,0.9.r0 createResult=0,0.20.r0 isReplaced=39,0.0.r9 isFull=39,0.1.r10 readResult=41,0.6.r0 messageNum2=64,1.0.r5 oldestTimeLow=65,0.0.r6 oldestTimeHigh=65,0.0.r7 oldest=65,0.1.r9 j=65,0.3.r4 readResult2=6b,0.6.r0 timeLow=75,0.11.r1 timeHigh=75,0.12.r0 oldestReadResult=8a,0.5.r0 writeResult=9e,0.7.r0
+local 004C62C4 messageIdCopy=b20 message=b190 messageId=b28
+local 004C6354 message=b180
+local 004C63C4 openResult=9,0.6.r0
+local 004C6494 result=1f,1.0.r0 titleId=9,0.2.r0 createResult=9,0.23.r0
+local 00560A68 crc=7,0.3.r0
+local 00563BFC messageId=b10 result=12,0.0.r0
+local 003CE8BC result=15,0.0.r0 isDebugMode=e,0.3.r0
+local 00188BE4 param=b2e0

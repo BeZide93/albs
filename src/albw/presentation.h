@@ -46,6 +46,8 @@ inline constexpr float TallAspect = 16.f / 10.f;
 /// play the game's own 5:3. Widescreen, ultrawide and 16:10 are off with it (PlayerSettings::AsPlayed).
 inline std::atomic<bool> aspect_4_3{false};
 inline constexpr float FourThreeAspect = 4.f / 3.f;
+/// 5:3 mode (aLinkBetweenScreens, #28) has no flag here: it is the view without widescreen or 4:3 mode, the 3DS's own
+/// (PlayerSettings::AsPlayed), named in the menu and with a window of its shape.
 /// The view's aspect in effect, set by the single-screen layout from the window (alinkbetweenscreens's
 /// compositor.cpp): 16:10 to 32:9 with widescreen, 4:3 in 4:3 mode, else 5:3.
 inline std::atomic<float> view_aspect{WideAspect};
@@ -96,10 +98,36 @@ inline std::atomic<bool> show_hud{true};
 inline std::atomic<float> hearts_size{.7f};
 /// The HUD's pieces in play and where each goes (the HUD tab's grid; albw/screen.cpp, pica_sw.c): HudPiece order, a
 /// HudPlace each.
-enum HudPiece : int { HudHearts, HudRupees, HudItems, HudCounters, HudPieces };
+enum HudPiece : int { HudHearts, HudRupees, HudItems, HudCounters, HudMap, HudPrompt /* the A button's */, HudPieces };
 enum HudPlace : int { HudHidden = -1, HudTopLeft, HudTopMiddle, HudTopRight, HudBottomLeft, HudBottomMiddle,
-                      HudBottomRight /* the action prompt's alone */ };
-inline std::atomic<int> hud_place[HudPieces] = {HudTopLeft, HudBottomLeft, HudTopRight, HudTopMiddle};
+                      HudBottomRight };
+inline std::atomic<int> hud_place[HudPieces] = {HudTopLeft, HudBottomLeft, HudTopRight, HudTopMiddle, HudTopRight, HudBottomRight};
+/// Of the pieces in one place, which is nearer its edge: the lower one here (#49).
+inline std::atomic<int> hud_rank[HudPieces] = {0, 1, 2, 3, 4, 5};
+/// The minimap in play (#35): the touch screen's map, small, in its place (HudMap); its size (of the touch screen's) and
+/// how solid its ground is.
+inline std::atomic<bool> corner_map{false};
+inline std::atomic<float> corner_map_size{.4f}, corner_map_opacity{.7f};
+/// The touch controls on phones and tablets (#45, native/runtime/albw/touch_controls.cpp): shown, their size and opacity.
+inline std::atomic<bool> touch_controls{true};
+inline std::atomic<float> touch_size{1.f}, touch_opacity{.75f};
+/// The game stopped while the map is pulled up over the view, as it is while Items or Gear is open (#36).
+inline std::atomic<bool> map_pauses{true};
+/// The game turns the stick 5 degrees (up goes up and a little left); on, it doesn't (albw/screen.cpp StraightStick, #44).
+inline std::atomic<bool> straight_stick{false};
+/// A new file may be a Hero Mode one before the game was beaten (native/runtime/albw/hero_mode.cpp, #56).
+inline std::atomic<bool> hero_mode{false};
+/// Link walks from one overworld area into the next without the game's screen change (native/runtime/albw/seamless.cpp, #52).
+inline std::atomic<bool> seamless{false};
+
+/// Link's tunics' and their caps' colors (the green, the blue, the red one): 0 the game's own, else 0x1RRGGBB (albw/tunic_colors.h;
+/// native/runtime/albw/tunic_colors.cpp colors the cloth).
+inline std::atomic<unsigned> tunic_color[3]{}, cap_color[3]{};
+/// Online co-op: the other players' tunics' and caps' colors, as theirs come (native/runtime/albw/coop.cpp; 0 the game's own).
+inline std::atomic<unsigned> coop_tunic[3]{}, coop_cap[3]{};
+inline std::atomic<bool> coop_enemies{true};   // online co-op's shared enemies (with the co-op save)
+/// The tunic Link wears (1 green, 2 blue, 3 red; 0 not seen yet): his model's texture as last drawn.
+inline std::atomic<int> tunic_worn{0};
 
 /// Height of the bottom-screen panel (pause menu, file select...) relative to the game view.
 inline std::atomic<float> panel_scale{1.f};

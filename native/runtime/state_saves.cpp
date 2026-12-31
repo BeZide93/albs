@@ -1,5 +1,5 @@
 // Save states and the game's saves (#111): a quick save holds every file of the SaveData archive (fs.c: by default
-// user/native-save/savedata: A Link Between Worlds' SaveCommon.bin and Save_0-2.bin, about 17 KB), and loading it puts them back as they were, so
+// user/native-save/albs/savedata: A Link Between Worlds' SaveCommon.bin and Save_0-2.bin, about 17 KB), and loading it puts them back as they were, so
 // the game's memory and its saves can never be from different moments. Without this, a state from before the game last
 // saved brought back old memory beside newer saves, and the next time the game read them the two mixed (a Hard Mode run
 // turned Standard, items and map from later on, a completion percentage that no longer added up; in msr2ds).

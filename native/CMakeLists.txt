@@ -4,7 +4,7 @@
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
 project(albw_native C CXX)
-set(ALBW_NATIVE_VERSION "0.0.3b")   # the launcher shows it; the native code's module.json records it
+set(ALBW_NATIVE_VERSION "1.0.0")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp). A plain variable, not a cache entry: a build
 # folder configured under the project's first name kept that one, and the Windows releases through 0.0.3 asked GitHub for
@@ -50,7 +50,22 @@ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)   # inside the main buil
 endif()
 
 find_package(Threads REQUIRED)
-find_package(Vulkan REQUIRED)
+# The Switch (homebrew, an .nro run by Atmosphere's homebrew loader; devkitPro's Switch.cmake): no Vulkan there, so the
+# renderer is OpenGL (Mesa, through SDL 2's EGL); the Vulkan code still compiles against the headers alone, its functions
+# loaded at run time as on Android (none are found). ALBW_VULKAN_HEADERS: a folder holding vulkan/vulkan.h (the Vulkan SDK's
+# Include).
+if (NINTENDO_SWITCH)
+    set(CMAKE_DL_LIBS "")   # (dlopen and dlsym are nx.c's)
+    set(ALBW_VULKAN_HEADERS "$ENV{VULKAN_SDK}/Include" CACHE PATH "The Vulkan headers for the Switch build (a folder holding vulkan/vulkan.h)")
+    if (NOT EXISTS ${ALBW_VULKAN_HEADERS}/vulkan/vulkan.h)
+        message(FATAL_ERROR "alinkbetweenscreens: the Switch build needs the Vulkan headers: ALBW_VULKAN_HEADERS (${ALBW_VULKAN_HEADERS})")
+    endif()
+    add_library(Vulkan::Headers INTERFACE IMPORTED)
+    set_target_properties(Vulkan::Headers PROPERTIES INTERFACE_INCLUDE_DIRECTORIES ${ALBW_VULKAN_HEADERS})
+    add_library(Vulkan::Vulkan ALIAS Vulkan::Headers)
+else()
+    find_package(Vulkan REQUIRED)
+endif()
 # Windows (MinGW): vulkan-1.dll delay-loaded, loaded at the first Vulkan call instead of when the program starts. A PC
 # whose graphics have no Vulkan driver often has no vulkan-1.dll at all (Intel HD 4600, #57), and Windows then refused to
 # start the program ("vulkan-1.dll was not found") before it could present with OpenGL. Without the DLL, SDL makes no
@@ -80,7 +95,7 @@ endif()
 # The Android app: Vulkan through volk (externals/volk), every Vulkan function a pointer loaded at run time (runtime/vk_load.c),
 # from the system's libvulkan.so or from a GPU driver the player installed (libadrenotools, below). Elsewhere linked as above;
 # -DALBW_VOLK=ON takes the Android app's way on a PC (a check of it where the game can be run).
-if (ANDROID)
+if (ANDROID OR NINTENDO_SWITCH)
     set(ALBW_VOLK_DEFAULT ON)
 else()
     set(ALBW_VOLK_DEFAULT OFF)
@@ -112,6 +127,13 @@ elseif (ALBW_SDL2_SOURCE AND NOT TARGET SDL2::SDL2)
     set(SDL_STATIC_PIC ON CACHE BOOL "" FORCE)
     add_subdirectory(${ALBW_SDL2_SOURCE} ${CMAKE_CURRENT_BINARY_DIR}/sdl2 EXCLUDE_FROM_ALL)
     add_library(SDL2::SDL2 ALIAS SDL2-static)
+endif()
+if (NINTENDO_SWITCH AND NOT TARGET SDL2::SDL2)
+    # devkitPro's SDL 2 (switch-sdl2), with Mesa's EGL and OpenGL for its windows
+    add_library(SDL2::SDL2 INTERFACE IMPORTED)
+    set_target_properties(SDL2::SDL2 PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES ${DEVKITPRO}/portlibs/switch/include/SDL2
+        INTERFACE_LINK_LIBRARIES "${DEVKITPRO}/portlibs/switch/lib/libSDL2.a;${DEVKITPRO}/portlibs/switch/lib/libEGL.a;${DEVKITPRO}/portlibs/switch/lib/libglapi.a;${DEVKITPRO}/portlibs/switch/lib/libdrm_nouveau.a;stdc++")
 endif()
 if (NOT TARGET SDL2::SDL2)   # inside the main build the system SDL2 may already be found
     find_package(SDL2 REQUIRED)
@@ -172,7 +194,7 @@ endforeach()
 
 # OpenGL 3.3 (runtime/video_gl.c, pica_gl.c, gl_load.c): presentation and the PICA renderer where Vulkan has no 1.3 device
 # (--renderer=auto, or opengl), with the shaders as GLSL text (cmake/glsl2inc.cmake) the driver compiles. Windows and Linux.
-if (WIN32 OR (UNIX AND NOT APPLE AND NOT ANDROID))
+if (WIN32 OR NINTENDO_SWITCH OR (UNIX AND NOT APPLE AND NOT ANDROID))
     set(ALBW_OPENGL_DEFAULT ON)
 else()
     set(ALBW_OPENGL_DEFAULT OFF)
@@ -190,19 +212,25 @@ if (ALBW_OPENGL)
     list(APPEND ALBW_GL_SOURCES runtime/video_gl.c runtime/gl_load.c runtime/pica_gl.c)
 endif()
 
+# The start screen's lettering, in the program (Inter, SIL Open Font License: externals/fonts/Inter/OFL.txt)
+set(ALBW_INTER ${CMAKE_CURRENT_SOURCE_DIR}/../externals/fonts/Inter)
+set_source_files_properties(runtime/albw/look_fonts.c PROPERTIES COMPILE_DEFINITIONS "ALBW_FONT_DIR=\"${ALBW_INTER}\""
+  OBJECT_DEPENDS "${ALBW_INTER}/Inter-Regular.ttf;${ALBW_INTER}/Inter-SemiBold.ttf;${ALBW_INTER}/Inter-Bold.ttf")
 set(ALBW_NATIVE_SOURCES
-  runtime/main.c runtime/frame_interp.c runtime/kernel.c runtime/services.c runtime/sysdata.c runtime/fs.c runtime/dump.c runtime/gsp.c runtime/pica.c runtime/video.c
+  runtime/main.c runtime/display_clock.c runtime/frame_interp.c runtime/kernel.c runtime/services.c runtime/sysdata.c runtime/fs.c runtime/dump.c runtime/gsp.c runtime/pica.c runtime/video.c
   runtime/dsp.c runtime/pica_sw.c runtime/input.c runtime/pica_vk.c runtime/pica_vsgen.c runtime/runtime.c
   runtime/stubs.c runtime/interp.c runtime/interp_full.c runtime/dispatch.cpp runtime/state.c runtime/state_saves.cpp runtime/vk_push.c runtime/vk_rp.c runtime/vk_diag.c
-  runtime/log.c runtime/release.c runtime/soc.c
-  runtime/albw/settings.cpp runtime/albw/patches.cpp runtime/albw/gx_trace.cpp runtime/albw/sound_fixes.cpp runtime/albw/screen.cpp runtime/albw/font_glyphs.cpp runtime/albw/cheats.cpp runtime/albw/camera_fov.cpp runtime/albw/draw_lists.cpp runtime/albw/glyphs.cpp runtime/albw/rumble_glue.cpp runtime/albw/neighbours.cpp
+  runtime/log.c runtime/release.c runtime/soc.c runtime/steam_pads.c runtime/steam_controller.c
+  runtime/albw/settings.cpp runtime/albw/patches.cpp runtime/albw/gx_trace.cpp runtime/albw/sound_fixes.cpp runtime/albw/screen.cpp runtime/albw/quick_menus.cpp runtime/albw/hero_mode.cpp runtime/albw/seamless.cpp runtime/albw/font_glyphs.cpp runtime/albw/cheats.cpp runtime/albw/camera_fov.cpp runtime/albw/draw_lists.cpp runtime/albw/glyphs.cpp runtime/albw/rumble_glue.cpp runtime/albw/touch_controls.cpp runtime/albw/neighbours.cpp runtime/albw/tunic_colors.cpp
+  runtime/albw/coop.cpp runtime/albw/coop_share.cpp runtime/albw/coop_foes.cpp runtime/albw/coop_objects.cpp runtime/albw/archipelago.cpp runtime/coop_net.cpp runtime/netrelay.cpp
   third_party/albw-native/rumble.c third_party/albw-native/rumble_hooks.c third_party/albw-native/bch.c third_party/albw-native/texture_size.c
   runtime/albw/textures.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/common/cityhash.cpp
   runtime/albw/ini.cpp runtime/albw/user_move.cpp runtime/albw/mods.cpp runtime/albw/patch.cpp runtime/albw/layered_fs.cpp runtime/albw/overlay_host.cpp
   runtime/albw/music.cpp runtime/albw/music_decoders.c
   runtime/albw/launcher.cpp runtime/albw/discord.cpp
   runtime/albw/save_sync.cpp runtime/recomp_saves/recomp_saves_client.cpp runtime/recomp_saves/recomp_saves_sync.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/overlay.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/overlay.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/menu.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/start.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/rows.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/albw/look.cpp runtime/albw/game_font.cpp runtime/albw/look_fonts.c
   ${SHO}/pica.vert.inc ${SHO}/pica_vs.vert.inc ${SHO}/pica.frag.inc
   ${SHO}/present.vert.inc ${SHO}/present.frag.inc
   ${SHO}/fsr_easu.frag.inc ${SHO}/fsr_rcas.frag.inc ${SHO}/pica_nd.frag.inc ${SHO}/albw.vert.inc ${SHO}/albw.frag.inc
@@ -216,6 +244,25 @@ if (ANDROID)
     target_link_libraries(alinkbetweenscreens PRIVATE android log)
     # The guest's floating point as the 3DS computes it: no fused multiply-adds (AArch64 compilers fuse by default)
     target_compile_options(alinkbetweenscreens PRIVATE -ffp-contract=off)
+    if (ANDROID)   # the program's own functions and variables without a table lookup each (its library, the game's code, still finds them)
+        target_link_options(alinkbetweenscreens PRIVATE "LINKER:-Bsymbolic")
+    endif()
+elseif (NINTENDO_SWITCH)
+    # The Switch: alinkbetweenscreens.nro, which Atmosphere's homebrew menu starts (runtime/nx.c: the user folder beside it,
+    # the native code built on a PC for Android loaded as it is, the start again with other arguments for Play)
+    add_executable(alinkbetweenscreens ${ALBW_NATIVE_SOURCES} runtime/nx.c)
+    target_compile_options(alinkbetweenscreens PRIVATE -ffp-contract=off)
+    # every thread may run on each of the program's cores (nx.c __wrap_pthread_create)
+    # (--wrap=rename: over a file that is there, which the Switch's own refuses: nx.c __wrap_rename)
+    target_link_options(alinkbetweenscreens PRIVATE "LINKER:--wrap=pthread_create" "LINKER:--wrap=rename" "LINKER:--wrap=fchmod" "LINKER:--wrap=chmod")
+    # OpenGL contexts that share their objects: devkitPro's EGL drops eglCreateContext's share_context (nx.c)
+    target_link_options(alinkbetweenscreens PRIVATE "LINKER:--wrap=st_create_context")
+    # its RomFS: the open-source 3DS system data (externals/open_source_archives), romfs:/sysdata/ (SDL's base path)
+    foreach(f mii.app.romfs bad_word_list.app.romfs shared_font.app.romfs)
+        configure_file(${CMAKE_CURRENT_SOURCE_DIR}/../externals/open_source_archives/${f} ${CMAKE_BINARY_DIR}/romfs/sysdata/${f} COPYONLY)
+    endforeach()
+    nx_generate_nacp(OUTPUT alinkbetweenscreens.nacp NAME "A Link Between Screens" AUTHOR "gminustwo" VERSION "${ALBW_NATIVE_VERSION}")
+    nx_create_nro(alinkbetweenscreens NACP alinkbetweenscreens.nacp ROMFS ${CMAKE_BINARY_DIR}/romfs)
 else()
     add_executable(alinkbetweenscreens ${ALBW_NATIVE_SOURCES})
     # The open-source 3DS system data (externals/open_source_archives: the Mii data, the bad word list, the system font)
@@ -297,6 +344,34 @@ string(REPLACE "\r" "" ALBW_VSGEN_TEXT "${ALBW_VSGEN_TEXT}")
 string(SHA256 ALBW_VSGEN_SHA256 "${ALBW_VSGEN_TEXT}")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/runtime/pica_vsgen.c)
 set_source_files_properties(runtime/pica_vsgen.c PROPERTIES COMPILE_DEFINITIONS ALBW_VSGEN_SHA256="${ALBW_VSGEN_SHA256}")
+# The USA release's game code comes from the decompiled source in decomp/: tools/albw/decomp.py compiles it into decomp.bin,
+# beside the recompiler, which builds the player's code from it (and from the player's dump, what it lacks). It needs Python
+# and a recent clang with the ARM target; a file made from the same sources on another machine is taken as it is.
+set(ALBW_DECOMP "auto" CACHE STRING "auto: decomp/ if this machine can; ON: an error if it can't; OFF: only recompiled code")
+set(ALBW_DECOMP_BIN ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/recomp/decomp.bin)
+if(ALBW_DECOMP STREQUAL "OFF")
+    file(REMOVE ${ALBW_DECOMP_BIN} ${ALBW_DECOMP_BIN}.sum)
+elseif(NOT CMAKE_CROSSCOMPILING)
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_FOUND)
+        file(GLOB_RECURSE ALBW_DECOMP_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/src/* ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/include/*
+             ${CMAKE_CURRENT_SOURCE_DIR}/../decomp/config/*)
+        set(ALBW_DECOMP_ARGS "")
+        if(ALBW_DECOMP STREQUAL "auto")
+            set(ALBW_DECOMP_ARGS --auto)
+        endif()
+        add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/decomp.py --work ${CMAKE_CURRENT_BINARY_DIR}/decomp ${ALBW_DECOMP_ARGS}
+            COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp
+            DEPENDS ${ALBW_DECOMP_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/decomp.py ${CMAKE_CURRENT_SOURCE_DIR}/../tools/albw/decomp_keep.txt
+            COMMENT "The decompiled game code" VERBATIM)
+        add_custom_target(albw-decomp ALL DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/decomp.stamp)
+    elseif(NOT ALBW_DECOMP STREQUAL "auto")
+        message(FATAL_ERROR "ALBW_DECOMP: needs Python 3")
+    else()
+        message(STATUS "alinkbetweenscreens: no Python 3, the game's code is recompiled only")
+    endif()
+endif()
 # The settings overlay is the emulator-based build's (src/albw/overlay.cpp) on Dear ImGui (externals/albw-imgui, unmodified
 # upstream, MIT), its Vulkan functions loaded at run time as there.
 set(ALBW_IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../externals/albw-imgui)
@@ -309,6 +384,10 @@ if (ALBW_OPENGL)   # its loader opens the system's OpenGL library itself
     target_sources(albw_native_imgui PRIVATE ${ALBW_IMGUI_DIR}/backends/imgui_impl_opengl3.cpp)
     target_link_libraries(albw_native_imgui PUBLIC ${CMAKE_DL_LIBS})
     target_compile_definitions(alinkbetweenscreens PRIVATE ALBW_OPENGL)
+endif()
+if (NINTENDO_SWITCH)   # what the Switch's C library lacks (runtime/switch/include: dlfcn.h, implemented in nx.c)
+    target_include_directories(albw_native_imgui BEFORE PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/runtime/switch/include)
+    target_compile_definitions(albw_native_imgui PRIVATE IMGUI_DISABLE_DEFAULT_SHELL_FUNCTIONS)   # (no other programs to open)
 endif()
 target_link_libraries(alinkbetweenscreens PRIVATE albw_native_imgui)
 target_compile_options(alinkbetweenscreens PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wno-unused-result>)
@@ -363,12 +442,28 @@ if (PNG_FOUND)
 else()
     message(STATUS "alinkbetweenscreens: no libpng, texture packs are left out")
 endif()
+# Online co-op's rooms (runtime/coop_net.cpp, netrelay.cpp): libdatachannel over Mbed TLS, static, built by
+# tools/build_netdeps.sh into ALBW_NETDEPS. Without them the program still builds: co-op then joins by address only.
+set(ALBW_NETDEPS "" CACHE PATH "tools/build_netdeps.sh's prefix: online co-op's room codes (empty: left out)")
+if (ALBW_NETDEPS AND EXISTS "${ALBW_NETDEPS}/lib/libdatachannel.a")
+    set_source_files_properties(runtime/netrelay.cpp PROPERTIES COMPILE_DEFINITIONS "NET_WEBRTC;RTC_STATIC"
+                                INCLUDE_DIRECTORIES "${ALBW_NETDEPS}/include")
+    set(ALBW_NET_LIBS ${ALBW_NETDEPS}/lib/libdatachannel.a ${ALBW_NETDEPS}/lib/libjuice.a ${ALBW_NETDEPS}/lib/libusrsctp.a
+                      ${ALBW_NETDEPS}/lib/libmbedtls.a ${ALBW_NETDEPS}/lib/libmbedx509.a ${ALBW_NETDEPS}/lib/libmbedcrypto.a)
+    if (WIN32)
+        list(APPEND ALBW_NET_LIBS ws2_32 iphlpapi bcrypt crypt32)
+    endif()
+    target_link_libraries(alinkbetweenscreens PRIVATE ${ALBW_NET_LIBS})
+    message(STATUS "online co-op's room codes: yes (${ALBW_NETDEPS})")
+else()
+    message(STATUS "online co-op's room codes: no (no ALBW_NETDEPS: tools/build_netdeps.sh)")
+endif()
 # Linux: the bottom screen on a panel the compositor leases (drm-lease-v1: a dual-screen handheld's second panel in
 # gamescope), runtime/second_display_lease.c and runtime/drm_lease (Azahar's code, GPLv2 or later). Needs wayland-scanner
 # and the wayland-client and libdrm headers to build (Debian: libwayland-dev, libwayland-bin, libdrm-dev; Fedora:
 # wayland-devel, libdrm-devel). Both libraries are opened when the game runs, so the program
 # still starts where they are missing. Without the headers it is left out.
-if (UNIX AND NOT APPLE AND NOT ANDROID)
+if (UNIX AND NOT APPLE AND NOT ANDROID AND NOT NINTENDO_SWITCH)
     find_package(PkgConfig)
     if (PKG_CONFIG_FOUND)
         pkg_check_modules(ALBW_LEASE_DEPS wayland-client libdrm)
@@ -402,7 +497,7 @@ if(WIN32)
   endif()
   target_sources(alinkbetweenscreens PRIVATE runtime/win/pwr.rc runtime/win/hdr_win.c)
   set_source_files_properties(runtime/win/pwr.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/runtime/win/pwr.manifest;${CMAKE_CURRENT_SOURCE_DIR}/runtime/win/alinkbetweenscreens.ico")
-  target_link_libraries(alinkbetweenscreens PRIVATE winmm shell32 dxgi dwmapi comdlg32 ole32 uuid ws2_32)   # ws2_32: soc.c   # ole32, uuid: the folder dialog
+  target_link_libraries(alinkbetweenscreens PRIVATE winmm shell32 dxgi dwmapi comdlg32 ole32 uuid ws2_32 iphlpapi)   # ws2_32: soc.c   # ole32, uuid: the folder dialog
   # a window program: no console opens with it (the launcher logs to user/launcher.log, the game to the file it is given)
   set_target_properties(alinkbetweenscreens PROPERTIES WIN32_EXECUTABLE TRUE)
   # the program is albs.exe on Windows (A Link Between Screens; 2026-12-10, the user), its direct start albs-direct.exe

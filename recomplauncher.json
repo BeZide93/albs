@@ -6,8 +6,8 @@
     "inputs": [
         {
             "id": "game",
-            "label": "Your decrypted dump of The Legend of Zelda: A Link Between Worlds, USA or European release (.3ds, .cci, .cxi or .zcci)",
-            "help": "The game plays from this file, so keep it where it is. The Japanese release and encrypted dumps are refused.",
+            "label": "Your decrypted dump of The Legend of Zelda: A Link Between Worlds, USA, European or Japanese release (.3ds, .cci, .cxi or .zcci)",
+            "help": "The game plays from this file, so keep it where it is. Encrypted dumps are refused.",
             "role": "game",
             "formats": [{ "type": "file", "extensions": ["3ds", "cci", "cxi", "zcci", "zcxi"] }]
         }
@@ -22,9 +22,9 @@
         "program": ["albs.exe", "alinkbetweenscreens.app", "alinkbetweenscreens-x86_64.AppImage"],
         "args": ["--direct", "--game={input:game}"]
     },
-    "saves": ["{data}/user/native-save/savedata"],
+    "saves": ["{data}/user/native-save/albs/savedata", "{data}/user/native-save/savedata"],
     "folders": {
-        "saves": [{ "path": "{data}/user/native-save/savedata" }],
+        "saves": [{ "path": "{data}/user/native-save/albs/savedata" }, { "path": "{data}/user/native-save/savedata" }],
         "logs": [{ "path": "{data}/user/logs" }],
         "mods": [{ "path": "{data}/user/mods" }],
         "states": [{ "path": "{data}/user/states" }]

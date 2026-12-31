@@ -1,0 +1,1053 @@
+class C_006F0424 nw::snd::SoundArchivePlayer
+class C_006F02A0 nw::snd::SoundArchive
+class C_006F03F0 nw::snd::MemorySoundArchive
+class C_006F047C nw::snd::internal::BasicSound
+class C_006F04CC nw::snd::internal::StreamSound
+class C_006F0598 nw::snd::internal::SequenceSound
+class C_006F092C nw::snd::internal::WaveSound
+class C_006F04B8 nw::snd::internal::PlayerHeap
+class C_006F0354 nw::snd::SoundDataManager
+class C_006F0690 nw::snd::internal::SoundArchiveLoader
+class C_006F0248 nw::snd::SoundActor
+class C_006F0410 nw::snd::internal::SequenceNoteOnCallback
+class C_006F0580 nw::snd::internal::driver::SequenceSoundLoaderManager
+class C_006F0568 nw::snd::internal::driver::WaveSoundLoaderManager
+class C_006F08E4 nw::snd::internal::driver::MmlSequenceTrackAllocator
+class C_006F0914 nw::snd::internal::driver::MmlParser
+class C_006F0710 nw::snd::internal::Task
+class C_006F06D4 nw::snd::internal::PlayerHeapDataManager
+class S_0040EF54__ nw::snd::internal::driver::StreamBufferPool
+class S_00417DE4 nw::snd::internal::PoolImpl
+class S_00111EF0 nw::ut::internal::LinkListNode
+class S_00111EF0__ nw::ut::internal::LinkListImpl
+class S_00407A60 nw::snd::SoundHandle
+class S_0011224C nw::snd::SoundPlayer
+class S_00111EA8 nw::snd::internal::MoveValue
+class S_0040D9A0 nw::snd::internal::AmbientInfo
+class S_00407B44 nw::snd::internal::StreamSoundInstanceManager
+class S_0041062C nw::snd::internal::SequenceSoundInstanceManager
+class S_0041DFB4 nw::snd::internal::WaveSoundInstanceManager
+class S_00412814_ nw::snd::internal::ExternalSoundPlayer
+class S_C_006F0424_114 nw::snd::SoundArchiveFilesHook
+class S_C_006F02A0_8 nw::snd::SoundArchiveParametersHook
+class S_004088FC nw::snd::internal::SoundArchiveFileReader
+class S_0056AEF8 nw::snd::internal::SoundArchiveInfoBlock
+class S_00111EE4 nw::snd::internal::driver::SoundThread
+class S_00415658 nw::snd::internal::driver::SoundThreadPlayerCallback
+class S_00412A3C nw::snd::internal::Command
+class S_004078FC nw::snd::StartInfo
+class S_0040A588__ nw::snd::SoundInfo
+class S_00569BBC nw::snd::WaveSoundInfo
+class S_00569B68 nw::snd::SequenceSoundInfo
+class S_00569A3C nw::snd::StreamSoundInfo
+class S_00569CB0 nw::snd::StreamSoundInfo2
+class S_00569C64 nw::snd::SoundArchivePlayerInfo
+class S_00569764 nw::snd::PlayerInfo
+class S_005696BC nw::snd::WaveArchiveInfo
+class S_00569B0C nw::snd::FileInfo
+class S_0041DD74 nw::snd::internal::driver::WaveSoundLoaderArg
+class S_0041DEEC nw::snd::internal::driver::WaveSoundStartInfo
+class S_004104C4 nw::snd::internal::driver::SequenceSoundStartInfo
+class S_00410300_10 nw::snd::internal::LoadItemInfo
+class S_0041365C nw::snd::internal::SequenceSoundFileReader
+class S_00410300 nw::snd::internal::driver::SequenceSoundLoaderArg
+class S_00412744 nw::snd::internal::driver::SequenceSoundFileSet
+class S_0041297C nw::snd::internal::WaveSoundFileReader
+class S_0041343C nw::snd::internal::WaveArchiveFileReader
+class S_00412814 nw::snd::StartInfoWaveSound
+class S_0040A588 nw::snd::StartInfoSequenceSound
+class S_00412C8C nw::snd::internal::DriverCommandManager
+class S_00411E2C nw::ut::BinaryFileHeader
+class S_0056B8D4 nw::snd::internal::SoundInfoRecord
+class S_0056B4A0 nw::snd::internal::WaveSoundInfoRecord
+class S_0056B4F4 nw::snd::internal::StreamSoundInfoRecord
+class S_0056B678_ nw::snd::internal::SequenceSoundInfoRecord
+class S_0056B658 nw::snd::internal::WaveArchiveInfoRecord
+class S_0056B794 nw::snd::internal::OldStreamSoundInfoRecord
+class S_0056D40C nw::snd::internal::BitFlag
+class C_006F7418 sead::Heap
+class C_006F7584 sead::ExpHeap
+class C_006F55C8 sead::GameFramework
+class C_006F58A8 sead::MainFileDevice
+class C_006F7140 sead::RomFileDeviceBase
+class C_006F4E30 sead::FileDevice
+class C_006F5090 sead::AudioFxParam
+class C_006E8AF0 FadeBgmVolumeAction
+class C_006CE244 CrossHeapAllocator
+class C_006F7ADC sead::DelegateBase
+class S_0010D8FC sead::Arena
+class S_00103210 sead::SystemInitializeArg
+class S_0010D3F0 sead::ResourceMgr
+class S_0010D638 sead::FileDeviceMgr
+class S_0049C5BC sead::MemBlock
+class S_0010DA24 sead::TickTime
+class S_0049CE98 sead::TaskMgrInitializeArg
+class C_006F4EA8 sead::FileHandle
+class S_00489D04 sead::FileLoadArg
+class C_006F5360 sead::ControllerMgr
+class C_006F5CE4 sead::ResourceFactory
+class C_006F6F5C sead::DirectResourceFactory
+class C_006F086C nw::snd::internal::driver::SequenceSoundLoader
+class C_006F0774 nw::snd::internal::driver::WaveSoundLoader
+class S_00569D94 nw::snd::internal::FileAddressTable
+class S_0041044C nw::snd::internal::SequenceLabelTable
+same S_0041DFB4_C S_00111EF0
+same S_00407A8C S_00407A60
+same S_00412744__ C_006F047C
+same S_00407CB8_ S_0011224C
+same S_00407CB8 C_006F04B8
+same S_0010D3B0 S_00412814_
+same S_004079B4 C_006F0248
+same S_00409F8C_ C_006F0424
+same S_0040A180 C_006F02A0
+same S_0040A180_8 S_C_006F02A0_8
+same S_0056CD24 S_004088FC
+same S_0056B164 S_0056AEF8
+same S_C_006F0424_110 C_006F0354
+same S_0040B7B8 S_00569B68
+same S_0040B28C_ S_00569A3C
+same S_00410300_ S_004104C4
+same S_0041DD74_ S_0041DEEC
+same S_00413C2C S_00410300_10
+same S_0041D790 C_006F08E4
+same S_0041568C S_00415658
+same S_00412C68 S_00412A3C
+same S_C_006F0424_20 C_006F0598
+same S_C_006F0424_6C C_006F092C
+same S_C_006F0424_B8 C_006F04CC
+same S_00111EF0_ S_00111EF0
+same S_00111EF0_4 S_00111EF0
+same S_00407AF4_4 S_00111EF0
+same S_00412814__4 S_00111EF0
+same S_0041062C_C S_00111EF0
+same S_00407A24 S_00407A60
+same S_00407A24_0 C_006F047C
+same S_00407A8C_ C_006F047C
+same S_001110BC C_006F047C
+same S_0040D908 C_006F047C
+same S_0040DA3C C_006F047C
+same S_0040D864 C_006F047C
+same S_00407C6C S_0011224C
+same S_00407FA4 S_0011224C
+same S_0040D930 S_0011224C
+same S_00407AF4 S_0011224C
+same S_00407B38 S_0011224C
+same S_00407CEC S_0011224C
+same S_00412744_ S_00412814_
+same S_00412924 S_00412814_
+same S_0040A7EC C_006F0248
+same S_00569D88 C_006F0354
+same S_00410300_14 S_00410300_10
+same S_00410300_18 S_00410300_10
+same S_0041B564 S_00410300_10
+same S_00410690_ S_00411E2C
+same S_00410790_ S_00411E2C
+same S_0041044C_ S_00411E2C
+same S_0056BA88_ S_00411E2C
+same S_00410840_ S_00411E2C
+same S_0056B9C4 S_0056B8D4
+same S_0056B9F8 S_0056B8D4
+same S_0056BA04 S_0056B8D4
+same S_0056B754 S_0056B794
+same S_0056B774 S_0056B794
+same S_0056B7D8 S_0056B794
+same S_0010D18C S_0010467C_18
+same S_0010DF58_ C_006F7418
+same S_0010EF18 C_006F7418
+same S_0010C7F8 C_006F43D0
+same S_0010D638_ C_006F4E30
+same S_0049C724 S_0049C5BC
+same S_0010D18C_C S_0010467C_18
+same S_00489F28 C_006F4EA8
+same S_00489CA0 C_006F4EA8
+same S_00499C60 C_006F4EA8
+same S_00499DF8 C_006F4EA8
+same S_00499D80_ C_006F4EA8
+same S_0049991C_ C_006F4EA8
+same S_00489CB0 C_006F4E30
+same S_0048D1EC C_006F5360
+same S_0010CF7C StateMachineBase
+enum Sound/SoundStartResult u8 { cSoundStartResult_Success = 0, cSoundStartResult_LowPriority = 1, cSoundStartResult_InvalidSoundId = 3, cSoundStartResult_NoSequenceData = 5, cSoundStartResult_NoWaveSoundData = 7, cSoundStartResult_NoWaveData = 8, cSoundStartResult_ArchiveNotAvailable = 11, cSoundStartResult_NoFreeInstance = 13, cSoundStartResult_InvalidActorPlayerId = 14, cSoundStartResult_InvalidSequenceLabel = 15, cSoundStartResult_ActorNotAvailable = 16 }
+enum Sound/SoundType u8 { cSoundType_Invalid = 0, cSoundType_Sequence = 1, cSoundType_Stream = 2, cSoundType_Wave = 3 }
+enum Sound/StartOffsetType u8 { cStartOffsetType_Milliseconds = 0, cStartOffsetType_Tick = 1, cStartOffsetType_Sample = 2 }
+enum Sound/BasicSoundInitState u8 { cInitState_None = 0, cInitState_Initialized = 1, cInitState_Finalized = 2 }
+enum Sound/BasicSoundPauseState u8 { cPauseState_Normal = 0, cPauseState_Pausing = 1, cPauseState_Paused = 2, cPauseState_Unpausing = 3 }
+enum Heap/ExpHeapFindMode u8 { cFindMode_FirstFit = 0, cFindMode_BestFit = 1, cFindMode_MaxSize = 2 }
+size S_00111EF0 8
+size S_00111EF0__ C
+size S_00407A60 4
+size S_00111EA8 10
+size S_0040D9A0 14
+size S_00407B44 20
+size S_0041062C 20
+size S_0041DFB4 20
+size S_0011224C 5C
+size S_00412814_ 10
+size S_00417DE4 4
+size S_00412A3C 48
+size S_0040A588__ 18
+size S_00569BBC C
+size S_00569B68 1C
+size S_00569A3C 40
+size S_00569CB0 C
+size S_00569C64 1C
+size S_00569764 8
+size S_005696BC C
+size S_0041DD74 10
+size S_0041DEEC C
+size S_004104C4 C
+size S_00410300_10 8
+size S_0041365C C
+size S_00410300 20
+size S_00412744 28
+size S_0041297C 8
+size S_0041343C 10
+size S_00412814 14
+size S_0040A588 18
+size S_004078FC 48
+size S_00415658 C
+size S_004088FC 40
+size S_0056AEF8 40
+size S_0040EF54__ 18
+size S_00412C8C 190
+size S_00411E2C 20
+size sead::BlockingQueue 34
+size S_002568B4 28
+size S_0049C5BC 10
+size C_006F4EA8 3C
+size S_00489D04 28
+size C_006F4E30 50
+file C_006F0424 Sound/SoundArchivePlayer
+file C_006F0354 Sound/SoundDataManager
+file C_006F0690 Sound/SoundArchiveLoader
+file F_0010D3B0 Sound/ExternalSoundPlayer
+file C_006F43D0 Sound/Fader
+file F_0010C7F8 Sound/FaderSet
+file C_006E8AF0 Event/FadeBgmVolumeAction
+file F_0010C894 Resource/ResourceMgr
+file F_0010C930 Resource/FileDeviceMgr
+file C_006F5090 Sound/AudioFxParam
+file C_006F5240 Sound/AudioFxObject
+file C_006F55C8 System/GameFramework
+file C_006F6C94 Sound/SoundDataManagerCtr
+file C_006F7140 Resource/RomFileDeviceBase
+file C_006F7584 Heap/ExpHeap
+file F_0010CDB8 System/SystemInitialize
+file C_006CE244 Heap/CrossHeapAllocator
+file F_0010CEE0 Heap/New
+file C_006F7ADC Library/DelegateBase
+file F_0010D0EC Library/RomArchive
+file C_006F58A8 Resource/MainFileDevice
+file F_0010D8FC Heap/HeapMgrInitialize
+file C_006F7DB0 System/Framework
+file F_0010DBB0 Event/EventPlayerPlay
+file F_0010DC6C Library/RomArchiveMount
+file C_006F7418 Heap/Heap
+file F_0010E0B8 Heap/Arena
+file C_006F7E20 System/ThreadMgr
+file F_0010E294 System/ThreadLocalStorage
+file F_0010EE40 Library/DeviceMemory
+note nw::snd::internal::DriverCommandManager The game's thread writes commands into a ring of memory; the sound thread carries them out and sends them back.
+note nw::snd::SoundArchivePlayer Starts sounds of a sound archive: it owns the sound objects, the players and the loading tasks.
+note nw::snd::internal::BasicSound What every playing sound has: priority, fades, pause, volume, pitch and pan, and the links in the players' lists.
+note nw::snd::internal::BitFlag A word of flags, followed by one word for each flag that is set.
+note nw::snd::internal::OldStreamSoundInfoRecord How sound archives older than version 2.3.1.0 describe a stream sound.
+note C_006F7DB0 Nintendo's sead::Framework.
+note C_006F7E20 Nintendo's sead::ThreadMgr.
+note C_006F7418 Nintendo's sead::Heap. A direction of 1 hands out memory from the start, -1 from the end; bit 0 of the flags turns the lock on, bit 1 is set while the heap frees everything.
+note sead::MemBlock In front of each piece of an ExpHeap's memory; mOffset is the gap that the alignment left between it and the memory.
+note 00580204 What a search of the list left behind in the released game: it finds nothing and has no effect.
+note 005802E8 What a search of the list left behind in the released game: it finds nothing and has no effect.
+note C_006CE244 The allocator that the StreetPass data uses, with a heap of its own.
+note C_006F58A8 Nintendo's sead::MainFileDevice, mounted as "main": it passes every call on to the device of the console.
+note C_006F7140 Reads the files of the game's ROM archive with the console's file system; mLastResult is what the last call answered.
+note sead::FileHandle An open file: the device that reads it and that device's own data.
+note 0010D3F0 Also makes the factory for resources that no other factory takes and puts it into the list.
+note 0058FA08 Nintendo's operator delete[](void*): the heap that the memory lies in takes it back.
+note 0058FA5C Nintendo's operator delete(void*): the heap that the memory lies in takes it back.
+note 004A12E0 Nintendo's sead::Framework::run: makes the managers of methods and tasks, and then calls run(), which has the main loop.
+note 004A1270 Tells everybody on the list, then starts the task tree anew.
+note 0048E7E4 Does the frame's work without showing anything until the root task exists.
+note 0010D3D0 GameFramework's callback around drawing: locks the draw context or gives it free again.
+note 0010DC6C Without the cache only the tables of open files and directories need memory; with it also the archive's own directory tables, whose sizes are in its header.
+note 0010EB00 There is room for 32 archives; the name has up to seven characters and is kept as one 64-bit number.
+note 0010D0EC The system call that stops the program (svcBreak).
+note 0010E3C4 The compiler library's memcpy. If the destination is not on a word boundary while the source is, 0010E524 goes on.
+note 0010E74C The compiler library's memmove: copies backward if the areas overlap.
+note 0056CEB4 Archives older than version 2.3.1.0 have no sends and no filters in a stream's tracks: they get the defaults.
+note 0056D228 A wave sound has no table of its own: it takes the one of the sound group that its number lies in.
+note 004EA9FC Does something only in two of the game's scenes (numbers 8 and 26 hexadecimal).
+note FadeBgmVolumeAction An action that a message's tag puts at a point in time of the text: fades the music's volume.
+note Fader The object at 14, if there is one, is told every new value.
+note 0010E524 Copies whole words to a destination one byte past a word boundary; hands on what is two or three bytes past one.
+note 0010E8C0 Copies whole words backward, to a destination that ends one byte past a word boundary; hands on what ends two or three bytes past one.
+note 0010EDCC The system has 16 slots for each thread; takes the first that is free.
+note 0010D18C Cuts a used block out of a free one. What is left in front and behind becomes a free block if it is big enough.
+note 0049C840 If the memory begins later than the block's header does, the word before it has the block's address plus one.
+note 0049C924 Gives the free block at the open end back to the parent heap. Which end that is depends on the direction.
+note 0049CBE4 A negative alignment, or the heap's direction, makes it look from the other end. If nothing is found, a callback of the heap manager is told.
+note 0049C208 Shortens a used block at its end; what is cut off becomes a free block.
+note 0049C334 Shortens a used block at its beginning; what is cut off becomes a free block.
+note 0040A7EC Picks a sound object of the right type, throwing out one of lower priority if none is free, and prepares it to play.
+note 00412A3C If the memory for commands is full, sends off what is there and waits for the sound thread to be done with it.
+note 0040A588 If the sound's data is not loaded and its player has a heap, a task loads it first.
+note 0040B7B8 If data is not loaded and the sound's player has a heap, a task loads it first.
+note 00409F8C Divides the buffer between the wave sounds and their loaders.
+note 0040A35C Divides the buffer between the sequence sounds and their loaders.
+note 0040A180 Makes the sound players in the buffer, and for each as many heaps as it can play sounds.
+note 0010E3B0 Called when the game's state is put together for saving.
+note 0048C18C Makes the object behind 00716638 in the root task's heap.
+note 0010DBB4 Plays the events of an animation's name: called when an animation starts and while it runs.
+note 0010CF70 The address of a word in the thread's own memory; nothing calls it.
+note C_006F5240 Nintendo's sead::AudioFxObject.
+field nw::ut::internal::LinkListNode 0 nw::ut::internal::LinkListNode* mNext
+field nw::ut::internal::LinkListNode 4 nw::ut::internal::LinkListNode* mPrev
+field nw::ut::internal::LinkListImpl 0 u32 mCount
+field nw::ut::internal::LinkListImpl 4 nw::ut::internal::LinkListNode mNode
+field nw::snd::SoundHandle 0 nw::snd::internal::BasicSound* mSound
+field nw::snd::internal::MoveValue 0 f32 mOrigin
+field nw::snd::internal::MoveValue 4 f32 mTarget
+field nw::snd::internal::MoveValue 8 s32 mFrames
+field nw::snd::internal::MoveValue C s32 mCounter
+field nw::snd::internal::AmbientInfo 0 void* mParamUpdateCallback
+field nw::snd::internal::AmbientInfo 4 void* mArgUpdateCallback
+field nw::snd::internal::AmbientInfo 8 void* mArgAllocatorCallback
+field nw::snd::internal::AmbientInfo C void* mArg
+field nw::snd::internal::AmbientInfo 10 u32 mArgSize
+field nw::snd::internal::SequenceSoundInstanceManager 0 void* mBuffer
+field nw::snd::internal::SequenceSoundInstanceManager 4 u32 mBufferSize
+field nw::snd::internal::SequenceSoundInstanceManager 8 nw::ut::internal::LinkListImpl mPriorityList
+field nw::snd::internal::SequenceSoundInstanceManager 14 nw::ut::internal::LinkListImpl mFreeList
+field nw::snd::internal::WaveSoundInstanceManager 0 void* mBuffer
+field nw::snd::internal::WaveSoundInstanceManager 4 u32 mBufferSize
+field nw::snd::internal::WaveSoundInstanceManager 8 nw::ut::internal::LinkListImpl mPriorityList
+field nw::snd::internal::WaveSoundInstanceManager 14 nw::ut::internal::LinkListImpl mFreeList
+field nw::snd::internal::StreamSoundInstanceManager 0 void* mBuffer
+field nw::snd::internal::StreamSoundInstanceManager 4 u32 mBufferSize
+field nw::snd::internal::StreamSoundInstanceManager 8 nw::ut::internal::LinkListImpl mPriorityList
+field nw::snd::internal::StreamSoundInstanceManager 14 nw::ut::internal::LinkListImpl mFreeList
+field C_006F0580 4 nw::ut::internal::LinkListNode mPlayerCallbackLink
+field C_006F0580 C void* mBuffer
+field C_006F0580 10 u32 mBufferSize
+field C_006F0580 14 nw::ut::internal::LinkListImpl mFreeList
+field C_006F0580 20 nw::ut::internal::LinkListImpl mUsedList
+field C_006F0568 4 nw::ut::internal::LinkListNode mPlayerCallbackLink
+field C_006F0568 C void* mBuffer
+field C_006F0568 10 u32 mBufferSize
+field C_006F0568 14 nw::ut::internal::LinkListImpl mFreeList
+field C_006F0568 20 nw::ut::internal::LinkListImpl mUsedList
+field nw::snd::internal::driver::SoundThreadPlayerCallback 4 nw::ut::internal::LinkListNode mPlayerCallbackLink
+field nw::snd::internal::driver::StreamBufferPool 0 void* mBuffer
+field nw::snd::internal::driver::StreamBufferPool 4 u32 mBufferSize
+field nw::snd::internal::driver::StreamBufferPool 8 u32 mBlockSize
+field nw::snd::internal::driver::StreamBufferPool C u32 mBlockCount
+field nw::snd::internal::driver::StreamBufferPool 10 s32 mAllocCount
+field nw::snd::internal::driver::StreamBufferPool 14 u32 mAllocFlags
+field nw::snd::internal::PoolImpl 0 nw::snd::internal::PoolImpl* mNext
+field C_006F0410 4 C_006F0424* mSoundArchivePlayer
+field C_006F08E4 4 C_006F0914* mParser
+field C_006F08E4 8 nw::snd::internal::PoolImpl mTrackPool
+field nw::snd::SoundPlayer 0 nw::ut::internal::LinkListImpl mSoundList
+field nw::snd::SoundPlayer C nw::ut::internal::LinkListImpl mPriorityList
+field nw::snd::SoundPlayer 18 nw::ut::internal::LinkListImpl mFreeHeapList
+field nw::snd::SoundPlayer 24 nw::ut::internal::LinkListImpl mBusyHeapList
+field nw::snd::SoundPlayer 30 s32 mPlayableSoundCount
+field nw::snd::SoundPlayer 34 s32 mPlayableSoundLimit
+field nw::snd::SoundPlayer 38 s32 mPlayerHeapCount
+field nw::snd::SoundPlayer 3C f32 mVolume
+field nw::snd::SoundPlayer 40 f32 mLowPassFilterFrequency
+field nw::snd::SoundPlayer 44 s32 mBiquadFilterType
+field nw::snd::SoundPlayer 48 f32 mBiquadFilterValue
+field nw::snd::SoundPlayer 4C f32 mMainSend
+field nw::snd::SoundPlayer 50 f32 mFxSend[2]
+field nw::snd::SoundPlayer 58 bool mIsFirstComeBased
+field nw::snd::internal::ExternalSoundPlayer 0 nw::ut::internal::LinkListImpl mSoundList
+field nw::snd::internal::ExternalSoundPlayer C s32 mPlayableSoundCount
+field nw::snd::SoundArchiveFilesHook 4 bool mIsEnabled
+field nw::snd::SoundArchiveParametersHook 4 bool mIsEnabled
+field C_006F02A0 4 nw::snd::internal::SoundArchiveFileReader* mFileReader
+field C_006F02A0 8 nw::snd::SoundArchiveParametersHook* mParametersHook
+field nw::snd::internal::SoundArchiveFileReader 8 u32 mVersion
+field nw::snd::internal::SoundArchiveFileReader 3C nw::snd::internal::SoundArchiveInfoBlock* mInfoBlock
+field nw::snd::internal::SoundArchiveInfoBlock 4 u32 mSoundInfoTableOffset
+field nw::snd::internal::SoundArchiveInfoBlock C u32 mSoundGroupInfoTableOffset
+field nw::snd::internal::SoundArchiveInfoBlock 14 u32 mBankInfoTableOffset
+field nw::snd::internal::SoundArchiveInfoBlock 1C u32 mWaveArchiveInfoTableOffset
+field nw::snd::internal::SoundArchiveInfoBlock 24 u32 mGroupInfoTableOffset
+field nw::snd::internal::SoundArchiveInfoBlock 2C u32 mPlayerInfoTableOffset
+field nw::snd::internal::SoundArchiveInfoBlock 34 u32 mFileInfoTableOffset
+field nw::snd::internal::SoundArchiveInfoBlock 3C u32 mSoundArchivePlayerInfoOffset
+field nw::snd::SoundInfo 0 u32 mFileId
+field nw::snd::SoundInfo 4 u32 mPlayerId
+field nw::snd::SoundInfo 8 s32 mActorPlayerId
+field nw::snd::SoundInfo C s32 mPlayerPriority
+field nw::snd::SoundInfo 10 s32 mVolume
+field nw::snd::SoundInfo 14 u8 mPanMode
+field nw::snd::SoundInfo 15 u8 mPanCurve
+field nw::snd::SoundInfo 16 bool mIsFrontBypass
+field nw::snd::WaveSoundInfo 0 u32 mIndex
+field nw::snd::WaveSoundInfo 4 u32 mAllocTrackCount
+field nw::snd::WaveSoundInfo 8 u8 mChannelPriority
+field nw::snd::WaveSoundInfo 9 bool mIsReleasePriorityFix
+field nw::snd::SequenceSoundInfo 0 u32 mStartOffset
+field nw::snd::SequenceSoundInfo 4 u32 mBankIds[4]
+field nw::snd::SequenceSoundInfo 14 u32 mAllocTrackFlags
+field nw::snd::SequenceSoundInfo 18 u8 mChannelPriority
+field nw::snd::SequenceSoundInfo 19 bool mIsReleasePriorityFix
+field nw::snd::StreamSoundInfo 0 u16 mAllocTrackFlags
+field nw::snd::StreamSoundInfo 2 u16 mAllocChannelCount
+field nw::snd::StreamSoundInfo 38 f32 mPitch
+field nw::snd::StreamSoundInfo 3C u8 mMainSend
+field nw::snd::StreamSoundInfo 3D u8 mFxSend[2]
+field nw::snd::StreamSoundInfo 3F u8 mStreamType
+field nw::snd::StreamSoundInfo2 0 bool mIsLoop
+field nw::snd::StreamSoundInfo2 4 u32 mLoopStartFrame
+field nw::snd::StreamSoundInfo2 8 u32 mLoopEndFrame
+field nw::snd::SoundArchivePlayerInfo 0 s32 mSequenceSoundCount
+field nw::snd::SoundArchivePlayerInfo 4 s32 mSequenceTrackCount
+field nw::snd::SoundArchivePlayerInfo 8 s32 mStreamSoundCount
+field nw::snd::SoundArchivePlayerInfo C s32 mStreamTrackCount
+field nw::snd::SoundArchivePlayerInfo 10 s32 mStreamChannelCount
+field nw::snd::SoundArchivePlayerInfo 14 s32 mWaveSoundCount
+field nw::snd::SoundArchivePlayerInfo 18 s32 mWaveTrackCount
+field nw::snd::PlayerInfo 0 s32 mPlayableSoundCount
+field nw::snd::PlayerInfo 4 u32 mHeapSize
+field nw::snd::WaveArchiveInfo 0 u32 mFileId
+field nw::snd::WaveArchiveInfo 4 u32 mWaveCount
+field nw::snd::WaveArchiveInfo 8 bool mIsLoadIndividual
+field nw::snd::FileInfo 0 u32 mFileSize
+field nw::snd::FileInfo 4 u32 mOffset
+field nw::snd::FileInfo 8 char* mExternalPath
+field nw::snd::internal::LoadItemInfo 0 u32 mItemId
+field nw::snd::internal::LoadItemInfo 4 void* mAddress
+field nw::snd::internal::driver::WaveSoundLoaderArg 0 C_006F02A0* mSoundArchive
+field nw::snd::internal::driver::WaveSoundLoaderArg 4 C_006F0354* mSoundDataManager
+field nw::snd::internal::driver::WaveSoundLoaderArg 8 nw::snd::internal::LoadItemInfo* mWaveSoundFile
+field nw::snd::internal::driver::WaveSoundLoaderArg C nw::snd::SoundPlayer* mSoundPlayer
+field nw::snd::internal::driver::WaveSoundStartInfo 0 s32 mIndex
+field nw::snd::internal::driver::WaveSoundStartInfo 4 u8 mStartOffsetType
+field nw::snd::internal::driver::WaveSoundStartInfo 8 s32 mStartOffset
+field nw::snd::internal::driver::SequenceSoundStartInfo 0 s32 mSequenceOffset
+field nw::snd::internal::driver::SequenceSoundStartInfo 4 u8 mStartOffsetType
+field nw::snd::internal::driver::SequenceSoundStartInfo 8 s32 mStartOffset
+field nw::snd::internal::driver::SequenceSoundLoaderArg 0 C_006F02A0* mSoundArchive
+field nw::snd::internal::driver::SequenceSoundLoaderArg 4 C_006F0354* mSoundDataManager
+field nw::snd::internal::driver::SequenceSoundLoaderArg 8 nw::snd::internal::LoadItemInfo* mSequenceFile
+field nw::snd::internal::driver::SequenceSoundLoaderArg C nw::snd::internal::LoadItemInfo* mBankFiles[4]
+field nw::snd::internal::driver::SequenceSoundLoaderArg 1C nw::snd::SoundPlayer* mSoundPlayer
+field nw::snd::internal::driver::SequenceSoundFileSet 0 void* mSequenceFile
+field nw::snd::internal::driver::SequenceSoundFileSet 4 void* mBankFiles[4]
+field nw::snd::internal::driver::SequenceSoundFileSet 14 void* mWaveArchiveFiles[4]
+field nw::snd::internal::driver::SequenceSoundFileSet 24 bool mIsLoadIndividual[4]
+field nw::snd::internal::SequenceSoundFileReader 0 void* mFile
+field nw::snd::internal::SequenceSoundFileReader 4 void* mData
+field nw::snd::internal::SequenceSoundFileReader 8 nw::snd::internal::SequenceLabelTable* mLabels
+field nw::snd::internal::WaveSoundFileReader 0 void* mFile
+field nw::snd::internal::WaveSoundFileReader 4 void* mInfoBlock
+field nw::snd::internal::WaveArchiveFileReader 0 void* mFile
+field nw::snd::internal::WaveArchiveFileReader C bool mIsInitialized
+field nw::snd::StartInfoSequenceSound 0 void* mSequenceFile
+field nw::snd::StartInfoSequenceSound 4 char* mStartLabel
+field nw::snd::StartInfoSequenceSound 8 u32 mBankIds[4]
+field nw::snd::StartInfoWaveSound 0 void* mWaveFile
+field C_006F047C 4 C_006F04B8* mPlayerHeap
+field C_006F047C 8 nw::snd::SoundHandle* mGeneralHandle
+field C_006F047C C nw::snd::SoundHandle* mTempGeneralHandle
+field C_006F047C 10 nw::snd::SoundPlayer* mSoundPlayer
+field C_006F047C 14 C_006F0248* mSoundActor
+field C_006F047C 18 nw::snd::internal::ExternalSoundPlayer* mExternalSoundPlayer
+field C_006F047C 1C nw::snd::internal::AmbientInfo mAmbientInfo
+field C_006F047C 58 f32 mActorVolume
+field C_006F047C 5C f32 mActorPitch
+field C_006F047C 60 f32 mActorPan
+field C_006F047C 64 nw::snd::internal::MoveValue mFadeVolume
+field C_006F047C 74 nw::snd::internal::MoveValue mPauseFadeVolume
+field C_006F047C 94 bool mStartFlag
+field C_006F047C 95 bool mStartedFlag
+field C_006F047C 96 bool mAutoStopFlag
+field C_006F047C 97 bool mFadeOutFlag
+field C_006F047C 98 bool mPlayerAvailableFlag
+field C_006F047C 99 u8 mPriority
+field C_006F047C 9A s8 mBiquadFilterType
+field C_006F047C A0 s32 mAutoStopCounter
+field C_006F047C A4 u32 mUpdateCounter
+field C_006F047C AC u32 mSoundId
+field C_006F047C B0 u32 mInstanceId
+field C_006F047C B4 nw::snd::internal::MoveValue mExtMoveVolume
+field C_006F047C C4 f32 mInitialVolume
+field C_006F047C C8 f32 mExtPan
+field C_006F047C CC f32 mExtPitch
+field C_006F047C D0 f32 mLowPassFilterFrequency
+field C_006F047C D4 f32 mBiquadFilterValue
+field C_006F047C D8 f32 mMainSend
+field C_006F047C DC f32 mFxSend[2]
+field C_006F047C E4 f32 mExtSurroundPan
+field C_006F047C E8 void* mUserParam
+field C_006F047C EC u32 mUserParamSize
+field C_006F047C F0 void* mStopCallback
+field C_006F047C F4 nw::ut::internal::LinkListNode mPriorityLink
+field C_006F047C FC nw::ut::internal::LinkListNode mSoundPlayerPlayLink
+field C_006F047C 104 nw::ut::internal::LinkListNode mSoundPlayerPriorityLink
+field C_006F047C 10C nw::ut::internal::LinkListNode mExternalSoundPlayerLink
+field C_006F0248 4 C_006F0424* mSoundArchivePlayer
+field C_006F0248 8 nw::snd::internal::ExternalSoundPlayer mActorPlayers[4]
+field C_006F0248 48 f32 mVolume
+field C_006F0248 4C f32 mPitch
+field C_006F0248 50 f32 mPan
+field C_006F0424 4 C_006F02A0* mSoundArchive
+field C_006F0424 8 C_006F0410 mSequenceCallback
+field C_006F0424 10 void* mSequenceUserProcCallback
+field C_006F0424 14 void* mSequenceUserProcCallbackArg
+field C_006F0424 18 u32 mSoundPlayerCount
+field C_006F0424 1C nw::snd::SoundPlayer* mSoundPlayers
+field C_006F0424 20 nw::snd::internal::SequenceSoundInstanceManager mSequenceSoundInstanceManager
+field C_006F0424 40 C_006F0580 mSequenceSoundLoaderManager
+field C_006F0424 6C nw::snd::internal::WaveSoundInstanceManager mWaveSoundInstanceManager
+field C_006F0424 8C C_006F0568 mWaveSoundLoaderManager
+field C_006F0424 B8 nw::snd::internal::StreamSoundInstanceManager mStreamSoundInstanceManager
+field C_006F0424 D8 nw::snd::internal::driver::StreamBufferPool mStreamBufferPool
+field C_006F0424 F0 C_006F08E4* mSequenceTrackAllocator
+field C_006F0424 F4 C_006F08E4 mMmlSequenceTrackAllocator
+field C_006F0424 100 C_006F0914 mMmlParser
+field C_006F0424 104 void* mSetupBufferAddress
+field C_006F0424 108 u32 mSetupBufferSize
+field C_006F0424 10C u32 mSoundUserParamSize
+field C_006F0424 110 C_006F0354* mSoundDataManager
+field C_006F0424 114 nw::snd::SoundArchiveFilesHook* mSoundArchiveFilesHook
+field C_006F0354 C C_006F0690 mSoundArchiveLoader
+field C_006F0354 218 S_00569D94* mFileTable
+field C_006F0690 4 C_006F02A0* mSoundArchive
+field C_006F0690 8 u8 mStreamArea[512]
+field nw::snd::internal::DriverCommandManager 0 sead::BlockingQueue mSendQueue
+field nw::snd::internal::Command 0 nw::snd::internal::Command* mNext
+field nw::snd::internal::Command 4 s32 mId
+field nw::snd::internal::Command 8 s32 mTag
+field nw::snd::internal::Command C u32 mEndIndex
+field nw::ut::BinaryFileHeader 0 u32 mSignature
+field nw::ut::BinaryFileHeader 4 u16 mByteOrder
+field nw::ut::BinaryFileHeader 6 u16 mHeaderSize
+field nw::ut::BinaryFileHeader 8 u32 mVersion
+field nw::ut::BinaryFileHeader C u32 mFileSize
+field nw::ut::BinaryFileHeader 10 u16 mBlockCount
+field nw::snd::StartInfo 0 u32 mEnableFlags
+field nw::snd::StartInfo 4 u8 mStartOffsetType
+field nw::snd::StartInfo 8 s32 mStartOffset
+field nw::snd::StartInfo C u32 mPlayerId
+field nw::snd::StartInfo 10 s32 mPlayerPriority
+field nw::snd::StartInfo 14 s32 mActorPlayerId
+field nw::snd::StartInfo 18 nw::snd::StartInfoSequenceSound mSequenceSoundInfo
+field nw::snd::StartInfo 30 char* mStreamFilePath
+field nw::snd::StartInfo 34 void* mWaveFile
+field nw::snd::StartInfo 44 void* mStopCallback
+field nw::snd::StartInfoWaveSound 9 s8 mWaveType
+field nw::snd::internal::PlayerHeap C void* mStart
+field nw::snd::internal::PlayerHeap 10 void* mEnd
+field nw::snd::internal::PlayerHeap 14 void* mCurrent
+field nw::snd::internal::PlayerHeap 8 nw::snd::SoundPlayer* mSoundPlayer
+field nw::snd::internal::PlayerHeap 1C nw::ut::internal::LinkListNode mSoundPlayerLink
+field nw::snd::internal::driver::SoundThread 1D0 nw::ut::internal::LinkListImpl mPlayerCallbackList
+field nw::snd::internal::DriverCommandManager 34 s32 mSendMessages[32]
+field nw::snd::internal::DriverCommandManager B4 sead::BlockingQueue mReplyQueue
+field nw::snd::internal::DriverCommandManager E8 s32 mReplyMessages[33]
+field nw::snd::internal::DriverCommandManager 16C nw::snd::internal::Command* mCommandListBegin
+field nw::snd::internal::DriverCommandManager 170 nw::snd::internal::Command* mCommandListEnd
+field nw::snd::internal::DriverCommandManager 174 s32 mCommandTag
+field nw::snd::internal::DriverCommandManager 178 s32 mFinishedTag
+field nw::snd::internal::DriverCommandManager 17C u32* mCommandMemory
+field nw::snd::internal::DriverCommandManager 180 u32 mCommandMemoryWordCount
+field nw::snd::internal::DriverCommandManager 184 u32 mWriteIndex
+field nw::snd::internal::DriverCommandManager 188 u32 mReadIndex
+field nw::snd::internal::DriverCommandManager 18C bool mIsMemoryFull
+field nw::snd::internal::DriverCommandManager 18D bool mIsInitialized
+field nw::snd::SoundAmbientParam 0 f32 mVolume
+field nw::snd::SoundAmbientParam 4 f32 mPitch
+field nw::snd::SoundAmbientParam 8 f32 mPan
+field nw::snd::SoundAmbientParam C f32 mSurroundPan
+field nw::snd::SoundAmbientParam 10 f32 mFxSend
+field nw::snd::SoundAmbientParam 14 f32 mLowPassFilterFrequency
+field nw::snd::SoundAmbientParam 18 f32 mBiquadFilterValue
+field nw::snd::SoundAmbientParam 1C s32 mBiquadFilterType
+field nw::snd::SoundAmbientParam 20 s32 mPriority
+field C_006F047C 30 nw::snd::SoundAmbientParam mAmbientParam
+field C_006F047C 84 nw::snd::internal::MoveValue mMuteFadeVolume
+field C_006F047C 9B u8 mInitState
+field C_006F047C 9C u8 mPlayerState
+field C_006F047C 9D u8 mPauseState
+field C_006F047C 9E u8 mMuteState
+field C_006F047C 9F bool mUnpauseFlag
+field nw::snd::internal::BitFlag 0 u32 mFlags
+field nw::snd::internal::SoundInfoRecord C s32 mInfoType
+field nw::snd::internal::SoundInfoRecord 10 s32 mInfoOffset
+field nw::snd::internal::WaveSoundInfoRecord 8 nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::StreamSoundInfoRecord 0 u16 mAllocTrackFlags
+field nw::snd::internal::StreamSoundInfoRecord 2 u16 mAllocChannelCount
+field nw::snd::internal::StreamSoundInfoRecord 4 s32 mTrackInfoTableType
+field nw::snd::internal::StreamSoundInfoRecord 8 s32 mTrackInfoTableOffset
+field nw::snd::internal::StreamSoundInfoRecord C f32 mPitch
+field nw::snd::internal::StreamSoundInfoRecord 14 s32 mSendValueOffset
+field nw::snd::internal::StreamSoundInfoRecord 18 s32 mExtensionType
+field nw::snd::internal::StreamSoundInfoRecord 1C s32 mExtensionOffset
+field nw::snd::internal::SequenceSoundInfoRecord 4 s32 mBankIdTableOffset
+field nw::snd::internal::SequenceSoundInfoRecord 8 u32 mAllocTrackFlags
+field nw::snd::internal::SequenceSoundInfoRecord C nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::WaveArchiveInfoRecord 0 u32 mFileId
+field nw::snd::internal::WaveArchiveInfoRecord 4 bool mIsLoadIndividual
+field nw::snd::internal::WaveArchiveInfoRecord 8 nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::OldStreamSoundInfoRecord 0 u16 mAllocTrackFlags
+field nw::snd::internal::OldStreamSoundInfoRecord 2 u16 mAllocChannelCount
+field nw::snd::internal::OldStreamSoundInfoRecord 4 s32 mTrackInfoTableType
+field nw::snd::internal::OldStreamSoundInfoRecord 8 s32 mTrackInfoTableOffset
+field nw::snd::internal::OldStreamSoundInfoRecord 18 nw::snd::internal::BitFlag mOptions
+field C_006F0354 21C void* mFileManager
+field C_006F7418 10 sead::SafeString mName
+field C_006F7418 1C void* mStart
+field C_006F7418 20 u32 mSize
+field C_006F7418 24 C_006F7418* mParent
+field C_006F7418 28 sead::ListImpl mChildren
+field C_006F7418 34 s32 mChildrenOffset
+field C_006F7418 38 sead::ListNode mListNode
+field C_006F7418 40 sead::ListImpl mDisposers
+field C_006F7418 4C s32 mDisposersOffset
+field C_006F7418 50 s8 mDirection
+field C_006F7418 54 sead::CriticalSection mCriticalSection
+field C_006F7418 70 u32 mFlags
+field sead::MemBlock 0 sead::ListNode mListNode
+field sead::MemBlock 8 u32 mSize
+field sead::MemBlock C u32 mOffset
+field C_006F7584 74 u8 mFindMode
+field C_006F7584 78 sead::ListImpl mFreeList
+field C_006F7584 84 s32 mFreeListOffset
+field C_006F7584 88 sead::ListImpl mUseList
+field C_006F7584 94 s32 mUseListOffset
+field sead::Arena 0 void* mStart
+field sead::Arena 4 u32 mSize
+field sead::SystemInitializeArg 0 u32 mHeapSize
+field sead::SystemInitializeArg 4 sead::Arena* mArena
+field C_006CE244 4 sead::Heap* mHeap
+field C_006F7ADC 4 void* mObject
+field C_006F4EA8 10 C_006F4E30* mDevice
+field C_006F4EA8 14 C_006F4E30* mOriginalDevice
+field C_006F4EA8 38 u32 mDivSize
+field C_006F4E30 10 sead::ListNode mListNode
+field C_006F4E30 18 C_006F4E30* mSelf
+field C_006F4E30 1C sead::ListImpl* mList
+field C_006F4E30 20 sead::FixedSafeString<32> mDriveName
+field C_006F4E30 4C bool mIsPermitted
+field sead::FileLoadArg 0 sead::SafeString mPath
+field sead::FileLoadArg 8 u8* mBuffer
+field sead::FileLoadArg C u32 mBufferSize
+field sead::FileLoadArg 10 sead::Heap* mHeap
+field sead::FileLoadArg 14 s32 mAlignment
+field sead::FileLoadArg 18 u32 mDivSize
+field sead::FileLoadArg 1C u32 mReadSize
+field sead::FileLoadArg 20 u32 mRoundupSize
+field sead::FileLoadArg 24 bool mNeedUnload
+field sead::FileDeviceMgr 10 sead::ListImpl mDevices
+field sead::FileDeviceMgr 1C sead::FileDevice* mDefaultDevice
+field sead::FileDeviceMgr 20 sead::FileDevice* mMainDevice
+field sead::FileDeviceMgr 24 void* mRomArchiveBuffer
+field sead::ResourceMgr 10 sead::ListImpl mFactories
+field C_006F58A8 50 sead::FileDevice* mFileDevice
+field C_006F7140 50 s32 mLastResult
+field C_006F7DB0 4 bool mIsResetReserved
+field C_006F7DB0 8 s32 mResetParameter
+field C_006F7DB0 1C sead::TaskMgr* mTaskMgr
+field C_006F7DB0 20 sead::MethodTreeMgr* mMethodTreeMgr
+field C_006F7DB0 24 sead::Heap* mMethodTreeMgrHeap
+field sead::TaskMgrInitializeArg 0 s32 mMaxCreateNum
+field sead::TaskMgrInitializeArg 4 s32 mStackSize
+field sead::TaskMgrInitializeArg 8 s32 mPriority
+field sead::TaskMgrInitializeArg C void* mRootTaskArg
+field sead::TaskMgrInitializeArg 10 sead::Heap* mHeap
+field C_006F55C8 48 void* mDrawLockCallback
+field C_006F7E20 20 sead::Thread* mMainThread
+field C_006F7E20 24 sead::ThreadLocalStorage mCurrentThread
+field sead::ResourceMgr 34 C_006F5CE4* mNullResourceFactory
+field sead::Graphics 10 sead::Thread* mLockThread
+field sead::Graphics 14 s32 mLockCount
+field sead::Graphics 18 sead::CriticalSection mCriticalSection
+field sead::Graphics 34 void* mLockCallback
+field FadeBgmVolumeAction 4 f32 mTime
+field FadeBgmVolumeAction 8 s32 mKind
+field FadeBgmVolumeAction C f32 mVolume
+field FadeBgmVolumeAction 10 s32 mFrames
+field sead::HeapMgr 4 S_0010983C_4* mAllocFailedCallback
+field C_006F7DB0 10 sead::ListImpl mResetSlots
+field C_006F7E20 14 sead::ListImpl mThreads
+field Fader 14 S_C_006F43D0_14* mCallback
+field sead::TickTime 0 s64 mTick
+field sead::ThreadLocalStorage 0 s32 mSlot
+field nw::snd::internal::FileAddressTable 0 u32 mCount
+field nw::snd::internal::FileAddressTable 4 void* mAddresses[1]
+field nw::snd::internal::SequenceLabelTable 0 s32 mCount
+field C_006F5240 C sead::Heap* mHeap
+field C_006F5240 10 sead::ListNode mListNode
+field C_006F5240 4 void* mFx
+field C_006F5240 8 void* mBuffer
+slot C_006F047C C void initialize()
+slot C_006F047C 10 void finalize()
+slot C_006F047C 14 bool isPrepared()
+slot C_006F047C 18 bool isAttachedTempSpecialHandle()
+slot C_006F047C 1C void detachTempSpecialHandle()
+slot C_006F047C 20 void* getBasicSoundPlayer()
+slot C_006F047C 24 void onUpdatePlayerPriority()
+slot C_006F047C 28 void updateMoveValue()
+slot C_006F047C 2C void onUpdateParam()
+slot C_006F047C 30 void updateParam()
+slot C_006F0354 8 void invalidateData(void* start, void* end)
+slot C_006F0354 10 void* getFileAddressFromTable(u32 fileId)
+slot C_006F0354 14 void* getFileAddressImpl(u32 fileId)
+slot C_006F7418 10 void destroy()
+slot C_006F7418 14 u32 adjust()
+slot C_006F7418 18 void* tryAlloc(u32 size, s32 alignment)
+slot C_006F7418 1C void free(void* memory)
+slot C_006F7418 20 void* resizeFront(void* memory, u32 size)
+slot C_006F7418 24 void* resizeBack(void* memory, u32 size)
+slot C_006F7418 28 void freeAll()
+slot C_006F7418 2C void* getStartAddress()
+slot C_006F7418 30 void* getEndAddress()
+slot C_006F7418 34 u32 getSize()
+slot C_006F7418 38 u32 getFreeSize()
+slot C_006F7418 3C u32 getMaxAllocatableSize(s32 alignment)
+slot C_006F7418 40 bool isInclude(const void* address)
+slot C_006F7418 44 bool isFreeable()
+slot C_006F7418 48 bool isResizable()
+slot C_006F7418 4C bool isAdjustable()
+slot C_006CE244 0 void* alloc(u32 size, s32 alignment)
+slot C_006CE244 4 void free(void* memory)
+slot C_006F7ADC 0 void invoke()
+slot C_006F4E30 20 bool doIsMatchDevice(const sead::FileHandle* handle)
+slot C_006F4E30 24 bool doIsAvailable()
+slot C_006F4E30 28 u8* doLoad(sead::FileLoadArg* arg)
+slot C_006F58A8 2C sead::FileDevice* doOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag)
+slot C_006F58A8 30 bool doClose(sead::FileHandle* handle)
+slot C_006F58A8 34 bool doRead(u32* outReadSize, sead::FileHandle* handle, u8* buffer, u32 size)
+slot C_006F58A8 48 bool doGetFileSize(u32* outSize, sead::FileHandle* handle)
+slot C_006F58A8 4C bool doIsExistFile(bool* outIsExisting, const sead::SafeString& path)
+slot C_006F7140 2C sead::FileDevice* doOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag)
+slot C_006F7140 30 bool doClose(sead::FileHandle* handle)
+slot C_006F7140 34 bool doRead(u32* outReadSize, sead::FileHandle* handle, u8* buffer, u32 size)
+slot C_006F7140 48 bool doGetFileSize(u32* outSize, sead::FileHandle* handle)
+slot C_006F7140 4C bool doIsExistFile(bool* outIsExisting, const sead::SafeString& path)
+slot C_006F5160 2C sead::FileDevice* doOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag)
+slot C_006F5160 30 bool doClose(sead::FileHandle* handle)
+slot C_006F5160 34 bool doRead(u32* outReadSize, sead::FileHandle* handle, u8* buffer, u32 size)
+slot C_006F5160 48 bool doGetFileSize(u32* outSize, sead::FileHandle* handle)
+slot C_006F5160 4C bool doIsExistFile(bool* outIsExisting, const sead::SafeString& path)
+slot C_006F53F0 70 const char* getArchiveName()
+slot C_006F7DB0 14 void createSystemTasks(sead::TaskBase* rootTask, s32* arg)
+slot C_006F7DB0 34 void procReset()
+slot C_006F55C8 38 s32 createControllerMgr(sead::TaskBase* rootTask)
+slot C_006F55C8 58 void waitForStartDisplayLoop()
+slot C_006F7DB0 10 void runWithHeap(sead::Heap* heap, sead::SafeString* rootTaskArg, void* arg)
+slot FadeBgmVolumeAction 0 void execute()
+func 0040D650 void nw::snd::internal::BasicSound::setPriority(u8 priority, s32 ambientPriority)
+func 0040D818 void nw::snd::internal::BasicSound::setAmbientInfo(nw::snd::internal::AmbientInfo* ambientInfo)
+func 0040D908 void nw::snd::internal::BasicSound::detachSoundActor()
+func 0040D914 void nw::snd::internal::BasicSound::setInitialVolume(f32 volume)
+func 0040D970 void nw::snd::internal::BasicSound::setPlayerPriority(u8 priority)
+func 0040D9A0 static s32 nw::snd::internal::BasicSound::getAmbientPriority(nw::snd::internal::AmbientInfo* ambientInfo, u32 soundId)
+func 0040D9EC bool nw::snd::internal::BasicSound::isAttachedGeneralHandle()
+func 0040DA2C bool nw::snd::internal::BasicSound::isAttachedTempGeneralHandle()
+func 0040D9E4 void nw::snd::internal::BasicSound::detachTempGeneralHandle()
+func 0040DA20 void nw::snd::internal::BasicSound::detachExternalSoundPlayer()
+func 00407A1C void nw::snd::internal::BasicSound::detachGeneralHandle()
+func 00412C0C void nw::snd::internal::BasicSound::setPanMode(u8 panMode)
+func 0040D5F4 void nw::snd::internal::BasicSound::setPanCurve(u8 panCurve)
+func 0040D864 void nw::snd::internal::BasicSound::setFrontBypass(bool isFrontBypass)
+func 001110BC void nw::snd::internal::BasicSound::stop(s32 fadeFrames)
+func 0040DA3C void nw::snd::internal::BasicSound::pause(bool flag, s32 fadeFrames)
+func 0011224C void nw::snd::SoundPlayer::sortPriorityList(nw::snd::internal::BasicSound* sound)
+func 00112274 void nw::snd::SoundPlayer::insertPriorityList(nw::snd::internal::BasicSound* sound)
+func 00407AB8 void nw::snd::SoundPlayer::stopAllSound(s32 fadeFrames)
+func 00407AF4 void nw::snd::SoundPlayer::pauseAllSound(bool flag, s32 fadeFrames)
+func 00407B38 void nw::snd::SoundPlayer::setBiquadFilter(s32 type, f32 value)
+func 00407B44 bool nw::snd::SoundPlayer::appendSound(nw::snd::internal::BasicSound* sound)
+func 00407C04 bool nw::snd::SoundPlayer::canPlaySound(s32 startPriority)
+func 00407C6C void nw::snd::SoundPlayer::setPlayableSoundCount(s32 count)
+func 00407CB8 void nw::snd::SoundPlayer::freePlayerHeap(nw::snd::internal::PlayerHeap* heap)
+func 00407CEC nw::snd::internal::PlayerHeap* nw::snd::SoundPlayer::allocPlayerHeap()
+func 00407D18 void nw::snd::SoundPlayer::appendPlayerHeap(nw::snd::internal::PlayerHeap* heap)
+func 00407DD8 void nw::snd::SoundPlayer::sortPriorityList(bool isReverse)
+func 00407FA4 nw::snd::SoundPlayer::SoundPlayer()
+func 00407A24 void nw::snd::SoundHandle::detachSound()
+func 00407A60 void nw::snd::SoundHandle::attachSound(nw::snd::internal::BasicSound* sound)
+func 00407A8C void nw::snd::SoundHandle::attachSoundAsTempHandle(nw::snd::internal::BasicSound* sound)
+func 00412744 bool nw::snd::internal::ExternalSoundPlayer::appendSound(nw::snd::internal::BasicSound* sound)
+func 00412814 bool nw::snd::internal::ExternalSoundPlayer::canPlaySound(s32 startPriority)
+func 004128D8 nw::snd::internal::BasicSound* nw::snd::internal::ExternalSoundPlayer::getLowestPrioritySound()
+func 00412924 void nw::snd::internal::ExternalSoundPlayer::finalize(nw::snd::SoundActor* actor)
+func 0010D3B0 nw::snd::internal::ExternalSoundPlayer::ExternalSoundPlayer()
+func 00111EF0 void nw::ut::internal::LinkListImpl::erase(nw::ut::internal::LinkListNode* node)
+func 00112364 void nw::ut::internal::LinkListImpl::insert(nw::ut::internal::LinkListNode* at, nw::ut::internal::LinkListNode* node)
+func 0040A7EC s32 nw::snd::SoundArchivePlayer::setupSoundImpl(nw::snd::SoundHandle* handle, u32 soundId, nw::snd::internal::AmbientInfo* ambientInfo, nw::snd::SoundActor* actor, bool holdFlag, nw::snd::StartInfo* startInfo)
+func 0040A588 s32 nw::snd::SoundArchivePlayer::prepareWaveSoundImpl(nw::snd::internal::WaveSound* sound, nw::snd::SoundInfo* soundInfo, nw::snd::WaveSoundInfo* waveSoundInfo, s32 startOffsetType, s32 startOffset, nw::snd::StartInfoWaveSound* externalInfo)
+func 0040B28C s32 nw::snd::SoundArchivePlayer::prepareStreamSoundImpl(nw::snd::internal::StreamSound* sound, nw::snd::SoundInfo* soundInfo, nw::snd::StreamSoundInfo* streamSoundInfo, nw::snd::StreamSoundInfo2* streamSoundInfo2, s32 startOffsetType, s32 startOffset, void* externalInfo)
+func 0040B7B8 s32 nw::snd::SoundArchivePlayer::prepareSequenceSoundImpl(nw::snd::internal::SequenceSound* sound, nw::snd::SoundInfo* soundInfo, nw::snd::SequenceSoundInfo* sequenceSoundInfo, s32 startOffsetType, s32 startOffset, nw::snd::StartInfoSequenceSound* externalInfo)
+func 00409F8C bool nw::snd::SoundArchivePlayer::setupWaveSound(s32 count, void** buffer, void* bufferEnd)
+func 0040A180 bool nw::snd::SoundArchivePlayer::setupSoundPlayer(nw::snd::SoundArchive* archive, void** buffer, void* bufferEnd)
+func 0040A35C bool nw::snd::SoundArchivePlayer::setupSequenceSound(s32 count, void** buffer, void* bufferEnd)
+func 0040BD34 bool nw::snd::SoundArchivePlayer::setupUserParamForBasicSound(void** buffer, void* bufferEnd, u32 userParamSize)
+func 0040C38C bool nw::snd::SoundArchivePlayer::setupMram(nw::snd::SoundArchive* archive, void* buffer, u32 size, u32 userParamSize)
+func 0041044C void nw::snd::internal::SequenceSound::setup(nw::snd::internal::driver::MmlSequenceTrackAllocator* trackAllocator, u32 allocTracks, nw::snd::internal::SequenceNoteOnCallback* callback, u8 channelPriority, bool isReleasePriorityFix, void* userProcCallback, void* userProcCallbackArg)
+func 004104C4 void nw::snd::internal::SequenceSound::prepare(nw::snd::internal::driver::SequenceSoundFileSet* files, nw::snd::internal::driver::SequenceSoundStartInfo* startInfo)
+func 00410300 void nw::snd::internal::SequenceSound::registerDataLoadTask(nw::snd::internal::driver::SequenceSoundLoaderArg* loaderArg, nw::snd::internal::driver::SequenceSoundStartInfo* startInfo)
+func 0041DEEC void nw::snd::internal::WaveSound::prepare(void* waveSoundFile, void* waveFile, nw::snd::internal::driver::WaveSoundStartInfo* startInfo, u8 waveType)
+func 0041DD74 void nw::snd::internal::WaveSound::registerDataLoadTask(nw::snd::internal::driver::WaveSoundLoaderArg* loaderArg, nw::snd::internal::driver::WaveSoundStartInfo* startInfo)
+func 0041DDF4 void nw::snd::internal::WaveSound::setChannelPriority(u8 priority, bool isReleasePriorityFix)
+func 00412BB4 static nw::snd::internal::DriverCommandManager* nw::snd::internal::DriverCommandManager::getInstance()
+func 00412A3C nw::snd::internal::Command* nw::snd::internal::DriverCommandManager::allocCommand(s32 wordCount)
+func 00412D94 void* nw::snd::internal::DriverCommandManager::tryAllocMemory(s32 wordCount)
+func 00412C68 s32 nw::snd::internal::DriverCommandManager::pushCommand(nw::snd::internal::Command* command)
+func 00412C8C s32 nw::snd::internal::DriverCommandManager::flushCommand(bool isForced)
+func 00412EF4 void nw::snd::internal::DriverCommandManager::waitCommandReply(s32 tag)
+func 00412E2C void nw::snd::internal::DriverCommandManager::recvCommandReply()
+func 00412FD4 nw::snd::internal::DriverCommandManager::DriverCommandManager()
+func 004129E0 void nw::snd::internal::DriverCommandManager::initialize(void* memory, u32 size)
+func 00414FF0 static nw::snd::internal::driver::SoundThread* nw::snd::internal::driver::SoundThread::getInstance()
+func 00415658 void nw::snd::internal::driver::SoundThread::registerPlayerCallback(nw::snd::internal::driver::SoundThreadPlayerCallback* callback)
+func 0040EF54 void nw::snd::internal::StreamSound::setup(nw::snd::internal::driver::StreamBufferPool* bufferPool, s32 allocChannelCount, u16 allocTrackFlags, f32 pitch, void* trackInfos, u8 streamType, bool isLoop, u32 loopStartFrame, u32 loopEndFrame, u8 mainSend, u8* fxSend)
+func 0040F028 void nw::snd::internal::StreamSound::prepare(s32 startOffsetType, s32 startOffset, void* fileStream)
+func 0041B564 nw::snd::internal::driver::SequenceSoundLoaderArg::SequenceSoundLoaderArg(nw::snd::SoundArchive* soundArchive, nw::snd::SoundDataManager* soundDataManager, nw::snd::internal::LoadItemInfo* sequenceFile, nw::snd::internal::LoadItemInfo* bankFiles, nw::snd::SoundPlayer* soundPlayer)
+func 00569A64 bool nw::snd::SoundArchive::readStreamSoundInfo(u32 soundId, nw::snd::StreamSoundInfo* info)
+func 00569BBC bool nw::snd::SoundArchive::readWaveSoundInfo(u32 soundId, nw::snd::WaveSoundInfo* info)
+func 00569C10 bool nw::snd::SoundArchive::readSoundGroupInfo(u32 groupId, void* info)
+func 00569C64 bool nw::snd::SoundArchive::readSoundArchivePlayerInfo(nw::snd::SoundArchivePlayerInfo* info)
+func 00569CB0 bool nw::snd::SoundArchive::readStreamSoundInfo2(u32 soundId, nw::snd::StreamSoundInfo2* info)
+func 0056CE98 u32 nw::snd::SoundArchive::getWaveArchiveCount()
+func 0056D220 void* nw::snd::SoundArchive::getWaveArchiveIdTable(u32 itemId)
+func 00569658 bool nw::snd::SoundArchive::isAvailable()
+func 00569668 bool nw::snd::SoundArchive::readBankInfo(u32 bankId, void* info)
+func 005696BC bool nw::snd::SoundArchive::readGroupInfo(u32 groupId, void* info)
+func 00569AB8 bool nw::snd::SoundArchive::readWaveArchiveInfo(u32 waveArchiveId, nw::snd::WaveArchiveInfo* info)
+func 00569B0C bool nw::snd::SoundArchive::readFileInfo(u32 fileId, nw::snd::FileInfo* info)
+func 0056CAD4 const char* nw::snd::SoundArchive::getItemLabel(u32 itemId)
+func 0056CB18 s32 nw::snd::SoundArchive::getSoundType(u32 soundId)
+func 0056CD08 u32 nw::snd::SoundArchive::getPlayerCount()
+func 0056CAB8 u32 nw::snd::SoundArchive::getFileCount()
+func 0056CBF8 u32 nw::snd::SoundArchive::getItemFileId(u32 itemId)
+func 0056CE2C bool nw::snd::internal::SoundArchiveFileReader::readSoundGroupInfo(u32 groupId, void* info)
+func 0056D228 void* nw::snd::internal::SoundArchiveFileReader::getWaveArchiveIdTable(u32 itemId)
+func 0056D38C bool nw::snd::internal::SoundArchiveFileReader::readSoundArchivePlayerInfo(nw::snd::SoundArchivePlayerInfo* info)
+func 0056B41C void* nw::snd::internal::SoundArchiveInfoBlock::getWaveArchiveInfo(u32 waveArchiveId)
+func 0056B464 void* nw::snd::internal::SoundArchiveInfoBlock::getSoundArchivePlayerInfo()
+func 0041297C nw::snd::internal::WaveSoundFileReader::WaveSoundFileReader(void* file)
+func 0056C5EC bool nw::snd::internal::WaveSoundFileReader::readNoteInfo(void* info, s32 waveSoundIndex, s32 noteIndex)
+func 0041365C nw::snd::internal::SequenceSoundFileReader::SequenceSoundFileReader(void* file)
+func 0056BAF0 bool nw::snd::internal::SequenceSoundFileReader::getOffsetByLabel(const char* label, u32* outOffset)
+func 004134E4 nw::snd::internal::WaveArchiveFileReader::WaveArchiveFileReader(void* file, bool isLoadIndividual)
+func 0056C9A4 void* nw::snd::internal::WaveArchiveFileReader::getWaveFile(s32 waveIndex)
+func 0041343C void* nw::snd::internal::WaveArchiveFileReader::setWaveFile(s32 waveIndex, void* waveFile)
+func 0056C424 void* nw::snd::internal::SoundArchiveLoader::getFileAddressFromItem(u32 itemId)
+func 00569D88 void* nw::snd::SoundDataManager::getFileAddress(u32 fileId)
+func 00569D68 u32 nw::snd::SoundDataManager::getRequiredMemSize(nw::snd::SoundArchive* soundArchive)
+func 00409348 bool nw::snd::SoundDataManager::initialize(nw::snd::SoundArchive* soundArchive, void* buffer, u32 size)
+func 0040959C void nw::snd::SoundDataManager::finalize()
+func 00409DE4 bool nw::snd::SoundArchivePlayer::initialize(S_00409DE4* param)
+func 0040C0CC void nw::snd::SoundArchivePlayer::finalize()
+func 0040BE08 void nw::snd::SoundArchivePlayer::update()
+func 00409F74 nw::snd::SoundPlayer* nw::snd::SoundArchivePlayer::getSoundPlayer(u32 playerId)
+func 0041D790 void nw::snd::internal::driver::MmlSequenceTrackAllocator::create(void* buffer, u32 size)
+func 0041D5DC static s32 nw::snd::internal::driver::MmlParser::parseAllocTrack(void* sequenceData, s32 offset, u32* outTrackFlags)
+func 0040E800 bool nw::snd::internal::PlayerHeap::create(void* buffer, u32 size)
+func 00569B68 bool nw::snd::SoundArchive::readSequenceSoundInfo(u32 soundId, nw::snd::SequenceSoundInfo* info)
+func 00569710 bool nw::snd::SoundArchive::readSoundInfo(u32 soundId, nw::snd::SoundInfo* info)
+func 00569764 bool nw::snd::SoundArchive::readPlayerInfo(u32 playerId, nw::snd::PlayerInfo* info)
+func 0056CDC0 bool nw::snd::internal::SoundArchiveFileReader::readWaveSoundInfo(u32 soundId, nw::snd::WaveSoundInfo* info)
+func 0056CEB4 bool nw::snd::internal::SoundArchiveFileReader::readStreamSoundInfo(u32 soundId, nw::snd::StreamSoundInfo* info)
+func 0056D128 bool nw::snd::internal::SoundArchiveFileReader::readWaveArchiveInfo(u32 waveArchiveId, nw::snd::WaveArchiveInfo* info)
+func 0056D164 bool nw::snd::internal::SoundArchiveFileReader::readStreamSoundInfo2(u32 soundId, nw::snd::StreamSoundInfo2* info)
+func 0056D31C bool nw::snd::internal::SoundArchiveFileReader::readSequenceSoundInfo(u32 soundId, nw::snd::SequenceSoundInfo* info)
+func 00111EA8 f32 nw::snd::internal::MoveValue::getValue()
+func 0040D5E4 void nw::snd::internal::BasicSound::setLowPassFilterFrequency(f32 frequency)
+func 0040D5EC void nw::snd::internal::BasicSound::setMainSend(f32 mainSend)
+func 0040D80C void nw::snd::internal::BasicSound::start()
+func 0040D8C0 void nw::snd::internal::BasicSound::setSurroundPan(f32 surroundPan)
+func 0040DB44 void nw::snd::internal::BasicSound::setPan(f32 pan)
+func 0040E1A8 void nw::snd::internal::BasicSound::setPitch(f32 pitch)
+func 0040E1B0 void nw::snd::internal::BasicSound::setFxSend(s32 bus, f32 fxSend)
+func 0040E1BC void nw::snd::internal::BasicSound::moveVolume(s32 frames, f32 volume)
+func 0040D930 void nw::snd::SoundPlayer::removeSound(nw::snd::internal::BasicSound* sound)
+func 0040D9FC void nw::snd::internal::ExternalSoundPlayer::removeSound(nw::snd::internal::BasicSound* sound)
+func 003E696C void nw::ut::internal::LinkListImpl::eraseNode(nw::ut::internal::LinkListNode* node)
+func 003E69B8 void nw::ut::internal::LinkListImpl::eraseRange(nw::ut::internal::LinkListNode* begin, nw::ut::internal::LinkListNode* end)
+func 0040E208 nw::snd::internal::BasicSound::BasicSound()
+func 00407D4C void nw::snd::SoundPlayer::update()
+func 0041568C void nw::snd::internal::driver::SoundThread::unregisterPlayerCallback(nw::snd::internal::driver::SoundThreadPlayerCallback* callback)
+func 0041D7F4 void nw::snd::internal::driver::MmlSequenceTrackAllocator::destroy(void* buffer, u32 size)
+func 00419668 void nw::snd::internal::driver::StreamBufferPool::initialize(void* buffer, u32 size, s32 blockCount)
+func 004197A0 void nw::snd::internal::driver::StreamBufferPool::finalize()
+func 004196EC void* nw::snd::internal::driver::StreamBufferPool::alloc()
+func 004196AC void nw::snd::internal::driver::StreamBufferPool::free(void* block)
+func 0056BA1C static void* nw::snd::internal::SequenceSoundFileReader::getDataBlock(nw::ut::BinaryFileHeader* file)
+func 0056BA88 static void* nw::snd::internal::SequenceSoundFileReader::getLabelBlock(nw::ut::BinaryFileHeader* file)
+func 0056A244 static void* nw::snd::internal::WaveSoundFileReader::getInfoBlock(nw::ut::BinaryFileHeader* file)
+func 00413C2C static s32 nw::snd::internal::findBankWaveArchive(nw::snd::internal::LoadItemInfo* outWaveArchive, bool* outIsLoadIndividual, void* bankFile, nw::snd::SoundArchive* soundArchive, nw::snd::internal::SoundArchiveLoader* loader)
+func 00413D54 static void* nw::snd::internal::findWaveSoundWaveFile(void* waveSoundFile, s32 waveSoundIndex, nw::snd::SoundArchive* soundArchive, nw::snd::internal::SoundArchiveLoader* loader)
+func 0056D40C bool nw::snd::internal::BitFlag::getValue(u32* outValue, s32 bit)
+func 0056B4A0 u8 nw::snd::internal::WaveSoundInfoRecord::getChannelPriority()
+func 0056B4C8 s32 nw::snd::internal::WaveSoundInfoRecord::isReleasePriorityFix()
+func 0056B4F4 void* nw::snd::internal::StreamSoundInfoRecord::getSendValue()
+func 0056B500 void* nw::snd::internal::StreamSoundInfoRecord::getTrackInfoTable()
+func 0056B51C void* nw::snd::internal::StreamSoundInfoRecord::getExtension()
+func 0056B658 s32 nw::snd::internal::WaveArchiveInfoRecord::getWaveCount()
+func 0056B678 void nw::snd::internal::SequenceSoundInfoRecord::getBankIds(u32* outBankIds)
+func 0056B6D8 s32 nw::snd::internal::SequenceSoundInfoRecord::getStartOffset()
+func 0056B6F8 s32 nw::snd::internal::SequenceSoundInfoRecord::getChannelPriority()
+func 0056B754 s32 nw::snd::internal::OldStreamSoundInfoRecord::getLoopEndFrame()
+func 0056B774 s32 nw::snd::internal::OldStreamSoundInfoRecord::getLoopStartFrame()
+func 0056B794 s32 nw::snd::internal::OldStreamSoundInfoRecord::getStreamType()
+func 0056B7BC void* nw::snd::internal::OldStreamSoundInfoRecord::getTrackInfoTable()
+func 0056B9C4 nw::snd::internal::WaveSoundInfoRecord* nw::snd::internal::SoundInfoRecord::getWaveSoundInfo()
+func 0056B9F8 nw::snd::internal::StreamSoundInfoRecord* nw::snd::internal::SoundInfoRecord::getStreamSoundInfo()
+func 0056BA04 nw::snd::internal::SequenceSoundInfoRecord* nw::snd::internal::SoundInfoRecord::getSequenceSoundInfo()
+func 0056BA10 nw::snd::internal::OldStreamSoundInfoRecord* nw::snd::internal::SoundInfoRecord::getOldStreamSoundInfo()
+func 0056B8D4 s32 nw::snd::internal::SoundInfoRecord::getSoundType()
+func 0056AF9C nw::snd::internal::SoundInfoRecord* nw::snd::internal::SoundArchiveInfoBlock::getSoundInfo(u32 soundId)
+func 0010DF58 sead::Heap::Heap(const sead::SafeString& name, sead::Heap* parent, void* start, u32 size, s8 direction, bool isLockEnabled)
+func 0049B044 void sead::Heap::dispose(void* begin, void* end)
+func 0049B0E4 void sead::Heap::destruct()
+func 0010CD0C sead::ExpHeap::ExpHeap(const sead::SafeString& name, sead::Heap* parent, void* start, u32 size, s8 direction, bool isLockEnabled)
+func 0010CBE8 void sead::ExpHeap::createMaxSizeFreeMemBlock()
+func 0010F0A8 void sead::ExpHeap::pushToFreeList(sead::MemBlock* block)
+func 0010F130 void sead::ExpHeap::joinFreeMemBlocks()
+func 0049C4BC sead::MemBlock* sead::ExpHeap::allocFromHead(u32 size, s32 alignment)
+func 0049C5BC sead::MemBlock* sead::ExpHeap::allocFromTail(u32 size)
+func 0049C724 sead::MemBlock* sead::ExpHeap::allocFromTail(u32 size, s32 alignment)
+func 00580204 void sead::ExpHeap::walkUseList()
+func 005802E8 void sead::ExpHeap::walkFreeList()
+func 005804EC sead::MemBlock* sead::ExpHeap::findFreeMemBlockFromHead(u32 size, s32 findMode)
+func 00580588 sead::MemBlock* sead::ExpHeap::findFreeMemBlockFromHead(u32 size, s32 alignment, s32 findMode)
+func 00580654 sead::MemBlock* sead::ExpHeap::findFreeMemBlockFromTail(u32 size, s32 alignment, s32 findMode)
+func 0049C82C static s32 sead::ExpHeap::compareMemBlockAddress(const sead::MemBlock* a, const sead::MemBlock* b)
+func 0010CC7C static sead::ExpHeap* sead::ExpHeap::tryCreate(void* address, u32 size, const sead::SafeString& name, bool isLockEnabled)
+func 0010B954 static sead::ExpHeap* sead::ExpHeap::tryCreate(u32 size, const sead::SafeString& name, sead::Heap* parent, s8 direction, bool isLockEnabled)
+func 0010D8FC static void sead::HeapMgr::initialize(sead::Arena* arena)
+func 0010D978 static void sead::HeapMgr::initialize(u32 size)
+func 0010E0B8 void sead::Arena::initialize(u32 size)
+func 0010EE40 void* nn::os::getDeviceMemoryAddress()
+func 0010DA24 sead::TickTime::TickTime()
+func 0010CDB8 void sead::initializeSystem(const sead::SystemInitializeArg& arg)
+func 0010B480 void sead::initializeSystemManagers(const sead::SystemInitializeArg& arg)
+func 0010D5C8 void sead::createGlobalRandom(sead::Heap* heap)
+func 00489F08 u8* sead::FileDevice::tryLoad(sead::FileLoadArg* arg)
+func 00489F28 sead::FileDevice* sead::FileDevice::tryOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag, u32 divSize)
+func 0048A08C bool sead::FileDevice::tryClose(sead::FileHandle* handle)
+func 00489F74 bool sead::FileDevice::tryRead(u32* outReadSize, sead::FileHandle* handle, u8* buffer, u32 size)
+func 00489CB0 bool sead::FileDevice::tryGetFileSize(u32* outSize, sead::FileHandle* handle)
+func 00489CE0 bool sead::FileDevice::tryIsExistFile(bool* outIsExisting, const sead::SafeString& path)
+func 0057D224 bool sead::FileDevice::isAvailable()
+func 0048A1AC u32 sead::FileHandle::read(u8* buffer, u32 size)
+func 0048A1EC bool sead::FileHandle::tryRead(u32* outReadSize, u8* buffer, u32 size)
+func 0048E620 void sead::FileDeviceMgr::unmount(sead::FileDevice* device)
+func 0048E59C sead::FileDevice* sead::FileDeviceMgr::tryOpen(sead::FileHandle* handle, const sead::SafeString& path, s32 openFlag, u32 divSize)
+func 0010D638 void sead::FileDeviceMgr::mount(sead::FileDevice* device, const sead::SafeString& driveName)
+func 0010C930 static sead::FileDeviceMgr* sead::FileDeviceMgr::createInstance(sead::Heap* heap)
+func 0010C894 static void sead::ResourceMgr::createInstance(sead::Heap* heap)
+func 0010D3F0 sead::ResourceMgr::ResourceMgr()
+func 0010D78C sead::MainFileDevice::MainFileDevice(sead::Heap* heap)
+func 0010CAE0 sead::RomFileDeviceBase::RomFileDeviceBase(const sead::SafeString& driveName)
+func 0058FA08 void deleteArray(void* memory)
+func 0058FA5C void deleteObject(void* memory)
+func 0049CE98 static sead::TaskMgr* sead::TaskMgr::createInstance(sead::TaskMgrInitializeArg* arg)
+func 0049DE34 void sead::TaskMgr::destroyAllAndCreateRoot()
+func 0010D3D0 void lockGraphics(bool isLocking)
+func 0010EDCC sead::ThreadLocalStorage::ThreadLocalStorage()
+func 003CD95C void sead::ThreadLocalStorage::free()
+func 0010D0EC void nn::svc::breakProgram(s32 reason)
+func 0010EAE8 s32 nn::svc::getThreadId(u32* outThreadId, s32 threadHandle)
+func 0010D11C s32* nn::fs::getUserSession()
+func 0010D0F4 s32 nn::fs::getRomRequiredMemorySize(s32 maxFile, s32 maxDirectory, bool isCacheUsed)
+func 0010D150 void nn::fs::mountRom(s32 maxFile, s32 maxDirectory, void* memory, u32 memorySize, bool isCacheUsed)
+func 0010DC6C s32 nn::fs::getRomRequiredMemorySize(s32 maxFile, s32 maxDirectory, bool isCacheUsed, void* path)
+func 0010DDF0 s32 nn::fs::mountRom(const char* archiveName, s32 maxFile, s32 maxDirectory, void* memory, u32 memorySize, bool isCacheUsed)
+func 0010EB00 s32 nn::fs::registerArchive(const char* archiveName, void* archive, bool a3, bool a4)
+func 0010EC5C s32 nn::fs::openRomArchive(void** outArchive, s32 maxFile, s32 maxDirectory, void* memory, u32 memorySize, bool isCacheUsed, void* path)
+func 0010D18C void* nn::fnd::convertFreeBlockToUsedBlock(nn::fnd::ExpHeapBlockLists* lists, nn::fnd::ExpHeapBlock* freeBlock, void* memory, s32 size, s32 isFromTail)
+func 0056B3E0 void* nw::snd::internal::SoundArchiveInfoBlock::getSoundGroupInfo(u32 groupId)
+func 0056AEF8 void* nw::snd::internal::SoundArchiveInfoBlock::getBankInfo(u32 bankId)
+func 0056B488 void* nw::snd::internal::SoundArchiveInfoBlock::getSoundGroupInfoTable()
+func 0056CEA0 u32 nw::snd::internal::SoundArchiveFileReader::getWaveArchiveCount()
+func 0040A32C s32 nw::snd::SoundArchivePlayer::setupSound(nw::snd::SoundHandle* handle, u32 soundId, bool isHeld, nw::snd::StartInfo* startInfo)
+func 004095FC void nw::snd::SoundDataManager::~SoundDataManager()
+func 0010C7E0 void BgmMgr::fadeVolume(s32 frames, f32 volume)
+func 004EA9FC void SoundMgr::fadeBgmVolume(s32 frames, f32 volume)
+func 0056BAF8 bool nw::snd::internal::SequenceLabelTable::getOffset(const char* label, u32* outOffset)
+func 0010E3B0 void S_0010E3B0::writeSaveData(void* dest)
+var 007A3778 nw::snd::internal::DriverCommandManager sDriverCommandManager
+var 007153D0 sead::ResourceMgr* sResourceMgr
+var 007153D4 sead::IDisposer* sResourceMgrDisposer
+var 00714F90 sead::FileDeviceMgr* sFileDeviceMgr
+var 00714F94 sead::IDisposer* sFileDeviceMgrDisposer
+var 00715388 sead::Random* sGlobalRandom
+var 0071538C sead::IDisposer* sGlobalRandomDisposer
+var 00715214 sead::Arena* sArena
+var 0079E03C sead::Arena sDefaultArena
+var 0079E064 sead::CriticalSection sHeapTreeLock
+var 00714EE8 sead::ControllerMgr* sControllerMgr
+var 0079E048 s32 sRootHeapNum
+var 0079E04C s32 sRootHeapMax
+var 0079E050 sead::Heap** sHeapMgrRootHeaps
+var 0079E080 s32 sIndependentHeapNum
+var 0079E088 sead::Heap** sIndependentHeaps
+var 00715218 sead::HeapMgr sHeapMgrInstance
+var 00725974 sead::SafeString sEmptyString
+var 0071612C u16 sUsedThreadLocalSlots
+var 006B2DAC s32 sCurrentThreadHandle
+var 00715458 s64 sTicksPerSecond
+var 007166B0 bool sIsArenaInitialized
+local 0040A7EC soundInfo=bb8 loopInfo=b8c typeInfo=b78 work=b74 startOffsetType=16,0.1.k-152 startOffset=16,0.2.k-148 playerPriority=16,0.6.k-128 actorPlayerId=16,0.10.k-188 enableFlags=23,0.0.r1 priority=3a,0.1.r9 ambientPriority=3a,0.2.r5 prioritySum=45,0.1.k-104 isHookOff=176,0.1.r5 bankId1=1d2,0.0.r0 sound=8b,0.2.r7 startPriority=45,0.2.r11 result=1db,0.9.r6 bankId0=1cf,0.0.r0 bankId2=1d5,0.0.r0 otherSequencePriority=9f,0.3.r0 otherWavePriority=147,0.3.r2 otherStreamPriority=f2,0.3.r0 sequenceAmbientPriority=80,0.2.r11 streamAmbientPriority=d3,0.2.r10 streamPriority=d3,0.4.k-196
+local 0040A588 hasPlayerHeap=e,0.0.k-60 startOffsetValue=0,0.6.r11 waveSoundItem=b50 driverStartInfo=b48 itemLabel=14,0.2.r0 result=66,1.0.r0 driverOffsetType=6b,1.0.r0 hookWaveSoundData=21,1.0.r0 hookWaveArchiveData=30,1.0.r0 waveSoundData=28,0.0.r9 waveArchiveData=37,0.1.r1 isLoadNeeded=0,0.3.r10 loaderArg=b78 waveArchiveReader=b70
+local 0040B7B8 sequenceReader=bd0 banks=bc0 waveArchives=b78 files=ba0 sequenceOffset=b54 isLoadIndividual=b50 allocTrackFlags=b4c sequenceItem=b48 driverStartInfo=b40 result=70,1.0.r0 hasPlayerHeap=47,0.0.k-196 bankFile=87,0.0.r9 waveArchiveFile=8d,1.0.r0 bank=d4,0.0.r7 driverOffsetType=110,1.0.r0 sequenceData=0,0.3.r11 itemLabel2=5d,0.4.r8 bankData=dd,0.2.r2 hookBankFile=81,1.0.r0 isLoadNeeded=116,0.0.r1
+local 0040B28C driverStreamType=5,1.0.r0 result=111,0.20.r0 loopStartFrame=a6,0.4.r1 externalPath=e9,0.1.r1 driverOffsetType=c6,1.0.r4 fileStream=e0,0.7.r3 args=bd4
+local 00407B44 startPriority=0,0.6.r6 lowest=e,0.1.r0 lowestPriority=11,0.4.r1
+local 00407C04 lowest=6,0.1.r2 lowestPriority=9,0.4.r0
+local 00412744 startPriority=0,0.6.r6 victim=1d,0.0.r0 lowest=e,0.2.r2 lowestPriority=e,0.1.r3 priority=14,0.3.r1 lastLowestPriority=14,0.4.F0
+local 004128D8 lowestPriority=0,0.2.r3 lowest=0,0.3.r0 priority=8,0.3.r2 lastLowestPriority=8,0.4.F0
+local 00409F8C soundBufferSize=7,0.5.r0 soundBufferEnd=7,0.6.r9 soundCount=11,0.7.r7 loaderBufferSize=29,0.9.r11 loaderAddress=3b,0.2.r4 loaderCount=3b,0.7.r7 sound=1c,1.0.r2
+local 0040A35C soundBufferSize=7,0.4.r11 soundBufferEnd=7,0.6.r9 soundCount=11,0.6.r7 loaderBufferSize=28,0.10.r0 loaderAddress=65,0.7.r4 loaderBuffer=3a,0.5.k-64 loaderCount=3a,0.6.r7
+local 0040A180 playerInfo=b40 playerCount=8,0.2.r10 playerBufferEnd=8,0.9.r0 player=21,0.2.k-72 heapObjectEnd=3a,0.1.r2 heapBuffer=45,0.2.r1 heapBufferEnd=45,0.5.r2 isCreated=4f,0.4.F0 heap=56,0.0.r1 newPlayer=1c,1.0.r1 newHeap=41,1.0.r9
+local 0040BD34 alignedParamSize=4,0.1.r12 result=30,1.0.r0
+local 0040C38C buffers=b70 playerInfo=b5c streamSoundAddress=23,0.0.r4 streamSoundBufferSize=27,0.3.r0 streamSoundBuffer=30,0.2.r11 soundCount=30,0.6.r7 trackBufferSize=50,0.4.r2 isOk=67,0.5.r0
+local 0056CEB4 soundInfo=0,0.3.r0 trackCount=2f,0.0.r11 soundType=7,0.0.r0 oldStreamSoundInfo=67,0.0.r0 unused2=67,0.0.r1 channelCount=84,0.0.r12 unused3=0,0.3.r2 sendValues=1e,0.5.r0 trackInfo=34,0.3.r1 trackEntry=3b,0.0.r0 trackRecord=3e,1.1.r0 trackTable=2d,0.0.r6
+local 0056D228 groupInfo=2d,0.1.r0 tableOffset=34,0.0.r1 record=31,1.1.r0 waveGroupInfo=15,0.2.r0 waveRecord=20,1.1.r0
+local 00412A3C reply=b20 command=d,0.0.r0 next=12,0.0.r1 endIndex=16,0.0.r0 tag=25,0.3.r5 command2=29,0.1.r0 reply2=29,0.3.r2 next2=2f,0.0.r1 endIndex2=33,0.0.r0 newWriteIndex=45,0.0.r3
+local 0056BA88 block=0,0.2.r5 blockIndex=0,0.5.r1 entryWord=d,0.0.r1 blockOffset=f,1.0.r1
+local 0056A244 block=0,0.3.r0 blockIndex=0,0.6.r1 entryWord=e,0.0.r1 blockOffset=10,1.0.r1
+local 0056BA1C block=0,0.3.r0 blockIndex=0,0.6.r1 entryWord=e,0.0.r1 blockOffset=10,1.0.r1
+local 0056D40C isSet=0,0.0.r5 valueIndex=0,0.2.r3 bitsLeft=10,0.0.r4
+local 00112274 priority=6,0.3.r2 other=a,0.1.r3 ownPriority=24,0.0.r4 otherPriority=26,0.0.r3 ownPriority2=12,0.0.r5 otherPriority2=14,0.0.r3
+local 0048E718 taskName=b118 createArg=b98 classId=b18 controllerMgrTask=0,0.18.r4
+local 0048E7E4 ticksPerSecond=0,0.3.r1 waitHigh=0,0.8.r5 waitLow=25,0.0.r0
+local 0049C208 isDone=0,0.6.r0 isIncluded=0,0.7.F0 isLockNeeded=a,0.3.r1 block=16,0.1.r5 restSize=23,0.1.r2 blockMemory=36,0.3.r0 result=27,0.2.r4
+local 0049C334 isDone=0,0.6.r0 isIncluded=0,0.7.F0 isLockNeeded=a,0.3.r1 restSize=23,0.3.r8 result=30,0.2.r4
+local 0049C4BC memory=8,0.3.r0 alignedMemory=8,0.6.r1 restSize=8,0.10.r6 blockMemory=2a,0.2.r0
+local 0049C5BC found=0,0.3.r4 zero=0,0.4.r12 block=b,1.1.r0 blockSize=10,0.0.r2 prevNode=26,0.2.r0 restSize=2e,0.1.r0 blockMemory=32,0.4.r2 usedBlock=32,0.5.r4
+local 0049C724 headerSize=8,0.2.r0 memory=8,0.5.r2 paddedSize=8,0.9.r2 restSize=15,0.0.r1 usedBlock=15,0.3.r4
+local 0049C840 isIncluded=2,0.6.F0 isLockNeeded=e,0.0.r1 wordBefore=16,0.0.r0
+local 0049C924 isLockNeeded=a,1.0.r1 lastFree=26,1.1.r0 lastUsed=2f,1.1.r1 firstFree=1b,1.1.r0 firstUsed=4f,1.1.r1 newSize=72,0.0.r6 newStart=57,0.17.r0
+local 0049CBE4 alignedSize=b48 failedArg=b44 neededSize=0,0.4.r0 absAlignment=1c,0.1.r1 wrongBits=1c,0.3.F0 isLockNeeded=28,0.6.r1 directedAlignment=76,0.0.r6 blockSize=3a,0.0.r8 memory=83,0.1.r8 blockMemory=5b,0.0.r0
+local 0058035C absAlignment=0,0.3.r0 wrongBits=0,0.5.F0 isLockNeeded=c,1.0.r1 directedAlignment=11,0.1.r2 block=2d,1.0.r1 blockSize=36,0.0.r2 prevNode=4c,0.2.r1
+local 00580588 found=0,0.1.r0 block=0,0.5.r12 blockSize=8,0.0.r9 memory=b,0.2.r4
+local 00580654 found=0,0.1.r0 block=5,1.0.r12 blockSize=f,0.0.r4 memory=12,0.4.r2 prevNode=30,0.2.r12
+local 0010DF58 isLockNeeded=2d,0.3.r1 isParentLockNeeded=3c,0.3.r1
+local 0010CD0C isLockNeeded=0,0.29.r0
+local 0049CB68 isLockNeeded=0,0.4.r1
+local 0049B0E4 isLockNeeded=0,0.5.r1 isParentLockNeeded=13,0.3.r1
+local 0049B044 disposer=0,0.9.r0
+local 0010D638 isEmpty=0,0.16.r0 lastList=42,0.1.r5
+local 0049DE34 rootTask=0,0.4.r4 list=1a,0.0.r1 list2=2b,0.0.r1 list3=3c,0.0.r1 list4=4d,0.0.r1 rootHeap=5f,0.1.r0
+local 004A12E0 initArg=b38 methodTreeHeap=0,0.18.r5 stackSize=0,0.40.r0 priority=29,0.0.r0
+local 004A1270 callback=9,0.2.r0
+local 004A15B8 thread=6,0.0.r0 isAllDone=f,0.1.r5 thread2=12,0.0.r0 threadState=12,0.2.r0 thread3=23,0.0.r0
+local 0010E1CC threadId=b18 result=0,0.7.r0 mainThread=a,0.4.r0
+local 0010DA24 tickLow=0,0.1.r0 tickHigh=0,0.1.r1
+local 0010D18C usedStart=0,0.1.r6 freeEnd=0,0.5.r8 usedEnd=0,0.6.r5 freeStart=0,0.9.r4 frontSize=10,0.1.r10 usedBlock=14,0.1.r12 backSize=2e,0.0.r4 usedSize=46,0.1.r4 word=4d,0.1.r3 pairsLeft=51,0.0.r4 attribute=57,0.11.r1 nextOfFront=23,1.0.r10 nextOfBack=3c,1.0.r4 nextOfUsed=6c,1.0.r3
+local 0010DC6C pathArgs=b60 file=b48 session=b38 result=0,0.29.r0 fileHandle=1d,0.1.r7 cacheSize=27,0.1.r0 requiredSize=2a,0.13.r6 directoryTableSize=43,0.4.r2 fileTableSize=43,0.5.r0 storage=22,1.0.r7
+local 0010DDF0 archive=b24 path=b20 result=0,0.12.r0 registerResult=15,0.4.r0
+local 0010EC5C file=b38 session=b28 result=11,0.29.r4 openResult=11,0.28.r0 storageResult=32,0.6.r0 initializeResult=3c,0.6.r0 storage=46,0.0.r0
+local 0010EB00 name=b20 nameLow=f,0.2.r12 nameHigh=f,0.3.r14 result=34,1.0.r0 entry=38,0.0.r2 entryArchive=38,0.2.F0 newEntry=44,0.0.r1 index=f,0.4.r0 index2=20,0.5.r0
+local 0010C930 fileDeviceMgr=b,1.1.r4 romMemorySize=1e,0.7.r0 romMemory=1e,0.11.r0 mainFileDevice=1e,0.23.r0
+local 00409454 waveArchiveInfo=b44 waveArchiveReader=b38 entryOffset=e,0.1.r3 address=e,0.3.r1
+local 0010D3F0 factory=1d,1.0.r5 nameBuffer=36,0.6.r8 nameLength=36,0.10.r6 nameBufferSize=4b,0.1.r0 lastList=59,0.1.r7
+local 0010E2A4 currentThread=9,0.1.r0 currentHeap=c,1.0.r0 foundInCurrent=f,0.1.r0 found=1e,0.2.r0 rootHeap=18,0.3.r4 rootHeapsEnd=18,0.4.r6 independentHeap=27,0.3.r4 independentHeapsEnd=27,0.4.r6

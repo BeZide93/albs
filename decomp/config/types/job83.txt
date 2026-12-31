@@ -1,0 +1,320 @@
+class 006F0D18 TalkButton
+class 006F13E0 PlayRecordWindow
+class 006F0E0C StaffCreditTitle
+class 006EB0BC TransformTracker
+class 006EB0CC StageMosaicOutWhiteFader
+class S_004A8304 CollisionBodyListNode
+same S_0042A260_ ContactInfo
+same S_0042AFC4_ ContactInfo
+same S_0042A9F0 CollisionShapeCapsule
+same S_0042ADDC CollisionShapePlane
+same S_0042AD18 CollisionShapePlane
+same S_0042D218 CollisionShapeSphere
+same S_0042D464 CollisionShapeCapsule
+same S_0042D464_ sead::Vector3f
+same S_0042B5DC CollisionShapeSphere
+same S_0042B834 CollisionShapePlane
+same S_0042BB2C CollisionShapeCapsule
+same S_0042BB2C_ ContactInfo
+same S_0042C2DC CollisionShapeSphere
+same S_0042C2DC_ ContactInfo
+same S_0042C7B8 ContactInfo
+same S_0042E2E8 CollisionShapePlane
+same S_0042E4CC_ SphereSweepQuery
+same S_00589A8C SweepQuery
+same S_00431F44 SweepQuery
+same S_0049EE84 sead::BoundBox3f
+same S_0049F090 sead::Vector3f
+same S_00589A74 CollisionBody
+same S_00589A74_10 KclShape
+same S_00589A74_18 CollisionShape
+same S_00589A74_ sead::BoundBox3f
+same S_0042D064 CollisionShapeCylinder
+same S_00589A58 CollisionBody
+same S_00472BE4_ sead::Vector2f
+same S_00472BE4 ItemSelectBalloon
+same S_00578DAC ItemSelectBalloon
+same S_00231320 TalkButton
+same S_00425BEC TalkButton
+same S_00425C38 TalkButton
+same S_00570138 TalkButton
+same S_0057014C TalkButton
+same S_00425C38_ MessageWriter
+same S_00425C38_74 GameTextBox
+same S_00425C38__0 GameTagProcessor
+same S_004288A4 MessageText
+same S_004288A4_0 MessageWriter
+same S_00429A80 NewSoundList
+same S_00429B64 sead::Vector3f
+same S_00429EB4 Drawable
+same S_00429EB4_ Drawable
+same S_00429EE4 Drawable
+same S_00429EE4_ Drawable
+same S_00429F14_0 Drawable
+same S_00429F14__0 Drawable
+enum Collision/CollisionShapeType u16 { cCollisionShapeType_Point = 1, cCollisionShapeType_Plane = 5, cCollisionShapeType_Sphere = 6, cCollisionShapeType_Cylinder = 7, cCollisionShapeType_Box = 8, cCollisionShapeType_Capsule = 9 }
+size S_0042AFC4 1C
+size TalkButton 7C
+size StaffCreditTitle 2C
+size TransformTracker 90
+size CollisionBodyListNode 10
+file F_0042A260 Collision/CheckSphereBox
+file F_0042B128 Collision/CheckCylinderBox
+file F_0042C2DC Collision/CheckSphereCylinder
+file F_0042D5B0 Collision/CheckShapes
+file CollisionBody Collision/CollisionBody
+file C_006F0C90 Menu/ItemButton
+file F_004234F8 Menu/ItemButtonBarOut
+file F_0042383C Menu/ItemButtonStates
+file F_00423DAC Menu/ItemButtonOpen
+file C_006F0CD4 Menu/ItemSlider
+file F_00424E10 Menu/ItemSliderInvalid
+file F_0042533C Menu/ItemSliderPush
+file C_006F0D18 Message/TalkButton
+file C_006F101C Menu/CollectTutorial
+file C_006EA688 Message/KinStaShopTalker
+file F_00427688 Menu/ItemLevel
+file C_006F2C50 Menu/SRCSettingBottom
+file C_006F13E0 Layout/PlayRecordWindow
+file C_006F0E0C Layout/StaffCreditTitle
+file F_00429A80 Sound/NewSoundList
+file C_006EB0BC Actor/TransformTracker
+file C_006EB0CC Scene/StageMosaicOutWhiteFader
+file F_00429EB4 Message/MessageWriterPage
+note CollisionShapeCylinder An upright cylinder: mSize is its diameter and its height.
+note 004363B4 Shows the contact from the other shape's side.
+note 0042DD38 Dispatches on the kinds of the two shapes; the normal points from the second to the first one.
+note 0042AFC4 Points and cylinders are never hit by a line.
+note 0042E170 The first box counts as the sphere around it, whose contact point must then lie in the box.
+note 0042D8F4 outRate is how far along the segment the nearest point lies, from 0 to 1.
+note 0042DA98 The rates are how far along each segment its nearest point lies, from 0 to 1.
+note 0042B128 The box is taken as upright.
+note 0068A458 Returns how long the vector was; out stays as it was if that is 0.
+note ItemButton.mModeAnim Whether touching the button opens the item screen or the shortcut list.
+note ItemButton.mTouchStartY The middle of the button: above it the pen scrolls the shortcut list up, below it down.
+note ItemSlider.mIndex How many rows are left out of the shortcut list, from 0 to 4.
+note ItemSlider.mTouchOffset How far from the slider's middle the pen holds it.
+note ItemSlider.mDemoTouchX Where the pen would be if the player did what the demo shows.
+note TalkButton One of the answers that a talk window offers.
+note TalkButton.mIsYes No for the answer that stands for calling it off: the B button picks it, too, and it sounds different.
+note CollectTutorial Tells on the upper screen what a thing on the gear screen is and what it does.
+note SRCSettingBottom The lower window for setting up the own Shadow Link for StreetPass: what other players get to see of it.
+note 0046EEE0 Without a Shadow Link of one's own there is only a message instead of the numbers.
+note PlayRecordWindow The window with the messages on the player's record after the staff roll.
+note TransformTracker How a part of an actor turned and moved in this frame, so that what touches it goes along. A RotationTracker with a position of its own; Stalblind's shield has one.
+note TransformTracker.mTurn From mPrevRotation to mRotation; it is worked out when it is asked for.
+note TransformTracker.mIsOrthonormal Then the transpose does for the inverse.
+note StageMosaicOutWhiteFader Fades out to white as a mosaic of the world, whose pictures are in the stage manager's heap.
+note 00429EE4 By the 64 bits of mSortKey and mMaterialSortKey.
+note CollisionBody Something solid: ground and walls from a file (mKclShape) or a simple shape (mShape).
+note 00589A74 The room that the body takes up in the world.
+field CollisionShape 54 CollisionShapeType mType
+field CollisionLine 4 sead::Vector3f mStart
+field CollisionLine 10 sead::Vector3f mEnd
+field CollisionShapePlane 64 f32 mDistance
+field CollisionShape 10 sead::Vector3f mPrevPosition
+field CollisionShape 1C sead::Vector3f mLastPosition
+field CollisionShape 30 bool mIsPlaced
+field CollisionBody 24 u16 mUserData
+field ItemButton 5C ItemMenu* mMenu
+field ItemButton 60 ItemIcon mIcon
+field ItemButton B0 LayoutAnim mAnim
+field ItemButton BC LayoutAnim mModeAnim
+field ItemButton C8 LayoutAnim mScrollTopAnim
+field ItemButton D4 LayoutAnim mScrollBottomAnim
+field ItemButton E0 nw::lyt::Pane* mButtonPane
+field ItemButton F4 s16 mTapFrames
+field ItemButton F6 bool mIsY
+field ItemButton F7 bool mIsEnabled
+field ItemSlider 44 ItemMenu* mMenu
+field ItemSlider 48 LayoutAnim mAnim
+field ItemSlider 54 f32 mPositions[5]
+field ItemSlider 68 f32 mTouchOffset
+field ItemSlider 6C f32 mStepWidth
+field ItemSlider 70 f32 mDemoTouchX
+field ItemSlider 74 f32 mDemoSpeed
+field ItemSlider 78 u8 mIndex
+field ItemSlider 79 bool mIsEnabled
+field MenuSaveData 104 u8 mSliderIndex
+field ItemSelectBalloon B8 LayoutAnim mDecideAnim
+field ItemSelectBalloon C4 LayoutAnim mButtonAnim
+field ItemSelectBalloon D0 nw::lyt::Pane* mDecidePane
+field TalkButton 5C LayoutAnim mAnim
+field TalkButton 68 LayoutAnim mLoopAnim
+field TalkButton 74 GameTextBox* mText
+field TalkButton 78 bool mIsYes
+field TalkButton 79 bool mIsEnabled
+field CollectTutorial 74 LayoutAnim mIconAnim
+field CollectTutorial 80 LayoutAnim mChangeAnim
+field CollectTutorial 8C MessageWriter* mNameWriter
+field CollectTutorial 90 MessageWriter* mInstructionWriter
+field CollectTutorial 94 GameTextBox* mNameText
+field CollectTutorial 98 GameTextBox* mInstructionText
+field SRCSettingBottom 78 LayoutAnim mLoopAnim
+field SRCSettingBottom AC GameTextBox* mNoInfoText
+field StaffCreditTitle 20 LayoutAnim mInOutAnim
+field TransformTracker 4 Actor* mActor
+field TransformTracker 8 sead::Matrix33f mPrevRotation
+field TransformTracker 2C sead::Matrix33f mRotation
+field TransformTracker 50 sead::Matrix33f mTurn
+field TransformTracker 74 bool mIsDirty
+field TransformTracker 75 bool mIsOrthonormal
+field TransformTracker 78 sead::Vector3f mPrevPosition
+field TransformTracker 84 sead::Vector3f mPosition
+field RotationTracker 8 sead::Matrix33f mPrevRotation
+field RotationTracker 2C sead::Matrix33f mRotation
+field RotationTracker 50 sead::Matrix33f mTurn
+field RotationTracker 75 bool mIsOrthonormal
+field CollisionBodyListNode 0 sead::ListNode mNode
+field CollisionBodyListNode 8 CollisionBody* mBody
+field CollisionBodyListNode C sead::ListImpl* mList
+field CollisionBody 30 CollisionBodyListNode mListNode
+slot CollisionBody 08 bool checkSphere(sead::BoundBox3f* correction, SphereSweepQuery* query, CollisionShapeSphere* sphere)
+slot CollisionBody 0C bool checkLine(sead::BoundBox3f* correction, SweepQuery* query)
+slot TransformTracker 00 void getMove(sead::Vector3f* out, sead::Vector3f* position)
+slot TransformTracker 04 void savePrevious()
+func 0042A260 bool checkSphereBox(CollisionShapeSphere* sphere, CollisionShapeOrientedBox* box, ContactInfo* contact)
+func 0042A9F0 bool checkCapsuleBox(CollisionShapeCapsule* capsule, CollisionShapeOrientedBox* box, ContactInfo* contact)
+func 0042AD18 bool checkSpherePlane(CollisionShapeSphere* sphere, CollisionShapePlane* plane, ContactInfo* contact)
+func 0042ADDC bool checkCapsulePlane(CollisionShapeCapsule* capsule, CollisionShapePlane* plane, ContactInfo* contact)
+func 0042AFC4 bool checkLineShape(CollisionLine* line, CollisionShape* shape, ContactInfo* contact)
+func 0042BD5C bool checkRayBox(CollisionShapeOrientedBox* box, sead::Vector3f* start, sead::Vector3f* direction, ContactInfo* contact, f32 length, f32 margin)
+func 0042CF00 bool checkRayPlane(CollisionShapePlane* plane, sead::Vector3f* start, sead::Vector3f* direction, ContactInfo* contact, f32 length)
+func 0042D218 bool checkRaySphere(CollisionShapeSphere* sphere, sead::Vector3f* start, sead::Vector3f* direction, ContactInfo* contact, f32 length)
+func 0042D464 bool checkRayCapsule(CollisionShapeCapsule* capsule, sead::Vector3f* start, sead::Vector3f* direction, ContactInfo* contact, f32 length)
+func 0042B5DC bool checkSpheres(CollisionShapeSphere* sphere, CollisionShapeSphere* other, ContactInfo* contact)
+func 0042B9C8 bool checkSphereCapsule(CollisionShapeSphere* sphere, CollisionShapeCapsule* capsule, ContactInfo* contact)
+func 0042BB2C bool checkCapsules(CollisionShapeCapsule* capsule, CollisionShapeCapsule* other, ContactInfo* contact)
+func 0042CBE4 bool checkBoxPoint(CollisionShapeOrientedBox* box, sead::Vector3f* point, ContactInfo* contact, f32 margin)
+func 0042D5B0 f32 calcSqDistanceToLine(sead::Vector3f* point, sead::Vector3f* start, sead::Vector3f* direction, f32* outDistance)
+func 0042D668 bool checkSpherePoint(CollisionShapeSphere* sphere, sead::Vector3f* point, ContactInfo* contact)
+func 0042D8F4 f32 calcSqDistanceToSegment(sead::Vector3f* point, sead::Vector3f* start, sead::Vector3f* end, f32* outRate, sead::Vector3f* outDirection)
+func 0042DA98 f32 calcSqDistanceOfSegments(sead::Vector3f* startA, sead::Vector3f* endA, sead::Vector3f* startB, sead::Vector3f* endB, f32* outRateA, f32* outRateB)
+func 0042DD38 bool checkShapes(CollisionShape* shape, CollisionShape* other, ContactInfo* contact)
+func 0042E170 bool checkBoxes(CollisionShapeOrientedBox* box, CollisionShapeOrientedBox* other, ContactInfo* contact)
+func 0042E2E8 bool checkBoxPlane(CollisionShapeOrientedBox* box, CollisionShapePlane* plane, ContactInfo* contact)
+func 004363B4 void ContactInfo::flip()
+func 0049EE84 bool checkSegmentBoundBox(sead::Vector3f* segment, sead::BoundBox3f* box, f32* outNear, f32* outFar)
+func 0049F090 bool checkRayBoundBox(sead::Vector3f* start, sead::Vector3f* direction, sead::Vector3f* min, sead::Vector3f* max, f32 minRate, f32 maxRate, f32* outNear, f32* outFar)
+func 00589A74 sead::BoundBox3f* CollisionBody::getBounds()
+func 0042D064 bool checkCylinders(CollisionShapeCylinder* cylinder, CollisionShapeCylinder* other, ContactInfo* contact)
+func 0042B128 bool checkCylinderBox(CollisionShapeCylinder* cylinder, CollisionShapeOrientedBox* box, ContactInfo* contact)
+func 0042B834 bool checkCylinderPlane(CollisionShapeCylinder* cylinder, CollisionShapePlane* plane, ContactInfo* contact)
+func 0042C2DC bool checkSphereCylinder(CollisionShapeSphere* sphere, CollisionShapeCylinder* cylinder, ContactInfo* contact)
+func 0042C7B8 bool checkCapsuleCylinder(CollisionShapeCapsule* capsule, CollisionShapeCylinder* cylinder, ContactInfo* contact)
+func 0042D784 bool checkCylinderPoint(CollisionShapeCylinder* cylinder, sead::Vector3f* point, ContactInfo* contact)
+func 0068A458 f32 calcNormalized(sead::Vector3f* out, sead::Vector3f* vector)
+func 00589A58 sead::Vector3f* CollisionBody::getKclPosition()
+func 00423F68 ItemButton::ItemButton(AnimLayout* parent, const sead::SafeString& name, ItemMenu* menu, bool isY)
+func 00425388 ItemSlider::ItemSlider(AnimLayout* parent, const sead::SafeString& name, ItemMenu* menu)
+func 0051B220 void MenuMgr::decideItemSelectBalloon()
+func 0051B6D0 void MenuMgr::closeItemSelectBalloon()
+func 0058DC40 bool MenuMgr::isItemSelectBalloonTouched()
+func 00578DAC bool ItemSelectBalloon::isTouched()
+func 0054C850 bool ItemIcon::isItemVisible()
+func 00522828 bool isWindowClicked(void* windowFocusMgr, LayoutWindow* window)
+func 00425D24 TalkButton::TalkButton(AnimLayout* parent, const sead::SafeString& name)
+func 00231320 void TalkButton::selectAtOnce()
+func 00425BEC void TalkButton::reset()
+func 00425C38 void TalkButton::setText(MessageWriter* writer)
+func 00570138 bool TalkButton::isDeciding()
+func 0057014C bool TalkButton::isDecided()
+func 004267DC void formatCollectNameLabel(sead::BufferedSafeString* label, s32 icon)
+func 00426EFC void formatCollectInstructionLabel(sead::BufferedSafeString* label, s32 icon)
+func 0046EEE0 void SRCSettingBottom::updateInfoVisible()
+func 0046ED18 static void SRCSettingBottom::setUpCamera()
+func 004288A4 void MessageText::setLineNum(u16 lineNum)
+func 00429A80 void NewSoundList::pushFront(SndObj* sound)
+func 00429DF4 StageMosaicOutWhiteFader::StageMosaicOutWhiteFader(sead::TaskConstructArg* arg)
+func 00688738 void createTaskStageMosaicOutWhiteFader(sead::TaskConstructArg* arg)
+func 00429EB4 s32 compareModelDrawables(Drawable* a, Drawable* b)
+func 00429EE4 s32 compareDrawables(Drawable* a, Drawable* b)
+func 00429F14 s32 compareListedDrawables(Drawable** a, Drawable** b)
+func 00429F6C u16 swapBytes16(u16 value)
+func 00429F7C u32 swapBytes32(u32 value)
+func 00429F84 u32 swapWordBytes(void* object, u32 value)
+template 0066BFFC StateMachine<ItemButton>::change(s32 state)
+template 0066C0CC StateMachine<ItemSlider>::change(s32 state)
+var 007347F4 sead::Vector3f sBoxFaceNormals[6]
+var 0069478C s32 sBoxFaceAxes[6]
+var 00694774 f32 sBoxFaceSigns[6]
+var 00713658 sead::SafeString sCollectTutorialLayoutName
+var 00713660 sead::SafeString sCollectTutorialNamePaneName
+var 00713668 sead::SafeString sCollectTutorialInstructionPaneName
+var 0070B880 s32 sGameTextBoxTypeInfo
+var 00713780 sead::SafeString sSRCSettingBLayoutName
+var 00713788 sead::SafeString sSRCSettingBPowerUpPaneNames[3]
+var 007137A0 sead::SafeString sSRCSettingBPowerUpPlaceNames[3]
+var 0079C174 sead::Vector3f sSRCSettingBCameraPosition
+var 0079C180 sead::Vector3f sSRCSettingBCameraAt
+var 0079C18C sead::Vector3f sSRCSettingBCameraUp
+var 0071376C f32 sSRCSettingBCameraFovy
+local 00423480 timer=f,0.3.r0
+local 00423F68 memory=0,0.53.r0 layout=33,1.0.r6 sameLayout=37,0.29.r0 touchArea=8d,0.123.r0
+local 00423520 menuMgr=a,1.0.r0 offset=12,0.4.s0
+local 004239F0 balloonPosition=b10 isY=1e,1.0.r2 matrix=0,0.28.r0
+local 00423AE4 input=c,0.4.r1 offset=0,0.6.s0
+local 004238C0 anim=10,0.5.r0
+local 00423C00 anim=a,0.5.r0
+local 00423E30 held=c,0.8.r0 pressed=19,0.1.r1
+local 00424D60 timer=f,0.3.r0
+local 00425388 memory=0,0.32.r0 layout=22,1.0.r5 touchArea=26,0.29.r0
+local 004258DC timer=f,0.3.r0
+local 00425D24 memory=0,0.33.r0 layout=22,1.0.r6 touchArea=26,0.41.r0 textPane=70,0.0.r6 typeInfo=67,0.3.r0
+local 00438078 info=b48 icon=2,0.3.r6 label=ba0 hasNumber=6f,0.0.r5
+local 004382D4 nameMemory=0,0.21.r0 instructionMemory=1d,0.2.r0 namePane=7a,0.0.r5 instructionPane=7b,0.5.r5 nameTypeInfo=71,0.3.r0 instructionTypeInfo=82,0.3.r0 nameTagProcessor=8c,0.4.r1 instructionTagProcessor=8c,0.9.r1
+local 00427688 playerMgr=0,0.2.r0
+local 004277DC playerAdjust=0,0.5.r0 shieldAdjust=13,0.3.r0 swordAdjust=21,0.4.r0 playerModel=0,0.7.r0 visibleShield=13,0.6.r0 visibleSword=21,0.7.r0
+local 004278A0 index=0,0.3.r5 newModel=7,0.5.r0 frame=12,1.0.s0 track=14,0.0.r0
+local 00427940 request=d,0.3.r1 isShieldShown=8,1.0.r1 index=d,0.4.r0 animator=15,0.1.r0
+local 004279E4 request=b70 newModel=1b,0.1.r0
+local 00427A84 newFrame=e,0.0.s0 track=0,0.4.r0
+local 00427AF0 track=6,0.0.r1
+local 00427B38 frame=4,1.0.s0 track=6,0.0.r0
+local 00427B8C playerAdjust=0,0.4.r0 shieldAdjust=13,0.2.r0 swordAdjust=21,0.3.r0 visiblePlayer=0,0.6.r0 visibleShield=13,0.5.r0 visibleSword=21,0.6.r0
+local 00427CA8 up=b60 rotation=b50 quat=b20 animatorNum=2d,0.3.F0 index=2d,0.3.F1 swordMatrix=54,0.5.r1 shieldMatrix=68,0.4.r1 playedAnimator=2d,0.0.r0
+local 0046EBD0 menuMgr=16,0.1.r1 newFlags=16,0.4.r2
+local 0046ECA4 menuMgr=0,0.5.r1 newFlags=0,0.8.r2
+local 0046EEE0 info=b28 infoPane=2c,0.5.r0 infoFlags=35,0.0.r1 noInfoPane=39,0.5.r0 noInfoFlags=42,0.0.r1 shownPane=b,0.5.r0 shownFlags=13,0.0.r2 hiddenPane=16,0.5.r0 hiddenFlags=1f,0.0.r1
+local 0046F0D0 playerName=b20 isRegistered=0,0.3.r0 itemX=34,0.12.r0 itemY=34,0.24.r0 wasVisible=67,1.0.r12 isVisible=61,0.6.r1
+local 0046ED18 newCamera=b120 camera=0,0.7.r5
+local 0046F3BC buffer=b738 heartName=74,1.0.r0 heart=79,0.3.r4 modelMemory=0,0.10.r0 panelMemory=f,0.19.r0 rankAnims=7f,0.44.r0 rank=b5,0.1.r4 rankAnim=c1,1.2.r0 slot=c6,1.0.r1 noInfoPane=14d,0.19.r4 textTypeInfo=162,0.3.r0 gameTextTypeInfo=16b,0.3.r0
+local 00428DAC layoutName=b20
+local 00429B64 move=b308c newPosition=b208c turnMove=b108c inverse=b8c sum=b60 offsetMove=b54 offset=b48 turned=b38 prev00=c,0.1.s4 cur00=c,0.2.s2 prev01=c,0.3.s6 cur01=c,0.4.s5 prev10=c,0.6.s7 prev11=c,0.6.s8 prev02=c,0.8.s16 prev12=c,0.9.s17 prev20=c,0.11.s9 prev21=c,0.11.s10 cur02=c,0.13.s15 cur10=c,0.14.s11 cur11=c,0.14.s12 cur20=c,0.17.s13 cur21=c,0.17.s14 prev22=c,0.26.s13 cur22=c,0.29.s5 cur12=c,0.36.s6
+local 00429D40 state=0,0.1.r0
+local 00429DF4 capture=0,0.20.r0
+local 00429EB4 materialKeyA=0,0.0.r2 keyA=0,0.0.r3 materialKeyB=0,0.1.r0 keyB=0,0.1.r1 isNotLess=0,0.3.F1 unused=0,0.4.F0
+local 00429EE4 materialKeyA=0,0.0.r2 keyA=0,0.0.r3 materialKeyB=0,0.1.r0 keyB=0,0.1.r1 isNotLess=0,0.3.F1 unused=0,0.4.F0
+local 00429F14 drawableA=0,0.0.r0 drawableB=0,0.1.r1 materialKeyA=0,0.2.r3 keyA=0,0.4.r2 materialKeyB=0,0.5.r0 keyB=0,0.5.r1 isNotLess=0,0.7.F1 unused=0,0.8.F0
+local 00429F94 frames=0,0.3.s0
+local 0042A064 tag=16,1.0.r12 start=0,0.0.r5 line=0,0.1.r4 letter=3,0.0.r3 isBeforeStart=c,0.3.r12
+local 0042A260 offset=bc0 offsetX=135,0.6.s5 offsetY=0,0.8.s19 offsetZ=0,0.9.s21 halfSize=b70 halfX=0,0.21.s0 halfY=22,0.7.s1 halfZ=32,0.7.s2 localX=0,0.22.s17 localY=eb,1.0.s18 localZ=da,0.0.s16 pastX=45,1.0.s0 pastY=50,1.0.s0 pastZ=5b,1.0.s0 past=b8c distanceX=64,0.0.s0 distanceY=64,0.2.s1 distanceZ=64,0.2.s2 distanceSq=64,0.6.s0 sign=75,0.1.s22 scaled=b10b8 localNormal=b9c scaledNormal=bb0 toSurface=b80 surfacePoint=b20b0 boxOffset=b30b0 boxMove=b58 prevPosition=b64 path=b40b0 pathX=79,0.21.s2 pathY=79,0.22.s1 pathZ=79,0.23.s0 pathLength=79,0.31.s21 direction=b1098 directionX=116,0.0.s3 directionY=116,0.2.s2 directionZ=116,0.4.s1 rayStart=b4c back=b40 sphereRadius=116,0.21.s1 isHit=116,0.27.r0 rateX=14a,0.0.s0 rateY=151,0.0.s1 rateZ=158,0.1.s2 axisY=b20c0 axisZ=b50b4 axisX=b70b8 axisZ2=b60b4 localAxis=b108c pushOut=16c,0.1.s0 scaledAxis=b80b8 toHit=b1080 hitPoint=b90b8 toContact=b30c0 stillRateX=a2,0.0.s0 stillRateY=a9,0.0.s1 stillRateZ=b0,0.1.s2 stillAxisY=b40c0 stillAxisZ=b2080 stillAxisX=b4080 stillAxisZ2=b3080 stillAxis=b208c stillPushOut=c4,0.1.s0 stillScaledAxis=b10a4 toStillHit=ba0b0 stillHitPoint=b20a4 offsetX=0,0.7.s16
+local 0042A9F0 halfSize=b38 axis=b54 axisX=7c,0.4.s0 axisY=7c,0.6.s1 axisZ=7c,0.6.s2 length=7c,0.10.s16 isHitFromStart=7c,0.18.r0 reverseY=a2,0.6.s2 reverseZ=a2,0.7.s3 reverse=bd0 isHit=a2,0.14.r0 fromStart=bc4 fromEnd=b10d8 depth=95,0.11.s0 boxMove=b2c prevPosition=b60 path=b20d4 pathX=19,0.17.s4 pathY=19,0.19.s1 pathZ=19,0.19.s2 pathLength=19,0.22.s0 direction=b30d4 isHitOnPath=60,0.11.r0 fromMiddle=b10c8 isMiddleInside=33,0.4.r0 normal=b48 normalY=3b,0.13.s1 normalZ=3b,0.16.s3 planeDistance=3b,0.20.s0 plane=b20c8 shapeType=b20 contactPosition=6f,0.1.r1
+local 0042AD18 depth=0,0.12.s0 isHit=11,1.0.r0 scaledNormal=b1c toSurface=b28 surfacePoint=b101c
+local 0042ADDC work=b70 length=0,0.14.s0 axisY=0,0.18.s2 productX=0,0.19.s1 axisZ=0,0.21.s4 startX=0,0.24.r1 startY=0,0.24.r2 slope=0,0.32.G2 offsetX=3d,0.12.s0 offsetY=3d,0.13.s2 offsetZ=3d,0.14.s1 depth=3d,0.27.s0 isHit=75,0.0.r0 normalY=0,0.31.G0 normalZ=0,0.20.s5 normalY=0,0.17.s3
+local 0042AFC4 planePath=b38 planeAxis=b2c planeDirection=b20 spherePath=b102c sphereAxis=b1038 sphereDirection=b1020 boxPath=b202c boxAxis=b2038 boxDirection=b2020 capsulePath=b302c capsuleAxis=b3038 capsuleDirection=b3020 isHit=e,1.0.r0
+local 0042BD5C halfSize=bc4 reach=ba8 minusUnitXZ=21,0.10.s2 minusUnitXY=21,0.11.s1 minusUnitZY=21,0.24.s2 minusUnitZZ=21,0.25.s1 minusUnitYY=21,0.38.s0 minusUnitYZ=21,0.39.s2 directionX=46,0.0.s1 directionY=46,0.0.s2 directionZ=46,0.5.s0 localDirection=bb4 offset=b6c offsetX=46,0.32.s1 offsetY=46,0.34.s0 offsetZ=46,0.37.s2 isHit=fb,1.0.r8 face=15c,0.0.r5 localStart=b90 axis=82,0.0.r4 approach=82,0.1.r0 value=89,0.0.r1 reachOnAxis=90,0.1.r0 faceCenter=b9c distance=46,0.39.s19 faceY=96,0.7.s0 faceZ=96,0.8.s3 facePoint=b60 speed=96,0.12.r0 speedOnAxis=c5,0.0.s20 faceOnAxis=b1,1.0.r0 divisor=ba,0.1.r2 scaledDirection=b48 way=b54 hitPoint=b1048 hitX=ce,0.12.s2 hitY=ce,0.13.s1 hitZ=ce,0.14.s0 hit=b80 hitOnAxis=e3,0.1.r1 distanceOnAxis=e9,0.0.s0 localY=fd,0.2.s3 normal=fd,0.3.r2 localZ=fd,0.5.s6 reachX=fd,0.15.s1 reachY=11d,0.0.s4 reachZ=124,0.1.s5 boxY=12c,0.1.s1 boxZ=12c,0.4.s2 distanceSq=134,0.18.s0 result=14a,1.0.r0 distance=96,0.6.s1 speedOnAxis=a8,0.0.s0
+local 0042B128 offset=b90 offsetX=cd,0.8.s5 offsetY=0,0.25.G0 offsetZ=0,0.10.s17 halfSize=b64 localX=0,0.22.s21 halfX=0,0.23.s1 localY=24,0.5.s0 reachY=24,0.7.s2 localZ=10b,1.0.s19 halfZ=33,0.6.s0 pastX=45,1.0.s1 pastZ=50,1.0.s0 past=b80 distanceX=59,0.1.s0 distanceZ=59,0.2.s1 distanceSq=59,0.5.s0 prevPosition=b4c path=b58 pathX=97,0.11.s2 pathY=97,0.12.s1 pathZ=97,0.13.s0 pathLength=97,0.20.s17 directionX=ae,0.0.s3 direction=b74 directionY=ae,0.2.s2 directionZ=ae,0.4.s1 rayStart=b1058 back=b40 sweepRadius=ae,0.21.s1 isHit=ae,0.27.r0 toContact=b1090 absX=dd,0.2.s0 halfWidth=dd,0.3.s1 depthZ=dd,0.4.G0 rateX=e3,0.0.s3 halfDepth=e3,0.2.s5 absZ=e7,1.1.s1 sign=ea,0.0.s0 axisZ=b1040 localAxis=b1080 pushOut=fc,0.1.s0 axisX=b2040 scaledNormal=b3040 toSurface=b2058 surfacePoint=b4040 contactY=6c,0.11.s0 boxY=6c,0.12.s2 offsetHeight=6c,0.13.s1 heightDistance=7b,1.1.s4 halfBoxHeight=7e,0.0.s3 halfCylinderHeight=82,0.2.s4 offsetX=0,0.8.s19 offsetY=0,0.10.s16
+local 0042B5DC work=b84 offsetX=0,0.7.s0 offsetY=0,0.7.s1 offsetZ=0,0.7.s2 radiusSum=0,0.14.s17 distanceSq=0,0.17.s16 normalY=75,0.9.s1 normalZ=75,0.9.s2 toContactX=40,0.24.s3 toContactY=40,0.26.s0 toContactZ=40,0.26.s1 contactDistance=40,0.29.s16
+local 0042B834 work=b68 normalZ=0,0.8.s17 normalX=0,0.10.s20 normalY=0,0.14.G0 edgeX=13,1.0.s1 edgeZ=13,1.1.s2 cylinderRadius=16,0.2.s0 lowestY=22,1.1.s16 lowestZ=33,1.0.s19 depth=35,0.20.s0 isHit=4c,1.0.r0 normalY=0,0.10.s21
+local 0042B9C8 distanceSq=0,0.10.s0 axis=b34 rate=b28 radiusSum=0,0.13.s1 isHit=13,1.0.r0 scaledAxis=b24 toNearest=b48 nearest=b1024 nearestPoint=b54 offset=b2024 scaledNormal=b3024 toSurface=b1054 surfacePoint=b4024 surfaceY=0,0.15.G0 surfaceZ=3e,0.14.k-64 surfaceY=0,0.10.r1
+local 0042BB2C distanceSq=0,0.16.s16 rate=b6c otherRate=b70 radiusSum=0,0.19.s17 isHit=86,0.0.r0 line=b38 axis=b84 direction=b58 otherLine=b1038 otherAxis=b1084 otherDirection=b4c scaledDirection=b2040 scaledY=1e,0.29.r1 scaledZ=1e,0.29.r3 toNearest=ba0 nearest=b3040 nearestX=1e,0.38.r0 nearestY=1e,0.38.r1 nearestZ=1e,0.38.r2 nearestPoint=b64 otherScaledDirection=b4040 otherScaledY=1e,0.50.r1 otherScaledZ=1e,0.50.r3 toOtherNearest=b94 otherNearest=b5040 otherNearestY=1e,0.58.r1 otherNearestZ=1e,0.58.r3 otherNearestPoint=b2084 offset=b6040 offsetX=1e,0.66.r0 offsetY=1e,0.66.r1 offsetZ=1e,0.66.r2 scaledNormal=b7040 scaledNormalY=70,0.6.r1 scaledNormalZ=70,0.6.r3 toSurface=b10a0 surfacePoint=b8040 surfaceY=0,0.22.G0 surfaceZ=70,0.17.k-140 surfaceY=0,0.15.r1
+local 0042CF00 normalX=0,0.7.s3 normalY=0,0.9.s5 normalZ=0,0.9.s6 slope=0,0.13.s1 steepness=0,0.16.s2 hitDistance=26,0.7.s2 scaledDirection=b24 way=b30 hitPoint=b1024 hitX=17,0.0.s1 hitY=23,1.0.s0 hitZ=17,0.2.s2 startY=17,0.1.s7 height=17,0.5.s0
+local 0042D064 offset=b34 offsetX=0,0.7.s0 offsetZ=0,0.8.s1 axisDistance=0,0.12.s3 radiusSum=0,0.14.s2 heightDistance=15,0.0.s0 otherHalfHeight=15,0.5.s5 scaledOffset=b4c cylinderY=39,0.0.s2 cylinderHalfHeight=39,0.1.s3 contactY=39,0.2.s16 boundHalfHeight=39,0.3.s4 otherBottom=39,0.6.s1 otherTop=39,0.7.s4 scaledNormal=b28 toSurface=b40
+local 0042D218 toSphere=b80 nearestDistance=0,0.15.s0 scaledDirection=b38 nearest=b5c offset=b50 offsetX=0,0.27.s17 offsetY=0,0.33.G0 offsetZ=0,0.28.s1 distanceSq=0,0.32.s17 contactPoint=b68 way=b44 wayToEnd=b1078 end=b1044 fromEnd=b2044 fromEndX=47,0.20.s0 fromEndY=47,0.22.s1 fromEndZ=47,0.22.s2 fromStart=b2078 fromStartX=30,0.10.s0 fromStartY=30,0.12.s1 fromStartZ=30,0.12.s2 toCenter=b3044 normal=b3078 offsetX=0,0.26.s0 offsetY=0,0.28.s0
+local 0042D464 startX=0,0.4.r2 startY=0,0.4.r3 rayStart=b58 scaledDirection=b48 way=b64 end=b1048 endY=0,0.22.r1 endZ=0,0.22.r2 rayEnd=b34 distanceSq=0,0.33.s0 axisRate=b3c rayRate=b38 isHit=28,1.0.r0 axis=b28 depth=2c,0.20.s0 scaledNormal=b70 toSurface=b2048
+local 0042C2DC work=b88 offsetX=0,0.7.s3 offsetY=0,0.8.s0 offsetZ=0,0.8.s1 cylinderRadius=0,0.14.s4 axisDistanceSq=0,0.16.s2 heightAbove=28,0.0.s0 contactY=a0,0.11.s0 flatX=c3,0.19.s1 flatZ=c3,0.21.s2 flatNormalX=117,0.0.s0 toContactX=e1,0.24.s3 toContactY=e1,0.25.s1 toContactZ=e1,0.26.s0 contactDistance=e1,0.30.s16 sideNormalX=75,0.0.s0 topHeight=40,0.2.r0 fromEdgeX=40,0.17.s0 fromEdgeY=40,0.19.s1 fromEdgeZ=40,0.19.s2 edgeDistance=40,0.24.s16
+local 0042C7B8 bottomY=0,0.4.r1 bottomZ=0,0.4.r2 bottom=b98 topY=0,0.13.r1 topZ=0,0.13.r2 top=b88 distanceSq=59,0.1.s4 capsuleRate=b68 cylinderRate=b7c radiusSum=0,0.34.s18 innerBottomY=27,0.2.s0 innerTopY=27,0.6.s1 innerDistanceSq=32,0.5.s0 cylinderY=45,0.1.s0 cylinderX=45,0.4.s21 capY=4a,1.0.s16 cylinderZ=4c,0.0.s22 value=0,0.30.r1 axis=bc0 axisX=4c,0.5.s3 axisZ=4c,0.6.s1 axisLength=4c,0.9.s0 inverseLength=59,0.4.s2 directionZ=59,0.10.k-184 edgePoint=bb4 edgeRadius=59,0.14.s2 capsuleRadius=59,0.20.s0 edgeDistanceSq=59,0.23.s0 backX=74,0.3.s0 backZ=74,0.12.s1 backEdgePoint=b10b4 backEdgeRadius=74,0.17.s2 backEdgeDistanceSq=74,0.24.s0 capsuleLine=b5c cylinderLine=b50 scaledCapsuleLine=b44 scaledCapsuleY=9e,0.24.r1 scaledCapsuleZ=9e,0.24.r3 scratch=b20bc capsuleNearest=b1044 capsuleNearestX=9e,0.33.r0 capsuleNearestY=9e,0.33.r1 capsuleNearestZ=9e,0.33.r2 scratch2=b10c8 capsulePoint=b20ac scaledCylinderLine=b2044 scaledCylinderY=9e,0.44.r1 scaledCylinderZ=9e,0.44.r3 cylinderNearest=b3044 cylinderNearestX=9e,0.53.r0 cylinderNearestY=9e,0.53.r1 cylinderNearestZ=9e,0.53.r2 normalY=9e,0.55.k-184 normalZ=9e,0.56.k-180 cylinderPoint=b74 offset=b4044 offsetX=9e,0.64.r0 offsetY=9e,0.64.r1 offsetZ=9e,0.64.r2 length=9e,0.74.s0 scaledNormal=b5044 scaledNormalY=ee,0.6.r1 scaledNormalZ=ee,0.6.r3 toSurface=b20c8 surfacePoint=b6044 surfaceZ=ee,0.17.k-180 distanceSq=0,0.31.s17
+local 0042CBE4 halfSize=b24 position=0,0.9.r1 reachX=0,0.13.k-36 reachY=0,0.25.s5 reachZ=0,0.25.s6 offset=b48 offsetX=0,0.25.s11 offsetY=0,0.36.G0 offsetZ=0,0.22.s4 localX=0,0.33.s0 localY=0,0.34.s1 localZ=0,0.35.s2 face=b34 depthX=2a,1.1.s5 depthY=35,1.1.s6 depthZ=40,1.1.s4 edgeY=84,0.2.r0 edgeZ=84,0.2.r1 edgeZ2=73,0.6.r2 faceY=91,0.3.r1 contactPosition=91,0.5.r0 cornerY=54,0.5.r1 cornerZ=54,0.7.s1 faceZ=9d,0.3.r1 inwardZ=ac,0.7.s2 inwardY=ac,0.8.s1 inward=b1034 reachY=0,0.16.k-32 reachZ=0,0.19.k-28 offsetX=0,0.22.s2 offsetY=0,0.22.s3
+local 0042D5B0 work=b38 offsetX=0,0.8.s0 offsetY=0,0.9.s2 offsetZ=0,0.10.s1 distance=0,0.19.s0 fromLineX=0,0.38.s0 fromLineY=0,0.40.s1 fromLineZ=0,0.40.s2
+local 0042D668 work=b40 offsetX=0,0.6.s0 offsetY=0,0.7.s2 offsetZ=0,0.8.s1 distanceSq=0,0.15.s0 isHit=15,1.0.r0
+local 0042D784 offset=b1c offsetX=15,0.0.s5 offsetZ=0,0.6.s2 axisDistance=15,0.1.s6 surface=b28 surfaceX=15,0.2.s2 offsetY=1a,0.1.s3 sideDepth=1a,0.5.s2 capDepth=21,0.3.s0 contactZ=37,0.7.r0 inwardY=48,0.7.s1 inwardZ=48,0.8.s0 offsetX=0,0.5.s4 axisDistance=0,0.10.s0
+local 0042D8F4 work=b58 length=0,0.15.s17 offsetX=0,0.22.s0 offsetY=0,0.22.s1 offsetZ=0,0.22.s2 distance=0,0.30.s16 fromLineX=0,0.49.s0 fromLineY=0,0.51.s1 fromLineZ=0,0.51.s2 distanceSq=0,0.55.s0 fromEndX=4e,0.3.s0 fromEndY=4e,0.5.s1 fromEndZ=4e,0.5.s2 fromStartX=3d,0.4.s0 fromStartY=3d,0.4.s1 fromStartZ=3d,0.4.s2
+local 0042DA98 work=ba0 offsetX=0,0.23.s7 offsetY=0,0.24.s9 offsetZ=0,0.24.s10 lineAX=0,0.28.s8 lineBX=0,0.29.s11 lineAY=0,0.30.s4 lineBY=0,0.33.s1 lineBZ=0,0.33.s2 lineAZ=0,0.36.s3 lengthSqA=0,0.44.s5 lengthSqB=0,0.45.s0 lineDot=0,0.46.s6 offsetDotA=0,0.47.s8 offsetDotB=0,0.48.s7 divisorA=0,0.50.s3 divisorB=0,0.52.s4 rateA=65,0.0.s2 rateB=3a,0.0.s1 absRateA=6d,0.2.s5 finalRateA=73,1.0.s5 absRateB=76,0.2.s2 finalRateB=7c,1.0.s16 betweenX=84,0.29.s0 betweenY=84,0.31.s1 betweenZ=84,0.31.s2
+local 0042DD38 otherType=bf,0.0.r2 isHit=85,0.1.r0 isCapsuleHit=28,0.2.r0 isPointHit=5e,0.3.r0 isPlaneHit=5a,0.2.r0 isBoxHit=46,0.2.r0 isCylinderHit=ab,0.2.r0 isCapsuleBoxHit=a7,0.2.r0 areCapsulesHit=af,0.2.r0
+local 0042E170 sphere=ba8 shapeType=bf8 sphereContact=bf0 sphereNormal=bec sizeX=0,0.21.s0 sizeY=0,0.22.s2 sizeZ=0,0.25.s0 normalX=34,0.4.s17 normalY=34,0.4.s18 normalZ=34,0.4.s19 scaledNormal=b34 toSurface=b4c surfacePoint=b40 isInside=34,0.24.r0
+local 0042E2E8 halfSize=b60 normalX=0,0.9.s0 normalY=0,0.9.s1 normalZ=0,0.9.s2 localNormalX=0,0.20.s16 localNormalY=0,0.21.s17 localNormalZ=0,0.22.s18 cornerX=1c,1.1.s1 cornerY=25,1.1.s2 cornerZ=2e,1.1.s0 corner=b48 scaledNormal=b3c planePoint=b54 boxPosition=35,0.17.r1 offset=b103c offsetX=35,0.21.s0 offsetY=35,0.22.s2 offsetZ=35,0.23.s1 depth=35,0.39.s0 isHit=71,0.0.r0
+local 0049EE84 direction=b20
+local 0049F090 directionX=0,0.0.s2 startX=0,0.8.s4 minX=0,0.9.s8 inverseX=19,0.0.s7 nearX=19,0.4.s2 farX=19,0.5.s4 swapX=22,0.0.s7 oldMaxX=25,0.2.G0 newMaxX=25,0.2.G1 directionY=2e,0.0.s2 inverseY=41,0.0.s4 startY=41,0.2.s2 nearY=41,0.6.s2 farY=41,0.7.s4 swapY=4c,0.0.s7 oldMaxY=4f,0.2.G0 newMaxY=4f,0.2.G1 stillStartY=37,0.1.s2 directionZ=58,0.0.s2 inverseZ=69,0.0.s3 startZ=69,0.2.s2 nearZ=69,0.6.s2 farZ=69,0.7.s3 swapZ=74,0.0.s4 oldMaxZ=77,0.2.G0 newMaxZ=77,0.2.G1 stillStartZ=5f,0.1.s2
+local 005896AC contact=bc0 normal=bbc contactAttribute=ba0 scaledNormal=b5c copiedQuery=b68 noOffset=b38 center=b84 attribute=b78 isHit=0,0.7.r7 isShapeHit=0,0.9.r8 reach=14,0.4.s0 centerX=14,0.5.s1 centerZ=1e,0.0.s2 centerY=2f,0.0.s1 areShapesHit=4d,0.1.r0 hasCorrection=55,1.0.r10 kclReach=80,0.4.s0 kclCenterX=80,0.5.s1 kclCenterZ=8a,0.0.s2 kclCenterY=9b,0.0.s1 kcl=a7,0.30.r0
+local 00589A8C work=b98 isHit=0,0.5.r6 startX=5e,0.0.r3 startY=5e,0.0.r12 endX=5e,0.5.r0 endY=5e,0.5.r3 isNear=5e,0.13.r0 lineStart=6e,0.14.r0 lineEnd=6e,0.15.r1 attribute=6e,0.35.r0 isShapeHit=9b,0.1.r0 hasCorrection=a4,1.0.r8

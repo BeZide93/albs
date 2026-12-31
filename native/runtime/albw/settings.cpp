@@ -5,17 +5,22 @@
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <sstream>
 #include <string>
 #include "dump.h"
 #include "ini.h"
 #include "log.h"
 #include "albw.h"
+#include "archipelago.h"
 #include "albw/cheats.h"
 #include "albw/frame_rate.h"
 #include "albw/overlay.h"
 #include "albw/presentation.h"
 
+std::string AlbwHideHome(const std::string& s);   // launcher.cpp: the home folder as ~ or %USERPROFILE% (launcher.log has no log writer to hide it)
+
 namespace ALBW {
+static constexpr const char* kHudNames[] = {"hearts", "rupees", "items", "counters", "minimap", "prompt"};   // (hud_hearts..., Presentation::HudPiece's order)
 
 void PlayerSettings::Load(const std::string& path) {
     const AlbwIni::File file(path);
@@ -29,6 +34,11 @@ void PlayerSettings::Load(const std::string& path) {
     flag("fill_16_10", fill_16_10);
     fill_16_10 = fill_16_10 && widescreen;   // the same: it keeps 16:9's width
     flag("aspect_4_3", aspect_4_3);
+    flag("aspect_5_3", aspect_5_3);
+    aspect_4_3 = aspect_4_3 && !aspect_5_3;   // one or the other
+    flag("straight_stick", straight_stick);
+    flag("hero_mode", hero_mode);
+    flag("seamless_overworld", seamless);
     number("camera_zoom", camera_zoom);
     camera_zoom = std::clamp(camera_zoom, CameraZoomMin, CameraZoomMax);
     flag("wide_culling", wide_culling);
@@ -42,6 +52,17 @@ void PlayerSettings::Load(const std::string& path) {
     flag("show_abilities", show_abilities);
     flag("hud_within_16_9", hud_within_16_9);
     flag("show_hud", show_hud);
+    flag("corner_map", corner_map);
+    number("corner_map_size", corner_map_size);
+    corner_map_size = std::clamp(corner_map_size, .25f, .8f);
+    number("corner_map_opacity", corner_map_opacity);
+    corner_map_opacity = std::clamp(corner_map_opacity, .2f, 1.f);
+    flag("map_pauses", map_pauses);
+    flag("touch_controls", touch_controls);
+    number("touch_size", touch_size);
+    touch_size = std::clamp(touch_size, .7f, 1.3f);
+    number("touch_opacity", touch_opacity);
+    touch_opacity = std::clamp(touch_opacity, .15f, 1.f);
     number("hearts_size", hearts_size);
     hearts_size = std::clamp(hearts_size, .5f, 1.f);
     {   // the HUD's places (the HUD tab's grid). Until the playtest build 0.1.0z the hearts went to the upper or lower left (hearts_top),
@@ -50,14 +71,27 @@ void PlayerSettings::Load(const std::string& path) {
         using namespace Presentation;   // (HudTopLeft...)
         const bool top = file.Bool("General", "hearts_top", true), items = file.Bool("General", "show_items", true);
         const int counters = std::clamp(static_cast<int>(file.Number("General", "counters_place", 0)), 0, 2);
-        const std::array<int, 4> before{top ? HudTopLeft : HudBottomLeft, top ? HudBottomLeft : HudTopLeft,
+        const std::array<int, 6> before{top ? HudTopLeft : HudBottomLeft, top ? HudBottomLeft : HudTopLeft,
                                         items ? HudTopRight : HudHidden,
-                                        counters == 1 ? HudTopLeft : counters == 2 ? HudTopRight : HudTopMiddle};
-        static const char* const keys[4] = {"hud_hearts", "hud_rupees", "hud_items", "hud_counters"};
-        for (int i = 0; i < 4; i++) {
-            const int v = static_cast<int>(file.Number("General", keys[i], before[static_cast<std::size_t>(i)]));
-            hud_place[static_cast<std::size_t>(i)] = v >= HudHidden && v < HudBottomRight ? v : before[static_cast<std::size_t>(i)];
+                                        counters == 1 ? HudTopLeft : counters == 2 ? HudTopRight : HudTopMiddle, HudTopRight, HudBottomRight};
+        for (int i = 0; i < HudPieces; i++) {
+            const int v = static_cast<int>(file.Number("General", (std::string("hud_") + kHudNames[i]).c_str(), before[static_cast<std::size_t>(i)]));
+            hud_place[static_cast<std::size_t>(i)] = v >= HudHidden && v <= HudBottomRight ? v : before[static_cast<std::size_t>(i)];
         }
+        // their order (#49), by name; one it lacks comes after the others
+        std::array<int, 6> order{};
+        std::size_t n = 0;
+        const auto add = [&](int piece) { if (std::find(order.begin(), order.begin() + n, piece) == order.begin() + n) order[n++] = piece; };
+        std::istringstream names(file.String("General", "hud_order", ""));
+        for (std::string name; names >> name;)
+            for (int i = 0; i < HudPieces; i++) if (name == kHudNames[i]) add(i);
+        for (int i = 0; i < HudPieces; i++) add(i);
+        hud_order = order;
+    }
+    for (std::size_t i = 0; i < tunics.size(); i++) {
+        tunics[i] = Tunic::Parse(file.String("General", Tunic::Keys[i], "Default"));
+        if (tunics[i].pick == Tunic::Same) tunics[i].pick = Tunic::Default;
+        caps[i] = Tunic::Parse(file.String("General", Tunic::CapKeys[i], "Same"), Tunic::Same);
     }
     number("panel_scale", panel_scale);
     flag("fit_pause", fit_pause);
@@ -65,6 +99,10 @@ void PlayerSettings::Load(const std::string& path) {
     flag("control_hints", control_hints);
     number("menu_scale", menu_scale);
     flag("show_fps", show_fps);
+    fps_place = std::clamp(static_cast<int>(file.Number("General", "fps_place", fps_place)), 0, 5);
+    number("fps_size", fps_size);
+    fps_size = std::clamp(fps_size, .5f, 2.f);
+    flag("fps_background", fps_background);
     frame_rate = static_cast<int>(file.Number("General", "frame_rate", frame_rate));
     if (std::find(FrameRate::Choices.begin(), FrameRate::Choices.end(), frame_rate) == FrameRate::Choices.end()) {
         frame_rate = 60;
@@ -84,7 +122,7 @@ void PlayerSettings::Load(const std::string& path) {
     saturation = std::clamp(saturation, .5f, 1.5f);
     stereo = std::clamp(static_cast<int>(file.Number("General", "stereo", stereo)), 0, static_cast<int>(StereoNames.size()) - 1);
     number("stereo_depth", stereo_depth);
-    stereo_depth = std::clamp(stereo_depth, StereoDepthMin, 1.f);
+    stereo_depth = std::clamp(stereo_depth, StereoDepthMin, StereoDepthMax);
     flag("stereo_swap", stereo_swap);
     flag("unlock_galleries", unlock_galleries);
     flag("unlock_fusion_mode", unlock_fusion_mode);
@@ -109,6 +147,14 @@ void PlayerSettings::Load(const std::string& path) {
     flag("randovania_lan", randovania_lan);
     flag("original_3ds", original_3ds);
     flag("skip_launcher", skip_launcher);
+    online_mode = std::clamp(static_cast<int>(file.Number("General", "online_mode", online_mode)), 0, 2);
+    online_name = file.String("General", "online_name", "");
+    flag("online_public", online_public);
+    flag("online_names", online_names);
+    flag("online_save", online_save);
+    flag("online_enemies", online_enemies);
+    online_code = file.String("General", "online_code", "");
+    online_address = file.String("General", "online_address", "");
     flag("custom_video", custom_video);
     custom_resolution =std::clamp(static_cast<int>(file.Number("General", "custom_resolution", custom_resolution)), 0, 10);
     custom_aniso = AnisoChoice(static_cast<int>(file.Number("General", "custom_aniso", custom_aniso)));
@@ -129,6 +175,10 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("ultrawide", ultrawide);
     flag("fill_16_10", fill_16_10);
     flag("aspect_4_3", aspect_4_3);
+    flag("aspect_5_3", aspect_5_3);
+    flag("straight_stick", straight_stick);
+    flag("hero_mode", hero_mode);
+    flag("seamless_overworld", seamless);
     number("camera_zoom", camera_zoom);
     flag("wide_culling", wide_culling);
     number("hud_scale", hud_scale);
@@ -141,10 +191,21 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("show_abilities", show_abilities);
     flag("hud_within_16_9", hud_within_16_9);
     flag("show_hud", show_hud);
+    flag("corner_map", corner_map);
+    number("corner_map_size", corner_map_size);
+    number("corner_map_opacity", corner_map_opacity);
+    flag("map_pauses", map_pauses);
+    flag("touch_controls", touch_controls);
+    number("touch_size", touch_size);
+    number("touch_opacity", touch_opacity);
     number("hearts_size", hearts_size);
     {
-        static const char* const keys[4] = {"hud_hearts", "hud_rupees", "hud_items", "hud_counters"};
-        for (int i = 0; i < 4; i++) file.SetNumber("General", keys[i], hud_place[static_cast<std::size_t>(i)]);
+        std::string order;
+        for (std::size_t i = 0; i < hud_place.size(); i++) {
+            file.SetNumber("General", (std::string("hud_") + kHudNames[i]).c_str(), hud_place[i]);
+            order += (i ? " " : "") + std::string(kHudNames[static_cast<std::size_t>(hud_order[i])]);
+        }
+        file.SetString("General", "hud_order", order);
     }
     number("panel_scale", panel_scale);
     flag("fit_pause", fit_pause);
@@ -152,6 +213,13 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("control_hints", control_hints);
     number("menu_scale", menu_scale);
     flag("show_fps", show_fps);
+    number("fps_place", fps_place);
+    number("fps_size", fps_size);
+    flag("fps_background", fps_background);
+    for (std::size_t i = 0; i < tunics.size(); i++) {
+        file.SetString("General", Tunic::Keys[i], Tunic::Format(tunics[i]));
+        file.SetString("General", Tunic::CapKeys[i], Tunic::Format(caps[i]));
+    }
     number("frame_rate", frame_rate);
     number("bloom", bloom);
     flag("hdr", hdr);
@@ -183,6 +251,14 @@ void PlayerSettings::Save(const std::string& path) const {
     flag("randovania_lan", randovania_lan);
     flag("original_3ds", original_3ds);
     flag("skip_launcher", skip_launcher);
+    number("online_mode", online_mode);
+    file.SetString("General", "online_name", online_name);
+    flag("online_public", online_public);
+    flag("online_names", online_names);
+    flag("online_save", online_save);
+    flag("online_enemies", online_enemies);
+    file.SetString("General", "online_code", online_code);
+    file.SetString("General", "online_address", online_address);
     flag("custom_video", custom_video);
     number("custom_resolution", custom_resolution);
     number("custom_aniso", custom_aniso);
@@ -190,7 +266,7 @@ void PlayerSettings::Save(const std::string& path) const {
     number("custom_frame_rate", custom_frame_rate);
     flag("custom_wide_culling", custom_wide_culling);
     flag("custom_power_saving", custom_power_saving);
-    if (!file.Save()) std::fprintf(stderr, "albw: could not write %s\n", path.c_str());
+    if (!file.Save()) std::fprintf(stderr, "albw: could not write %s\n", AlbwHideHome(path).c_str());
 }
 
 } // namespace ALBW
@@ -206,7 +282,7 @@ extern "C" int albw_settings_load(const char* path) {
     ALBW::PlayerSettings p;
     if (f) p.Load(settings_path);
     ALBW::GetOverlay().SetPlayerSettings(p);   // publishes them (presentation, extras, frame rate)
-    std::fprintf(stderr, "albw: settings %s%s (extras %#x)\n", path ? path : "(none)", f ? "" : " not found, defaults",
+    std::fprintf(stderr, "albw: settings %s%s (extras %#x)\n", path ? AlbwHideHome(path).c_str() : "(none)", f ? "" : " not found, defaults",
                  ALBW::Cheats::enabled.load());
     if (f) log_settings_file(path);   // all of them, for the log (log.c)
     return f ? 0 : -1;
@@ -224,9 +300,10 @@ extern "C" int albw_settings_wide_culling(void) {
     return ALBW::GetOverlay().GetPlayerSettings().AsPlayed().wide_culling;
 }
 
-// main.c: 4:3 mode as the game starts (not in 3DS mode): its window opens 4:3
-extern "C" int albw_settings_aspect_4_3(void) {
-    return ALBW::GetOverlay().GetPlayerSettings().AsPlayed().aspect_4_3;
+// main.c: 4:3 or 5:3 mode as the game starts (not in 3DS mode): its window opens in that shape; NULL: neither
+extern "C" const char* albw_settings_window_aspect(void) {
+    const ALBW::PlayerSettings p = ALBW::GetOverlay().GetPlayerSettings().AsPlayed();
+    return p.aspect_4_3 ? "4:3" : p.aspect_5_3 ? "5:3" : nullptr;
 }
 
 // main.c, once the settings are read: 3DS mode when the player's setting has it. Published again as played
@@ -245,6 +322,7 @@ extern "C" int albw_original_3ds_start(void) {
 
 extern "C" int albw_settings_language(void) {
     if (g_release == ALBW_JAPAN) return 0;   // the Japanese game: Japanese, its one language (the setting is the others')
+    if (Archipelago::On()) return 1;   // (its patch has the English texts only)
     const int language = ALBW::GetOverlay().GetPlayerSettings().language;
     if (g_release == ALBW_EUROPE) return language;   // (the European game has every one of Languages)
     for (const auto& l : ALBW::Languages) {

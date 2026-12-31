@@ -1,0 +1,58 @@
+size WorldCapture 84
+size MosaicCapture 98
+inside MosaicCapture MosaicCapture() : mMosaicHeap(NULL), mStepNum(4), mIsFadeIn(false), mFadesToBlack(true) {}
+inside MosaicFader MosaicFader(sead::TaskConstructArg* arg) : FaderBase(arg, sead::SafeString("MosaicFader").cstr()) { mCapture = new MosaicCapture; }
+field nn::fnd::UnitHeap 4 nn::fnd::IntrusiveLinkedListNode mNode
+field nn::fnd::UnitHeap C nn::fnd::UnitHeap* mParent
+field nn::fnd::UnitHeap 10 nn::fnd::IntrusiveLinkedListNode* mChildren
+template 0065AD50 StateMachine<EnemyShooter>::change(s32 state)
+var 00713768 s32 sSRCSettingBCameraFovyGuard
+field DemoActor 54 sead::FixedSafeString<30> mEventPlayerName
+field DemoActor 80 sead::FixedSafeString<30> mSoundPrefix
+inside DemoActorBase DemoActorBase() : mResource(NULL), mModel(NULL), mBaseAnimator(NULL), mVisibilityAnimator(NULL), mMaterialAnimator(NULL), mNextBaseAnim(-1), mNextBaseAnimBlend(0), mNextMaterialAnim(-1), mCenterNode(-1), mFrontTilt(0), mBackTilt(0), mIsBasePlaying(false), mIsVisibilityPlaying(false), mIsMaterialPlaying(false) {}
+inside DemoLink DemoLink() : mPlayerAnimResource(NULL), mClothAnimator(NULL), mSheathAnimator(NULL), mBraceletAnimator(NULL), mGloveAnimator(NULL), mBootsAnimator(NULL) {}
+inside DemoScreenFade DemoScreenFade() : mFadeInEnd(0), mFadeOutStart(0), mFadeOutEnd(0), mFrame(0) {}
+inside sead::Color4f Color4f(f32 r, f32 g, f32 b, f32 a) : r(r), g(g), b(b), a(a) {}
+field DemoMgr 68 sead::FixedSafeString<11> mName
+field DemoMgr 23C4 u8 mState
+field DemoMgr 16C0 s32 unk16C0
+inside EventReceiver EventReceiver() {}
+inside EventReceiver template <class Delegate> explicit EventReceiver(const Delegate& delegate) : mSelf(this), mList(NULL), mDelegate(&mDefaultDelegate), mIsRegistered(false) { new (&mDefaultDelegate) Delegate(delegate); }
+inside DemoMgrCalcDelegate DemoMgrCalcDelegate(DemoMgr* owner, void (DemoMgr::*function)(Event*)) : mOwner(owner) { (void (DemoMgr::*&)(Event*))mFunction = function; }
+func 0028D820 void PlayerAnim::update(PlayerWallInfo* wallInfo, s8 isPaused)
+field PlayerModel C8 s8 mAreAnimsPaused
+var 007265F4 s32 sLowerBodyEventNameGuard
+var 007AF228 sead::FixedSafeString<64> sLowerBodyEventName
+func 00259800 void EnvSoundMgr::executeHolyPlace()
+func 00259850 void EnvSoundMgr::executeWaterFall()
+field WorldRenderer 5C sead::PtrArray<VisibleModel> mModels
+field WorldRenderer 68 VisibleModel* mFreeModels
+field WorldRenderer 6C VisibleModel* mModelMemory
+field WorldRenderer 70 VisibleModel mModelPlaces[512]
+field WorldRenderer 1070 VisibleModel* mModelBuffer[512]
+field WorldRenderer 28EC CullingThread* mCullingThread
+field WorldRenderer 2B58 nn::gr::BindSymbol mViewSymbol
+field WorldRenderer 2B60 nn::gr::BindSymbol mProjectionSymbol
+field WorldRenderer 2BA8 s32 unk2BA8
+field WorldRenderer 2BE8 u32* mBlendCommands
+field WorldRenderer 2BEC s32 mBlendCommandNum
+field WorldRenderer 2BF0 u32* mDepthCommands
+field WorldRenderer 2BF4 s32 mDepthCommandNum
+field WorldRenderer 2BF8 u32* mBlendColorCommand
+field WorldRenderer 2C19 bool unk2C19
+field WorldRenderer 2C1B bool mCanUseCullingThread
+inside Frustum Frustum() : mHasBox(false), mPlaneNum(0) {}
+inside WorldRendererCmdlistDelegate WorldRendererCmdlistDelegate(WorldRenderer* owner, void (WorldRenderer::*function)(s32)) : mOwner(owner) { (void (WorldRenderer::*&)(s32))mFunction = function; }
+field ObjMagicBottle 518 u8 mIsDropped
+inside ObjMagicBottleDelegate ObjMagicBottleDelegate(ObjMagicBottle* owner, void (ObjMagicBottle::*function)()) : mOwner(owner) { (void (ObjMagicBottle::*&)())mFunction = function; }
+slot Talker 0 bool updateAction(s32 action)
+func 0030A578 void FlowPlayer::requestSceneChange(s8 scene, s32 a2, s32 a3, u8 a4)
+func 005382AC bool EnvSoundMgr::getBgmName(sead::BufferedSafeString* out, StageLocation* location, bool isRaceIncluded)
+func 0053900C bool EnvSoundMgr::getLocationBgmName(sead::BufferedSafeString* outName, bool isRaceIncluded)
+inside WarpHoleBase WarpHoleBase(ActorParam* param) : Actor(param) {}
+inside AreaWarpHoleDelegate AreaWarpHoleDelegate() : mOwner(NULL) { (bool (AreaWarpHole::*&)())mFunction = NULL; }
+field MojGuruGuruBar 578 MojGuruGuruBarContactDelegate* mFireDelegate
+field AreaWarpHole 464 AreaWarpHoleDelegate mOwnContactDelegate
+slot nw::snd::internal::driver::BasicSoundPlayer 10 void start()
+slot nw::snd::internal::driver::BasicSoundPlayer 14 void stop()
+slot nw::snd::internal::driver::BasicSoundPlayer 18 void pause(bool isPaused)

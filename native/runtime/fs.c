@@ -76,6 +76,26 @@ static void fs_path(uint32_t type, uint32_t size, uint32_t ptr, char *out, size_
     }
 }
 
+/* Saves brought from a 3DS, an emulator or albw-native have no savedata/.format (a console and an emulator keep it outside
+   the save's files), and the game, told "not formatted", emptied them: until 0.1.2 every import was three new files at the
+   first start (found with #46). With the game's files there the save is formatted, as the game itself does it: 512 blocks,
+   1 folder, 4 files, duplicated, the same in all three releases. */
+static void save_format_kept(void) {
+    static const char *const names[] = { "SaveCommon.bin", "Save_0.bin", "Save_1.bin", "Save_2.bin" };
+    static const uint32_t info[4] = { 512 * 0x200u, 1, 4, 1 };
+    char p[1100]; FILE *f; int files = 0;
+    snprintf(p, sizeof p, "%s/savedata/.format", save_root());
+    if ((f = fopen(p, "rb"))) { fclose(f); return; }
+    for (int i = 0; i < 4; i++) {
+        char q[1100]; snprintf(q, sizeof q, "%s/savedata/%s", save_root(), names[i]);
+        if ((f = fopen(q, "rb"))) { if (fgetc(f) != EOF) files++; fclose(f); }
+    }
+    if (!files) return;   /* no save: the game formats it */
+    recomp_saves_write_begin();
+    if ((f = fopen(p, "wb"))) { fwrite(info, sizeof info, 1, f); fclose(f); }
+    recomp_saves_write_end();
+    fprintf(stderr, "svc: fs: a save without its format (%d of its 4 files, brought from elsewhere): kept as it is\n", files);
+}
 static uint32_t open_archive(uint32_t id, uint32_t ptype, uint32_t psize, uint32_t pptr, uint64_t *handle) {
     int slot = -1;
     for (int i = 1; i < MAX_ARCH; i++) if (!archives[i].id) { slot = i; break; }
@@ -113,6 +133,23 @@ static void dir_handle(KThread *t, uint32_t *cmd, KObject *s);
 static const Service file_service = { "fs:file", file_handle };
 static const Service dir_service = { "fs:dir", dir_handle };
 
+/* The 3DS's Play Coins (gamecoin.dat in the shared ExtSaveData): the console gives one for every 100 steps walked with it,
+   which nothing here can, and the hint ghosts the Hint Glasses show take one for each hint: with none, no hint could be had
+   (2026-12-23). Each time the game opens the file it holds the most there can be. The file: +0 0x4F00, +4 the coins (16
+   bits); one that is not there yet is left to the game, which makes it. */
+#define PLAY_COINS 300
+static void play_coins(const char *path) {
+    uint8_t h[6]; FILE *f = fopen(path, "r+b");
+    if (!f) return;
+    if (fread(h, 1, sizeof h, f) == sizeof h && h[0] == 0 && h[1] == 0x4F && h[2] == 0 && h[3] == 0) {
+        const unsigned had = h[4] | (unsigned)h[5] << 8;
+        const uint8_t full[2] = { PLAY_COINS & 0xFF, PLAY_COINS >> 8 };
+        if (had < PLAY_COINS && !fseek(f, 4, SEEK_SET) && fwrite(full, 1, 2, f) == 2)
+            fprintf(stderr, "native: Play Coins (for the hint ghosts): %u, now %d\n", had, PLAY_COINS);
+    }
+    fclose(f);
+}
+
 /* open a file in an archive; returns result and a session handle */
 static uint32_t open_file(Archive *a, uint32_t ptype, uint32_t psize, uint32_t pptr, uint32_t flags, uint32_t *out) {
     FsFile *ff = calloc(1, sizeof *ff);
@@ -130,6 +167,7 @@ static uint32_t open_file(Archive *a, uint32_t ptype, uint32_t psize, uint32_t p
         int create = flags & 4, write = flags & 2;
         size_t pl = strlen(p);
         ff->save = a->id == 4;
+        if (a->id == 7 && !strcmp(rel, "/gamecoin.dat")) play_coins(p);
         ff->f = fopen(p, write ? "r+b" : "rb");
         if (!ff->f && create) {   /* (a save file made: marked for save sync, as each change below) */
             if (ff->save) recomp_saves_write_begin();
@@ -220,6 +258,7 @@ void fs_user_handle(KThread *t, uint32_t *cmd, KObject *s) {
     case 0x845: {   /* GetFormatInfo(archive, path) -> total size, folders, files, duplicate data: the save data's, as its
                        FormatSaveData left them (savedata/.format), else "not formatted" and the game formats it */
         char p[1100]; uint32_t info[4] = {0}; FILE *f;
+        if (cmd[1] == 4) save_format_kept();
         snprintf(p, sizeof p, "%s/savedata/.format", save_root());
         if (cmd[1] != 4 || !(f = fopen(p, "rb"))) { cmd[0] = HDR(0x845, 1, 0); cmd[1] = RES_NOT_FORMATTED; return; }
         const size_t got = fread(info, sizeof info, 1, f); fclose(f);
@@ -230,6 +269,7 @@ void fs_user_handle(KThread *t, uint32_t *cmd, KObject *s) {
                        the save data emptied, its format kept for GetFormatInfo */
         if (cmd[1] != 4) { fprintf(stderr, "svc: fs: FormatSaveData of archive %#x not supported\n", cmd[1]); cmd[0] = HDR(0x84C, 1, 0); cmd[1] = RES_UNSUPPORTED; return; }
         char p[1100]; snprintf(p, sizeof p, "%s/savedata", save_root()); mkdirs(p);
+        { extern void albw_save_backup(const char *savedata); albw_save_backup(p); }
         recomp_saves_write_begin();   /* (a change of the save, for save sync, as the writes) */
         DIR *d = opendir(p); struct dirent *e;
         while (d && (e = readdir(d))) {   /* the files the old save had (the game writes no folders in it) */
@@ -259,6 +299,20 @@ void fs_user_handle(KThread *t, uint32_t *cmd, KObject *s) {
    state taken meanwhile has the reader in its svc, issued again on load (kernel.c); a load waits for it to come back.
    PWR_FS_READ_HOLDS=1: the token kept, as before. */
 static pthread_mutex_t read_lock = PTHREAD_MUTEX_INITIALIZER;
+/* A read the game waited long for (#34: a PC whose drive was kept busy froze for seconds, and its log could not say why):
+   logged from a quarter of a second on, at most 10 a minute */
+static double read_now(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9; }
+static void read_slow(double t0, size_t n, int romfs) {   /* (under read_lock) */
+    static double minute; static int told, untold;
+    const double t = read_now();
+    if (t - t0 < 0.25) return;
+    if (t - minute >= 60.0) {
+        if (untold) fprintf(stderr, "[disk] %d more slow reads in the minute before\n", untold);
+        minute = t; told = untold = 0;
+    }
+    if (told++ < 10) fprintf(stderr, "[disk] the game waited %.2f s for %.0f KB of %s\n", t - t0, (double)n / 1024.0, romfs ? "its files" : "its save or extra data");
+    else untold++;
+}
 static int read_begin(void) {
     extern void k_wait_outside_begin(const char *what);
     static int holds = -1; if (holds < 0) holds = getenv("PWR_FS_READ_HOLDS") != NULL;
@@ -279,6 +333,7 @@ static void file_handle(KThread *t, uint32_t *cmd, KObject *s) {
     case 0x802: {   /* Read(offset u64, size, buffer) -> bytes read */
         uint64_t off = cmd[1] | ((uint64_t)cmd[2] << 32); uint32_t size = cmd[3], buf = cmd[5];
         const int outside = read_begin();
+        const double read_t0 = read_now();
         size_t n;
         if (ff->romfs && albw_romfs_layered()) {   /* rebuilt with the game mods' files (albw/layered_fs.cpp) */
             rt_mem_commit(buf, size);
@@ -304,6 +359,7 @@ static void file_handle(KThread *t, uint32_t *cmd, KObject *s) {
             n = fread(g_mem + buf, 1, size, ff->f);
         }
         rt_mem_written(buf, buf + (uint32_t)n);   /* (the GPU sees what a read puts there: runtime.c) */
+        read_slow(read_t0, n, ff->romfs);
         read_end(outside);
         cmd[0] = HDR(0x802, 2, 2); cmd[1] = RES_OK; cmd[2] = (uint32_t)n; cmd[3] = (size << 4) | 0xC; cmd[4] = buf; return;
     }

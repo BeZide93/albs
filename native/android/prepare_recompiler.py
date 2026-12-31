@@ -96,6 +96,8 @@ def prepare(ndk, dest, cache):
             z.write(cap / 'LICENSE_LLVM.TXT', 'licenses/capstone-llvm.txt')
             for line in (ROOT / 'tools/albw/recomp/bundle_files.txt').read_text().splitlines():
                 if line.strip() and not line.startswith('#'):
+                    if line == "tools/albw/recomp/decomp.bin" and not (ROOT / line).is_file():
+                        continue
                     z.write(ROOT / line, line)
         (assets / 'recompiler.id').write_text(digest(archive), encoding='ascii')
 

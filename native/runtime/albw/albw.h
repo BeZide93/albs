@@ -23,7 +23,7 @@ int albw_settings_wide_culling(void);          /* the game draws all of a wider 
 /* 3DS mode (the Game tab's, off by default): once the settings are read, 1 when the game plays so (both screens, the
    3DS's 5:3 view, the HUD on the touch screen; the caller sets the screens) */
 int albw_original_3ds_start(void);
-int albw_settings_aspect_4_3(void);            /* 4:3 mode as played (not in 3DS mode): the window opens 4:3 */
+const char *albw_settings_window_aspect(void); /* "4:3" or "5:3" in that mode as played (not in 3DS mode): the window's shape; else NULL */
 void albw_state_quick_save(void);             /* state.c: the settings' Quick save and Quick load (main thread) */
 void albw_state_quick_load(void);
 const char *albw_state_message(void);          /* state.c: "Saved", "Loaded"... once, for the screen */
@@ -97,7 +97,7 @@ void albw_overlay_menu_set(int on);              /* pica.c: it was drawn into th
 int  albw_overlay_wanted(void);
 int  albw_course_hud_on_top(void);               /* the touch screen's course HUD drawn on the top screen too (pica.c hud_replay) */
 /* pica.c, at each touch screen frame: the keys of the textures it drew with (their content: pica.c tex_key) */
-void albw_overlay_textures(const uint32_t *keys, int count);
+void albw_overlay_textures(const uint32_t *keys, int count, int covered);   /* (covered: solid black over all of it, drawn last) */
 /* ...and where, in the top screen's color buffer (240 across x 400 along): its top-left place[0], place[1], its scale
    across and along place[2], place[3]; *dim the game's picture's dimming behind it (0..1). 0: not shown. */
 int  albw_overlay_place(float place[4], float *dim);
@@ -154,7 +154,13 @@ int albw_samus_view(float *h, float *v);   /* Samus on the top screen in the gam
 int albw_map_marker(float *x, float *y);   /* minimap.cpp: her marker on the HUD's map as the game draws it (bottom screen pixels); 0 if none */
 int albw_map_focus(void);   /* minimap.cpp: the game's map shows a place of its own (1: the DNA scanner's way, 2: another); 0 if not */
 int albw_input_pad_active(void);   /* the last input came from a gamepad (glyphs.cpp) */
-void albw_input_device(int pad, int sdl_type);   /* video.c: the input just used (0 = keyboard/mouse), for the button names and icons (glyphs.cpp) */
+void albw_input_device(int pad, int sdl_type);   /* video.c: the input just used (0 = keyboard/mouse, 2 = the touch controls), for the button names and icons (glyphs.cpp) */
+/* The touch controls (touch_controls.cpp, #45): what the game shows, which says what they are (screen.cpp): play; someone
+   talking or a cutscene; the map pulled up; a menu of the touch screen; Items or Gear; the title and the story, where a touch is A;
+   3DS mode */
+enum { ALBW_TOUCH_PLAY, ALBW_TOUCH_TALK, ALBW_TOUCH_MAP, ALBW_TOUCH_MENU, ALBW_TOUCH_EQUIP, ALBW_TOUCH_TAP, ALBW_TOUCH_3DS };
+int albw_touchpad_mode(void);
+int albw_touchpad_here(void);   /* a phone or a tablet */
 void albw_input_bindings_changed(void);
 /* The game's menus take the bindings as play does (glyphs.cpp; until the playtest build 0.1.0z a pad's bottom face button chose and its
    right one went back in them, the menus' layout): albw_buttons_state (screen.cpp, each frame) says whether a menu
@@ -218,18 +224,22 @@ int albw_samus_beam(int *morph);   /* cheats.cpp: her beam (0 usual, 1 Ice, 2 Gr
 struct CPU;
 int albw_game_hook(struct CPU *c);
 
+/* ---- the saves' folder (launcher.cpp) ---- */
+const char *albw_save_default(void);   /* where the saves are when PWR_SAVE_DIR names no other: this game's own folder in user/native-save */
+void albw_save_own(void);              /* the saves of before copied there, once */
+void albw_save_backup(const char *savedata);   /* the save there copied to user/albw/save-backups, before the game formats it */
+
 /* ---- texture packs (textures.cpp; Azahar's custom textures, as the emulator-based build loads them) ---- */
-/* Henriko Magnifico's SM3DL 4K pack, from the Textures tab (launcher.cpp): downloaded here (1) or its page opened (2);
-   installed by it; its download's state (0 none, 1 under way, 2 installed, 3 failed) with a note and progress (0..1,
-   -1); started (1) or canceled (0) */
-int  albw_pack_download_option(void);
-int  albw_pack_download_installed(void);
-int  albw_pack_download_state(char *note, int size, float *progress);
-void albw_pack_download(int start);
 int  albw_fps60_option(void);                    /* AlonBorodAHub's 60 FPS patch made a game mod (launcher.cpp): offered */
 int  albw_fps60_installed(void);                 /* its mod folder is there */
 int  albw_fps60_state(char *note, int size);     /* 0 none, 1 under way, 2 installed, 3 failed */
 void albw_fps60_install(void);
+/* Link's tunics in the player's colors (tunic_colors.cpp): which tunic's cloth a texture has (at its new bytes; 0 none), the
+   color it is to have as a number that changes with it (0 the game's own), and its pixels colored, src to dst */
+int  albw_tunic_texture(const uint8_t *level0, uint32_t w, uint32_t h, int fmt);
+unsigned albw_tunic_version(int tunic);
+void albw_tunic_drawn(int tunic, uint32_t h);   /* a draw with it (its texture's height): which tunic Link wears */
+void albw_tunic_tint(int tunic, uint32_t va, uint32_t w, uint32_t h, int fmt, const uint8_t *src, uint8_t *dst, uint32_t pw, uint32_t ph);
 int  albw_textures_add_pack(const char *dir);   /* the enabled packs, highest priority first, before the game starts */
 void albw_textures_start(void);
 int  albw_textures_active(void);

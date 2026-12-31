@@ -1,0 +1,409 @@
+class 006DD720 PlayerStateDemo
+class 006E6DEC WarpFloorFade
+class 006F459C AreaWarpTileDelegate
+class 006CE290 EnemyCreepee
+class 006CE378 EnemyDegTail
+class S_0019EBF0 EnemyDegTailTrailPoint
+class S_001A0A5C EnemyDegTailSegment
+class 006F45A8 EnemyDegTailDelegate
+class 006CE460 EnemyEyegore
+class 006F45B4 EnemyEyegoreDelegate
+class 006F7C2C EnemyEyegoreTouchDelegate
+class 006E62BC EnemyEyegoreJointCallback
+class 006CE548 EnemyFunguin
+class 006F45C0 EnemyFunguinDelegate
+same S_005469FC Rail
+same S_005469FC_28_0 RailPoint
+same S_002904EC PlayerStateMgr
+same S_0051D3EC sead::Color4u8
+same S_0051D3EC_ sead::Color4u8
+same S_00291C28 StageLocation
+same S_0019C724 ActorParam
+same S_0019D01C DemoAnimList
+same S_0019D280 DemoAnimList
+same S_0019E4D4 ActorParam
+same S_0019EBFC EnemyDegTail
+same S_0019ECF8 EnemyDegTail
+same S_0019EF74 EnemyDegTail
+same S_0019F670 EnemyDegTail
+same S_0019FB00 EnemyDegTail
+same S_0019FB94 EnemyDegTail
+same S_0019FBCC EnemyDegTail
+same S_0019FD08 EnemyDegTail
+same S_001A04C0 EnemyDegTail
+same S_001A0834 EnemyDegTail
+same S_001A094C EnemyDegTail
+same S_001A0A48 EnemyDegTail
+same S_001A1364 EnemyDegTail
+same S_001A14D4 EnemyDegTail
+same S_001A159C EnemyDegTail
+same S_0036B6FC EnemyDegTail
+same S_001A2054 ActorParam
+same S_004FCE34 EnemyParts
+same S_001A2C84 EnemyEyegore
+same S_001A2D5C EnemyEyegore
+same S_001A2E2C EnemyEyegore
+same S_001A2EC4 EnemyEyegore
+same S_001A302C EnemyEyegore
+same S_001A30E8 EnemyEyegore
+same S_001A362C EnemyEyegore
+same S_001A3640 EnemyEyegore
+same S_001A367C EnemyEyegore
+same S_001A36F0 EnemyEyegore
+same S_001A2D5C_ ContactInfo
+same S_00291A0C PlayerStateMgr
+same S_00291A04 PlayerMgr
+same S_001A48F4 EnemyFunguin
+same S_001A4BF0 ActorParam
+same S_004FC994 EnemyParts
+same S_004FC994_ ActorModel
+same S_002862E4 sead::Vector3f
+enum Actor/Player/RailWalkStep u8 { cRailWalkStep_ToStart = 0, cRailWalkStep_OnRail = 1, cRailWalkStep_None = 2 }
+enum Actor/Player/DemoAnimEnd u8 { cDemoAnimEnd_Leave = 0, cDemoAnimEnd_Stay = 1, cDemoAnimEnd_StayDown = 2, cDemoAnimEnd_PlayNext = 3 }
+size WarpFloorFade 40
+size EnemyDegTailTrailPoint 10
+size EnemyDegTailSegment 48
+size EnemyEyegoreJointCallback 14
+file C_006DD720 Actor/Player/PlayerStateDemo
+file AreaWarpTile Actor/Object/AreaWarpTile
+file F_0019C35C Actor/Object/AreaWarpTileStates
+file ShadowLinkList Net/ShadowLinkList
+file CrossIcons Net/CrossIcons
+file F_0019D01C Actor/Enemy/EnemyCreepeeStates
+file C_006CE290 Actor/Enemy/EnemyCreepee
+file C_006CE378 Actor/Boss/EnemyDegTail
+file F_0019EBF0 Actor/Boss/EnemyDegTailStates
+file C_006CE460 Actor/Enemy/EnemyEyegore
+file F_001A2B80 Actor/Enemy/EnemyEyegoreTouch
+file F_001A2C84 Actor/Enemy/EnemyEyegoreStates
+file C_006CE548 Actor/Enemy/EnemyFunguin
+file F_001A41FC Actor/Enemy/EnemyFunguinStates
+note PlayerStateDemo What the player does without the stick: single animations, walks along rails, warps, rides on the witch's broom and the like (states 0x7E to 0x90).
+note WarpFloorFade The fade over a warp to another place of the same stage: puts the player there while the screen is covered.
+note PlayerStateDemo.mActorId The warp hole, warp floor, broom or other actor that the state is about.
+note PlayerStateDemo.mBroomPosition Where the player got on the broom or is to get off it; the camera looks there during the ride.
+note PlayerStateDemo.mArrivalTimer Counts down once the player stands at the target; -1 until then.
+note 002D8408 Where the player has to be for the right hand to be at a position.
+note 005469FC Adds up 20 pieces of the Bezier curve between the first and the last point.
+note AreaWarpTile A warp tile: takes the player to another stage, or lets them arrive from there. It works once the player has stood off it.
+note 0019D01C The index of the animation, which is added if it is new; also loads the model that the animations belong to.
+note EnemyCreepee A Creepee: flies in circles around the player and drops a bomb from its mouth. Actor 589 is the normal one, 590 the one with ice bombs.
+note 0019DF7C The angle to the spot 4.25 away from the player on the nearest of the four sides.
+note EnemyDegTail The boss Moldorm (DegTail): a head and four tail segments that follow its trail; only the last segment can be hurt. States: 0 Event, 1 EventEnd, 2 Move, 3 Reaction, 4 Roll, 5 Stun, 6 Die.
+note EnemyDegTailTrailPoint Where the head was at an earlier moment.
+note EnemyDegTailSegment One of the four pieces behind the head.
+note 001A0A48 Called by the boss event once its camera is on the enemy.
+note 001A13F8 Three speeds: the less life is left, the faster.
+note EnemyEyegore An Eyegore: a statue that opens its eye and walks up to the player who comes near; it can only be hurt while the eye is open. Actor 524 is the blue one, 525 the red one. States: 0 Wait, 1 EyeOpen, 2 Walk, 3 Turn, 4 EyeClose, 5 Reaction, 6 Die.
+note 001A2D5C A weapon hits the closed statue: its chest swings and the player is thrown back.
+note 001A31A8 Squashes and stretches the model a little for a few frames.
+note EnemyEyegore.mHitCounter A timer used as a counter: after three knockbacks it closes its eye.
+note EnemyFunguin A Funguin: slides over the ground on its belly and bounces off the walls. States: Hide, Switch, Wait, Walk, Run, SlipSt, SlipMd, SlipEd, Reaction, Die.
+note 00695D98 By speed level: how much closer the pieces follow in the trail the faster the boss is.
+note 001E2444 The device that has World/name: the archive's own one or the common one; NULL if there is no such file.
+note EnemyDegTail.mIgnoresCode6 After a hit it passes surfaces with collision code 6 until it touches none any more.
+note EnemyDegTail.mHasLanded Also says that the first part of the event is over.
+note EnemyDegTail.mSpeedLevel 0 to 2, from the life that is left.
+note EnemyDegTail.mSpacingRate How far the pieces lie apart: 0 while it rolls up.
+note EnemyEyegore.mGuardCooldown Frames until the closed statue throws the player back again.
+note EnemyFunguin.mHidesWhenFar Goes back into hiding when the player is far away.
+note PlayerStateDemo.mAnimEnd What happens when the animation of OneAnm is over.
+note AreaWarpTile.mIsArmed The player has stood away from it since the last warp.
+note EnemyCreepee.mSpeedPhase The three phases are angles that turn on every frame and make the speed, the height and the distance go up and down.
+note EnemyFunguin.mHidesOnOtherLevel Goes back into hiding while the player is more than 10 above or below.
+note 001A3260 Nothing gets through while the statue is closed or once it has been knocked back three times; an arrow (hit kind 7) does three times the damage.
+field WarpFloorFade 38 PlayerStateMgr* mStateMgr
+field WarpFloorFade 3C StageEntrance* mDestination
+field PlayerStateDemo 70 Rail* mRail
+field PlayerStateDemo 74 bool mIsRailReversed
+field PlayerStateDemo 75 bool mIsStageChangeWanted
+field PlayerStateDemo 76 bool mMovesToTarget
+field PlayerStateDemo 77 bool mHasLanded
+field PlayerStateDemo 78 RailWalkStep mRailStep
+field PlayerStateDemo 7C s32 mRailFrame
+field PlayerStateDemo 80 sead::Vector3f mRailStart
+field PlayerStateDemo 8C f32 mRailLength
+field PlayerStateDemo 90 s32 mActorId
+field PlayerStateDemo 94 sead::Vector3f mTargetPosition
+field PlayerStateDemo A0 s32 mTimer
+field PlayerStateDemo A4 f32 mAnimSpeed
+field PlayerStateDemo A8 sead::Vector3f mWarpOffset
+field PlayerStateDemo B4 s32 mStartAngle
+field PlayerStateDemo B8 WarpFloorFade mFade
+field PlayerStateDemo F8 bool mWarpsInStage
+field PlayerStateDemo F9 bool mIsSageWarp
+field PlayerStateDemo FA bool mIsLongFade
+field PlayerStateDemo FB bool mIsWarpFloorWaitWanted
+field PlayerStateDemo FC bool mIsWarpHoleWaitWanted
+field PlayerStateDemo FD DemoAnimEnd mAnimEnd
+field PlayerStateDemo FE PlayerAnimId mNextAnim
+field PlayerStateDemo 100 sead::Vector3f mBroomPosition
+field PlayerStateDemo 10C SpringVector3f mPositionSpring
+field PlayerStateDemo 124 PlayerAnimId mResultAnim
+field PlayerStateDemo 128 s32 mArrivalTimer
+field PlayerStateDemo 12C bool mHasArrived
+field AreaWarpTileDelegate 4 AreaWarpTile* mOwner
+field AreaWarpTileDelegate 8 s32 mFunction[2]
+field AreaWarpTile 410 ActorModel* mModel
+field AreaWarpTile 414 Animator* mAnimator
+field AreaWarpTile 418 CollisionShape* mShape
+field AreaWarpTile 41C f32 mHalfHeight
+field AreaWarpTile 444 Timer mTimer
+field AreaWarpTile 450 bool mIsArmed
+field AreaWarpTile 451 bool mIsWarpWanted
+field AreaWarpTile 452 bool mIsWarping
+field AreaWarpTile 454 StageLocation mDestination
+field AreaWarpTile 460 AreaWarpTileDelegate mPlayerContactDelegate
+field EnemyCreepee 8E0 s32 mSpeedPhase
+field EnemyCreepee 8E4 s32 mBobPhase
+field EnemyCreepee 8E8 s32 mDistancePhase
+field EnemyCreepee 8EC f32 mSpeed
+field EnemyCreepee 8F0 f32 mBaseHeight
+field EnemyCreepee 8F4 Timer mChaseTimer
+field EnemyCreepee 900 s32 mMouthJoint
+field EnemyCreepee 904 bool mIsClockwise
+field EnemyDegTailTrailPoint 0 sead::Vector3f mPosition
+field EnemyDegTailTrailPoint C s32 mAngle
+field EnemyDegTailSegment 0 sead::Vector3f mPosition
+field EnemyDegTailSegment C ActorModel* mModel
+field EnemyDegTailSegment 10 Animator* mAnimator
+field EnemyDegTailSegment 14 Animator* mMaterialAnimator
+field EnemyDegTailSegment 18 s32 mAngle
+field EnemyDegTailSegment 1C sead::Vector3f mScale
+field EnemyDegTailSegment 28 f32 mShakeSize
+field EnemyDegTailSegment 2C f32 mShakeScale
+field EnemyDegTailSegment 30 u8 mShakeFrames
+field EnemyDegTailSegment 31 bool mIsExploding
+field EnemyDegTailSegment 32 bool mHasExploded
+field EnemyDegTailSegment 34 Collider* mCollider
+field EnemyDegTailSegment 38 CollisionShape* mShape
+field EnemyDegTailSegment 3C CollisionShape* mHitShape
+field EnemyDegTailDelegate 4 EnemyDegTail* mOwner
+field EnemyDegTailDelegate 8 s32 mFunction[2]
+field EnemyDegTailSegment 40 EnemyDegTailDelegate* mCollideDelegate
+field EnemyDegTailSegment 44 EnemyDegTailDelegate* mHitDelegate
+field EnemyDegTail 8BC ActorHeap mModelHeap
+field EnemyDegTail 8C0 ActorHeap mAnimHeap
+field EnemyDegTail 8C4 ActorHeap mMaterialAnimHeap
+field EnemyDegTail 8C8 C_006E71B4 mBossEvent
+field EnemyDegTail 9F4 EnemyDegTailDelegate mCollideDelegate
+field EnemyDegTail A0C Animator* mEyeAnimator
+field EnemyDegTail A10 EnemyDegTailSegment mSegments[4]
+field EnemyDegTail B30 s32 mLandingSegment
+field EnemyDegTail B34 EnemyDegTailTrailPoint mTrail[100]
+field EnemyDegTail 1174 s32 mWallAngleSum
+field EnemyDegTail 1178 sead::Vector3f mSegmentPositions[4]
+field EnemyDegTail 11A8 sead::Vector3f mEventPosition
+field EnemyDegTail 11B4 s32 mTrailIndex
+field EnemyDegTail 11B8 s32 mSavedTrailIndex
+field EnemyDegTail 11C0 s32 mTurnSpeed
+field EnemyDegTail 11C4 s32 mTargetAngle
+field EnemyDegTail 11C8 s32 mSpeedLevel
+field EnemyDegTail 11D4 Timer mTimer
+field EnemyDegTail 11E0 Timer mTurnTimer
+field EnemyDegTail 11F8 Timer mShakeTimer
+field EnemyDegTail 1204 Timer mExplosionTimer
+field EnemyDegTail 1210 f32 mSpacingRate
+field EnemyDegTail 1214 f32 mShakeSize
+field EnemyDegTail 1218 f32 mSpeed
+field EnemyDegTail 121C u8 mWallContactNum
+field EnemyDegTail 121D u8 mHitCooldown
+field EnemyDegTail 121E u8 mPartAnim
+field EnemyDegTail 121F s8 mExplodingSegment
+field EnemyDegTail 1220 bool mIsBright
+field EnemyDegTail 1221 bool mIsShortStun
+field EnemyDegTail 1222 bool mHasLanded
+field EnemyDegTail 1223 bool mHasEventFlag
+field EnemyDegTail 1224 bool mHasDeathFlag
+field EnemyDegTail 1225 bool mWaitsForFlag
+field EnemyDegTail 1226 bool mHasDeathEvent
+field EnemyDegTail 1228 HitAttr* mSegmentHitAttr
+field EnemyDegTail 122C HitAttr* mTailHitAttr
+field EnemyDegTail 1230 xlink::HandleELink mDeathEffect
+field EnemyDegTail 1238 xlink::HandleELink mDeathEndEffect
+field EnemyEyegoreDelegate 4 EnemyEyegore* mOwner
+field EnemyEyegoreDelegate 8 s32 mFunction[2]
+field EnemyEyegoreTouchDelegate 4 EnemyEyegore* mOwner
+field EnemyEyegoreTouchDelegate 8 s32 mFunction[2]
+field EnemyEyegoreJointCallback 4 EnemyEyegore* mOwner
+field EnemyEyegoreJointCallback 8 s32 mChestJoint
+field EnemyEyegoreJointCallback C s32 mAxis
+field EnemyEyegoreJointCallback 10 s32 mAngle
+field EnemyEyegore 8E0 HitAttr* mGuardHitAttr
+field EnemyEyegore 8E4 EnemyEyegoreJointCallback mJointCallback
+field EnemyEyegore 8F8 DampedSwings mSwings
+field EnemyEyegore 964 CollisionShape* mGuardShape
+field EnemyEyegore 968 CollisionBody* mGuardBody
+field EnemyEyegore 96C Timer mWalkTimer
+field EnemyEyegore 978 Timer mWaitTimer
+field EnemyEyegore 984 Timer mHitCounter
+field EnemyEyegore 990 Animator* mEyeMaskAnimator
+field EnemyEyegore 994 EnemyEyegoreDelegate mCollideDelegate
+field EnemyEyegore 9B4 EnemyEyegoreTouchDelegate mTouchDelegate
+field EnemyEyegore 9C4 s32 mSquashTimer
+field EnemyEyegore 9C8 s16 mGuardCooldown
+field EnemyEyegore 9CA bool mHasWalked
+field EnemyFunguinDelegate 4 EnemyFunguin* mOwner
+field EnemyFunguinDelegate 8 s32 mFunction[2]
+field EnemyFunguin 8E0 EnemyFunguinDelegate mCollideDelegate
+field EnemyFunguin 8F0 f32 mSpeed
+field EnemyFunguin 8F4 s32 mReflectedAngle
+field EnemyFunguin 8F8 s32 mSlideAngle
+field EnemyFunguin 8FC bool mIsReflected
+field EnemyFunguin 8FD bool mIsBig
+field EnemyFunguin 8FE bool mHidesOnOtherLevel
+field EnemyFunguin 8FF bool mIsVariationSet
+field DemoAnimList 0 sead::FixedSafeString<30> mNames[32]
+field EnemyDegTail A04 bool mIgnoresCode6
+field EnemyDegTail A05 bool mTouchesCode6
+func 002DA3A4 PlayerStateDemo::PlayerStateDemo(PlayerStateArg* arg)
+func 002D8408 void PlayerStateDemo::calcPositionBelowHand(sead::Vector3f* outPosition, sead::Vector3f* handPosition)
+func 005469FC f32 PlayerStateDemo::calcRailLength(Rail* rail)
+func 0019C330 void AreaWarpTile::playGoEvent()
+func 001D4948 sead::Vector3f* ObjMaple::updateBroomPosition()
+func 002904EC void PlayerStateMgr::clearHeldItem()
+func 002919DC void PlayerStateMgr::holdSword()
+func 001DE2B0 void PlayerObject::setGlowEnabled(bool isEnabled)
+func 001DE2E8 void PlayerObject::setColor(s32 index, sead::Color4u8* color)
+func 001DE330 void PlayerObject::restoreColor(s32 index)
+func 0051D3EC void lerpColor(sead::Color4u8* out, sead::Color4u8* start, sead::Color4u8* end, f32 rate)
+func 002DED58 void SoundMgr::stopSE(const sead::SafeString& name, s32 delay, s32 fadeFrames)
+func 004EB178 void SoundMgr::enableAllSounds()
+func 00588398 bool SoundMgr::wasEnvSoundKind(s32 kind)
+func 00588090 bool SoundMgr::isEnvSoundKind(s32 kind)
+func 0019C67C bool AreaWarpTile::onPlayerContact()
+func 0019C724 AreaWarpTile::AreaWarpTile(ActorParam* param)
+func 00291C28 bool PlayerMgr::startWarpFloorOut(StageLocation* location, s32 warpFloorId)
+func 00291C30 bool PlayerStateMgr::startWarpFloorOut(StageLocation* location, s32 warpFloorId)
+func 0019D01C s32 DemoAnimList::add(const sead::SafeString& name, sead::SafeString* modelName)
+func 0019D280 DemoAnimList::DemoAnimList()
+func 0019D3A4 DemoAnimList::~DemoAnimList()
+func 0019D5C4 s32 EnemyCreepee::getCircleAngle(f32* outDistance, bool isNewSwing)
+func 0019DF7C s32 EnemyCreepee::getAttackAngle(f32* speed, bool* outIsNear, bool* outIsFar)
+func 0019E4D4 EnemyCreepee::EnemyCreepee(ActorParam* param)
+func 0019EBF0 EnemyDegTailTrailPoint::EnemyDegTailTrailPoint()
+func 001A0A5C EnemyDegTailSegment::EnemyDegTailSegment()
+func 001A04C0 void EnemyDegTail::enterEvent()
+func 0019EBFC void EnemyDegTail::executeEvent()
+func 0036B6FC void EnemyDegTail::enterEventEnd()
+func 0019FB00 void EnemyDegTail::executeEventEnd()
+func 0019FB64 void EnemyDegTail::enterMove()
+func 001A159C void EnemyDegTail::executeMove()
+func 001A085C void EnemyDegTail::enterReaction()
+func 0019FD08 void EnemyDegTail::executeReaction()
+func 0019FB94 void EnemyDegTail::enterRoll()
+func 001A19B4 void EnemyDegTail::executeRoll()
+func 0019FBCC void EnemyDegTail::enterStun()
+func 001A1D30 void EnemyDegTail::executeStun()
+func 0019ECF8 void EnemyDegTail::enterDie()
+func 001A1364 void EnemyDegTail::executeDie()
+func 001A0A48 void EnemyDegTail::startDie()
+func 001A14D4 bool EnemyDegTail::onCollide(ContactInfo* contact)
+func 0019F670 bool EnemyDegTail::onSegmentHit(ContactInfo* contact)
+func 001A0834 bool EnemyDegTail::onTailHit(ContactInfo* contact)
+func 0019EF74 void EnemyDegTail::createSegments()
+func 0019FDD8 void EnemyDegTail::updateSegments()
+func 001A0564 void EnemyDegTail::updateDeathExplosions()
+func 001A094C void EnemyDegTail::setBright(bool isBright)
+func 001A1040 void EnemyDegTail::playPartAnims(u8 anim)
+func 001A13F8 void EnemyDegTail::updateSpeed()
+func 004F997C void EnemyDegTail::stopReflectSounds()
+func 001A2054 EnemyDegTail::EnemyDegTail(ActorParam* param)
+func 004FCE34 bool EnemyParts::addAttack(Collider* collider)
+func 0019F698 void EnemyDegTail::checkSegmentHits()
+func 001A2EC4 void EnemyEyegore::enterWait()
+func 001A367C void EnemyEyegore::executeWait()
+func 001A32C0 void EnemyEyegore::enterEyeOpen()
+func 001A2C84 void EnemyEyegore::executeEyeOpen()
+func 001A302C void EnemyEyegore::enterWalk()
+func 001A36F0 void EnemyEyegore::executeWalk()
+func 001A2E2C void EnemyEyegore::enterTurn()
+func 001A3640 void EnemyEyegore::executeTurn()
+func 001A3314 void EnemyEyegore::enterEyeClose()
+func 001A2E04 void EnemyEyegore::executeEyeClose()
+func 001A3340 void EnemyEyegore::enterReaction()
+func 001A30E8 void EnemyEyegore::executeReaction()
+func 001A2D54 void EnemyEyegore::enterDie()
+func 001A362C void EnemyEyegore::executeDie()
+func 001A363C bool EnemyEyegore::onCollide(ContactInfo* contact)
+func 001A2D5C bool EnemyEyegore::onGuardContact(ContactInfo* contact)
+func 001A31A8 void EnemyEyegore::updateSquash()
+func 001A37A0 EnemyEyegore::EnemyEyegore(ActorParam* param)
+func 004F9434 s32 getShapeMaterial(CollisionShape* shape)
+func 003C34C8 DampedSwings::DampedSwings()
+func 00291A04 bool PlayerMgr::startHammerRecoil()
+func 00291A0C bool PlayerStateMgr::startHammerRecoil()
+func 00291A38 bool PlayerMgr::startHammerRecoil(sead::Vector3f* position)
+func 00291A40 bool PlayerStateMgr::startHammerRecoil(sead::Vector3f* position)
+func 00291FE0 bool PlayerMgr::startNetRecoil(sead::Vector3f* position)
+func 00291FE8 bool PlayerStateMgr::startNetRecoil(sead::Vector3f* position)
+func 001A48F4 bool EnemyFunguin::onCollide(ContactInfo* contact)
+func 001A4BF0 EnemyFunguin::EnemyFunguin(ActorParam* param)
+func 003E6760 sead::Color4u8::Color4u8()
+func 004FC994 bool EnemyParts::removeModel(ActorModel* model)
+func 005330A8 s32 ActorBase::findModelIndex(s32 resource, const sead::SafeString& name)
+func 002DED60 void SndObjPool::stop(const sead::SafeString& name, s32 delay, s32 fadeFrames)
+func 002862E4 void spawnCreepeeBomb(sead::Vector3f* position, s32* angle, s32 parentId, bool isIce)
+func 001E2444 sead::FileDevice* GameResourceMgr::findWorldFileDevice(const sead::SafeString& name, s32 archive)
+func 0019ECF0 bool EnemyDegTail::onSegmentCollide(ContactInfo* contact)
+var 007110C8 sead::Color4u8 sWarpHoleColor
+var 007110CC sead::Color4u8 sWarpHoleEndColor
+var 007110D0 sead::Color4u8 sSageWarpColor
+var 007110D4 sead::Color4u8 sWarpFloorColor
+var 0073B9F4 EnemyParam sEnemyFunguinParam
+var 0073B9E8 sead::Vector3f sEnemyFunguinExtraOffset
+var 0073B40C EnemyParam sEnemyEyegoreParam
+var 0073B400 sead::Vector3f sEnemyEyegoreExtraOffset
+var 0073A408 EnemyParam sEnemyDegTailParam
+var 0073A3FC sead::Vector3f sEnemyDegTailEventOffset
+var 00739554 EnemyParam sEnemyCreepeeParam
+var 0073959C EnemyParam sEnemyIceCreepeeParam
+var 0070A804 s32 sEnemyEyegoreWalkTurnStep
+var 0070A808 s32 sEnemyEyegoreTurnStep
+var 0070A80C s32 sEnemyEyegoreSwingAmplitude
+var 0070A810 s32 sEnemyEyegoreSwingMaxStep
+var 0070A814 s32 sEnemyEyegoreSwingMinStep
+var 0070A818 s32 sEnemyEyegoreSwingStopAmplitude
+var 0070A770 s32 sEnemyDegTailRollEndAngle
+var 0070A864 s32 sEnemyFunguinSlideTurnMax
+var 0070A868 s32 sEnemyFunguinSlideTurnStep
+var 00695D98 f32 sEnemyDegTailBodySpacings[3]
+var 00695DA4 f32 sEnemyDegTailTailSpacings[3]
+local 002D8484 toStartZ=5b,0.5.r1 angleToStart=5b,0.25.r0 ratePerFrame=a8,0.9.s0 frame=a8,0.10.s1 rate=a8,0.20.s16 restRate=c8,0.4.s1 endWeight=c8,0.8.s19 lateWeight=c8,0.12.s18 startWeight=c8,0.13.s0 earlyWeight=c8,0.14.s17 railAngle=144,0.9.r0 angleToActor=1f1,0.9.r0 isAtTarget=28e,0.3.r5 isAtX=297,0.1.r2 isAtY=2ae,0.1.r1 isAtZ=2c4,0.1.r3 angleToTarget=2cb,0.8.r0 isReady=2dc,0.6.r6 glowRate=2f8,0.6.s16 goFrame=317,1.0.r5 whiteRate=333,0.6.s16 nextTimer=351,0.2.r0 arriveRate=3ea,1.0.s16 stopRate=44e,0.5.s16 stopSpeed=45c,0.4.s16 sinkRate=46a,0.4.s16 startRate=515,0.5.s0 startSpeed=522,0.3.s16 riseRate=55d,0.4.s16 sageOutRate=590,0.6.s16 sageInRate=5d3,0.6.s16 isThere=767,0.1.r6 step=767,0.8.s16 distance=767,0.16.s0 walkAngle=7af,0.9.r0 nextState=4d,0.0.r1 startColor=346,1.2.r1 endColor=346,1.1.r2
+local 005469FC length=0,0.6.s21 rate=0,0.8.s16 lastX=9a,0.6.s17 lastY=9a,0.7.s18 lastZ=9a,0.8.s19 restRate=24,0.0.s1 endWeight=24,0.10.s23 startWeight=24,0.11.s0 earlyWeight=24,0.12.s20 lateWeight=24,0.13.s22 nextX=66,0.49.s0 nextY=66,0.49.s1 nextZ=66,0.49.s2 stepX=9a,0.3.s3 stepY=9a,0.4.s4 stepZ=9a,0.5.s5 piecesLeft=0,0.0.r4
+local 0051D2F4 scaled=0,0.6.r12 step=0,0.8.r12 isReached=13,0.1.r2 newValue=15,1.0.r1
+local 0019C67C stage=14,0.1.r1 course=14,0.2.r2 entrance=14,0.3.r0
+local 0019C724 animatorName=167,1.0.r0
+local 0019D01C index=7a,0.0.r0 newIndex=65,0.0.r9
+local 0019D3C8 isNewSwing=0,0.11.r5 speed=13,0.22.s0 heightDifference=13,0.59.s0 isTimeOver=68,1.1.r0 isAttackWanted=6b,0.0.F0
+local 0019D5C4 fromPlayer=b34 angleFromPlayer=0,0.13.r0 distance=0,0.23.s18 speed=1d,0.5.s1 wantedDistance=39,1.0.s0 distanceRate=3b,0.28.s1 nextPosition=b40
+local 0019D808 isDropFrame=4d,0.2.r0 mouthPosition=b2c isIce=65,1.0.r3 isOver=6f,0.1.r0 speed=9,0.31.s1 stepY=9,0.55.s0
+local 0019DA20 home=b20 heightDifference=2c,0.5.s0
+local 0019DB78 isAtHeight=13,0.45.r0 isInPlace=13,0.65.r0 nextPhase=0,0.11.r1 speed=13,0.26.s1 stepY=13,0.50.s0
+local 0019DD5C isAtHeight=0,0.17.F0
+local 0019DE20 frames=0,0.20.s0 chaseFrames=22,0.2.r0
+local 0019DF7C fromPlayer=b38 angleFromPlayer=0,0.15.r0 distanceSq=0,0.19.s0 heightDifference=25,0.3.s0 isFar=2e,1.0.r1 offset=b2c side=32,0.4.r0 leftSq=44,0.8.s0 newSpeed=1e,0.0.s16
+local 0019E218 scale=0,0.6.s1 heightRate=0,0.8.s0
+local 0019E3EC heightDifference=0,0.25.s0 toPlayerX=22,0.4.s0 toPlayerZ=22,0.6.s1
+local 0019EBFC timerTime=30,0.0.r0
+local 0019F698 query=b80 kind=4e,0.0.r0 damage=bf,0.0.r5 segment=27,0.2.r5 isTail=16,0.12.r7
+local 0019FDD8 spacing=6d,0.10.s16 index=80,0.0.r5 steps=7a,0.2.r0 step=7a,0.0.r1 point=86,0.4.r0 segment=86,0.5.r4 shakeScaleX=58,0.15.s23 explodeScale=e8,0.2.s17
+local 001A0564 segmentIndex=0,0.0.r4 nextSegment=48,0.2.r0
+local 001A094C colors=b28 color=10,1.0.r9
+local 001A1040 segmentIndex=7b,0.1.r5
+local 001A13F8 lifeMax=0,0.12.r0 lifeLeft=0,0.13.r1
+local 001A14D4 code=0,0.5.F0 wallAngle=17,0.2.r6
+local 001A159C turnFrames=6d,0.9.r0 turnFrames2=1a,0.9.r0 wallAngle=2d,0.6.r6 turnsAside=2d,0.9.r0 turnAside=39,0.5.r8 leftError=39,0.14.r10 rightError=39,0.18.r0 isReversed=53,0.2.r0 newTurnSpeed=66,0.0.r0 angleError=91,0.11.r0
+local 001A19B4 isBright=35,0.1.r1 toFirstSegment=b44 newSpacingRate=5d,0.2.s0 newAngle=6f,0.4.r1 toPlayer=b38 angleToPlayer=7f,0.7.r0 angleError=7f,0.13.r0
+local 001A1D30 volume=87,0.7.s0 segment=6d,0.3.r4 sound=b90
+local 001A1364 newFlags=13,1.1.r0
+local 001A2B84 start=b5c end=b50 offset=b44 query=b38
+local 001A31A8 stretch=d,0.21.s0 wobbleAngle=d,0.7.r1
+local 001A3458 cooldown=0,0.4.r0
+local 001A367C isInHeight=9,0.3.r5 isNear=12,1.0.r0
+local 001A30E8 nextState=22,1.0.r1
+local 001A3374 chosenReaction=0,0.2.r6
+local 001A424C turnLeft=8,0.11.r0 slideFrames=23,0.1.r0
+local 001A48F4 wallAngle=15,1.0.r0 angleToWall=52,0.2.r0 reflectedAngle=58,0.4.r0
+local 001A4A88 heightDifference=0,0.6.s0
+local 001A4AE4 heightDifference=d,0.6.s0

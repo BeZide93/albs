@@ -33,6 +33,8 @@
 #include <vulkan/vulkan_metal.h>   /* VK_EXT_metal_objects: the window's drawable taken outside the queue (video_frame) */
 #endif
 #include "albw/overlay_host.h"
+#include "steam_pads.h"
+#include "steam_controller.h"
 #include "vk_push.h"
 #include "vk_rp.h"
 #include "vk_wait.h"
@@ -163,7 +165,11 @@ static const char *aspect_names[3] = { "keep", "integer", "stretch" };
 static const char *fs_names[3] = { "off", "borderless", "exclusive" };
 enum { R_AUTO, R_VULKAN, R_OPENGL };
 static const char *renderer_names[3] = { "auto", "vulkan", "opengl" };
+#ifdef __SWITCH__
+static int opt_renderer = R_OPENGL;   /* (the Switch's homebrew has no Vulkan: OpenGL, Mesa's) */
+#else
 static int opt_renderer = R_AUTO;   /* the graphics API (video_init): auto = Vulkan with 1.3, else OpenGL, else Vulkan without 1.3 */
+#endif
 static int opt_layout = L_SINGLE, opt_filter = F_NEAREST, opt_aspect = 0, opt_fs = 0, opt_auto_gameplay = L_LARGE;
 static int opt_res = 1, opt_aniso = 1, opt_fps = 0, opt_vsync = 1, opt_res_match = 0; static float opt_sharp = 0.25f;
 static int opt_select_layout = 0;   /* the gamepad's Back/Select button: 0 3DS Select (Super Mario 3D Land's stocked item; Back + Start
@@ -185,6 +191,7 @@ static int opt_free_look = 0;       /* right stick orbits the chase camera (free
 /* The Android app's game: a GPU driver the player installed (--gpu-driver=<its folder's name>, from the launcher's GPU
    driver; vk_load.c), else the system's. gpu_driver_off: it could not open the graphics, the system's opens them. */
 static char opt_gpu_driver[128];
+static char opt_display[160];   /* the display the game's window opens on, by its name (video_display_name); "": the system's main one */
 static int gpu_driver_off;
 #ifdef ALBW_VOLK   /* Vulkan's functions loaded at run time (vk_load.c) */
 int albw_vk_load(const char *driver, char *why, size_t why_n);
@@ -199,6 +206,8 @@ static int fs_last = 1;   /* the fullscreen mode F11 toggles to */
 static float opt_window_aspect = 16.f / 9.f;   /* the single layout's window when it opens ("21:9", "2.37") */
 static int opt_bottom_display;   /* the bottom screen on a second display (bottom_display): Android's bottom output below,
                                     Linux's leased panel (second_display_lease.c, from the game's start) */
+static int opt_bottom_swap;      /* Android's bottom output with the screens swapped (bottom_swap): the top screen there, the
+                                    touch screen in the window (its touches the 3DS's) */
 
 static int debug_layout(void);
 static int pick(const char *v, const char *const *names, int n) { for (int i = 0; i < n; i++) if (!strcmp(v, names[i])) return i; return -1; }
@@ -209,7 +218,11 @@ int video_option(const char *name, const char *value) {
     else if (!strcmp(name, "aspect") && (i = pick(value, aspect_names, 3)) >= 0) opt_aspect = i;
     else if (!strcmp(name, "fullscreen") && (i = pick(value, fs_names, 3)) >= 0) { opt_fs = i; if (i) fs_last = i; }
     else if (!strcmp(name, "auto_gameplay") && (i = pick(value, layout_names, L_AUTO)) >= 0) opt_auto_gameplay = i;
-    else if (!strcmp(name, "renderer") && (i = pick(value, renderer_names, 3)) >= 0) opt_renderer = i;
+    else if (!strcmp(name, "renderer") && (i = pick(value, renderer_names, 3)) >= 0) {
+#ifndef __SWITCH__   /* (OpenGL is all there is) */
+        opt_renderer = i;
+#endif
+    }
     else if (!strcmp(name, "window_aspect")) {
         float a = 0, b = 1; if ((sscanf(value, "%f:%f", &a, &b) < 1) || b <= 0 || a / b < 1.f || a / b > 4.f) return -1;
         opt_window_aspect = a / b;
@@ -226,9 +239,51 @@ int video_option(const char *name, const char *value) {
     else if (!strcmp(name, "draw_distance")) { i = atoi(value); if (i < 1 || i > 4) return -1; opt_drawdist = i; drawdist_set(i); }
     else if (!strcmp(name, "free_look")) { opt_free_look = !strcmp(value, "1") || !strcmp(value, "on") || !strcmp(value, "true"); freelook_enable(opt_free_look); }
     else if (!strcmp(name, "bottom_display")) opt_bottom_display = !strcmp(value, "1") || !strcmp(value, "on") || !strcmp(value, "true");
+    else if (!strcmp(name, "bottom_swap")) opt_bottom_swap = !strcmp(value, "1") || !strcmp(value, "on") || !strcmp(value, "true");
+    else if (!strcmp(name, "display")) { if (strlen(value) >= sizeof opt_display) return -1; snprintf(opt_display, sizeof opt_display, "%s", value); }
     else if (!strcmp(name, "gpu_driver")) { if (strlen(value) >= sizeof opt_gpu_driver || strchr(value, '/')) return -1; snprintf(opt_gpu_driver, sizeof opt_gpu_driver, "%s", value); }
     else return -1;
     return 0;
+}
+
+/* The displays, for the Display tab's Display row (discussion #10: the game on a pair of AR glasses, say): each by its
+   name as the system gives it, a second one of the same name with " (2)" after it, so that the choice holds while
+   displays come and go (their numbers change then). Nothing to choose on a phone. */
+int video_display_count(void) {
+#ifdef __ANDROID__
+    return 1;
+#endif
+    /* PWR_TEST_DISPLAYS=<n> (a test): n displays more, which are not there */
+    static int fake = -1; if (fake < 0) { const char *e = getenv("PWR_TEST_DISPLAYS"); fake = e ? atoi(e) : 0; }
+    const int n = SDL_GetNumVideoDisplays();
+    return (n > 0 ? n : 1) + fake;
+}
+void video_display_name(int i, char *out, size_t size, int *w, int *h) {
+    SDL_DisplayMode m; *w = *h = 0;
+    const int n = SDL_GetNumVideoDisplays();
+    if (i >= n) { snprintf(out, size, "Test display%s%.0d%s", i > n ? " (" : "", i > n ? i - n + 1 : 0, i > n ? ")" : ""); *w = 1920; *h = 1080; return; }
+    if (!SDL_GetDesktopDisplayMode(i, &m)) { *w = m.w; *h = m.h; }
+    const char *name = SDL_GetDisplayName(i); if (!name || !*name) name = "Display";
+    int same = 1;
+    for (int j = 0; j < i; j++) { const char *o = SDL_GetDisplayName(j); if (!strcmp(o && *o ? o : "Display", name)) same++; }
+    if (same > 1) snprintf(out, size, "%s (%d)", name, same); else snprintf(out, size, "%s", name);
+}
+/* the chosen display's number now, or -1: none chosen, or it is not connected */
+static int display_chosen(void) {
+    if (!opt_display[0] || albw_overlay_launcher_mode()) return -1;
+    const int n = SDL_GetNumVideoDisplays();
+    for (int i = 0; i < n; i++) { char name[160]; int w, h; video_display_name(i, name, sizeof name, &w, &h); if (!strcmp(name, opt_display)) return i; }
+    return -1;
+}
+/* where the window is made: the middle of the chosen display (a fullscreen one fills the display it is on) */
+static int window_place(void) {
+    const int d = display_chosen();
+    if (d < 0) {
+        static int told;   /* (the window may be made more than once: Vulkan tried, then OpenGL) */
+        if (opt_display[0] && !albw_overlay_launcher_mode() && !told++) fprintf(stderr, "video: the display chosen for the game, %s, is not connected: the main one\n", opt_display);
+        return SDL_WINDOWPOS_CENTERED;
+    }
+    return SDL_WINDOWPOS_CENTERED_DISPLAY(d);
 }
 
 /* The window and its display, for the log: once the graphics are open, and at each change of the window's mode after that
@@ -242,16 +297,17 @@ static void display_line(void) {
     int ww = 0, wh = 0; SDL_GetWindowSize(win, &ww, &wh);
     char dpi[32] = ""; float ddpi = 0;
     if (d >= 0 && !SDL_GetDisplayDPI(d, &ddpi, NULL, NULL) && ddpi > 0) snprintf(dpi, sizeof dpi, ", %.0f%% scaling", ddpi / 96.f * 100.f);
-    fprintf(stderr, "video: display: the window %s, %dx%d; the display %dx%d at %d Hz (%d of %d)%s; layout %s, window aspect %.2f\n",
-#ifdef __ANDROID__
+    const char *name = d >= 0 ? SDL_GetDisplayName(d) : NULL;
+    fprintf(stderr, "video: display: the window %s, %dx%d; the display %dx%d at %d Hz (%d of %d%s%s)%s; layout %s, window aspect %.2f\n",
+#if defined(__ANDROID__) || defined(__SWITCH__)
             "the whole screen",
 #else
             opt_fs == 1 ? "borderless fullscreen" : opt_fs == 2 ? "exclusive fullscreen" : "windowed",
 #endif
-            ww, wh, dm.w, dm.h, dm.refresh_rate, d + 1, SDL_GetNumVideoDisplays(), dpi, layout_names[opt_layout], opt_window_aspect);
+            ww, wh, dm.w, dm.h, dm.refresh_rate, d + 1, SDL_GetNumVideoDisplays(), name ? ": " : "", name ? name : "", dpi, layout_names[opt_layout], opt_window_aspect);
 }
 static void apply_fullscreen(void) {
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__SWITCH__)
     return;   /* always the whole screen there (video_init) */
 #endif
     SDL_SetWindowFullscreen(win, opt_fs == 1 ? SDL_WINDOW_FULLSCREEN_DESKTOP : opt_fs == 2 ? SDL_WINDOW_FULLSCREEN : 0);
@@ -261,14 +317,14 @@ static void apply_fullscreen(void) {
    first, a small window with a blank title bar in the middle of the screen (2026-11-14, the user's video: "a flash"
    as the game started from Steam) */
 static Uint32 hidden_until_fullscreen(void) {
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__SWITCH__)
     return 0;
 #else
     return opt_fs ? SDL_WINDOW_HIDDEN : 0;
 #endif
 }
 static void show_fullscreen(void) {
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
     SDL_ShowWindow(win);
     SDL_RaiseWindow(win);
 #endif
@@ -301,7 +357,8 @@ static int debug_layout(void) {   /* the two-screen layouts: in 3DS mode (albw/s
 }
 static int effective_layout(void) {
     if (!debug_layout()) return L_SINGLE;
-    if (bottom_live || bottom_leased) return L_TOP;
+    if (bottom_live) return opt_bottom_swap ? L_BOTTOM : L_TOP;
+    if (bottom_leased) return L_TOP;
     return opt_layout == L_AUTO ? (auto_state ? opt_auto_gameplay : L_STACKED) : opt_layout;
 }
 /* whether anything shows the bottom screen's pixels: a two-screen layout (3DS mode, PWR_DEBUG_LAYOUT), a second display,
@@ -385,14 +442,14 @@ static VkFormat target_fmt;
 static VkSampler smp_linear;
 static VkDescriptorSetLayout dsl;
 static VkPipelineLayout play;
-static VkPipeline pipe, pipe_easu, pipe_rcas, pipe_rgba, pipe_albw;   /* pipe_albw: Samus Returns' compositor (albw.vert/albw.frag, play_albw) */
+static VkPipeline pipe_present, pipe_easu, pipe_rcas, pipe_rgba, pipe_albw;   /* pipe_albw: Samus Returns' compositor (albw.vert/albw.frag, play_albw) */
 static VkPipeline pipe_ui, pipe_albw_ui;   /* the same into the HDR interface layer (coverage in alpha) */
 static VkDescriptorSetLayout dsl_hdr; static VkPipelineLayout play_hdr; static VkPipeline pipe_hdr; static VkFormat pipe_hdr_fmt;
 static Img ui_layer;   /* HDR, stereo: the interface, over the game (premultiplied, gamma-encoded) */
 static VkPipelineLayout play_albw;   /* screens/overlay; FSR upscale into fsr_tmp; FSR sharpen; un-rotate into hi_scr */
-static Img fsr_tmp[3], hi_scr[3], tex_toast;   /* FSR intermediates (top, bottom, the right eye's top); the screens at the 3D
+static Img fsr_tmp[3], hi_scr[3];   /* FSR intermediates (top, bottom, the right eye's top); the screens at the 3D
                                                   internal resolution (pica_vk scan-out, screen-oriented; [2] the right eye's
-                                                  top screen); the layout label */
+                                                  top screen) */
 /* Stereoscopic 3D (#17): the game draws both eyes (gsp.c raises its 3D slider while video_stereo says so) and the
    presenter draws each eye's screens into an image of its own (target: the left eye, target_r: the right), the
    interface once into ui_layer at the same size, and hdr.frag each eye with the interface over it into its half of the
@@ -405,14 +462,7 @@ static int stereo_mode;   /* as the swapchain's images were made: 0 off, 1 half 
 static Img target_r;
 int pica_vk_scanout(uint32_t addr, VkImageView *view, uint32_t *w, uint32_t *h);
 void pica_vk_scan_lock(int on);
-static VkBuffer up_buf; static VkDeviceMemory up_mem; static uint8_t *up_ptr;   /* uploads: screens, then the layout label */
-/* the layout label, in 1x units: drawn at a whole-number scale k (1..4, font_ui.h) that suits the window and shown pixel
-   for pixel, so text stays sharp at any window size; the pixel buffer holds the largest scale */
-#define TOAST_W 240
-#define TOAST_H 22
-#define UI_KMAX 4
-static uint8_t toast_px[TOAST_W * TOAST_H * 4 * UI_KMAX * UI_KMAX];   /* layout label (next_layout) */
-#define UP_TOAST (sizeof top_px + sizeof bot_px)
+static VkBuffer up_buf; static VkDeviceMemory up_mem; static uint8_t *up_ptr;   /* uploads: the screens */
 static VkPushArena push_arena;   /* the stand-in descriptor sets of the frame (vk_push.c), reset at its fence */
 typedef struct { float dst[4], src[4]; int mode[4]; float extra[4]; } Push;
 typedef struct { float dst[4], src[4], style[4]; int flags[4]; float color[4]; } AlbwPush;   /* albw.vert / albw.frag */
@@ -487,7 +537,7 @@ static int gpu_init(void) {
     if (!vk_hw) return -1;
     if (img_make(&tex_top, TOP_W, SCR_H, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT) ||
         img_make(&tex_bot, BOT_W, SCR_H, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)) return -1;
-    VkBufferCreateInfo bi = { .sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, .size = UP_TOAST + sizeof toast_px, .usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT };
+    VkBufferCreateInfo bi = { .sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, .size = sizeof top_px + sizeof bot_px, .usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT };
     VK(vkCreateBuffer(dev, &bi, NULL, &up_buf));
     VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, up_buf, &mr);
     VkMemoryAllocateInfo mai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
@@ -515,11 +565,11 @@ static int gpu_init(void) {
     static const uint32_t fs_rcas[] =
 #include "fsr_rcas.frag.inc"
     ;
-    pipe = make_pipe(fs_present, sizeof fs_present, target_fmt);
+    pipe_present = make_pipe(fs_present, sizeof fs_present, target_fmt);
     pipe_easu = make_pipe(fs_easu, sizeof fs_easu, VK_FORMAT_R8G8B8A8_UNORM);
     pipe_rcas = make_pipe(fs_rcas, sizeof fs_rcas, target_fmt);
     pipe_rgba = make_pipe(fs_present, sizeof fs_present, VK_FORMAT_R8G8B8A8_UNORM);
-    if (!pipe || !pipe_easu || !pipe_rcas || !pipe_rgba) return -1;
+    if (!pipe_present || !pipe_easu || !pipe_rcas || !pipe_rgba) return -1;
     {   /* Samus Returns' compositor: its own push constants (AlbwPush) */
         static const uint32_t vs_albw[] =
 #include "albw.vert.inc"
@@ -547,7 +597,6 @@ static int gpu_init(void) {
         vk_push_layout(play_hdr, dsl_hdr);
     }
     if (!pipe_ui) return -1;
-    /* tex_toast: made at its first use, at the scale of that moment (ui_img) */
     return 0;
 }
 
@@ -556,6 +605,12 @@ static int recreate_swapchain(void);
 static void match_resolution(int drawable_w, int drawable_h);
 /* the refresh rate of the display the window is on (whole hertz, as SDL has it; 0: not known). main.c's next_tick
    checks DWM's against it */
+#ifdef _WIN32
+void *video_window_handle(void) {   /* (display_clock.c: which display it is on) */
+    SDL_SysWMinfo wi; SDL_VERSION(&wi.version);
+    return win && SDL_GetWindowWMInfo(win, &wi) ? (void *)wi.info.win.window : NULL;
+}
+#endif
 double video_display_hz(void) {
     if (!win) return 0;
     SDL_DisplayMode m; const int i = SDL_GetWindowDisplayIndex(win);
@@ -628,8 +683,9 @@ static void hdr_detect(void) {
 /* HDR wanted now: the player's setting, on a display in HDR mode */
 static int hdr_wanted(void) { float pk, pp; return albw_hdr(&pk, &pp) && hdr_option == 2 && gpu_ok && vk13; }
 /* stereoscopic 3D wanted now: the player's setting, with the GPU presenter and the hardware renderer (the right eye's
-   picture is pica_vk's scan-out image) */
-static int stereo_wanted(void) { float d; int s; return gpu_ok && vk_hw ? albw_stereo(&d, &s) : 0; }
+   picture is pica_vk's scan-out image). The launcher stays flat (#11): side by side, its small window had two narrow
+   copies of itself; the game's window turns to 3D as it opens. */
+static int stereo_wanted(void) { float d; int s; return gpu_ok && vk_hw && !albw_overlay_launcher_mode() ? albw_stereo(&d, &s) : 0; }
 int video_stereo(void) { return stereo_mode; }
 /* one eye's window: its width in swapchain pixels */
 static uint32_t eye_w(void) { return stereo_mode == 2 ? (sc_extent.width > 1 ? sc_extent.width / 2 : 1) : sc_extent.width; }
@@ -773,7 +829,7 @@ static int create_swapchain(void) {
             if (stereo_mode) fprintf(stderr, "video: stereoscopic 3D: side by side at %s width, each eye %ux%u%s\n", stereo_mode == 2 ? "full" : "half", ew, eh,
                                      eye_band() ? " (the window's picture at half size, in the middle of its half)" : "");
             else if (told > 0) fprintf(stderr, "video: stereoscopic 3D off\n");
-            else if (told < 0) { float d; int s; if (albw_stereo(&d, &s)) fprintf(stderr, "video: stereoscopic 3D chosen, not shown: it needs the hardware renderer\n"); }
+            else if (told < 0 && !albw_overlay_launcher_mode()) { float d; int s; if (albw_stereo(&d, &s)) fprintf(stderr, "video: stereoscopic 3D chosen, not shown: it needs the hardware renderer\n"); }
             told = stereo_mode;
         }
         if (hdr_mode || stereo_mode) {   /* HDR, stereo: the interface layer, views of the swapchain images (hdr.frag draws into them), the pipeline for this format */
@@ -1022,7 +1078,7 @@ static int vk_open(int win_w, int win_h, int probe) {
 #else
     const Uint32 win_flags = SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE;
 #endif
-    win = SDL_CreateWindow("A Link Between Screens", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, win_w, win_h, win_flags | hidden_until_fullscreen());
+    win = SDL_CreateWindow("A Link Between Screens", window_place(), window_place(), win_w, win_h, win_flags | hidden_until_fullscreen());
     if (!win) {   /* no Vulkan library at all (vulkan-1.dll comes with the graphics driver) */
         fprintf(stderr, "video: SDL_CreateWindow: %s\n", SDL_GetError());
         snprintf(init_error, sizeof init_error, "%s", SDL_GetError());
@@ -1330,8 +1386,16 @@ static int gl_open(int win_w, int win_h) {
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
     SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 0);
-    win = SDL_CreateWindow("A Link Between Screens", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, win_w, win_h,
+#ifdef __SWITCH__
+    {   /* the whole screen, at the display's size (1280x720 in the hand, 1920x1080 docked) */
+        SDL_DisplayMode dm;
+        if (!SDL_GetDesktopDisplayMode(0, &dm) && dm.w > 0 && dm.h > 0) { win_w = dm.w; win_h = dm.h; }
+    }
+    win = SDL_CreateWindow("A Link Between Screens", 0, 0, win_w, win_h, SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN);
+#else
+    win = SDL_CreateWindow("A Link Between Screens", window_place(), window_place(), win_w, win_h,
                            SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | hidden_until_fullscreen());
+#endif
     if (!win) { snprintf(gl_error, sizeof gl_error, "%s", SDL_GetError()); fprintf(stderr, "video: OpenGL window: %s\n", gl_error); return -1; }
     SDL_SetWindowMinimumSize(win, BOT_W, SCR_H);
     if (opt_fs) { apply_fullscreen(); show_fullscreen(); }
@@ -1398,7 +1462,24 @@ static void pad_thread_start(void) {}
 static void pad_thread_stop(void) {}
 #endif
 
+#ifdef __SWITCH__
+/* The launcher's Play: its window and OpenGL contexts stay open for the game, which runs next in the same program
+   (main.c). Closed and opened again, some of the memory given back still belonged to the graphics driver (the 3DS's
+   memory could not be mapped from it: 0xd401), and the new contexts' shaders could not be read (2026-12-19, in Eden). */
+static int handed_over;
+void video_keep_open(void) { handed_over = use_gl && win; }
+#endif
 int video_init(int scale) {
+#ifdef __SWITCH__
+    if (handed_over) {
+        handed_over = 0;
+        gl_interval();
+        if (opt_res_match) { int w, h; drawable_size(&w, &h); match_resolution(w, h); }   /* --resolution=0 */
+        fprintf(stderr, "video: the launcher's window taken over\n");
+        display_line();
+        return 0;
+    }
+#endif
 #ifndef __ANDROID__
     /* Steam's shader pre-caching layer (Fossilize, VK_LAYER_VALVE_steam_fossilize), which Steam turns on for what it
        starts: it records every pipeline made for Steam's own games' caches, of no use to a shortcut that keeps its own
@@ -1438,8 +1519,12 @@ int video_init(int scale) {
 #ifdef _WIN32
     SDL_SetHint(SDL_HINT_JOYSTICK_THREAD, "1");   /* the device notifications on SDL's thread (pad_thread_main) */
 #endif
+    if (!g_input_none) steam_pads_prepare();   /* Steam Input's virtual controllers, when a launcher left out Steam's settings (#18) */
+#ifdef SDL_HINT_IME_SHOW_UI
+    SDL_SetHint(SDL_HINT_IME_SHOW_UI, "1");   /* (an input method's own list of kanji, as a Japanese name is typed) */
+#endif
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | (g_input_none ? 0 : SDL_INIT_GAMECONTROLLER | SDL_INIT_JOYSTICK))) { fprintf(stderr, "video: SDL_Init: %s\n", SDL_GetError()); return -1; }
-    if (!g_input_none) pad_thread_start();
+    if (!g_input_none) { pad_thread_start(); steam_controller_start(); }
     static const int cw[L_COUNT] = { TOP_W, TOP_W + BOT_W, TOP_W + BOT_W / 2, TOP_W, BOT_W, 0, TOP_W }, chh[L_COUNT] = { 2 * SCR_H, SCR_H, SCR_H, SCR_H, SCR_H, SCR_H, 2 * SCR_H };
 #ifndef __ANDROID__
     if (opt_layout != L_SINGLE) {   /* the screens' window smaller till it fits the display (3DS mode's stacked screens
@@ -1511,29 +1596,18 @@ static void barrier_img(VkImage img, VkImageLayout from, VkImageLayout to, VkAcc
     vkCmdPipelineBarrier(cmdbuf, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 0, NULL, 0, NULL, 1, &b);
 }
 
-/* ---------------- the settings overlay's display settings, the layout label ---------------- */
-#include "font_ui.h"
-/* text and boxes in pixels of a label drawn at scale k (cells of 8k x 16k) */
-static void text(uint8_t *px, int pw, int ph, int x, int y, const char *str, uint32_t rgb, int k) {
-    for (; *str; str++, x += 8 * k) {
-        int c = (unsigned char)*str; if (c < 32 || c > 126) c = '?';
-        const unsigned char *g = font_ui_glyph(k, c);
-        for (int gy = 0; gy < 16 * k; gy++) for (int gx = 0; gx < 8 * k; gx++) {
-            int X = x + gx, Y = y + gy; unsigned a = g[gy * 8 * k + gx];
-            if (!a || X < 0 || Y < 0 || X >= pw || Y >= ph) continue;
-            uint8_t *d = px + ((size_t)Y * (size_t)pw + (size_t)X) * 4;
-            for (int ch = 0; ch < 3; ch++) d[ch] = (uint8_t)((d[ch] * (255 - a) + ((rgb >> (16 - 8 * ch)) & 255) * a) / 255);
-            if (d[3] < a) d[3] = (uint8_t)a;
-        }
-    }
-}
-static void fill(uint8_t *px, int pw, int x0, int y0, int w, int h, uint32_t rgb, int a) {
-    for (int y = y0; y < y0 + h; y++) for (int x = x0; x < x0 + w; x++) {
-        uint8_t *d = px + ((size_t)y * (size_t)pw + (size_t)x) * 4; d[0] = (uint8_t)(rgb >> 16); d[1] = (uint8_t)(rgb >> 8); d[2] = (uint8_t)rgb; d[3] = (uint8_t)a;
-    }
-}
-
+/* ---------------- the settings overlay's display settings ---------------- */
 void video_set_fullscreen(int on) { opt_fs = on ? fs_last : 0; apply_fullscreen(); }
+/* the Display row's choice while the game runs: its window goes there at once ("": it stays where it is) */
+void video_set_display(const char *name) {
+    if (video_option("display", name)) return;
+    const int d = win ? display_chosen() : -1;
+    if (d < 0 || d == SDL_GetWindowDisplayIndex(win)) return;
+    if (opt_fs) SDL_SetWindowFullscreen(win, 0);   /* (a fullscreen window keeps its display) */
+    SDL_SetWindowPosition(win, SDL_WINDOWPOS_CENTERED_DISPLAY(d), SDL_WINDOWPOS_CENTERED_DISPLAY(d));
+    if (opt_fs) apply_fullscreen(); else if (display_told) display_line();
+    if (gpu_ok) hdr_detect();   /* that display's HDR */
+}
 /* the launcher (albw/launcher.cpp): its window hides while the game runs; the file dialog's owner */
 int video_gl(void) { return use_gl; }
 void video_show(int on) { if (!win) return; if (on) { SDL_ShowWindow(win); SDL_RaiseWindow(win); } else SDL_HideWindow(win); }
@@ -1586,6 +1660,19 @@ static void pad_used(SDL_GameController *c) {   /* this pad was used: its sticks
     if (i < 0) return;
     gc = c;
     { extern void albw_rumble_pad(SDL_GameController *pad); albw_rumble_pad(c); }   /* (it rumbles: albw/rumble_glue.cpp) */
+    /* a Nintendo pad's own letters (not through Steam Input, whose virtual pad's buttons are the Steam layout's) */
+    const int t = gcs_type[i];
+    int letters = t == SDL_CONTROLLER_TYPE_NINTENDO_SWITCH_PRO;
+#if SDL_VERSION_ATLEAST(2, 24, 0)
+    letters |= t == SDL_CONTROLLER_TYPE_NINTENDO_SWITCH_JOYCON_PAIR;
+#endif
+#if SDL_VERSION_ATLEAST(2, 30, 0)
+    if (SDL_GameControllerGetSteamHandle(c)) letters = 0;
+#endif
+    if (input_face_pad(letters)) {
+        extern void albw_controls_changed(void); albw_controls_changed();   /* (the icons and the settings: overlay_host.cpp) */
+        fprintf(stderr, "[input] the game's A and B: %s\n", letters ? "by this pad's letters (Nintendo's, A on the right)" : "A on the bottom button, B on the right one");
+    }
     albw_input_device(1, gcs_type[i]);
 }
 static Sint16 pad_axis(SDL_GameController *c, SDL_GameControllerAxis a) { const int i = pad_slot(c); return i >= 0 ? gcs_axis[i][a] : 0; }
@@ -1668,6 +1755,7 @@ static int combo_event(const SDL_Event *e) {   /* 1: a combo went off, the event
    sleft sright sup sdown the left stick pushed all the way): the pad's own events and state, for testing without one
    (the combos, 2026-11-14; the stick, 2026-11-17) */
 static double now_s(void);
+static void pad_open(int idx);
 static void test_pad_frame(void) {
 #if SDL_VERSION_ATLEAST(2, 24, 0)
     static int state = -1; static SDL_Joystick *joy_t; static const char *script; static double t0; static unsigned held;
@@ -1678,12 +1766,14 @@ static void test_pad_frame(void) {
         SDL_VirtualJoystickDesc d; SDL_zero(d);
         d.version = SDL_VIRTUAL_JOYSTICK_DESC_VERSION; d.type = SDL_JOYSTICK_TYPE_GAMECONTROLLER; d.name = "PWR_TEST_PAD";
         d.naxes = SDL_CONTROLLER_AXIS_MAX; d.nbuttons = SDL_CONTROLLER_BUTTON_MAX;
+        if (getenv("PWR_TEST_PAD_NINTENDO")) { d.vendor_id = 0x057e; d.product_id = 0x2009; }   /* a Switch Pro Controller, by its ids */
         d.axis_mask = (1u << SDL_CONTROLLER_AXIS_MAX) - 1; d.button_mask = (1u << SDL_CONTROLLER_BUTTON_MAX) - 1;
         const int idx = SDL_JoystickAttachVirtualEx(&d);
         if (idx < 0 || !(joy_t = SDL_JoystickOpen(idx))) { fprintf(stderr, "native: PWR_TEST_PAD: %s\n", SDL_GetError()); return; }
         t0 = now_s(); state = 1;
     }
     if (state != 1) return;
+    if (!gc) for (int i = 0; i < SDL_NumJoysticks(); i++) pad_open(i);   /* (its event's index can be another's by now, where real devices come and go) */
     static const char *const names[] = { "a", "b", "x", "y", "back", "guide", "start", "l3", "r3", "lb", "rb", "up", "down", "left", "right" };
     static const char *const sticks[] = { "sright", "sleft", "sup", "sdown" };   /* (bits 26-29) */
     static const char *const rsticks[] = { "rright", "rleft", "rup", "rdown" };  /* the right stick (bits 16-19) */
@@ -1722,6 +1812,34 @@ static void test_pad_frame(void) {
     held = want;
 #endif
 }
+/* PWR_TEST_MOUSE=<s>:<x>/<y>[/down|/up|/wheel<n>],...: the pointer there from that run time on (fractions of the window),
+   the left button pressed or let go of, or the wheel turned, as SDL's own events: for testing without the real mouse */
+static void test_mouse_frame(void) {
+    static const char *p; static double t0; static int on = -1;
+    if (on < 0) { p = getenv("PWR_TEST_MOUSE"); on = p != NULL; t0 = now_s(); }
+    while (on && *p) {
+        double at, x, y; int n = 0;
+        if (sscanf(p, "%lf:%lf/%lf%n", &at, &x, &y, &n) < 3) { on = 0; return; }
+        if (at > now_s() - t0) return;
+        int w, h; SDL_GetWindowSize(win, &w, &h);
+        SDL_Event e; SDL_zero(e);
+        e.type = SDL_MOUSEMOTION; e.motion.windowID = SDL_GetWindowID(win); e.motion.x = (int)(x * w); e.motion.y = (int)(y * h);
+        SDL_PushEvent(&e);
+        const int down = !strncmp(p + n, "/down", 5), up = !strncmp(p + n, "/up", 3), wheel = !strncmp(p + n, "/wheel", 6);
+        if (down || up) {
+            const int mx = e.motion.x, my = e.motion.y; SDL_zero(e);
+            e.type = down ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP; e.button.windowID = SDL_GetWindowID(win);
+            e.button.button = SDL_BUTTON_LEFT; e.button.state = down ? SDL_PRESSED : SDL_RELEASED; e.button.clicks = 1; e.button.x = mx; e.button.y = my;
+            SDL_PushEvent(&e);
+        } else if (wheel) {
+            SDL_zero(e); e.type = SDL_MOUSEWHEEL; e.wheel.windowID = SDL_GetWindowID(win);
+            e.wheel.y = atoi(p + n + 6); e.wheel.preciseY = (float)e.wheel.y;
+            SDL_PushEvent(&e);
+        }
+        if (!(p = strchr(p, ','))) { on = 0; return; }
+        p++;
+    }
+}
 static int select_in_combo(int button) {   /* the Select button is in a combo with others: it acts when it comes up */
     const unsigned bit = input_combo_bit(button);
     for (int i = 0; i < COMBO_COUNT; i++) { const unsigned m = input_combo(i); if ((m & bit) && m != bit) return 1; }
@@ -1739,14 +1857,16 @@ static int select_acts(int button, int down) {
 /* A controller, for the log (2026-11-19): its maker and product ids, how it is connected (from the system's device path:
    Windows names Bluetooth's HID service in it, and USB's; XInput says neither), Steam Input's virtual pad (the real one
    behind it), and whether it has a gyro. The path itself is not logged: a Bluetooth one holds the pad's address. */
-static void pad_describe(SDL_Joystick *j, int gyro, char *out, size_t n) {
+static void pad_describe(SDL_Joystick *j, int gyro, int steam, char *out, size_t n) {
     const unsigned vid = SDL_JoystickGetVendor(j), pid = SDL_JoystickGetProduct(j);
     const char *path = SDL_JoystickPath(j); char p[512] = "";
     if (path) { snprintf(p, sizeof p, "%s", path); for (char *c = p; *c; c++) *c = (char)toupper((unsigned char)*c); }
     /* (SDL names a Steam Input pad after the one behind it, from Steam's virtualgamepadinfo.txt: its ids are that pad's,
        its path still Steam's virtual pad's, and its buttons are the Steam layout's: 2026-12-11, a Steam Controller's
        Menu button sent RT, and Back + Start did nothing) */
-    const char *how = (vid == 0x28DE && pid == 0x11FF) || strstr(p, "VID_28DE&PID_11FF") ? "Steam Input's virtual pad (the real one is behind Steam; its buttons are the Steam layout's)"
+    /* (steam: SDL tied it to a slot of Steam's file of its virtual controllers, which Linux's device path can't tell) */
+    const char *how = steam || (vid == 0x28DE && pid == 0x11FF) || strstr(p, "VID_28DE&PID_11FF") ? "Steam Input's virtual pad (the real one is behind Steam; its buttons are the Steam layout's)"
+                    : steam_controller_ids(vid, pid) ? "read by the game itself"   /* (steam_controller.c) */
                     : strstr(p, "{00001124-") || strstr(p, "BTHENUM") || strstr(p, "_VID&0002") ? "Bluetooth"
                     : strstr(p, "{00001812-") || strstr(p, "BTHLE") ? "Bluetooth LE"
                     : strstr(p, "XINPUT") ? "XInput (USB, Bluetooth or a receiver: Windows does not say)"
@@ -1773,7 +1893,13 @@ static void pad_open(int idx) {
             int t = (int)SDL_GameControllerGetType(gcs[i]);
             gcs_id[i] = id; gcs_type[i] = t;
             for (int a = 0; a < SDL_CONTROLLER_AXIS_MAX; a++) gcs_axis[i][a] = SDL_GameControllerGetAxis(gcs[i], (SDL_GameControllerAxis)a);
-            char about[200]; pad_describe(SDL_GameControllerGetJoystick(gcs[i]), SDL_GameControllerHasSensor(gcs[i], SDL_SENSOR_GYRO), about, sizeof about);
+            char about[200]; pad_describe(SDL_GameControllerGetJoystick(gcs[i]), SDL_GameControllerHasSensor(gcs[i], SDL_SENSOR_GYRO),
+#if SDL_VERSION_ATLEAST(2, 30, 0)
+                                       SDL_GameControllerGetSteamHandle(gcs[i]) != 0,
+#else
+                                       0,
+#endif
+                                       about, sizeof about);
             fprintf(stderr, "pwr: controller opened: %s (%s; %s)\n", SDL_GameControllerName(gcs[i]), t >= 0 && t < (int)(sizeof types / sizeof *types) ? types[t] : "?", about);
             if (!gc) pad_used(gcs[i]);   /* the first one names the buttons until another is used */
             return;
@@ -1785,7 +1911,7 @@ static void pad_open(int idx) {
         joy_id = SDL_JoystickInstanceID(joy);
         joy_naxes = SDL_JoystickNumAxes(joy); if (joy_naxes > 8) joy_naxes = 8;
         for (int a = 0; a < joy_naxes; a++) joy_axis[a] = SDL_JoystickGetAxis(joy, a);
-        char about[200]; pad_describe(joy, 0, about, sizeof about);
+        char about[200]; pad_describe(joy, 0, 0, about, sizeof about);
         fprintf(stderr, "pwr: controller opened: %s (joystick, %d buttons, %d axes, %d hats; %s)\n", SDL_JoystickName(joy), SDL_JoystickNumButtons(joy),
                 SDL_JoystickNumAxes(joy), SDL_JoystickNumHats(joy), about);
     }
@@ -1806,13 +1932,14 @@ static void pad_axes(void) {
 }
 
 /* next screen layout (F9, the gamepad's Back/Select): a label shows the new layout for 1.5 s, and the choice is saved */
-static double toast_until; static int toast_dirty; static const char *toast_text;
+/* a word over the game for a moment (the overlay draws it: albw_overlay_toast) */
+static double toast_until; static int toast_new;
 static double now_s(void);
+static void toast(const char *text, double seconds) { albw_overlay_toast(text, seconds); toast_until = now_s() + seconds; toast_new = 1; }
 static void next_layout(void) {
     static const char *nice[L_COUNT] = { "Layout: stacked", "Layout: side by side", "Layout: large top", "Layout: top only", "Layout: bottom only", "Layout: single screen", "Layout: auto" };
     opt_layout = (opt_layout + 1) % L_COUNT;
-    toast_text = nice[opt_layout];   /* drawn at the next present, at the UI scale */
-    toast_until = now_s() + 1.5; toast_dirty = 1;
+    toast(nice[opt_layout], 1.5);
     fprintf(stderr, "pwr: layout %s\n", layout_names[opt_layout]);
 }
 
@@ -1958,7 +2085,7 @@ static const Img *menu_panel(const Img *sb) {
 }
 /* The game's atlases (albw_gui_atlas: its sprites and fonts, the compositor's quads with source 3): each uploaded when it
    is new (once, and again when a texture pack's replacement arrives) from a staging buffer of its own, kept until the
-   next one (the frame that used it has finished by then, as for ui_img). Outside the passes. NULL until there is one. */
+   next one (the frame that used it has finished by then). Outside the passes. NULL until there is one. */
 static Img hud_atlas[ALBW_ATLAS_COUNT]; static unsigned hud_atlas_ver[ALBW_ATLAS_COUNT];
 static VkBuffer hud_stage[ALBW_ATLAS_COUNT]; static VkDeviceMemory hud_stage_mem[ALBW_ATLAS_COUNT];
 static const Img *hud_atlas_img(int a) {
@@ -1990,13 +2117,6 @@ static const Img *hud_atlas_img(int a) {
     return &hud_atlas[a];
 }
 
-static void upload(const Img *t, VkDeviceSize off);
-/* a UI panel image of exactly w x h (remade when the UI scale changes; the previous frame has finished with it) */
-static void ui_img(Img *t, int w, int h) {
-    if (t->img && t->w == (uint32_t)w && t->h == (uint32_t)h) return;
-    img_free(t);
-    if (img_make(t, (uint32_t)w, (uint32_t)h, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT)) memset(t, 0, sizeof *t);
-}
 static void upload(const Img *t, VkDeviceSize off) {   /* whole image from up_buf + off */
     barrier_img(t->img, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_ACCESS_SHADER_READ_BIT, VK_ACCESS_TRANSFER_WRITE_BIT);
     VkBufferImageCopy cp = { .bufferOffset = off, .imageSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, .imageExtent = { t->w, t->h, 1 } };
@@ -2032,7 +2152,10 @@ static void mouse_frame(Rect rt) {
     const double idle = now_s() - mouse.moved;
     const int want_cross = 0 && play && over, want_shown = !((play && albw_input_pad_active() && idle > 2.0) || idle > 10.0);
     if (cross && want_cross != crossed) { SDL_SetCursor(want_cross ? cross : arrow); crossed = want_cross; }
-    if (want_shown != shown) { SDL_ShowCursor(want_shown ? SDL_ENABLE : SDL_DISABLE); shown = want_shown; }
+    if (want_shown != shown) {
+        SDL_ShowCursor(want_shown ? SDL_ENABLE : SDL_DISABLE); shown = want_shown;
+        if (getenv("PWR_INPUT_TRACE")) fprintf(stderr, "native: the pointer %s (%.1f s after the mouse last moved)\n", SDL_ShowCursor(SDL_QUERY) == SDL_ENABLE ? "shows" : "hides", idle);
+    }
 #ifndef __ANDROID__
     /* The pointer is never held in the window: in Samus Returns' port the mouse aimed and shot in play, and a shot
        beside the window took the focus away (#33); here the mouse only touches the touch screen, and the pointer kept in
@@ -2054,16 +2177,8 @@ static int gl_frame(int dw, int dh, const ScreenSource *top, const ScreenSource 
     if (single) { rt = (Rect){ mf.top[0], mf.top[1], mf.top[2], mf.top[3], 1 }; rb.on = 0; }
     else mf.count = 0;
     albw_overlay_panel(single ? mf.panel : NULL);   /* the control hints go beside the menus' panel */
-    int ks = dh / 480; ks = ks < 1 ? 1 : ks > UI_KMAX ? UI_KMAX : ks;   /* the layout label's scale: by window height */
     VglFrame f = { dw, dh, top_px, bot_px, { rt.x, rt.y, rt.w, rt.h, rt.on }, { rb.x, rb.y, rb.w, rb.h, rb.on }, opt_filter, opt_sharp, &mf,
-                   NULL, TOAST_W * ks, TOAST_H * ks, 0 };
-    static int toast_w;   /* the label's pixels are made again when it changes or the scale does */
-    if (toast_text && (toast_dirty || toast_w != f.toast_w)) {
-        fill(toast_px, f.toast_w, 0, 0, f.toast_w, f.toast_h, 0x101820, 210);
-        text(toast_px, f.toast_w, f.toast_h, (f.toast_w - 8 * ks * (int)strlen(toast_text)) / 2, 3 * ks, toast_text, 0xffffff, ks);
-        f.toast = toast_px; toast_dirty = 0; toast_w = f.toast_w;
-    }
-    f.toast_show = toast_w && !albw_overlay_visible() && now_s() < toast_until;
+                   0, 0 };
     f.scan_top = top->valid && scan_format(top->format) ? top->addr : 0;
     f.scan_bottom = bottom->valid && scan_format(bottom->format) ? bottom->addr : 0;
     vgl_frame(&f);
@@ -2185,10 +2300,10 @@ static int present_wanted(void) {
     static unsigned top, bottom; static double last; static int menus_were, toast_was;
     const unsigned t = __atomic_load_n(&g_gsp_top_frames, __ATOMIC_ACQUIRE), b = __atomic_load_n(&g_gsp_bottom_swaps, __ATOMIC_ACQUIRE);
     const double now = now_s();
-    const int menus = albw_overlay_visible() || albw_overlay_launcher_mode(), toast = toast_text && now < toast_until;
+    const int menus = albw_overlay_visible() || albw_overlay_launcher_mode(), toast = now < toast_until;
     extern volatile unsigned g_fi_pictures; static unsigned fi_seen;   /* frame interpolation's pictures (frame_interp.c) */
     const unsigned fi = g_fi_pictures;
-    if (!(every_tick || present_due || menus || menus != menus_were || toast != toast_was || toast_dirty || !t || t != top || (b != bottom && effective_layout() != L_SINGLE) ||
+    if (!(every_tick || present_due || menus || menus != menus_were || toast != toast_was || toast_new || !t || t != top || (b != bottom && effective_layout() != L_SINGLE) ||
           fi != fi_seen || now - last >= 0.1)) return 0;
     fi_seen = fi;
     if (last > 0) {
@@ -2196,7 +2311,7 @@ static int present_wanted(void) {
         if (!g_vid_gap_min || gap < g_vid_gap_min) g_vid_gap_min = gap;
         if (gap > g_vid_gap_max) g_vid_gap_max = gap;
     }
-    top = t; bottom = b; last = now; menus_were = menus; toast_was = toast; present_due = 0;
+    top = t; bottom = b; last = now; menus_were = menus; toast_was = toast; toast_new = 0; present_due = 0;
     return 1;
 }
 
@@ -2298,16 +2413,18 @@ static void bottom_update(void) {
     }
 }
 
-/* the bottom screen's place on that display: the whole of it at 4:3 (the aspect setting as the window's) */
+/* the screen's place on that display: the whole of it at its shape, 4:3 (or 5:3, the top screen with the screens swapped;
+   the aspect setting as the window's) */
 static Rect bottom_rect(float W, float H) {
-    float sx = W / BOT_W, sy = H / SCR_H;
+    const float sw = opt_bottom_swap ? TOP_W : BOT_W;
+    float sx = W / sw, sy = H / SCR_H;
     if (opt_aspect != 2) { float k = sx < sy ? sx : sy; if (opt_aspect == 1 && k >= 1) k = floorf(k); sx = sy = k; }
-    return (Rect){ (W - BOT_W * sx) / 2, (H - SCR_H * sy) / 2, BOT_W * sx, SCR_H * sy, 1 };
+    return (Rect){ (W - sw * sx) / 2, (H - SCR_H * sy) / 2, sw * sx, SCR_H * sy, 1 };
 }
 
 /* a touch there (the app's event): the 3DS's touch screen */
 static void bottom_touch(const SDL_Event *e) {
-    if (!bottom_live || albw_overlay_visible()) return;
+    if (!bottom_live || opt_bottom_swap || albw_overlay_visible()) return;   /* (swapped: the top screen there, no touches) */
     const Rect r = bottom_rect((float)bo.extent.width, (float)bo.extent.height);
     const float x = (float)(intptr_t)e->user.data1, y = (float)(intptr_t)e->user.data2;
     if (e->user.code && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h)
@@ -2324,13 +2441,16 @@ static int bottom_acquire(uint32_t *idx) {
     return 0;
 }
 
-/* into the frame's command buffer: the bottom screen drawn at the display's size, copied into its image */
-static void bottom_draw(const Img *sb, uint32_t idx) {
+/* into the frame's command buffer: the bottom screen (swapped: the top one, as st) drawn at the display's size, copied into
+   its image */
+static void bottom_draw(const Img *sb, const Img *st, uint32_t idx) {
+    const Img *const screen = opt_bottom_swap ? st : sb;
     const float W = (float)bo.extent.width, H = (float)bo.extent.height;
     begin_pass(&bo.target, VK_ATTACHMENT_LOAD_OP_CLEAR);
     const int f = opt_filter == F_NEAREST ? 0 : opt_filter == F_SHARP ? 2 : opt_filter == F_FXAA ? 4 : 1;   /* (FSR: linear here) */
-    float g[4]; const int grade = albw_grade(g), fb = sb == &tex_bot && albw_fxaa() ? 4 : f;
-    gpu_quad_view(pipe, sb->view, sb->w, sb->h, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 0, bottom_rect(W, H), W, H, fb, 0, g, grade && sb == &tex_bot);
+    const int cpu = screen == &tex_bot || screen == &tex_top;   /* (decoded on the CPU: FXAA and the colors here, as the window's) */
+    float g[4]; const int grade = albw_grade(g), fb = cpu && albw_fxaa() ? 4 : f;
+    gpu_quad_view(pipe_present, screen->view, screen->w, screen->h, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 0, bottom_rect(W, H), W, H, fb, 0, g, grade && cpu);
     end_pass();
     barrier_img(bo.target.img, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, VK_ACCESS_TRANSFER_READ_BIT);
     barrier_img(bo.images[idx], VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, VK_ACCESS_TRANSFER_WRITE_BIT);
@@ -2343,6 +2463,7 @@ static void bottom_draw(const Img *sb, uint32_t idx) {
 
 int video_frame(void) {
     test_pad_frame();
+    test_mouse_frame();
     {   /* PWR_TEST_STALL=<from s>,<every s>,<ms>: the main thread held that long now and then, from that run time on, as a
            controller scan after a Bluetooth reconnect held it (292 ms on 2026-11-19): the game's next frame then measures
            all of it */
@@ -2367,6 +2488,19 @@ int video_frame(void) {
         SDL_JoystickUpdate();   /* (not by SDL_PollEvent: video_init) */
     }
 #endif
+    {   /* no controller 3 s after the start: the log says so, and what the system has (steam_pads.c; #18's log had no word of it) */
+        static double pads_t0; static int pads_checked;
+        if (!pads_checked && !g_input_none && !getenv("PWR_TEST_PAD")) {
+            if (pads_t0 == 0) pads_t0 = now_s();
+            else if (now_s() - pads_t0 > 3.0) {
+                int any = gc || joy;
+                for (int i = 0; i < MAX_PADS; i++) any |= gcs[i] != NULL;
+                if (!any) steam_pads_none();
+                pads_checked = 1;
+            }
+        }
+    }
+    if (!g_input_none) steam_controller_front(SDL_GetKeyboardFocus() != NULL);
     while (stage_set(STAGE_MAIN, "reading the window's messages (SDL_PollEvent)"), SDL_PollEvent(&e)) {
         stage_set(STAGE_MAIN, "handling a window or controller event");
         if (e.type == SDL_QUIT) return 0;
@@ -2380,6 +2514,11 @@ int video_frame(void) {
             e.key.keysym.scancode = launcher ? SDL_SCANCODE_ESCAPE : SDL_SCANCODE_F1;
         }
 #endif
+        {   /* the touch controls take the fingers on them and on the touch screen, and SDL's mouse made of such a finger (#45) */
+            extern int albw_touchpad_event(const SDL_Event *e, float msx, float msy);
+            if (albw_touchpad_event(&e, msx, msy)) continue;
+        }
+        if (steam_controller_echo(&e, albw_overlay_typing())) continue;   /* Steam's copy, as a key or click, of what its controller did */
         if (combo_event(&e)) continue;   /* Quick save or Quick load on a gamepad combo: its last button goes no further */
         /* the settings overlay: F1 and Select (its binding) open and close it; while it shows, or waits for a key or button to
            bind, it takes the input. In a text field Select's key is the field's (Backspace by default: it closed the menu
@@ -2398,6 +2537,9 @@ int video_frame(void) {
         if (e.type == SDL_CONTROLLERBUTTONDOWN && !g_input_none) pad_used(pad_of(e.cbutton.which));   /* the settings name its buttons too */
         if (e.type == SDL_MOUSEMOTION) { e.motion.x = stereo_window_x(e.motion.x, ww); e.motion.y = stereo_window_y(e.motion.y, wh); }   /* stereo: in one eye's window */
         else if (e.type == SDL_MOUSEBUTTONDOWN || e.type == SDL_MOUSEBUTTONUP) { e.button.x = stereo_window_x(e.button.x, ww); e.button.y = stereo_window_y(e.button.y, wh); }
+        /* the pointer comes back (mouse_frame): noted before the menus take the event (#8: over the launcher and the game's
+           menu it hid 10 s after they opened, moved or not, and stayed hidden) */
+        if (e.type == SDL_MOUSEMOTION || e.type == SDL_MOUSEBUTTONDOWN || e.type == SDL_MOUSEWHEEL) mouse.moved = now_s();
         if (albw_overlay_event(&e, msx, msy)) continue;
         switch (e.type) {
         case SDL_QUIT: return 0;
@@ -2510,12 +2652,11 @@ int video_frame(void) {
             if (e.key.keysym.sym == SDLK_g && input_key_control(SDLK_g) < 0) { ff_key = e.type == SDL_KEYDOWN; break; }   /* fast-forward */
             input_key(e.key.keysym.sym, e.type == SDL_KEYDOWN); break;
         case SDL_MOUSEBUTTONDOWN: case SDL_MOUSEBUTTONUP: case SDL_MOUSEMOTION: {
-            if (e.type == SDL_MOUSEBUTTONDOWN) albw_input_device(0, 0);
+            if (e.type == SDL_MOUSEBUTTONDOWN && e.button.which != SDL_TOUCH_MOUSEID) albw_input_device(0, 0);
             int down = e.type == SDL_MOUSEMOTION ? (e.motion.state & SDL_BUTTON_LMASK) != 0 : e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_LEFT;
             int mx = e.type == SDL_MOUSEMOTION ? e.motion.x : e.button.x, my = e.type == SDL_MOUSEMOTION ? e.motion.y : e.button.y;
             int inside = rb.on && rb.w >= 1 && rb.h >= 1 && mx >= rb.x && mx < rb.x + rb.w && my >= rb.y && my < rb.y + rb.h;
             mouse.x = (float)mx; mouse.y = (float)my;
-            if (e.type == SDL_MOUSEMOTION) mouse.moved = now_s();
             if (e.type == SDL_MOUSEMOTION && mouse.aim) mouse.cam += (float)e.motion.xrel;   /* the camera (mouse_frame) */
             if (e.type != SDL_MOUSEMOTION) {   /* in play: the left button shoots (not on the bottom screen), the right one aims */
                 int dn = e.type == SDL_MOUSEBUTTONDOWN, play = albw_world_in_play();
@@ -2523,11 +2664,17 @@ int video_frame(void) {
                 if (e.button.button == SDL_BUTTON_LEFT && (mouse.fire || (dn && play && !inside))) { mouse.fire = dn; break; }
             }
             if (e.type == SDL_MOUSEMOTION && (!down || mouse.fire)) break;
+            int fx, fy;
+            if (effective_layout() == L_SINGLE) {   /* the touch screen's menu or map over the view, where it is drawn (albw/screen.cpp).
+                                                       There is no panel of its own (rb): asked for one first, until 0.1.1
+                                                       the mouse and a phone's taps touched nothing */
+                if (albw_panel_touch((float)mx * msx, (float)my * msy, (float)dw0, (float)dh0, &fx, &fy)) input_touch(down, fx, fy);
+                else input_touch(0, -1, -1);
+                break;
+            }
             if (!rb.on || rb.w < 1 || rb.h < 1) { input_touch(0, -1, -1); break; }
             if (e.type == SDL_MOUSEBUTTONDOWN && inside) bottom_click = 1;
-            int fx, fy;   /* the pause screen fitted to the window: its pieces where they are drawn (albw/compositor.cpp) */
-            if (effective_layout() == L_SINGLE && albw_panel_touch((float)mx, (float)my, (float)eye_ww, (float)eye_wh, &fx, &fy)) input_touch(down, fx, fy);
-            else input_touch(down, (int)((mx - rb.x) * BOT_W / rb.w), (int)((my - rb.y) * SCR_H / rb.h));
+            input_touch(down, (int)((mx - rb.x) * BOT_W / rb.w), (int)((my - rb.y) * SCR_H / rb.h));
             break; }
         case SDL_MOUSEWHEEL: {   /* the wheel changes beams (down: the next, up: the one before), a notch at a time: each
                                     is a tap on the HUD's beam slots (albw_trigger), which needs ~200 ms to land */
@@ -2547,6 +2694,7 @@ int video_frame(void) {
     stage_set(STAGE_MAIN, "reading the screens (the bottom screen's read-back)");
     if (opt_layout == L_AUTO) auto_update(now_s(), bottom_click);
     mouse_frame(rt);
+    { extern void albw_touchpad_frame(float w, float h); albw_touchpad_frame((float)dw0, (float)dh0); }   /* the touch controls' fingers to input.c (#45) */
     {   /* touch navigation: the left stick steps or glides; the game's input comes back once nothing is held */
         float sx = 0, sy = 0;
         if (gc) { sx = pad_axis(gc, SDL_CONTROLLER_AXIS_LEFTX) / 32767.f; sy = -pad_axis(gc, SDL_CONTROLLER_AXIS_LEFTY) / 32767.f; }
@@ -2565,7 +2713,7 @@ int video_frame(void) {
        made then) */
     if (need_bottom) {
         int read_back = 0;
-        if (bottom.valid && (bottom.format & 7) == 1) {
+        if (bottom.valid && (bottom.format & 7) <= 2) {   /* (RGBA8, RGB565: pica_gl.c's copies of a whole target read back too) */
 #ifdef ALBW_OPENGL
             if (use_gl) { extern int pica_gl_bottom_pixels(uint32_t addr, uint8_t *out); read_back = pica_gl_bottom_pixels(bottom.addr, bot_px); }
             else
@@ -2621,10 +2769,11 @@ int video_frame(void) {
     last_dw = dw; last_dh = dh;
     stage_set(STAGE_MAIN, "the settings overlay's actions");
     albw_overlay_frame();   /* the settings overlay's actions: before an image is acquired, as V-Sync rebuilds the swapchain */
-    {   /* save states: "Saved", "Loaded"... where the layout label goes */
+    {   /* save states: "Saved", "Loaded"... */
         const char *m = albw_state_message();
-        if (m) { static char shown[64]; snprintf(shown, sizeof shown, "%s", m); toast_text = shown; toast_until = now_s() + 2.0; toast_dirty = 1; }
+        if (m) toast(m, 2.0);
     }
+
 #ifdef __ANDROID__
     bottom_update();   /* (before an early return: the app may wait for the bottom output to let go of its surface) */
 #endif
@@ -2648,7 +2797,7 @@ int video_frame(void) {
 #ifdef ALBW_OPENGL
     if (use_gl) {
         static int told; float d; int s;
-        if (!told && albw_stereo(&d, &s)) { told = 1; fprintf(stderr, "video: stereoscopic 3D chosen, not shown: it needs Vulkan\n"); }
+        if (!told && !albw_overlay_launcher_mode() && albw_stereo(&d, &s)) { told = 1; fprintf(stderr, "video: stereoscopic 3D chosen, not shown: it needs Vulkan\n"); }
         return gl_frame(dw, dh, &top, &bottom);
     }
 #endif
@@ -2760,8 +2909,6 @@ int video_frame(void) {
         }
         static int bot_once;   /* (once in any case: its image's layout is then one it can be sampled in) */
         if (!bot_hi_now || !bot_once) { memcpy(up_ptr + sizeof top_px, bot_px, sizeof bot_px); upload(&tex_bot, sizeof top_px); bot_once = 1; }
-        /* the layout label's scale: by window height */
-        int ks = (int)(H / 480.0f); ks = ks < 1 ? 1 : ks > UI_KMAX ? UI_KMAX : ks;
         /* screens at the 3D internal resolution when pica_vk kept them (its scan-out images); the scan-out copies were submitted earlier */
         VkMemoryBarrier mb = { .sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER, .srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT, .dstAccessMask = VK_ACCESS_SHADER_READ_BIT };
         vkCmdPipelineBarrier(cmdbuf, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 1, &mb, 0, NULL, 0, NULL);
@@ -2775,12 +2922,6 @@ int video_frame(void) {
         const Img *smenu = single ? menu_panel(sb) : sb;    /* the menu as last seen */
         const Img *satlas[ALBW_ATLAS_COUNT];   /* the game's atlases (its sprites and fonts) */
         for (int a = 0; a < ALBW_ATLAS_COUNT; a++) satlas[a] = single ? hud_atlas_img(a) : NULL;
-        if (toast_text && (toast_dirty || tex_toast.w != (uint32_t)(TOAST_W * ks))) {
-            int w = TOAST_W * ks, h = TOAST_H * ks; ui_img(&tex_toast, w, h);
-            fill(toast_px, w, 0, 0, w, h, 0x101820, 210);
-            text(toast_px, w, h, (w - 8 * ks * (int)strlen(toast_text)) / 2, 3 * ks, toast_text, 0xffffff, ks);
-            memcpy(up_ptr + UP_TOAST, toast_px, (size_t)w * h * 4); upload(&tex_toast, UP_TOAST); toast_dirty = 0;
-        }
         const int fsr = opt_filter == F_FSR, layered = hdr_mode || stereo_mode, eyes = stereo_mode ? 2 : 1;
         Rect rt_r = rt;   /* (FSR rounds each to whole pixels) */
         if (fsr) {
@@ -2788,6 +2929,12 @@ int video_frame(void) {
             fsr_upscale(0, st, &rt); fsr_upscale(1, sb, &rb);
             if (stereo_mode) fsr_upscale(2, sr, &rt_r);
         }
+#ifdef __ANDROID__
+        /* the bottom output before the window's passes: recorded after them, its push descriptor was what the window's
+           earlier draws sampled on an Adreno 650 (driver 512.746, the Vulkan 1.1 mode): the window showed the bottom
+           screen in the top one's place (FSR: at its own size in the corner) */
+        if (bottom_out) bottom_draw(sb, st, bidx);
+#endif
         /* each eye's screens into its picture (without stereo, target alone); the bottom screen's is both eyes' */
         for (int eye = 0; eye < eyes; eye++) {
             const Img *s_top = eye ? sr : st; const Rect r_top = eye ? rt_r : rt;
@@ -2803,8 +2950,8 @@ int video_frame(void) {
                 /* a screen decoded on the CPU (no copy at the internal resolution: hi_screen) gets FXAA and the colors here */
                 float g[4]; const int grade = albw_grade(g), fx = albw_fxaa();
                 const int ft = s_top == &tex_top && fx ? 4 : f, fb = sb == &tex_bot && fx ? 4 : f;
-                gpu_quad_view(pipe, s_top->view, s_top->w, s_top->h, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 0, r_top, W, H, ft, 0, g, grade && s_top == &tex_top);
-                gpu_quad_view(pipe, sb->view, sb->w, sb->h, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 0, rb, W, H, fb, 0, g, grade && sb == &tex_bot);
+                gpu_quad_view(pipe_present, s_top->view, s_top->w, s_top->h, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 0, r_top, W, H, ft, 0, g, grade && s_top == &tex_top);
+                gpu_quad_view(pipe_present, sb->view, sb->w, sb->h, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, 0, rb, W, H, fb, 0, g, grade && sb == &tex_bot);
             }
             if (layered) {   /* HDR, stereo: the interface goes into its own layer (HDR: at paper white in hdr.frag) */
                 end_pass();
@@ -2823,8 +2970,6 @@ int video_frame(void) {
                 albw_quad(&mf.quads[i], source == 1 ? sbeams : source == 2 ? smenu : source == 3 ? atlas : sb, W, H);
             }
         }
-        if (!albw_overlay_visible() && now_s() < toast_until && tex_toast.img)   /* layout label, top center (pixel for pixel) */
-            gpu_quad(layered ? pipe_ui : pipe, &tex_toast, (Rect){ floorf((W - (float)tex_toast.w) / 2), 12, (float)tex_toast.w, (float)tex_toast.h, 1 }, W, H, 0, 1, NULL);
         vk_mark(cmdbuf, VKM_MENU, frame_mark);
         albw_overlay_draw(cmdbuf, eye_w(), eye_h());   /* the settings, the FPS counter, the hints: last */
         end_pass();
@@ -2866,9 +3011,6 @@ int video_frame(void) {
             vkCmdCopyImage(cmdbuf, target.img, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, sc_images[idx], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &ic);
             if (dump_wanted() && dump_record_sdr()) { dump_paper = 0; dump_peak = 0; dump_knee = 0; dump_desat = 0; }   /* (PWR_HDR_DUMP in SDR: the picture) */
         }
-#ifdef __ANDROID__
-        if (bottom_out) bottom_draw(sb, bidx);
-#endif
     } else {
         memset(stage_ptr, 0, (size_t)stage_size);
         cpu_blit(top_px, TOP_W, rt); cpu_blit(bot_px, BOT_W, rb);
@@ -2966,6 +3108,8 @@ int video_vk(VkPhysicalDevice *p, VkDevice *d, VkQueue *q, uint32_t *family) {
 /* the GX thread's use of the queue (pica_vk.c): its waits for it, which presenting holds (main.c's 2 s line) */
 double g_vid_wait_queue_gx;
 static const char *gx_stage_was;
+/* the menu's font goes up again at another size (overlay.cpp FitFonts): on the presenter's thread, not in a submit of its own */
+void video_menu_queue(int take) { if (take) queue_acquire(); else queue_release(); }
 void video_queue_lock(void) {
     gx_stage_was = stage_set(STAGE_GX, "waiting for the Vulkan queue (presenting uses it too)");
     const double t0 = wait_clock();
@@ -3019,6 +3163,9 @@ VkResult video_queue_submit(uint32_t n, const VkCommandBuffer *cbs, VkFence f) {
 }
 
 void video_shutdown(void) {
+#ifdef __SWITCH__
+    if (handed_over) return;   /* (the game takes the window over) */
+#endif
     safe_end();
 #ifdef __ANDROID__
     if (dev) bottom_release();
@@ -3028,6 +3175,7 @@ void video_shutdown(void) {
 #ifdef ALBW_OPENGL
     if (use_gl) vgl_shutdown();
 #endif
+    steam_controller_stop();
     pad_thread_stop();
     SDL_Quit();
 }

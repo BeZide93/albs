@@ -1,0 +1,21 @@
+file C_006EF65C Resource/GameResourceMgrDisposer
+size FlowFileEntry 8
+parent C_006DF750 FlowPlayerBase
+parent C_006D7858 nw::lyt::ArcResourceAccessor
+func 003FDD6C SarcReader::~SarcReader()
+slot LayoutResourceAccessor 0C void* getResource(u32 type, const char* name, s32* outSize)
+size nw::font::ResFont 48
+field MapSlits 1C MapSlitMeshArray mMeshes[2]
+field MapSlits 2670 nn::gr::RenderState mRenderState
+field MapSlits 28DC sead::Color4f mColors[2]
+func 003CD588 nn::gr::Combiner::Combiner()
+func 003CD524 nn::gr::CombinerUnit::CombinerUnit()
+field MapSlits 5C u8 mSlitBuffer[9744]
+func 003CD328 nn::gr::InterleaveInfo::InterleaveInfo()
+func 003CD2E0 nn::gr::ConstAttribute::ConstAttribute()
+func 002C02C4 void MapSlits::initialize()
+field FogMgr 714 bool unk714
+func 00285818 NpcShopManMagicBase::~NpcShopManMagicBase()
+func 00374608 NpcShopManMagicBase::~NpcShopManMagicBase()
+func 002858B4 NpcShopManItemBase::~NpcShopManItemBase()
+func 00374E58 NpcShopManItemBase::~NpcShopManItemBase()

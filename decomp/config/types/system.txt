@@ -1,0 +1,12 @@
+# Functions of the headers' templates. With T, a line stands for every copy that the game has of a function.
+template 0010BB50 void StateMachine<T>::change(s32 state)
+template 0010BDF0 sead::FixedSafeString<24>::FixedSafeString()
+template 00689024 sead::FixedSafeString<64>::FixedSafeString()
+template 00688F58 sead::FixedSafeString<64>::FixedSafeString(const sead::SafeString& from)
+template 00689578 sead::FormatFixedSafeString<128>::FormatFixedSafeString(const char* format, ...)
+template 006895E4 sead::FormatFixedSafeString<16>::FormatFixedSafeString(const char* format, ...)
+template 00689650 sead::FormatFixedSafeString<256>::FormatFixedSafeString(const char* format, ...)
+template 006896BC sead::FormatFixedSafeString<32>::FormatFixedSafeString(const char* format, ...)
+template 00689728 sead::FormatFixedSafeString<36>::FormatFixedSafeString(const char* format, ...)
+template 00689794 sead::FormatFixedSafeString<64>::FormatFixedSafeString(const char* format, ...)
+template 00689B00 sead::WFormatFixedSafeString<16>::WFormatFixedSafeString(const char16* format, ...)

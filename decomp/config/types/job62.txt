@@ -1,0 +1,442 @@
+class C_006EAF5C ShadowLinkStateTornadeRod
+class C_006F4968 EnemyTainonDelegate
+class C_006DB8B0 EnemyWizrobeIce
+class C_006DB998 MessageEvent
+class C_006F3C98 DungeonMapArrowButton
+class C_006F3424 DungeonMapFloorButton
+class C_006F265C DungeonMapIcon
+class C_006F3BDC DungeonMapFloorLight
+class S_00465FE0 DungeonMapMask
+class C_006DBB00 DynamicMeshModel
+class S_002C1720 DynamicMesh
+class S_002C126C DynamicMeshBuffer
+class S_003FAFD8 CommandReader
+class C_006EF6EC DefaultShaderDrawable0
+class C_006EF708 DefaultShaderDrawable1
+class C_006EF724 DefaultShaderMgrDisposer
+class C_006EF734 OffscreenMgrDisposer
+class S_00678708 CommandBlock
+same S_002BBD84 EnemyTainonBase
+same S_0046982C DungeonMapIcon
+same S_00469878 sead::Vector2f
+same S_00464F70 sead::Vector2f
+same S_00466FE0 sead::Vector2f
+same S_C_006F2618_448 DungeonMapTexture
+same S_004655A8 DungeonMap
+same S_00466BF8 DungeonMap
+same S_004673C8 DungeonMap
+same S_00467448 DungeonMap
+same S_004675E0 DungeonMap
+same S_00467ACC DungeonMap
+same S_00581E5C MapMgr
+same S_00403DDC nw::lyt::DrawInfo
+same S_00403E34_ nw::lyt::DrawInfo
+same S_00403E34 GameLayout
+same S_0067F490 nw::lyt::Pane
+same S_00404F24 nw::lyt::TextureInfo
+same S_002C0028 TouchArea
+same S_002C0028_ TouchArea
+same S_0049F434 sead::ListImpl
+same S_0049F500 sead::ListImpl
+same S_C_006DBB00_178 DynamicMesh
+same S_002C1720_ DynamicMeshBuffer
+same S_001E97D8 DynamicMeshModel
+same S_002C21E0 CommandWriter
+same S_002C2F88 OffscreenMgr
+same S_002C2F88_ ModelTexture
+same S_002C3098 OffscreenMgr
+same S_002C349C DemoActor
+same S_00560624 DemoMgr
+same S_00682718 DungeonMapIcon
+same S_00682718_ DungeonMapIcon
+enum Menu/DungeonMapIconKind s32 { cDungeonMapIcon_Link = 0, cDungeonMapIcon_LinkOtherFloor = 3, cDungeonMapIcon_Boss = 4, cDungeonMapIcon_Valve = 10, cDungeonMapIcon_Propeller = 11, cDungeonMapIcon_WarpPoint = 12, cDungeonMapIcon_Entrance = 13, cDungeonMapIcon_None = 14 }
+struct DungeonMapTexture 18
+struct MapPlacement C
+struct DynamicMeshTriangle 24
+struct DynamicMeshTexCoords 18
+struct nw::lyt::TexMap 20
+size ShadowLinkStateTornadeRod 94
+size DungeonMapMask 110
+size DynamicMesh 24
+size DynamicMeshBuffer 28
+size CommandReader 1C
+size DefaultShaderDrawable0 90
+size DefaultShaderDrawable1 90
+file C_006EAF5C Actor/Enemy/ShadowLinkStateTornadeRod
+file C_006DB6E0 Actor/Enemy/EnemyTainonBase
+file F_002BB4F4 Actor/Enemy/EnemyTainonBaseAwake
+file F_002BC5AC Actor/Boss/EnemyWirtShieldStates
+file C_006DB8B0 Actor/Enemy/EnemyWizrobeIce
+file C_006DB998 Event/MessageEvent
+file C_006F3C98 Menu/DungeonMapArrowButton
+file C_006F2618 Menu/DungeonMap
+file F_002BEAA4 Menu/DungeonMapExitFloorUp
+file F_002BEE38 Layout/TouchButtonIdle
+file F_002BF2BC Layout/TouchButtonDisable
+file F_002BF318 Layout/TouchButtonLock
+file C_006DBA50 Layout/ToggleButton
+file F_002BF8D4 Layout/ToggleButtonTurnOn
+file F_002C11E8 Actor/AnimRequest
+file C_006DBB00 Gfx/DynamicMeshModel
+file C_006EF6EC Gfx/DefaultShaderDrawable0
+file C_006EF708 Gfx/DefaultShaderDrawable1
+file C_006EF724 Gfx/DefaultShaderMgrDisposer
+file F_002C2D00 Gfx/CreateActorModel
+file F_002C3098 Gfx/OffscreenMgrSetDepthBuffer
+file C_006EF734 Gfx/OffscreenMgrDisposer
+file F_002C349C Cutscene/DemoActorShadow
+file F_002C352C Gfx/ShadowVolumeSetListKind
+note ShadowLinkStateTornadeRod Rises with the tornado rod, looks larger the higher it is, and lands again; it can neither change weapon nor state meanwhile.
+note EnemyShadowLink::restoreModelScale Brings the scale back to 1, five percent of the difference per frame.
+note EnemyTainonBase Stands still until Link is close in front of it at the same height, then follows Link along the two axes; it cannot be harmed before that.
+note EnemyTainonBase.mFirstAxis From ARG 1: 1 lines up with Link in z first, 2 in x first, 0 goes along the longer way.
+note EnemyTainonBase.mMoveDirection 0 to 3 for +z, +x, -z, -x.
+note EnemyTainonBase::onCollide Turns aside at a wall, to the side that Link is on.
+note MessageEvent An event with a flow player of its own, for messages.
+note DungeonMapArrowButton Moves the list of floors of the dungeon map up or down, again every 8 frames while it is held.
+note DungeonMapArrowButton.mHasRepeated Letting go of the button then does nothing more.
+note DungeonMapFloorButton One of the four floors that can be chosen at the side of the dungeon map.
+note DungeonMapTexture The picture of a floor, or the mask that covers one part of it until Link has been there.
+note DungeonMapMask A picture of 256x256 dots at 4 bits, put together from the masks of the parts of a floor.
+note DungeonMap The map of a dungeon on the lower screen: one floor at a time, with a button for each floor, arrows when there are more than four, and icons. There is no floor 0; below 1 comes -1.
+note DungeonMap.mMarkedFloor The floor other than Link's that has an icon on its button.
+note DungeonMap.mFloorButtons From the lowest one up.
+note DungeonMap::setMask Puts together the mask that covers the parts of the floor where Link has not been; the last two masks are kept.
+note DungeonMap::updateSlideViewport The buttons of the floors are cut off above and below while they slide.
+note MapPlacement Turns a position in the world into one on the picture of the map.
+note DungeonMapIcon Something on the picture of the floor; Link's picture comes in three colors after the clothes (kinds 0 to 2).
+note sead::ListImpl::uniq Takes elements out that are in the list more than once.
+note DynamicMeshModel A model whose triangles, at most 90, are made anew each frame, such as a painting on a wall; what it is drawn with comes from the model file.
+note DynamicMeshModel::swapBuffers The chip draws from one buffer while the next picture is put together in the other, which starts as a copy.
+note DynamicMeshBuffer The vertices of a DynamicMeshModel and the commands that draw them.
+note DynamicMeshBuffer.mVertexNum Where the number of vertices stands in the commands.
+note DynamicMeshModel.mTextureAddress Where the address of the texture stands in the commands of the material.
+note CommandReader Goes through commands for the graphics chip, one register at a time.
+note DefaultShaderDrawable0 Draws in layer 0 what is entered in the lists of DefaultShaderMgr, for passes 0 and 1; nothing in the game enters anything.
+note DefaultShaderDrawable1 Draws in layer 1 what is entered in the lists of DefaultShaderMgr, for passes 0 and 5; nothing in the game enters anything.
+note nw::lyt::TexMap A texture as a pane uses it; the values are what goes into the registers of the graphics chip.
+field ShadowLinkStateTornadeRod 90 f32 mStartHeight
+field EnemyTainonDelegate 4 EnemyTainonBase* mOwner
+field EnemyTainonDelegate 8 s32 mFunction[2]
+field EnemyTainonBase 8E0 EnemyTainonDelegate mOwnContactDelegate
+field EnemyTainonBase 8F0 f32 mSpeed
+field EnemyTainonBase 8F8 s32 mTargetAngle
+field EnemyTainonBase 8FC s32 mMoveAngle
+field EnemyTainonBase 900 Timer mTimer
+field EnemyTainonBase 90C u8 mMoveDirection
+field EnemyTainonBase 90D bool mWaitsForFlag
+field EnemyTainonBase 90E s16 mFirstAxis
+field EnemyTainonBase 910 u16 mTurnDelay
+field DungeonMapArrowButton 60 LayoutAnim mTouchAnim
+field DungeonMapArrowButton 6C LayoutAnim mEnableAnim
+field DungeonMapArrowButton 78 LayoutAnim mDisableAnim
+field DungeonMapArrowButton 84 LayoutAnim mMaskAnim
+field DungeonMapArrowButton 90 bool mIsRepeated
+field DungeonMapArrowButton 91 bool mHasRepeated
+field DungeonMapArrowButton 94 s32 mRepeatTimer
+field DungeonMapFloorButton 20 LayoutAnim mDecideAnim
+field DungeonMapFloorButton 2C LayoutAnim mTouchDecideAnim
+field DungeonMapFloorButton 38 LayoutAnim mCheckOffAnim
+field DungeonMapFloorButton 44 LayoutAnim mTouchOnAnim
+field DungeonMapFloorButton 50 LayoutAnim mTouchOffAnim
+field DungeonMapFloorButton 5C LayoutAnim mIconAnim
+field DungeonMapFloorButton 68 LayoutAnim mSelectedLoopAnim
+field DungeonMapFloorButton 74 LayoutAnim mLinkColorAnim
+field DungeonMapFloorButton 80 StateMachine<DungeonMapFloorButton> mStateMachine
+field DungeonMapFloorButton A8 nw::lyt::Pane* mTouchPane
+field DungeonMapFloorButton AC nw::lyt::Pane* mIconPane
+field DungeonMapFloorButton B0 s32 mFloor
+field DungeonMapFloorButton B4 bool mIsDecided
+field DungeonMapFloorButton B5 bool mIsTouchDisabled
+field DungeonMapIcon 38 LayoutAnim mLoopAnim
+field DungeonMapIcon 44 LayoutAnim mPictureAnim
+field DungeonMapIcon 50 LayoutAnim mRotateAnim
+field DungeonMapIcon 5C LayoutAnim mLinkAttentionAnim
+field DungeonMapIcon 68 nw::lyt::Pane* mPanes[8]
+field DungeonMapIcon 88 u8 mKind
+field DungeonMapIcon 8C sead::Vector2f mPosition
+field DungeonMapIcon 94 sead::Vector2f mMapCenter
+field DungeonMapIcon 9C f32 mScale
+field DungeonMapIcon A0 s32 mIndex
+field DungeonMapIcon A4 bool mIsOn
+field DungeonMapIcon A8 sead::Vector2f mPrevPosition
+field DungeonMapIcon B0 bool mIsUpdated
+field DungeonMapFloorLight 20 LayoutAnim mCheckAnim
+field DungeonMapFloorLight 2C LayoutAnim mBrightAnim
+field DungeonMapTexture 0 u16 mWidth
+field DungeonMapTexture 2 u16 mHeight
+field DungeonMapTexture 4 u32 mPhysicalAddress
+field DungeonMapTexture 8 void* mImage
+field DungeonMapTexture C s8 mFloor
+field DungeonMapTexture D s8 mClip
+field DungeonMapTexture F bool mIsClip
+field DungeonMapMask 0 void* mImage
+field DungeonMapMask 4 s32 mClipNum
+field DungeonMapMask 8 s32 mClipNumMax
+field DungeonMapMask C void** mClipImages
+field DungeonMapMask 10 void* mClipImageBuffer[64]
+field DungeonMap C8 LayoutAnim mDownAnim
+field DungeonMap D4 LayoutAnim mUpAnim
+field DungeonMap E0 StateMachine<DungeonMap> mStateMachine
+field DungeonMap 104 nw::lyt::Pane* mNameText
+field DungeonMap 108 DungeonMapFloorButton* mFloorButtons[4]
+field DungeonMap 118 DungeonMapFloorLight* mFloorLight
+field DungeonMap 11C DungeonMapArrowButton* mUpButton
+field DungeonMap 120 DungeonMapArrowButton* mDownButton
+field DungeonMap 124 s8 mTopFloor
+field DungeonMap 125 s8 mBottomFloor
+field DungeonMap 126 s8 mShownTopFloor
+field DungeonMap 127 s8 mShownBottomFloor
+field DungeonMap 128 u8 mFloorNum
+field DungeonMap 129 s8 mPlayerFloor
+field DungeonMap 12A s8 mMarkedFloor
+field DungeonMap 12B s8 mSelectedFloor
+field DungeonMap 12C bool mHasFloors
+field DungeonMap 130 sead::Viewport mSlideViewport
+field DungeonMap 148 sead::PtrArrayImpl mIcons
+field DungeonMap 154 void* mIconBuffer[33]
+field DungeonMap 1D8 sead::PtrArrayImpl mMapIcons
+field DungeonMap 1E4 nw::lyt::Pane* mTouchPanes[4]
+field DungeonMap 1F4 nw::lyt::Pane* mFloorButtonPanes[4]
+field DungeonMap 204 nw::lyt::Pane* mSlideAreaPane
+field DungeonMap 208 nw::lyt::Pane* mUpButtonPane
+field DungeonMap 20C nw::lyt::Pane* mDownButtonPane
+field DungeonMap 210 ModelResource* mMapResource
+field DungeonMap 214 nw::lyt::Pane* mMapPicture
+field DungeonMap 218 nw::lyt::Pane* mMaskPicture
+field DungeonMap 21C DungeonMapMask mMasks[2]
+field DungeonMap 43C s32 mCurrentMask
+field DungeonMap 440 s32 mTextureNum
+field DungeonMap 444 s32 mTextureNumMax
+field DungeonMap 448 DungeonMapTexture* mTextures
+field DungeonMap 44C bool mIsTouchDisabled
+field CourseInfo 8 s16 mMarkedFloor
+field MapIcon 30 u8 mFlagKinds[2]
+field MapIcon 32 u16 mFlagNums[2]
+field MapPlacement 0 sead::Vector2f mOffset
+field MapPlacement 8 f32 mScale
+field nw::lyt::DrawInfo B0 GameLayout* mLayout
+field nw::lyt::Pane 28 sead::Vector3f mRotate
+field nw::lyt::Pane 3C sead::Vector2f mSize
+field nw::lyt::Pane 48 sead::Matrix34f mGlobalMtx
+field DynamicMeshTriangle 0 sead::Vector3f mPoints[3]
+field DynamicMeshTexCoords 0 sead::Vector2f mPoints[3]
+field DynamicMesh 0 s32 mTriangleNum
+field DynamicMesh 4 s32 mTriangleNumMax
+field DynamicMesh 8 DynamicMeshTriangle* mTriangles
+field DynamicMesh C s32 mNormalNum
+field DynamicMesh 10 s32 mNormalNumMax
+field DynamicMesh 14 DynamicMeshTriangle* mNormals
+field DynamicMesh 18 s32 mTexCoordNum
+field DynamicMesh 1C s32 mTexCoordNumMax
+field DynamicMesh 20 DynamicMeshTexCoords* mTexCoords
+field DynamicMeshBuffer 0 s32 mTriangleNumMax
+field DynamicMeshBuffer 4 DynamicMeshTriangle* mTriangles
+field DynamicMeshBuffer 8 s32 mTexCoordNumMax
+field DynamicMeshBuffer C DynamicMeshTexCoords* mTexCoords
+field DynamicMeshBuffer 10 s32 mNormalNumMax
+field DynamicMeshBuffer 14 DynamicMeshTriangle* mNormals
+field DynamicMeshBuffer 18 u32* mBoolUniforms
+field DynamicMeshBuffer 1C u32* mVertexNum
+field DynamicMeshBuffer 20 u32* mCommands
+field DynamicMeshBuffer 24 s32 mCommandNum
+field DynamicMeshModel 178 DynamicMesh* mMesh
+field DynamicMeshModel 17C DynamicMeshBuffer mBuffers[2]
+field DynamicMeshModel 1CC s32 mCurrentBuffer
+field DynamicMeshModel 1D0 s32 mIndexNum
+field DynamicMeshModel 1D4 u16* mIndices
+field DynamicMeshModel 1D8 nn::gr::IndexStream mIndexStream
+field DynamicMeshModel 1E4 u32* mBoolUniforms
+field DynamicMeshModel 1E8 u32* mTextureAddress
+field DynamicMeshModel 1EC u32* mTextureSize
+field CommandReader 0 u32* mStart
+field CommandReader 4 s32 mNum
+field CommandReader 8 u32* mCurrent
+field CommandReader C bool mIsValid
+field CommandReader D u8 mByteMask
+field CommandReader E u8 mExtraNum
+field CommandReader F bool mIsConsecutive
+field CommandReader 10 u16 mRegister
+field CommandReader 14 u32* mValue
+field CommandReader 18 u32* mExtraValues
+field DefaultShaderMgr 14 nn::gr::Shader mShaders[3]
+field DefaultShaderMgr 37ADC nn::gr::BindSymbol mUserSymbol
+field DefaultShaderMgr 37AE4 nn::gr::BindSymbol mProjSymbol
+field DefaultShaderMgr 37AEC nn::gr::BindSymbol mViewSymbol
+field DefaultShaderMgr 37B48 u32* mStateCommands
+field DefaultShaderMgr 37B4C s32 mStateCommandNum
+field CommandBlock 0 u32* mCommands
+field CommandBlock 4 s32 mCommandNum
+field DefaultShaderMgr 37B50 CommandBlock mProgramCommands[3]
+field DefaultShaderMgr 37B68 DefaultShaderDrawable0 mDrawable0
+field DefaultShaderMgr 37BF8 DefaultShaderDrawable1 mDrawable1
+field ModelTexture 10 sead::ListNode mNode
+field nw::lyt::TexMap 0 u32 mTexture
+field nw::lyt::TexMap 4 u16 mWidth
+field nw::lyt::TexMap 6 u16 mHeight
+field nw::lyt::TexMap 8 u32 mFlags
+field nw::lyt::TexMap C u32 mAddress
+field nw::lyt::TexMap 10 u16 mBufferWidth
+field nw::lyt::TexMap 12 u16 mBufferHeight
+field nw::lyt::TexMap 14 s32 mParamValue
+field nw::lyt::TexMap 18 s32 mSizeValue
+field nw::lyt::TexMap 1C s32 mHardwareFormat
+slot ShadowLinkStateTornadeRod 140 void enterFloat()
+slot ShadowLinkStateTornadeRod 144 void executeFloat()
+slot ShadowLinkStateTornadeRod 148 void exitFloat()
+slot ShadowLinkStateTornadeRod 14C void enterLand()
+slot ShadowLinkStateTornadeRod 150 void executeLand()
+slot ShadowLinkStateTornadeRod 154 void exitLand()
+slot C_006F0008 24 nngx::Command* drawLayout(nngx::Command* command, GameLayout* layout, nw::lyt::DrawInfo* drawInfo)
+slot Widget 10 void draw(C_006F0008* drawer, nw::lyt::DrawInfo* drawInfo)
+slot DefaultShaderDrawable0 08 bool draw(s32 pass, CommandWriter* writer)
+slot DefaultShaderDrawable1 08 bool draw(s32 pass, CommandWriter* writer)
+func 00429478 ShadowLinkStateTornadeRod::ShadowLinkStateTornadeRod(EnemyShadowLink* owner)
+func 002B8AFC void EnemyShadowLink::restoreModelScale()
+func 004EBB58 s32 SoundMgr::playShadowLinkLandingSound()
+func 002BB5A0 void EnemyTainonBase::updateMove()
+func 002BBAD4 void EnemyTainonBase::updateTargetAngle()
+func 002BBD84 void EnemyTainonBase::onCollide(ContactInfo* contact)
+func 006069AC void createEnemyWizrobeIce(ActorParam* param)
+func 002BE9D4 MessageEvent::MessageEvent(const sead::SafeString& name, s32 actorId, s8 priority, bool endsOnClear)
+func 00484238 DungeonMapArrowButton::DungeonMapArrowButton(AnimLayout* parent, const sead::SafeString& name)
+func 004764BC DungeonMapFloorButton::DungeonMapFloorButton(AnimLayout* parent, const sead::SafeString& name, s32 floor, s32 isOn)
+func 004762C4 void DungeonMapFloorButton::updateFloorText()
+func 00469774 void DungeonMapIcon::updatePosition()
+func 00469B14 void DungeonMapIcon::clear()
+func 00469878 void DungeonMapIcon::show(DungeonMapIconKind kind, sead::Vector2f* position, s32 index, bool isOn)
+func 0046982C void DungeonMapIcon::playLinkAttention()
+func 002BEAA4 void DungeonMap::exitFloorUp()
+func 00464F70 void DungeonMap::showIcon(sead::Vector2f* position, DungeonMapIconKind kind, s32 index, u8 isOn)
+func 004653D0 void DungeonMap::setPlayerFloor(s8 floor)
+func 004655A8 void DungeonMap::executeFloorUp()
+func 004655F0 void DungeonMap::executeStandby()
+func 0046594C void DungeonMap::updateSlideViewport()
+func 00465A80 void DungeonMap::updateFloors()
+func 00466004 void DungeonMap::loadMapTextures(const sead::SafeString& name)
+func 00466B18 void DungeonMap::enterStage()
+func 00466B38 void DungeonMap::showSelectedFloor()
+func 00466BF8 void DungeonMap::executeFloorDown()
+func 00466C40 void DungeonMap::updateIcons()
+func 00466FE0 void DungeonMap::showLinkIcon(sead::Vector2f* position, DungeonMapIconKind kind, s32 playerId)
+func 004670C4 void DungeonMap::setFloorTexture(s32 floor)
+func 004671E4 void DungeonMap::selectFloor(s32 floor)
+func 004673C8 void DungeonMap::exitStandby()
+func 00467448 void DungeonMap::enterFloorUp()
+func 004675E0 void DungeonMap::enterStandby()
+func 00467704 void DungeonMap::updateMask()
+func 0046776C void DungeonMap::updateFloorButtons()
+func 00467900 void DungeonMap::resetArrowButtons()
+func 00467ACC void DungeonMap::exitFloorDown()
+func 00467AE4 void DungeonMap::enterFloorDown()
+func 00467F44 void DungeonMap::updateArrowButtons()
+func 00468030 s32 DungeonMap::setMask(sead::PtrArrayImpl* shownClips, s32 floor)
+func 004683CC void DungeonMap::moveFloorLight()
+func 004684B0 void DungeonMap::updateNameText()
+func 00580A38 void sead::Viewport::applyScissor(sead::FrameBuffer* frameBuffer)
+func 00580A88 void sead::Viewport::applyScissor()
+func 00581FB4 s32 MapMgr::getFloorNum()
+func 00582178 s32 MapMgr::getShownClips(sead::PtrArrayImpl* outClips, s32 floor)
+func 0052A378 s32 CourseInfo::getShownClips(sead::PtrArrayImpl* outClips, StageLocation* location, s32 floor)
+func 00581E5C MapPlacement* MapMgr::getPlacement()
+func 00403DDC nngx::Command* C_006F0008::drawPane(nngx::Command* command, nw::lyt::Pane* pane, nw::lyt::DrawInfo* drawInfo)
+func 0041F7CC nngx::Command* getCurrentCommand()
+func 0041F7DC void setCurrentCommand(nngx::Command* command)
+func 00469C44 DungeonMapIcon::DungeonMapIcon(AnimLayout* parent, const sead::SafeString& mapPane)
+func 002C0028 s32 compareTouchAreas(TouchArea* a, TouchArea* b)
+func 00432EC0 void DynamicMesh::set(DynamicMeshTriangle* triangles, DynamicMeshTriangle* normals, DynamicMeshTexCoords* texCoords, s32 numMax, s32 num)
+func 002C1658 DynamicMesh* DynamicMeshModel::swapBuffers()
+func 002C1720 DynamicMesh* DynamicMeshBuffer::getMesh(DynamicMesh* outMesh, s32 triangleNum)
+func 003FAFD8 void CommandReader::next()
+func 002C2F88 void OffscreenMgr::add(ModelTexture* texture)
+func 002C3098 void OffscreenMgr::setDepthBuffer(sead::RenderBuffer* renderBuffer, s32 width, s32 height)
+func 002C349C void DemoActor::setShadowVisible(bool isVisible)
+func 00522DDC s32 LightMgr::getSlot3Index()
+func 004EC238 bool SoundMgr::addShadowLinkMaterialToName(const sead::SafeString& name)
+func 00682718 s32 compareDungeonMapIcons(DungeonMapIcon* a, DungeonMapIcon* b)
+func 00404CF0 void nw::lyt::TexMap::updateValues()
+func 00404F24 void nw::lyt::TexMap::set(const nw::lyt::TextureInfo* texture)
+var 0074CAAC EnemyParam sEnemyTainonParam
+var 0070B4C4 s32 sEnemyTainonPitch
+var 0070B4C8 s32 sEnemyTainonWakeAngle
+var 0070B4CC s32 sEnemyTainonTurnStep
+var 0070BA10 s32 sHiddenDefaultShaderDrawables
+var 0079BAB4 s32 sMaskImageNum
+var 0079BAB8 s32 sMaskImageNumMax
+var 0079BABC void** sMaskImages
+var 0079BAC0 void* sMaskImageBuffer[64]
+local 002B8AFC scale=0,0.2.s0 newScale=0,0.7.s0
+local 00428F60 canChange=0,0.5.r0 exitAdjust=14,0.1.r12 enterAdjust=45,0.1.r3 stateName=35,0.3.r0
+local 00428E80 scale=20,0.10.s0
+local 004290C4 frame=0,0.10.s1 prevFrame=0,0.10.s2 endFrame=0,0.11.s3 framePtr=0,0.9.r1
+local 0042918C timer=f,0.3.r0
+local 004EBB58 handleBuffer=bc8 soundName=b68 result=14,1.0.r4
+local 002BB4F4 shadowScale=f,0.6.s0
+local 002BB5A0 fallSpeed=0,0.3.s16 maxFallSpeed=0,0.5.s0 targetSpeed=d,0.7.s16 isForward=19,0.4.r0 quarterAngle=19,0.5.r1 isSideways=19,0.8.r6 newSpeed=6e,0.4.s0
+local 002BB7B0 targetScale=d,1.0.s0
+local 002BB954 result=0,0.2.r0
+local 002BBAD4 toPlayer=b1028 direction=32,1.0.r4 distanceZ=21,0.3.s0 distanceX=38,0.3.s0
+local 002BBD84 toPlayer=b38 wallAngle=10,0.1.r0 angleToWall=10,0.9.r0 newAngle=1d,0.7.r0 playerAngle=1d,0.12.r8 wallDirection=1d,0.10.r1 angleToLeft=2d,0.7.r9
+local 002BBE94 shadowScale=f,0.6.s0
+local 002BBF1C toPlayer=b20 heightDistance=b,0.5.s0 playerAngle=1e,0.7.r0 angleDistance=1e,0.13.r0
+local 002BC5AC frameMax=24,0.9.s16
+local 002BC6B0 toPlayer=b20 targetAngle=d,1.0.r5 angleDistance=1b,0.4.r0 rate=1b,0.11.s0 step=2b,0.6.r0
+local 002BC7F8 tipPosition=b20 distanceX=33,0.5.s0 distanceZ=33,0.6.s1
+local 002BC9F4 toTarget=b24 targetAngle=1e,0.9.r0 frameMax=3d,0.7.r0 distanceX=55,0.6.s0 distanceZ=55,0.8.s1
+local 002BCCBC toTarget=b20 distance=0,0.17.s16
+local 002BCD98 toTarget=b1c targetAngle=15,0.11.r5 angleDistance=15,0.15.r0 rate=15,0.22.s0 step=2f,0.6.r0 toTarget2=b1028 distanceX=39,0.20.s0 distanceY=39,0.22.s2 distanceZ=39,0.25.s1
+local 002BCF24 toTarget=b18 distanceX=10,0.7.s0 distanceY=10,0.9.s2 distanceZ=10,0.12.s1
+local 002BD17C frameMax=0,0.20.r0
+local 002BD304 toTarget=b18 distanceX=10,0.7.s0 distanceY=10,0.9.s2 distanceZ=10,0.12.s1
+local 002BEAA4 floor=46,0.3.r0 button=30,0.1.r0 button2=25,0.1.r0 nextButton=67,0.1.r7 selectedButton=4f,0.1.r7
+local 00464E3C timer=10,0.3.r0 playerButton=36,0.1.r7
+local 00466B38 clips=b120 clipBuffer=b114
+local 004671E4 clampedFloor=0,0.6.D0 newFloor=13,0.2.r4 otherButton=48,0.0.r0 selectedButton=3a,0.0.r0
+local 00467448 nextFloor=18,0.4.r6 nextButton=45,0.0.r0 selectedButton=30,0.0.r0
+local 0046769C i=0,0.3.r0
+local 00467704 clips=b118 clipBuffer=b10c
+local 0046776C floor=a,0.2.r6 button=14,0.0.r0 otherButton=2e,0.1.r6 selectedButton=1d,0.1.r6 hiddenButton=61,0.0.r1 visibleButton=4f,0.0.r1
+local 00467AE4 nextFloor=18,0.3.r4 floor=60,0.3.r0 button=4a,0.1.r0 button2=3f,0.1.r0 oldButton=8a,0.1.r7 oldButton2=9b,0.0.r0 selectedButton=69,0.1.r7 selectedButton2=7d,0.0.r2
+local 00467DC4 iconKind=b,0.0.r0 button=2c,0.1.r6
+local 004683CC index=2c,0.0.r1
+local 004684B0 messageInfo=b28 label=ba0 text=b74 length=82,0.12.r5
+local 00468820 viewport=b38
+local 00468DB8 namePane=190,0.75.r5 mapPane=1e2,0.7.r5 maskPane=1f5,0.5.r5
+local 00466004 work=b2dc path=46,0.14.r9 pathLength=46,0.18.r8 pathEnd=67,1.0.r5 nameLength=68,0.4.r4 space=77,0.1.r0 newLength=7d,0.10.r0 fullPath=ad,0.12.r10 pathLength2=dc,0.3.r4 space2=ea,0.1.r0 newLength2=f0,0.9.r0 maskImage=115,0.5.r0 loadedTextureNum=12f,0.4.r4 textureBuffer=138,0.2.r0 textureIndex=141,0.3.r0 width=148,0.2.r4 height=148,0.4.r5 texture=148,0.7.r3 commands=148,0.10.r7 commandsEnd=148,0.11.r3 nextCommand=148,0.13.r12 commandState=157,0.1.r0 registerNum=183,0.0.r8 physicalAddress=1c6,0.8.r4 textureName=225,0.10.r1 onesDigit=23a,1.0.r0 tensDigit=24e,1.0.r0 basementLetter=268,1.0.r0 clipOnesDigit=293,1.0.r0 clipTensDigit=2a7,1.0.r0
+local 00465A80 mapFloorNum=e,1.0.r7 buttonX=86,0.15.s0 buttonY=b0,0.2.s3 centerY=10,0.5.G0
+local 00466C40 linkPosition=b48 iconPosition=b40 linkKind=23,1.0.r4 linkY=17,0.6.s0 kindFlags=48,0.15.r0 iconIndex=48,0.16.r6 iconsEnd=3f,0.2.r5 offsetX=c,0.1.s17 offsetY=c,0.1.s18
+local 00468030 textureInfo=b30 shownClip=35,1.1.r10 maskIndex=73,0.0.r4 physicalAddress=c3,0.2.r0 material=c3,0.22.r0 outWords=93,0.2.r0 inWords=93,0.3.r1 pairNum=9c,0.0.r2 image=47,0.1.r2
+local 0046594C globalMtx=b38 centerY=a,0.5.s6 width=a,0.9.s1 halfHeight=a,0.10.s4 top=a,0.8.s7 bottom=24,0.3.s3 topY=24,0.1.s2 bottomY=33,0.2.s3
+local 004655F0 isAnimating=0,0.1.r2 buttonIndex=0,0.2.r0 newPlayerFloor=4c,0.1.r1
+local 004653D0 buttonFloor=3d,0.2.r7 shownTop=22,0.0.r1 shownBottom=11,0.0.r1 button=47,0.0.r0 otherButton=61,0.1.r7 playerButton=50,0.1.r7
+local 00464F70 iconPosition=b20
+local 00466FE0 iconPosition=b18 linkIcon=7,1.1.r0
+local 004670C4 textureInfo=b28 material=1c,0.29.r0
+local 0052A05C flag=0,0.5.r0
+local 00580A38 position=b20 size=b18
+local 00581E5C environmentName=b28 key=e,0.11.r9 node=0,0.7.r5 nodeKey=e,0.15.r1 keyChar=22,0.0.r2 nodeChar=29,0.0.r12 placement=0,0.9.r8
+local 00581FB4 floorProduct=6,0.4.F0
+local 0048402C timer=c,0.1.r2
+local 004650B4 button=1f,0.0.r1
+local 004675E0 button=14,0.0.r1
+local 00464DFC icon=6,1.1.r0
+local 00468D5C icon=7,1.1.r5 isIconActive=a,0.1.r0
+local 00403DDC visitor=b18 visitorRef=b8
+local 002BF358 button=8,0.1.r1
+local 002BFAC8 isPlaying=0,0.4.r0
+local 002BFF00 oldFlags=0,0.6.r0 isHit=1e,0.2.r0 newFlags=30,0.0.r1
+local 002C0028 priorityA=0,0.2.F0 priorityB=0,0.2.F1 result=3,1.0.r0
+local 002C11E8 track=11,0.6.r12
+local 002C1294 reader=b30 materialState=20,0.4.r0
+local 002C1490 dynamicModel=24,0.0.r5
+local 002C1540 materialState=5,0.4.r1 scaleV0=d,0.0.r3 scaleV1=13,0.0.r3 scaleV2=19,0.1.r1
+local 002C15CC materialState=5,0.4.r1 offsetV0=d,0.0.r3 offsetV1=13,0.0.r3 offsetV2=19,0.1.r1
+local 002C1658 nextBuffer=e,0.18.r1
+local 002C1754 reader=b1010 vertex=bfe0 symbol=b848 commandBuffer=b840 newMesh=0,0.7.r0 indexBuffer=38,0.5.r0 triangleBuffer=57,0.4.r0 normalBuffer=66,0.4.r0 texCoordBuffer=75,0.4.r0 commandsEnd=df,0.6.r4 command=100,0.39.r2 usedSize=15f,0.2.r0 paddingNum=164,0.2.r3 commandNum=173,0.5.r0 commandCopy=173,0.10.r0 prevHeap=31,1.0.k-2124
+local 003FAFD8 end=0,0.4.r2 nextCommand=17,0.3.r1 isConsecutive=16,1.0.r1 extraNum=9,0.13.r4
+local 004CE804 materialState=54,0.5.r12 freeSlot=12,1.1.r3 slot=b,0.2.r5 slotLightSet=b,0.3.r6 otherSlot=26,0.2.r3 baseIndex=23,1.0.r6
+local 002C1E4C stateCallAddress=b58 programCallAddress=b1058 programCallAddress2=b60 stateSize=b,0.8.r5 list=45,0.5.r5 isFirst=86,0.0.r11 drawable=57,0.1.r6 programSize=60,0.6.k-76 list2=91,0.5.r5 isFirst2=91,0.6.r11 drawable2=a3,0.1.r6 programSize2=ac,0.6.k-76 passFlag=de,1.0.r0 passFlags=33,0.4.k-56
+local 002C21E0 stateCallAddress=b58 programCallAddress=b1058 programCallAddress2=b60 stateSize=b,0.8.r5 list=45,0.5.r5 isFirst=86,0.0.r11 drawable=57,0.1.r6 programSize=60,0.6.k-76 list2=91,0.5.r5 isFirst2=91,0.6.r11 drawable2=a3,0.1.r6 programSize2=ac,0.6.k-76 passFlag=de,1.0.r0 passFlags=33,0.4.k-56
+local 002C2D00 newMaterialStates=2c,0.3.r0 newSkeletonState=44,0.1.r0 model=64,0.3.r5 fadeModel=5f,0.1.r0 dynamicModel=71,0.1.r0 modelList=7a,0.17.r7
+local 002C2F88 list=4,0.1.r6
+local 002BC00C axisArg=2c,0.4.s0

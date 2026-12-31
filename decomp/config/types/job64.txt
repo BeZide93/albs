@@ -1,0 +1,492 @@
+class C_006DD6F0 PlayerStateDash
+class C_006F49B0 PlayerStateDashDelegate
+class C_006DD750 PlayerStateDoor
+class C_006DD7B0 PlayerStateCarry
+class S_004D5810 MassRockUnit
+class C_006DD7E0 PlayerStateSwim
+class C_006F1814 PauseButton
+class C_006EF750 SleepMgrDisposer
+class C_006EF760 FileFormatLayoutMgrDisposer
+class C_006EF770 FileSelectLayoutMgrDisposer
+class S_002DFF6C DungeonMapClip
+class C_006E1C80 MojDoorSwitchBase
+class C_006DD8F8 FileFormatLayoutMgr
+class C_006DDE90 EnemyBigIceGimos
+class C_006F49D4 EnemyBigIceGimosDelegate
+class C_006DDF78 EnemyHinoxCharge
+class C_006DE060 EnemyIronSoldier
+class C_006F49E0 LineHitDelegate
+class S_002E7274 LineHitFinder
+class C_006EF780 EffectSystemDisposer
+class S_002E3990 EffectDrawEntry
+same S_002D62BC ContactInfo
+same S_00553094 PlayerMover
+same S_004D4AC0_624 MassRockUnit
+same S_0058D9E0 MenuMgr
+same S_003323DC MojDoorSwitchBase
+same S_00332594 MojDoorSwitchBase
+same S_003325A0 MojDoorSwitchBase
+same S_00332680 MojDoorSwitchBase
+same S_003326C8 MojDoorSwitchBase
+same S_003327FC MojDoorSwitchBase
+same S_00332CC8 MojDoorSwitchBase
+same S_003320F4 MojDoorSwitchBase
+same S_0033222C MojDoorSwitchBase
+same S_00332220 MojDoorSwitchBase
+same S_002E021C SwitchDoorBase
+same S_002DF63C FileFormatLayoutMgr
+same S_002E43A4 EnemyBigIceGimos
+same S_002E4B50 EnemyBigIceGimos
+same S_002E4CB0 EnemyBigIceGimos
+same S_002E4CC8 EnemyBigIceGimos
+same S_002E4CC8_ ContactInfo
+same S_002E4D2C ContactInfo
+same S_002E5184 EnemyBigIceGimos
+same S_002E4588 EnemyBigIceGimos
+same S_002E5268 EnemyBigIceGimos
+same S_002E5460 EnemyBigIceGimos
+same S_002E5460_ ActorParam
+same S_002E44E0 EnemyBigIceGimos
+same S_002E4518 EnemyBigIceGimos
+same S_002E4524 EnemyBigIceGimos
+same S_002E4534 EnemyBigIceGimos
+same S_002E4544 EnemyBigIceGimos
+same S_002E47D0 EnemyBigIceGimos
+same S_002E4858 EnemyBigIceGimos
+same S_002E497C EnemyBigIceGimos
+same S_002E497C_ ContactInfo
+same S_002E4A28 EnemyBigIceGimos
+same S_002E6664 EnemyHinoxCharge
+same S_002E669C EnemyHinoxCharge
+same S_002E678C EnemyHinoxCharge
+same S_002E5F88 EnemyHinoxCharge
+same S_002E6024 EnemyHinoxCharge
+same S_002E60E8 EnemyHinoxCharge
+same S_002E61A8 EnemyHinoxCharge
+same S_002E6250 EnemyHinoxCharge
+same S_002E6268 EnemyHinoxCharge
+same S_002E7274_ ContactInfo
+same S_002E7274_10 ContactDelegate
+same S_002E3990_ EffectDrawEntry
+same S_0049F688 sead::ListImpl
+same S_0049F688_ sead::ListNode
+same S_0049F688__0 sead::ListNode
+same S_0049F688__4 sead::ListNode
+size EnemyBigIceGimos 948
+size EffectDrawEntry 8
+file F_002D3C74 Actor/Player/PlayerMagicUpdate
+file C_006DD688 Actor/Player/PlayerMagic
+file F_002D4210 Actor/Player/PlayerPartGlow
+file F_002D46A8 Actor/Player/FissureModelStates
+file C_006DD6F0 Actor/Player/PlayerStateDash
+file C_006DD750 Actor/Player/PlayerStateDoor
+file C_006DD7B0 Actor/Player/PlayerStateCarry
+file C_006DD7E0 Actor/Player/PlayerStateSwim
+file F_002DEAC8 Sound/SoundMgrSndObj
+file F_002DEB34 Sound/SndObjPoolAllocate
+file F_002DED60 Sound/SndObjPoolStop
+file F_002DF0B0 Sound/SoundMgrStop
+file C_006F1858 Menu/PauseWindow
+file C_006E5B40 Scene/TaskFileFormatCheck
+file C_006EF750 System/SleepMgrDisposer
+file F_002DF44C System/SleepMgrBusyThreads
+file TagCameraOffset Actor/TagCameraOffset
+file C_006EF760 Layout/FileFormatLayoutMgrDisposer
+file C_006DD8F8 Layout/FileFormatLayoutMgr
+file F_002DF63C Layout/FileFormatLayoutMgrSaveIcon
+file F_002DF80C Layout/FileFormatLayoutMgrConfirm
+file F_002DF9C4 Layout/FileFormatLayoutMgrMessages
+file F_002DFB38 Layout/FileSelectLayoutMgrCursor
+file C_006EF770 Layout/FileSelectLayoutMgrDisposer
+file C_006DD908 Layout/FileSelectLayoutMgr
+file F_002DFF6C Actor/ActorParam
+file F_002E0150 Actor/ActorModelKind
+file F_002E01AC Actor/ActorModelNum
+file C_006E1C80 Actor/Object/MojDoorSwitchBase
+file C_006DDE90 Actor/Enemy/EnemyBigIceGimos
+file F_002E43A0 Actor/Enemy/EnemyBigIceGimosStates1
+file F_002E449C Actor/Enemy/EnemyBigIceGimosStates2
+file C_006DDF78 Actor/Enemy/EnemyHinoxCharge
+file F_002E5D30 Actor/Enemy/EnemyHinoxChargeStates1
+file F_002E5F04 Actor/Enemy/EnemyHinoxChargeStates2
+file C_006DE060 Actor/Enemy/EnemyIronSoldier
+file F_002E7274 Collision/LineHitFinder
+file AreaCameraOffset Actor/AreaCameraOffset
+file AreaDropBombTree Actor/AreaDropBombTree
+file AreaDropAppleTree Actor/AreaDropAppleTree
+file AreaDropOnSwitch Actor/AreaDropOnSwitch
+file AreaSwitchSphere Actor/AreaSwitchSphere
+file C_006DDD80 Actor/Object/WarpHoleBase
+file F_002E1904 Camera/RequestedCameraMove
+file F_002E2EDC Net/ShadowLinkPacket
+file F_002E3990 Effect/EffectDepth
+file C_006EF780 Effect/EffectSystemDisposer
+file F_002EB28C Actor/Boss/EnemyMediumGanonStates1
+file F_002F155C Actor/Boss/EnemyMediumGanonStates2
+note PlayerStateDash The run with the Pegasus Boots: start, run, brake, and the rebound from what stops it.
+note WallContacts.mStopsDash Set by a collider with flag 0x4000 or a polygon with code 5.
+note PlayerStateDoor Walks up to a door, opens it and goes through.
+note PlayerStateCarry Lifts an actor above the head, holds it and throws it.
+note PauseWindow The pause screen: go on, or go back to the file select after a warning.
+note PauseButton A button of the pause screen: the chosen one flashes.
+note TaskFileFormatCheck Runs after the start: prepares the save data, or deletes all of it when the player holds the buttons for that.
+note FileFormatLayoutMgr The window with the messages about preparing and deleting the save data.
+note 002E0024 Floors count from 1 up and from -1 down; the stages of a dungeon count from its lowest floor.
+note MojDoorSwitchBase A door that flags of the room open and close. States: 0 OpenStay, 1 WaitClosed, 2 Close, 3 TurnBack, 4 CloseStay, 5 WaitOpened, 6 Open.
+note MojDoorSwitchBase.mPartnerIds The other doors of the room that the same flag moves.
+note DungeonMapClip A part of a dungeon's floor that the map shows once the player has been there.
+note EnemyBigIceGimos A big Gimos of ice that jumps at the player and melts in fire. States: 0 Wait, 1 StartUp, 2 Jump, 3 Fall, 4 Store, 5 Fixed, 6 Melt, 7 Reaction, 8 Die.
+note EnemyBigIceGimos.mChaseRadius It jumps at the player only this far from where it started; 7 if the placement gives none.
+note EnemyHinoxCharge The Hinox that only runs at the player. States: 0 Fall, 1 RunSt, 2 Walk, 3 RunEd, 4 Wait, 5 RotateWait, 6 Reaction, 7 Die, 8 RunEd_PreRotate, 9 Standby.
+note LineHitFinder Takes the contacts of a line and keeps the one nearest to its start.
+note 002D6048 Checks the ceiling above the head and the ground behind the player while they are thrown back.
+note PlayerStateSwim.mLedgeFrames How long the player pushes against a low edge, -1 while there is none; after 10 frames they climb out.
+note PlayerStateSwim.mIsFromDash Set when a dash led into the water: the push forward is stronger.
+note PlayerStateSwim Swimming: floating, a stroke, climbing out, diving, carried along by a current.
+note PlayerStateCarry.mTargetPosition Where the player has to stand for a heavy rock; for anything else, where it is.
+note PlayerStateCarry.mHandOffset From the hands to what is lifted; shrinks until it lies in the hands.
+note PlayerMagic.mWarningTimer Frames in the wall with little energy left, for the warning sound.
+note PlayerStateDash.mStuckFrames Frames in which the run hardly moves.
+note PlayerStateDash.mBounceHeight Height of the body while it is thrown back.
+note EnemyHinoxCharge.mTargetPosition Where the player was when the run began.
+note MojDoorSwitchBase.mOpenEventDoorId The door that runs the event for opening; the others wait for it.
+note EnemyHinoxCharge::onSignal In the event before the fight it takes the place of the Hinox that talks.
+note PlayerStateDoor.mActionResult What startAction of the door answered; with 2 the player goes through.
+note 005740D8 No pause in most events, while the screen fades or the game saves, and in two stages of Hyrule's field.
+note MojDoorSwitchBase.mIsEventLong Set when a door of the room has 1 as its first argument: 90 frames instead of 20.
+field PlayerMagic 18 s32 mWarningTimer
+field PlayerStateDashDelegate 4 PlayerStateDash* mOwner
+field PlayerStateDashDelegate 8 s32 mFunction[2]
+field PlayerStateDash 70 PlayerPart* mSword
+field PlayerStateDash 74 s32 mHitJoint
+field PlayerStateDash 78 f32 mGroundHeight
+field PlayerStateDash 7C f32 mBounceVelocity
+field PlayerStateDash 80 f32 mBounceHeight
+field PlayerStateDash 84 CollisionShapeCylinder mHitShape
+field PlayerStateDash F0 Collider mHitCollider
+field PlayerStateDash 154 xlink::HandleELink mEffect
+field PlayerStateDash 15C PlayerStateDashDelegate mHitDelegate
+field PlayerStateDash 16C s32 mStuckFrames
+field PlayerStateDash 170 sead::Vector3f mPrevPosition
+field PlayerStateDash 17C bool mIsBrakeSoundOn
+field WallContacts B4 bool mStopsDash
+field PlayerStateDoor 70 s32 mDoorId
+field PlayerStateDoor 74 u8 mActionResult
+field PlayerStateDoor 78 s32 mDoorAngle
+field PlayerStateDoor 7C sead::Vector3f mEndPosition
+field PlayerStateDoor 88 sead::Vector3f mStartPosition
+field PlayerStateDoor 94 bool mIsMoving
+field PlayerStateDoor 98 s32 mMoveFrames
+field PlayerStateCarry 70 s32 mActorId
+field PlayerStateCarry 74 s32 mIndex
+field PlayerStateCarry 78 sead::Vector3f mTargetPosition
+field PlayerStateCarry 84 sead::Vector3f mHandOffset
+field PlayerStateCarry 90 sead::Vector3f mLiftPosition
+field PlayerStateCarry 9C bool mMovesToTarget
+field PlayerStateCarry A0 s32 mAnimStep
+field PauseButton 20 LayoutAnim mSelectAnim
+field PauseButton 2C LayoutAnim mLoopAnim
+field PauseButton 38 LayoutAnim mDecideAnim
+field PauseButton 44 nw::lyt::Pane* mTextPane
+field PauseButton 48 bool mIsSelected
+field PauseButton 49 bool mIsDecided
+field PauseWindow 74 LayoutAnim mPauseAnim
+field PauseWindow 80 LayoutAnim mCautionAnim
+field PauseWindow 8C LayoutAnim mButtonAnim
+field PauseWindow BC PauseButton* mButtons[2]
+field PauseWindow C4 nw::lyt::Pane* mCautionPane
+field PauseWindow C8 MessageWriter* mMessageWriter
+field TaskFileFormatCheck BC s16 mWaitFrames
+field MojDoorSwitchBase 4E4 Timer mTimer
+field MojDoorSwitchBase 4FC s32 mPartnerIds[4]
+field MojDoorSwitchBase 50C s32 mOpenEventDoorId
+field MojDoorSwitchBase 510 s32 mCloseEventDoorId
+field MojDoorSwitchBase 514 bool mIsEventRequested
+field MojDoorSwitchBase 515 bool mIsOpenSoundOn
+field MojDoorSwitchBase 516 bool mIsOpenEventDone
+field MojDoorSwitchBase 517 bool mIsCloseEventDone
+field MojDoorSwitchBase 518 bool mHasPartners
+field MojDoorSwitchBase 519 bool mIsEventLong
+field DungeonMapClip 0 s16 mFloor
+field DungeonMapClip 2 s16 mIndex
+field CourseInfo 118 DungeonMapClip* mClips
+field FileFormatLayoutMgr 4 sead::IDisposer mDisposer
+field FileFormatLayoutMgr 14 C_006F3090* mWindow
+field EnemyBigIceGimosDelegate 4 EnemyBigIceGimos* mOwner
+field EnemyBigIceGimosDelegate 8 s32 mFunction[2]
+field EnemyBigIceGimos 8BC CollisionShape* mBlockShape
+field EnemyBigIceGimos 8C0 CollisionShape* mMeltShape
+field EnemyBigIceGimos 8C4 CollisionBody* mCollisionBody
+field EnemyBigIceGimos 8C8 Collider* mFallCollider
+field EnemyBigIceGimos 8CC StateMachine<EnemyBigIceGimos> mStateMachine
+field EnemyBigIceGimos 8F0 HitAttr* mWaitHitAttr
+field EnemyBigIceGimos 8F4 HitAttr* mFallHitAttr
+field EnemyBigIceGimos 8F8 Timer mHoverTimer
+field EnemyBigIceGimos 904 f32 mGravity
+field EnemyBigIceGimos 908 f32 mStartHeight
+field EnemyBigIceGimos 90C f32 mMinVelocityY
+field EnemyBigIceGimos 910 f32 mChaseRadius
+field EnemyBigIceGimos 914 s16 mRecoilTimer
+field EnemyBigIceGimos 916 bool mIsHovering
+field EnemyBigIceGimos 918 EnemyBigIceGimosDelegate mWeaponDelegate
+field EnemyBigIceGimos 928 EnemyBigIceGimosDelegate mMeltDelegate
+field EnemyBigIceGimos 938 EnemyBigIceGimosDelegate mFallDelegate
+field EnemyHinoxCharge 8E0 s32 mDirection
+field EnemyHinoxCharge 8E4 Timer mTimer
+field EnemyHinoxCharge 8F0 BlockedDirections mBlockedDirections
+field EnemyHinoxCharge A00 bool mHasHitActor
+field EnemyHinoxCharge A04 RandomSelector mDirectionSelector
+field EnemyHinoxCharge A1C s32 mAirFrames
+field EnemyHinoxCharge A20 s32 mStartAngle
+field EnemyHinoxCharge A24 s32 mTargetAngle
+field EnemyHinoxCharge A28 EaseOutAngle mEaseOutAngle
+field EnemyHinoxCharge A44 sead::Vector3f mWalkVelocity
+field EnemyHinoxCharge A50 s32 mWalkAnim
+field EnemyHinoxCharge A54 f32 mTurnSpeed
+field EnemyHinoxCharge A58 sead::Vector3f mWalkStartPosition
+field EnemyHinoxCharge A64 sead::Vector3f mRunVelocity
+field EnemyHinoxCharge A70 sead::Vector3f mTargetPosition
+field EnemyHinoxCharge A7C Animator* mColorAnim
+field LineHitDelegate 4 LineHitFinder* mOwner
+field LineHitDelegate 8 s32 mFunction[2]
+field LineHitFinder 0 LineHitDelegate mDelegate
+field LineHitFinder 10 ContactDelegate* mFilter
+field LineHitFinder 14 sead::Vector3f mStart
+field LineHitFinder 20 sead::Vector3f mPosition
+field LineHitFinder 2C sead::Vector3f mNormal
+field LineHitFinder 38 s32 mActorId
+field LineHitFinder 3C bool mHasHit
+field LineHitFinder 3D bool mIgnoresWireNet
+field AreaCameraOffset 40C bool mIsActive
+field EffectDrawEntry 0 nw::eft::EmitterSet* mEmitterSet
+field EffectDrawEntry 4 f32 mDepth
+field EffectDrawList 8 EffectDrawEntry* mEntries
+field PlayerStateSwim 70 s32 mLedgeFrames
+field PlayerStateSwim 74 s32 mAccelFrames
+field PlayerStateSwim 78 bool mIsFromDash
+field MassRockUnit 18 Collider mCollider
+field MassRockUnit 7C CollisionBody mCollisionBody
+slot PlayerStateDashDelegate 00 bool invoke(ContactInfo* contact)
+slot EnemyBigIceGimosDelegate 00 bool invoke(ContactInfo* contact)
+slot LineHitDelegate 00 bool invoke(ContactInfo* contact)
+slot ContactDelegate 00 bool invoke(ContactInfo* contact)
+func 002D46A8 void FissureModel::executeActive()
+func 002D46AC void FissureModel::executeFadeIn()
+func 002D4760 void FissureModel::executeFadeOut()
+func 002D4818 void FissureModel::enterActive()
+func 002D481C void FissureModel::enterFadeIn()
+func 002D4868 void FissureModel::enterFadeOut()
+func 004CF5B0 void ActorModel::setMaterialAlpha(s32 material, s32 color, s32 alpha)
+func 002D6F2C PlayerStateDash::PlayerStateDash(PlayerStateArg* arg)
+func 002D62BC bool PlayerStateDash::onHit(ContactInfo* contact)
+func 0054C970 bool PlayerInput::isDashHeld()
+func 00553094 bool PlayerMover::isDashStopped()
+func 002DADA4 PlayerStateDoor::PlayerStateDoor(PlayerStateArg* arg)
+func 002DCA80 PlayerStateCarry::PlayerStateCarry(PlayerStateArg* arg)
+func 002DC47C void PlayerStateCarry::pickUp()
+func 0053F534 void PlayerStateMgr::getCarryOffset(sead::Vector3f* out)
+func 0058571C void MassRock::getStandPosition(sead::Vector3f* position, s32* angle, s32 index)
+func 002DD468 PlayerStateSwim::PlayerStateSwim(PlayerStateArg* arg)
+func 002DF174 void SoundMgr::stopSound(s32 soundId, s32 fadeFrames)
+func 002DEC50 void SndObjPool::stopForFileSelect(s32 fadeFrames)
+func 004E9FBC void SoundMgr::stopForFileSelect()
+func 00518FA4 void MenuMgr::enterPause()
+func 005740D8 static bool PauseWindow::canPause()
+func 0058D90C bool MenuMgr::isCollectMenuPreparing()
+func 0058D9E0 bool MenuMgr::isWipeShown()
+func 002DF3F0 void SleepMgr::enableSleep()
+func 002E0024 s32 getStageOfFloor(s32 floor)
+func 005821B4 MapRoom* MapMgr::getRoom(s32 room)
+func 002E0150 sead::SafeString* getActorModelFileNames(s32 actorId)
+func 002E0168 s32 getActorModelKind(s32 actorId)
+func 00332D8C MojDoorSwitchBase::MojDoorSwitchBase(ActorParam* param)
+func 002E021C void SwitchDoorBase::placePushShape(f32 offsetZ)
+func 00332710 void MojDoorSwitchBase::enterOpenStay()
+func 003322EC void MojDoorSwitchBase::executeOpenStay()
+func 00332838 void MojDoorSwitchBase::enterWaitClosed()
+func 00332680 void MojDoorSwitchBase::executeWaitClosed()
+func 003325A0 void MojDoorSwitchBase::enterClose()
+func 003320F4 void MojDoorSwitchBase::executeClose()
+func 00332594 void MojDoorSwitchBase::exitClose()
+func 00332768 void MojDoorSwitchBase::enterTurnBack()
+func 003323DC void MojDoorSwitchBase::executeTurnBack()
+func 003327FC void MojDoorSwitchBase::enterCloseStay()
+func 003324CC void MojDoorSwitchBase::executeCloseStay()
+func 0033283C void MojDoorSwitchBase::enterWaitOpened()
+func 003326C8 void MojDoorSwitchBase::executeWaitOpened()
+func 0033222C void MojDoorSwitchBase::enterOpen()
+func 00332CC8 void MojDoorSwitchBase::executeOpen()
+func 00332220 void MojDoorSwitchBase::exitOpen()
+func 00332434 void DoorBase::setStillPose(bool isOpen)
+func 00332880 void MojDoorSwitchBase::selectEventDoors()
+func 00332970 void MojDoorSwitchBase::findPartners(s32 actorId)
+func 00332AB8 void MojDoorSwitchBase::addPartnersToEvent()
+func 00332B3C void MojDoorSwitchBase::requestPartners()
+func 00332BFC void MojDoorSwitchBase::makePartnersFollowers()
+func 002DFF6C DungeonMapClip::DungeonMapClip()
+func 002DF790 static FileFormatLayoutMgr* FileFormatLayoutMgr::createInstance(sead::Heap* heap)
+func 004B9930 void FileFormatLayoutMgr::createLayouts()
+func 00440EF8 void FileFormatLayoutMgr::clearChoice()
+func 002DF63C void FileFormatLayoutMgr::showSaveIcon()
+func 002DF6D8 void FileFormatLayoutMgr::hideSaveIcon()
+func 002DF678 void FileFormatLayoutMgr::close()
+func 002DFA3C void FileFormatLayoutMgr::showPreparing()
+func 002DFABC void FileFormatLayoutMgr::showPrepared()
+func 002DF710 void FileFormatLayoutMgr::openAsk()
+func 002DF94C void FileFormatLayoutMgr::showAsk()
+func 002DF80C void FileFormatLayoutMgr::showConfirm()
+func 002DF9C4 void FileFormatLayoutMgr::showFormatting()
+func 002DF884 void FileFormatLayoutMgr::showFormatted()
+func 005473D0 bool FileFormatLayoutMgr::isSaveIconShown()
+func 005473E0 bool FileFormatLayoutMgr::isMessageDone()
+func 005473F8 s32 FileFormatLayoutMgr::getChoice()
+func 002E5460 EnemyBigIceGimos::EnemyBigIceGimos(ActorParam* param)
+func 002E4858 void EnemyBigIceGimos::enterWait()
+func 002E5378 void EnemyBigIceGimos::executeWait()
+func 002E4534 void EnemyBigIceGimos::exitWait()
+func 002E4B88 void EnemyBigIceGimos::enterStartUp()
+func 002E44B8 void EnemyBigIceGimos::executeStartUp()
+func 002E4B50 void EnemyBigIceGimos::exitStartUp()
+func 002E4588 void EnemyBigIceGimos::enterJump()
+func 002E5268 void EnemyBigIceGimos::executeJump()
+func 002E4518 void EnemyBigIceGimos::exitJump()
+func 002E4544 void EnemyBigIceGimos::enterFall()
+func 002E5194 void EnemyBigIceGimos::executeFall()
+func 002E44E0 void EnemyBigIceGimos::exitFall()
+func 002E4C0C void EnemyBigIceGimos::enterStore()
+func 002E43A4 void EnemyBigIceGimos::executeStore()
+func 002E4A28 void EnemyBigIceGimos::enterFixed()
+func 002E43A0 void EnemyBigIceGimos::executeFixed()
+func 002E47D0 void EnemyBigIceGimos::enterMelt()
+func 002E5308 void EnemyBigIceGimos::executeMelt()
+func 002E4524 void EnemyBigIceGimos::exitMelt()
+func 002E4CB0 void EnemyBigIceGimos::enterReaction()
+func 002E4908 void EnemyBigIceGimos::executeReaction()
+func 002E449C void EnemyBigIceGimos::enterDie()
+func 002E5184 void EnemyBigIceGimos::executeDie()
+func 002E497C bool EnemyBigIceGimos::onWeaponContact(ContactInfo* contact)
+func 002E4CC8 bool EnemyBigIceGimos::onMeltContact(ContactInfo* contact)
+func 002E4D2C bool EnemyBigIceGimos::onFallContact(ContactInfo* contact)
+func 002E4DE8 void EnemyBigIceGimos::updateShapes()
+func 002E4C30 void EnemyBigIceGimos::playLandEffect()
+func 005487BC bool EnemyBigIceGimos::isPlayerOutOfRange(f32 height)
+func 002E6A38 EnemyHinoxCharge::EnemyHinoxCharge(ActorParam* param)
+func 002E5F04 void EnemyHinoxCharge::enterFall()
+func 002E6674 void EnemyHinoxCharge::executeFall()
+func 002E616C void EnemyHinoxCharge::enterRunSt()
+func 002E5D58 void EnemyHinoxCharge::executeRunSt()
+func 002E6024 void EnemyHinoxCharge::enterWalk()
+func 002E678C void EnemyHinoxCharge::executeWalk()
+func 002E6120 void EnemyHinoxCharge::enterRunEd()
+func 002E5D30 void EnemyHinoxCharge::executeRunEd()
+func 002E5F88 void EnemyHinoxCharge::enterWait()
+func 002E669C void EnemyHinoxCharge::executeWait()
+func 002E6268 void EnemyHinoxCharge::enterRotateWait()
+func 002E61A8 void EnemyHinoxCharge::executeRotateWait()
+func 002E6250 void EnemyHinoxCharge::enterReaction()
+func 002E60E8 void EnemyHinoxCharge::executeReaction()
+func 002E5D80 void EnemyHinoxCharge::enterDie()
+func 002E6664 void EnemyHinoxCharge::executeDie()
+func 002E63B8 void EnemyHinoxCharge::enterRunEdPreRotate()
+func 002E6390 void EnemyHinoxCharge::executeRunEdPreRotate()
+func 002E624C void EnemyHinoxCharge::enterStandby()
+func 002E5DB4 void EnemyHinoxCharge::executeStandby()
+func 004FD1A8 void EnemyHinoxCharge::setEnabled(bool isEnabled)
+func 002E7274 bool LineHitFinder::onContact(ContactInfo* contact)
+func 002E3990 s32 compareEffectDepth(EffectDrawEntry* a, EffectDrawEntry* b)
+func 002D6048 bool PlayerStateDash::checkBounceContact()
+func 002DEEF8 void SoundMgr::stopSndObjs(s32 fadeFrames)
+func 004EBC08 void SoundMgr::updatePlayer()
+template 00663BDC StateMachine<FissureModel>::change(s32 state)
+template 006657B4 StateMachine<MojDoorSwitchBase>::change(s32 state)
+template 00663E64 StateMachine<EnemyBigIceGimos>::change(s32 state)
+var 00713E28 sead::SafeString sPauseWindowFileName
+var 00713E30 sead::SafeString sPauseWindowCautionPaneName
+var 0071258C sead::IDisposer* sSleepMgrDisposer
+var 0071424C sead::IDisposer* sFileFormatLayoutMgrDisposer
+var 00714260 sead::SafeString sFileFormatPreparingLabel
+var 00714268 sead::SafeString sFileFormatPreparedLabel
+var 00714270 sead::SafeString sFileFormatAskLabel
+var 00714288 sead::SafeString sFileFormatConfirmLabel
+var 007142A0 sead::SafeString sFileFormatFormattingLabel
+var 007142A8 sead::SafeString sFileFormatFormattedLabel
+var 00693A60 s8 sActorModelKinds[640]
+var 00693CE0 u8 sActorModelNums[640]
+var 00714248 FileFormatLayoutMgr* sFileFormatLayoutMgr
+var 00737008 EnemyParam sEnemyBigIceGimosParam
+var 00736FFC sead::Vector3f sEnemyBigIceGimosSphereOffset
+var 0073DE7C EnemyParam sEnemyHinoxChargeParam
+var 0070AA1C s32 sNpcHinoxActorId
+local 002D3CD4 newAmount=56,0.3.s0 extendedSeconds=7c,1.0.s0 isOut=66,0.1.r5 maxAmount=93,0.0.s0 amountRate=99,0.0.s0 newAmount2=e,0.4.s3 maxSeconds=75,1.0.s4 refillStep=e,0.6.s3 clampedStep=19,0.0.s0 newRefilledAmount=24,0.0.s0
+local 002D4088 isExtended=0,0.5.F0 maxSeconds2=0,0.3.s2
+local 002D4210 offset=7,0.1.r4 state=7,0.5.r2 stateFlags=e,0.0.r4
+local 002D46AC progress=f,1.0.s0 alphaValue=18,0.1.s0 alpha=18,0.3.r0
+local 002D4760 progress=10,1.0.s1 alphaValue=19,0.1.s0 alpha=19,0.3.r0
+local 002D5D40 pushBack=b30 swordDamage=20,0.31.r0 currentCourse=20,0.34.F0
+local 002D6048 sphereQuery=bc8 correction=b8c query=b80 end=b54 behindPosition=b48 start=b34 behindOffset=b28 headX=0,0.8.r1 headY=0,0.12.s0 endHeight=0,0.15.s0 newBounceHeight=52,0.3.s1 heightAboveGround=64,0.20.s0
+local 002D62BC isHeadHit=c,1.0.r0
+local 002D6348 hitY=dc,0.47.s0 hitZ=dc,0.48.s2 stickX=11c,0.3.s20 stickZ=11c,0.5.s19 moveX=173,0.6.s0 moveZ=173,0.7.s1 minMove=183,1.0.s0 newBounceVelocity=233,0.6.s0 newBounceHeight=233,0.9.s0 scaleRate=233,0.24.s0 hasFlippers=208,0.1.r0 canEnterWall=279,0.3.r0 velocityX=2b3,0.2.s1 velocityZ=2b3,0.3.s0 speed=2b3,0.7.s0 nextState=267,0.0.r1 isDashHeld=20,0.1.r0 isFalling=16,0.5.r0 isFalling2=4b,0.1.r0 isFalling3=255,0.1.r0 isFalling4=2ae,0.1.r0 hasNoGround=87,0.5.r0 hasNoGroundRight=90,0.27.r0 isMovingIntoLedge=15d,0.2.r0
+local 002DA530 doorId=1e,0.0.r1 startOffset=b44 startPosition=b38 startOffset2=b1044 startPosition2=b1030 endOffset=b2034 endPosition=b2040
+local 002DA848 isAnimEnd=19,0.5.r0 isHandAtDoor=6e,0.3.r0 moveRate=cf,0.10.s16 endPart=b34 startPart=b1034 pathPosition=b2034 goal=b40 moveSpeed=dd,0.27.s16 hasArrived=dd,0.29.r5 distanceX=dd,0.33.s2 distanceZ=dd,0.34.s1 isAnimEnd2=a4,0.5.r0 nextState=60,0.0.r1 sinAngle=b3034 cosAngle=b3030
+local 002DBC50 actorId=1b,0.3.r1 heavyActorId=71,0.13.r1 liftedActorId=fc,0.6.r1 throwerActorId=194,0.4.r1 objectX=3f,0.1.s1 objectZ=3f,0.2.s0 objectY=3f,0.0.r0 distanceX=3f,0.9.s2 distanceZ=3f,0.10.s1 objectY2=d1,0.0.r0 objectX2=d1,0.1.s1 objectZ2=d1,0.2.s0 distanceX2=d1,0.9.s2 distanceZ2=d1,0.10.s1 objectY3=9f,0.20.r0 objectX3=9f,0.21.s0 objectZ3=9f,0.22.s1 distanceX3=9f,0.29.s0 distanceZ3=9f,0.30.s1
+local 002DC47C result=28,0.15.r0 action=b28
+local 002DC598 nextState=3d,0.0.r1 isAnimEnd=16,0.6.r0 isAnimEnd2=32,0.2.r0 isAnimEnd3=89,0.2.r0 isAnimEnd4=9a,0.2.r0 isReleased=a6,0.3.r0 isAnimEnd5=5f,0.6.r0 isAnimEnd6=ff,0.2.r0 isAnimEnd7=120,0.2.r0
+local 0052E334 rightHandMatrix=0,0.5.r7 leftHandMatrix=0,0.9.r1 rightHand=b44 leftHand=b2c carryOffset=b38 handSum=b20 sum=b50 middle=b1020 center=b5c handsPosition=b2020
+local 0058571C playerPosition=b2c offset=b20 sizeX=10,0.17.s5 offsetX=10,0.13.s2 halfSizeX=10,0.14.s3 halfSizeZ=10,0.16.s0 standDistanceX=10,0.20.s4 standDistanceZ=10,0.21.s1 offsetZ=30,0.1.s1
+local 00441B30 timer=f,0.3.r0
+local 00441BA8 button=21,0.0.r0
+local 00441E44 pressedButtons=12,0.10.r0
+local 00442154 message=b40 text=b90 button=32,0.1.r5 textLength=42,0.12.k-68 textData=42,0.16.r0 label=32,0.0.r3
+local 00442DCC button=1b,0.0.r0 shownButton=24,0.0.r6
+local 00442EAC typeInfo=20a,0.3.r0 cautionPane=15c,0.181.r5
+local 005740D8 isAllowed=6a,0.0.r0
+local 0058D90C isPreparing=e,1.0.r0
+local 002DEC50 next=26,0.1.r5 listEnd=6,0.6.r6
+local 002DED60 next=d,0.4.r5 listEnd=d,0.6.r6
+local 002DEE24 next=2f,0.1.r5 listEnd=6,0.6.r6
+local 002DF17C next=24,0.1.r5 listEnd=7,0.6.r6
+local 002DF0B8 soundId=8,0.0.r10 next=c,0.4.r5 listEnd=c,0.6.r6
+local 002DF710 message=b20
+local 002DF94C message=b20
+local 002DF80C message=b20
+local 002DF884 message=b20
+local 002DF9C4 message=b20
+local 002DFA3C message=b20
+local 002DFABC message=b20
+local 002DF790 memory=6,0.3.r0 disposer=d,0.4.r0
+local 004B9930 window=0,0.2.r0
+local 002E0024 stage=0,0.10.r0
+local 002E021C positionX=0,0.4.s16 positionY=0,0.4.s17 positionZ=0,0.4.s18 centerY=0,0.8.s0 shapePosition=0,0.10.r0
+local 003322EC eventKind=14,0.1.r1
+local 003324CC eventKind=14,0.1.r1
+local 003325A0 frames=d,0.19.r0 eventKind=2a,0.4.r0
+local 00332710 waitKind=b,0.1.s0
+local 003327FC waitKind=3,0.1.s0
+local 00332840 isDoorInRange=0,0.1.r0
+local 00332970 room=0,0.6.r10 flagNum=11,1.0.r6 otherFlagNum=27,1.0.r0 it=13,0.9.r4 other=22,0.0.r0 partner=3a,0.3.r1
+local 004ED550 next=18,0.0.r12
+local 002E1904 isRelative=0,0.17.s2 newDistance=20,0.3.s0 newLevelDistance=29,0.2.s0
+local 002E3990 depth=0,0.3.G2 otherDepth=0,0.3.G3
+local 002E4AC4 rate=a,1.0.s0
+local 002E4C30 handle=b10 user=0,0.2.r1
+local 002E4D2C isHit=4,1.0.r0
+local 002E4D48 isInRange=0,0.2.r5 result=7,1.0.r0
+local 002E4DE8 blockCenterY=0,0.11.s0 meltCenterY=0,0.27.s0
+local 002E4F78 recoilTimer=0,0.4.r0 velocityY=68,1.0.s2
+local 002E4588 target=b28 toTarget=b1c distanceX=13,0.7.s0 distanceZ=13,0.9.s1 toTargetZ=13,0.17.s2 toTargetX=13,0.18.s1 angle=65,0.2.r0
+local 002E5194 newScale=0,0.10.s1 distanceX=1b,0.4.s1 distanceZ=1b,0.6.s0
+local 002E5268 newScale=0,0.9.s0
+local 002E5308 framesLeft=0,0.3.r1 newScale=8,0.10.s0
+local 002E5378 heightDiff=e,0.7.s0 minHeightDiff=20,0.5.s2 distanceX=20,0.6.s1 distanceZ=20,0.7.s0
+local 005487BC isOutOfRange=25,1.0.r0 heightDiff=0,0.11.s0 minHeightDiff=e,1.0.s1 distanceX=17,0.6.s0 distanceZ=17,0.7.s1
+local 002E5F88 frames=0,0.16.r0
+local 002E61A8 angleDiff=b10
+local 002E6268 velocityX=0,0.36.s0 velocityZ=0,0.37.s1 turnAngle=0,0.47.r0 turnDegrees=0,0.51.s0
+local 002E6448 rotation=b40 velocityY=68,1.0.s1
+local 002E669C toPlayer=b1c direction=b28 playerDirection=d,0.10.r0
+local 002E678C isBlocked=0,0.7.r6 speedRate=0,0.11.s0 lastMove=b40 moveAngle=75,0.7.r5 angleDiff=b48 newDirection=64,0.4.r0 walkedX=23,0.6.s0 walkedZ=23,0.7.s1 toPlayer=b34 playerOffset=b1040 playerDirection=30,0.10.r0
+local 002E5DB8 it=16,0.6.r0 npc=16,0.7.r5
+local 002E7274 distanceX=1d,0.8.s0 distanceY=1d,0.11.s0 distanceZ=1d,0.9.s2 nearestX=1d,0.13.s0 nearestY=1d,0.16.s2 nearestZ=1d,0.16.s3 isAccepted=d,0.3.r0
+local 002EB5A8 distanceX=b,0.4.s0 distanceZ=b,0.6.s1
+local 002EBA30 isPlayerInWall=b,1.0.r9 timerRate=bc,0.19.s6 toPlayer=b10e8 playerAngle=8a,0.16.r5 toWallPosition=b20e8 angleDiff=8a,0.24.r0 attackAngle=aa,1.0.r0 sinCos=ac,0.3.r0 walkSinCos=bc,0.15.r1 stepSpeed=bc,0.28.s17 walkPhase=bc,0.6.r1 trackFrame=bc,0.35.r0 isStep=bc,0.38.r0 waitFrames=33,0.17.r0 nextStep=122,0.18.r0
+local 002F1B2C isPlayerInWall=b,1.0.r5 toWallPosition=ba0 wallAngle=e,0.11.r6 angleDiff=e,0.20.r11 walkPhase=42,0.7.r0 sinCos=42,0.14.r0 wallSpeed=e3,1.0.s16 trackFrame=7c,0.2.r0 isHitFrame=7c,0.5.r0 turnFrames=c8,0.9.r0 arrowX=148,0.8.s0 arrowY=148,0.10.s2 arrowZ=148,0.11.s1

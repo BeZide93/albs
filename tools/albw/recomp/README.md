@@ -72,6 +72,37 @@ resumes at:
 - The recompiled code is used only when the loaded program's text matches the SHA-256 it was
   generated from. Any other program runs on the JIT.
 
+## The decompiled source
+
+The USA release's functions come from [`decomp/`](../../../decomp), the game's code as C++, where it has them:
+
+```
+decomp/src, decomp/include, decomp/config
+  -> ../decomp.py       clang, for the 3DS's own processor (ARMv6K); each function linked at a place that depends only on
+                        its address in the game: 0x01000000 + 2 * (address - 0x100000), larger ones after 0x01B24238.
+                        Everything else it refers to (functions, variables, tables) is at the game's own addresses
+  -> decomp.bin         code and the table of functions; made when the program is built, part of its package
+  -> decomp_code.py     build_module.py puts it in place of those functions of code.bin
+  -> generate.py        translated with the rest. The game's address of such a function leads to the decompiled one
+```
+
+- `decomp.py` leaves out what didn't pass `decomp/tools/check.py`, what refers to something without an address, the callers in
+  `decomp/config/callers.tsv` that use registers in a way C++ can't say, and `../decomp_keep.txt`: functions the port looks into.
+  Those are recompiled from `code.bin`, as are the European and Japanese releases (`decomp.bin` names the one it fits).
+- The game reaches some of its functions only by running on into them from the one before, so the analysis doesn't know them as
+  functions. `build_module.py` tells it which ones the decompiled code calls (`Analyzer.called`): without that they would run in
+  the interpreter.
+- A hook (`rt_add_call_hook`) works on a function's entry in either kind. A hook inside a function, one that reads more than the
+  arguments, or that knows its caller by the return address needs that function in `../decomp_keep.txt`.
+- Save states hold return addresses. A state is refused when the code of a decompiled function on one of its stacks has changed
+  since (`native/runtime/state.c`, "FRMS"). States from before the decompiled code load: a function that was under way ends in the
+  interpreter.
+- `--no-decomp` recompiles everything. Two libraries, one with and one without, make the test that counts: `PWR_SHADOW=<the one
+  without>[,<results>]` plays on the recompiled code, runs each decompiled function next to it on the same memory, and writes
+  down what differs (`native/runtime/shadow_check.h`). `PWR_DECOMP_OFF=<from>-<to>,...` runs those functions in the interpreter, to
+  halve the way to a culprit.
+- `../decomp_*.py` look for mistakes that `check.py` can't see; `decomp/GUIDE.md` says which.
+
 ## Verification
 
 `verify.py` compiles a sample of generated functions into a harness. It runs each one from
@@ -113,7 +144,7 @@ launcher (src/citra_qt/albw_recomp.cpp)
        Linux:   the system's python3 (else python-build-standalone), Zig 0.15.2, capstone 5.0.9
      build_module.py --setup-kit unpacks Zig (other systems' C libraries removed) and capstone
   2. build_module.py --dump <rom> --user <user> --kit <kit>
-       check    title 00040000000EC300 (USA) or 00040000000EC400 (Europe), and the SHA-256 of the decompressed .code
+       check    title 00040000000EC300 (USA), 00040000000EC400 (Europe) or 00040000000EC200 (Japan), and the SHA-256 of the decompressed .code
        extract  ctr.py
        analyze  analyze.py + generate.py; ticks.cpp compiled with the kit's compiler
        compile  every shard with `zig c++` (-O1, x86-64-v2, no exceptions or RTTI), in parallel
@@ -148,17 +179,21 @@ North American addresses and how far each moved. `build_module.py` translates th
 through it, and alinkbetweenscreens (`native/runtime/release.c`, `albw_addr` and `albw_word`;
 in C++ `GameAddr` and `Rel`) translates its own. Code the European game reached on the
 interpreter goes to its own list, `recomp-jit-entries-europe-native.txt`, which the launcher
-passes only to its builds. The Japanese release is not supported.
+passes only to its builds. The Japanese game (CTR-P-BZLJ) is handled the same way, through
+`release_map_japan.inc`: its text is 8204 bytes longer, and its read-only data, data and bss
+moved too (by 0x2000 and up, not all alike), so an address in them needs translating as well.
 
-`release_map.py` makes that table from both games' code (each `ctr.py`'s output; a
-developer's own dumps): functions matched by their instructions with branch targets left
-out (98.3%; a pair that moved unlike both its neighbors is left to the next step), the code
-the European game changed instruction by instruction (the neighbors' moves tried first),
-data from the matched functions' literal pools, and `release_map_manual.txt` over the rest.
-It agrees with albw-native's `eu_usa_map.json` on 25,981 of its 25,982 sure pairs (the one
-left, USA 0x300598, is a `b` here and a Thumb `bx lr` there). `--check <files>` lists the
-addresses in the port's sources that have no counterpart, or another instruction there. The
-table holds addresses only.
+`release_map.py` makes each table from two games' code, the North American one's and the
+other's (each `ctr.py`'s output; a developer's own dumps): functions matched by their
+instructions with branch targets left out (98.3% in the European game, 97.0% in the Japanese;
+a pair that moved unlike both its neighbors is left to the next step), the code the other game
+changed instruction by instruction (the neighbors' moves tried first), data from the matched
+functions' literal pools, and `release_map_manual.txt` (Europe) or
+`release_map_manual_japan.txt` (none needed so far) over the rest. The European table agrees
+with albw-native's `eu_usa_map.json` on 25,981 of its 25,982 sure pairs (the one left, USA
+0x300598, is a `b` here and a Thumb `bx lr` there). `--check <files>` lists the addresses in
+the port's sources that have no counterpart, or another instruction there. The tables hold
+addresses only.
 
 ## Building a personal build with the code linked in
 

@@ -1,0 +1,822 @@
+class S_003E4550 nn::applet::SleepAcceptedCallback
+class S_001053A8__ nn::gxlow::InterruptMgr
+class S_0010AE00 nn::gxlow::InterruptQueue
+class S_0010AD90 nn::gxlow::CommandQueue
+class S_003E33E0 nn::gxlow::Command
+class S_00104248 nn::os::Thread
+class S_003E3BB4 nn::applet::DisplayCaptureInfo
+class S_003E5228 nn::applet::CaptureBufferInfo
+class S_00403DDC_ nngx::Command
+class S_00602214 nngx::Request
+class S_003F3668_ nngx::Cmdlist
+class S_0079CBE8 nngx::Displaybuffer
+class S_007157A4 nngx::GlState
+class S_00590520 nngx::FramebufferState
+class S_005FEEAC nngx::Framebuffer
+class S_007157D8 nngx::VertexBufferState
+class S_00715498 nngx::ProgramState
+class S_007157D0 nngx::TextureState
+class S_007157D0_0 nngx::Texture2D
+class S_007157D0_4 nngx::TextureCubeMap
+class S_00106030 nngx::TextureImage
+class S_005FEA68 nngx::DirtyState
+class C_006E0850 AppFramework
+class S_00103D1C CommandBuffer
+class S_001E252C BackgroundThreadMgr
+class C_006D6988 BackgroundThread
+class S_005FF9AC nngx::VertexAttribute
+class S_001053A8_ nn::swkbd::Config
+class S_007157D8_80C_8 nngx::BufferStorage
+class C_006F70B0 sead::DefaultGfxMemoryMgrCtr
+same S_003E4838 nn::applet::DisplayCaptureInfo
+same S_00602214_ nngx::Cmdlist
+same S_00601AF0 nngx::Cmdlist
+same S_00590520_0 nngx::Framebuffer
+same S_00590520_8 nngx::Framebuffer
+same S_00323158 AppFramework
+same S_00490304_ sead::RenderBuffer
+same S_00561B30 sead::RenderBuffer
+same S_0051E4EC_ LayoutMgr
+same S_002C2FFC OffscreenMgr
+same S_0014A310 FaderMgr
+same S_00258204 Bgm
+same S_00257F48_ Bgm
+same S_003E43B0 nn::swkbd::Config
+same S_0019AAFC PadMgr
+same S_004966A4 sead::DefaultGfxMemoryMgrCtr
+same S_C_006F6D28_8C sead::DefaultGfxMemoryMgrCtr
+same S_007157D8_80C nngx::Buffer
+enum Library/AppletCommand s32 { cAppletCommand_WakeUp = 1, cAppletCommand_Request = 2, cAppletCommand_Response = 3, cAppletCommand_Exit = 4, cAppletCommand_Message = 5, cAppletCommand_HomeButtonSingle = 6, cAppletCommand_HomeButtonDouble = 7, cAppletCommand_DspSleep = 8, cAppletCommand_DspWakeUp = 9, cAppletCommand_WakeUpByExit = 10, cAppletCommand_WakeUpByPause = 11, cAppletCommand_WakeUpByCancel = 12, cAppletCommand_WakeUpByCancelAll = 13, cAppletCommand_WakeUpByPowerButton = 14, cAppletCommand_WakeUpToJumpHome = 15, cAppletCommand_RequestForSystemApplet = 16, cAppletCommand_WakeUpToLaunchApplication = 17 }
+enum Library/AppletWakeUpState s32 { cAppletWakeUpState_Timeout = -1, cAppletWakeUpState_Skip = 0, cAppletWakeUpState_ToStart = 1, cAppletWakeUpState_ByExit = 2, cAppletWakeUpState_ByPause = 3, cAppletWakeUpState_ByCancel = 4, cAppletWakeUpState_ByCancelAll = 5, cAppletWakeUpState_ByPowerButton = 6, cAppletWakeUpState_ToJumpHome = 7, cAppletWakeUpState_ToLaunchApplication = 9 }
+enum Library/AppletTransition s32 { cAppletTransition_None = 0, cAppletTransition_CancelLibraryApplet = 3, cAppletTransition_LibraryApplet = 4, cAppletTransition_SystemApplet = 5, cAppletTransition_Close = 9, cAppletTransition_HomeMenu = 14, cAppletTransition_Enable = 98 }
+enum Library/AppletSleepState s32 { cAppletSleepState_AskedForReply = 1, cAppletSleepState_Accepted = 2, cAppletSleepState_Rejected = 3, cAppletSleepState_Asleep = 4, cAppletSleepState_Awake = 5 }
+enum Library/AppletPosition s32 { cAppletPosition_Application = 0, cAppletPosition_LibraryApplet = 1, cAppletPosition_SystemApplet = 2, cAppletPosition_SystemLibraryApplet = 3, cAppletPosition_Resident = 4 }
+enum Library/CmdlistParameter s32 { cCmdlistParameter_RunMode = 0x200, cCmdlistParameter_IsRunning = 0x201, cCmdlistParameter_UsedBufferSize = 0x202, cCmdlistParameter_UsedRequestCount = 0x203, cCmdlistParameter_MaxBufferSize = 0x204, cCmdlistParameter_MaxRequestCount = 0x205, cCmdlistParameter_TopBufferAddress = 0x206, cCmdlistParameter_Binding = 0x207, cCmdlistParameter_CurrentBufferAddress = 0x208, cCmdlistParameter_FinishedRequestCount = 0x20A, cCmdlistParameter_Requests = 0x20B, cCmdlistParameter_RunningRequestType = 0x20C, cCmdlistParameter_RunningCommandBuffer = 0x20D, cCmdlistParameter_HardwareState = 0x20E }
+enum Library/GxDisplay s32 { cGxDisplay_Upper = 0x400, cGxDisplay_Lower = 0x401, cGxDisplay_Both = 0x402, cGxDisplay_UpperRight = 0x410 }
+enum Library/GxRequestKind u8 { cGxRequestKind_Dma = 0, cGxRequestKind_3D = 1, cGxRequestKind_MemoryFill = 2, cGxRequestKind_DisplayTransfer = 3, cGxRequestKind_TextureCopy = 4 }
+enum Library/GxMemoryArea s32 { cGxMemoryArea_Main = 0x10000, cGxMemoryArea_VramA = 0x20000, cGxMemoryArea_VramB = 0x30000 }
+enum Library/GxMemoryUse s32 { cGxMemoryUse_System = 0x100, cGxMemoryUse_Texture = 0x101, cGxMemoryUse_VertexBuffer = 0x102, cGxMemoryUse_RenderBuffer = 0x103, cGxMemoryUse_DisplayBuffer = 0x104, cGxMemoryUse_CommandBuffer = 0x105 }
+size nn::gxlow::InterruptMgr 1078
+size nn::gxlow::Command 20
+size nn::applet::DisplayCaptureInfo 20
+size nn::applet::CaptureBufferInfo 20
+size nn::os::Thread 8
+size nngx::Command 8
+size nngx::Request 1C
+size nngx::Cmdlist 44
+size nngx::Displaybuffer 1C
+size nngx::GlState 868
+size nngx::FramebufferState 10
+size nngx::Framebuffer 28
+size nngx::VertexBufferState 854
+size nngx::ProgramState 1774
+size nngx::TextureState 8AC
+size nngx::Texture2D 78
+size nngx::TextureCubeMap 1CC
+size nngx::TextureImage 44
+size nngx::DirtyState 10
+size CommandBuffer C
+size BackgroundThreadMgr 4C
+size BackgroundThread B0
+size nngx::VertexAttribute 18
+size nn::swkbd::Config 400
+file C_006E0850 System/AppFramework
+file C_006D6988 System/BackgroundThread
+file C_006F70B0 System/DefaultGfxMemoryMgrCtr
+note 0010A98C On a developer's console, results that only tell a status are let through.
+note 00104A2C 0 refuses to sleep, 1 agrees, 2 puts the answer off.
+note 00108EE4 1 asks whether the console may sleep, 2 means that it does, 3 that it woke up, 4 that it was called off.
+note 001053A8 Waits, after another applet was started, until this one is woken up again, and says by what.
+note 0010C1B8 Its arguments mean nothing: they are what happened to be in the registers.
+note nn::gxlow::InterruptMgr Receives the graphics chip's interrupts on a thread of its own and calls the handlers set for them.
+note 003E3F04 Keeps the interrupt handlers from running until enableInterrupts.
+note 003E3C2C Interrupts: 0 and 1 the two memory fills, 2 and 3 the vertical blanks of the upper and lower screen, 4 transfers, 5 drawing, 6 DMA.
+note 003E36E0 Widths and gaps count 16 bytes.
+note nn::applet::DisplayCaptureInfo A format of -1 stands for a screen that shows nothing.
+note nn::applet::CaptureBufferInfo Where the pictures of both screens lie in the memory that is shared with the other applet.
+note nngx::Command Writes a value to a register of the graphics chip; the header holds the register, the bytes to write and how many values follow.
+note nngx::Request One job for the graphics hardware. What the parameters are depends on the kind; for 3D commands they are address, size and flags.
+note nngx::Cmdlist A buffer of register commands and the requests that are made of it. Commands from the split offset on belong to no request yet.
+note 00602214 Writes the size of the commands after the last jump into the jump, and leaves the request with the part before the first one.
+note 005FFBDC -1 is all requests.
+note nngx::ProgramState The shader programs, and what the reserved fragment uniforms put in the registers of the graphics chip. A mask says which bytes of a register have to be written again.
+note nngx::DirtyState Bits for the parts of the state that have to be written to the graphics chip before the next draw.
+note 005FEBD8 Finds out where each vertex attribute and the indices are read from: a buffer object, or memory of the caller's.
+note 005FE8B4 The defaults are what is bound when a program binds texture 0.
+note C_006E0850 The game's main loop, with what the console asks of it between two frames: sleep, the HOME menu, the power button and the software keyboard.
+note 0032274C If the game has asked for it. Afterwards the bottom frame buffer is bound anew.
+note 00322BF0 Another applet is about to draw: shows the frame that is ready and waits until nothing runs.
+note 00322880 With skipping allowed, the bottom screen is only drawn in every other frame while the game keeps up.
+note 00322BBC Called when the command list of a frame is done.
+note 00322CF4 The sizes are those of the top and the bottom screen for what is drawn.
+note 0012E448 The icon that says that HOME can't be used now.
+note 0016B6A4 The lights are written to one buffer while the graphics chip reads the other.
+note BackgroundThreadMgr Threads that do long work a piece per frame wait here for the main thread's next calculation.
+note nngx::GlState Sources are physical addresses for the graphics chip, addresses the same for the CPU.
+note 004966A4 The manager gets all requests of the graphics library for memory from now on, and the library is initialized with it.
+note nn::swkbd::Config What the software keyboard is asked for, and what it answers. Offsets are in the buffer shared with it.
+note 003E43B0 The keyboard shows the text to the game before it accepts it; the game answers whether it may stay, or with a message.
+note 003E3F30 Puts the optional data into the shared buffer. False if the buffer is too small.
+note nngx::initializePrograms Reserved uniforms are kept as the registers that they end up in.
+note 00561B30 Returns where the next commands go. Flag 1 is the color buffer, 6 depth and stencil.
+note sead::DefaultGfxMemoryMgrCtr Main memory comes from the heap; VRAM is only ever given out from the start on and never comes back.
+field nn::applet::SleepAcceptedCallback 0 nn::applet::SleepAcceptedCallback* mPrev
+field nn::applet::SleepAcceptedCallback 4 nn::applet::SleepAcceptedCallback* mNext
+field nn::applet::SleepAcceptedCallback 8 void* mFunction
+field nn::applet::SleepAcceptedCallback C s32 mArg
+field nn::gxlow::InterruptMgr 0 nn::os::CriticalSection mLock
+field nn::gxlow::InterruptMgr 10 void* mHandlers[7]
+field nn::gxlow::InterruptMgr 2C s32 mEvent
+field nn::gxlow::InterruptMgr 30 S_0010AE00 mQueue
+field nn::gxlow::InterruptMgr 38 nn::os::SharedMemoryBlock mSharedMemory
+field nn::gxlow::InterruptMgr 58 S_0010AD90 mCommandQueue
+field nn::gxlow::InterruptMgr 5C s32 mFrameBufferInfos[2]
+field nn::gxlow::InterruptMgr 64 nn::os::LightEvent mInterruptEvent
+field nn::gxlow::InterruptMgr 6C S_00104248 mThread
+field nn::gxlow::InterruptQueue 0 s32 mEvent
+field nn::gxlow::InterruptQueue 4 s32 mAddress
+field nn::gxlow::CommandQueue 0 s32 mAddress
+field nn::gxlow::Command 0 s32 mHeader
+field nn::gxlow::Command 4 s32 mArgs[7]
+field nn::os::SharedMemoryBlock 10 bool mIsReadOnly
+field nn::os::Thread 0 s32 mHandle
+field nn::os::Thread 4 bool mIsJoined
+field nn::applet::DisplayCaptureInfo 0 s32 mUpperLeftAddress
+field nn::applet::DisplayCaptureInfo 4 s32 mUpperRightAddress
+field nn::applet::DisplayCaptureInfo 8 s32 mUpperFormat
+field nn::applet::DisplayCaptureInfo C s32 mUpperStride
+field nn::applet::DisplayCaptureInfo 10 s32 mLowerLeftAddress
+field nn::applet::DisplayCaptureInfo 14 s32 mLowerRightAddress
+field nn::applet::DisplayCaptureInfo 18 s32 mLowerFormat
+field nn::applet::DisplayCaptureInfo 1C s32 mLowerStride
+field nn::applet::CaptureBufferInfo 0 s32 mSize
+field nn::applet::CaptureBufferInfo 4 bool mIs3D
+field nn::applet::CaptureBufferInfo 8 s32 mUpperLeftOffset
+field nn::applet::CaptureBufferInfo C s32 mUpperRightOffset
+field nn::applet::CaptureBufferInfo 10 s32 mUpperFormat
+field nn::applet::CaptureBufferInfo 14 s32 mLowerLeftOffset
+field nn::applet::CaptureBufferInfo 18 s32 mLowerRightOffset
+field nn::applet::CaptureBufferInfo 1C s32 mLowerFormat
+field nn::gxlow::InterruptMgr 74 u8 mThreadIndex
+field nn::gxlow::InterruptMgr 75 bool mIsFirstInitialization
+field nn::gxlow::InterruptMgr 76 u8 mWaitState
+field nn::gxlow::InterruptMgr 77 bool mIsEnding
+field nngx::Command 0 s32 mValue
+field nngx::Command 4 s32 mHeader
+field nngx::Request 0 GxRequestKind mKind
+field nngx::Request 1 bool mIsCallbackEnabled
+field nngx::Request 2 bool mIsLast
+field nngx::Request 4 s32 mParameters[6]
+field nngx::Cmdlist 0 s32 mId
+field nngx::Cmdlist 4 s32 mBuffer
+field nngx::Cmdlist 8 s32 mBufferSize
+field nngx::Cmdlist C s32 mUsedSize
+field nngx::Cmdlist 10 s32 mSavedOffset
+field nngx::Cmdlist 14 s32 mSplitOffset
+field nngx::Cmdlist 18 nngx::Request* mRequests
+field nngx::Cmdlist 1C s32 mMaxRequests
+field nngx::Cmdlist 20 s32 mNumRequests
+field nngx::Cmdlist 24 s32 mNumStartedRequests
+field nngx::Cmdlist 28 s32 mNumFinishedRequests
+field nngx::Cmdlist 2C s32 mRunMode
+field nngx::Cmdlist 30 s32 mSizeBeforeJump
+field nngx::Cmdlist 34 s32 mLastJump
+field nngx::Cmdlist 38 void* mCallback
+field nngx::Cmdlist 3C bool mIsCallbackForAll
+field nngx::Cmdlist 3D bool mIsCacheFlushSkipped
+field nngx::Cmdlist 40 nngx::Cmdlist* mNext
+field nngx::Displaybuffer 0 s32 mId
+field nngx::Displaybuffer 4 s32 mAddress
+field nngx::Displaybuffer 8 s32 mFormat
+field nngx::Displaybuffer C s32 mWidth
+field nngx::Displaybuffer 10 s32 mHeight
+field nngx::Displaybuffer 14 GxMemoryArea mMemoryArea
+field nngx::Displaybuffer 18 nngx::Displaybuffer* mNext
+field nngx::FramebufferState 0 nngx::Framebuffer* mDefaultFramebuffer
+field nngx::FramebufferState 8 nngx::Framebuffer* mFramebuffer
+field nngx::ProgramState 100C s32 mSavedRegisters[189]
+field nngx::ProgramState 1300 s32 mRegisters[189]
+field nngx::ProgramState 15F4 u8 mSavedRegisterMasks[189]
+field nngx::ProgramState 16B1 u8 mRegisterMasks[189]
+field nngx::Texture2D 34 nngx::TextureImage mImage
+field nngx::TextureCubeMap 34 nngx::TextureImage mImages[6]
+field nngx::TextureState 0 nngx::Texture2D* mDefaultTexture2D
+field nngx::TextureState 4 nngx::TextureCubeMap* mDefaultTextureCubeMap
+field nngx::DirtyState 0 s32 mTexture
+field nngx::DirtyState 4 s32 mFramebuffer
+field nngx::DirtyState 8 s32 mVertexBuffer
+field nngx::DirtyState C s32 mProgram
+field CommandBuffer 0 s32 mNum
+field CommandBuffer 4 s32 mMax
+field CommandBuffer 8 s32* mCommands
+field AppFramework 168 s32 mClearMask
+field AppFramework 16C CommandBuffer mFrameBufferCommands[2]
+field AppFramework 184 s32 mResumeCmdlist
+field AppFramework 188 bool mIsOnTime
+field AppFramework 189 bool mIsBottomSkipped
+field AppFramework 18A bool mWasBottomSkipped
+field AppFramework 18B bool mCanSkipBottom
+field AppFramework 190 bool mIsInHomeMenu
+field BackgroundThread 8D bool mIsQuitRequested
+field BackgroundThread A0 nn::os::LightEvent mFrameEvent
+field BackgroundThread A8 nn::os::LightEvent mWakeUpEvent
+field BackgroundThreadMgr 1C s32 mWaitingOffset
+field BackgroundThreadMgr 2C s32 mThreadsOffset
+field BackgroundThreadMgr 30 sead::CriticalSection mCriticalSection
+field nngx::VertexAttribute 0 s32 mPointer
+field nngx::VertexAttribute 4 s32 mSize
+field nngx::VertexAttribute 8 s32 mType
+field nngx::VertexAttribute C s32 mStride
+field nngx::VertexAttribute 10 s32 mBufferId
+field nngx::VertexAttribute 14 bool mIsNormalized
+field nngx::VertexAttribute 15 bool mIsArrayEnabled
+field nngx::GlState 34 s32 mFrontFace
+field nngx::GlState 38 s32 mCullFaceMode
+field nngx::GlState 298 f32 mVertexAttributeValues[64]
+field nngx::GlState 458 nngx::VertexAttribute mVertexAttributes[16]
+field nngx::GlState 5D8 s32 mElementBufferId
+field nngx::GlState 6A0 s32 mElementSource
+field nngx::GlState 6A4 s32 mVertexSources[16]
+field nngx::GlState 6E8 s32 mElementAddress
+field nngx::GlState 6EC s32 mVertexAddresses[16]
+field nngx::GlState 72C s32 mVertexStrides[16]
+field nngx::GlState 76C bool mIsBufferMissing
+field nngx::GlState 770 s32 mTextureUnitConfig
+field nngx::VertexBufferState 80C S_007157D8_80C* mElementBuffer
+field nngx::VertexBufferState 810 S_007157D8_80C* mAttributeBuffers[16]
+field nn::swkbd::Config 0 s32 mType
+field nn::swkbd::Config 4 s32 mLastButton
+field nn::swkbd::Config 8 s32 mValidInput
+field nn::swkbd::Config C s32 mPasswordMode
+field nn::swkbd::Config 10 s32 mIsParentalScreen
+field nn::swkbd::Config 14 s32 mIsTopScreenDarkened
+field nn::swkbd::Config 18 s32 mFilterFlags
+field nn::swkbd::Config 1C s32 mSaveStateFlags
+field nn::swkbd::Config 20 u16 mMaxTextLength
+field nn::swkbd::Config 22 u16 mNumDictionaryWords
+field nn::swkbd::Config 24 u16 mMaxDigits
+field nn::swkbd::Config 120 s32 mInitialTextOffset
+field nn::swkbd::Config 124 s32 mDictionaryOffset
+field nn::swkbd::Config 128 s32 mInitialStatusOffset
+field nn::swkbd::Config 12C s32 mInitialLearningDataOffset
+field nn::swkbd::Config 130 s32 mBufferSize
+field nn::swkbd::Config 134 u16 mVersion
+field nn::swkbd::Config 138 s32 mResult
+field nn::swkbd::Config 144 s32 mTextOffset
+field nn::swkbd::Config 148 u16 mTextLength
+field nn::swkbd::Config 14C s32 mCheckResult
+field nn::swkbd::Config 150 u16 mCheckMessage[257]
+field PadMgr 671 bool mIsKeyboardRequested
+field PadMgr 672 bool mIsKeyboardDone
+field PadMgr 673 bool mIsKeyboardShown
+field PadMgr 674 nn::swkbd::Config mKeyboardConfig
+field PadMgr A74 s32 mKeyboardBufferSize
+field PadMgr A78 s32 mKeyboardBuffer
+field PadMgr A7C s32 mKeyboardInitialText
+field nngx::BufferStorage 0 s32 mGpuAddress
+field nngx::BufferStorage 8 s32 mCpuAddress
+field sead::DefaultGfxMemoryMgrCtr 4 bool mIsInitializing
+field sead::DefaultGfxMemoryMgrCtr 8 sead::Heap* mHeap
+field sead::DefaultGfxMemoryMgrCtr C s32 mVramAAddress
+field sead::DefaultGfxMemoryMgrCtr 10 s32 mVramBAddress
+field sead::DefaultGfxMemoryMgrCtr 14 s32 mVramAEnd
+field sead::DefaultGfxMemoryMgrCtr 18 s32 mVramBEnd
+field sead::DefaultGfxMemoryMgrCtr 1C s32 mVertexBufferSize
+field sead::DefaultGfxMemoryMgrCtr 20 s32 mTextureSize
+field sead::GameFrameworkCtr 50 s32 mTopBufferWidth
+field sead::GameFrameworkCtr 54 s32 mTopBufferHeight
+field sead::GameFrameworkCtr 58 s32 mBottomBufferWidth
+field sead::GameFrameworkCtr 5C s32 mBottomBufferHeight
+field sead::GameFrameworkCtr 60 s32 mTopX
+field sead::GameFrameworkCtr 64 s32 mTopY
+field sead::GameFrameworkCtr 68 s32 mBottomX
+field sead::GameFrameworkCtr 6C s32 mBottomY
+field sead::GameFrameworkCtr 84 s32 mCmdlistBufferSize
+field sead::GameFrameworkCtr 88 s32 mMaxCmdlistRequests
+field sead::GameFrameworkCtr 8C sead::DefaultGfxMemoryMgrCtr* mGfxMemoryMgr
+field sead::GameFrameworkCtr 90 s32 mGfxMemoryMgrHeapSize
+field sead::GameFrameworkCtr 94 s32 mDisplayBufferFormat
+field AppFramework 18C S_C_006E0850_18C* mCmdlistDoneCallback
+slot C_006EAA48 10 void clear(bool isByCpu)
+slot AppFramework 98 void initializeGraphics(sead::Heap* heap, const sead::Vector2f& topSize, const sead::Vector2f& bottomSize)
+slot C_006F7260 8C void onCmdlistDone(s32 a1)
+slot sead::DefaultGfxMemoryMgrCtr 08 s32 allocate(GxMemoryArea area, GxMemoryUse use, s32 id, s32 size)
+slot sead::DefaultGfxMemoryMgrCtr 0C void free(GxMemoryArea area, GxMemoryUse use, s32 id, s32 address)
+func 0010A98C void nn::err::handleFailure(s32 result)
+func 0010873C s32 nn::err::throwUnlessStatus(s32 result, s32 address)
+func 0010AC24 s32 nn::err::throwFatalErr(s32 result, s32 address)
+func 00106358 s32 nn::svc::connectToPort(S_00106358* outHandle, s32 name)
+func 00104338 void nn::os::sleepThread(s32 nanosecondsLow, s32 nanosecondsHigh)
+func 00106394 s32 nn::svc::sleepThread(s64 nanoseconds)
+func 0010179C bool nn::applet::isInitializationSkipped()
+func 00102AA8 bool nn::applet::isInitialized()
+func 00104A90 void nn::applet::setSleepState(AppletSleepState state)
+func 00108B50 AppletSleepState nn::applet::getSleepState()
+func 00104F68 bool nn::applet::isSleepReplyPending()
+func 00104A2C void nn::applet::replySleepQuery(u8 reply)
+func 0010587C void nn::applet::sendSleepReply(u8 reply)
+func 00102A2C void nn::applet::enableSleep(bool isShellChecked)
+func 003E4470 bool nn::applet::isSleepEnabled()
+func 0010585C bool nn::applet::isOrderedToClose()
+func 0010586C void nn::applet::setOrderedToClose(bool isOrdered)
+func 00104A80 bool nn::applet::isCanceled()
+func 00104F7C void nn::applet::setCanceled()
+func 003E5120 bool nn::applet::isPowerButtonClicked()
+func 0010584C void nn::applet::setPowerButtonClicked(bool isClicked)
+func 003E46A4 bool nn::applet::isExpectedToProcessHomeButton()
+func 003E4540 bool nn::applet::isOrderedToJumpHome()
+func 00104F58 void nn::applet::setOrderedToJumpHome(bool isOrdered)
+func 00108AF8 s32 nn::applet::getHomeButtonState()
+func 00108B08 void nn::applet::setHomeButtonState(s32 state)
+func 00105804 void nn::applet::clearHomeButtonState()
+func 001052E8 void nn::applet::setInactive()
+func 00105C24 void nn::applet::setActive()
+func 0010939C bool nn::applet::isActive()
+func 001049A8 AppletPosition nn::applet::getPosition()
+func 00102A8C bool nn::applet::isApplication()
+func 001049BC bool nn::applet::isSystemApplet()
+func 00102A5C bool nn::applet::isPosition6()
+func 00108EE4 s32 nn::applet::getSleepNotification()
+func 00108F04 void nn::applet::setSleepNotification(u8 notification)
+func 00108F14 void nn::applet::clearSleepNotification()
+func 00108FBC s32 nn::applet::getHomeButtonNotification()
+func 00108FCC void nn::applet::setHomeButtonNotification(u8 notification)
+func 00108FDC void nn::applet::clearHomeButtonNotification()
+func 001053A8 AppletWakeUpState nn::applet::waitForStarting(s32* outSender, void* buffer, s32 bufferSize, s32* outReadSize, s32* outHandle, s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 00105960 s32 nn::applet::receiveParameter(s32* outSender, AppletCommand* outCommand, void* buffer, s32 bufferSize, s32* outReadSize, s32* outHandle, s32 timeoutLow, s32 timeoutHigh)
+func 00108BA8 s32 nn::applet::tryReceiveParameter(s32* outSender, AppletCommand* outCommand, void* buffer, s32 bufferSize, s32* outReadSize, s32* outHandle, bool isTryOnly)
+func 00109300 s32 nn::applet::glanceParameter(s32* outSender, AppletCommand* outCommand, void* buffer, s32 bufferSize, s32* outReadSize, s32* outHandle)
+func 00109014 s32 nn::applet::sendParameter(s32 receiver, AppletCommand command, void* parameter, s32 parameterSize, s32 handle, s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 003E46C8 void nn::applet::sendMessage(s32 receiver, void* message, s32 messageSize, s32 handle, s32 timeoutLow, s32 timeoutHigh)
+func 003E452C void nn::applet::setMessageCallback(void* callback, s32 arg)
+func 00108E90 bool nn::applet::cancelParameter(bool isSenderChecked, s32 sender, bool isReceiverChecked, s32 receiver)
+func 00108F28 void nn::applet::notifyToWait()
+func 00108FF0 void nn::applet::sendSleepNotificationComplete()
+func 003E4B34 bool nn::applet::waitForRegistration(s32 id, s32 unused, s32 timeoutLow, s32 timeoutHigh)
+func 003E5130 s32 nn::applet::waitForResponse(s32 sender, s32* outHandle)
+func 00102E40 s32 nn::applet::cancelLibraryApplet(bool isApplicationEnding, u8* outWakeUpState)
+func 003E576C s32 nn::applet::prepareToStartLibraryApplet(s32 id)
+func 003E4FBC s32 nn::applet::startLibraryApplet(s32 id, void* parameter, s32 parameterSize, s32 handle)
+func 003E5660 s32 nn::applet::prepareToStartSystemApplet(s32 id)
+func 003E4DDC s32 nn::applet::startSystemApplet(s32 id, s32 parameter, s32 parameterSize, s32 handle)
+func 003E5388 void nn::applet::prepareToJumpToHomeMenu()
+func 003E489C s32 nn::applet::jumpToHomeMenu(s32 parameter, s32 parameterSize, s32 handle)
+func 003E4D3C bool nn::applet::processHomeButton()
+func 003E4488 bool nn::applet::processPowerButton()
+func 003E4CB8 void nn::applet::getAppletManInfo(u8 position, u8* outPosition, s32* outRequestedId, s32* outHomeMenuId, s32* outActiveId)
+func 00102E08 void nn::applet::setApplicationCpuTimeLimit(s32 percent)
+func 00102E14 s32 nn::applet::setApplicationCpuTimeLimit(s32 fixed, s32 percent)
+func 00108CDC s32 nn::applet::callUtility(s32 id, void* in, s32 inSize, void* out, s32 outSize, s32* outResult)
+func 00105820 void nn::applet::sleepIfShellClosed()
+func 00105374 void nn::applet::lockTransition(s32 transition, bool a1)
+func 001057A0 s32 nn::applet::unlockTransition(s32 transition)
+func 001052FC void nn::applet::assignGpuRight(bool isAssigned)
+func 001057CC s32 nn::applet::restoreVramSysArea()
+func 00108DA8 void nn::applet::setDspAwake(bool isAwake)
+func 001093AC void nn::applet::restoreCameras(bool isRestored)
+func 001093C0 void nn::applet::stopCameras()
+func 00109430 void nn::applet::restartCameras()
+func 00102AB8 void nn::applet::callCloseCallbacks()
+func 00104518 void nn::dsp::callCancelCallbacks()
+func 001057F4 void nn::applet::setNotificationCallback(void* callback, s32 arg)
+func 00104F90 void nn::applet::runNotificationThread()
+func 00104AA0 bool nn::applet::handleNotification()
+func 003E4550 void nn::applet::removeSleepAcceptedCallback(nn::applet::SleepAcceptedCallback* callback)
+func 0010AF40 void nn::applet::waitForParameterEvent()
+func 0010AFEC bool nn::applet::tryWaitForParameterEvent()
+func 0010AF34 void nn::applet::clearParameterEvent()
+func 0010AF24 s32 nn::applet::getWakeUpCommand()
+func 00108AE8 void nn::applet::setWakeUpCommand(s32 command)
+func 0010AF4C s32 nn::applet::stopNotificationThread()
+func 00108DF8 void nn::applet::openSession()
+func 00108F4C void nn::applet::closeSession()
+func 00103128 s32 nn::applet::connect()
+func 00102BA4 s32 nn::applet::disconnect()
+func 00103004 s32 nn::applet::cmdGetLockHandle(s32* outLock, s32 attributes, s32* outAttributes, s32* outPowerButtonState)
+func 00102FB4 s32 nn::applet::cmdInitialize(s32 id, s32 attributes, s32* outNotificationEvent, s32* outParameterEvent)
+func 001030F0 s32 nn::applet::cmdEnable(s32 attributes)
+func 001058A8 s32 nn::applet::cmdIsRegistered(s32 id, u8* outIsRegistered)
+func 001092BC s32 nn::applet::cmdInquireNotification(s32 id, u8* outNotification)
+func 0010B074 s32 nn::applet::cmdSendParameter(s32 sender, s32 receiver, s32 command, s32 parameter, s32 parameterSize, s32 handle)
+func 0010B1B4 s32 nn::applet::cmdReceiveParameter(s32* outSender, s32 id, s32* outCommand, void* buffer, s32 bufferSize, s32* outReadSize, s32* outHandle)
+func 0010B128 s32 nn::applet::cmdGlanceParameter(s32* outSender, s32 id, s32* outCommand, void* buffer, s32 bufferSize, s32* outReadSize, s32* outHandle)
+func 0010B0CC s32 nn::applet::cmdCancelParameter(u8 isSenderChecked, s32 sender, u8 isReceiverChecked, s32 receiver, u8* outIsCanceled)
+func 003E5B40 s32 nn::applet::cmdPrepareToStartLibraryApplet(s32 id)
+func 003E5B08 s32 nn::applet::cmdPrepareToStartSystemApplet(s32 id)
+func 003E5A3C s32 nn::applet::cmdStartLibraryApplet(s32 id, void* parameter, s32 parameterSize, s32 handle)
+func 003E59EC s32 nn::applet::cmdStartSystemApplet(s32 id, s32 parameter, s32 parameterSize, s32 handle)
+func 001030B4 s32 nn::applet::cmdPrepareToCloseApplication(s32 isPreloadCanceled)
+func 00103060 s32 nn::applet::cmdCloseApplication(s32 parameter, s32 parameterSize, s32 handle)
+func 003E5AD8 s32 nn::applet::cmdPrepareToJumpToHomeMenu()
+func 003E5928 s32 nn::applet::cmdJumpToHomeMenu(s32 parameter, s32 parameterSize, s32 handle)
+func 001058EC s32 nn::applet::cmdCancelLibraryApplet(s32 isApplicationEnding)
+func 00109278 s32 nn::applet::cmdReplySleepQuery(s32 id, u8 reply)
+func 0010B240 s32 nn::applet::cmdReplySleepNotificationComplete(s32 id)
+func 003E5A8C s32 nn::applet::cmdSendCaptureBufferInfo(S_003E5228* info, s32 size)
+func 00109240 s32 nn::applet::cmdNotifyToWait(s32 id)
+func 0010AFF8 s32 nn::applet::cmdAppletUtility(s32 id, s32 in, s32 inSize, s32 out, s32 outSize, s32 outResult)
+func 00105928 s32 nn::applet::cmdSetApplicationCpuTimeLimit(s32 fixed, s32 percent)
+func 003E597C s32 nn::applet::cmdGetAppletManInfo(s32 position, u8* outPosition, s32* outRequestedId, s32* outHomeMenuId, s32* outActiveId)
+func 00108784 s32 nn::err::cmdThrow(s32* session, nn::err::FatalErrorInfo* info)
+func 003E376C void nn::gxlow::InterruptMgr::initialize()
+func 003E395C void nn::gxlow::InterruptMgr::run()
+func 003E3AB4 void nn::gxlow::InterruptMgr::waitForInterrupt()
+func 0010AF08 nn::gxlow::InterruptMgr* nn::gxlow::getInterruptMgr()
+func 0010AE00 void nn::gxlow::InterruptQueue::setVBlankSkipped(bool isSkipped)
+func 003E3380 void nn::gxlow::CommandQueue::initialize(s32 address)
+func 0010AD90 void nn::gxlow::CommandQueue::finalize()
+func 003E33E0 s32 nn::gxlow::CommandQueue::push(nn::gxlow::Command* command)
+func 0010AF18 s32* nn::gxlow::getSession()
+func 0010ADF0 bool nn::gxlow::isInitialized()
+func 0010AEF8 bool nn::gxlow::isVramShared()
+func 003E31E4 void nn::gxlow::initialize(s32 a0)
+func 003E31E8 void nn::gxlow::CTR::initialize()
+func 003E3F04 void nn::gxlow::CTR::disableInterrupts()
+func 003E3F14 void nn::gxlow::CTR::enableInterrupts()
+func 003E336C void nn::gxlow::waitForInterrupt()
+func 003E3370 void nn::gxlow::CTR::waitForInterrupt()
+func 003E3B9C bool nn::gxlow::isFirstInitialization(s32 a0)
+func 003E3BA0 bool nn::gxlow::CTR::isFirstInitialization()
+func 003E3C28 void nn::gxlow::setInterruptHandler(void* handler, s32 interrupt)
+func 003E3C2C void* nn::gxlow::CTR::setInterruptHandler(void* handler, s32 interrupt)
+func 0060191C s32 nn::gxlow::readHwRegs(s32 address, void* out, s32 size)
+func 003E3C88 s32 nn::gxlow::CTR::readHwRegs(s32 address, void* out, s32 size)
+func 006019B4 void nn::gxlow::writeHwRegs(s32 address, void* data, s32 size)
+func 003E3D04 void nn::gxlow::CTR::writeHwRegs(s32 address, void* data, s32 size)
+func 003E3B68 void nn::gxlow::writeHwRegsWithMask(s32 address, void* data, void* mask, s32 size)
+func 003E3B6C void nn::gxlow::CTR::writeHwRegsWithMask(s32 address, void* data, void* mask, s32 size)
+func 00601914 void nn::gxlow::flushDataCache(void* address, s32 size)
+func 003E35E0 void nn::gxlow::CTR::flushDataCache(void* address, s32 size)
+func 00601918 s32 nn::gxlow::convertToPhysicalAddress(s32 address)
+func 00601920 void nn::gxlow::requestDma(s32 in, s32 out, s32 size, bool isCacheFlushed)
+func 003E32EC void nn::gxlow::CTR::requestDma(s32 in, s32 out, s32 size, bool a3, bool isCacheFlushed)
+func 003E3610 void nn::gxlow::requestCommandList(s32 address, s32 size, bool isGasUpdated, bool isCacheFlushed)
+func 003E3614 void nn::gxlow::CTR::requestCommandList(s32 address, s32 size, bool isGasUpdated, bool isCacheFlushed)
+func 00601954 void nn::gxlow::requestDisplayTransfer(s32 in, s32 inWidth, s32 inHeight, s32 out, s32 outWidth, s32 outHeight, s32 flags)
+func 003E3AFC void nn::gxlow::CTR::requestDisplayTransfer(s32 in, s32 inWidth, s32 inHeight, s32 out, s32 outWidth, s32 outHeight, s32 flags)
+func 00601974 void nn::gxlow::requestMemoryFill(s32 start0, s32 end0, s32 value0, u16 control0, s32 start1, s32 end1, s32 value1, u16 control1)
+func 003E356C void nn::gxlow::CTR::requestMemoryFill(s32 start0, s32 end0, s32 value0, u16 control0, s32 start1, s32 end1, s32 value1, u16 control1)
+func 00601994 void nn::gxlow::requestTextureCopy(s32 in, s32 out, s32 size, s32 inWidth, s32 inGap, s32 outWidth, s32 outGap, s32 flags)
+func 003E36E0 void nn::gxlow::CTR::requestTextureCopy(s32 in, s32 out, s32 size, s32 inWidth, s32 inGap, s32 outWidth, s32 outGap, s32 flags)
+func 00601934 void nn::gxlow::setFrameBufferInfo(s32 screen, s32 buffer, s32 leftAddress, s32 rightAddress, s32 stride, s32 format, s32 select)
+func 003E34D8 void nn::gxlow::CTR::setFrameBufferInfo(s32 screen, s32 buffer, s32 leftAddress, s32 rightAddress, s32 stride, s32 format, s32 select)
+func 001088D4 s32 nn::gxlow::acquireRight()
+func 0010893C s32 nn::gxlow::releaseRight()
+func 00108A7C s32 nn::gxlow::restoreVramSysArea()
+func 003E3744 s32 nn::gxlow::saveVramSysArea()
+func 0010AE3C s32 nn::gxlow::cmdAcquireRight(s32* session, s32 process, bool a2)
+func 0010AE80 s32 nn::gxlow::cmdReleaseRight(s32* session)
+func 0010AEA8 s32 nn::gxlow::cmdRestoreVramSysArea(s32* session)
+func 003E3DB0 s32 nn::gxlow::cmdSaveVramSysArea(s32* session)
+func 00108AA4 s32 nn::gxlow::cmdSetLcdForceBlack(s32* session, bool isBlack)
+func 003E3CB0 s32 nn::gxlow::cmdReadHwRegs(s32* session, s32 address, void* out, s32 size)
+func 003E3D2C s32 nn::gxlow::cmdWriteHwRegs(s32* session, s32 address, void* data, s32 size)
+func 003E3E00 s32 nn::gxlow::cmdWriteHwRegsWithMask(s32* session, s32 address, void* data, void* mask, s32 size)
+func 003E3D74 s32 nn::gxlow::cmdFlushDataCache(s32* session, s32 process, void* address, s32 size)
+func 003E3E60 s32 nn::gxlow::cmdImportDisplayCaptureInfo(s32* session, S_003E3BB4* out)
+func 003E3EB0 s32 nn::gxlow::cmdRegisterInterruptRelayQueue(s32* session, s32 event, s32 flags, s32* outSharedMemory, s32* outThreadIndex)
+func 003E3DD8 s32 nn::gxlow::cmdTriggerCmdReqQueue(s32* session)
+func 003CD990 void nn::os::SharedMemoryBlock::create(s32 address, s32 size, s32 permission, s32 otherPermission)
+func 003CDA24 s32 nn::os::SharedMemoryBlock::attachAndMap(s32 handle, s32 size, s32 permission, s32 otherPermission)
+func 001081A4 void nn::os::SharedMemoryBlock::attachAndMap(s32 handle, s32 size, bool isReadOnly)
+func 001081CC s32 nn::os::SharedMemoryBlock::map(s32 size, bool isReadOnly)
+func 003CDAC0 s32 nn::os::SharedMemoryBlock::finalize()
+func 00108250 s32 nn::os::SharedMemoryBlock::close()
+func 003CDC3C s32 nn::os::SharedMemoryBlock::allocateAddress(s32 size)
+func 003CDC2C void nn::os::SharedMemoryBlock::freeAddress()
+func 0010C180 void nn::os::Thread::join()
+func 0010BE9C s64 nn::svc::arbitrateAddress(s32 arbiter, s32 address, s32 type, s32 value, s32 timeoutLow, s32 timeoutHigh)
+func 00115EDC s32 nn::svc::createMemoryBlock(S_00115EDC* outHandle, s32 address, s32 size, s32 permission, s32 otherPermission)
+func 003E5228 void nn::applet::CaptureBufferInfo::calculateOffsets()
+func 003E3BB4 s32 nn::gxlow::getDisplayCaptureInfo(nn::applet::DisplayCaptureInfo* out)
+func 003E4838 void nn::applet::getDisplayCaptureInfo(nn::applet::DisplayCaptureInfo* out)
+func 003E535C s32 nn::applet::sendCaptureBufferInfo(nn::applet::CaptureBufferInfo* info, s32 size)
+func 003E5414 void nn::applet::copyScreens(s32 out, nn::applet::DisplayCaptureInfo* capture, nn::applet::CaptureBufferInfo* info)
+func 003E54A8 void nn::applet::copyScreen(s32 out, s32 capture, s32 screen, bool isRightEye)
+func 003E49E4 S_003E49E4* nn::applet::copyBlock16Bit(s32 out, s32 in, s32 stride, S_003E49E4_* pixelOffsets)
+func 003E4A54 S_003E4A54* nn::applet::copyBlock24Bit(s32 out, s32 in, s32 stride, S_003E4A54_* pixelOffsets)
+func 003E564C void nn::applet::attachSharedMemory(nn::os::SharedMemoryBlock* block, s32 handle, s32 size, s32 otherPermission)
+func 003E4700 s32 nn::applet::sendScreensToLibraryApplet(s32 id)
+func 003E5858 s32 nn::applet::sendScreensToSystemApplet(s32 id)
+func 00496204 s32 createCmdlist(s32 bufferSize, s32 maxRequests)
+func 005FEF14 s32 glGetError()
+func 005FEF2C void nngxActiveDisplay(GxDisplay display)
+func 005FF418 void nngxBindCmdlist(s32 id)
+func 005FF5DC void nngxBindDisplaybuffer(s32 id)
+func 005FF6E4 s32 nngxCheckVSync(GxDisplay display)
+func 005FF760 void nngxClearCmdlist()
+func 005FF850 void nngxCmdlistStorage(s32 bufferSize, s32 maxRequests)
+func 005FF938 void nngx::initializeCmdlist(nngx::Cmdlist* cmdlist, s32 bufferSize, s32 buffer, s32 maxRequests, nngx::Request* requests)
+func 005FF9AC void nngxDeleteCmdlists(s32 count, const s32* ids)
+func 005FFAF0 void nngxDisplaybufferStorage(s32 format, s32 width, s32 height, GxMemoryArea area)
+func 005FFBDC void nngxEnableCmdlistCallback(s32 request)
+func 005FFC18 void nngxFlush3DCommand()
+func 005FFDC0 void nngxFlush3DCommandNoCacheFlush()
+func 005FFF7C void nngxFlush3DCommandPartially(s32 size)
+func 00600148 void nngxGenCmdlists(s32 count, s32* ids)
+func 0060027C void nngxGenDisplaybuffers(s32 count, s32* ids)
+func 006003B4 void nngxGetAllocator(void** allocator, void** deallocator)
+func 006003D8 void nngxGetCmdlistParameteri(CmdlistParameter parameter, s32* out)
+func 006005BC void nngxGetDisplaybufferParameteri(s32 parameter, s32* out)
+func 006006B0 bool nngxInitialize(void* allocator, void* deallocator)
+func 00601390 void nngxRunCmdlist()
+func 006013F0 void nngx::runCmdlist(nngx::Cmdlist* cmdlist)
+func 00601450 void nngxSetCmdlistCallback(void* callback)
+func 00601468 void nngxSplitDrawCmdlist()
+func 00601658 void nngxSwapBuffers(GxDisplay display)
+func 006017F0 void nngxWaitCmdlistDone()
+func 001060C0 void nngxSetDisplayMode(s32 mode)
+func 00601AF0 void nngx::addDisplayTransferRequest(nngx::Cmdlist* cmdlist, s32 source, s32 sourceWidth, s32 sourceHeight, s32 sourceFormat, s32 destination, s32 width, s32 height, s32 format, s32 antiAliasMode, s32 isFlipped, s32 blockSize)
+func 0060226C s32 nngx::startNextRequests()
+func 00602214 void nngx::finishJump(nngx::Cmdlist* cmdlist, nngx::Request* request)
+func 00602148 void nngx::finishRequest()
+func 006020AC void nngx::onUpperVBlank()
+func 006020F0 void nngx::onLowerVBlank()
+func 00590520 s32 nngx::initializeFramebuffers(nngx::FramebufferState* state)
+func 005FEEAC nngx::Framebuffer* nngx::createFramebuffer()
+func 005FEB58 s32 nngx::initializeBuffers(nngx::VertexBufferState* state)
+func 00591B0C s32 nngx::initializePrograms(nngx::ProgramState* state)
+func 005FE8B4 s32 nngx::initializeTextures(nngx::TextureState* state)
+func 00592D0C s32 nngx::initializeState(nngx::GlState* state)
+func 005FEDF4 s32 nngx::initializeHardwareState(nngx::DirtyState* dirtyState)
+func 005FEA68 void nngx::initializeTextureRegisters(s32* dirtyFlags)
+func 00590564 void nngx::markFramebufferDirty(s32* dirtyFlags)
+func 005FEBCC void nngx::initializeVertexSources(s32* dirtyFlags)
+func 00592354 void nngx::initializeRegisters(s32* dirtyFlags)
+func 00592430 void nngx::writeInitialRegisters()
+func 005902C4 void nngx::fillRegisters(s32 firstRegister, s32 count, s32 value)
+func 0059038C void nngx::writeRegisters(s32 firstRegister, s32 count, const void* values)
+func 005FEBD8 s32 nngx::updateVertexSources()
+func 006026E0 s32 nngx::updateClientVertexSource(s32 attribute)
+func 006024D0 nngx::TextureCubeMap* nngx::createTextureCubeMap(s32 id)
+func 00602598 nngx::Texture2D* nngx::createTexture2D(s32 id)
+func 00602630 void* nngx::createVertexState()
+func 00103D1C void CommandBuffer::construct()
+func 0032274C void AppFramework::showKeyboard()
+func 00322944 void AppFramework::processHomeButton()
+func 00322BF0 void AppFramework::finishDrawing()
+func 00323158 void clearFrameBuffer(AppFramework* framework, s32 flags, s32 a2)
+func 0014AD6C void closeGame()
+func 004963EC void sead::RenderBuffer::allocate(s32 width, s32 height, GxMemoryArea colorArea, u8 colorFormat, GxMemoryArea depthArea, u8 depthFormat)
+func 00601378 void nngxMoveCommandbufferPointer(s32 offset)
+func 0014B370 void TaskRender::startFrame()
+func 0012E448 void LayoutMgr::showHomeButtonIcon()
+func 0051E4EC bool LayoutMgr::isHomeButtonIconShown()
+func 0016B6A4 void LightMgr::swapBuffers()
+func 002C2FFC void OffscreenMgr::clear()
+func 004EA128 void SoundMgr::pauseForHomeMenu()
+func 00294DD0 void SoundMgr::resumeAfterHomeMenu()
+func 00294EF0 bool BgmMgr::pauseForHomeMenu()
+func 00294DD8 void BgmMgr::resumeAfterHomeMenu()
+func 00258204 bool Bgm::pauseForHomeMenu()
+func 00101ED4 static void BackgroundThreadMgr::createInstance(sead::Heap* heap)
+func 001E2664 void BackgroundThreadMgr::waitForFrame(BackgroundThread* thread)
+func 001E26CC void BackgroundThreadMgr::remove(BackgroundThread* thread)
+func 001E2720 void BackgroundThreadMgr::signalFrame()
+func 001E256C static void BackgroundThreadMgr::sleep(s32 milliseconds, bool isFrameSignaled)
+func 001E252C void BackgroundThreadMgr::quitAll()
+func 0025D4F4 void BackgroundThread::requestQuit()
+func 0010AA9C bool nn::dsp::isComponentLoaded()
+func 0010AAAC s32 nn::dsp::cmdLoadComponent(s32* session, s32 component, s32 size, u16 programMask, s32 dataMask, s32 outIsLoaded)
+func 0010AB0C void nn::dsp::sleep()
+func 0010AB74 void nn::dsp::wakeUp()
+func 00108680 void nn::dsp::wakeUpIfPending()
+func 0010B278 s32 nn::camera::cmdGetSleepCamera(u8* outCameras)
+func 0010B2B4 s32 nn::camera::cmdSetSleepCamera(u8 cameras)
+func 0010B2F0 s32 nn::camera::cmdGetActivatedCamera(u8* outCameras)
+func 0010B32C s32 nn::camera::cmdActivate(u8 cameras)
+func 00108B18 void nn::applet::setShutdownNotification()
+func 00108B2C bool nn::applet::getShutdownNotification()
+func 00108B3C void nn::applet::clearShutdownNotification()
+func 00108B60 void nn::applet::setPowerButtonNotification()
+func 00108B74 bool nn::applet::getPowerButtonNotification()
+func 00108B84 void nn::applet::clearPowerButtonNotification()
+func 00108EF4 void nn::applet::setShutdownStarted(bool isStarted)
+func 003E3C74 s32 nn::gxlow::getMaxCommandsInFlight(s32 a0)
+func 003E3C78 s32 nn::gxlow::CTR::getMaxCommandsInFlight()
+func 00103B70 void nngx::finalizeHardwareState()
+func 0060206C void nngx::on3DCommandsDone()
+func 00602138 void nngx::onDisplayTransferDone()
+func 0060213C void nngx::onMemoryFill0Done()
+func 00602140 void nngx::onMemoryFill1Done()
+func 004966A4 bool setGraphicsMemoryMgr(S_004966A4* mgr)
+func 0049663C s32 allocateGraphicsMemory(GxMemoryArea area, GxMemoryUse use, s32 id, s32 size)
+func 00496074 void freeGraphicsMemory(GxMemoryArea area, GxMemoryUse use, s32 id, s32 address)
+func 0049F2C4 void sead::Graphics::initialize()
+func 0049AD24 void onCmdlistDone(s32 a0)
+func 003E3F30 bool nn::swkbd::setUpConfig(nn::swkbd::Config* config, s32 buffer, s32 bufferSize, s32 initialText, s32 dictionary, s32 initialStatus, s32 initialLearningData)
+func 003E426C bool nn::swkbd::start(u8* outWakeUpState, nn::swkbd::Config* config, s32 buffer, s32 bufferSize, s32 initialText, s32 dictionary, s32 initialStatus, s32 initialLearningData, s32 textCheckCallback)
+func 003E43B0 void nn::swkbd::onMessage(s32 a0, s32 sender, nn::swkbd::Config* config, s32 size)
+func 0019AAFC s32 PadMgr::showKeyboard(u8* outWakeUpState)
+func 00102070 AppFramework::AppFramework(s32 createArg)
+func 00115F28 s64 nn::svc::getSystemTick()
+func 0057D740 void sead::FrameBuffer::bind()
+func 00561B30 s32 sead::RenderBuffer::makeBindCommands(s32 commands, s32 flags, bool isFlushed)
+func 003CB5F0 void sead::RenderBuffer::clear(s32 flags, s32 a2)
+func 0014A310 void FaderMgr::startFrame()
+func 0026E024 void LayoutMgr::startFrame()
+var 007157FC void* sAppletNotificationCallback
+var 00715800 s32 sAppletNotificationCallbackArg
+var 00714894 void* sHomeButtonCallback
+var 007148D4 s32 sHomeButtonCallbackArg
+var 00714898 void* sRequestCallback
+var 007148D8 s32 sRequestCallbackArg
+var 0071489C void* sMessageCallback
+var 007148DC s32 sMessageCallbackArg
+var 007148A0 void* sDspSleepCallback
+var 007148E0 s32 sDspSleepCallbackArg
+var 007148A4 void* sDspWakeUpCallback
+var 007148E4 s32 sDspWakeUpCallbackArg
+var 007148AC void* sSleepCanceledCallback
+var 007148EC s32 sSleepCanceledCallbackArg
+var 007148B0 void* sSleepAcceptedCallback
+var 007148F0 s32 sSleepAcceptedCallbackArg
+var 0071488C nn::applet::SleepAcceptedCallback* sFirstSleepAcceptedCallback
+var 00714890 nn::applet::SleepAcceptedCallback* sLastSleepAcceptedCallback
+var 0079CC68 nn::os::CriticalSection sSleepAcceptedCallbackLock
+var 007148D0 void* sReceiveFilterCallback
+var 00714910 s32 sReceiveFilterCallbackArg
+var 007148C4 void* sOrderToCloseCallback
+var 00714904 s32 sOrderToCloseCallbackArg
+var 00714859 bool sIsAppletActive
+var 0071485D bool sIsPowerButtonClicked
+var 0071485E bool sIsOrderedToClose
+var 00714861 bool sIsAppletCanceled
+var 00714862 s32 sAppletState
+var 00714863 AppletSleepState sAppletSleepState
+var 00714864 s32 sHomeButtonState
+var 00714865 bool sIsOrderedToJumpHome
+var 0071485A s32 sHomeButtonNotification
+var 0071485B s32 sSleepNotification
+var 00714868 s32 sWakeUpCommand
+var 00714839 bool sIsVramSysAreaSaved
+var 0071483C bool sIsDspStoppedForApplet
+var 00715804 S_00104248 sAppletNotificationThread
+var 0071580C nn::os::LightEvent sAppletParameterEvent
+var 00715890 bool sIsCameraUsed
+var 00715891 s32 sActiveCameras
+var 00716780 s32 sCameraSession
+var 00714840 s32 sNoHandle
+var 00715934 nn::gxlow::InterruptMgr* sInterruptMgr
+var 00705C40 nn::gxlow::InterruptMgr sInterruptMgrInstance
+var 0079CC48 nn::applet::CaptureBufferInfo sCaptureBufferInfo
+var 00714820 void* sAllocator
+var 00714824 void* sDeallocator
+var 00714828 s32 sNextCmdlistId
+var 0071482C s32 sNextDisplaybufferId
+var 00714830 void* sGlContext
+var 00714834 s32 sInitialCommandsSize
+var 00715480 nngx::Command* sCurrentCommand
+var 00715484 nngx::Command* sCommandBufferEnd
+var 00715488 s32 sGlError
+var 0079CAC8 bool sIsGxInitialized
+var 0079CAC9 bool sIsCmdlistRunning
+var 0079CACA bool sIsRunRequested
+var 0079CAD0 bool sIsStopRequested
+var 0079CB54 nngx::Cmdlist* sBoundCmdlist
+var 0079CB58 nngx::Cmdlist* sRunningCmdlist
+var 0079CBDC s32 sActiveDisplay
+var 0079CC0C s32 sUpperVBlankCount
+var 0079CC10 s32 sLowerVBlankCount
+var 0079CC14 void* sUpperVBlankCallback
+var 0079CC18 void* sLowerVBlankCallback
+var 0079CC1C s32 sDisplayMode
+var 0079CC28 void* sGxTimeoutCallback
+var 0079CAD4 nngx::Cmdlist* sCmdlists[32]
+var 0079CB5C nngx::Displaybuffer* sDisplaybuffers[32]
+var 0079CBE0 nngx::Displaybuffer* sBoundDisplaybuffers[3]
+var 0079CC30 s32 sGxTimeoutTicksLow
+var 0079CC34 s32 sGxTimeoutTicksHigh
+var 0071548C nngx::FramebufferState* sFramebufferState
+var 00715498 nngx::ProgramState* sProgramState
+var 007157A4 nngx::GlState* sGlState
+var 007157CC nngx::DirtyState* sDirtyState
+var 007157D0 nngx::TextureState* sTextureState
+var 007157D8 nngx::VertexBufferState* sVertexBufferState
+var 007125B0 BackgroundThreadMgr* sBackgroundThreadMgr
+var 007158E8 bool sIsDspWakeUpPending
+var 007148B8 void* sShutdownCallback
+var 007148F8 s32 sShutdownCallbackArg
+var 007148BC void* sPowerButtonCallback
+var 007148FC s32 sPowerButtonCallbackArg
+var 00714860 bool sIsShutdownNotified
+var 0071485F bool sIsPowerButtonNotified
+var 0071485C bool sIsShutdownStarted
+var 007157F8 bool sIsNotificationThreadEnding
+var 00715924 s32 sMaxCommandsInFlight
+var 0079CACC s32 sMaxRequestsInFlight
+var 00714FC0 S_004966A4* sGraphicsMemoryMgr
+var 0079DF64 sead::RenderBuffer sCurrentRenderBuffer
+var 00714A50 s32 sTextCheckCallback
+var 00714A58 s32 sKeyboardTimeoutLow
+var 00714A5C s32 sKeyboardTimeoutHigh
+var 0079D11C nn::os::SharedMemoryBlock sKeyboardMemory
+var 007148C0 s32 sJumpHomeCallback
+var 00714900 s32 sJumpHomeCallbackArg
+var 00714848 s32 sInfiniteTimeoutLow
+var 0071484C s32 sInfiniteTimeoutHigh
+var 00714850 s32 sZeroTimeoutLow
+var 00714854 s32 sZeroTimeoutHigh
+var 00714918 s32 sRequestTimeoutLow
+var 0071491C s32 sRequestTimeoutHigh
+var 00712498 s32 sWakeUpTimeoutLow
+var 0071249C s32 sWakeUpTimeoutHigh
+var 0079F2B8 s32 sAppletEvents[3]
+var 0079EF7C s32 sRegisterNumbers[189]
+var 007157A8 s32 sBlendRegister
+var 007157AC s32 sDepthColorMaskRegister
+var 007157B0 s32 sStencilTestRegister
+var 007157C4 s32 sEarlyDepthDataRegister
+var 006A4524 s32 sTopDisplayBufferAreas[3]
+var 006A4530 s32 sTopRightDisplayBufferAreas[3]
+var 006A453C s32 sBottomDisplayBufferAreas[3]
+local 00104AA0 shutdownCallback=9,0.0.r1 homeButtonCallback=2c,0.5.r3 requestCallback=f5,0.3.r3 messageCallback=e1,0.8.r12 dspSleepCallback=115,0.0.r1 dspWakeUpCallback=11e,0.2.r1 powerButtonCallback=c1,0.0.r1 sleepQueryCallback=56,0.0.r1 firstSleepAcceptedCallback=90,0.3.r4 orderToCloseCallback=13,0.0.r1 isUnhandled=0,0.0.r5 homeButton=0,0.2.r7 isActive=2c,0.1.r5 notification=2c,0.3.r7 homeButtonState=43,0.2.r0 result=c9,0.10.r0 command=d7,0.0.r0 requestSize=f5,0.1.r1 requestSender=f5,0.5.r7 request=fb,1.0.r1 handle=102,0.8.k-64 messageSender=e1,0.1.r5 messageSize=e1,0.1.r9 messageHandle=e1,0.4.r8 receivedHandle=125,0.0.r0 sleepNotification=21,0.0.r0 reply=23,1.0.r5 sleepState=66,1.0.r0 nextSleepState=69,1.0.r0 response=b3c handleBuffer=b30 senderBuffer=b2c commandBuffer=b24 sizeBuffer=b28 isShutdownNotified=0,0.3.r0 isOrderedToClose=e,0.0.r0 isPowerButtonNotified=bc,0.0.r0 isCanceled=52,0.0.r0
+local 00104F90 appletNotificationCallback=78,0.0.r1 appletNotificationCallback2=97,0.0.r1 appletNotificationCallback3=45,0.0.r1 buffer=b28 index=b20 events=b1c wakeUpCommand=81,1.0.r0 waitResult=12,0.8.r0 clearResult=36,0.2.r0 event=3c,0.0.r0 result=51,0.4.r6 notification=5f,0.0.r0 homeButton=6f,0.0.r0 newHomeButton=74,0.0.r0 sleepNotification=8b,0.0.r0 sleepResult=b7,0.3.r0 signalResult=25,0.10.r0 hasParameter=20,0.1.r0
+local 001053A8 receiveFilterCallback=2a,0.1.r12 command=0,0.2.r4 state=0,0.8.r11 wakeUpState=6e,0.0.r0 result=12,0.20.r5 transition=bd,0.0.r5 position=bd,0.1.r0 isAccepted=12,0.9.r6 filterResult=12,0.14.r8 restoreResult=7b,0.2.r0 args=b68 readSizeBuffer=b5c senderBuffer=b58 commandBuffer=b54 sender=39,0.0.r0
+local 00105960 infiniteTimeoutLow=0,0.7.r2 infiniteTimeoutHigh=0,0.7.r3 result=2d,1.0.r9 lastResult=6b,0.2.k-120 startTickLow=23,0.0.r0 startTickHigh=23,0.0.r1 tickLow=7f,0.0.r0 tickHigh=7f,0.0.r1 handle=5a,0.11.r0 handleBuffer=b4c senderBuffer=b48 commandBuffer=b44 emptyBuffer=b40 readSizeBuffer=b3c wakeUpCommand=2f,0.1.F0 hasParameter=2a,0.1.r0 size=2a,0.0.r9 timeoutLeftLow=71,0.1.r1 timeoutLeftHigh=71,0.3.r0
+local 00108F4C aptSession=0,0.1.r0 appletLock=d,0.1.r0
+local 0014B370 offscreenMgr=0,0.2.r0 lightMgr=6,0.1.r0 layoutMgr=10,0.1.r0
+local 0032259C wakeUpTimeoutLow=3d,0.6.r0 wakeUpTimeoutHigh=3d,0.6.r1 taskRender=59,0.1.r0 args=b20 isRunning=10,1.0.r0 shownDisplayBuffer=11,0.4.r0 displays=25,1.0.r0
+local 00322880 graphics=16,0.0.r0 vSyncCount=0,0.8.r0 passedVSyncs=c,1.0.r4
+local 00322944 layoutMgr=6,0.1.r0 saveMgr2=1b,0.1.r1 soundMgr=31,0.8.r0 wakeUpTimeoutLow=3f,0.4.r0 wakeUpTimeoutHigh=3f,0.4.r1 soundMgr2=59,0.0.r0 layoutMgr2=28,0.1.r0 args=b28 isIconShown=c,1.0.r5 isSaving=22,0.0.r1 memorySize=62,0.19.r5
+local 003E3C2C interruptMgr=0,0.4.r6 previousHandler=0,0.5.r0
+local 003E426C memoryHandle=0,0.7.r4 readSize=b30 sender=b2c isReady=0,0.19.r0 result=19,0.1.r0
+local 003E43B0 textCheckCallback=b,0.4.r3 noHandle=21,0.4.r3 keyboardTimeoutHigh=21,0.5.r1 message=b28 checkResult=0,0.5.r5 text=b,0.5.r1 messageText=18,1.0.r1
+local 003E4488 jumpHomeCallback=0,0.4.r1 homeMenuId=b14 requestedId=b10 id=a,0.7.r0
+local 003E4550 firstSleepAcceptedCallback=0,0.5.r1
+local 003E4D3C jumpHomeCallback=14,0.4.r1 isProcessed=0,0.0.r4
+local 003E5130 requestTimeoutLow=5,0.3.r0 receiveFilterCallback=1c,0.0.r12 handle=b58 senderBuffer=b54 commandBuffer=b50 readSize=b40 command=0,0.2.r9 responseSender=2a,0.1.r5 filterResult=1f,0.9.r6 result=5,0.19.r4
+local 004963EC graphicsMemoryMgr=0,0.7.r0 graphicsMemoryMgr2=12,0.17.r0
+local 004C76D4 saveMgr=11,0.1.r1 eventMgr=1b,0.1.r0
+local 00590520 framebufferState=7,0.3.r2 result=5,1.0.r3
+local 00591B0C programState=18d,0.9.r0 programState2=2c,0.0.r0 entry=12,0.0.r1 listIndex=18d,0.18.r0 list2Index=1b4,0.9.r1 list3Index=1ca,0.1.r1 list4Index=1d9,0.8.r0 registerIndex=1aa,0.0.r12 register2=1c0,0.0.r3 register3=1cf,0.0.r12 register4=1e5,0.0.r3 value=15f,0.0.r2 register5=e8,0.115.r3 registerMask=e8,0.116.r12
+local 00592430 command2=0,0.3.r2 command3=d,0.1.r0 command4=17,0.1.r2 command5=21,0.0.r0 command6=2a,0.0.r2 command7=3c,0.0.r1 command8=45,0.0.r1 command9=4e,0.0.r1 command10=57,0.0.r2 command11=60,0.0.r3 command12=69,0.5.r1 command13=77,0.0.r1 command14=81,0.0.r1 command15=8b,0.0.r1 command16=95,0.0.r1 command17=9f,0.1.r1 command18=a9,0.0.r1 command19=b2,0.0.r1 command20=bb,0.0.r1 command21=c4,0.0.r1 command22=cd,0.0.r0 command23=d6,0.0.r1 command24=df,0.0.r1 command25=e9,0.0.r1 command26=f2,0.0.r0 command27=fc,0.9.r1 command28=10e,0.0.r0 command29=117,0.0.r0 command30=120,0.0.r1 command31=129,0.0.r0 command32=133,0.1.r1 command33=13c,0.0.r0 command34=144,0.0.r1 command35=14d,0.0.r1 command36=158,0.1.r1 command37=16b,0.0.r1 allocator=17d,0.1.r12 command38=188,0.4.r1 command39=194,0.5.r0 command40=1a2,0.5.r1 deallocator=1af,0.1.r12 command41=1b9,0.1.r0 command42=1c7,0.9.r1 command43=1d8,0.0.r1 programState=1e2,0.3.r1 command44=1ec,0.1.r4 zeros=180,1.0.r4
+local 00592D0C glState=0,0.4.r0 glState2=0,0.54.r0
+local 005FE8B4 deallocator=60,0.0.r12 allocator=0,0.15.r12 textureState=1e,0.0.r1 deallocator2=31,0.5.r12 deallocator3=4d,0.0.r12 deallocator4=59,0.0.r12 result=0,0.0.r9 face=43,0.1.r8
+local 005FEA68 glState=0,0.2.r1 command=27,0.1.r0 command2=30,0.1.r2 command3=19,0.1.r2 index=0,0.8.r0 zero=0,0.15.r8
+local 005FEB58 vertexBufferState=0,0.5.r3 deallocator=e,0.1.r12
+local 005FEBD8 glState=0,0.1.r0 glState2=3c,0.3.r1 zero=2d,0.1.r11 attribute=2f,0.1.r1 source=7c,0.0.r0 attribute2=42,0.3.r0 source2=42,0.9.r1 dataType=42,0.17.r0 dataSize=70,0.3.r0 stride=6b,0.2.r2
+local 005FEEAC allocator=0,0.1.r12 framebuffer=4,1.0.r0
+local 005FEF14 glError=0,0.2.r0
+local 005FF850 cmdlist=0,0.3.r4 deallocator=b,1.0.r12 allocator=12,0.0.r12 buffer=14,1.0.r0
+local 005FF9AC cmdlist=b,0.3.r4 deallocator=2b,1.0.r12 deallocator2=3a,0.0.r12 previous=b,0.1.r5 searchedId=8,0.0.r0 bucket=46,0.1.r0
+local 005FFAF0 displaybuffer=0,0.10.r4 deallocator=23,1.0.r12 allocator=2a,0.0.r12 pixelSize=10,1.0.r5 address=2c,1.0.r0
+local 005FFBDC cmdlist=0,0.1.r1
+local 005FFC18 cmdlist=0,0.2.r4 command=0,0.3.r1 command2=1b,0.1.r2 command3=24,0.0.r2 command4=2c,0.1.r2 running=4f,0.6.r0 usedSize=0,0.5.r2 flags=48,0.1.r0
+local 005FFDC0 cmdlist=0,0.2.r4 command=0,0.3.r1 command2=1a,0.1.r2 command3=23,0.0.r2 command4=2b,0.1.r2 running=54,0.6.r0 usedSize=0,0.5.r2 request=34,0.4.r0 start=34,0.7.r2 size=34,0.11.r3 flags=4c,0.2.r1
+local 005FFF7C cmdlist=0,0.2.r4 command=0,0.3.r2 command2=1b,0.1.r3 command3=24,0.0.r3 command4=2c,0.1.r3 running=64,0.0.r0 usedSize=0,0.5.r3 request=36,0.4.r1 start=36,0.7.r2 fullSize=41,0.2.r3 flags=4f,0.3.r0
+local 00600148 allocator=9,0.0.r12 nextCmdlistId=13,0.4.r0 cmdlist=b,1.0.r4 bucket=18,0.1.r1 previous=18,0.2.r3 next=2f,0.0.r2
+local 0060027C displaybuffer=b,0.5.r12 nextDisplaybufferId=11,0.7.r2 bucket=19,0.1.r0 previous=19,0.2.r1 next=30,0.0.r3
+local 006003D8 value=0,0.2.r0 requestIndex=3d,0.0.r2 requestIndex2=57,0.1.r3 requests=5b,0.0.r2 usedSize=22,0.3.r2
+local 006006B0 isCmdlistRunning=2e9,0.0.r0 cmdlist2=48,0.3.r8 deallocator2=55,1.0.r12 allocator2=5c,0.0.r12 cmdlist3=7a,0.0.r0 cmdlist4=87,0.0.r0 cmdlist5=af,0.389.r10 allocator3=af,0.405.r12 cmdlist6=262,0.0.r0 gxTimeoutTicksHigh=2f0,0.3.r3 deallocator3=2fc,1.0.r12 running=304,0.0.r6 isCmdlistRunning2=307,0.1.r0 value=b30 mask=b2c id=b28 buffer=5e,1.0.r0 usedSize=87,0.5.r1 isFirst=87,0.9.r0 startTickLow=2e0,0.2.r9 startTickHigh=2e0,0.3.r10 tickLow=2f0,0.0.r0 tickHigh=2f0,0.0.r1 passedTicksHigh=2f0,0.4.r1 timeLeft=2ec,0.2.r0
+local 00601390 cmdlist=0,0.1.r0
+local 00601450 cmdlist=0,0.1.r1
+local 00601468 cmdlist=0,0.3.r4 command=0,0.4.r1 command2=18,0.1.r3 command3=21,0.0.r3 command4=29,0.1.r2 running=4c,0.6.r0 usedSize=0,0.6.r3 flags=45,0.1.r0
+local 00601600 running=0,0.1.r4 isCmdlistRunning=a,0.4.r0
+local 00601658 displayMode=3c,0.0.r10 rightAddress=49,0.12.r3 screenState=b,0.0.r5 buffer=b,0.2.r2 format=b,0.3.r1 pixelSize=11,1.0.r1 width=2a,0.3.r8 stride=2a,0.11.r8 leftAddress=2a,0.12.r2
+local 006017F0 isCmdlistRunning=b,0.0.r0 gxTimeoutTicksHigh=12,0.3.r0 startTickLow=0,0.0.r5 startTickHigh=0,0.2.r6 tickLow=12,0.0.r0 tickHigh=12,0.0.r1 passedTicksHigh=12,0.5.r1 timeLeft=e,0.2.r0
+local 006024D0 allocator=0,0.2.r12 texture=5,1.0.r4 memory=7,0.4.r0 nextFace=22,0.5.r2
+local 00602598 allocator=0,0.2.r12 texture=5,1.0.r4 memory=7,0.4.r0
+local 00602630 allocator=0,0.1.r12 state=4,1.0.r4 memory=6,0.4.r0 value=16,0.1.r2 attribute=16,0.3.r7 zero=d,0.7.r1
+local 001052FC result=e,0.2.r0 caller=16,0.0.r1
+local 00105374 arg=b10
+local 0010587C result=0,0.4.r0
+local 001057A0 arg=b8
+local 00108CDC result=1f,0.1.r0 outBufferSize=11,0.1.k-56 inBufferSize=17,1.0.r2 outBuffer=13,1.0.r3 inBuffer=1c,1.0.r1 emptyIn=b30 emptyOut=b2c utilityResult=b28
+local 00108F28 result=0,0.2.r0
+local 001093C0 cameras=b10
+local 0016B6A4 bufferIndex=0,0.2.r2
+local 00322460 memorySize=26,0.5.r5 nextCmdlist=26,0.11.r0 nextDisplayBuffer=26,0.18.r0
+local 0032274C wakeUpState=b18 cmdlist=b14 state=1c,0.0.r0 memorySize=21,0.19.r4
+local 00322BF0 isRunning=b18 memorySize=0,0.14.r5 waitResult=0,0.26.r0 displays=2b,1.0.r0
+local 00322CF4 memorySize=12,0.9.r0 memoryMgr=12,0.16.r0 width=90,0.1.r1 height=90,0.2.r2 bottomHeight=96,0.0.r0 graphics=c8,0.6.r0 buffer=db,0.4.r0 screen=d2,0.3.r5 topCommandNum=e9,0.10.r0 bottomCommandNum=f7,0.9.r0
+local 003CD990 handle=b14 result=b,1.0.r0
+local 003CDA24 result=c,1.0.r0 address=e,0.2.r1 mapResult=13,0.6.r0
+local 003E34D8 infos=0,0.9.r1 info=c,0.0.r2 nextEntry=c,0.4.r0 entry=c,0.9.r3 header=19,0.0.r2 oldHeader=19,0.1.r3 isFailed=19,0.8.r4
+local 003E376C memoryHandle=b2c threadIndex=b30 eventResult=14,1.0.r0 flags=2b,1.0.r6 isThreadSafe=2d,0.1.F0 result=32,0.5.r6 session=1f,0.6.r7 index=32,0.13.r2 frameBufferInfo=32,0.31.r0 threadResult=59,0.21.r0
+local 003E395C waitResult=6,0.3.r0 clearResult=d,0.1.r0 popResult=18,1.0.r0 header=21,0.1.r1 isFailed=21,0.19.r1
+local 003E3F30 noOffset=8,0.1.r7 offset=28,0.3.r4 textSize=1d,0.2.r2 textEnd=1d,0.4.r11 dictionarySize=30,0.2.r2 dictionaryEnd=30,0.5.r11 statusSize=40,0.2.r2 learningDataSize=51,0.0.r2
+local 003E46A4 isExpected=4,0.0.r0
+local 003E46C8 timeout=b10
+local 003E4700 memoryHandle=b64 timeout=b60 memory=b58 capture=b38 upperLeftAddress=0,0.19.F0 upperRightAddress=0,0.19.F1
+local 003E4838 info=b28
+local 003E489C isRegistered=b30 homeMenuIdBuffer=b2c position=b28 requestedId=b24 activeId=b20 infoResult=0,0.10.r0 homeMenuId=10,0.1.r4 registeredResult=17,0.3.r0 result=31,0.7.r0
+local 003E49E4 pixelOffset=2,0.0.r12 pixels=2,0.3.r12 lowerPixels=2,0.12.r12
+local 003E4A54 pixelOffset=2,0.0.r12 pixels=2,0.3.r12 pixels1=2,0.4.r5 pixels2=2,0.26.r12 pixels3=2,0.32.r5
+local 003E4B34 isRegistered=b30 startTickLow=13,0.2.r4 startTickHigh=13,0.1.r5 result=1a,0.3.r0 tickLow=39,0.0.r0 tickHigh=39,0.0.r1
+local 003E4CB8 positionBuffer=b2c requestedId=b28 homeMenuId=b24 activeId=b20 result=0,0.12.r0
+local 003E4DDC result=6f,0.0.r0 wasSleepEnabled=2a,0.1.r5 startResult=67,0.2.r4
+local 003E4FBC result=4d,0.1.r0 wasSleepEnabled=13,0.5.r5 startResult=21,0.6.r4
+local 003E5228 lowerPixelSize=0,0.1.r1 upperOffset=13,0.4.r3 upperPixelSize=13,0.5.r1 endOffset=29,0.6.r3
+local 003E535C result=0,0.6.r4
+local 003E5388 result=6,0.2.r7
+local 003E5414 lowerOut=3,0.8.r0
+local 003E54A8 pixelOffsets=b6c screenInfo=5,0.0.r2 pixels=8,1.0.r7 format=a,0.2.r1 stride=a,0.2.r5 bitsPerPixel=f,1.0.r2 pixelSize=11,0.0.r2 copyBlock=2f,0.7.r8 outBlock=44,0.0.r5 inBlock=4f,0.0.r4 y=4f,0.1.r6 blockStride=4a,0.1.r10
+local 003E5660 wasSleepEnabled=0,0.7.r5 result=e,0.3.r4
+local 003E576C wasSleepEnabled=0,0.4.r5 result=b,0.3.r4
+local 003E5858 timeout=b38 capture=b30
+local 00496204 cmdlist=b10
+local 004966A4 isInitialized=0,0.4.r0
+local 0049F2C4 thread=a,0.4.r5 newLockCount=13,1.0.r1 remainingLocks=2e,0.4.r0
+local 00592354 index=0,0.5.r1 flags=7,0.0.r5 flagList=7,0.1.r4
+local 005FEF2C index=4,1.0.r0

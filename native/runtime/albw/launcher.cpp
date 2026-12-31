@@ -1,6 +1,6 @@
 // alinkbetweenscreens's launcher: what the program shows when it is started on its own (no options). It is the settings menu
 // (src/albw/overlay.cpp, the same as in play) with Play, the game file and the native code on its Game tab:
-//   - the game file: the player's decrypted A Link Between Worlds dump (USA), typed in or chosen with the system's file dialog,
+//   - the game file: the player's decrypted A Link Between Worlds dump (USA, Europe or Japan), typed in or chosen with the system's file dialog,
 //     kept in user/albw/game-path.txt;
 //   - the native code: the game's code recompiled from that dump (tools/albw/recomp/build_module.py, shipped in recomp/),
 //     built once into user/albw/recomp/. The build tools (Python on Windows, or on Linux when the system has none; Zig;
@@ -29,7 +29,7 @@
 // The Android app (native/android): the user folder is the app's on the shared storage (Android/data/<app>/files/user),
 // which a PC reaches over USB. The app builds from a selected game file using its packaged ARM64 tools.
 // A game and recomp-android module copied from a desktop build still work. Play restarts the app as the game
-// (android.c); there are no updates or direct start there. On an Adreno GPU it has a GPU
+// (android.c); the launcher opens the release page for app updates. On an Adreno GPU it has a GPU
 // driver for the game (the GPU driver section below).
 #include <algorithm>
 #include <atomic>
@@ -37,6 +37,7 @@
 #include <cerrno>
 #include <chrono>
 #include <cstdint>
+#include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -47,6 +48,7 @@
 #include <map>
 #include <mutex>
 #include <set>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <thread>
@@ -73,14 +75,20 @@
 #include "android.h"
 #include "user_move.h"
 #endif
+#ifdef __SWITCH__
+#include "nx.h"
+#endif
 #include "dump.h"
 #include "ini.h"
 #include "mods.h"
+#include "archipelago.h"
+#include "randomizer_host.h"
 #include "albw.h"
+#include "albw/game_font.h"
 #include "albw/overlay.h"
 #include "recomp_saves/recomp_saves_c.h"
 #ifdef ALBW_HAVE_ZLIB
-#include <zlib.h>   // (the 4K texture pack's zip)
+#include <zlib.h>   // (the randomizer's zip)
 #endif
 
 #ifndef ALBW_NATIVE_VERSION
@@ -106,6 +114,10 @@ SDL_Window* video_window(void);
 int video_option(const char* name, const char* value);
 void albw_overlay_start(int fullscreen, int resolution, int vsync, int volume, int aniso, int fsr, int power_saving);
 void albw_overlay_launcher(int on);
+#ifdef __SWITCH__
+void albw_overlay_launcher_done(void);
+void video_keep_open(void);
+#endif
 void albw_overlay_reload(void);
 void albw_mods_init(const char* user, const char* settings, const char* exe);
 void video_keep_crashed_log(const char* log);
@@ -222,6 +234,25 @@ std::string HideHome(std::string s) {
         }
     }
     return s;
+}
+
+// A line of the launcher's log (its stderr: launcher.log, or what --prepare prints), the home folder hidden: all of them go
+// through here, as players attach the file to their reports (its settings' place and the update's commands showed the
+// account's name: 2026-12-12, a report's log)
+#if defined(__GNUC__)
+__attribute__((format(printf, 1, 2)))
+#endif
+void Say(const char* format, ...) {
+    va_list args, again;
+    va_start(args, format);
+    va_copy(again, args);
+    const int n = std::vsnprintf(nullptr, 0, format, args);
+    va_end(args);
+    std::string line(n > 0 ? static_cast<std::size_t>(n) + 1 : 1, '\0');
+    if (n > 0) std::vsnprintf(line.data(), line.size(), format, again);
+    va_end(again);
+    line.resize(n > 0 ? static_cast<std::size_t>(n) : 0);
+    std::fputs(HideHome(line).c_str(), stderr);
 }
 
 std::string JsonEscape(const std::string& s) {
@@ -455,6 +486,9 @@ bool Spawn(const std::vector<std::string>& argv, const fs::path& cwd, bool captu
     child.process = pi.hProcess;
     child.out = read;
     return true;
+#elif defined(__SWITCH__)
+    (void)argv; (void)cwd; (void)capture; (void)log; (void)tool; (void)child;
+    return false;   // no other programs on the Switch (Play starts the .nro again: albw_android_relaunch)
 #else
     int fds[2] = {-1, -1};
     if (capture && pipe(fds)) return false;
@@ -521,6 +555,9 @@ int Poll(Child& c, bool wait) {
     DWORD code = 1;
     GetExitCodeProcess(c.process, &code);
     return static_cast<int>(code);
+#elif defined(__SWITCH__)
+    (void)c; (void)wait;
+    return -2;
 #else
     if (c.pid < 0) return -2;
     siginfo_t info{};
@@ -535,6 +572,8 @@ void Close(Child& c) {
     if (c.process) CloseHandle(c.process);
     if (c.out) CloseHandle(c.out);
     c.process = c.out = nullptr;
+#elif defined(__SWITCH__)
+    (void)c;
 #else
     if (c.pid > 0) waitpid(c.pid, nullptr, 0);
     if (c.out >= 0) close(c.out);
@@ -546,6 +585,8 @@ void Close(Child& c) {
 void Kill(Child& c) {
 #ifdef _WIN32
     if (c.process) TerminateProcess(c.process, 1);
+#elif defined(__SWITCH__)
+    (void)c;
 #else
 #ifdef __ANDROID__
     if (c.pid > 0 && c.group) kill(-c.pid, SIGTERM);
@@ -646,6 +687,7 @@ struct State {
     Snapshot::Update update = Snapshot::Update::None;
     std::string update_version, update_note, update_page, update_url, update_sha256;
     std::uint64_t update_size = 0;
+    std::vector<std::string> update_news;
     float update_progress = -1.f;
     bool update_installable = false;
     std::thread update_checker, update_worker;
@@ -658,12 +700,9 @@ struct State {
     // save import (the saves section below)
     Snapshot::Saves saves = Snapshot::Saves::Idle;
     fs::path saves_from;          // the saves found, waiting for the player's confirmation
-    std::string saves_detail, saves_note;
+    std::string saves_detail, saves_note, coop_note;
     std::thread saves_worker;     // the search
 #ifdef __ANDROID__
-    bool importing_game = false;
-    bool import_finished = false;
-    std::string import_path, import_error;
     // the game's GPU driver (the GPU driver section below)
     bool gpu_driver_option = false;       // an Adreno GPU: the choice is offered
     std::vector<std::pair<std::string, std::string>> gpu_drivers;   // installed: folder name, name shown
@@ -672,6 +711,14 @@ struct State {
     bool gpu_driver_bad = false;          // the note is a failure
     bool installed = false;               // AlbwActivity finished an install (or the picker was closed): installed_id, _note
     std::string installed_id, installed_note;
+    // a file chosen with the system's file picker and copied in (#27): the game file (0) or the native code (1)
+    int import_what = 0;                  // the copy under way or last done
+    float import_progress = -1.f;         // 0..1 while it is under way (0 when its size is not known), else -1
+    std::string import_note;              // its progress, or how it ended
+    bool import_bad = false;              // the note is a failure
+    bool imported = false;                // AlbwActivity finished a copy (or the picker was closed): imported_*
+    int imported_what = 0;
+    std::string imported_path, imported_note;
     bool game_ended_opening = false;      // the last start was the game's and ended while opening the graphics (Setup)
     // the user folder's place (the user folder's place section below)
     std::string place_sd;                 // the SD card's folder for the app, empty when there is none
@@ -698,7 +745,7 @@ void WriteDirect();   // the direct start section
 
 // The native code: recomp/ here, recomp-android/ in the Android app (the PC's Build for Android makes that folder,
 // which the player copies over with its module.json)
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__SWITCH__)   // (the Switch runs the Android app's native code: the same AArch64 code)
 constexpr const char* CodeFolder = "recomp-android";
 #else
 constexpr const char* CodeFolder = "recomp";
@@ -761,9 +808,9 @@ std::string InspectGame(const std::string& path, int& detected_release) {
     std::uint64_t program = 0;
     for (int i = 7; i >= 0; i--) program = program << 8 | h[0x118 + i];
     const int release = dump_release_of(program);
-    if (release < 0 || release == ALBW_JAPAN)
+    if (release < 0)
         return "This is another 3DS game, or another release of it: A Link Between Screens takes The Legend of Zelda: A Link Between Worlds "
-               "(USA or Europe).";
+               "(USA, Europe or Japan).";
     if (!plain) return "This game file is encrypted: decrypt it first (the readme says how).";
     detected_release = release;
     return {};
@@ -819,7 +866,7 @@ bool CodeReadable(std::string& note) {
             std::error_code m;
             fs::rename(inner / name, dir / name, m);
             if (m) fs::copy_file(inner / name, dir / name, fs::copy_options::overwrite_existing, m);
-            std::fprintf(stderr, "launcher: %s moved up from %s%s\n", name, Utf8(inner).c_str(), m ? (": " + m.message()).c_str() : "");
+            Say("launcher: %s moved up from %s%s\n", name, Utf8(inner).c_str(), m ? (": " + m.message()).c_str() : "");
         }
     }
     const std::string lib = Utf8(LibraryPath()), folder = Utf8(dir);
@@ -842,7 +889,7 @@ bool CodeReadable(std::string& note) {
     }
     static std::string told = "-";
     if (seen != told) {
-        if (!seen.empty()) std::fprintf(stderr, "launcher: native code: %s\n", seen.c_str());
+        if (!seen.empty()) Say("launcher: native code: %s\n", seen.c_str());
         told = seen;
     }
     if (denied)
@@ -867,6 +914,18 @@ void CheckCode() {
         const std::string json = ReadText(S.user / "albw" / CodeFolder / "module.json");
         const std::string runtime = JsonValue(json, "runtime_sha256"), built = JsonValue(json, "built");
         code = runtime == ALBW_AOT_RUNTIME_SHA256 ? Code::Ready : Code::Outdated;
+        // The USA release's functions come from the decompiled source (recomp/tools/albw/recomp/decomp.bin, beside
+        // build_module.py): code built without them, or with another version's, is built again. A phone has no recompiler
+        // beside it: its code is the PC's
+        if (code == Code::Ready && g_release == ALBW_USA) {
+            static const std::string shipped = [] {
+                const fs::path script = Scripts();
+                std::error_code e;
+                const fs::path file = script.parent_path() / "decomp.bin";
+                return !script.empty() && fs::is_regular_file(file, e) ? Sha256(file).substr(0, 16) : std::string{};
+            }();
+            if (!shipped.empty() && JsonValue(json, "decomp") != shipped) code = Code::Outdated;
+        }
         if (!built.empty()) note = "Built " + built + (code == Code::Ready ? "." : " for another version of alinkbetweenscreens.");
         // made from the game file's release (USA, Europe, Japan): another's code does not fit it (the game refuses it,
         // dispatch.cpp). Built before alinkbetweenscreens knew more than one: the USA release's
@@ -878,7 +937,7 @@ void CheckCode() {
                    dump_release_name(g_release) + " one.";
         }
     }
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
     // the game can start: the program that starts it without the launcher (RecompLauncher starts it its own way, and
     // its updates own the program's folder)
     if (code == Code::Ready && !UnderRecompLauncher()) WriteDirect();
@@ -947,8 +1006,8 @@ void SetGpuDriver(const std::string& id) {
     }
     AlbwIni::File file(Utf8(S.settings));
     file.SetString("native", "gpu_driver", id);
-    if (!file.Save()) std::fprintf(stderr, "launcher: could not save the GPU driver setting\n");
-    std::fprintf(stderr, "launcher: GPU driver for the game: %s\n", id.empty() ? "the system's" : id.c_str());
+    if (!file.Save()) Say("launcher: could not save the GPU driver setting\n");
+    Say("launcher: GPU driver for the game: %s\n", id.empty() ? "the system's" : id.c_str());
 }
 
 void GpuDriverNote(const std::string& note, bool bad) {
@@ -978,7 +1037,7 @@ void ReadGpuDriver() {
         const auto albw = text.find('\n');
         const std::string which = Trim(text.substr(0, albw)), why = albw == std::string::npos ? "" : Trim(text.substr(albw + 1));
         fs::remove(failed, e);
-        std::fprintf(stderr, "launcher: the game's last start could not use the GPU driver %s: %s\n", which.c_str(), why.c_str());
+        Say("launcher: the game's last start could not use the GPU driver %s: %s\n", which.c_str(), why.c_str());
         if (!which.empty() && which == id) {
             SetGpuDriver("");
             GpuDriverNote("The game could not use " + name + " (" + why + ") and started with the system driver.", true);
@@ -987,7 +1046,7 @@ void ReadGpuDriver() {
     }
     if (S.game_ended_opening && !id.empty()) {   // ended inside the driver, as likely as not: no safe level for the system's
         video_forget_ended_opening();
-        std::fprintf(stderr, "launcher: the game ended while opening the graphics with the GPU driver %s: the system's\n", id.c_str());
+        Say("launcher: the game ended while opening the graphics with the GPU driver %s: the system's\n", id.c_str());
         SetGpuDriver("");
         GpuDriverNote("The game closed while opening the graphics with " + name + ", so it is back on the system driver.", true);
     }
@@ -1005,7 +1064,7 @@ void ApplyInstalled() {
     }
     if (id.empty()) {
         if (!note.empty()) GpuDriverNote(note, true);
-        if (!note.empty()) std::fprintf(stderr, "launcher: GPU driver not installed: %s\n", note.c_str());
+        if (!note.empty()) Say("launcher: GPU driver not installed: %s\n", note.c_str());
         return;
     }
     ScanGpuDrivers();
@@ -1020,7 +1079,7 @@ void ApplyInstalled() {
         GpuDriverNote("That driver package could not be read after it was unpacked.", true);
         return;
     }
-    std::fprintf(stderr, "launcher: GPU driver installed: %s (%s)\n", id.c_str(), name.c_str());
+    Say("launcher: GPU driver installed: %s (%s)\n", id.c_str(), name.c_str());
     SetGpuDriver(id);
     GpuDriverNote("Installed " + name + ". The game uses it from its next start.", false);
 }
@@ -1034,7 +1093,7 @@ void RemoveGpuDriver(const std::string& id) {
     }
     std::error_code e;
     fs::remove_all(GpuDriverRoot() / FromUtf8(id), e);
-    std::fprintf(stderr, "launcher: GPU driver %s removed%s\n", id.c_str(), e ? (": " + e.message()).c_str() : "");
+    Say("launcher: GPU driver %s removed%s\n", id.c_str(), e ? (": " + e.message()).c_str() : "");
     bool chosen;
     {
         std::scoped_lock lock{S.lock};
@@ -1074,7 +1133,7 @@ void ReadPlace() {
     char sd[4096];
     albw_android_sd_root(sd, sizeof sd);
     const std::string missing = albw_android_root_missing();
-    std::fprintf(stderr, "launcher: the user folder is on %s; SD card: %s%s%s\n", OnSd() ? "the SD card" : "the phone's storage",
+    Say("launcher: the user folder is on %s; SD card: %s%s%s\n", OnSd() ? "the SD card" : "the phone's storage",
                  sd[0] ? sd : "none", missing.empty() ? "" : "; the place chosen before is not there: ", missing.c_str());
     std::scoped_lock lock{S.lock};
     S.place_sd = sd;
@@ -1091,7 +1150,7 @@ void AskPlace() {
     const bool sd = OnSd();
     {
         std::scoped_lock lock{S.lock};
-        if (S.building || S.importing_game || S.playing || S.place == Snapshot::Place::Moving || (!sd && S.place_sd.empty())) return;
+        if (S.building || S.import_progress >= 0.f || S.playing || S.place == Snapshot::Place::Moving || (!sd && S.place_sd.empty())) return;
     }
     const UserMove::Size size = UserMove::Measure(S.root);
     std::scoped_lock lock{S.lock};
@@ -1116,7 +1175,7 @@ void MovePlace() {
     fs::path to;
     {
         std::scoped_lock lock{S.lock};
-        if (S.building || S.importing_game || S.playing || S.place != Snapshot::Place::Confirm) return;
+        if (S.building || S.import_progress >= 0.f || S.playing || S.place != Snapshot::Place::Confirm) return;
         to = OnSd() ? FromUtf8(albw_android_phone_root()) : FromUtf8(S.place_sd);
         S.place = Snapshot::Place::Moving;
         S.place_progress = 0.f;
@@ -1124,7 +1183,7 @@ void MovePlace() {
         S.dirty = true;
     }
     albw_settings_save();   // as they are now: they go with it, and nothing is written to the old place after
-    std::fprintf(stderr, "launcher: moving the user folder from %s to %s\n", Utf8(from).c_str(), Utf8(to).c_str());
+    Say("launcher: moving the user folder from %s to %s\n", Utf8(from).c_str(), Utf8(to).c_str());
     if (S.place_worker.joinable()) S.place_worker.join();
     S.place_worker = std::thread([from, to] {
         fs::path aside;
@@ -1140,7 +1199,7 @@ void MovePlace() {
         }
         std::string left;
         if (error.empty()) left = UserMove::Remove(from);
-        std::fprintf(stderr, "launcher: the move %s%s%s%s\n", error.empty() ? "is done" : "failed: ", error.c_str(),
+        Say("launcher: the move %s%s%s%s\n", error.empty() ? "is done" : "failed: ", error.c_str(),
                      aside.empty() ? "" : ("; a user folder already there was set aside as " + Utf8(aside)).c_str(),
                      left.empty() ? "" : ("; " + left).c_str());
         std::scoped_lock lock{S.lock};
@@ -1165,10 +1224,68 @@ void SetGame(const std::string& path) {
         std::scoped_lock lock{S.lock};
         S.game = p;
         S.game_note = CheckGame(p);
+        if (!p.empty() && S.game_note.empty()) ALBW::GameFont::ReadFrom(p);   // the settings' lettering
         S.dirty = true;
     }
     CheckCode();   // (the native code may be another release's)
 }
+
+#ifdef __ANDROID__
+// ---- files chosen with the system's file picker (#27: a Retroid Pocket 5 had no way to choose the game file) ----
+// Android gives the app the chosen file's contents, not a path, and the game reads its file by path in a process of its
+// own, so AlbwActivity copies it in: the game file into user/game/ (Browse...), the native code's two files from the
+// recomp-android folder a PC made into user/albw/recomp-android/ (Import the native code...). Copied on its thread; its
+// progress (importProgress) and its end (imported) come here, applied on the launcher's thread (ApplyImported).
+void StartImport(int what) {
+    std::error_code e;
+    const fs::path to = what == 0 ? S.user / "game" : S.user / "albw" / CodeFolder;
+    fs::create_directories(to, e);
+    {
+        std::scoped_lock lock{S.lock};
+        if (S.building || S.playing || S.import_progress >= 0.f || S.place == Snapshot::Place::Moving) return;
+        S.import_progress = 0.f;
+        S.import_what = what;
+        S.import_note.clear();
+        S.import_bad = false;
+        S.dirty = true;
+    }
+    Say("launcher: choosing the %s with the system's file picker\n", what == 0 ? "game file" : "native code");
+    albw_android_pick_import(what, Utf8(to).c_str());
+}
+
+void StartBuild(bool android);
+
+void ApplyImported() {
+    int what;
+    std::string path, note;
+    {
+        std::scoped_lock lock{S.lock};
+        if (!S.imported) return;
+        S.imported = false;
+        what = S.imported_what;
+        path = S.imported_path;
+        note = S.imported_note;
+        S.import_progress = -1.f;
+        S.import_what = what;
+        S.import_note = path.empty() ? note : "Copied into the user folder.";
+        S.import_bad = path.empty() && !note.empty();
+        S.dirty = true;
+    }
+    if (path.empty()) {
+        if (!note.empty()) Say("launcher: the %s was not copied in: %s\n", what == 0 ? "game file" : "native code", note.c_str());
+        return;
+    }
+    Say("launcher: the %s copied in: %s\n", what == 0 ? "game file" : "native code", path.c_str());   // (Android: no account name in it)
+    if (what == 0) {
+        SetGame(path);
+        {
+            std::scoped_lock lock{S.lock};
+            if (S.code == Code::Ready) return;
+        }
+        StartBuild(false);
+    } else CheckCode();
+}
+#endif
 
 // ---- the build (a worker thread) ----
 bool RunTool(const std::vector<std::string>& argv, const std::function<void(const std::string&)>& line = {},
@@ -1413,11 +1530,14 @@ std::string Build(const std::string& game, bool android) {
 }
 
 void StartBuild(bool android) {
+#ifdef __SWITCH__
+    return;   // the Switch imports a module built on a PC
+#endif
     std::string game;
     {
         std::scoped_lock lock{S.lock};
 #ifdef __ANDROID__
-        if (S.importing_game || S.place == Snapshot::Place::Moving) return;
+        if (S.import_progress >= 0.f || S.place == Snapshot::Place::Moving) return;
 #endif
         if (S.building || S.game.empty() || !S.game_note.empty() || S.update == Snapshot::Update::Working) return;
         S.building = true;
@@ -1470,7 +1590,9 @@ bool CanBrowse() {
 #if defined(_WIN32) || defined(__APPLE__)
     return true;
 #elif defined(__ANDROID__)
-    return true;   // Android Storage Access Framework
+    return true;    // the system's file picker, the file copied into the user folder (#27; FindGame finds one copied in too)
+#elif defined(__SWITCH__)
+    return false;   // no file dialog: the game file is found in the user folder on the SD card (FindGame)
 #else
     return std::system("command -v zenity >/dev/null 2>&1 || command -v kdialog >/dev/null 2>&1") == 0;
 #endif
@@ -1485,10 +1607,17 @@ HWND DialogOwner() {   // the launcher's window, so the dialog stays in front of
 #endif
 
 // the file dialog's title: the releases alinkbetweenscreens runs
-#define DUMP_TITLE "The Legend of Zelda: A Link Between Worlds (USA), decrypted"
+#define DUMP_TITLE "The Legend of Zelda: A Link Between Worlds (USA, Europe or Japan), decrypted"
 constexpr const char* DumpTitle = DUMP_TITLE;
 
-std::string Browse(const std::string& current) {
+// A file with one of `extensions`, chosen with the system's dialog, which opens at `current` ("" when canceled)
+std::string BrowseFile(const std::string& current, const std::string& title, const std::string& what, const std::vector<std::string>& extensions) {
+    if (const char* test = std::getenv("PWR_TEST_BROWSE"); test && *test) return test;   // (a test's choice)
+    [[maybe_unused]] const auto joined = [&](const std::string& before, const std::string& between) {   // "*.3ds;*.cci"
+        std::string all;
+        for (const std::string& x : extensions) all += (all.empty() ? "" : between) + before + x;
+        return all;
+    };
 #ifdef _WIN32
     wchar_t file[4096] = L"";
     const std::wstring start = Wide(current);
@@ -1496,11 +1625,12 @@ std::string Browse(const std::string& current) {
     OPENFILENAMEW of{};
     of.lStructSize = sizeof of;
     of.hwndOwner = DialogOwner();
-    of.lpstrFilter = L"3DS game dumps (*.3ds, *.cci, *.cxi, *.zcci, *.zcxi)\0*.3ds;*.cci;*.cxi;*.zcci;*.zcxi\0All files\0*.*\0";
+    const std::wstring filter = Wide(what + " (" + joined("*.", ", ") + ")") + L'\0' + Wide(joined("*.", ";")) + L'\0' + L"All files" + L'\0' + L"*.*" + L'\0';
+    of.lpstrFilter = filter.c_str();   // (each part ends in a zero, the last one in two)
     of.lpstrFile = file;
     of.nMaxFile = 4096;
-    const std::wstring title = Wide(DumpTitle);
-    of.lpstrTitle = title.c_str();
+    const std::wstring wide_title = Wide(title);
+    of.lpstrTitle = wide_title.c_str();
     of.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
     return GetOpenFileNameW(&of) ? Narrow(file) : std::string{};
 #elif defined(__APPLE__)
@@ -1510,8 +1640,8 @@ std::string Browse(const std::string& current) {
         for (char c : text) q += c == '"' || c == '\\' ? std::string("\\") + c : std::string(1, c);
         return q + "\"";
     };
-    std::string script = "POSIX path of (choose file with prompt " + quote(DumpTitle) +
-                         " of type {\"3ds\", \"cci\", \"cxi\", \"zcci\", \"zcxi\"}";
+    std::string script = "POSIX path of (choose file with prompt " + quote(title) +
+                         " of type {\"" + joined("", "\", \"") + "\"}";
     std::error_code e;
     const fs::path folder = FromUtf8(current).parent_path();
     if (!current.empty() && fs::is_directory(folder, e)) script += " default location (POSIX file " + quote(Utf8(folder)) + ")";
@@ -1523,13 +1653,16 @@ std::string Browse(const std::string& current) {
     const int code = Poll(c, true);
     Close(c);
     return code == 0 ? Trim(out) : std::string{};
+#elif defined(__SWITCH__)
+    (void)current;
+    return {};   // no file dialog on the Switch: the game file is found in the user folder (FindGame)
 #else
     (void)current;
-    const char* cmd = std::system("command -v zenity >/dev/null 2>&1") == 0
-        ? "env -u LD_LIBRARY_PATH zenity --file-selection --title='" DUMP_TITLE "' "
-          "--file-filter='3DS game dumps | *.3ds *.cci *.cxi *.zcci *.zcxi' --file-filter='All files | *' 2>/dev/null"
-        : "env -u LD_LIBRARY_PATH kdialog --getopenfilename . '*.3ds *.cci *.cxi *.zcci *.zcxi' 2>/dev/null";
-    FILE* p = popen(cmd, "r");
+    const std::string cmd = std::system("command -v zenity >/dev/null 2>&1") == 0
+        ? "env -u LD_LIBRARY_PATH zenity --file-selection --title='" + title + "' "
+          "--file-filter='" + what + " | " + joined("*.", " ") + "' --file-filter='All files | *' 2>/dev/null"
+        : "env -u LD_LIBRARY_PATH kdialog --getopenfilename . '" + joined("*.", " ") + "' 2>/dev/null";   // (the texts are this program's own)
+    FILE* p = popen(cmd.c_str(), "r");
     if (!p) return {};
     char buf[4096];
     std::string out;
@@ -1537,6 +1670,10 @@ std::string Browse(const std::string& current) {
     pclose(p);
     return Trim(out);
 #endif
+}
+
+std::string Browse(const std::string& current) {
+    return BrowseFile(current, DumpTitle, "3DS game dumps", {"3ds", "cci", "cxi", "zcci", "zcxi"});
 }
 
 // A folder, chosen with the system's dialog ("" when canceled). Windows: the shell's folder picker (COM, on this
@@ -1579,6 +1716,9 @@ std::string BrowseFolder(const char* title) {
     const int code = Poll(c, true);
     Close(c);
     return code == 0 ? Trim(out) : std::string{};
+#elif defined(__SWITCH__)
+    (void)title;
+    return {};
 #else
     const std::string t = title;
     const std::string cmd = std::system("command -v zenity >/dev/null 2>&1") == 0
@@ -1616,7 +1756,9 @@ void OpenFolder(const fs::path& dir) {
 // Save_1.bin, Save_2.bin (its three files), kept as they are everywhere: Azahar, Citra and Lime3DS in
 // sdmc/Nintendo 3DS/<0...>/<0...>/title/00040000/000ec300/data/00000001/ (beside a 00000001.metadata, the archive's
 // format, which is not needed here), Checkpoint and JKSM in their backups' folders, and the game here in
-// <user>/native-save/savedata/ (fs.c, $PWR_SAVE_DIR). Import saves... looks under the folder the player chooses for one
+// <user>/native-save/albs/savedata/ (fs.c, $PWR_SAVE_DIR). albw-native (another PC port, github.com/spacestate1/albw-native)
+// keeps them in ~/.local/share/albw-port/save/savedata/, on Windows too (AlbwNativeSaves: Import from albw-native, no
+// folder to choose, #46). Import saves... looks under the folder the player chooses for one
 // holding those files, 12 folders deep at most (a worker thread), and offers the first: this game's title folder
 // first, then an installation's saves before its save-backups, then the newest; when there are none there, the user
 // folder it is in is searched. Once the player confirms, a copy of that folder takes the place of the saves here,
@@ -1628,13 +1770,14 @@ struct FoundSave {
     fs::file_time_type modified = fs::file_time_type::min();   // the newest file (libstdc++'s file_clock starts in
                                                                // 2174: today is negative, below a zero time_point)
     bool this_game = false;          // under the game's title folder (an emulator's 000ec300, Checkpoint's 0x00EC3; Europe 000ec400, 0x00EC4; Japan 000ec200, 0x00EC2)
-    bool backup = false;             // in a launcher's save-backups folder: saves an import replaced
+    bool backup = false;             // in a launcher's save-backups folder: saves an import replaced; albw-native's copies
+    bool set = false;                // one of albw-native's save-sets: saves kept aside, not the ones in use
 };
 
 fs::path SaveFolder() {   // where the game keeps its saves, from the same working folder (main.c, fs.c)
     const char* dir = std::getenv("PWR_SAVE_DIR");
     std::error_code e;
-    return fs::absolute((dir && *dir ? FromUtf8(dir) : fs::path("user") / "native-save") / "savedata", e);
+    return fs::absolute((dir && *dir ? FromUtf8(dir) : fs::path(albw_save_default())) / "savedata", e);
 }
 
 // A path to compare: whole, with the system's separators (and in lower case on Windows), no separator at the end
@@ -1690,7 +1833,7 @@ FoundSave SaveAt(const fs::path& folder) {
 // cannot take long): this game's title first, then saves in use before backups, then the newest. Never the saves here.
 std::vector<FoundSave> FindSaves(const fs::path& start) {
     constexpr int MaxFolders = 20000, MaxDepth = 12;
-    const fs::path own = SaveFolder().parent_path();   // native-save: the saves here, and an import's leftovers there
+    const fs::path own = SaveFolder().parent_path();   // native-save/albs: the saves here, and an import's leftovers there
     std::vector<FoundSave> found;
     const auto add = [&](FoundSave save) {
         if (Inside(save.folder, own)) return;
@@ -1698,7 +1841,12 @@ std::vector<FoundSave> FindSaves(const fs::path& start) {
         save.this_game = false;
         for (const char* id : {"000ec300", "0x00ec3", "000ec400", "0x00ec4", "000ec200", "0x00ec2"})   // each release's
             save.this_game = save.this_game || where.find(id) != std::string::npos;
-        save.backup = where.find("save-backups") != std::string::npos;
+        // (albw-native's: save-backup/<time>, and backup/latest, auto-01... beside its savedata: as new as the saves in use)
+        const fs::path above = save.folder.parent_path();
+        std::error_code e;
+        save.backup = where.find("save-backup") != std::string::npos ||
+                      (Lower(Utf8(above.filename())) == "backup" && fs::is_directory(above.parent_path() / "savedata", e));
+        save.set = Lower(Utf8(above.filename())) == "save-sets";
         found.push_back(std::move(save));
     };
     std::vector<std::pair<fs::path, int>> pending{{start, 0}};
@@ -1730,9 +1878,27 @@ std::vector<FoundSave> FindSaves(const fs::path& start) {
     std::stable_sort(found.begin(), found.end(), [](const FoundSave& a, const FoundSave& b) {
         if (a.this_game != b.this_game) return a.this_game;
         if (a.backup != b.backup) return b.backup;   // backups keep their files' times: a test file can be the newest
+        if (a.set != b.set) return b.set;
         return a.modified > b.modified;
     });
     return found;
+}
+
+// albw-native's save folder on this PC, when it holds saves (its savedata/); empty when not. Its portable mode's
+// (albw-data/share/albw-port/save beside it) is anywhere: Import saves... finds it under the folder chosen.
+fs::path AlbwNativeSaves() {
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
+#ifdef _WIN32
+    const wchar_t* home = _wgetenv(L"USERPROFILE");
+#else
+    const char* home = std::getenv("HOME");
+#endif
+    if (home && *home) {
+        const fs::path save = fs::path(home) / ".local" / "share" / "albw-port" / "save";
+        if (SaveAt(save / "savedata").files > 0) return save;
+    }
+#endif
+    return {};
 }
 
 // The user folder `folder` is in: the nearest folder above it with an sdmc folder (an emulator's, aLinkBetweenScreens 1.x's) or a
@@ -1757,6 +1923,31 @@ std::vector<FoundSave> SavesFor(const fs::path& start, fs::path& around) {
         if (const fs::path user = UserFolderOf(start); !user.empty() && !(found = FindSaves(user)).empty()) around = user;
     }
     return found;
+}
+
+// The CO-OP tab's Copy my normal save: a copy of the saves here as the co-op save (coop_share.cpp), which goes to its backups/
+// first. With a randomizer seed on, that seed's.
+std::string ActiveSeed();
+void CopyToCoop() {
+    const std::string seed = ActiveSeed();
+    const fs::path own = S.root / (seed.empty() ? fs::path(albw_save_default()) : FromUtf8("user/albw/randomizer/saves/" + seed)),
+                   coop = seed.empty() ? S.root / "user" / "albw" / "coop" : own / "coop", target = coop / "savedata";
+    std::string note;
+    std::error_code e;
+    if (SaveAt(own / "savedata").files == 0) note = "There is no normal save to copy yet.";
+    else {
+        fs::path staging = coop / "savedata.new";
+        fs::create_directories(coop / "backups", e);
+        fs::remove_all(staging, e);
+        fs::copy(own / "savedata", staging, fs::copy_options::recursive, e);
+        if (!e && fs::exists(target)) fs::rename(target, coop / "backups" / LocalTime(std::time(nullptr), "%Y-%m-%d_%H-%M-%S"), e);
+        if (!e) fs::rename(staging, target, e);
+        note = e ? "The save could not be copied: " + e.message() : "Copied: the co-op save has your three files now.";
+    }
+    Say("launcher: co-op save: %s\n", note.c_str());
+    std::scoped_lock lock{S.lock};
+    S.coop_note = note;
+    S.dirty = true;
 }
 
 // A copy of the saves in `from` in place of the ones here. The current ones go to <user>/albw/save-backups/<date-time>/
@@ -1820,23 +2011,24 @@ std::string ImportSaves(const fs::path& from, fs::path& backup) {
 
 // The Android app has no folder dialog: its Find saves looks through the whole user folder, where a PC copies them
 // over USB (#76), leaving out the saves an import replaced (albw/save-backups).
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__SWITCH__)
 constexpr bool SavesFromUserFolder = true;
 #else
 constexpr bool SavesFromUserFolder = false;
 #endif
 
 // Import saves...: the folder dialog (Find saves: the user folder), then the search on a worker thread; the overlay
-// asks for the confirmation
-void ChooseSaves() {
+// asks for the confirmation. `in`: that folder instead of asking for one (albw-native's).
+void ChooseSaves(const fs::path& in = {}) {
     {
         std::scoped_lock lock{S.lock};
         if (S.playing || S.saves == Snapshot::Saves::Searching) return;
     }
     const std::string chosen =
-        SavesFromUserFolder ? Utf8(S.user) : BrowseFolder("Select the folder with your A Link Between Worlds saves");
+        !in.empty() ? Utf8(fs::path(in).make_preferred())
+        : SavesFromUserFolder ? Utf8(S.user) : BrowseFolder("Select the folder with your A Link Between Worlds saves");
     if (chosen.empty()) return;
-    std::fprintf(stderr, "launcher: saves: looking in %s\n", chosen.c_str());
+    Say("launcher: saves: looking in %s\n", chosen.c_str());
     {
         std::scoped_lock lock{S.lock};
         S.saves = Snapshot::Saves::Searching;
@@ -1858,18 +2050,19 @@ void ChooseSaves() {
         std::scoped_lock lock{S.lock};
         S.dirty = true;
         if (found.empty()) {
-            std::fprintf(stderr, "launcher: saves: none found\n");
+            Say("launcher: saves: none found\n");
             S.saves = Snapshot::Saves::Failed;
             S.saves_note = SavesFromUserFolder
                 ? "No A Link Between Worlds saves were found in the user folder. Copy the save folder of a Checkpoint or JKSM "
                   "backup, or of a 3DS emulator (Azahar, Citra, Lime3DS) that has played the game, anywhere into "
                   "Android/data/io.github.gminustwo.albw/files/user, then Find saves again."
                 : "No A Link Between Worlds saves were found in " + chosen + ". Choose a Checkpoint or JKSM backup "
-                  "of the game, or the folder of a 3DS emulator (Citra, Lime3DS, Azahar) that has played it.";
+                  "of the game, or the folder of a 3DS emulator (Citra, Lime3DS, Azahar) or of albw-native that has "
+                  "played it.";
             return;
         }
         const FoundSave& save = found.front();
-        std::fprintf(stderr, "launcher: saves: %d in %s (%zu found)\n", save.files, Utf8(save.folder).c_str(), found.size());
+        Say("launcher: saves: %d in %s (%zu found)\n", save.files, Utf8(save.folder).c_str(), found.size());
         S.saves = Snapshot::Saves::Confirm;
         S.saves_from = save.folder;
         S.saves_note.clear();
@@ -1900,7 +2093,7 @@ void ConfirmSaves() {
     recomp_saves_write_begin();   // (save sync reads the saves only once they are in place)
     const std::string error = ImportSaves(from, backup);
     recomp_saves_write_end();
-    std::fprintf(stderr, "launcher: saves: import from %s: %s\n", Utf8(from).c_str(), error.empty() ? "done" : error.c_str());
+    Say("launcher: saves: import from %s: %s\n", Utf8(from).c_str(), error.empty() ? "done" : error.c_str());
     if (error.empty()) recomp_saves_retry();   // save sync: the server asked again, with these saves as this device's
     std::scoped_lock lock{S.lock};
     S.saves = error.empty() ? Snapshot::Saves::Done : Snapshot::Saves::Failed;
@@ -1939,6 +2132,7 @@ void CancelSaves() {
 //     the new one to its place (the same path), then runs it in this process's place; it deletes the old app. Any
 //     failure puts the old app back. An app macOS runs from a read-only copy (App Translocation: opened where the
 //     download unpacked, not moved) cannot be updated: the release's page is offered instead.
+//   - Android: the release's page is offered: Android itself installs the .apk opened from it over this one.
 // The user folder is never touched: saves, settings, mods, the game file and the native code built from it, which
 // stays valid unless the new version changes aot_runtime.h (CheckCode then asks for a rebuild). ALBW_UPDATE_URL: another
 // address for the release list (any curl URL, file:// for tests; "off": no check). The log: user/albw/update.log.
@@ -2065,12 +2259,13 @@ bool Newer(const std::vector<int>& a, const std::vector<int>& b) {
 }
 
 fs::path UpdateFolder() { return S.user / "albw" / "update"; }
-void UpdateLog(const std::string& text) {
+void UpdateLog(const std::string& said) {
+    const std::string text = HideHome(said);
     std::error_code e;
     fs::create_directories(UpdateFolder().parent_path(), e);
     std::ofstream f(S.user / "albw" / "update.log", std::ios::binary | std::ios::app);
     f << text << "\n";
-    std::fprintf(stderr, "launcher: update: %s\n", text.c_str());
+    Say("launcher: update: %s\n", text.c_str());
 }
 void UpdateStatus(Snapshot::Update state, const std::string& note, float progress = -1.f) {
     std::scoped_lock lock{S.lock};
@@ -2121,6 +2316,8 @@ const char* PackageSuffix() {
     return "-windows-x64.zip";
 #elif defined(__APPLE__)
     return "-macos-arm64.zip";
+#elif defined(__ANDROID__)
+    return "-android-arm64.apk";
 #elif defined(__aarch64__)
     return "-aarch64.AppImage";
 #else
@@ -2129,7 +2326,10 @@ const char* PackageSuffix() {
 }
 bool Installable() {
     std::error_code e;
-#ifdef _WIN32
+#ifdef __ANDROID__
+    (void)e;
+    return false;   // (Android installs an app's update itself: the page's .apk, opened)
+#elif defined(_WIN32)
     const fs::path dir = ExePath().parent_path();
     return fs::is_regular_file(dir / "recomp" / "tools" / "albw" / "recomp" / "build_module.py", e) && Writable(dir);
 #elif defined(__APPLE__)
@@ -2141,6 +2341,36 @@ bool Installable() {
     const char* image = std::getenv("APPIMAGE");
     return image && *image && fs::is_regular_file(FromUtf8(image), e) && Writable(FromUtf8(image).parent_path());
 #endif
+}
+
+// The points of a release's notes (Markdown), each one's first sentence, for the launcher's update page
+std::vector<std::string> NewsOf(const std::string& notes) {
+    std::vector<std::string> news;
+    std::istringstream all(notes);
+    for (std::string line; std::getline(all, line) && news.size() < 10;) {
+        if (line.rfind("- ", 0) != 0 && line.rfind("* ", 0) != 0) continue;
+        std::string text;
+        for (std::size_t i = 2; i < line.size(); i++) {
+            const char c = line[i];
+            if (c == '*' || c == '`' || c == '\r') continue;
+            if (c == '[') {   // a link: its words
+                const std::size_t end = line.find("](", i), close = end == std::string::npos ? end : line.find(')', end);
+                if (close != std::string::npos) {
+                    text += line.substr(i + 1, end - i - 1);
+                    i = close;
+                    continue;
+                }
+            }
+            text += c;
+        }
+        for (std::size_t dot = text.find(". "); dot != std::string::npos; dot = text.find(". ", dot + 1))
+            if (dot > 12) {
+                text.resize(dot + 1);
+                break;
+            }
+        if (text = Trim(text); !text.empty()) news.push_back(text);
+    }
+    return news;
 }
 
 // A release list's newest release above this version with a package for here: offered (apply: the Game tab shows it),
@@ -2180,7 +2410,7 @@ bool ReadOffer(const std::string& text, bool apply) {
     if (!version.empty() && (version[0] == 'v' || version[0] == 'V')) version.erase(0, 1);
     const bool installable = Installable();
     if (!apply) {   // (only one that Update now can put in place: a download page alone is not worth the launcher)
-        if (installable) std::fprintf(stderr, "launcher: A Link Between Screens %s waits (the last look found it)\n", version.c_str());
+        if (installable) Say("launcher: A Link Between Screens %s waits (the last look found it)\n", version.c_str());
         return installable;
     }
     std::string sha256 = best_asset->Str("digest");
@@ -2191,12 +2421,18 @@ bool ReadOffer(const std::string& text, bool apply) {
     S.update = Snapshot::Update::Available;
     S.update_version = version;
     S.update_page = best->Str("html_url");
+    S.update_news = NewsOf(best->Str("body"));
     S.update_url = best_asset->Str("browser_download_url");
     S.update_sha256 = sha256;
     S.update_size = static_cast<std::uint64_t>(best_asset->Num("size"));
     S.update_installable = installable;
     S.update_note = installable ? "A " + Megabytes(S.update_size) + " download. Your saves, settings, mods and the native code stay."
+#ifdef __ANDROID__
+                                : std::string("Download its .apk from the page and open it: Android installs it over this one. "
+                                              "Your saves, settings, mods and the native code stay.");
+#else
                                 : std::string("Download it from its page.");
+#endif
     S.dirty = true;
     return true;
 }
@@ -2207,17 +2443,28 @@ void CheckForUpdate() {
     std::string url = "https://api.github.com/repos/" ALBW_UPDATE_REPO "/releases?per_page=20";
     if (const char* u = std::getenv("ALBW_UPDATE_URL"); u && *u) url = u;
     if (url == "off") return;
-    const std::string curl = SystemTool("curl");
-    if (curl.empty()) return;
     std::error_code e;
     fs::create_directories(UpdateFolder(), e);
     const fs::path list = UpdateFolder() / "releases.json";
     fs::remove(list, e);
+#ifdef __ANDROID__   // (Android has no curl: the app's own request, as the bug reports'. Until 0.0.3 the app never looked: no
+                     // update was offered on a phone, 2026-12-12)
+    const int status = albw_android_http("GET", url.c_str(), "Accept: application/vnd.github+json\nUser-Agent: albs-launcher/" ALBW_NATIVE_VERSION "\n",
+                                         "", Utf8(list).c_str());
+    if (status != 200) {
+        UpdateLog("no release list from " + url + " (" + std::to_string(status) + ")");
+        fs::remove(list, e);
+        return;
+    }
+#else
+    const std::string curl = SystemTool("curl");
+    if (curl.empty()) return;
     if (!UpdateTool({curl, "-sSfL", "--max-time", "20", "--connect-timeout", "10", "-H", "Accept: application/vnd.github+json",
                      "-o", Utf8(list), url})) {
         UpdateLog("no release list from " + url);
         return;
     }
+#endif
     ReadOffer(ReadText(list), true);
 }
 
@@ -2467,82 +2714,12 @@ void OpenPage(const std::string& url) {
 #endif
 }
 
-// ---- Henriko Magnifico's ALBW 4K texture pack, downloaded from the Textures tab (the launcher's and the game's) ----
-// 2026-12-08, the user: its 4K and 1080p downloads (2.0b), both offered. Each zip holds ReShade files and an emulator's
-// user/load/textures/<title ID>/ folders: only the USA game's title folder is unpacked (zlib, each file's CRC checked),
-// beside the download, and becomes mods/textures/ALBW 4K/ once it is whole (either size: the other replaces it). A
-// folder of that name the player put there is never replaced: only one this made (its marker file, which names the
-// download). Where this can't download (Android, a build without zlib), the button opens the download in the browser.
-struct PackVariant { const char* url; std::uint64_t size; const char* name; };
-constexpr PackVariant Packs[2] = {
-    {"https://download.henrikomagnifico.dev/ALBW_4K/ALBW%204K%202.0b%20(4K).zip", 526066444, "ALBW 4K (4K)"},
-    {"https://download.henrikomagnifico.dev/ALBW_4K/ALBW%204K%202.0b%20(1080p).zip", 191955611, "ALBW 4K (1080p)"},
-};   // (their sizes, 2.0b's: the progress when the server does not say)
-std::atomic<int> pack_variant{0};   // the one being downloaded
-const PackVariant& Pack() { return Packs[pack_variant.load() == 1 ? 1 : 0]; }
-constexpr const char* PackName = "ALBW 4K";
-constexpr const char* PackTitle = "/textures/00040000000EC300/";   // the USA game's, the one alinkbetweenscreens plays
-constexpr const char* PackMarker = ".alinkbetweenscreens-download";
-
-struct PackJob {
-    std::mutex lock;
-    std::thread worker;
-    Child tool;          // curl, while it runs
-    bool cancel = false;
-    int state = 0;       // 0 none, 1 under way, 2 installed, 3 failed
-    std::string note;
-    float progress = -1.f;
-};
-PackJob& PJ() {
-    static PackJob* job = new PackJob;   // (never freed: no static destructor meets a running worker at exit)
-    return *job;
-}
-
-fs::path PackDownloads() { return FromUtf8(NativeMods::UserFolder()) / "albw" / "download"; }
-std::atomic<bool> pack_pending{false};   // (the worker: the download waits for the next start)
-fs::path PackFolder() { return FromUtf8(NativeMods::TexturePackFolder()) / FromUtf8(PackName); }
-
-void PackStatus(int state, const std::string& note, float progress = -1.f) {
-    std::scoped_lock lock{PJ().lock};
-    PJ().state = state;
-    PJ().note = note;
-    PJ().progress = progress;
-}
-bool PackCanceled() {
-    std::scoped_lock lock{PJ().lock};
-    return PJ().cancel;
-}
-
-// curl, waited for: its output to `out`, or with `file` the file's growth against `total` as the progress
-bool PackTool(const std::vector<std::string>& argv, const fs::path& file, std::uint64_t total, std::string* out = nullptr) {
-    Child c;
-    if (!Spawn(argv, {}, out != nullptr, {}, true, c)) return false;
-    {
-        std::scoped_lock lock{PJ().lock};
-        if (PJ().cancel) Kill(c);
-        PJ().tool = c;
-    }
-    if (out) ReadLines(c, [out](const std::string& line) { *out += line + "\n"; });
-    int code;
-    while ((code = Poll(c, false)) == -1) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
-        if (file.empty() || !total) continue;
-        std::error_code e;
-        const std::uint64_t size = fs::exists(file, e) ? fs::file_size(file, e) : 0;
-        PackStatus(1, "Downloading: " + Megabytes(size) + " of " + Megabytes(total),
-                   std::min(1.f, static_cast<float>(size) / static_cast<float>(total)));
-    }
-    {
-        std::scoped_lock lock{PJ().lock};
-        PJ().tool = Child{};
-    }
-    Close(c);
-    return code == 0;
-}
-
+// ---- zip files (the randomizer's release) ----
 #ifdef ALBW_HAVE_ZLIB
-// The zip's files under PackTitle, into `to`: "" when all are there and whole, else what went wrong
-std::string UnpackPack(const fs::path& zip, const fs::path& to) {
+// A zip's files under a folder of it (`under`, empty: all of them), into `to`: "" when all are there and whole, else what
+// went wrong. step: the files done, how many there are, and the part of their bytes (0 to 1)
+std::string Unzip(const fs::path& zip, const fs::path& to, const std::string& under, const std::function<bool()>& canceled,
+                  const std::function<void(std::size_t, std::size_t, float)>& step) {
     const std::string damaged = "The download is damaged. Try again.";
     std::ifstream f(zip, std::ios::binary);
     if (!f) return "The download could not be opened.";
@@ -2583,9 +2760,9 @@ std::string UnpackPack(const fs::path& zip, const fs::path& to) {
         if (p + 46 + name_size > dir.size()) return damaged;
         const std::string name(reinterpret_cast<const char*>(&dir[p + 46]), name_size);
         p += 46 + name_size + u16(&dir[p + 30]) + u16(&dir[p + 32]);
-        const std::size_t title = name.find(PackTitle);
-        if (title == std::string::npos || name.back() == '/') continue;
-        const std::string rel = name.substr(title + std::strlen(PackTitle));
+        const std::size_t title = name.find(under);
+        if (title == std::string::npos || name.empty() || name.back() == '/') continue;
+        const std::string rel = name.substr(title + under.size());
         bool safe = !rel.empty() && rel.find_first_of("\\:") == std::string::npos;   // never out of the pack's folder
         for (std::size_t s = 0; safe && s <= rel.size();) {
             std::size_t e = rel.find('/', s);
@@ -2595,19 +2772,19 @@ std::string UnpackPack(const fs::path& zip, const fs::path& to) {
             s = e + 1;
         }
         if (!safe) {
-            std::fprintf(stderr, "[textures] %s: left out of the pack: %s\n", Pack().name, name.c_str());
+            Say("launcher: left out of a download: %s\n", name.c_str());
             continue;
         }
         if (method != 0 && method != 8) return "The download's zip uses a compression this can't unpack.";
         files.push_back({rel, method, crc, packed, unpacked, at});
         total += unpacked;
     }
-    if (files.empty()) return "The download holds no textures for this game.";
+    if (files.empty()) return "The download holds nothing for this game.";
     std::uint64_t done = 0;
     std::vector<unsigned char> in(1 << 18), out(1 << 18);
     for (std::size_t n = 0; n < files.size(); ++n) {
         const Entry& entry = files[n];
-        if (PackCanceled()) return "Canceled.";
+        if (canceled()) return "Canceled.";
         unsigned char local[30];
         f.seekg(entry.at);
         f.read(reinterpret_cast<char*>(local), sizeof local);
@@ -2619,7 +2796,7 @@ std::string UnpackPack(const fs::path& zip, const fs::path& to) {
         std::error_code e;
         fs::create_directories(path.parent_path(), e);
         std::ofstream o(path, std::ios::binary | std::ios::trunc);
-        if (!o) return "A file of the pack could not be written: " + entry.rel;
+        if (!o) return "A file could not be written: " + entry.rel;
         z_stream z{};
         if (entry.method == 8 && inflateInit2(&z, -MAX_WBITS) != Z_OK) return "The download could not be unpacked.";
         uLong crc = crc32(0L, Z_NULL, 0);
@@ -2656,121 +2833,360 @@ std::string UnpackPack(const fs::path& zip, const fs::path& to) {
         if (entry.method == 8) inflateEnd(&z);
         o.close();
         if (bad || written != entry.size || crc != entry.crc) return damaged;
-        if (!o) return "A file of the pack could not be written: " + entry.rel;
+        if (!o) return "A file could not be written: " + entry.rel;
         done += entry.size;
-        PackStatus(1, "Unpacking: " + std::to_string(n + 1) + " of " + std::to_string(files.size()) + " files",
-                   total ? static_cast<float>(static_cast<double>(done) / static_cast<double>(total)) : 0.f);
+        step(n + 1, files.size(), total ? static_cast<float>(static_cast<double>(done) / static_cast<double>(total)) : 0.f);
     }
-    std::ofstream(to / PackMarker, std::ios::binary) << Pack().url << "\n";
     return {};
 }
 #endif
 
-void StartPackDownload(int variant) {
-    PackJob& job = PJ();
+// ---- the randomizer (the MODS tab; discussion #14): rickfay's A Link Between Worlds Randomizer ----
+// github.com/rickfay/z17-randomizer, GPL-2.0, its v0.4.0: a program of its own, not part of this one. The launcher
+// downloads its release the first time (pinned by SHA-256), writes the player's options as one of its presets, and runs it
+// on the player's dump (the USA release: the only one it takes). What it makes is a game mod (a code patch, an exheader
+// and changed files): it goes to mods/game/Randomizer <seed>/ with a marker (NativeMods::SeedMarker) that names the seed,
+// and the spoiler log it wrote beside it. Only one seed is on at a time; on, the game is started with that seed's own
+// saves and quick save (user/albw/randomizer/saves/<its folder>/) and without save sync, so the normal game's are never
+// touched (StartGame). Its program waits for Enter at the end: it is ended once it has said it is done.
+constexpr const char* RandomizerVersion = "v0.4.0";
+constexpr const char* RandomizerPageUrl = "https://github.com/rickfay/z17-randomizer";
+#if defined(_WIN32) && defined(_M_X64) || defined(_WIN32) && defined(__x86_64__)
+constexpr const char* RandomizerZip = "albwr-x86_64-pc-windows-gnu.zip";
+constexpr const char* RandomizerSha = "3542a65e145cdaddf863b4a18799e9181691c320aaf4cf0c4bf2cedfdc1c3b6b";
+#elif defined(__APPLE__) && defined(__aarch64__)
+constexpr const char* RandomizerZip = "albwr-aarch64-apple-darwin.zip";
+constexpr const char* RandomizerSha = "2f2b6514994e052f2ae2396c69ae0ff4cc32234415b81db75e11be590697a462";
+#elif defined(__linux__) && !defined(__ANDROID__) && defined(__x86_64__)
+constexpr const char* RandomizerZip = "albwr-x86_64-unknown-linux-musl.zip";
+constexpr const char* RandomizerSha = "30b38d5ebedfde5f808933df3c6e4d270a9adb2df7b22f5a51fd9be306997f99";
+#elif defined(__linux__) && !defined(__ANDROID__) && defined(__aarch64__)
+constexpr const char* RandomizerZip = "albwr-aarch64-unknown-linux-musl.zip";
+constexpr const char* RandomizerSha = "8f63821d9ae72d684f2bf218f7e89e5f1d8e0fdc439ec9dec4ca58a863e50356";
+#else
+constexpr const char* RandomizerZip = "";   // (Android: no program can be run from a download there)
+constexpr const char* RandomizerSha = "";
+#endif
+#ifdef _WIN32
+constexpr const char* RandomizerExe = "albw-randomizer.exe";
+#else
+constexpr const char* RandomizerExe = "albw-randomizer";
+#endif
+
+struct RandomizerJob {
+    std::mutex lock;
+    std::thread worker;
+    Child tool;          // curl or the randomizer, while it runs
+    bool cancel = false;
+    int state = 0;       // Randomizer::Snapshot::state
+    bool added = false;  // Randomizer::Snapshot::added
+    std::string note;
+    float progress = -1.f;
+    std::atomic<unsigned> changes{1};
+};
+RandomizerJob& RJ() {
+    static RandomizerJob* job = new RandomizerJob;   // (never freed, as PJ)
+    return *job;
+}
+fs::path RandomizerFolder() { return FromUtf8(NativeMods::UserFolder()) / "albw" / "randomizer"; }
+void RandomizerStatus(int state, const std::string& note, float progress = -1.f, bool added = false) {
+    {
+        std::scoped_lock lock{RJ().lock};
+        RJ().state = state;
+        RJ().added = added;
+        RJ().note = note;
+        RJ().progress = progress;
+    }
+    RJ().changes++;
+}
+bool RandomizerCanceled() {
+    std::scoped_lock lock{RJ().lock};
+    return RJ().cancel;
+}
+// a seed is one of the game mods: the folder of the one that is on, or empty
+std::string ActiveSeed() {
+    for (const auto& mod : NativeMods::GameMods())
+        if (NativeMods::Plays(mod) && !NativeMods::SeedTitle(mod).empty()) return mod.name;
+    return {};
+}
+void UseSeed(const std::string& folder) {
+    for (const auto& mod : NativeMods::GameMods())
+        if (!NativeMods::SeedTitle(mod).empty() && mod.enabled != (mod.name == folder)) NativeMods::SetModEnabled(mod.name, mod.name == folder);
+    Say("launcher: randomizer: %s\n", folder.empty() ? "the normal game" : folder.c_str());
+    RJ().changes++;
+}
+std::vector<int> RandomizerValues() {
+    namespace Rz = ALBW::Randomizer;
+    const AlbwIni::File file(Utf8(S.settings));
+    std::vector<int> v;
+    for (const Rz::Option& o : Rz::Options) {
+        const int n = static_cast<int>(file.Number("randomizer", o.key, o.standard));
+        v.push_back(o.kind == Rz::Kind::Number ? std::clamp(n, o.low, o.high) : o.kind == Rz::Kind::Toggle ? (n != 0) : std::clamp(n, 0, Rz::CountOf(o.names) - 1));
+    }
+    return v;
+}
+// a child's output a line at a time, the child known to a cancel; its exit code
+int RandomizerTool(const std::vector<std::string>& argv, const fs::path& cwd, const std::function<bool(const std::string&)>& line) {
+    Child c;
+    if (!Spawn(argv, cwd, true, {}, true, c)) return -1;
+    {
+        std::scoped_lock lock{RJ().lock};
+        if (RJ().cancel) Kill(c);
+        RJ().tool = c;
+    }
+    ReadLines(c, [&](const std::string& text) { if (line && line(text)) Kill(c); });
+    const int code = Poll(c, true);
+    {
+        std::scoped_lock lock{RJ().lock};
+        RJ().tool = Child{};
+    }
+    Close(c);
+    return code;
+}
+
+// The seed made and put in the mods folder: "" and its folder in `made`, else what went wrong
+std::string MakeSeed(const std::string& game, const std::string& number, const std::vector<int>& values, std::string& made) {
+#ifndef ALBW_HAVE_ZLIB
+    return "This build can't unpack zip files.";
+#else
+    namespace Rz = ALBW::Randomizer;
+    std::error_code e;
+    if (game.empty()) return "Choose your game file first (Game files, on the start screen).";
+    if (const std::string why = CheckGame(game); !why.empty()) return why;
+    if (g_release != ALBW_USA) return "The randomizer takes only the USA game.";
+    const std::string ext = Lower(Utf8(FromUtf8(game).extension()));
+    if (ext == ".zcci" || ext == ".zcxi") return "The randomizer can't read a compressed game file: it needs the .3ds, .cci or .cxi.";
+    const fs::path dir = RandomizerFolder(), tool = dir / RandomizerVersion, exe = tool / RandomizerExe;
+    if (!fs::exists(exe, e)) {
+        const std::string curl = SystemTool("curl");
+        if (curl.empty()) return "Downloading the randomizer needs curl, which this system does not have.";
+        const std::string url = std::string(RandomizerPageUrl) + "/releases/download/" + RandomizerVersion + "-release/" + RandomizerZip;
+        const fs::path zip = dir / "download.zip", unpacked = dir / "unpacked";
+        fs::create_directories(dir, e);
+        fs::remove(zip, e);
+        fs::remove_all(unpacked, e);
+        RandomizerStatus(1, "Downloading the randomizer", .02f);
+        Say("launcher: randomizer: downloading %s\n", url.c_str());
+        const int code = RandomizerTool({curl, "-sSfL", "--retry", "2", "--connect-timeout", "30", "-o", Utf8(zip), url}, {}, {});
+        if (RandomizerCanceled()) return "Canceled.";
+        if (code != 0) return "The randomizer could not be downloaded. Check the internet connection.";
+        if (Lower(Sha256(zip)) != RandomizerSha) { fs::remove(zip, e); return "The randomizer's download is damaged. Try again."; }
+        const std::string why = Unzip(zip, unpacked, "", RandomizerCanceled, [](std::size_t, std::size_t, float) {});
+        fs::remove(zip, e);
+        if (!why.empty()) { fs::remove_all(unpacked, e); return why; }
+#ifndef _WIN32
+        fs::permissions(unpacked / RandomizerExe, fs::perms::owner_exec | fs::perms::group_exec | fs::perms::others_exec, fs::perm_options::add, e);
+#endif
+        fs::remove_all(tool, e);
+        fs::rename(unpacked, tool, e);
+        if (e || !fs::exists(exe, e)) return "The randomizer could not be unpacked.";
+    }
+    // the preset: the player's options by the randomizer's names
+    std::string preset = std::string("{\n  \"seed\": ") + (number.empty() ? "0" : number) + ",\n  \"version\": \"" + RandomizerVersion + "\",\n  \"settings\": {\n";
+    for (int i = 0; i < Rz::OptionCount; ++i) {
+        const Rz::Option& o = Rz::Options[i];
+        const int v = values[static_cast<std::size_t>(i)];
+        preset += std::string("    \"") + o.key + "\": " +
+                  (o.kind == Rz::Kind::Toggle ? (v ? "true" : "false") : o.kind == Rz::Kind::Number ? std::to_string(v) : "\"" + Rz::Nth(o.values, v) + "\"") + ",\n";
+    }
+    preset += "    \"user_exclusions\": []\n  }\n}\n";
+    const fs::path out = dir / "out";
+    fs::remove_all(out, e);
+    fs::create_directories(out, e);
+    fs::create_directories(tool / "presets", e);
+    const std::string rom = Utf8(fs::absolute(FromUtf8(game), e).lexically_normal());
+    if (!WriteText(tool / "presets" / "ALinkBetweenScreens.json", preset) ||
+        !WriteText(tool / "config.json", "{\n  \"rom\": \"" + JsonEscape(rom) + "\",\n  \"output\": \"" + JsonEscape(Utf8(fs::absolute(out, e))) + "\"\n}\n"))
+        return "The randomizer's options could not be written.";
+    struct Step { const char* says; const char* note; float at; };
+    static constexpr Step steps[] = {
+        {"Calculating Seed Info", "Shuffling the items", .05f}, {"Generating Playthrough", "Checking that it can be finished", .12f},
+        {"Generating Hints", "Writing the hints", .16f}, {"Loading ROM", "Reading your game", .2f}, {"Patching Randomized", "Placing the items", .25f},
+        {"Patching Course", "Placing the items", .35f}, {"Building Replacement", "Making its files (about 20 seconds)", .45f}, {"Writing Patch", "Writing its files", .95f}};
+    bool done = false;
+    std::string trouble;
+    RandomizerStatus(1, "Starting the randomizer", .03f);
+    RandomizerTool({Utf8(exe), "--preset", "ALinkBetweenScreens"}, tool, [&](const std::string& text) {
+        for (const Step& s : steps) if (text.find(s.says) != std::string::npos) RandomizerStatus(1, s.note, s.at);
+        if (text.find("[ERROR]") != std::string::npos && trouble.empty()) trouble = Trim(text.substr(text.find("[ERROR]") + 7));
+        done |= text.find("Successfully Generated") != std::string::npos;
+        return done;   // (it waits for Enter now: ended)
+    });
+    if (RandomizerCanceled()) return "Canceled.";
+    const fs::path mod = out / "00040000000EC300";
+    if (!done || !fs::exists(mod / "code.ips", e)) {
+        Say("launcher: randomizer: it failed: %s\n", trouble.empty() ? "no word why" : trouble.c_str());
+        if (!number.empty() && !trouble.empty()) return "Seed " + number + " can't be made with these options. Try another number, or leave it empty for any.";
+        return trouble.empty() ? "The randomizer stopped without making a seed." : "The randomizer could not make the seed: " + trouble;
+    }
+    std::string spoiler;
+    for (const auto& f : fs::directory_iterator(out, e)) if (f.path().extension() == ".json") spoiler = ReadText(f.path());
+    const std::string seed = JsonValue(spoiler, "seed"), hash = JsonValue(spoiler, "hash");
+    const fs::path mods = FromUtf8(NativeMods::GameModFolder());
+    fs::create_directories(mods, e);
+    made = "Randomizer " + (seed.empty() ? std::string("seed") : seed);
+    for (int n = 2; fs::exists(mods / FromUtf8(made), e); ++n) made = "Randomizer " + seed + " (" + std::to_string(n) + ")";
+    WriteText(mod / "spoiler.json", spoiler);
+    if (!WriteText(mod / NativeMods::SeedMarker, "{\n \"seed\": \"" + JsonEscape(seed) + "\",\n \"hash\": \"" + JsonEscape(hash) + "\",\n \"randomizer\": \"" +
+                                                    RandomizerPageUrl + " " + RandomizerVersion + "\"\n}\n"))
+        return "The seed could not be written.";
+    fs::rename(mod, mods / FromUtf8(made), e);
+    if (e) return "The seed could not be put in the game mods folder: " + e.message();
+    fs::remove_all(out, e);
+    return {};
+#endif
+}
+
+void StartRandomizer(const std::string& typed) {
+    RandomizerJob& job = RJ();
+    std::string game;
+    { std::scoped_lock lock{S.lock}; game = S.game; }
     {
         std::scoped_lock lock{job.lock};
         if (job.state == 1) return;
-        pack_variant = variant;
         job.state = 1;
-        job.note = "Starting the download";
+        job.added = false;
+        job.note = "Starting";
         job.progress = 0.f;
         job.cancel = false;
     }
+    job.changes++;
+    std::string number;
+    for (const char c : typed) if (c >= '0' && c <= '9') number += c;
+    number.erase(0, std::min(number.find_first_not_of('0'), number.size()));
+    if (number.size() > 10 || std::strtoull(number.c_str(), nullptr, 10) > 0xFFFFFFFFull) number = "4294967295";
     if (job.worker.joinable()) job.worker.join();
-    job.worker = std::thread([] {
+    job.worker = std::thread([game, number, values = RandomizerValues()] {
         const auto started = std::chrono::steady_clock::now();
-        const fs::path dir = PackDownloads(), zip = dir / "albw-4k.zip", unpacked = dir / "albw-4k";
-        const PackVariant& pack = Pack();
-        std::error_code e;
-        const std::string error = [&]() -> std::string {
-#ifndef ALBW_HAVE_ZLIB
-            return "This build can't unpack zip files.";
-#else
-            const std::string curl = SystemTool("curl");
-            if (curl.empty()) return "Downloading needs curl, which this system does not have.";
-            if (fs::exists(PackFolder(), e) && !fs::exists(PackFolder() / PackMarker, e)) {
-                return "A folder named \"" + std::string(PackName) + "\" is already in the texture packs folder.";
-            }
-            fs::create_directories(dir, e);
-            fs::remove(zip, e);
-            fs::remove_all(unpacked, e);
-            std::uint64_t total = pack.size;   // the server's size, the last one after any redirect
-            std::string head;
-            if (PackTool({curl, "-sSIL", "--connect-timeout", "15", "--max-time", "30", pack.url}, {}, 0, &head)) {
-                std::size_t at = 0;
-                while ((at = Lower(head).find("content-length:", at)) != std::string::npos) {
-                    at += 15;
-                    const unsigned long long n = std::strtoull(head.c_str() + at, nullptr, 10);
-                    if (n) total = n;
-                }
-            }
-            std::fprintf(stderr, "[textures] %s: downloading %s from download.henrikomagnifico.dev\n", pack.name,
-                         Megabytes(total).c_str());
-            if (!PackTool({curl, "-sSfL", "--retry", "2", "--connect-timeout", "30", "-o", Utf8(zip), pack.url}, zip, total)) {
-                return PackCanceled() ? "Canceled." : "The download failed. Check the internet connection.";
-            }
-            std::fprintf(stderr, "[textures] %s: downloaded %s, unpacking\n", pack.name,
-                         Megabytes(fs::file_size(zip, e)).c_str());
-            PackStatus(1, "Unpacking", 0.f);
-            if (const std::string why = UnpackPack(zip, unpacked); !why.empty()) return why;
-            // this button's earlier copy (its marker: checked above) moved aside whole, or not at all: while the game
-            // has its files open (a player's 2026-12-08: the game running, the folder could not go, and the pack "could
-            // not be put in the texture packs folder"), the new one waits beside the downloads and takes its place at
-            // the next start (NativeMods::Boot)
-            std::error_code e2;
-            if (fs::exists(PackFolder(), e2)) {
-                const fs::path old = dir / "previous-pack";
-                fs::remove_all(old, e2);
-                fs::rename(PackFolder(), old, e);
-                if (e) {
-                    const fs::path pending = dir / "pending-pack";
-                    fs::remove_all(pending, e2);
-                    e.clear();
-                    fs::rename(unpacked, pending, e);
-                    if (e) return "The pack could not be put in the texture packs folder: " + e.message();
-                    std::ofstream(pending / ".target", std::ios::binary) << PackName;
-                    pack_pending = true;
-                    return {};
-                }
-                fs::remove_all(old, e2);
-            }
-            e.clear();
-            fs::rename(unpacked, PackFolder(), e);
-            if (e) return "The pack could not be put in the texture packs folder: " + e.message();
-            return {};
-#endif
-        }();
-        fs::remove(zip, e);
-        fs::remove_all(unpacked, e);
-        const long seconds = static_cast<long>(
-            std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - started).count());
+        std::string made;
+        const std::string error = MakeSeed(game, number, values, made);
+        const long seconds = static_cast<long>(std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - started).count());
         if (error == "Canceled.") {
-            std::fprintf(stderr, "[textures] %s: canceled after %ld s\n", Pack().name, seconds);
-            PackStatus(0, "");
+            RandomizerStatus(0, "");
         } else if (!error.empty()) {
-            std::fprintf(stderr, "[textures] %s: not installed (%ld s): %s\n", Pack().name, seconds, error.c_str());
-            PackStatus(3, error);
+            Say("launcher: randomizer: no seed (%ld s): %s\n", seconds, error.c_str());
+            RandomizerStatus(3, error);
         } else {
-            std::fprintf(stderr, "[textures] %s: installed in mods/textures/%s/ (%ld s)\n", Pack().name, PackName, seconds);
-            if (pack_pending) std::fprintf(stderr, "[textures] %s: the pack in use: the new one takes its place at the next start\n", Pack().name);
-            PackStatus(2, pack_pending ? "Downloaded: it takes the old one's place the next time the game starts." : "Installed: it's in the list above.");
-            pack_pending = false;
+            UseSeed(made);
+            Say("launcher: randomizer: %s made in %ld s\n", made.c_str(), seconds);
+            RandomizerStatus(2, "Ready: press Play on the start screen and begin a new file. Where everything is: spoiler.json in its folder (Open the mods folder, above).");
         }
     });
 }
+// ---- Archipelago (the MODS tab; discussion #24): a game of a multiworld, played with its own client (archipelago.cpp) ----
+// The add-on (github.com/randomsalience/albw-archipelago) patches the player's dump itself and makes a zip with a mod's folder in
+// it, 00040000000EC300; its mod_path setting puts that folder where it is told as well. Either way it becomes a seed here:
+// "Archipelago <player> <seed>" in the game mods folder, with the randomizer's marker, so it is chosen, played and given its own
+// saves as the randomizer's seeds are. The same game patched again takes its old folder's place and keeps its saves.
+constexpr const char* ArchipelagoPageUrl = "https://github.com/randomsalience/albw-archipelago";
+constexpr const char* ArchipelagoFolder = "00040000000EC300";
 
-void CancelPackDownload() {
-    std::scoped_lock lock{PJ().lock};
-    if (PJ().state != 1) return;
-    PJ().cancel = true;
-    Kill(PJ().tool);
+// The mod's folder `from`, moved into the game mods folder as a seed: "" and its name in `made`, else what went wrong
+std::string TakeArchipelago(const fs::path& from, std::string& made) {
+    const NativeMods::ArchipelagoGame game = NativeMods::ArchipelagoOf(Utf8(from) + "/");
+    if (!game.found) return "That isn't an Archipelago game for A Link Between Worlds.";
+    std::string player;
+    for (const char c : game.player) player += std::isalnum(static_cast<unsigned char>(c)) || c == '-' || c == '_' || c == ' ' ? c : '_';
+    player = Trim(player);
+    made = "Archipelago " + (player.empty() ? std::string("player") : player) + " " + std::to_string(game.seed);
+    const fs::path to = FromUtf8(NativeMods::GameModFolder()) / FromUtf8(made), old = RandomizerFolder() / "archipelago.old";
+    std::error_code e;
+    if (!WriteText(from / NativeMods::SeedMarker, "{\n \"seed\": \"" + std::to_string(game.seed) + "\",\n \"hash\": \"" + JsonEscape(game.player) +
+                                                      "\",\n \"archipelago\": \"" + ArchipelagoPageUrl + "\"\n}\n"))
+        return "The Archipelago game could not be written.";
+    fs::create_directories(old.parent_path(), e);
+    fs::remove_all(old, e);
+    e.clear();
+    const bool again = fs::exists(to, e);
+    if (again) fs::rename(to, old, e);
+    if (!e) fs::rename(from, to, e);
+    if (e) {
+        const std::string why = e.message();
+        if (again && !fs::exists(to, e)) fs::rename(old, to, e);
+        return "The Archipelago game could not be put in the game mods folder: " + why;
+    }
+    fs::remove_all(old, e);
+    Say("launcher: archipelago: %s %s\n", made.c_str(), again ? "made again" : "added");
+    return {};
+}
+void ArchipelagoStatus(int state, const std::string& note, float progress = -1.f) { RandomizerStatus(state, note, progress, true); }
+constexpr const char* ArchipelagoReady = "Ready: press Play on the start screen, begin a new file, and connect in Archipelago's client.";
+
+// The button: the zip the add-on made, unpacked on the randomizer's thread
+void AddArchipelago() {
+    RandomizerJob& job = RJ();
+    { std::scoped_lock lock{job.lock}; if (job.state == 1) return; }
+    const std::string chosen = BrowseFile("", "The .zip Archipelago made from your .apalbw file", "Archipelago games", {"zip", "apalbw"});
+    if (chosen.empty()) return;
+    if (Lower(Utf8(FromUtf8(chosen).extension())) == ".apalbw") {
+        ArchipelagoStatus(3, "Open the .apalbw file with Archipelago first: it makes a .zip beside it. Add that one here.");
+        return;
+    }
+#ifndef ALBW_HAVE_ZLIB
+    ArchipelagoStatus(3, "This build can't unpack a zip.");
+#else
+    { std::scoped_lock lock{job.lock}; job.cancel = false; }
+    ArchipelagoStatus(1, "Unpacking", 0.f);
+    if (job.worker.joinable()) job.worker.join();
+    job.worker = std::thread([chosen] {
+        const fs::path unpacked = RandomizerFolder() / "archipelago.new";
+        std::error_code e;
+        fs::remove_all(unpacked, e);
+        std::string made, error = Unzip(FromUtf8(chosen), unpacked, std::string(ArchipelagoFolder) + "/", RandomizerCanceled,
+                                        [](std::size_t, std::size_t, float part) { ArchipelagoStatus(1, "Unpacking", part); });
+        if (const std::size_t at = error.find("The download"); at == 0) error = "The zip" + error.substr(12);   // (Unzip's words are a download's)
+        if (error.empty()) error = TakeArchipelago(unpacked, made);
+        fs::remove_all(unpacked, e);
+        if (error == "Canceled.") ArchipelagoStatus(0, "");
+        else if (!error.empty()) {
+            Say("launcher: archipelago: not added: %s\n", error.c_str());
+            ArchipelagoStatus(3, error);
+        } else {
+            UseSeed(made);
+            ArchipelagoStatus(2, ArchipelagoReady);
+        }
+    });
+#endif
 }
 
-// The launcher or the game closing: a download under way stopped, its worker joined
-void StopPackDownload() {
-    CancelPackDownload();
-    if (PJ().worker.joinable()) PJ().worker.join();
+// The folder the add-on's mod_path setting put in the game mods folder: taken once nothing in it has changed for three looks,
+// one a second (it copies some 400 files), or at once (`now`: Play). "" or why it can't be played yet.
+std::string AdoptArchipelago(bool now) {
+    static std::uintmax_t last = 0;
+    static int still = 0;
+    const fs::path from = FromUtf8(NativeMods::GameModFolder()) / ArchipelagoFolder;
+    std::error_code e;
+    if (!NativeMods::ArchipelagoOf(Utf8(from) + "/").found) { last = 0; still = 0; return {}; }
+    { std::scoped_lock lock{RJ().lock}; if (RJ().state == 1) return now ? "Wait until the seed is ready." : ""; }
+    std::uintmax_t sum = 1;
+    for (fs::recursive_directory_iterator it(from, e), end; !e && it != end; it.increment(e)) {
+        std::error_code x;
+        if (it->is_regular_file(x)) sum += 1 + it->file_size(x);
+    }
+    if (sum != last) { last = sum; still = 0; if (!now) return {}; }
+    if (!now && ++still < 3) return {};
+    std::string made;
+    const std::string error = TakeArchipelago(from, made);
+    last = 0;
+    still = 0;
+    if (!error.empty()) {
+        Say("launcher: archipelago: %s\n", error.c_str());
+        return error;
+    }
+    UseSeed(made);
+    ArchipelagoStatus(2, ArchipelagoReady);
+    return {};
+}
+
+void CancelRandomizer() {
+    std::scoped_lock lock{RJ().lock};
+    if (RJ().state != 1) return;
+    RJ().cancel = true;
+    Kill(RJ().tool);
+}
+void StopRandomizer() {
+    CancelRandomizer();
+    if (RJ().worker.joinable()) RJ().worker.join();
 }
 
 // ---- (3DNewLand's 60 FPS patch installer is not here: A Link Between Worlds runs at 60 itself) ----
@@ -2795,7 +3211,7 @@ void ReportLog(const std::string& text) {
     fs::create_directories(S.user / "albw", e);
     std::ofstream f(S.user / "albw" / "report.log", std::ios::binary | std::ios::app);
     f << text << "\n";
-    std::fprintf(stderr, "report: %s\n", text.c_str());
+    Say("report: %s\n", text.c_str());
 }
 
 // The game's own session log ("alinkbetweenscreens_2026-11-22_17-58-50.log"); "" in the launcher, which writes none
@@ -2820,6 +3236,8 @@ bool ReportCanceled() {
 bool ReportOption() {
 #ifdef __ANDROID__
     return *ALBW_REPORT_CLIENT_ID != 0;
+#elif defined(__SWITCH__)
+    return false;   // nothing here to send one with: the log is copied from the SD card
 #else
     static const bool curl = !SystemTool("curl").empty();
     return *ALBW_REPORT_CLIENT_ID != 0 && curl;
@@ -3175,10 +3593,10 @@ std::string IssueBody(const ReportFields& f, const std::vector<std::string>& lin
     body += "\n### Your setup\n\n" + or_none(f.setup) +
             "\n\n### Screenshots or video\n\n" + or_none(f.media) +
             "\n\n### Before you send it\n\n"
-            "- [x] I'm playing my own decrypted dump of The Legend of Zelda: A Link Between Worlds (USA or Europe)\n"
+            "- [x] I'm playing my own decrypted dump of The Legend of Zelda: A Link Between Worlds (USA, Europe or Japan)\n"
             "- [x] The log I attached is from the play session where the problem happened, not from a later start of "
             "the game (I checked its date and time)\n\n"
-            "<sub>Sent from A Link Between Screens' REPORT tab, in " + std::string(S.in_game ? "the game's menu" : "the launcher") +
+            "<sub>Sent from A Link Between Screens' Report page, in " + std::string(S.in_game ? "the game's menu" : "the launcher") +
             " (A Link Between Screens " ALBW_NATIVE_VERSION ").</sub>\n";
     return body;
 }
@@ -3371,7 +3789,7 @@ void WriteDirect() {
             " <key>CFBundleIconFile</key><string>alinkbetweenscreens</string>\n"
             "</dict>\n</plist>\n";
         if (ReadText(plist) != info && !WriteText(plist, info)) {
-            std::fprintf(stderr, "launcher: could not write %s\n", Utf8(plist).c_str());
+            Say("launcher: could not write %s\n", Utf8(plist).c_str());
             return;
         }
         const fs::path icon = AppBundle() / "Contents" / "Resources" / "alinkbetweenscreens.icns",
@@ -3387,7 +3805,7 @@ void WriteDirect() {
         temp += ".new";
         if (!WriteText(temp, content)) {
             fs::remove(temp, e);
-            std::fprintf(stderr, "launcher: could not write %s\n", Utf8(path).c_str());
+            Say("launcher: could not write %s\n", Utf8(path).c_str());
             return;
         }
         fs::path old;
@@ -3405,10 +3823,10 @@ void WriteDirect() {
             std::error_code ignored;
             fs::remove(temp, ignored);
             if (!old.empty()) fs::rename(old, path, ignored);
-            std::fprintf(stderr, "launcher: could not write %s (%s)\n", Utf8(path).c_str(), e.message().c_str());
+            Say("launcher: could not write %s (%s)\n", Utf8(path).c_str(), e.message().c_str());
             return;
         }
-        std::fprintf(stderr, "launcher: wrote %s\n", Utf8(path).c_str());
+        Say("launcher: wrote %s\n", Utf8(path).c_str());
     }
     std::scoped_lock lock{S.lock};
 #ifdef __APPLE__
@@ -3483,6 +3901,7 @@ bool StartGame() {
     // the bottom screen on a second display, a dual-screen handheld's lower screen (Android: video.c's bottom output;
     // Linux: the panel the compositor leases, second_display_lease.c)
     if (file.Bool("native", "bottom_display", false)) args.push_back("--bottom-display=on");
+    if (file.Bool("native", "bottom_swap", false)) args.push_back("--bottom-swap=on");   // (Android: the screens swapped)
     args.insert(args.end(), game_options.begin(), game_options.end());
 #ifdef __ANDROID__
     {   // a GPU driver the player installed (the GPU driver section)
@@ -3490,10 +3909,23 @@ bool StartGame() {
         if (S.gpu_driver_option && !S.gpu_driver.empty()) args.push_back("--gpu-driver=" + S.gpu_driver);
     }
     {   // the app again, as the game (main.c starts its session's log there, user/logs); this process ends
-        std::fprintf(stderr, "launcher: starting the game\n");
+        Say("launcher: starting the game\n");
         std::vector<const char*> argv;
         for (std::size_t i = 1; i < args.size(); ++i) argv.push_back(args[i].c_str());
         albw_android_relaunch(static_cast<int>(argv.size()), argv.data());
+    }
+#endif
+#ifdef __SWITCH__
+    {   // the game in this same program once the launcher has closed (main.c): the Switch starts no second one
+        std::fprintf(stderr, "launcher: starting the game\n");
+        setenv("ALBW_STARTED_BY", started_by, 1);
+        std::vector<const char*> argv;
+        for (const std::string& a : args) argv.push_back(a.c_str());
+        albw_nx_play(static_cast<int>(argv.size()), argv.data());
+        video_keep_open();   // its window is the game's next
+        std::scoped_lock lock{S.lock};
+        S.quit = true;
+        return true;
     }
 #endif
     // The game writes its own log, one file for each session (user/logs, runtime/log.c; until 2026-11-19 this handle's
@@ -3503,12 +3935,41 @@ bool StartGame() {
 #else
     setenv("ALBW_STARTED_BY", started_by, 1);
 #endif
+    // a randomizer seed on: the game with that seed's own saves and quick save, and no save sync (the server has the normal
+    // game's). Set for the game's process only: the launcher's own saves (the import, the sync) stay the normal game's
+    if (*RandomizerZip && !AdoptArchipelago(true).empty()) return false;   // (never with the normal game's saves)
+    const std::string seed = std::getenv("PWR_SAVE_DIR") ? std::string() : ActiveSeed();
+    const auto set = [](const char* name, const std::string& value) {
+#ifdef _WIN32
+        _putenv_s(name, value.c_str());
+#else
+        if (value.empty()) unsetenv(name); else setenv(name, value.c_str(), 1);
+#endif
+    };
+    const bool sync_was_off = std::getenv("RECOMP_SAVES_OFF") != nullptr;
+    if (!seed.empty()) {
+        const std::string own = "user/albw/randomizer/saves/" + seed;   // (as the normal game's user/native-save/albs: from S.root)
+        std::error_code e;
+        fs::create_directories(S.root / FromUtf8(own + "/states"), e);
+        set("PWR_SAVE_DIR", own);
+        set("ALBW_STATE_DIR", own + "/states");
+        set("ALBW_SEED", seed);   // (its co-op save is in that folder: coop_share.cpp)
+        if (!sync_was_off) set("RECOMP_SAVES_OFF", "1");
+        Say("launcher: randomizer: %s, with its own saves\n", seed.c_str());
+    }
     Child c;
-    if (!Spawn(args, S.root, false, {}, false, c)) {
-        std::fprintf(stderr, "launcher: the game could not start (%s)\n", Utf8(ExePath()).c_str());
+    const bool started = Spawn(args, S.root, false, {}, false, c);
+    if (!seed.empty()) {
+        set("PWR_SAVE_DIR", "");
+        set("ALBW_STATE_DIR", "");
+        set("ALBW_SEED", "");
+        if (!sync_was_off) set("RECOMP_SAVES_OFF", "");
+    }
+    if (!started) {
+        Say("launcher: the game could not start (%s)\n", Utf8(ExePath()).c_str());
         return false;
     }
-    std::fprintf(stderr, "launcher: started the game\n");
+    Say("launcher: started the game\n");
     albw_discord_hold(1);   // the game shows its own Discord presence
     std::scoped_lock lock{S.lock};
     S.game_process = c;
@@ -3536,6 +3997,7 @@ void Publish() {
         s.update = S.update;
         s.update_version = S.update_version;
         s.update_note = S.update_note;
+        s.update_news = S.update_news;
         s.update_progress = S.update_progress;
         s.update_installable = S.update_installable;
         s.updates_by_recomplauncher = UnderRecompLauncher();
@@ -3554,7 +4016,15 @@ void Publish() {
         s.place_note = S.place_note;
         s.place_bad = S.place_bad;
         s.place_progress = S.place_progress;
-        if (S.importing_game || S.place == Snapshot::Place::Moving) s.can_play = false;
+        if (S.place == Snapshot::Place::Moving) s.can_play = false;
+        s.can_import_code = true;
+        s.import_what = S.import_what;
+        s.import_progress = S.import_progress;
+        s.import_note = S.import_note;
+        s.import_bad = S.import_bad;
+        if (S.import_progress >= 0.f) s.can_play = false;
+#elif defined(__SWITCH__)
+        s.can_build = false;   // built on a PC (its Build for Android: the same code runs on the Switch)
 #else
         s.android_build = true;
         s.android_note = S.android_note;
@@ -3563,6 +4033,7 @@ void Publish() {
         s.saves_from = Utf8(fs::path(S.saves_from).make_preferred());
         s.saves_detail = S.saves_detail;
         s.saves_note = S.saves_note;
+        s.coop_note = S.coop_note;
         s.saves_folder = Utf8(SaveFolder().make_preferred());
         s.report_logs = S.report_logs;
         s.report = S.report;
@@ -3578,6 +4049,8 @@ void Publish() {
     s.report_option = reports;
     static const bool browse = CanBrowse();
     s.can_browse = browse;
+    static const bool albw_native = !AlbwNativeSaves().empty();
+    s.albw_native_saves = albw_native;
     SyncTo(s);
     ALBW::GetOverlay().SetLauncher(s);
 }
@@ -3620,7 +4093,7 @@ std::string AlbwHideHome(const std::string& s) { return HideHome(s); }
 extern "C" void albw_report_game_start(const char* user_dir) {
     S.user = FromUtf8(user_dir && *user_dir ? user_dir : "user");
     game_reports = ReportOption();
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
     // Quit to the launcher wherever a launcher's process waits for the game (its window or not): since closing the game
     // ends the program (Launcher), it is the way back to the launcher's window
     if (std::getenv("ALBW_STARTED_BY")) game_has_launcher = true;
@@ -3638,7 +4111,7 @@ extern "C" void albw_report_tick(void) {
 // The game closing (main.c): a report under way stopped, its request (curl) ended. Windows returns from main, and a
 // worker left running would end the program there (a joinable std::thread); the others leave with _exit.
 extern "C" void albw_report_stop(void) {
-    StopPackDownload();   // (the 4K texture pack's download, if the game's menu started one)
+    StopRandomizer();
     {
         std::scoped_lock lock{S.lock};
         if (!S.in_game) return;
@@ -3650,42 +4123,53 @@ extern "C" void albw_report_stop(void) {
 #endif
 }
 
-// The 4K texture pack's download (the Textures tab, overlay_host.cpp): 1 here, 2 in the browser (its page)
-extern "C" int albw_pack_download_option(void) {
-#if defined(__ANDROID__) || !defined(ALBW_HAVE_ZLIB)
-    return 2;
-#elif defined(_WIN32)
-    static const int option = SystemTool("curl").empty() ? 2 : 1;
-    return option;
-#else
-    return 1;
-#endif
-}
-/// 0: not installed by this; 1 the 4K one, 2 the 1080p one (its marker names the download)
-extern "C" int albw_pack_download_installed(void) {
-    std::ifstream marker(PackFolder() / PackMarker, std::ios::binary);
-    std::string url;
-    if (!marker || !std::getline(marker, url)) return 0;
-    return url.find("(1080p)") != std::string::npos ? 2 : 1;
-}
-/// 0 none, 1 under way, 2 installed, 3 failed; its note and progress (0..1, or -1)
-extern "C" int albw_pack_download_state(char* note, int size, float* progress) {
-    std::scoped_lock lock{PJ().lock};
-    if (note && size > 0) std::snprintf(note, static_cast<std::size_t>(size), "%s", PJ().note.c_str());
-    if (progress) *progress = PJ().progress;
-    return PJ().state;
-}
-/// start: 0 stop it, 1 the 4K download, 2 the 1080p one
-extern "C" void albw_pack_download(int start) {
-    if (!start) { CancelPackDownload(); return; }
-    const int variant = start == 2 ? 1 : 0;
-    if (albw_pack_download_option() == 2) {
-        std::fprintf(stderr, "[textures] %s: its download opened in the browser\n", Packs[variant].name);
-        OpenPage(Packs[variant].url);
-        return;
+// ---- the randomizer, for the menu (randomizer_host.h) ----
+unsigned albw_randomizer_changes(void) { return RJ().changes.load(); }
+bool albw_randomizer_snapshot(ALBW::Randomizer::Snapshot& out) {
+    static std::string last;
+    bool in_game;
+    { std::scoped_lock lock{S.lock}; in_game = S.in_game; }
+    out.option = !*RandomizerZip ? 0 : in_game ? 2 : g_release != ALBW_USA ? 3 : 1;
+    if (!in_game) out.values = RandomizerValues();
+    out.archipelago = !in_game || !Archipelago::On() ? 0 : Archipelago::Connected() ? 2 : 1;
+    for (const auto& mod : NativeMods::GameMods()) {
+        const std::string title = NativeMods::SeedTitle(mod);
+        if (title.empty()) continue;
+        out.seeds.push_back({mod.name, title});
+        if (NativeMods::Plays(mod) && out.active.empty()) out.active = mod.name;
     }
-    StartPackDownload(variant);
+    {
+        std::scoped_lock lock{RJ().lock};
+        out.state = RJ().state;
+        out.added = RJ().added;
+        out.note = RJ().note;
+        out.progress = RJ().progress;
+    }
+    std::string now = out.active;
+    for (const auto& s : out.seeds) now += "|" + s.folder;
+    const bool changed = now != last;
+    last = now;
+    return changed;
 }
+void albw_randomizer_options(const std::string& values) {
+    namespace Rz = ALBW::Randomizer;
+    AlbwIni::File file(Utf8(S.settings));
+    std::size_t at = 0;
+    for (const Rz::Option& o : Rz::Options) {
+        if (at == std::string::npos || at >= values.size()) break;
+        file.SetNumber("randomizer", o.key, std::atoi(values.c_str() + at));
+        at = values.find(',', at);
+        if (at != std::string::npos) at++;
+    }
+    if (!file.Save()) Say("launcher: randomizer: its options could not be saved\n");
+}
+void albw_randomizer_make(const std::string& seed) { StartRandomizer(seed); }
+void albw_randomizer_cancel(void) { CancelRandomizer(); }
+void albw_randomizer_use(const std::string& folder) { UseSeed(folder); }
+void albw_randomizer_page(void) { OpenPage(RandomizerPageUrl); }
+void albw_archipelago_add(void) { AddArchipelago(); }
+void albw_archipelago_page(void) { OpenPage(ArchipelagoPageUrl); }
+
 /// 3DNewLand's 60 FPS patch as a game mod: never offered here (the menu's row stays hidden)
 extern "C" int albw_fps60_option(void) { return 0; }
 extern "C" int albw_fps60_installed(void) { return 0; }
@@ -3698,7 +4182,7 @@ extern "C" void albw_fps60_install(void) {}
 // The overlay's launcher actions (overlay_host.cpp)
 extern "C" void albw_launcher_action(int kind, const char* text) {
     using Kind = ALBW::OverlayAction::Kind;
-    std::fprintf(stderr, "launcher: action %d\n", kind);
+    Say("launcher: action %d\n", kind);
     switch (static_cast<Kind>(kind)) {
     case Kind::LauncherPlay: {
         bool ready;
@@ -3707,14 +4191,18 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
             ready = !S.game.empty() && S.game_note.empty() && S.code == Code::Ready && !S.building && !S.playing &&
                     S.update != Snapshot::Update::Working;
 #ifdef __ANDROID__
-            ready = ready && !S.importing_game && S.place != Snapshot::Place::Moving;
+            ready = ready && S.import_progress < 0.f && S.place != Snapshot::Place::Moving;
 #endif
         }
         if (ready) {
             albw_settings_save();
             recomp_saves_pause();   // save sync: the game's process takes over (a transfer under way finishes first)
+#ifdef __SWITCH__
+            StartGame();
+#else
             if (StartGame()) video_show(0);
             else recomp_saves_resume();
+#endif
         }
         break;
     }
@@ -3726,12 +4214,7 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
     case Kind::LauncherCancel: CancelBuild(); break;
     case Kind::LauncherBrowse: {
 #ifdef __ANDROID__
-        {
-            std::scoped_lock lock{S.lock};
-            if (S.building || S.importing_game || S.place == Snapshot::Place::Moving) break;
-            S.importing_game = true;
-        }
-        albw_android_pick_game(Utf8(S.user / "game").c_str());
+        StartImport(0);
 #else
         std::string current;
         {
@@ -3747,16 +4230,20 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
 #ifdef __ANDROID__
         {
             std::scoped_lock lock{S.lock};
-            if (S.building || S.importing_game || S.place == Snapshot::Place::Moving) break;
+            if (S.building || S.import_progress >= 0.f || S.place == Snapshot::Place::Moving) break;
         }
 #endif
         SetGame(text ? text : "");
         break;
     case Kind::LauncherFolder: OpenFolder(S.user); break;
-    case Kind::LauncherImportSaves: ChooseSaves(); break;
+    case Kind::LauncherImportSaves: ChooseSaves(text && *text ? FromUtf8(text) : fs::path{}); break;   // (the folder chosen in the launcher, or asked for)
+    case Kind::LauncherImportAlbwNative:
+        if (const fs::path from = AlbwNativeSaves(); !from.empty()) ChooseSaves(from);
+        break;
     case Kind::LauncherImportConfirm: ConfirmSaves(); break;
     case Kind::LauncherImportCancel: CancelSaves(); break;
     case Kind::LauncherSavesFolder: OpenFolder(SaveFolder()); break;
+    case Kind::LauncherCoopCopy: CopyToCoop(); break;
     case Kind::LauncherUpdate: StartUpdate(); break;
 #ifdef __ANDROID__
     case Kind::LauncherGpuDriver: {
@@ -3768,6 +4255,7 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
         break;
     }
     case Kind::LauncherGpuDriverInstall: albw_android_pick_gpu_driver(); break;
+    case Kind::LauncherImportCode: StartImport(1); break;
     case Kind::LauncherGpuDriverRemove: RemoveGpuDriver(text ? text : ""); break;
     case Kind::LauncherPlaceMove: AskPlace(); break;
     case Kind::LauncherPlaceConfirm: MovePlace(); break;
@@ -3783,6 +4271,7 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
         break;
     }
     case Kind::LauncherDiscord: OpenPage(ALBW_DISCORD_INVITE); break;
+    case Kind::LauncherCoffee: OpenPage("https://buymeacoffee.com/rengar"); break;
     case Kind::LauncherReportLogs: {
         auto logs = ScanLogs();
         std::scoped_lock lock{S.lock};
@@ -3855,17 +4344,6 @@ extern "C" JNIEXPORT jstring JNICALL Java_io_github_gminustwo_albw_AndroidRecomp
     return env->NewStringUTF(error.c_str());
 }
 
-extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_gameImported(
-        JNIEnv* env, jclass, jstring path, jstring error) {
-    std::scoped_lock lock{S.lock};
-    for (auto pair : {std::pair{path, &S.import_path}, std::pair{error, &S.import_error}}) {
-        const char* chars = env->GetStringUTFChars(pair.first, nullptr);
-        pair.second->assign(chars ? chars : "");
-        if (chars) env->ReleaseStringUTFChars(pair.first, chars);
-    }
-    S.import_finished = true;
-}
-
 // AlbwActivity, on a thread of its own after the file picker: the GPU driver package unpacked into files/gpu_drivers/<id>
 // (id empty: not installed, `note` says why, or nothing when the picker was closed). The launcher's thread applies it.
 extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_gpuDriverInstalled(JNIEnv* env, jclass,
@@ -3884,6 +4362,39 @@ extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_gpu
     S.installed_id = i;
     S.installed_note = n;
 }
+
+// AlbwActivity's copy of a file chosen with the system's file picker (StartImport), on its thread: how far it got
+extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_importProgress(JNIEnv*, jclass, jint what,
+                                                                                            jlong done, jlong total) {
+    char note[96];
+    if (total > 0) std::snprintf(note, sizeof note, "Copying: %lld of %lld MB", static_cast<long long>(done >> 20),
+                                 static_cast<long long>(total >> 20));
+    else std::snprintf(note, sizeof note, "Copying: %lld MB", static_cast<long long>(done >> 20));
+    std::scoped_lock lock{S.lock};
+    S.import_what = what;
+    S.import_progress = total > 0 ? std::clamp(static_cast<float>(static_cast<double>(done) / static_cast<double>(total)), 0.f, 1.f) : 0.f;
+    S.import_note = note;
+    S.import_bad = false;
+    S.dirty = true;
+}
+// ...and its end: the path copied to, or "" and why ("": the picker closed without a choice)
+extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_imported(JNIEnv* env, jclass, jint what,
+                                                                                      jstring path, jstring note) {
+    const auto text = [env](jstring t) {
+        std::string out;
+        if (const char* c = t ? env->GetStringUTFChars(t, nullptr) : nullptr) {
+            out = c;
+            env->ReleaseStringUTFChars(t, c);
+        }
+        return out;
+    };
+    const std::string p = text(path), n = text(note);
+    std::scoped_lock lock{S.lock};
+    S.imported = true;
+    S.imported_what = what;
+    S.imported_path = p;
+    S.imported_note = n;
+}
 #endif
 
 namespace {
@@ -3897,6 +4408,16 @@ void Setup(bool own_log = true) {
     fs::current_path(S.root, e);   // the game runs here too: its paths are user/...
     S.user = S.root / "user";
     S.settings = S.user / "albw" / "settings.ini";
+#ifdef __SWITCH__
+    {   // the first start: what the Switch can keep up with, in place of a PC's 4x and 60 FPS (the menu changes it)
+        std::error_code e;
+        if (!fs::exists(S.settings, e)) {
+            fs::create_directories(S.settings.parent_path(), e);
+            WriteText(S.settings, "[General]\nframe_rate=30\n[native]\nresolution=2\nfilter=linear\n");
+        }
+    }
+    own_log = false;   // the session's log has the launcher's lines too: the game runs in this same program (main.c)
+#endif
     if (!own_log) setvbuf(stderr, nullptr, _IONBF, 0);
     else {   // the launcher's own log (a program without a console has no stderr)
         const fs::path log = S.user / "launcher.log";
@@ -3911,7 +4432,7 @@ void Setup(bool own_log = true) {
 #endif
         setvbuf(stderr, nullptr, _IONBF, 0);
     }
-    std::fprintf(stderr, "launcher: A Link Between Screens %s, user folder %s\n", ALBW_NATIVE_VERSION, HideHome(Utf8(S.user)).c_str());
+    Say("launcher: A Link Between Screens %s, user folder %s\n", ALBW_NATIVE_VERSION, HideHome(Utf8(S.user)).c_str());
 #ifdef _WIN32
     _putenv("PYTHONUNBUFFERED=1"); _putenv("PYTHONUTF8=1"); _putenv("PYTHONDONTWRITEBYTECODE=1");
     _putenv("PYTHONHOME="); _putenv("PYTHONPATH=");
@@ -3919,9 +4440,10 @@ void Setup(bool own_log = true) {
     setenv("PYTHONUNBUFFERED", "1", 1); setenv("PYTHONUTF8", "1", 1); setenv("PYTHONDONTWRITEBYTECODE", "1", 1);
     unsetenv("PYTHONHOME"); unsetenv("PYTHONPATH");
 #endif
+    albw_save_own();   // (the saves of before, into this game's own folder)
 }
 
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__SWITCH__)
 // A game file copied into the user folder (or its game/ folder): the first that can be the game, else the first found
 std::string FindGame() {
     std::string first;
@@ -3942,7 +4464,7 @@ std::string FindGame() {
 
 void ReadGame() {
     std::string game = Trim(ReadText(S.user / "albw" / "game-path.txt"));
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__SWITCH__)
     std::error_code e;
     if (game.empty() || !fs::is_regular_file(FromUtf8(game), e)) {   // copied in over USB: found there
         game = FindGame();
@@ -3952,8 +4474,9 @@ void ReadGame() {
     std::scoped_lock lock{S.lock};
     S.game = game;
     S.game_note = CheckGame(S.game);
+    if (!S.game.empty() && S.game_note.empty()) ALBW::GameFont::ReadFrom(S.game);   // the settings' lettering
 #ifdef __ANDROID__
-    if (S.game.empty()) S.game_note = "Choose your decrypted .3ds, .cci, .cxi or .zcci with Browse...";
+    if (S.game.empty()) S.game_note = "Choose your game file (a decrypted .3ds, .cci, .cxi or .zcci), or copy it into the user folder.";
 #endif
 }
 
@@ -3985,7 +4508,7 @@ int Launcher() {
     video_option("layout", "single");
     video_option("renderer", file.String("native", "renderer", "auto").c_str());   // the launcher's window too
     if (video_init(3)) {
-        std::fprintf(stderr, "launcher: no window (Vulkan or OpenGL 3.3 is needed)\n");
+        Say("launcher: no window (Vulkan or OpenGL 3.3 is needed)\n");
         video_explain(Utf8(S.user / "launcher.log").c_str());
         return 1;
     }
@@ -3995,15 +4518,31 @@ int Launcher() {
         S.gpu_driver_option = video_gpu_vendor() == 0x5143;
         S.dirty = true;
     }
-    std::fprintf(stderr, "launcher: GPU driver for the game: %s\n", !S.gpu_driver_option ? "the system's (not an Adreno GPU)"
+    Say("launcher: GPU driver for the game: %s\n", !S.gpu_driver_option ? "the system's (not an Adreno GPU)"
                  : S.gpu_driver.empty() ? "the system's" : S.gpu_driver.c_str());
 #endif
+#ifndef __SWITCH__
+    // The game's code was built for an earlier version (the program was just updated): built again at once from the game file
+    // already chosen, without being asked. The start screen shows how far it is, with its Cancel; RecompLauncher has a step for it
+    if (!UnderRecompLauncher()) {
+        bool again;
+        {
+            std::scoped_lock lock{S.lock};
+            again = S.code == Code::Outdated && !S.game.empty() && S.game_note.empty();
+        }
+        if (again) {
+            Say("launcher: the game's code is an earlier version's: building it again\n");
+            StartBuild(false);
+        }
+    }
+#endif
     Publish();
-#ifndef __ANDROID__
     // a newer release (the updates section); not under RecompLauncher, which brings each release itself
+#ifndef __SWITCH__   // (no updates of its own yet: a new alinkbetweenscreens.nro is copied over this one)
     if (!S.update_checker.joinable() && !UnderRecompLauncher())   // (a game started without the launcher made its own look: its result is kept)
         S.update_checker = std::thread([] { CleanUpdate(); CheckForUpdate(); });
-#else
+#endif
+#ifdef __ANDROID__
     auto code_checked = std::chrono::steady_clock::now();   // (the native code's last look, below)
 #endif
     for (;;) {
@@ -4018,7 +4557,7 @@ int Launcher() {
             SDL_PumpEvents();
             const int code = Poll(S.game_process, false);
             if (code == -1) { std::this_thread::sleep_for(std::chrono::milliseconds(100)); continue; }
-            std::fprintf(stderr, "launcher: the game ended (%d)\n", code);
+            Say("launcher: the game ended (%d)\n", code);
             {
                 std::scoped_lock lock{S.lock};
                 Close(S.game_process);
@@ -4033,7 +4572,7 @@ int Launcher() {
             // time, a second window to close (the user: "it seems like 2 versions of the game open? Like the launcher
             // and game").
             if (code == 0) {
-                std::fprintf(stderr, "launcher: the game was closed: the launcher closes too\n");
+                Say("launcher: the game was closed: the launcher closes too\n");
                 std::scoped_lock lock{S.lock};
                 S.quit = true;
                 continue;
@@ -4057,29 +4596,14 @@ int Launcher() {
             code_checked = now;
             CheckCode();
         }
-        std::string imported;
-        {
-            std::scoped_lock lock{S.lock};
-            if (S.import_finished) {
-                imported.swap(S.import_path);
-                S.importing_game = S.import_finished = false;
-                S.dirty = true;
-                if (!S.import_error.empty()) {
-                    Log("ROM import: " + S.import_error + "\n");
-                }
-            }
-        }
-        if (!imported.empty()) {
-            SetGame(imported);
-            bool needs_build;
-            {
-                std::scoped_lock lock{S.lock};
-                needs_build = S.code != Code::Ready;
-            }
-            if (needs_build) StartBuild(false);
-        }
         ApplyInstalled();   // a GPU driver AlbwActivity unpacked
+        ApplyImported();    // a game file or native code AlbwActivity copied in
 #endif
+        static auto looked = std::chrono::steady_clock::now();
+        if (const auto now = std::chrono::steady_clock::now(); *RandomizerZip && now - looked >= std::chrono::seconds(1)) {
+            looked = now;
+            AdoptArchipelago(false);
+        }
         Publish();
         if (!video_frame()) break;   // the window was closed (or its picture lost for good: video_end_reason, in the log)
         std::this_thread::sleep_for(std::chrono::milliseconds(4));   // the presentation paces it; without V-Sync too
@@ -4091,9 +4615,13 @@ int Launcher() {
         std::scoped_lock lock{S.lock};
         Kill(S.update_tool);
     }
+#ifdef __ANDROID__
+    if (S.update_checker.joinable()) S.update_checker.detach();   // (its request cannot be stopped; the process ends with _exit: main.c)
+#else
     if (S.update_checker.joinable()) S.update_checker.join();
+#endif
     if (S.update_worker.joinable()) S.update_worker.join();
-    StopPackDownload();   // the 4K texture pack's download, if one is under way
+    StopRandomizer();     // a seed being made
     {   // a report under way: stopped (its sign-in waits for the player; an upload ends with its request)
         std::scoped_lock lock{S.lock};
         S.report_cancel = true;
@@ -4110,20 +4638,22 @@ int Launcher() {
     video_shutdown();
 #ifdef __ANDROID__
     if (S.place_restart) {   // moved: the launcher again, in its new place
-        std::fprintf(stderr, "launcher: starting again in the new place\n");
+        Say("launcher: starting again in the new place\n");
         albw_android_relaunch(0, nullptr);
     }
 #endif
     if (!S.restart_into.empty()) {   // an update: its program, in this one's place (its launcher, Skip the launcher or not)
-        std::fprintf(stderr, "launcher: starting %s\n", Utf8(S.restart_into).c_str());
+        Say("launcher: starting %s\n", Utf8(S.restart_into).c_str());
 #ifdef _WIN32
         Child c;
         if (Spawn({Utf8(S.restart_into), "--launcher"}, S.restart_into.parent_path(), false, {}, false, c)) Close(c);
+#elif defined(__SWITCH__)
+        std::fprintf(stderr, "launcher: no updates of its own on the Switch\n");
 #else
         unsetenv("LD_LIBRARY_PATH");   // this AppImage's libraries; the new one sets its own
         const std::string path = Utf8(S.restart_into);
         execl(path.c_str(), path.c_str(), "--launcher", static_cast<char*>(nullptr));
-        std::fprintf(stderr, "launcher: could not start the new version\n");
+        Say("launcher: could not start the new version\n");
 #endif
     }
     return 0;
@@ -4146,15 +4676,20 @@ int PlayWithoutLauncher(const char* how) {
         ready = !S.game.empty() && S.game_note.empty() && S.code == Code::Ready;
     }
     if (!ready) {
-        std::fprintf(stderr, "launcher: the game cannot start yet (the game file or the native code): the launcher\n");
+        Say("launcher: the game cannot start yet (the game file or the native code): the launcher\n");
         return Launcher();
     }
     const bool own_updates = !UnderRecompLauncher();   // (RecompLauncher brings each release itself)
     if (own_updates && UpdateWaiting()) {
-        std::fprintf(stderr, "launcher: a newer release to install: the launcher\n");
+        Say("launcher: a newer release to install: the launcher\n");
         return Launcher();
     }
     started_by = how;
+#ifdef __SWITCH__
+    (void)own_updates;
+    StartGame();   // the game follows in this same program (main.c)
+    return 0;
+#endif
 #ifndef __ANDROID__
     if (own_updates) S.update_checker = std::thread([] { CleanUpdate(); CheckForUpdate(); });
 #endif
@@ -4162,7 +4697,7 @@ int PlayWithoutLauncher(const char* how) {
     for (;;) {
         if (!StartGame()) break;
         code = Poll(S.game_process, true);
-        std::fprintf(stderr, "launcher: the game ended (%d)\n", code);
+        Say("launcher: the game ended (%d)\n", code);
         {
             std::scoped_lock lock{S.lock};
             Close(S.game_process);
@@ -4174,11 +4709,11 @@ int PlayWithoutLauncher(const char* how) {
     if (code != 0 && code != ALBW_EXIT_LAUNCHER && !own_updates) {
         // RecompLauncher's Play: the game's error is its exit code, for RecompLauncher's crash report (with the
         // newest log of recomplauncher.json's folders.logs), not this launcher's window, which it would wait for
-        std::fprintf(stderr, "launcher: the game ended with an error: its code to RecompLauncher\n");
+        Say("launcher: the game ended with an error: its code to RecompLauncher\n");
         return code;
     }
     if (code != 0) {   // (the launcher takes over the look at the releases: Launcher joins it)
-        std::fprintf(stderr, "launcher: %s: the launcher\n", code == ALBW_EXIT_LAUNCHER ? "the game's Quit to the launcher"
+        Say("launcher: %s: the launcher\n", code == ALBW_EXIT_LAUNCHER ? "the game's Quit to the launcher"
                                                                                    : "the game ended with an error");
         return Launcher();
     }
@@ -4199,13 +4734,74 @@ bool SkipLauncher() {
 
 } // namespace
 
+// This game's saves have a folder of their own, native-save/albs. They were in native-save itself, as the other 3DS
+// ports' are: with two of them in one folder (the AppImages with a user/ beside them) both had the same savedata, and a game
+// that finds a save format there that is not its own formats it, which removes every file in it (3DNewLand's #62).
+// The saves of before are copied over once, and stay where they were; until that has worked they are used there.
+extern "C" const char* albw_save_default(void) {
+    std::error_code e;
+    if (!fs::exists("user/native-save/albs", e) && SaveAt("user/native-save/savedata").files > 0) return "user/native-save";
+    return "user/native-save/albs";
+}
+extern "C" void albw_save_own(void) {   // the launcher's start and the game's (from the folder user/ is in)
+    if (const char* dir = std::getenv("PWR_SAVE_DIR"); dir && *dir) return;   // (saves somewhere else: not these)
+    const fs::path shared = fs::path("user") / "native-save", own = shared / "albs", made = shared / "albs.new";
+    std::error_code e;
+    if (fs::exists(own, e) || SaveAt(shared / "savedata").files == 0) return;
+    fs::remove_all(made, e);
+    e.clear();
+    fs::create_directories(made / "savedata", e);
+    for (fs::directory_iterator it(shared / "savedata", e), end; !e && it != end; it.increment(e)) {
+        const std::string name = Lower(Utf8(it->path().filename()));
+        if (!(name == "savecommon.bin" || name == "save_0.bin" || name == "save_1.bin" || name == "save_2.bin")) continue;   // (SaveCommon.bin and Save_0-2.bin; the rest are other games')
+        fs::copy(it->path(), made / "savedata" / it->path().filename(), fs::copy_options::recursive, e);
+        if (e) break;
+    }
+    std::error_code x;
+    for (fs::recursive_directory_iterator it(made / "savedata", x), end; !e && !x && it != end; it.increment(x)) {   // as old as they were
+        std::error_code t;
+        if (!it->is_regular_file(t)) continue;
+        if (const auto when = fs::last_write_time(shared / "savedata" / fs::relative(it->path(), made / "savedata", t), t); !t) fs::last_write_time(it->path(), when, t);
+    }
+    if (!e) {   // the game's own format (fs.c save_format_kept): the one there can be another game's
+        const std::uint32_t format[4] = {512 * 0x200u, 1, 4, 1};
+        std::ofstream out(made / "savedata" / ".format", std::ios::binary);
+        out.write(reinterpret_cast<const char*>(format), sizeof format);
+        out.close();
+        if (!out) e = std::make_error_code(std::errc::io_error);
+    }
+    x.clear();
+    if (!e && fs::is_directory(shared / "extdata", x)) fs::copy(shared / "extdata", made / "extdata", fs::copy_options::recursive, e);
+    if (!e) fs::rename(made, own, e);
+    if (e) {
+        std::fprintf(stderr, "saves: they could not be copied to a folder of this game's own (%s): used where they are, in user/native-save\n", e.message().c_str());
+        fs::remove_all(made, x);
+        return;
+    }
+    std::fprintf(stderr, "saves: copied from user/native-save/savedata to this game's own folder, user/native-save/albs (the old copy stays)\n");
+}
+// The game formats its save, which empties it (fs.c): the files there go to user/albw/save-backups first
+extern "C" void albw_save_backup(const char* savedata) {
+    const fs::path from = FromUtf8(savedata), backups = fs::path("user") / "albw" / "save-backups";
+    if (SaveAt(from).files == 0) return;
+    const std::string stamp = LocalTime(std::time(nullptr), "%Y-%m-%d_%H-%M-%S") + "_formatted";
+    std::error_code e;
+    fs::path to = backups / stamp;
+    for (int n = 2; fs::exists(to, e); ++n) to = backups / (stamp + "_" + std::to_string(n));
+    e.clear();
+    fs::create_directories(to, e);
+    if (!e) fs::copy(from, to / "savedata", fs::copy_options::recursive, e);
+    std::fprintf(stderr, "saves: the game formats its save: the one there %s user/albw/save-backups/%s%s%s\n", e ? "could not be copied to" : "copied to",
+                 Utf8(to.filename()).c_str(), e ? ": " : "", e ? e.message().c_str() : "");
+}
+
 // main.c, when the program is started on its own: the launcher until it is closed (may_skip 0: --launcher, always),
 // or with Skip the launcher on, the game at once as the direct start plays it. 0 when closed normally.
 extern "C" int albw_launcher_main(int may_skip) {
     Setup();
 #ifndef __ANDROID__   // (the app's launcher and game are each a start of the app: android.c)
     if (may_skip && SkipLauncher()) {
-        std::fprintf(stderr, "launcher: Skip the launcher is on: the game at once (alinkbetweenscreens --launcher opens the launcher)\n");
+        Say("launcher: Skip the launcher is on: the game at once (alinkbetweenscreens --launcher opens the launcher)\n");
         return PlayWithoutLauncher("skip");
     }
 #else
@@ -4224,11 +4820,11 @@ extern "C" int albw_launcher_direct(const char* game, int extra_count, char** ex
     if (game && *game) {
         const std::string path = Trim(game);
         if (Trim(ReadText(S.user / "albw" / "game-path.txt")) != path) WriteText(S.user / "albw" / "game-path.txt", path + "\n");
-        std::fprintf(stderr, "launcher: the direct start (--direct), the game file given: %s%s\n", HideHome(path).c_str(),
+        Say("launcher: the direct start (--direct), the game file given: %s%s\n", HideHome(path).c_str(),
                      UnderRecompLauncher() ? " (RecompLauncher's Play)" : "");
         return PlayWithoutLauncher(UnderRecompLauncher() ? "recomplauncher" : "direct");
     }
-    std::fprintf(stderr, "launcher: the direct start (--direct)\n");
+    Say("launcher: the direct start (--direct)\n");
     return PlayWithoutLauncher("direct");
 }
 
@@ -4242,7 +4838,7 @@ extern "C" int albw_launcher_direct(const char* game, int extra_count, char** ex
 extern "C" int albw_launcher_prepare(const char* game, const char* done) {
     Setup(false);
     preparing = true;
-    std::fprintf(stderr, "launcher: the prepare step (--prepare)%s\n", UnderRecompLauncher() ? ", for RecompLauncher" : "");
+    Say("launcher: the prepare step (--prepare)%s\n", UnderRecompLauncher() ? ", for RecompLauncher" : "");
     const auto say = [](const std::string& line) {
         std::printf("%s\n", HideHome(line).c_str());
         std::fflush(stdout);
@@ -4260,12 +4856,12 @@ extern "C" int albw_launcher_prepare(const char* game, const char* done) {
     };
     const std::string path = Trim(game && *game ? std::string(game) : ReadText(S.user / "albw" / "game-path.txt"));
     if (path.empty()) {
-        say("wrong-input game Choose your decrypted dump of The Legend of Zelda: A Link Between Worlds (USA).");
+        say("wrong-input game Choose your decrypted dump of The Legend of Zelda: A Link Between Worlds (USA, Europe or Japan).");
         return 1;
     }
     Status("Checking your game file");
     if (const std::string why = CheckGame(path); !why.empty()) {
-        std::fprintf(stderr, "launcher: the game file %s: %s\n", HideHome(path).c_str(), why.c_str());
+        Say("launcher: the game file %s: %s\n", HideHome(path).c_str(), why.c_str());
         say("wrong-input game " + why);
         return 1;
     }
@@ -4273,14 +4869,14 @@ extern "C" int albw_launcher_prepare(const char* game, const char* done) {
     {
         std::scoped_lock lock{S.lock};
         if (S.code == Code::Ready) {
-            std::fprintf(stderr, "launcher: the native code is this version's: nothing to build\n");
+            Say("launcher: the native code is this version's: nothing to build\n");
             return finished("Already built");
         }
     }
     const auto started = std::chrono::steady_clock::now();
     const std::string error = Build(path, false);
     if (!error.empty()) {
-        std::fprintf(stderr, "launcher: the build failed: %s\n", HideHome(error).c_str());
+        Say("launcher: the build failed: %s\n", HideHome(error).c_str());
         say("The build's log: " + Utf8(S.user / "albw" / "recomp-build.log"));
         say(error);
         return 1;
@@ -4299,6 +4895,6 @@ extern "C" int albw_launcher_prepare(const char* game, const char* done) {
         }
     }
     const auto seconds = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - started).count();
-    std::fprintf(stderr, "launcher: built in %lld s\n", static_cast<long long>(seconds));
+    Say("launcher: built in %lld s\n", static_cast<long long>(seconds));
     return finished("Built in " + std::to_string(seconds / 60) + " min " + std::to_string(seconds % 60) + " s");
 }

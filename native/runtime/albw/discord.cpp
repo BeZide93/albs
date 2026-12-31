@@ -27,7 +27,7 @@
 #include <vector>
 #ifdef _WIN32
 #include <windows.h>
-#elif !defined(__ANDROID__)
+#elif !defined(__ANDROID__) && !defined(__SWITCH__)
 #include <fcntl.h>
 #include <poll.h>
 #include <sys/socket.h>
@@ -49,7 +49,7 @@
 
 namespace {
 
-#if !defined(__ANDROID__)
+#if !defined(__ANDROID__) && !defined(__SWITCH__)
 
 std::string Json(const std::string& s) {
     std::string out = "\"";
@@ -292,7 +292,7 @@ void Work() {
                 std::fprintf(stderr, "discord: %s\n", w.held ? "the game shows its own Rich Presence: the launcher's cleared"
                                                              : "Rich Presence turned off: cleared");
             } else if (!told_off && !w.held) {
-                std::fprintf(stderr, "discord: Rich Presence is off (the Game tab's Discord Rich Presence)\n");
+                std::fprintf(stderr, "discord: Rich Presence is off (the settings' Discord status)\n");
             }
             told_off = !w.held;
             shown.clear();
@@ -380,11 +380,11 @@ void Change(const std::function<void(Wanted&)>& edit) {
     wake.notify_one();
 }
 
-#endif // !__ANDROID__
+#endif // !__ANDROID__ && !__SWITCH__
 
 } // namespace
 
-#if defined(__ANDROID__)
+#if defined(__ANDROID__) || defined(__SWITCH__)
 extern "C" void albw_discord_start(int) {}
 extern "C" void albw_discord_hold(int) {}
 extern "C" void albw_discord_tick(void) {}

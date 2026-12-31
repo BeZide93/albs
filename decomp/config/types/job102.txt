@@ -1,0 +1,593 @@
+enum Field/RailWalkResult s32 { cRailWalkResult_OnWay = 0, cRailWalkResult_NearPoint = 1, cRailWalkResult_AtPoint = 2, cRailWalkResult_NearEnd = 3, cRailWalkResult_AtEnd = 4 }
+enum Actor/Npc/NpcMoveKind u8 { cNpcMoveKind_Stand = 0, cNpcMoveKind_Walk = 1, cNpcMoveKind_Run = 2, cNpcMoveKind_WalkRandomly = 3 }
+enum Actor/Npc/NpcMoveState u8 { cNpcMoveState_None = 0, cNpcMoveState_OnRail = 1, cNpcMoveState_AtRailEnd = 2 }
+file F_00604EC4 Actor/ActorFactories2
+file F_00605E3C Actor/ActorFactories3
+file F_00606CC0 Actor/ActorFactories4
+file F_0060804C Actor/ActorFactories5
+file F_0060904C Actor/ActorFactories6
+file F_0060A3D4 Actor/ActorFactories7
+file F_0060B2CC Actor/ActorFactories8
+file F_0060BB44 Actor/Npc/NpcClimberEventEndHide
+file F_0060BC9C Actor/Npc/NpcClimberEnterWalk
+file F_0060C1A0 Actor/Npc/NpcClimberExecuteHide
+file F_0060C1B4 Actor/Npc/NpcClimberExecuteWalk
+file F_0060C3BC Actor/Npc/NpcSoldierExecuteEvent
+file F_0060E2C0 Actor/Npc/NpcFairyBigExecuteEvent
+file F_0060E8DC Actor/Npc/NpcFairyBigHide
+file F_0060E9F0 Actor/Npc/NpcFairyBigEnterWalk
+file F_0060EE9C Actor/Npc/NpcFairyBigExecuteHide
+file F_0060EEB0 Actor/Npc/NpcFairyBigExecuteWalk
+file F_0060F0B8 Actor/Npc/NpcFollowerExecuteEvent
+file F_0060F6D4 Actor/Npc/NpcFollowerEventEndHide
+file F_0060F82C Actor/Npc/NpcFollowerEnterWalk
+file F_0060FD30 Actor/Npc/NpcFollowerExecuteHide
+file F_0060FD44 Actor/Npc/NpcFollowerExecuteWalk
+file F_00610FD8 Actor/Npc/NpcGuardManExecuteEvent
+file F_00611E6C Actor/Npc/NpcKokkoBigExecuteEvent
+file F_00612488 Actor/Npc/NpcKokkoBigEventEndHide
+file F_006125E0 Actor/Npc/NpcKokkoBigEnterWalk
+file F_00612AE4 Actor/Npc/NpcKokkoBigExecuteHide
+file F_00612AF8 Actor/Npc/NpcKokkoBigExecuteWalk
+file F_00612D00 Actor/Npc/NpcMobwomanExecuteEvent
+file F_0061331C Actor/Npc/NpcMobwomanEventEndHide
+file F_00613474 Actor/Npc/NpcMobwomanEnterWalk
+file F_00613978 Actor/Npc/NpcMobwomanExecuteHide
+file F_0061398C Actor/Npc/NpcMobwomanExecuteWalk
+file F_00613B94 Actor/Npc/NpcWoodGirlExecuteEvent
+file F_006141C4 Actor/Npc/NpcWoodGirlEventEndHide
+file F_0061431C Actor/Npc/NpcWoodGirlEnterWalk
+file F_00614820 Actor/Npc/NpcWoodGirlExecuteHide
+file F_00614834 Actor/Npc/NpcWoodGirlExecuteWalk
+file F_00614A3C Actor/Npc/NpcCommanderExecuteEvent
+file F_00615058 Actor/Npc/NpcCommanderEventEndHide
+file F_006151B0 Actor/Npc/NpcCommanderEnterWalk
+file F_006156B4 Actor/Npc/NpcCommanderExecuteHide
+file F_006156C8 Actor/Npc/NpcCommanderExecuteWalk
+file F_006158D0 Actor/Npc/NpcGameKokkoExecuteEvent
+file F_00615EEC Actor/Npc/NpcGameKokkoEventEndHide
+file F_00616044 Actor/Npc/NpcGameKokkoEnterWalk
+file F_00616548 Actor/Npc/NpcGameKokkoExecuteHide
+file F_0061655C Actor/Npc/NpcGameKokkoExecuteWalk
+file F_00616764 Actor/Npc/NpcGameTowerExecuteEvent
+file F_00616D84 Actor/Npc/NpcGameTowerEventEndHide
+file F_00616EDC Actor/Npc/NpcGameTowerEnterWalk
+file F_006173E4 Actor/Npc/NpcGameTowerExecuteHide
+file F_006173F8 Actor/Npc/NpcGameTowerExecuteWalk
+file F_00617600 Actor/Npc/NpcHintGhostExecuteEvent
+file F_00617C1C Actor/Npc/NpcHintGhostEventEndHide
+file F_00617D74 Actor/Npc/NpcHintGhostEnterWalk
+file F_00618278 Actor/Npc/NpcHintGhostExecuteHide
+file F_0061828C Actor/Npc/NpcHintGhostExecuteWalk
+file F_00618494 Actor/Npc/NpcSahasGirlExecuteEvent
+file F_00618AB0 Actor/Npc/NpcSahasGirlEventEndHide
+file F_00618C08 Actor/Npc/NpcSahasGirlEnterWalk
+file F_0061910C Actor/Npc/NpcSahasGirlExecuteHide
+file F_00619120 Actor/Npc/NpcSahasGirlExecuteWalk
+file F_00619328 Actor/Npc/NpcZeldaDemoExecuteEvent
+file F_0061A1BC Actor/Npc/NpcGhostGanonExecuteEvent
+file F_0061A7D8 Actor/Npc/NpcGhostGanonEventEndHide
+file F_0061A930 Actor/Npc/NpcGhostGanonEnterWalk
+file F_0061AE34 Actor/Npc/NpcGhostGanonExecuteHide
+file F_0061AE48 Actor/Npc/NpcGhostGanonExecuteWalk
+file F_0061B050 Actor/Npc/NpcPriestGirlExecuteEvent
+file F_0061B66C Actor/Npc/NpcPriestGirlEventEndHide
+file F_0061B7C4 Actor/Npc/NpcPriestGirlEnterWalk
+file F_0061BCC8 Actor/Npc/NpcPriestGirlExecuteHide
+file F_0061BCDC Actor/Npc/NpcPriestGirlExecuteWalk
+file F_0061BEE4 Actor/Npc/NpcSahasrahlaExecuteEvent
+file F_0061C264 Actor/Npc/NpcSahasrahlaExecuteSleepWait
+file F_0061C460 Actor/Npc/NpcSahasrahlaSleepWaitStart
+file F_0061C5D0 Actor/Npc/NpcSahasrahlaEventEndHide
+file F_0061C728 Actor/Npc/NpcSahasrahlaEnterWalk
+file F_0061CC2C Actor/Npc/NpcSahasrahlaExecuteHide
+file F_0061CC40 Actor/Npc/NpcSahasrahlaExecuteWalk
+file F_0061CE48 Actor/Npc/NpcShadowLinkExecuteEvent
+file F_0061D464 Actor/Npc/NpcShadowLinkEventEndHide
+file F_0061D5BC Actor/Npc/NpcShadowLinkEnterWalk
+file F_0061DAC0 Actor/Npc/NpcShadowLinkExecuteHide
+file F_0061DAD4 Actor/Npc/NpcShadowLinkExecuteWalk
+file F_0061DCDC Actor/Npc/NpcCrossOldManExecuteEvent
+file F_0061E2F8 Actor/Npc/NpcCrossOldManEventEndHide
+file F_0061E450 Actor/Npc/NpcCrossOldManEnterWalk
+file F_0061E954 Actor/Npc/NpcCrossOldManExecuteHide
+file F_0061E968 Actor/Npc/NpcCrossOldManExecuteWalk
+file F_0061FA04 Actor/Npc/NpcGameOctorokExecuteEvent
+file F_00620020 Actor/Npc/NpcGameOctorokEventEndHide
+file F_00620178 Actor/Npc/NpcGameOctorokEnterWalk
+file F_0062067C Actor/Npc/NpcGameOctorokExecuteHide
+file F_00620690 Actor/Npc/NpcGameOctorokExecuteWalk
+file F_00620898 Actor/Npc/NpcMountaineerExecuteEvent
+file F_00620EB4 Actor/Npc/NpcMountaineerEventEndHide
+file F_0062100C Actor/Npc/NpcMountaineerEnterWalk
+file F_00621510 Actor/Npc/NpcMountaineerExecuteHide
+file F_00621524 Actor/Npc/NpcMountaineerExecuteWalk
+file F_0062172C Actor/Npc/NpcShopManBombExecuteEvent
+file F_00621D48 Actor/Npc/NpcShopManBombEventEndHide
+file F_00621EA0 Actor/Npc/NpcShopManBombEnterWalk
+file F_006223A4 Actor/Npc/NpcShopManBombExecuteHide
+file F_006223B8 Actor/Npc/NpcShopManBombExecuteWalk
+file F_006225C0 Actor/Npc/NpcTurtleMotherExecuteEvent
+file F_00622BDC Actor/Npc/NpcTurtleMotherHide
+file F_00622CF0 Actor/Npc/NpcTurtleMotherEnterWalk
+file F_0062319C Actor/Npc/NpcTurtleMotherExecuteHide
+file F_006231B0 Actor/Npc/NpcTurtleMotherExecuteWalk
+file F_006233B8 Actor/Npc/NpcZoraQueenBigExecuteEvent
+file F_006239D4 Actor/Npc/NpcZoraQueenBigEventEndHide
+file F_00623B2C Actor/Npc/NpcZoraQueenBigEnterWalk
+file F_00624030 Actor/Npc/NpcZoraQueenBigExecuteHide
+file F_00624044 Actor/Npc/NpcZoraQueenBigExecuteWalk
+file F_0062424C Actor/Npc/NpcFairyBigRupeeExecuteEvent
+file F_00624868 Actor/Npc/NpcFairyBigRupeeEventEndHide
+file F_00624974 Actor/Npc/NpcFairyBigRupeeEnterWalk
+file F_00624E88 Actor/Npc/NpcFairyBigRupeeExecuteWalk
+file F_00625090 Actor/Npc/NpcShopManKinStaExecuteEvent
+file F_006256AC Actor/Npc/NpcShopManKinStaEventEndHide
+file F_00625804 Actor/Npc/NpcShopManKinStaEnterWalk
+file F_00625D20 Actor/Npc/NpcShopManKinStaExecuteHide
+file F_00625D34 Actor/Npc/NpcShopManKinStaExecuteWalk
+file F_00625F3C Actor/Npc/NpcShopManRentalExecuteEvent
+file F_00626558 Actor/Npc/NpcShopManRentalEventEndHide
+file F_006266B0 Actor/Npc/NpcShopManRentalEnterWalk
+file F_00626A5C Actor/Npc/NpcShopManRentalEnterEventEnd
+file F_00626BC8 Actor/Npc/NpcShopManRentalExecuteHide
+file F_00626BDC Actor/Npc/NpcShopManRentalExecuteWalk
+file F_00626DE4 Actor/Npc/NpcZoraAttendantExecuteEvent
+file F_0062740C Actor/Npc/NpcZoraAttendantEventEndHide
+file F_00627564 Actor/Npc/NpcZoraAttendantEnterWalk
+file F_00627A7C Actor/Npc/NpcZoraAttendantExecuteHide
+file F_00627A90 Actor/Npc/NpcZoraAttendantExecuteWalk
+file F_00628D30 Actor/Npc/NpcZoraQueenSmallExecuteEvent
+file F_0062EACC Actor/Npc/NpcBlacksmithWifeUraExecuteEvent
+file F_0062F0E8 Actor/Npc/NpcBlacksmithWifeUraEventEndHide
+file F_0060D238 Actor/Npc/NpcBardBaseExecuteEvent
+file F_0060D854 Actor/Npc/NpcBardBaseEventEndHide
+file F_0060D9AC Actor/Npc/NpcBardBaseEnterWalk
+file F_0060E0A4 Actor/Npc/NpcBardBaseExecuteHide
+file F_0060E0B8 Actor/Npc/NpcBardBaseExecuteWalk
+file F_0060FF4C Actor/Npc/NpcGameRaceExecuteEvent
+file F_00610568 Actor/Npc/NpcGameRaceEventEndHide
+file F_006106C0 Actor/Npc/NpcGameRaceEnterWalk
+file F_00610DBC Actor/Npc/NpcGameRaceExecuteHide
+file F_00610DD0 Actor/Npc/NpcGameRaceExecuteWalk
+file F_0061EB70 Actor/Npc/NpcFortuneBaseExecuteEvent
+file F_0061F18C Actor/Npc/NpcFortuneBaseEventEndHide
+file F_0061F2E4 Actor/Npc/NpcFortuneBaseEnterWalk
+file F_0061F7E8 Actor/Npc/NpcFortuneBaseExecuteHide
+file F_0061F7FC Actor/Npc/NpcFortuneBaseExecuteWalk
+file F_00627C98 Actor/Npc/NpcStandardExecuteEvent
+file F_006282C4 Actor/Npc/NpcStandardEventEndHide
+file F_0062841C Actor/Npc/NpcStandardEnterWalk
+file F_00628B14 Actor/Npc/NpcStandardExecuteHide
+file F_00628B28 Actor/Npc/NpcStandardExecuteWalk
+file F_00629BC4 Actor/Npc/NpcGameStadiumBaseExecuteEvent
+file F_0062A1E4 Actor/Npc/NpcGameStadiumBaseEventEndHide
+file F_0062A33C Actor/Npc/NpcGameStadiumBaseEnterWalk
+file F_0062AA34 Actor/Npc/NpcGameStadiumBaseExecuteHide
+file F_0062AA48 Actor/Npc/NpcGameStadiumBaseExecuteWalk
+file F_0062AC50 Actor/Npc/NpcGameGiriGiriBaseExecuteEvent
+file F_0062B2B0 Actor/Npc/NpcGameGiriGiriBaseEventEndHide
+file F_0062B408 Actor/Npc/NpcGameGiriGiriBaseEnterWalk
+file F_0062BB00 Actor/Npc/NpcGameGiriGiriBaseExecuteHide
+file F_0062BB14 Actor/Npc/NpcGameGiriGiriBaseExecuteWalk
+file F_0062BD1C Actor/Npc/NpcGameTreasureBaseExecuteEvent
+file F_0062CDA4 Actor/Npc/NpcShopManMagicBaseExecuteEvent
+file F_0062DC38 Actor/Npc/NpcShopManItemBaseExecuteEvent
+note RailWalkResult Near is within two units; a rail that is open at its ends lets the walker turn around there.
+note TalkActor.mAreaTalkAction Really a member of AreaSimpleTalk, in the padding of this class: what A does with it.
+note NpcClimber.mTalkPhase Really a member of NpcClimberStateBase, in its padding.
+note NpcSoldier.mTalkPhase Really a member of NpcSoldierStateBase, in its padding.
+note NpcGameKokko.mTalkPhase Really a member of NpcGameKokkoStateBase, in its padding.
+note 00604EC4 These functions make an actor from its parameters; its ActorProfile points to them.
+note 0061C490 Stops and sets the times until the next walk and the next idle animation.
+field MiniGameMgr 2EC bool mHasStartedRace
+field NpcBase 857 NpcMoveKind mMoveKind
+field NpcBase 858 NpcMoveState mMoveState
+field TalkActor 786 u8 mAreaTalkAction
+field NpcClimber 988 u8 mTalkPhase
+field NpcSoldier 988 u8 mTalkPhase
+field NpcGameKokko 988 u8 mTalkPhase
+func 00604F00 void createMojRupeePaint(ActorParam* param)
+func 00604EC4 void createMojJumpStandS(ActorParam* param)
+func 006050B4 NpcBlacksmith* createNpcBlacksmith(ActorParam* param)
+func 00605DCC void createMojWaterModel5(ActorParam* param)
+func 00604F80 MojSwitchStep* createMojSwitchStep(ActorParam* param)
+func 00604F2C void createMojStatueHint(ActorParam* param)
+func 00604F54 void createMojSwitchPull(ActorParam* param)
+func 00605074 void createMojTrialModel(ActorParam* param)
+func 00605118 NpcDressWoman* createNpcDressWoman(ActorParam* param)
+func 0060517C void createNpcGhostGanon(ActorParam* param)
+func 006051A8 NpcMaskPriest* createNpcMaskPriest(ActorParam* param)
+func 00605238 NpcMiddleLady* createNpcMiddleLady(ActorParam* param)
+func 0060529C NpcOldLadyUra* createNpcOldLadyUra(ActorParam* param)
+func 00605324 void createNpcPriestGirl(ActorParam* param)
+func 00605350 void createNpcSahasrahla(ActorParam* param)
+func 0060537C void createNpcShadowLink(ActorParam* param)
+func 006053A4 NpcWoodcutter* createNpcWoodcutter(ActorParam* param)
+func 00605408 void createObjBowOfLight(ActorParam* param)
+func 00605434 void createObjDisplay(ActorParam* param)
+func 00605460 void createObjFirePillar(ActorParam* param)
+func 00605488 void createObjGtEvSwordA(ActorParam* param)
+func 006054B0 void createObjGtEvSwordB(ActorParam* param)
+func 006054D8 void createObjLittleBird(ActorParam* param)
+func 00605504 void createObjMapleBroom(ActorParam* param)
+func 00605530 void createObjMediumFire(ActorParam* param)
+func 00605598 void createObjMeganeLava(ActorParam* param)
+func 006055C4 void createObjSandNeedle(ActorParam* param)
+func 006055F0 void createObjSandPillar(ActorParam* param)
+func 0060561C void createObjTainonWall(ActorParam* param)
+func 00605648 void createObjTurtleTurn(ActorParam* param)
+func 00605670 void createObjTurtleWall(ActorParam* param)
+func 006056D8 void createTagLightFocus(ActorParam* param)
+func 0060571C void createAreaBellReject(ActorParam* param)
+func 00605758 void createAreaChangeClip(ActorParam* param)
+func 00605794 AreaSimpleTalk* createAreaSimpleTalk(ActorParam* param)
+func 006058EC void createEnemyJewelRock(ActorParam* param)
+func 006059E4 MassHammerStop* createMassHammerStop(ActorParam* param)
+func 00605BC0 void createMojCandleFloor(ActorParam* param)
+func 00605BEC void createMojDoorChurchS(ActorParam* param)
+func 00605C18 void createMojGuruGuruBar(ActorParam* param)
+func 00605C40 void createMojRentalHouse(ActorParam* param)
+func 00605C6C void createMojSwitchColor(ActorParam* param)
+func 00605C94 void createMojSwitchWater(ActorParam* param)
+func 00605CC0 void createMojTileTornado(ActorParam* param)
+func 00605CEC void createMojWaterModel1(ActorParam* param)
+func 00605D24 void createMojWaterModel2(ActorParam* param)
+func 00605D5C void createMojWaterModel3(ActorParam* param)
+func 00605D94 void createMojWaterModel4(ActorParam* param)
+func 00605E04 void createMojWaterModel6(ActorParam* param)
+func 00605E3C void createMojWaterModel7(ActorParam* param)
+func 00605E74 void createMojWaterModel8(ActorParam* param)
+func 00605EAC void createNpcCrossOldMan(ActorParam* param)
+func 00605ED8 NpcCustomerUra* createNpcCustomerUra(ActorParam* param)
+func 00605F44 NpcDungeonGoal* createNpcDungeonGoal(ActorParam* param)
+func 00605FA8 NpcFortuneGirl* createNpcFortuneGirl(ActorParam* param)
+func 00605FFC void createNpcGameOctorok(ActorParam* param)
+func 00606028 NpcGameStadium* createNpcGameStadium(ActorParam* param)
+func 00606084 NpcItemHusband* createNpcItemHusband(ActorParam* param)
+func 006060F0 NpcKakarikoBoy* createNpcKakarikoBoy(ActorParam* param)
+func 00606154 NpcMediumGanon* createNpcMediumGanon(ActorParam* param)
+func 006061B8 NpcMobWomanUra* createNpcMobWomanUra(ActorParam* param)
+func 00606224 void createNpcMountaineer(ActorParam* param)
+func 00606250 void createNpcShopManBomb(ActorParam* param)
+func 00606278 NpcShopManItem* createNpcShopManItem(ActorParam* param)
+func 00606318 void createObjCreepeeBomb(ActorParam* param)
+func 00606344 void createObjCrystalBall(ActorParam* param)
+func 00606370 ObjDemonPurple* createObjDemonPurple(ActorParam* param)
+func 006063CC ObjDemonYellow* createObjDemonYellow(ActorParam* param)
+func 00606428 void createObjIceFloating(ActorParam* param)
+func 00606450 void createObjMagicBottle(ActorParam* param)
+func 00606478 void createObjOctorokRock(ActorParam* param)
+func 006064A4 void createObjOmugaiShell(ActorParam* param)
+func 006064D0 void createObjRupeeSilver(ActorParam* param)
+func 00606538 void createTagCameraFocus(ActorParam* param)
+func 00606564 void createTagCameraTrail(ActorParam* param)
+func 0060658C void createTagCaveSparkle(ActorParam* param)
+func 006065B4 void createTagRupeeAppear(ActorParam* param)
+func 00606600 void createTagSoundPlayer(ActorParam* param)
+func 00606628 void createTagSwitchPause(ActorParam* param)
+func 00606654 void createTagSwitchTimer(ActorParam* param)
+func 00606680 void createTagTowerCamera(ActorParam* param)
+func 006066D4 void createAreaChangeScene(ActorParam* param)
+func 00606700 void createAreaDropBeeTree(ActorParam* param)
+func 0060673C void createAreaFixedCamera(ActorParam* param)
+func 00606768 void createAreaGroundColor(ActorParam* param)
+func 00606794 void createAreaRockChecker(ActorParam* param)
+func 00606848 void createEnemyFallMaster(ActorParam* param)
+func 00606874 void createEnemyHagureBoss(ActorParam* param)
+func 006068C8 void createEnemyJellyGiibo(ActorParam* param)
+func 00606958 void createEnemyShadowLink(ActorParam* param)
+func 006069E4 void createMapLoruleCastle(ActorParam* param)
+func 00606CC0 MojTreasureBoxS* createMojTreasureBoxS(ActorParam* param)
+func 00606DE8 NpcBardFluteUra* createNpcBardFluteUra(ActorParam* param)
+func 00606E54 NpcBridgeManUra* createNpcBridgeManUra(ActorParam* param)
+func 00606EC8 NpcCommanderUra* createNpcCommanderUra(ActorParam* param)
+func 00606F68 NpcDungeonStart* createNpcDungeonStart(ActorParam* param)
+func 00607020 NpcGameRaceGoal* createNpcGameRaceGoal(ActorParam* param)
+func 00607124 NpcKakarikoGirl* createNpcKakarikoGirl(ActorParam* param)
+func 00607188 NpcMiddleManUra* createNpcMiddleManUra(ActorParam* param)
+func 0060729C void createObjVolcanicBomb(ActorParam* param)
+func 006072C8 void createTagCameraOffset(ActorParam* param)
+func 00607354 AreaCameraOffset* createAreaCameraOffset(ActorParam* param)
+func 00607424 void createAreaDropBombTree(ActorParam* param)
+func 00607460 void createAreaDropOnSwitch(ActorParam* param)
+func 006074D8 void createEnemyBigIceGimos(ActorParam* param)
+func 00607504 void createEnemyHinoxCharge(ActorParam* param)
+func 0060752C void createEnemyIronSoldier(ActorParam* param)
+func 006077BC void createMojDoorBossGanon(ActorParam* param)
+func 006077E8 void createMojDoorHolocaust(ActorParam* param)
+func 0060783C MojWallBreakBigL* createMojWallBreakBigL(ActorParam* param)
+func 006078F4 MojWallBreakBigM* createMojWallBreakBigM(ActorParam* param)
+func 006079A0 MojWallBreakCave* createMojWallBreakCave(ActorParam* param)
+func 00607A28 MojWallBreakDark* createMojWallBreakDark(ActorParam* param)
+func 00607AAC MojWallBreakO33A* createMojWallBreakO33A(ActorParam* param)
+func 00607B18 MojWallBreakO33B* createMojWallBreakO33B(ActorParam* param)
+func 00607B84 NpcBlacksmithUra* createNpcBlacksmithUra(ActorParam* param)
+func 00607C70 void createNpcFairyBigRupee(ActorParam* param)
+func 00607C9C NpcGameRaceStart* createNpcGameRaceStart(ActorParam* param)
+func 00607D18 NpcMiddleLadyUra* createNpcMiddleLadyUra(ActorParam* param)
+func 00607D7C NpcMilkBarMaster* createNpcMilkBarMaster(ActorParam* param)
+func 00607DD0 void createNpcShopManKinSta(ActorParam* param)
+func 00607DF8 void createNpcShopManRental(ActorParam* param)
+func 00607E24 NpcThiefGirlMask* createNpcThiefGirlMask(ActorParam* param)
+func 00607F84 void createTagCameraVsGanon(ActorParam* param)
+func 0060804C AreaDisableWallIn* createAreaDisableWallIn(ActorParam* param)
+func 006080C8 void createAreaDropAppleTree(ActorParam* param)
+func 00608104 void createAreaDropFairyTree(ActorParam* param)
+func 00608140 void createAreaDropRupeeTree(ActorParam* param)
+func 0060817C AreaNoCalcWallNrm* createAreaNoCalcWallNrm(ActorParam* param)
+func 00608408 MojDoorHyruleGate* createMojDoorHyruleGate(ActorParam* param)
+func 006085F0 void createMojLiftJumpStandL(ActorParam* param)
+func 0060862C void createMojPushPull(ActorParam* param)
+func 00608704 NpcBlacksmithWife* createNpcBlacksmithWife(ActorParam* param)
+func 006087D0 NpcShopManItemUra* createNpcShopManItemUra(ActorParam* param)
+func 00608944 void createObjMoriblinShield(ActorParam* param)
+func 00608970 void createObjSalamanderFire(ActorParam* param)
+func 0060899C void createObjStopGoroNeedle(ActorParam* param)
+func 006089C8 void createTagCameraAdjuster(ActorParam* param)
+func 00608A20 void createAreaDropKinStaTree(ActorParam* param)
+func 00608A98 void createEnemyKnuckleMaster(ActorParam* param)
+func 00608AC4 void createEnemySandBossChild(ActorParam* param)
+func 00608AF0 void createMassBlockColorBlue(ActorParam* param)
+func 00608B1C void createMojBossSandThrough(ActorParam* param)
+func 00608B48 void createMojDoorHyruleSmall(ActorParam* param)
+func 00608B74 void createMojDoorSwitchGanon(ActorParam* param)
+func 00608BB0 void createMojFloorBreakGanon(ActorParam* param)
+func 00608BF0 void createMojFloorBreakWater(ActorParam* param)
+func 00608C30 void createMojJewelRockCandle(ActorParam* param)
+func 00608C5C void createMojQuicksand(ActorParam* param)
+func 00608C84 MojWallBreakHagure* createMojWallBreakHagure(ActorParam* param)
+func 00608D08 void createMojWaterMoveStatue(ActorParam* param)
+func 00608D88 NpcGameStadiumGirl* createNpcGameStadiumGirl(ActorParam* param)
+func 00608E44 NpcShopManItemLake* createNpcShopManItemLake(ActorParam* param)
+func 00608EE4 void createNpcShopManMagicUra(ActorParam* param)
+func 00608F54 void createObjJewelRockBullet(ActorParam* param)
+func 00608F80 void createObjMediumGanonBall(ActorParam* param)
+func 00608FAC void createTagActivateChecker(ActorParam* param)
+func 00608FD4 void createAreaDropRandom1Tree(ActorParam* param)
+func 00609010 void createAreaDropRandom2Tree(ActorParam* param)
+func 0060904C void createAreaDropRandom3Tree(ActorParam* param)
+func 00609088 void createAreaEventTalk(ActorParam* param)
+func 006090E0 MojCandleWallDokuro* createMojCandleWallDokuro(ActorParam* param)
+func 006091B8 void createMojFloorBreakDokuro(ActorParam* param)
+func 006091F8 NpcMilkBarMasterUra* createNpcMilkBarMasterUra(ActorParam* param)
+func 0060924C NpcShopManGoldenBee* createNpcShopManGoldenBee(ActorParam* param)
+func 006092BC void createObjBlackShueyesBall(ActorParam* param)
+func 006093CC void createTagHolocaustChecker(ActorParam* param)
+func 006093F8 void createTagOverwriteRestart(ActorParam* param)
+func 00609428 AreaFixedAngleCamera* createAreaFixedAngleCamera(ActorParam* param)
+func 00609568 MojCandleFloorHyrule* createMojCandleFloorHyrule(ActorParam* param)
+func 006096AC void createMojLiftJumpStandCave(ActorParam* param)
+func 006096E8 MojWallBreakBigGanon* createMojWallBreakBigGanon(ActorParam* param)
+func 006097AC MojWallBreakGateDark* createMojWallBreakGateDark(ActorParam* param)
+func 0060981C void createNpcBlacksmithWifeUra(ActorParam* param)
+func 00609844 NpcShopManFortuneUra* createNpcShopManFortuneUra(ActorParam* param)
+func 00609898 void createObjGtEvBottleMessage(ActorParam* param)
+func 006098C4 void createObjPictureSahasPupil(ActorParam* param)
+func 006098F0 TagCameraAddDistance* createTagCameraAddDistance(ActorParam* param)
+func 006099E4 void createTagMiniGameTowerGoal(ActorParam* param)
+func 00609A10 void createTagSageRoomCameraMgr(ActorParam* param)
+func 00609A3C void createTagSwitchSoundPlayer(ActorParam* param)
+func 00609A68 AreaCameraAddDistance* createAreaCameraAddDistance(ActorParam* param)
+func 00609AD8 void createAreaEventTalkEpilogue(ActorParam* param)
+func 00609B04 void createMojDoorWallHideCastle(ActorParam* param)
+func 00609BC8 void createMojHyruleSoliderPaint(ActorParam* param)
+func 00609BF4 MojWallBreakFieldDark* createMojWallBreakFieldDark(ActorParam* param)
+func 00609C64 MojWallBreakHouseDark* createMojWallBreakHouseDark(ActorParam* param)
+func 00609CEC NpcShopManItemLakeUra* createNpcShopManItemLakeUra(ActorParam* param)
+func 00609D8C NpcShopManStallkeeper* createNpcShopManStallkeeper(ActorParam* param)
+func 00609E38 void createNpcTreasureHunterDark(ActorParam* param)
+func 00609E74 void createObjMediumGanonFireObj(ActorParam* param)
+func 00609E9C void createObjMediumGanonTrident(ActorParam* param)
+func 00609EC8 TagCrossLavaGenerator* createTagCrossLavaGenerator(ActorParam* param)
+func 00609F10 void createTagMiniGameTowerStart(ActorParam* param)
+func 00609F38 void createEnemyIronSoldierSilver(ActorParam* param)
+func 00609F74 void createMassBlockColorWidthRed(ActorParam* param)
+func 00609FA0 MojWallBreakFieldLight* createMojWallBreakFieldLight(ActorParam* param)
+func 0060A010 void createNpcTreasureHunterGrave(ActorParam* param)
+func 0060A04C void createNpcTreasureHunterLight(ActorParam* param)
+func 0060A088 void createMassBlockColorWidthBlue(ActorParam* param)
+func 0060A0B4 void createMojSwitchTileEastSquare(ActorParam* param)
+func 0060A208 MojCandleWallWindOutSide* createMojCandleWallWindOutSide(ActorParam* param)
+func 0060A2B4 void createMojSwitchTileEastOctagon(ActorParam* param)
+func 0060A2F0 void createMojSwitchTileSandOctagon(ActorParam* param)
+func 0060A32C void createMojSwitchTileGanonOctagon(ActorParam* param)
+func 0060A398 void createMojSwitchTileDokuroOctagon(ActorParam* param)
+func 0060A3D4 void createMojSwitchTileHagureOctagon(ActorParam* param)
+func 0060A410 void createTagHolocaustOnEventChecker(ActorParam* param)
+func 0060A600 AreaLoad* createAreaLoad(ActorParam* param)
+func 0060A858 MapVRSky* createMapVRSky(ActorParam* param)
+func 0060ABE8 NpcDwarf* createNpcDwarf(ActorParam* param)
+func 0060B184 void createMapVRHera(ActorParam* param)
+func 0060B2F4 NpcBugBoy* createNpcBugBoy(ActorParam* param)
+func 0060B410 NpcPriest* createNpcPriest(ActorParam* param)
+func 0060B5D4 s32 compareWidgetPriority(LayoutWidget* a, LayoutWidget* b)
+func 00298B90 TagCameraFocus::TagCameraFocus(ActorParam* param)
+func 004BFF60 void NpcBase::initRailWalker(bool isOneWay, bool isReversed, bool skipsRandomly, f32 speed, bool skipsUnseen, s32 angle, sead::Vector3f* position)
+func 0061C490 void NpcSahasrahla::startWait(bool playsAnim)
+func 00134970 void constructMapEffect(s32* effect)
+func 001E5FC4 RailWalkResult RailWalker::walk(sead::Vector3f* position, s32* angle, u8* point, f32 speed, Rail* rail)
+func 004BFE7C RailWalkResult NpcBase::walkRail(sead::Vector3f* position, s32* angle, u8* point, f32 speed, Rail* rail)
+func 004C1418 void NpcBase::updateMove(bool isTalking)
+func 00309850 WallBreakBase::WallBreakBase(ActorParam* param, u8 sizeType, bool isSwordShapeInFront, const sead::Vector3f& offset, bool hasCollisionModel, bool isTilted)
+func 00308C2C void WallBreakBase::initShapes(sead::Vector3f* position, bool isTilted)
+func 003095F0 void WallBreakBase::initSwordShape(sead::Vector3f* position, bool isInFront)
+func 00339CC4 NpcStandard::NpcStandard(ActorParam* param, u8 animNum, NpcAnimEntry* animTable, s8 runAnim)
+func 004BCAE0 void NpcBase::show(bool withSubModel)
+func 00606A10 MapSurfaceFixed* createMapSurfaceFixed(ActorParam* param)
+func 00606C44 MojTreasureBoxL* createMojTreasureBoxL(ActorParam* param)
+func 00606D7C MojWallBreakO37* createMojWallBreakO37(ActorParam* param)
+func 006070D0 NpcGameTreasure* createNpcGameTreasure(ActorParam* param)
+func 00608DE4 NpcGameTreasureUra* createNpcGameTreasureUra(ActorParam* param)
+func 00609614 MojDoorWallHideWater* createMojDoorWallHideWater(ActorParam* param)
+func 00609B30 MojDoorWallHideDokuro* createMojDoorWallHideDokuro(ActorParam* param)
+var 006944C4 u8 sAreaSimpleTalkActions[3]
+var 0077D220 NpcParam sNpcBlacksmithParam
+var 0077D4C8 NpcParam sNpcDressWomanParam
+var 0077D518 NpcParam sNpcMaskPriestParam
+var 0077D1D0 NpcParam sNpcMiddleLadyParam
+var 0077D158 NpcParam sNpcOldLadyUraParam
+var 0077D1F8 NpcParam sNpcWoodcutterParam
+var 0077D4A0 NpcParam sNpcCustomerUraParam
+var 0077D630 NpcParam sNpcDungeonGoalParam
+var 00772A24 NpcParam sNpcFortuneGirlParam
+var 00773F44 NpcParam sNpcGameStadiumParam
+var 0077D4F0 NpcParam sNpcItemHusbandParam
+var 0077D2E8 NpcParam sNpcKakarikoBoyParam
+var 0077D400 NpcParam sNpcMediumGanonParam
+var 0077D388 NpcParam sNpcMobWomanUraParam
+var 0077FBE0 NpcParam sNpcShopManItemParam
+var 0077D680 NpcParam sNpcBardFluteUraParam
+var 0077D450 NpcParam sNpcBridgeManUraParam
+var 0077D6A8 NpcParam sNpcCommanderUraParam
+var 0077D608 NpcParam sNpcDungeonStartParam
+var 00774734 NpcParam sNpcGameTreasureParam
+var 0077D2C0 NpcParam sNpcKakarikoGirlParam
+var 0077D338 NpcParam sNpcMiddleManUraParam
+var 0077D248 NpcParam sNpcBlacksmithUraParam
+var 0077D310 NpcParam sNpcMiddleLadyUraParam
+var 0077678C NpcParam sNpcMilkBarMasterParam
+var 0077D6D0 NpcParam sNpcThiefGirlMaskParam
+var 0077D270 NpcParam sNpcBlacksmithWifeParam
+var 0077FC08 NpcParam sNpcShopManItemUraParam
+var 00773F6C NpcParam sNpcGameStadiumGirlParam
+var 0077475C NpcParam sNpcGameTreasureUraParam
+var 0077FC30 NpcParam sNpcShopManItemLakeParam
+var 007767B4 NpcParam sNpcMilkBarMasterUraParam
+var 0077D590 NpcParam sNpcShopManGoldenBeeParam
+var 00772A4C NpcParam sNpcShopManFortuneUraParam
+var 0077FC58 NpcParam sNpcShopManItemLakeUraParam
+var 0077FBB8 NpcParam sNpcShopManStallkeeperParam
+var 0077D3B0 NpcParam sNpcDwarfParam
+var 0077D180 NpcParam sNpcBugBoyParam
+var 0077D0E0 NpcParam sNpcPriestParam
+local 00604F80 radius=14,1.0.s0 actor=6,0.10.r4
+local 00605794 kindArg=6,0.6.r3 kind=14,1.0.r1 centerY=15,0.10.s0 centerZ=15,0.11.r3 actor=6,0.11.r4
+local 006059E4 firstModel=6,0.38.r0 actor=6,0.6.r4
+local 00605ABC seed=22,1.0.s16 random=b1028 defaultRandom=b28 actor=8,0.6.r4
+local 00606370 actor=6,0.5.r4
+local 006063CC actor=6,0.5.r4
+local 00606A10 model=26,0.0.r0 drawableNum=26,0.2.F0 index=26,0.2.F1 writesDepth=19,0.1.r0 actor=7,0.9.r5
+local 00606C44 actor=6,0.5.r4
+local 00606CC0 actor=6,0.5.r4
+local 00607020 actor=6,0.12.r4
+local 00607354 cameraMgr=29,0.1.r0 actor=6,0.5.r4
+local 00607690 actor=6,0.6.r4
+local 00607710 actor=6,0.6.r4
+local 006079A0 offset=b1c
+local 00607A28 offset=b14
+local 00607B84 arg=6,0.12.r5 actor=6,0.9.r4
+local 0060817C actor=6,0.5.r3
+local 00608408 attribute=b18 flagNum=7,0.5.r3 actor=7,0.3.r0
+local 00608704 actor=6,0.9.r4
+local 00608C84 offset=b14
+local 00609340 linkedActor=e,0.5.r0 actor=6,0.4.r4
+local 006094D0 functionAddress=6,0.25.r2 functionAdjust=6,0.25.r3
+local 00609614 attribute=b10
+local 006096E8 offset=b2c centerOffset=b20
+local 00609968 actor=6,0.10.r4
+local 00609B30 attribute=b10
+local 0060A144 doors=6,0.10.r3 doorBuffer=6,0.13.r1 wordIndex=15,0.1.r2
+local 0060A774 collisionBody=13,0.16.r0
+local 0060A858 actor=5,1.0.r4
+local 0060A8F0 hitInfo=18,1.2.r0 hitFunction=19,0.12.s0 hitFunctionAdjust=19,0.12.s1 actor=6,0.5.r4
+local 0060A9C4 actor=6,0.6.r4
+local 0060ABE8 actor=6,0.9.r4
+local 0060B410 arg=6,0.12.r5 actor=6,0.9.r4
+local 0060B5E4 isTurned=2b,0.6.r0
+local 0060BC9C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0060C1B4 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0060C3BC isTurned=2b,0.6.r0
+local 0060D238 isTurned=2b,0.6.r0
+local 0060D9AC blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0060E0B8 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0060E2C0 isTurned=2b,0.6.r0
+local 0060E9F0 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0060EEB0 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0060F0B8 isTurned=2b,0.6.r0
+local 0060F82C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0060FD44 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0060FF4C isTurned=2b,0.6.r0
+local 006106C0 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00610DD0 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00610FD8 isTurned=2b,0.6.r0
+local 00611E6C isTurned=2b,0.6.r0
+local 006125E0 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00612AF8 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00612D00 isTurned=2b,0.6.r0
+local 00613474 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061398C pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00613B94 isTurned=2b,0.6.r0
+local 0061431C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00614834 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00614A3C isTurned=2b,0.6.r0
+local 006151B0 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 006156C8 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 006158D0 isTurned=2b,0.6.r0
+local 00616044 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061655C pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00616764 isTurned=2b,0.6.r0
+local 00616EDC blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 006173F8 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00617600 isTurned=2b,0.6.r0
+local 00617D74 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061828C pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00618494 isTurned=2b,0.6.r0
+local 00618C08 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00619120 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00619328 isTurned=2b,0.6.r0
+local 0061A1BC isTurned=2b,0.6.r0
+local 0061A930 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061AE48 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0061B050 isTurned=2b,0.6.r0
+local 0061B7C4 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061BCDC pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0061BEE4 isTurned=2b,0.6.r0
+local 0061C490 waitFrames=10,1.0.r0
+local 0061C728 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061CC40 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0061D5BC anim=e,0.2.r1
+local 0061DAD4 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1
+local 0061E450 anim=e,0.2.r1
+local 0061E968 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1
+local 0061EB70 isTurned=2b,0.6.r0
+local 0061F2E4 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061F7FC pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0061FA04 isTurned=2b,0.6.r0
+local 00620178 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00620690 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00620898 isTurned=2b,0.6.r0
+local 0062100C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00621524 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062172C isTurned=2b,0.6.r0
+local 00621EA0 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 006223B8 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 006225C0 isTurned=2b,0.6.r0
+local 00622CF0 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 006231B0 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 006233B8 isTurned=2b,0.6.r0
+local 00623B2C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00624044 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062424C isTurned=2b,0.6.r0
+local 00624974 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00624E88 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00625090 isTurned=2b,0.6.r0
+local 00625804 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00625D34 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00625F3C isTurned=2b,0.6.r0
+local 006266B0 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00626BDC pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00626DE4 isTurned=2b,0.6.r0
+local 00627564 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00627A90 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00628B28 pointIndex=11,0.0.r7 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00628D30 isTurned=2b,0.6.r0
+local 00629BC4 isTurned=2b,0.6.r0
+local 0062A33C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0062AA48 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062AC50 isTurned=2b,0.6.r0
+local 0062B408 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0062BB14 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062CDA4 isTurned=2b,0.6.r0
+local 0062EACC isTurned=2b,0.6.r0
+local 0060783C centerOffset=b1c

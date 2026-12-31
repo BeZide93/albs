@@ -4,13 +4,14 @@ The launcher runs this (Game tab, "Recompiled code"): any build of the port, the
 included, can then run A Link Between Worlds' code natively instead of on the JIT, while the package
 itself holds no code from the game. The steps, like Woohoo! Flight School's pipeline:
 
-  1. check    the dump: a decrypted A Link Between Worlds (USA or Europe) whose game code has
+  1. check    the dump: a decrypted A Link Between Worlds (USA, Europe or Japan) whose game code has
               the SHA-256 the recompiler's tables were made for (patchable.txt, extra_entries.txt,
-              the port's patches; the European game's through release_map_europe.inc); anything
-              else is refused
+              the port's patches; the European and Japanese games' through release_map_europe.inc
+              and release_map_japan.inc); anything else is refused
   2. extract  the decompressed ExeFS .code and the ExHeader (ctr.py)
   3. analyze  find the code and recompile it to C++ (analyze.py, generate.py), with the timing
-              table built from the emulator's own ARM11 cycle model (ticks.cpp)
+              table built from the emulator's own ARM11 cycle model (ticks.cpp); the USA release's
+              functions come from the decompiled source where it has them (decomp.bin, decomp_code.py)
   4. compile  the generated C++ in parallel, then link albw_aot.dll / libalbw_aot.so /
               libalbw_aot.dylib (macOS)
   5. install  into <user>/albw/recomp/ with module.json; the game loads it at the next boot
@@ -29,6 +30,7 @@ Options:
   --extra FILE     more entry points (the game writes user/albw/recomp-jit-entries-core*.txt;
                    the launcher passes them on a rebuild)
   --port-version   recorded in module.json, so the launcher knows when to offer a rebuild
+  --no-decomp      recompile everything: none of the decompiled functions (decomp.bin, decomp_code.py)
   --keep-work      keep the generated code and objects (<user>/albw/recomp-build/) for faster
                    rebuilds; by default only the library stays
   --target T       host (default: this PC's alinkbetweenscreens), or android-arm64: libalbw_aot.so for the
@@ -44,6 +46,8 @@ Everything made from the dump is game code and stays in the player's user folder
 """
 import argparse
 import concurrent.futures
+import contextlib
+import ctypes
 import hashlib
 import json
 import os
@@ -67,23 +71,24 @@ sys.path.insert(0, str(HERE))
 
 # The releases the recompiler's tables fit (patchable.txt, extra_entries.txt, the port's patches): by program id, the
 # release's name and the SHA-256 of its decompressed ExeFS .code. The tables name the North American game's addresses
-# (The Legend of Zelda: A Link Between Worlds, 2013); the European game is another build of the same code, its
-# addresses translated (release_map_europe.inc, release_map.py).
+# (The Legend of Zelda: A Link Between Worlds, 2013); the European and Japanese games are other builds of the same code,
+# their addresses translated (release_map_europe.inc, release_map_japan.inc; release_map.py).
 RELEASES = {
     '00040000000EC300': ('USA', 'f1fb7b5a601c89b8f7bd35b05c0ec5399e67af59ddd67ae0d36d91575ff7778f'),
     '00040000000EC400': ('Europe', '3c9c605be4d0788702b11e4da2a17a7fa8552147d0800f2e3da5916fa2e98b5e'),
+    '00040000000EC200': ('Japan', 'ba7e08facfbff52e9f02ab2c2e7cb5948f5d5304d7edaedd3b38b2b603351cdd'),
 }
-EUROPE = '00040000000EC400'
+MAPS = {'00040000000EC400': 'release_map_europe.inc', '00040000000EC200': 'release_map_japan.inc'}
 
 
 def translator(program_id):
     """The North American game's address -> this release's (None: none), for the tables; None: the same addresses."""
-    if program_id != EUROPE:
+    if program_id not in MAPS:
         return None
     import bisect
     import re
     rows = [(int(a, 16), int(b, 16), int(c)) for a, b, c in re.findall(
-        r'\{0x([0-9A-F]+)u, 0x([0-9A-F]+)u, (-?\d+)\}', (HERE / 'release_map_europe.inc').read_text())]
+        r'\{0x([0-9A-F]+)u, 0x([0-9A-F]+)u, (-?\d+)\}', (HERE / MAPS[program_id]).read_text())]
     starts = [r[0] for r in rows]
 
     def translate(address):
@@ -139,10 +144,65 @@ def recipe_sha256(target='host'):
     """Everything besides the dump that decides the library's contents."""
     digest = hashlib.sha256()
     files = sorted(HERE.glob('*.py')) + sorted(HERE.glob('*.txt')) + [HERE / 'ticks.cpp'] + \
-        sorted(HERE.glob('*.inc')) + sorted(RUNTIME.glob('aot_*')) + (sorted(A64.glob('*.h')) if uses_a64(target) else [])
+        sorted(HERE.glob('*.inc')) + sorted(HERE.glob('*.bin')) + sorted(RUNTIME.glob('aot_*')) + (sorted(A64.glob('*.h')) if uses_a64(target) else [])
     for path in files:
         digest.update(path.name.encode() + b'\0' + path.read_bytes().replace(b'\r', b''))
     return digest.hexdigest()
+
+
+# -- memory -------------------------------------------------------------------------------------
+
+COMPILE_MEMORY = 2750 << 20      # what one zig compile reserves on Windows: 2.0 to 2.6 GB, whatever the file's size
+SPARE_MEMORY = 2 << 30           # left for everything else on the PC
+OUT_OF_MEMORY = (0xC000012D, 0xC0000017, 0xC00000A1, 1455)   # Windows' codes for it (a program that couldn't start, too)
+
+
+def free_memory():
+    """How much more memory Windows would hand out (RAM and page file), in bytes; None where it isn't counted ahead."""
+    if not WINDOWS:
+        return None
+
+    class Status(ctypes.Structure):
+        _fields_ = [('length', ctypes.c_uint32), ('load', ctypes.c_uint32)] + \
+            [(name, ctypes.c_uint64) for name in ('ram', 'free_ram', 'most', 'free', 'space', 'free_space', 'extended')]
+    status = Status()
+    status.length = ctypes.sizeof(status)
+    return status.free if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)) else None
+
+
+class Room:
+    """Lets a compile start when there is memory for it. One per processor was too many for a PC with many of them: 32
+    compiles ask for 64 GB, and past what it has Windows starts no more programs (#53: zig.exe, error 0xc000012d)."""
+    NEW = 2.0       # a compile this young may not have asked for its memory yet (seconds)
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.started = {}
+        self.most = 0
+        self.waited = False
+
+    def __enter__(self):
+        me = threading.get_ident()
+        while True:
+            with self.lock:
+                free = free_memory()
+                young = sum(1 for t in self.started.values() if time.time() - t < self.NEW)
+                if not self.started or free is None or free - young * COMPILE_MEMORY >= COMPILE_MEMORY + SPARE_MEMORY:
+                    self.started[me] = time.time()
+                    self.most = max(self.most, len(self.started))
+                    return self
+                self.waited = True
+            time.sleep(0.2)
+
+    def __exit__(self, *problem):
+        with self.lock:
+            del self.started[threading.get_ident()]
+
+
+def no_error_windows():
+    """No window from Windows for a compiler that couldn't start: the build waited behind it, one for each file."""
+    if WINDOWS:
+        ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)   # (the programs started from here inherit it)
 
 
 # -- the compiler -------------------------------------------------------------------------------
@@ -158,6 +218,7 @@ class Compiler:
         # Each parallel compile gets its own Zig cache: many at once in one cache sometimes
         # failed with exit code 5 (access denied) and no message on Windows.
         self.slots = queue.Queue()
+        self.room = Room()
         if args.cxx:
             self.command = args.cxx.split()
         elif os.environ.get('ALBW_CXX'):
@@ -229,7 +290,8 @@ class Compiler:
                 slot = 'x%d' % threading.get_ident()
             env = dict(os.environ, ZIG_LOCAL_CACHE_DIR=str(self.cache / 'local' / str(slot)))
         try:
-            result = subprocess.run(cmd, capture_output=True, text=True, creationflags=NO_WINDOW, env=env)
+            with self.room if self.zig else contextlib.nullcontext():
+                result = subprocess.run(cmd, capture_output=True, text=True, creationflags=NO_WINDOW, env=env)
         finally:
             if slot is not None:
                 self.slots.put(slot)
@@ -237,7 +299,10 @@ class Compiler:
             return None
         if obj.exists():
             obj.unlink()
-        return 'exit code %d: %s' % (result.returncode, (result.stderr or result.stdout).strip()[-4000:])
+        said = (result.stderr or result.stdout).strip()[-4000:]
+        if result.returncode & 0xFFFFFFFF in OUT_OF_MEMORY or 'OutOfMemory' in said or 'out of memory' in said.lower():
+            said = 'the computer ran out of memory. Close other programs and build again. ' + said
+        return 'exit code %s: %s' % (hex(result.returncode & 0xFFFFFFFF) if WINDOWS else result.returncode, said)
 
     def link(self, objects, out, cwd):
         rsp = cwd / 'link.rsp'
@@ -305,7 +370,7 @@ def check_dump(dump):
     except (OSError, struct.error) as error:
         raise BuildError('The dump could not be read (%s).' % error)
     if layout['program_id'] not in RELEASES:
-        raise BuildError('This is not The Legend of Zelda: A Link Between Worlds (USA or Europe): program %s.' %
+        raise BuildError('This is not The Legend of Zelda: A Link Between Worlds (USA, Europe or Japan): program %s.' %
                          layout['program_id'])
     name, expected = RELEASES[layout['program_id']]
     digest = hashlib.sha256(code).hexdigest()
@@ -321,9 +386,10 @@ def write_if_changed(path, data):
         path.write_bytes(data)
 
 
-def generate_code(work, code, exheader, layout, extras, compiler):
+def generate_code(work, code, exheader, layout, extras, compiler, args_no_decomp=False):
     import analyze
     import generate
+    import decomp_code
     inputs = work / 'input'
     inputs.mkdir(parents=True, exist_ok=True)
     write_if_changed(inputs / 'code.bin', code)
@@ -333,15 +399,23 @@ def generate_code(work, code, exheader, layout, extras, compiler):
     an.extra_files = [str(p) for p in extras]
     an.translate = translator(layout['program_id'])
     log('Analyzing the code...')
+    text = code[:layout['text']['size']]
+    decomp = None if args_no_decomp else decomp_code.load(hashlib.sha256(text).hexdigest())
+    if decomp:
+        an.called = decomp.calls_out()
     an.run()
     log('Building the timing table...')
     generate.TICKS_COMMAND = compiler.ticks_command()
     ticks = pathlib.Path(os.environ['ALBW_NATIVE_TOOLS']) / 'libalbs_ticks.so' if sys.platform == 'android' else None
     an.ticks = generate.instruction_ticks(an, work / 'ticks', ticks)
     an.patchable = generate.patchable_instructions(an)
-    log('Translating...')
     regions = generate.all_regions(an)
-    text = code[:layout['text']['size']]
+    if decomp:
+        regions = decomp_code.put_in(an, regions, decomp)
+        decomp.ticks = generate.instruction_ticks(decomp, work / 'ticks')
+        log('%d of the functions from the decompiled source, %d recompiled' % (
+            decomp.used, sum(1 for r in regions if not r.an)))
+    log('Translating...')
     return generate.generate(an, regions, work / 'generated', 6000, hashlib.sha256(text).digest(), 0x4000)
 
 
@@ -393,6 +467,8 @@ def compile_all(work, compiler, jobs):
             for future in futures:
                 future.cancel()
             raise
+    if compiler.room.waited:
+        log('At most %d files at once: there was memory for no more' % compiler.room.most)
     # Zig sometimes fails under load on Windows with exit code 5 (access denied, likely a
     # virus scanner holding a fresh file) and no message: those get more tries on their own.
     for source, obj, extra in failed:
@@ -409,6 +485,7 @@ def compile_all(work, compiler, jobs):
 
 
 def install(work, user, compiler, objects, stats, args, started):
+    import decomp_code
     out_dir = user / 'albw' / ('recomp-android' if compiler.android else 'recomp')
     library = 'libalbw_aot.so' if compiler.android else LIBRARY
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -438,6 +515,9 @@ def install(work, user, compiler, objects, stats, args, started):
         'instructions': stats.get('unique_instructions'),
         'interpreted_instructions': stats.get('interpreted_instructions'),
         'extra_entry_files': [str(p) for p in args.extra],
+        # the decompiled functions in it (decomp_code.py): how many, and which version of them ('' for a release without)
+        'decompiled': stats.get('decompiled'),
+        'decomp': decomp_code.identity() if stats.get('decompiled') else '',
     }
     (out_dir / 'module.json').write_text(json.dumps(info, indent=1))
     return info
@@ -473,7 +553,7 @@ def build(args):
     args.program_id = layout['program_id']   # (module.json: the launcher checks the game file is the same release)
     emit('step', 2, STEPS, 'Reading the game code')
     emit('step', 3, STEPS, 'Recompiling the game code')
-    stats = generate_code(work, code, exheader, layout, extras, compiler)
+    stats = generate_code(work, code, exheader, layout, extras, compiler, args.no_decomp)
     log(json.dumps({k: v for k, v in stats.items() if k != 'interpreted_by_reason'}))
     emit('step', 4, STEPS, 'Compiling')
     objects = compile_all(work, compiler, args.jobs)
@@ -557,6 +637,7 @@ def main():
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 4)
     parser.add_argument('--extra', action='append', default=[])
     parser.add_argument('--port-version')
+    parser.add_argument('--no-decomp', action='store_true')
     parser.add_argument('--keep-work', action='store_true')
     parser.add_argument('--target', choices=['host', ANDROID], default='host')
     parser.add_argument('--setup-kit')
@@ -564,6 +645,7 @@ def main():
     parser.add_argument('--wheel')
     parser.add_argument('--info', action='store_true', help='print the runtime and recipe hashes')
     args = parser.parse_args()
+    no_error_windows()
     if args.kit and (pathlib.Path(args.kit) / 'site').is_dir():
         sys.path.insert(1, str(pathlib.Path(args.kit) / 'site'))
     try:

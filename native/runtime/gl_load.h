@@ -11,6 +11,7 @@
     X(void, glGetIntegerv, (GLenum pname, GLint *data)) \
     X(GLenum, glGetError, (void)) \
     X(void, glViewport, (GLint x, GLint y, GLsizei w, GLsizei h)) \
+    X(void, glDepthRange, (GLdouble n, GLdouble f)) \
     X(void, glScissor, (GLint x, GLint y, GLsizei w, GLsizei h)) \
     X(void, glEnable, (GLenum cap)) \
     X(void, glDisable, (GLenum cap)) \
@@ -126,6 +127,7 @@ ALBW_GL_FUNCS(X)
 #define glGetIntegerv albw_glGetIntegerv
 #define glGetError albw_glGetError
 #define glViewport albw_glViewport
+#define glDepthRange albw_glDepthRange
 #define glScissor albw_glScissor
 #define glEnable albw_glEnable
 #define glDisable albw_glDisable
@@ -238,4 +240,7 @@ GLuint albw_gl_program(const char *name, const char *header, const char *vs, con
 /* the same in steps: one shader (header NULL: src as it is, its own #version line kept), and a program of two */
 GLuint albw_gl_shader(const char *name, GLenum type, const char *header, const char *src);
 GLuint albw_gl_link(const char *name, GLuint vs, GLuint fs);
+#ifdef __SWITCH__
+#include "albw_gl_lock.h"   /* its driver takes one thread at a time: each call under a lock */
+#endif
 #endif

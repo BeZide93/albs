@@ -1,0 +1,3 @@
+DemoMgr::~DemoMgr()
+{
+}

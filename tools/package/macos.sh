@@ -36,7 +36,9 @@ glslc="$(command -v glslc || true)"; glslang=
 [ -n "$glslc" ] || glslang="$(command -v glslangValidator || true)"
 [ -n "$glslc$glslang" ] || { echo "no glslc or glslangValidator" >&2; exit 1; }
 
-cmake -S "$root/native" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=$min \
+netdeps="${ALBW_NETDEPS:-$HOME/albs-netdeps}"   # online co-op's libraries (built there when missing)
+MACOS_MIN=$min JOBS="${jobs:-8}" bash "$root/tools/build_netdeps.sh" "$netdeps"
+cmake -S "$root/native" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=$min -DALBW_NETDEPS="$netdeps" \
       -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DALBW_SDL2_SOURCE="$ALBW_SDL2_SOURCE" -DALBW_ZSTD_SOURCE="$ALBW_ZSTD_SOURCE" -DALBW_PNG_SOURCE="$ALBW_PNG_SOURCE" \
       -DVulkan_LIBRARY="$mvk_lib" -DVulkan_INCLUDE_DIR="$mvk_include" -DCMAKE_IGNORE_PREFIX_PATH="/opt/homebrew;/usr/local" \
@@ -68,6 +70,7 @@ for f in "$c/MacOS/alinkbetweenscreens" "$c/Frameworks"/*.dylib; do
   if [ "$newest" != "$min" ]; then echo "$f is built for macOS $m, newer than $min" >&2; exit 1; fi
 done
 # the recompiler, where the launcher looks for it: Resources/recomp/tools/albw/recomp/build_module.py
+[ -f "$root/tools/albw/recomp/decomp.bin" ] || { echo "tools/albw/recomp/decomp.bin: missing, the decompiled game code (python3 tools/albw/decomp.py makes it, or copy it with its .sum)" >&2; exit 1; }
 grep -v '^#' "$root/tools/albw/recomp/bundle_files.txt" | tr -d '\r' | while read -r file; do
   [ -n "$file" ] || continue
   mkdir -p "$c/Resources/recomp/$(dirname "$file")"
@@ -77,12 +80,14 @@ cp "$root/tools/package/README.txt" "$c/Resources/doc/README.txt"
 cp "$root/native/LICENSE" "$c/Resources/doc/LICENSE-GPL-3.0.txt"
 cp "$root/license.txt" "$c/Resources/doc/LICENSE-GPL-2.0.txt"
 cp "$root/externals/albw-imgui/LICENSE.txt" "$c/Resources/doc/LICENSE-Dear-ImGui.txt"
+cp "$root/externals/fonts/Inter/OFL.txt" "$c/Resources/doc/LICENSE-Inter.txt"
 cp "$root/native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt" "$c/Resources/doc/"
 cp "$ALBW_ZSTD_SOURCE/LICENSE" "$c/Resources/doc/LICENSE-zstd.txt"
 cp "$ALBW_PNG_SOURCE/LICENSE" "$c/Resources/doc/LICENSE-libpng.txt"
 cp "$ALBW_SDL2_SOURCE/LICENSE.txt" "$c/Resources/doc/LICENSE-SDL2.txt"
 cp "$MOLTENVK/LICENSE" "$c/Resources/doc/LICENSE-MoltenVK.txt"
 cp "$SHADERC_LICENSE" "$c/Resources/doc/LICENSE-shaderc.txt"
+for f in "$netdeps"/licenses/*; do cp "$f" "$c/Resources/doc/LICENSE-online-$(basename "$f")"; done   # online co-op's libraries
 # the icon: tools/package/alinkbetweenscreens.png (512 x 512) at the sizes an .icns holds
 iconset="$build/alinkbetweenscreens.iconset"
 rm -rf "$iconset"; mkdir -p "$iconset"

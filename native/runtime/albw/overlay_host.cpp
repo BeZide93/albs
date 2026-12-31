@@ -11,12 +11,17 @@
 #include <cmath>
 #include <condition_variable>
 #include <cstdio>
+#include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <mutex>
 #include <string>
 #include <thread>
 #include "ini.h"
+#include "dump.h"   // (g_release)
 #include "mods.h"
+#include "archipelago.h"
+#include "randomizer_host.h"
 #include "albw.h"
 #include "albw/frame_rate.h"
 #include "albw/overlay.h"
@@ -24,6 +29,11 @@
 extern "C" {
 #include "input.h"   // the triggers as buttons (PAD_TRIGGER_*), their press point
 }
+#ifdef __SWITCH__
+#include "albw_gl_lock.h"   // ImGui's OpenGL calls, under the lock of the rest (one thread at a time)
+#else
+#define ALBW_GL_HOLD() ((void)0)
+#endif
 #ifdef __ANDROID__
 #include "android.h"   // albw_android_bottom_available: the Bottom screen on the second display row
 #endif
@@ -46,6 +56,9 @@ int albw_rumble_heartbeat(void);
 void albw_set_rumble_heartbeat(int on);
 int input_right_stick_dpad(void);
 void video_set_fullscreen(int on);
+void video_set_display(const char* name);
+int video_display_count(void);
+void video_display_name(int i, char* out, size_t size, int* w, int* h);
 void video_set_vsync(int on);
 void video_set_resolution(int factor);
 void video_set_aniso(int aniso);
@@ -68,10 +81,11 @@ void albw_launcher_action(int kind, const char* text);
 extern unsigned g_gsp_top_swaps, g_gsp_top_frames;
 }
 
+extern "C" long long state_quick_time(void);   // state.c
 extern "C" void apt_swkbd_finish(const char* utf8, int ok);   // services.c: the software keyboard's answer
 namespace {
 
-constexpr int Controls = 19;   // input.c's C_COUNT: A ... D-pad right, Circle Pad up ... right, Gear
+constexpr int Controls = C_COUNT;   // (input.h: A ... D-pad right, Circle Pad up ... right, Gear, the minimap's switch)
 constexpr int Home = 99, CirclePad = 100, CStick = 101;
 
 ALBW::Overlay& O() {
@@ -87,11 +101,13 @@ ALBW::EmulatorSettings emulator, launched;   // now, and as the launcher started
 bool launcher_mode = false;                 // the program is the launcher (launcher.cpp): no game behind the menu
 std::mutex upload_lock;                     // video.c holds its queue lock around Init
 int capturing = -1;                         // the control waiting for a new key or button
+bool composing = false;                     // an input method's letters wait to be settled (SDL_TEXTEDITING)
 bool capture_armed = false;                 // the pad button that chose it has been released
 double capture_until = 0;
 // Quick save's or Quick load's gamepad combo (input.c input_combo) waiting for its count to end: whatever is held
 // then is the combo (nothing held: it stays as it was). 2026-11-14, the user: "use a 5 second countdown timer and
 // whatever combo is pressed when the time is up becomes the command for that".
+std::atomic<bool> minimap_switch{false};   // (albw_minimap_switch: taken with the overlay's actions, on the main thread)
 constexpr int ComboRow = ALBW::ControlsSnapshot::ComboRow;
 constexpr double ComboCount = 5.0;
 int combo_capturing = -1;
@@ -139,6 +155,7 @@ void SaveControls() {
     }
     file.SetBool("native_controls", "right_stick_dpad", input_right_stick_dpad() != 0);
     file.SetBool("native_controls", "face_layout", true);   // the face buttons as the Controls tab sets them (0.1.0za); LoadControls
+    file.SetBool("native_controls", "face_auto", input_face_auto() != 0);   // ...or the default ones, by the pad in use (#29)
     file.SetNumber("native_controls", "trigger_press", input_trigger_press());
     file.SetNumber("native_controls", "stick_deadzone", input_stick_deadzone());
     file.SetNumber("native_controls", "rumble", albw_rumble_level());
@@ -182,6 +199,15 @@ void LoadControls() {
             std::fprintf(stderr, "[settings] the face buttons: the game's A now on the bottom one, as in menus (0.1.0za)\n");
         }
     }
+    // The default face buttons follow the pad in use (#29: input.c face_auto). A file from before that says nothing of it:
+    // the ones on their defaults do, any others are the player's own
+    {
+        int* pad = input_pad_binds();
+        const bool by_default = pad[C_A] == SDL_CONTROLLER_BUTTON_A && pad[C_B] == SDL_CONTROLLER_BUTTON_B;
+        const bool automatic = file.Bool("native_controls", "face_auto", by_default);
+        if (automatic && pad[C_A] == SDL_CONTROLLER_BUTTON_B && pad[C_B] == SDL_CONTROLLER_BUTTON_A) std::swap(pad[C_A], pad[C_B]);   // (saved with a Nintendo pad in use)
+        input_set_face_auto(automatic);
+    }
     // Before 2.0.3 the triggers were always ZL and ZR's, beside any button bound to them (a pad binding of -1, the
     // default, meant the trigger alone): such a file gets the triggers as ZL and ZR's buttons where those have none
     if (!file.Bool("native_controls", "triggers_bound", false)) {
@@ -208,11 +234,7 @@ ALBW::ModsSnapshot ScanMods() {
     s.dumped = albw_textures_dumped();
     s.dump_folder = NativeMods::TextureDumpFolder();
     s.restart_needed = !launcher_mode && NativeMods::Pending() != NativeMods::Booted();
-    s.download_option = albw_pack_download_option();   // Henriko Magnifico's SM3DL 4K pack (launcher.cpp)
-    s.download_installed = albw_pack_download_installed();
     char note[256];
-    s.download_state = albw_pack_download_state(note, sizeof note, &s.download_progress);
-    s.download_note = note;
     s.fps60_option = albw_fps60_option();   // AlonBorodAHub's 60 FPS patch (launcher.cpp)
     s.fps60_installed = albw_fps60_installed() != 0;
     s.fps60_state = albw_fps60_state(note, sizeof note);
@@ -222,22 +244,21 @@ ALBW::ModsSnapshot ScanMods() {
 
 void RefreshMods();
 
-/// Each frame: the SM3DL 4K pack's download as it goes (the scan above shows it only once a second), and the list
-/// again once it is installed
-void PollPackDownload() {
-    static int state = -1;
-    static float progress = -2.f;
-    static std::string note;
-    char now_note[256];
-    float now_progress = -1.f;
-    const int now = albw_pack_download_state(now_note, sizeof now_note, &now_progress);
-    if (now == state && now_progress == progress && note == now_note) return;
-    const bool installed = now == 2 && state != 2 && state != -1;
-    state = now;
-    progress = now_progress;
-    note = now_note;
-    if (installed) RefreshMods();   // the new pack in the list (and the restart line, in a game)
-    else O().SetDownload(state, progress, note, albw_pack_download_installed());
+/// Each frame: the randomizer's part of the MODS tab where it changed (launcher.cpp), and the mod list with it
+void PollRandomizer() {
+    static unsigned seen = 0;
+    static int release = -1;   // (the game file's: another one chosen, the randomizer comes or goes)
+    static bool client = false;   // (Archipelago's)
+    const unsigned now = albw_randomizer_changes();
+    if (now == seen && release == g_release && client == Archipelago::Connected()) return;
+    client = Archipelago::Connected();
+    const bool list = seen != 0;
+    if (release >= 0 && release != g_release) RefreshMods();   // (what the list says of the seeds)
+    release = g_release;
+    seen = now;
+    ALBW::Randomizer::Snapshot s;
+    if (albw_randomizer_snapshot(s) && list) RefreshMods();   // (a seed more, or another one played)
+    O().SetRandomizer(s);
 }
 
 /// Each frame: the 60 FPS patch's install as it goes, and the mod list again once it is there
@@ -346,6 +367,42 @@ const char* RendererName(int renderer) {
     return renderer == 1 ? "vulkan" : renderer == 2 ? "opengl" : "auto";
 }
 
+/// When the state was saved, as the menu says it; empty without one
+std::string StateWhen() {
+    const auto t = static_cast<std::time_t>(state_quick_time());
+    if (!t) return {};
+    const auto day = [](std::time_t at, char* out, std::size_t n, const char* format) {
+        std::tm tm{};
+#ifdef _WIN32
+        localtime_s(&tm, &at);
+#else
+        localtime_r(&at, &tm);
+#endif
+        std::strftime(out, n, format, &tm);
+    };
+    char date[32], clock[16], today[32], yesterday[32];
+    const std::time_t now = std::time(nullptr);
+    day(t, date, sizeof date, "%Y-%m-%d");
+    day(t, clock, sizeof clock, "%H:%M");
+    day(now, today, sizeof today, "%Y-%m-%d");
+    day(now - 24 * 60 * 60, yesterday, sizeof yesterday, "%Y-%m-%d");
+    return (!std::strcmp(date, today) ? std::string("Today") : !std::strcmp(date, yesterday) ? std::string("Yesterday") : date) + ", " + clock;
+}
+
+/// The displays connected, for the Display row; whether they changed (one plugged in or out)
+bool RefreshDisplays(ALBW::EmulatorSettings& e) {
+    std::vector<std::pair<std::string, std::string>> now;
+    for (int i = 0, n = video_display_count(); i < n; ++i) {
+        char name[160];
+        int w = 0, h = 0;
+        video_display_name(i, name, sizeof name, &w, &h);
+        now.emplace_back(name, w > 0 ? std::string(name) + " (" + std::to_string(w) + " x " + std::to_string(h) + ")" : name);
+    }
+    if (now == e.displays) return false;
+    e.displays = std::move(now);
+    return true;
+}
+
 /// What the overlay changed, applied, and kept for the launcher where it differs from what the launcher gave. In the
 /// launcher they are only kept (they are the game's: its window stays as it is) and written whatever they are.
 void ApplyEmulator(const ALBW::EmulatorSettings& e) {
@@ -353,6 +410,7 @@ void ApplyEmulator(const ALBW::EmulatorSettings& e) {
         emulator = e;
         AlbwIni::File file(albw_settings_file());
         file.SetBool("native", "fullscreen", e.fullscreen);
+        file.SetString("native", "display", e.display);
         file.SetNumber("native", "resolution", e.resolution);
         file.SetBool("native", "vsync", e.vsync);
         file.SetNumber("native", "volume", e.volume);
@@ -366,6 +424,7 @@ void ApplyEmulator(const ALBW::EmulatorSettings& e) {
         return;
     }
     if (e.fullscreen != emulator.fullscreen) video_set_fullscreen(e.fullscreen);
+    if (e.display != emulator.display) video_set_display(e.display.c_str());
     if (e.resolution != emulator.resolution) video_set_resolution(e.resolution);
     if (e.vsync != emulator.vsync) video_set_vsync(e.vsync);
     if (e.volume != emulator.volume) dsp_set_volume(static_cast<float>(e.volume) / 100.f);
@@ -376,6 +435,7 @@ void ApplyEmulator(const ALBW::EmulatorSettings& e) {
     emulator = e;
     AlbwIni::File file(albw_settings_file());
     if (emulator.fullscreen != launched.fullscreen) file.SetBool("native", "fullscreen", emulator.fullscreen);
+    if (emulator.display != file.String("native", "display", "")) file.SetString("native", "display", emulator.display);
     if (emulator.resolution != launched.resolution) file.SetNumber("native", "resolution", emulator.resolution);
     if (emulator.vsync != launched.vsync) file.SetBool("native", "vsync", emulator.vsync);
     if (emulator.volume != launched.volume) file.SetNumber("native", "volume", emulator.volume);
@@ -465,15 +525,27 @@ int TextureDetail(const AlbwIni::File& file) {
 extern "C" volatile unsigned g_fi_pictures;   // frame_interp.c
 extern "C" int fi_enabled(void);
 extern "C" int video_stereo(void);   // video.c (frame interpolation stands aside with stereoscopic 3D: main.c)
+// video.c: the pad in use has other letters than the one before (#29): the game's A and B moved
+extern "C" void albw_controls_changed(void) { albw_input_bindings_changed(); RefreshControls(); }
+
 extern "C" void albw_overlay_launcher(int on) {
     launcher_mode = on != 0;
 }
+#ifdef __SWITCH__
+/// The launcher done, the game next in the same program (main.c): the menu is the game's, and closed.
+extern "C" void albw_overlay_launcher_done(void) {
+    launcher_mode = false;
+    O().SetLauncher({});
+    O().SetVisible(false);
+}
+#endif
 
 /// The launcher, after the game ended: what its menu changed (settings.ini).
 extern "C" void albw_overlay_reload(void) {
     albw_settings_load(albw_settings_file());
     AlbwIni::File file(albw_settings_file());
     emulator.fullscreen = file.Bool("native", "fullscreen", emulator.fullscreen);
+    emulator.display = file.String("native", "display", "");
     emulator.resolution = static_cast<int>(file.Number("native", "resolution", emulator.resolution));
     emulator.vsync = file.Bool("native", "vsync", emulator.vsync);
     emulator.volume = static_cast<int>(file.Number("native", "volume", emulator.volume));
@@ -513,6 +585,9 @@ static bool SteamDeck() {
 extern "C" void albw_overlay_start(int fullscreen, int resolution, int vsync, int volume, int aniso, int fsr,
                                   int power_saving) {
     launched.fullscreen = fullscreen != 0;
+    // the display the game opens on: read here, before its window is made (main.c: video_init after this)
+    launched.display = AlbwIni::File(albw_settings_file()).String("native", "display", "");
+    if (!launcher_mode) video_option("display", launched.display.c_str());
     launched.resolution = resolution;
     launched.vsync = vsync != 0;
     launched.volume = volume;
@@ -581,12 +656,14 @@ extern "C" void albw_overlay_draw(VkCommandBuffer command, uint32_t width, uint3
 
 #ifdef ALBW_OPENGL
 extern "C" void albw_overlay_gl_init(void) {
+    ALBW_GL_HOLD();
     O().InitOpenGL();
     launched.renderer_active = emulator.renderer_active = 2;
     O().SetEmulatorSettings(emulator);
 }
 
 extern "C" void albw_overlay_gl_draw(uint32_t width, uint32_t height) {
+    ALBW_GL_HOLD();
     O().DrawOpenGL(width, height);
 }
 #endif
@@ -598,6 +675,10 @@ extern "C" void albw_overlay_shutdown(void) {
 
 extern "C" int albw_overlay_visible(void) {
     return O().Visible();
+}
+
+extern "C" void albw_overlay_toast(const char* text, double seconds) {
+    O().ShowToast(text ? text : "", seconds);
 }
 
 extern "C" int albw_overlay_capturing(void) {
@@ -632,6 +713,7 @@ extern "C" void albw_overlay_hdr(int option, float peak, float paper) {
     O().SetEmulatorSettings(emulator);
 }
 
+extern "C" void albw_minimap_switch(void) { minimap_switch = true; }   // screen.cpp: the minimap's control pressed in play
 extern "C" void albw_overlay_fullscreen(int on) {   // F11 or Alt+Enter
     emulator.fullscreen = on != 0;
     O().SetEmulatorSettings(emulator);
@@ -721,9 +803,13 @@ extern "C" int albw_overlay_event(const SDL_Event* e, float sx, float sy) {
         if (!visible) return 0;
         O().Text(e->text.text);
         return 1;
+    case SDL_TEXTEDITING:   // an input method's letters not settled yet (kana on their way to kanji)
+        composing = e->edit.text[0] != 0;
+        return visible;
     case SDL_KEYDOWN:
     case SDL_KEYUP: {
         if (!visible) return 0;
+        if (composing && e->type == SDL_KEYDOWN) return 1;   // (Enter settles them, Esc drops them: not the box's OK and Cancel)
         if (e->key.repeat) return 1;   // ImGui repeats held keys itself
         Modifiers(e->key.keysym.mod);
         if (const ImGuiKey key = KeyOf(e->key.keysym.sym); key != ImGuiKey_None) O().Key(key, e->type == SDL_KEYDOWN);
@@ -785,16 +871,23 @@ extern "C" void albw_overlay_frame(void) {
     }
 #endif
 #ifdef __ANDROID__
-    {   // the on-screen keyboard while a text field is typed in (the REPORT tab's): Android shows it only when asked,
-        // where desktop systems take typed text all the time
-        static bool keyboard = false;
-        if (const bool typing = O().Typing(); typing != keyboard) {
+    constexpr bool ask = true;
+    static int keyboard = 0;
+#else
+    const bool ask = g_release == ALBW_JAPAN;
+    static int keyboard = -1;
+#endif
+    if (ask) {
+        // the on-screen keyboard while a text field is typed in (the REPORT tab's): Android shows it only when asked,
+        // where desktop systems take typed text all the time. With the Japanese game there too: an input method left on
+        // would take play's keys (W, A, S, D) for kana and show its window over the game
+        if (const int typing = O().Typing() ? 1 : 0; typing != keyboard) {
             keyboard = typing;
+            composing = false;
             if (typing) SDL_StartTextInput();
             else SDL_StopTextInput();
         }
     }
-#endif
     if (capturing >= 0) {
         if (!capture_armed && !video_pad_any_held()) capture_armed = true;
         if (Now() > capture_until) {
@@ -817,6 +910,23 @@ extern "C" void albw_overlay_frame(void) {
                      taken ? "set to " : "unchanged (not two buttons or more): ", text[0] ? text : "none");
         combo_capturing = -1;
         RefreshControls();
+    }
+    {   // the displays, while the menu shows: one plugged in is there to choose within a second
+        static double looked = -1;
+        if ((launcher_mode || O().Visible()) && Now() - looked >= 1.0) {
+            looked = Now();
+            bool changed = RefreshDisplays(emulator);
+            if (std::string when = launcher_mode ? std::string() : StateWhen(); when != emulator.state_when) emulator.state_when = std::move(when), changed = true;
+            if (changed) O().SetEmulatorSettings(emulator);
+        }
+    }
+    if (minimap_switch.exchange(false)) {   // (the minimap's control in play: the HUD tab's setting, saved)
+        auto p = O().GetPlayerSettings();
+        p.corner_map = !p.corner_map;
+        if (p.corner_map && p.hud_place[ALBW::Presentation::HudMap] < 0) p.hud_place[ALBW::Presentation::HudMap] = ALBW::Presentation::HudTopRight;
+        O().SetPlayerSettings(p);
+        albw_settings_save();
+        std::fprintf(stderr, "[settings] the minimap %s (its control)\n", p.corner_map ? "on" : "off");
     }
     for (const auto& action : O().TakeActions()) {
         switch (action.kind) {
@@ -881,13 +991,17 @@ extern "C" void albw_overlay_frame(void) {
         case Kind::LauncherUpdate:
         case Kind::LauncherUpdatePage:
         case Kind::LauncherImportSaves:
+        case Kind::LauncherImportAlbwNative:
         case Kind::LauncherImportConfirm:
         case Kind::LauncherImportCancel:
         case Kind::LauncherSavesFolder:
+        case Kind::LauncherCoopCopy:
         case Kind::LauncherGpuDriver:
         case Kind::LauncherGpuDriverInstall:
+        case Kind::LauncherImportCode:
         case Kind::LauncherGpuDriverRemove:
         case Kind::LauncherDiscord:
+        case Kind::LauncherCoffee:
         case Kind::LauncherReportLogs:
         case Kind::LauncherReportSend:
         case Kind::LauncherReportCancel:
@@ -1004,15 +1118,33 @@ extern "C" void albw_overlay_frame(void) {
         case Kind::ModsFolder:
             NativeMods::OpenFolder(NativeMods::TexturePackFolder());
             break;
-        case Kind::TexturePackDownload:
-            albw_pack_download(action.value);
-            break;
         case Kind::Fps60Install:
             albw_fps60_install();
             break;
+        case Kind::RandomizerOptions:
+            albw_randomizer_options(action.text);
+            break;
+        case Kind::RandomizerMake:
+            albw_randomizer_make(action.text);
+            break;
+        case Kind::RandomizerCancel:
+            albw_randomizer_cancel();
+            break;
+        case Kind::RandomizerUse:
+            albw_randomizer_use(action.text);
+            break;
+        case Kind::RandomizerPage:
+            albw_randomizer_page();
+            break;
+        case Kind::ArchipelagoAdd:
+            albw_archipelago_add();
+            break;
+        case Kind::ArchipelagoPage:
+            albw_archipelago_page();
+            break;
         }
     }
-    PollPackDownload();
     PollFps60();
+    PollRandomizer();
     PollModsScan();
 }

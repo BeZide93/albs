@@ -38,7 +38,14 @@ int  pica_vk_display_transfer(uint32_t in, uint32_t out, uint32_t in_dim, uint32
                                                            internal-resolution image of a display target for video.c */
 int  pica_vk_texture_copy(uint32_t in, uint32_t out, uint32_t size, uint32_t in_line, uint32_t out_line);   /* 1: done on the GPU */
 int  pica_vk_transfer_gpu(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t out_dim, uint32_t flags);     /* 1: done on the GPU */
+int  pica_vk_dma(uint32_t in, uint32_t out, uint32_t size);   /* gsp.c's RequestDma of a target onto another: 1 when its images are copied */
+void pica_vk_dma_done(void);                                  /* then, after the bytes are copied */
 void pica_vk_sync_ready(void);
+void pica_vk_issue_owed(void);   /* (OpenGL: read-backs put off, pica_gl.c) */
+int pica_vk_owed(void);
+void pica_vk_ask_owed(void);
+int pica_vk_owed_asked(void);
+void pica_vk_ask_vblank(void);
 int pica_vk_bottom_pixels(uint32_t addr, uint8_t *out);
 void pica_vk_alias_discard(uint32_t start, uint32_t end);   /* gsp.c, after a TextureCopy */
 void pica_vk_sync_range(uint32_t start, uint32_t end);        /* gsp.c: render targets' bytes there into guest memory first */
@@ -74,6 +81,8 @@ int  video_frame(void);                                        /* present curren
 const char *video_end_reason(void);                            /* ...picture could not be shown again: why (else NULL) */
 int  video_gpu_memory(uint64_t *used, uint64_t *budget, uint64_t *size);   /* the GPU's memory in bytes: this program's
                                                                   use, the driver's budget, the heaps (0: not known) */
+int  video_display_count(void);                                /* the displays connected, and each one's name and size (the Display row) */
+void video_display_name(int i, char *out, size_t size, int *w, int *h);
 int  video_stereo(void);                                       /* stereoscopic 3D shown now (both eyes): its mode, else 0 */
 void video_shutdown(void);
 #ifdef ALBW_DRM_LEASE

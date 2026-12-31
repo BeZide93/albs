@@ -1,15 +1,18 @@
 # Files the packages ship in recomp/ (same layout as here), so the launcher can build the
 # game's code from the player's own dump: CMakeLists.txt (bundle target) and
-# tools/albw/linux/build_appimage.sh read this list. No game code.
+# tools/albw/linux/build_appimage.sh read this list. decomp.bin is decomp/ compiled (tools/albw/decomp.py makes it).
 tools/albw/recomp/analyze.py
 tools/albw/recomp/build_module.py
 tools/albw/recomp/ctr.py
+tools/albw/recomp/decomp.bin
+tools/albw/recomp/decomp_code.py
 tools/albw/recomp/emit_arm.py
 tools/albw/recomp/emit_thumb.py
 tools/albw/recomp/extra_entries.txt
 tools/albw/recomp/generate.py
 tools/albw/recomp/patchable.txt
 tools/albw/recomp/release_map_europe.inc
+tools/albw/recomp/release_map_japan.inc
 tools/albw/recomp/ticks.cpp
 src/common/common_types.h
 src/common/string_literal.h

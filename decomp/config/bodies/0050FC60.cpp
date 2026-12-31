@@ -1,0 +1,3 @@
+NpcMedium::~NpcMedium()
+{
+}

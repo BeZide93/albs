@@ -212,7 +212,7 @@ static void soc_request(uint32_t *cmd) {
         if (r == 0 && k->stream)
             fprintf(stderr, "soc: the game listens on port %u (Randovania's game connection: %s)\n", port,
                     !any ? "the address the game asked for" : open ? "this device's every address, other devices may connect"
-                                                                   : "this computer only; the Game tab's Randovania from other devices lets others connect");
+                                                                   : "this computer only; settings.ini's randovania_lan lets others connect");
         else if (r) {
             static int told; if (!told++) fprintf(stderr, "soc: the game cannot listen on port %u (error %d%s)\n", port, -r,
                                                    r == -3 ? ": another program has it, perhaps another copy of the game or an emulator" : "");

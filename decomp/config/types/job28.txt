@@ -1,0 +1,583 @@
+class 006E5278 NpcGameGiriGiriBase
+class 006EE364 GameOverEvent
+class 006EF61C MiniGameMgrDisposer
+class 006D1454 Kokko
+class 006DBE00 MiniGameRSPeace
+class 006DEDB0 MiniGameRSCrowly
+class C_006F47E8 MiniGameRSContactDelegate
+class C_006F47F4 MiniGameRSActionDelegate
+class C_006F4DE8 MiniGameRSBranchDelegate
+class C_006F4E24 GameOverBranchDelegate
+class C_006F4CC8 GameOverActionDelegate
+class C_006F46C8 KokkoContactDelegate
+class C_006E3FF0 KokkoTalker
+class C_006F46D4 KokkoActionDelegate
+class C_006F4DDC KokkoBranchDelegate
+class C_006F4500 MojSunlightContactDelegate
+class C_006E9D90 GiriGiriTalker
+same S_004836E8 GiriGiriResult
+same S_00483708 GiriGiriResult
+same S_004836DC GiriGiriResult
+same S_004838F4 GiriGiriResult
+same S_0057B93C GiriGiriResult
+same S_0057B974 GiriGiriResult
+same S_0057B9A8 GiriGiriResult
+same S_0023A384 ContactInfo
+same S_0023C204 sead::Vector3f
+same S_0043DB5C MainSystemBase
+same S_00454C80 LinkChecker
+same S_0023A988 MiniGameRSMgr
+same S_0058E194 MenuMgr
+same S_0033AC20 sead::Vector3f
+same S_001CFFF0 Kokko
+same S_001D039C Kokko
+same S_001D063C Kokko
+same S_001D0668 Kokko
+same S_001D085C Kokko
+same S_001D0B14 Kokko
+same S_001D27C4 Kokko
+same S_001D2830 Kokko
+same S_001D05EC ContactInfo
+same S_001D1DEC ContactInfo
+same S_001D2BC4 ActorParam
+same S_001DDDF0 PlayerObject
+same S_00556D7C PlayerMgr
+same S_0051C15C sead::WSafeString
+same S_001732B4 ActorParam
+same S_001739B0 ActorParam
+same S_00175108 ActorParam
+same S_00175B08 ActorParam
+same S_00175A14 ContactInfo
+same S_00323BCC LoadingFader
+same S_00476BA8 ItemMenu
+same S_00476BA0 MainSystemBase
+enum Minigame/GiriGiriPhase u8 { cGiriGiriPhase_None = 0, cGiriGiriPhase_Start = 1, cGiriGiriPhase_Play = 2, cGiriGiriPhase_TimeUp = 3 }
+enum Minigame/GiriGiriEnd u8 { cGiriGiriEnd_InTime = 0, cGiriGiriEnd_Late = 1, cGiriGiriEnd_TimeUp = 2, cGiriGiriEnd_Running = 3 }
+enum Minigame/MiniGameRSState u8 { cMiniGameRSState_Init = 0, cMiniGameRSState_Start = 1, cMiniGameRSState_Interval = 2, cMiniGameRSState_FastShot = 3, cMiniGameRSState_Shot = 4, cMiniGameRSState_LastBall = 6, cMiniGameRSState_Finish = 7, cMiniGameRSState_Talk = 8 }
+enum Actor/Object/KokkoKind u8 { cKokkoKind_Normal = 0, cKokkoKind_Honekko = 1, cKokkoKind_MiniGame = 2, cKokkoKind_Big = 3, cKokkoKind_Falling = 4 }
+enum Event/RoomChangeKind u8 { cRoomChangeKind_None = 0, cRoomChangeKind_Next = 1, cRoomChangeKind_Floor = 2, cRoomChangeKind_NextStage = 3, cRoomChangeKind_FloorScaled = 4, cRoomChangeKind_Menu = 5 }
+size C_006CC254 988
+size GiriGiriTalker 2C
+file C_006E5278 Actor/Npc/NpcGameGiriGiriBase
+file NpcGameRaceGoal Actor/Npc/NpcGameRaceGoal
+file NpcGameRaceStart Actor/Npc/NpcGameRaceStart
+file NpcGameTower Actor/Npc/NpcGameTower
+file MiniGameRSMgr Minigame/MiniGameRSMgr
+file C_006EE364 Event/GameOverEvent
+file F_00172018 Minigame/MiniGameEnd
+file F_001720C8 Minigame/MiniGameEndByFileSelect
+file F_00172210 Minigame/MiniGameFinish
+file F_00172228 Minigame/MiniGameStart
+file C_006EF61C Minigame/MiniGameMgrDisposer
+file F_00172428 Minigame/MiniGameScore
+file C_006D1454 Actor/Object/Kokko
+file MojBossSand Actor/Object/MojBossSand
+file MojDoorBoss Actor/Object/MojDoorBoss
+file F_001747E4 Actor/Object/MojPillarUpErase
+file MojPillarUp Actor/Object/MojPillarUp
+file F_00175694 Actor/Object/MojSunlightLong
+file MojSunlight Actor/Object/MojSunlight
+note NpcGameGiriGiriBase Runs Rupee Rush in Hyrule and Lorule: collect rupees and come back as close to 30 seconds as possible.
+note NpcGameGiriGiriBase.mStageChangeStep 1 asks for the way into the maze, or back out of it; 2 has done so.
+note NpcGameGiriGiriBase.mStartTalkStep 1 asks for the talk before the game; 2 has started it.
+note NpcGameGiriGiriBase.mTimeUpTalkStep 1 asks for the talk after the time has run out; 2 has started it.
+note NpcGameGiriGiriBase.mEntrance Where the player came in; 10 is the maze.
+note NpcGameGiriGiriBase.mBonusLevel 1 for at most 3 seconds left (rupees times 2), 2 for at most 1 second left (times 3).
+note NpcGameGiriGiriBase::updateRecord Keeps the best result, with the bonus, and puts it in the message.
+note MiniGameRSMgr The pitching Octorok of Octoball Derby, which also runs the game: it shoots up to 30 balls, some of them fast.
+note MiniGameRSMgr.mHitFrames Frames since a hit ball struck the pitcher; -1 for none.
+note MiniGameRSMgr.mPotStreak Pots broken without losing a ball; every third one brings a crow.
+note MiniGameRSMgr.mMissNum Balls the player swung at and missed.
+note MiniGameRSMgr.mHasSwung Whether the player has swung since the last ball was shot.
+note GameOver.mResult Bits: 1 go on, 2 save and quit, 4 from the dungeon, 8 from the house, 16 the house is Lorule's blacksmith's, 32 from the desert palace.
+note GameOverEvent What follows when the player's life runs out: a fairy revives them, or rented items are lost and the Game Over screen asks where to go on.
+note GameOverEvent::updateStageChange Called when the event may change the stage: goes to the place chosen on the Game Over screen.
+note hasRentalItem Whether the player has any item that is only rented from Ravio.
+note dropRentalItems Scatters the rented items around the player and spawns the bird that takes them back.
+note collectRentalItems Has the bird collect the dropped items; true when it is done.
+note Kokko Cucco, also the skull one and those of the cucco mini-game; the mini-game's own manager is one of them as well (kind 2).
+note Kokko.mDamageNum Hits taken; at 10 a swarm of cuccos comes.
+note Kokko.mTalkRequest Talk to start: 0 before the game, 1 after it, -1 none.
+note Kokko.mAttackerKind 1 for the cuccos of a swarm and of the mini-game, which only attack; 0 for ordinary ones.
+note Kokko.mGameStep Row of the speed table for the mini-game's endless level: one more every 100 seconds, up to 9.
+note Kokko.mTouchPosition Where it was when it last touched something, or began to attack.
+note Kokko.mTouchesPit Whether it has walked onto a floor to fall or sink through.
+note Kokko.mTurnWait Frames until it may turn away from a wall again.
+note Kokko.mGroundHeight Height from which the growing while lifted or flying is reckoned.
+note sKokkoGameLevels Ten rows of the endless mini-game: frames between cuccos, the percent of big and falling ones, and the three speeds.
+note MojBossSand A floor of sand that sinks away when flag 0 is set and comes up again after flag 1.
+note MojSunlight A patch of sunlight that hurts the ghost EnemyGhini.
+note MiniGameMgr.mTreasureItems What the chests of the treasure game hold, one entry per chest.
+note Kokko.mIsAttackPhase2 Set once the attack is under way: a flying cucco dives, one of the mini-game has been seen, one on the ground flies off.
+note Kokko.mTargetAngle The angle it turns to while it walks or runs.
+note GiriGiriResult.mBonusLabel Which of the two bonus messages is shown: times 2 or times 3.
+note InteractActor.mIsTalkRequested Really a member of TalkActor, in the padding of this class: set when the player speaks to it, cleared when the talk has been asked for.
+note MiniGameRSMgr.mCameraRequest Its second word is also read as a ball's id, by a state (5) that is never entered.
+note GameOverEvent.mFairyStep 0 while the fairy is with the player, 1 when it flies away.
+note GameOverEvent.mCanContinue Set by the player's dying state once its animation is over.
+note GameOverEvent.mCanEndRevival Set by the player's dying state 30 frames into the revival.
+note MojDoorBoss.mOpenStep 0 closed, 1 opening, 2 open: goes away a while after the player has left its room.
+note Kokko.mAngryTimer Frames for which the swarm keeps coming, 500 at the start.
+note Kokko.mHasGameTalk Whether the stage has the mini-game's talks before and after the game.
+note Kokko::updateSwarm Spawns another cucco near the player every 12 to 24 frames while the swarm is angry.
+note Kokko::spawnGameKokko One more cucco of the mini-game, from the side or falling from above.
+note MiniGameRSMgr::onSwing Called by the player's swing state.
+note Kokko.mLevel 0 for ordinary cuccos; the mini-game's manager holds the level (0 to 3) of the game, its cuccos that plus 1.
+note MojPillarUp A pillar that comes up around the player and goes down once the player is 4 units away (4.5 for the large one).
+note MojPillarUp::enterErase Tells the MassPillarUp that made it that its place is free again.
+note MojSunlight::updateMeshes kind: 0 always the long beam, 3 always spot A, 1, 2 and 4 change from a spot to a longer beam.
+note NpcGameTower The host of the Treacherous Tower.
+note NpcGameRaceStart Starts the Hyrule Hotfoot race: level 0 the easy one, 1 the hard one, 2 against the own record.
+note NpcGameRaceGoal Waits at the goal of the race and tells the time.
+note MojDoorBoss The door to a dungeon's boss, opened with the big key.
+note StateMachine<Kokko>::initialize A copy that takes the number of states by address.
+note getActorIdFromIndex The actor id at a place of the table of all actors.
+note ObjFairy.mIsFlyingAway Set when it leaves the player; the game over event waits for it.
+note createObjKokko Also makes ObjKokkoMiniGame and ObjKokkoBig.
+field MiniGameMgr 2EE GiriGiriEnd mGiriGiriResult
+field C_006CC254 984 s32 mFirstState
+field NpcGameGiriGiriBase 98C GiriGiriPhase mPhase
+field NpcGameGiriGiriBase 990 s32 mStartRupeeNum
+field NpcGameGiriGiriBase 994 s32 mCollectedRupeeNum
+field NpcGameGiriGiriBase 998 s32 mEntrance
+field NpcGameGiriGiriBase 99C s32 mTalkAction
+field NpcGameGiriGiriBase 9A0 s32 mTalkActionTimer
+field NpcGameGiriGiriBase 9D0 bool mIsNewRecord
+field NpcGameGiriGiriBase 9D1 u8 mBonusLevel
+field NpcGameGiriGiriBase 9D2 bool mIsCounterShown
+field GiriGiriResult E8 u16 mRupeeNum
+field GiriGiriResult EA u16 mCountFrames
+field GiriGiriResult E4 f32 mShownRupeeNum
+field GiriGiriResult EC bool mClosesAfterCount
+field NpcGameGiriGiriBase 988 u8 mTalkPhase
+field NpcGameGiriGiriBase 989 u8 mStageChangeStep
+field NpcGameGiriGiriBase 98A u8 mStartTalkStep
+field NpcGameGiriGiriBase 98B u8 mTimeUpTalkStep
+field MiniGameRSMgr 40C ActorModel* mModel
+field MiniGameRSMgr 410 Animator* mAnimator
+field MiniGameRSMgr 414 Spring mScaleSpring
+field MiniGameRSMgr 41C SpringVector3f mCameraTarget
+field MiniGameRSMgr 434 sead::Vector3f mTargetUp
+field MiniGameRSMgr 440 sead::Vector3f mHitDirection
+field MiniGameRSMgr 44C SpringVector3f mUp
+field MiniGameRSMgr 464 s32 mHitFrames
+field MiniGameRSMgr 468 s32 mHitBallId
+field MiniGameRSMgr 46C MiniGameRSState mState
+field MiniGameRSMgr 470 s32 mStateFrames
+field MiniGameRSMgr 474 s32 mShotNum
+field MiniGameRSMgr 478 s32 mPotStreak
+field MiniGameRSMgr 47C s32 mMissNum
+field MiniGameRSMgr 480 s32 mFastShotNum
+field MiniGameRSMgr 490 xlink::HandleELink mEffect
+field MiniGameRSMgr 498 CollisionShape* mShape
+field MiniGameRSContactDelegate 4 MiniGameRSMgr* mOwner
+field MiniGameRSContactDelegate 8 s32 mFunction[2]
+field MiniGameRSMgr 4AC sead::SafeString mEndLabel
+field MiniGameRSMgr 4B4 WaitEvent* mWaitEvent
+field MiniGameRSMgr 4B8 TalkEvent* mTalkEvent
+field MiniGameRSMgr 4BC bool mIsEventPending
+field MiniGameRSMgr 4BD bool mIsTalkPending
+field MiniGameRSActionDelegate 4 MiniGameRSMgr* mOwner
+field MiniGameRSActionDelegate 8 s32 mFunction[2]
+field MiniGameRSMgr 4C0 MiniGameRSActionDelegate mActionDelegate
+field MiniGameRSBranchDelegate 4 MiniGameRSMgr* mOwner
+field MiniGameRSBranchDelegate 8 s32 mFunction[2]
+field MiniGameRSMgr 4D0 MiniGameRSBranchDelegate mBranchDelegate
+field MiniGameRSMgr 4E0 bool mIsRestartRequested
+field MiniGameRSMgr 4E1 bool mIsExitRequested
+field MiniGameRSObj 40C Collider* mCollider
+field MiniGameRSObj 434 bool mIsHit
+field MiniGameRSMgr 484 bool mHasSwung
+field MiniGameRSMgr 485 bool mHasSwungInGame
+field GameOver 74 LayoutAnim mButtonAnim
+field GameOver 80 LayoutAnim mWindowAnim
+field GameOver 8C LayoutAnim mEndAnim
+field GameOver C4 u8 mResult
+field GameOver C6 bool mIsRentItemBackDone
+field C_006DB998 184 C_006E861C mFlowPlayer
+field GameOverEvent 2CC bool mIsWaitingForChoice
+field GameOverEvent 2CD bool mIsStageChangeRequested
+field GameOverEvent 2CE bool mCanContinue
+field GameOverEvent 2CF bool mCanEndRevival
+field GameOverEvent 2D0 ObjFairy* mFairy
+field GameOverEvent 2D4 u8 mFairyStep
+field GameOverBranchDelegate 4 GameOverEvent* mOwner
+field GameOverBranchDelegate 8 s32 mFunction[2]
+field GameOverActionDelegate 4 GameOverEvent* mOwner
+field GameOverActionDelegate 8 s32 mFunction[2]
+field GameOverEvent 2D8 GameOverBranchDelegate mBranchDelegate
+field GameOverEvent 2E8 GameOverActionDelegate mActionDelegate
+field Kokko 4F8 Animator* mAnimator
+field Kokko 520 GuardContact* mGuardContact
+field Kokko 524 HitInfo* mHitInfo
+field KokkoContactDelegate 4 Kokko* mOwner
+field KokkoContactDelegate 8 s32 mFunction[2]
+field Kokko 538 KokkoContactDelegate mHitDelegate
+field Kokko 548 KokkoContactDelegate mPushFilter
+field Kokko 558 KokkoContactDelegate mGuardDelegate
+field Kokko 568 Animator* mColorAnimator
+field Kokko 56C CollisionShape* mShape
+field Kokko 570 Collider* mCollider
+field Kokko 574 Shadow* mShadow
+field Kokko 59C Timer mTimer
+field Kokko 5A8 Timer mSpawnTimer
+field Kokko 5B4 s32 mPitch
+field Kokko 5B8 s32 mTargetAngle
+field Kokko 5BC s32 mFleeAngle
+field Kokko 5C0 u16 mSwayTime
+field Kokko 5C2 u16 mTurnWait
+field Kokko 5C4 f32 mSpeed
+field Kokko 5C8 f32 mGroundHeight
+field Kokko 5CC f32 mLiftScale
+field Kokko 5D0 f32 mFallScale
+field Kokko 5D4 u16 mAngryTimer
+field Kokko 5D6 u8 mDamageNum
+field Kokko 5D7 u8 mLevel
+field Kokko 5D9 bool mIsFlashing
+field Kokko 5DB bool mCanSwarm
+field Kokko 5DD bool mHasHitWall
+field Kokko 5DE bool mIsWingSoundPlayed
+field Kokko 5DF KokkoKind mKind
+field Kokko 5E4 TalkEvent* mTalkEvent
+field KokkoTalker 1C s32 mNumber0
+field KokkoTalker 20 s32 mNumber1
+field KokkoTalker 24 s32 mNumber2
+field Kokko 5E8 KokkoTalker* mTalker
+field KokkoActionDelegate 4 Kokko* mOwner
+field KokkoActionDelegate 8 s32 mFunction[2]
+field Kokko 5EC KokkoActionDelegate mActionDelegate
+field KokkoBranchDelegate 4 Kokko* mOwner
+field KokkoBranchDelegate 8 s32 mFunction[2]
+field Kokko 5FC KokkoBranchDelegate mBranchDelegate
+field Kokko 60C s32 mRecordSeconds
+field Kokko 610 sead::WFixedSafeString<16> mRecordCentiseconds
+field Kokko 63C s8 mTalkRequest
+field Kokko 63E bool mHasNoRecord
+field Kokko 528 KokkoContactDelegate mOwnContactDelegate
+field Kokko 5D8 u8 mGameStep
+field Kokko 5DA bool mIsFleeAngleNew
+field Kokko 5E0 u8 mAttackerKind
+field Kokko 590 sead::Vector3f mTouchPosition
+field Kokko 63D bool mHasGameTalk
+field Kokko 63F bool mTouchesPit
+field RoomChangeEvent 7C RoomChangeKind mKind
+field MojBossSand 430 Timer mTimer
+field MojBossSand 43C ActorModel* mModel
+field MojBossSand 440 CollisionBody* mBody
+field MojBossSand 444 f32 mHalfHeight
+field MojBossSand 448 f32 mFadeOutSpeed
+field MojBossSand 44C f32 mFadeInSpeed
+field MojBossSand 450 f32 mAlpha
+field MojDoorBoss 498 u8 mOpenStep
+field MojDoorBoss 49C CollisionBody* mOpenBody
+field MojDoorBoss 4A0 Timer mOpenTimer
+field MojDoorBoss 4AC Timer mEraseTimer
+field MojDoorBoss 4B8 s32 mDoorRoom
+field MojDoorBoss 4BC bool mIsEventRequested
+field MojPillarUp 430 ActorModel* mModel
+field MojPillarUp 434 Animator* mAnimator
+field MojPillarUp 438 CollisionBody* mBody
+field MojPillarUp 43C CollisionShape* mShape
+field MojSunlightContactDelegate 4 MojSunlight* mOwner
+field MojSunlightContactDelegate 8 s32 mFunction[2]
+field MojSunlight 430 ActorModel* mModel
+field MojSunlight 434 Animator* mAnimator
+field MojSunlight 438 CollisionShape* mShape
+field MojSunlight 43C MojSunlightContactDelegate mContactFilter
+field MojSunlight 44C Collider mCollider
+field GiriGiriTalker 28 s32 mRecord
+field NpcGameGiriGiriBase 9A4 GiriGiriTalker mGameTalker
+field MiniGameMgr 2B8 sead::PtrArrayImpl* mTreasureItems
+field MiniGameMgr 2E1 s8 mTreasureBoxNum
+field LinkChecker D8 bool mIsMapStateShown
+field GiriGiriResult DC u8 mDigitStep[4]
+field GiriGiriResult E0 sead::SafeString* mBonusLabel
+field MainSystemBase 16C bool mIsRaceGoalShown
+field Kokko 5DC bool mIsAttackPhase2
+field InteractActor 476 bool mIsTalkRequested
+field PlayerStateMgr 68 GameOverEvent* mGameOverEvent
+field GiriGiriResult 98 LayoutAnim mStateAnim
+field GiriGiriResult A4 LayoutAnim mPosAnim
+field GiriGiriResult B0 LayoutAnim mLinkColorAnim
+field GiriGiriResult BC MessageWriter* mMessageWriter
+field ObjFairy 562 bool mIsFlyingAway
+func 0062AE54 void C_006CC254::changeState(s32 state, u8 talkPhase)
+func 00372A1C NpcGameGiriGiriBase::NpcGameGiriGiriBase(ActorParam* param)
+func 0062B014 bool NpcGameGiriGiriBase::updateWait(bool looksAtPlayer)
+func 003725D4 void NpcGameGiriGiriBase::updateRecord(s32 rupeeNum)
+func 00606FCC void createNpcGameGiriGiri(ActorParam* param)
+func 00608D34 void createNpcGameGiriGiriUra(ActorParam* param)
+func 005236EC s32 MiniGameMgr::getRecord(s32 kind)
+func 00523700 f32 MiniGameMgr::getSeconds()
+func 00523718 f32 MiniGameMgr::getSecondsLeft()
+func 00523774 bool MiniGameMgr::hasRecord(s32 kind)
+func 00523848 f32 MiniGameMgr::getLastSeconds()
+func 005237A8 s32 MiniGameMgr::getRaceSecondsPart()
+func 00523894 s32 MiniGameMgr::getRaceCentisecondsPart()
+func 00523934 s32 MiniGameMgr::getKokkoSecondsPart()
+func 00523C78 s32 MiniGameMgr::getKokkoCentisecondsPart()
+func 00523910 s32 MiniGameMgr::getKokkoRecordSecondsPart()
+func 00523C08 s32 MiniGameMgr::getKokkoRecordCentisecondsPart()
+func 00523860 s32 MiniGameMgr::getKokkoSecondsPartLeft()
+func 00523B24 s32 MiniGameMgr::getKokkoCentisecondsPartLeft()
+func 00523A64 s32 MiniGameMgr::getGiriGiriSecondsPartLeft()
+func 00523CE8 s32 MiniGameMgr::getGiriGiriCentisecondsPartLeft()
+func 005239DC s32 MiniGameMgr::getTowerRecordMinutesPart(s32 kind)
+func 00523A1C s32 MiniGameMgr::getTowerRecordSecondsPart(s32 kind)
+func 00523BA0 s32 MiniGameMgr::getTowerMinutesPart()
+func 00523BD0 s32 MiniGameMgr::getTowerSecondsPart()
+func 005237CC f32 MiniGameMgr::getRaceRecordSeconds()
+func 00523ABC bool MiniGameMgr::isRaceCleared(s32 level)
+func 00172428 void MiniGameMgr::startTreasure(s8 boxNum, s8 treasureNum, sead::PtrArrayImpl* items)
+func 00482B8C void GiriGiriResult::startBonus(f32 rate)
+func 004836E8 void GiriGiriResult::countBonus()
+func 00483708 void GiriGiriResult::startCount()
+func 004836DC void GiriGiriResult::setHasBonus(bool hasBonus)
+func 004838F4 void GiriGiriResult::playPosAnim()
+func 0057B93C bool GiriGiriResult::isBonusShown()
+func 0057B974 bool GiriGiriResult::isReadyToCount()
+func 0057B9A8 bool GiriGiriResult::isCountEnd()
+func 0051BD68 void MenuMgr::openGiriGiriResult(bool hasBonus)
+func 0051C304 void MenuMgr::playGiriGiriResultPosAnim()
+func 0051C378 void MenuMgr::startGiriGiriBonus(f32 rate)
+func 0051C3A0 void MenuMgr::countGiriGiriBonus()
+func 0051C3B4 void MenuMgr::startGiriGiriCount()
+func 0058E108 bool MenuMgr::isGiriGiriResultClosed()
+func 0058E1FC bool MenuMgr::isGiriGiriBonusShown()
+func 0058E214 bool MenuMgr::isGiriGiriReadyToCount()
+func 0058E22C bool MenuMgr::isGiriGiriCountEnd()
+func 0058DCB8 bool MenuMgr::isMiniGameTextClosed()
+func 0051C090 void MenuMgr::setMessageNumber(s16 value, s32 index)
+func 005841D8 s32 ActorMgr::countActors(s32 actorId)
+func 00361574 void PlayerMgr::setLowLifeSoundOff(bool isOff)
+func 0051B70C void MenuMgr::showRaceGoalIcon()
+func 0058DA50 bool MenuMgr::isStadiumClosed()
+func 00239E38 bool MiniGameRSMgr::updateAction(s32 action)
+func 00239E98 void MiniGameRSMgr::changeState(MiniGameRSState state)
+func 0023A204 s32 MiniGameRSMgr::evaluateBranch(s32 branchNum, s32 branch)
+func 0023A384 bool MiniGameRSMgr::onBallContact(ContactInfo* contact)
+func 0023A5E0 void MiniGameRSMgr::updateModel()
+func 0023B228 void MiniGameRSMgr::onPotBreak()
+func 0023B2F0 MiniGameRSMgr::MiniGameRSMgr(ActorParam* param)
+func 0023BC9C void MiniGameRSObj::disableCollision()
+func 0023C204 void MiniGameRSObj::bounce(sead::Vector3f* normal)
+func 0023A988 void MiniGameRSMgr::onSwing()
+func 0023A9A8 static void MiniGameRSMgr::notifyPotBreak()
+func 00239D90 static void MiniGameRSMgr::notifyLostBall()
+func 0023A524 static void MiniGameRSMgr::notifyMiss()
+func 0023CC54 static void MiniGameRSPot::resetAll()
+func 0023C994 static void MiniGameRSPot::chooseTwinkling()
+func 002916C8 void PlayerMgr::startRSWait()
+func 002916D0 bool PlayerStateMgr::startRSWait()
+func 005027FC bool GameOverEvent::updateAction(s32 action)
+func 00502948 s32 GameOverEvent::evaluateBranch(s32 branchNum, s32 branch)
+func 00502960 s32 GameOverEvent::checkBranch(s32 branch)
+func 00502B40 void GameOverEvent::updateStageChange()
+func 0017B640 bool hasRentalItem()
+func 0017CAB8 bool dropRentalItems()
+func 0017CCCC bool collectRentalItems()
+func 0033AC20 s32 spawnDropRentalItem(sead::Vector3f* position, s32 angle, s16 item)
+func 004E712C ObjFairy* spawnReviveFairy()
+func 0036164C void PlayerMgr::setRefillsLifeOnEnter(bool refills)
+func 0046B55C void GameOver::playEndAnim()
+func 0046B554 void MenuMgr::playGameOverEndAnim()
+func 0051BB50 void MenuMgr::openGameOver()
+func 0051C080 void MenuMgr::endRentItemBack()
+func 0058E148 bool MenuMgr::isGameOverContinueChosen()
+func 0058DD9C bool MenuMgr::isGameOverQuitChosen()
+func 0058E258 bool MenuMgr::isGameOverDungeonChosen()
+func 0058E244 bool MenuMgr::isGameOverHouseChosen()
+func 0058E134 bool MenuMgr::isGameOverHouseBlackSmith()
+func 0058E194 bool MenuMgr::isGameOverInDungeonSand()
+func 0058DFF0 bool MenuMgr::isGameOverOpen()
+func 001D2BC4 Kokko::Kokko(ActorParam* param)
+func 001CFA58 bool Kokko::isWallAhead(s32 angle, f32 distance)
+func 001CFB38 bool Kokko::collide(s32 codeMask)
+func 001CFBC4 void Kokko::updateSwarm()
+func 001CFEF4 void Kokko::changeAnim(s32 anim, f32 speed)
+func 001CFFF0 bool Kokko::updateAction(s32 action)
+func 001D039C s32 Kokko::evaluateBranch(s32 branchNum, s32 branch)
+func 001D0150 void Kokko::playWingSound(s32 anim, f32 volume, f32 pitch)
+func 001D134C void Kokko::updateModel()
+func 001D1598 void Kokko::calcLiftScale()
+func 001D1B20 void Kokko::setFlash(bool isOn)
+func 001D1BC4 void Kokko::spawnGameKokko(s16 kind, bool isFalling)
+func 001D05EC bool Kokko::filterPush(ContactInfo* contact)
+func 001D1B04 bool Kokko::onHit(ContactInfo* contact)
+func 001D1DEC bool Kokko::onContact(ContactInfo* contact)
+func 001D0794 void Kokko::enterWait()
+func 001D2A74 void Kokko::executeWait()
+func 001D0674 void Kokko::enterMove()
+func 001D289C void Kokko::executeMove()
+func 001D0588 void Kokko::enterRun()
+func 001D2614 void Kokko::executeRun()
+func 001D1604 void Kokko::enterReaction()
+func 001D0B14 void Kokko::executeReaction()
+func 001D063C void Kokko::enterFall()
+func 001D27C4 void Kokko::executeFall()
+func 001D1228 void Kokko::enterLifted()
+func 001D0238 void Kokko::executeLifted()
+func 001D12BC void Kokko::enterThrown()
+func 001D02E0 void Kokko::executeThrown()
+func 001D189C void Kokko::enterFlyAttack()
+func 001D0C54 void Kokko::executeFlyAttack()
+func 001D1A38 void Kokko::enterGndAttack()
+func 001D1044 void Kokko::executeGndAttack()
+func 001D15F4 void Kokko::enterGameWait()
+func 001D0638 void Kokko::executeGameWait()
+func 001D1600 void Kokko::enterMiniGame()
+func 001D085C void Kokko::executeMiniGame()
+func 001D0668 void Kokko::enterFlow()
+func 001D2830 void Kokko::executeFlow()
+func 00521274 f32 Actor::getStartDistanceSqXZ()
+func 001DDDE8 void PlayerMgr::requestLookAt(sead::Vector3f* position, s32 kind, f32 rate)
+func 001DDDF0 bool PlayerObject::requestLookAt(sead::Vector3f* position, s32 kind, f32 rate)
+func 00556D48 bool PlayerMgr::isChangingRoom()
+func 00556DC0 bool PlayerMgr::isChangingRoomNext()
+func 00556D04 bool PlayerMgr::isChangingRoomFloor()
+func 00556D7C bool PlayerMgr::isChangingRoomNextStage()
+func 0051C15C void MenuMgr::setMessageString(sead::WSafeString* text)
+func 0051C0C4 void MenuMgr::setMessageLabel(sead::SafeString* file, sead::SafeString* label)
+func 0051B6E4 void MenuMgr::closeMainGameScene()
+func 00588C3C bool isPreloading()
+func 001732B4 MojBossSand::MojBossSand(ActorParam* param)
+func 001739B0 MojDoorBoss::MojDoorBoss(ActorParam* param)
+func 00175108 MojPillarUp::MojPillarUp(ActorParam* param)
+func 00175B08 MojSunlight::MojSunlight(ActorParam* param)
+func 00172CC0 void MojBossSand::updateBody()
+func 00435ED0 void CollisionModel::setRotation(sead::Matrix33f* rotation)
+func 0043610C void CollisionModel::setScale(sead::Vector3f* scale)
+func 0017571C void MojSunlight::updateMeshes(u8 kind, bool isLong)
+func 00175A14 bool MojSunlight::filterContact(ContactInfo* contact)
+func 0055FE88 s32 GiriGiriTalker::getNumber0()
+func 00523D88 s32 MiniGameMgr::getGiriGiriTimeCentisecondsPart()
+func 006032D4 void createMojBossSand(ActorParam* param)
+func 006040FC void createNpcGameTower(ActorParam* param)
+func 00604CC8 void createMiniGameRSMgr(ActorParam* param)
+func 00603300 void createMojDoorBoss(ActorParam* param)
+func 00603354 void createMojPillarUp(ActorParam* param)
+func 0060337C void createMojSunlight(ActorParam* param)
+func 003C5604 s32 getActorIdFromIndex(s32 index)
+func 00323994 void initTalkOption(u8* option)
+func 004D82C4 void reflectVector(sead::Vector3f* out, sead::Vector3f* in, sead::Vector3f* normal)
+func 005568F4 bool PlayerMgr::isOnGround()
+func 00323BCC void LoadingFader::setFrames(s32 fadeOut, s32 wait, s32 fadeIn)
+func 00323BD8 void LoadingFader::resetFrames()
+func 004EC66C void SoundMgr::playBgmNow(const sead::SafeString& name)
+func 00454C80 void LinkChecker::showMapState()
+func 0051C38C void MenuMgr::showLinkCheckerMapState()
+func 00476BA8 void ItemMenu::cancelSelection()
+func 00476BA0 void MainSystemBase::cancelItemSelection()
+func 0051AA0C void MenuMgr::cancelItemSelection()
+func 00483614 void GiriGiriResult::calcCountSpeed()
+func 0043DB5C void MainSystemBase::showRaceGoal()
+func 0060AE8C void createObjKokko(ActorParam* param)
+func 00602EEC void createObjHonekko(ActorParam* param)
+template 0065C6DC StateMachine<Kokko>::initialize(Kokko* owner, const u8& stateNum)
+var 00772F64 NpcParam sNpcGameGiriGiriParam
+var 00772F8C NpcParam sNpcGameGiriGiriUraParam
+var 0077421C NpcParam sNpcGameTowerParam
+var 0076F6B0 sead::Vector3f sMiniGameRSPeaceOffset
+var 0076F6BC sead::Vector3f sMiniGameRSPeaceOffset2
+var 0076F6C8 sead::Vector3f sMiniGameRSCrowlyOffset
+var 0076F6D4 sead::Vector3f sMiniGameRSCameraOffset
+var 0076F6E0 CameraParam sMiniGameRSCameraParam
+var 0069ECD4 s32 sRentalItemIds[9]
+var 0070F698 u8 sKokkoFlashColor[4]
+var 0070F6C0 sead::SafeString sKokkoStartLabel
+var 0070F6C8 sead::SafeString sKokkoGameLabel
+var 006A1C84 u16 sKokkoGameLevels[100]
+var 00713AF8 sead::SafeString sGiriGiriBonusLabel
+var 00713B00 sead::SafeString sGiriGiriBonusLabel2
+var 0070F69C s32 sKokkoTurnSpeedMin
+var 0070F6A0 s32 sKokkoTurnSpeedMax
+var 0070F6A4 s32 sKokkoWallAngle
+var 0070F6A8 s32 sKokkoAttackTurnSpeedMin
+var 0070F6AC s32 sKokkoAttackTurnSpeedMax
+var 0070C998 s32 sActorIds[569]
+local 00371D6C gainedNum=9,0.4.r0
+local 00371DE4 isDone=9c,0.1.r0 countedNum=50,0.3.r0 timeRank=5c,0.6.r0 isReady=ad,0.1.r0 timer=b5,0.1.r0 gainedNum=d5,0.3.r0 isBonusShown=10d,0.1.r0 timer2=119,0.1.r0 rate=0,0.13.s16 found=26,0.21.r0 rupeeTag=26,0.22.r0 found2=86,0.11.r0 rupeeTag2=86,0.12.r0 lastSeconds2=7f,0.1.s0 actorId=26,0.16.r0 actorId2=86,0.6.r0
+local 003722B8 kind=27,0.0.r1 lastSeconds2=50,0.2.s0 lastSeconds3=60,0.2.s0
+local 0037252C timer=10,0.3.r0
+local 003725D4 rupees=0,0.1.r4 kind=23,0.0.r1 kind2=35,0.0.r1 kind3=65,0.0.r1 record=0,0.3.r5
+local 00372798 destination=b28 course2=21,0.6.r3 entrance2=21,0.3.r2 stage=2c,1.1.r12 isFading=42,0.2.r0 isInWall=54,0.2.r0
+local 0037297C nextPhase=19,1.0.r0
+local 00523718 kind=0,0.1.F0 timeLeft=e,0.0.r0
+local 0062B368 walkWait=e,1.0.r0
+local 00239E38 isDone=15,0.0.r0
+local 0023A384 diffX=2a,0.15.s1 diffY=2a,0.17.s0 diffZ=2a,0.18.s2 distance=2a,0.22.s0
+local 0023A5E0 work=b88
+local 0023AA54 cameraTarget=b328 param=b31c handle=b318 paramRest=b308 offset=b48 ballPosition=b3c emitterName=b2,0.51.r6 ownId=5f,0.30.r0
+local 0023C204 velocityY=0,0.12.s1
+local 002CB878 seconds=26,0.6.r5 tenths=26,0.12.r0 isDone=3e,0.0.r0
+local 0017CAB8 items=b370 itemBuffer=b35c birdParam=b314 position=b4c freeNode=0,0.12.k-868 node=2b,0.0.r0 hasDropped=79,0.0.r0 angle=6d,0.2.r5 item=6d,0.3.r2 end=41,0.33.r7 y=41,0.4.s17 nodeNum=0,0.8.r12 index=17,0.8.r4
+local 0017CCCC found=a,0.2.r0 bird=10,0.0.r5 isDone=21,0.0.r0
+local 0023A204 firstPot=16,0.6.r0 pot=16,0.8.r4 potActor=26,0.0.r5 nextPot=42,0.3.r0
+local 00239E98 param=b2f0 spawnsBoth=17,0.2.r6 peaceNum=17,0.5.r0 found=22,0.4.r0 peaceActor=22,0.5.r5 ownId=45,0.22.r0 ownId2=64,0.22.r0
+local 0023A79C option=b18 found=4a,0.7.r0 exitActor=6a,0.0.r4
+local 0062B014 walkWait=68,0.1.r0
+local 00616AE8 walkWait=68,0.1.r0
+local 0023B228 param=b2d8 position=b14 potStreak=0,0.4.r0
+local 0023B2F0 request=bb0 limit=b44 target=b38 newAnimator=0,0.117.r0 newWaitEvent=87,0.73.r0 newTalkEvent=d4,0.4.r0 anim=7a,0.2.r5 animator2=87,0.10.r2
+local 0033AC20 param=b2e8 y=0,0.8.s17
+local 004E712C param=b2c8
+local 00502B40 destination=b28 isRequested=8f,0.4.r0 isRequested2=1f,0.9.r0
+local 0030F808 isDone=16,0.0.r0
+local 0030F86C answer=16,1.0.r0 seconds=27,0.4.r5 recordSeconds=27,0.5.s0
+local 00172498 minutes=e,0.4.r5 record=13,1.1.r12
+local 0017222C flags=b,0.3.r1
+local 00172018 timeLeft=12,0.0.r0 onEnd=17,0.1.r0
+local 001CADCC hasRecord=f,0.0.r0
+local 001CAE60 timer=10,0.3.r0
+local 00616E3C walkWait=e,1.0.r0
+local 001CFA58 query=b60 to=b34 offset=b28 from=b1c
+local 001CFB38 center=b2c correction=b20 isTouching=0,0.15.r0
+local 001CFBC4 param=b320 offset=b58 position=b48 duration=24,0.17.r0 kokkoNum=3e,0.7.r5 velocityX=4c,0.14.s1 velocityZ=4c,0.15.s0
+local 001CFEF4 request=b78 track=b6c
+local 001CFFF0 kind=1f,0.4.F0 isDone=30,0.2.r0
+local 001D0150 sound=b78
+local 001D02E0 velocityY=1c,0.4.s2
+local 001D0674 duration=0,0.23.r0 random=24,0.13.s0
+local 001D0794 duration=0,0.24.r0
+local 001D085C kind=87,0.0.r5 step=1b,0.5.s16 stepNum=28,0.9.r6 dice=7b,0.9.r0 dice2=6d,0.10.r0 dice3=63,0.5.r0 dice4=9c,0.4.r0 dice5=93,0.4.r0 dice6=89,0.1.r0 dice7=4d,0.1.r0 row=57,0.2.r8 interval=57,0.3.r1
+local 001D0B14 isTouchingWall=0,0.13.r0 isFlashing=1e,0.1.r1
+local 001D0C54 isNear=7f,1.0.r0 levelKind=16,0.2.r0 speedBits=2f,1.0.r0 speed=1a,1.0.s0 row=2b,0.3.r0
+local 001D1044 away=b38 awayAngle=11,0.15.r0
+local 001D134C scale=27,0.3.s0
+local 001D1598 scale=0,0.7.s0 scaleBits=0,0.13.r0
+local 001D1604 cos=b38 sin=b34 away=b28 velocityZ=0,0.22.s0 damageNum=25,0.2.r0 duration=30,0.17.r0
+local 001D17EC option=b18
+local 001D189C toPlayer=b30 angle=0,0.8.r0 random=24,0.6.s0 random2=15,0.6.s0 rate=4f,0.1.s0 frame=3d,0.7.r0 startFrame=3d,0.11.s0
+local 001D1B20 colors=b18 material=17,0.1.r4
+local 001D1BC4 param=b2f8 position=b34 offset=b28 step=65,1.0.s1
+local 001D1DEC angleDiff=b40 difference=b3c material=0,0.8.r2 normalY=14,0.1.r0 wallAngle=2c,0.3.r8 facing=2c,0.8.r0 diffX=54,0.4.s0 diffZ=54,0.5.s1 awayAngle=60,0.4.r7 dice=60,0.7.r0 newAngle=6a,1.0.r0 quarter=74,0.12.r0 fleeAngle=74,0.15.r5 dice2=8c,0.3.r0
+local 001D2078 angryTimer2=30,0.1.r0 velocityY=79,0.3.s0 swayTime=c3,0.5.r0 sinCos=c3,0.11.r0 offset=b38 codeMask=e0,0.1.r7 push=b2c pushAngle=12a,0.1.r0 pushX=12a,0.10.s0 pushZ=12a,0.11.s1 animSpeed=12a,0.17.s1
+local 001D2614 away=b38
+local 001D2718 isThrown=0,0.2.r0
+local 001D27C4 newScale=0,0.7.s0
+local 001D289C toStart=b28 angleDiff=b1c startAngle=15,0.5.r0 turn=15,0.12.r0 diffX=34,0.5.s0 diffZ=34,0.6.s1
+local 001D2A74 toStart=b28 angleDiff=b1c startAngle=34,0.5.r0 turn=34,0.12.r0 diffX=0,0.7.s0 diffZ=0,0.8.s1
+local 001D2BC4 guardContact=0,0.20.r0 hitInfo=17,0.2.r0 collider=1d,0.47.r0 colorAnimator=264,0.1.r0 menuFlags=e6,0.9.r0 newTalkEvent=18f,0.8.r0 newTalker=19c,0.27.r0 level=e6,0.15.s0 attackerKind=cb,0.8.s0 attackerKindNum=db,0.4.r0 hasGameTalk=18c,0.0.r0 newLevel=2dd,0.3.s0 step=2ea,0.3.s0 blend=b130 material=1d8,0.10.r0 stateIndex=1e4,0.1.r1 materialState=1e4,0.3.r1 kindValue=7c,0.47.s0
+local 0051C15C length=0,0.14.r8 writer=24,1.0.r0
+local 00172CC0 rotation=b88 bodyPosition=b38 isSameRotation=73,1.0.r0 flags=95,0.3.r0 isSameScale=ba,1.0.r1 flags3=dd,0.7.r1 flags2=78,0.1.r0 scaleX=bf,0.4.s0
+local 00172B74 timer=12,0.3.r0
+local 00173130 isInRange=0,0.2.r5
+local 00173164 alpha=6,0.9.s0
+local 00173218 alpha=6,0.9.s0
+local 001732B4 work=b40 newBody=0,0.26.r0
+local 001739B0 rotation=b98 turn=b5c ownId=b60 ownId2=b48 path=b70 path2=b50 fullPath=be8 eraseFrames=12c,1.0.r1 eraseRate=12c,1.1.s0 newBody=23,0.23.r0 newOpenBody=a5,0.1.r0 turn2=b74
+local 00523F30 action=18,1.0.r0 diffY=1b,0.6.s2 diffZ=1b,0.7.s1 diffX=1b,0.5.s0 diffX2=d,0.3.s0 diffY2=d,0.4.s1 diffZ2=d,0.5.s2
+local 00174818 request=b90 offset=b34 shapePosition=b28 track=b84
+local 001749FC request=b90 shapePosition=b28
+local 00174C04 pillarNum=20,0.1.r1 index=20,0.0.r0
+local 00174CC4 request=b78 track=b6c
+local 00174DB4 offset=b30 shapePosition=b24
+local 00174EB0 timer=10,0.3.r1
+local 00174F28 offset=b30 shapePosition=b24
+local 00175024 diffX=26,0.5.s1 diffZ=26,0.7.s0 diffX2=17,0.5.s0 diffZ2=17,0.7.s1
+local 00175108 ownId=b44 shapePosition=b38 newBody=0,0.32.r0 newAnimator=22,0.19.r0 anim=3d,0.1.r5 offsetY=75,0.4.s1
+local 0017571C spotA=9,0.7.r9 spotB=9,0.14.r10 pass=9,0.22.r8 lastMesh=36,0.9.r2 isLastVisible=36,0.10.r1
+local 0017592C timer=11,0.3.r0
+local 00175A14 isGhini=1e,1.0.r0
+local 00175B08 track=bac blend=ba8 ownId=b4c newAnimator=0,0.50.r0
+field GameOverEvent 2F8 EventReceiver mEventReceiver

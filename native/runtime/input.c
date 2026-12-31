@@ -15,7 +15,7 @@
 #include <string.h>
 
 enum { B_A = 1 << 0, B_B = 1 << 1, B_SELECT = 1 << 2, B_START = 1 << 3, B_RIGHT = 1 << 4, B_LEFT = 1 << 5, B_UP = 1 << 6, B_DOWN = 1 << 7,
-       B_R = 1 << 8, B_L = 1 << 9, B_X = 1 << 10, B_Y = 1 << 11, B_ZL = 1 << 14, B_ZR = 1 << 15, B_GEAR = 1 << 13, B_TOUCH = 1 << 20,
+       B_R = 1 << 8, B_L = 1 << 9, B_X = 1 << 10, B_Y = 1 << 11, B_ZL = 1 << 14, B_ZR = 1 << 15, B_GEAR = 1 << 13, B_MINIMAP = 1 << 12, B_TOUCH = 1 << 20,
        B_CRIGHT = 1u << 28, B_CLEFT = 1u << 29, B_CUP = 1u << 30, B_CDOWN = 1u << 31 };
 #define CIRCLE_MAX 0x9C
 
@@ -54,10 +54,10 @@ static const char *const ctrl_label[C_COUNT] = { "A (action)", "B (sword)", "X (
                                                  "Select (Items)", "D-pad up", "D-pad down",
                                                  "D-pad left", "D-pad right",
                                                  "Circle Pad up", "Circle Pad down", "Circle Pad left", "Circle Pad right",
-                                                 "The touch screen: Gear" };
+                                                 "The touch screen: Gear", "Minimap on / off" };
 static const char *const ctrl_key[C_COUNT] = { "a", "b", "x", "y", "l", "r", "zl", "zr", "start", "select", "up", "down", "left", "right",
-                                               "circle_up", "circle_down", "circle_left", "circle_right", "gear" };
-static const uint32_t ctrl_bit[C_COUNT] = { B_A, B_B, B_X, B_Y, B_L, B_R, B_ZL, B_ZR, B_START, B_SELECT, B_UP, B_DOWN, B_LEFT, B_RIGHT, 0, 0, 0, 0, B_GEAR };
+                                               "circle_up", "circle_down", "circle_left", "circle_right", "gear", "minimap" };
+static const uint32_t ctrl_bit[C_COUNT] = { B_A, B_B, B_X, B_Y, B_L, B_R, B_ZL, B_ZR, B_START, B_SELECT, B_UP, B_DOWN, B_LEFT, B_RIGHT, 0, 0, 0, 0, B_GEAR, B_MINIMAP };
 /* (A Link Between Worlds: ZL and ZR, which the 3DS of 2011 lacks, are the port's: the touch screen pulled up over the view,
    and a touch at its pointer; Gear (bit 13, which the 3DS leaves unused) a touch on the touch screen's Gear button:
    albw/screen.cpp albw_injected_touch. The game's own Select opens its Items screen.
@@ -66,14 +66,14 @@ static const uint32_t ctrl_bit[C_COUNT] = { B_A, B_B, B_X, B_Y, B_L, B_R, B_ZL, 
    and Back + LB save and load states, Back + Start opens the settings), RT is Select (the Items screen, which Back was:
    every save state with Back + RB opened it), LT touches Gear, and the left stick's click touches at the pointer (the
    right stick moves it; its click stays fast-forward). The keyboard: M the map, C a touch, Backspace Select, N Gear
-   (G stays fast-forward).) */
+   (G stays fast-forward). The minimap's switch (bit 12, unused too; #35): H, no pad button until the player sets one.) */
 #define KEY_DEFAULTS { SDLK_f, SDLK_SPACE, SDLK_r, SDLK_v, SDLK_q, SDLK_e, SDLK_m, SDLK_c, SDLK_TAB, SDLK_BACKSPACE, \
-                       SDLK_1, SDLK_4, SDLK_2, SDLK_3, SDLK_w, SDLK_s, SDLK_a, SDLK_d, SDLK_n }
+                       SDLK_1, SDLK_4, SDLK_2, SDLK_3, SDLK_w, SDLK_s, SDLK_a, SDLK_d, SDLK_n, SDLK_h }
 #define PAD_DEFAULTS { SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_BUTTON_B, SDL_CONTROLLER_BUTTON_Y, SDL_CONTROLLER_BUTTON_X, \
                        SDL_CONTROLLER_BUTTON_LEFTSHOULDER, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER, SDL_CONTROLLER_BUTTON_BACK, \
                        SDL_CONTROLLER_BUTTON_LEFTSTICK, SDL_CONTROLLER_BUTTON_START, PAD_TRIGGER_RIGHT, SDL_CONTROLLER_BUTTON_DPAD_UP, \
                        SDL_CONTROLLER_BUTTON_DPAD_DOWN, SDL_CONTROLLER_BUTTON_DPAD_LEFT, SDL_CONTROLLER_BUTTON_DPAD_RIGHT, -1, -1, -1, -1, \
-                       PAD_TRIGGER_LEFT }
+                       PAD_TRIGGER_LEFT, -1 }
 static const int key_default[C_COUNT] = KEY_DEFAULTS, pad_default[C_COUNT] = PAD_DEFAULTS;
 static int key_bind[C_COUNT] = KEY_DEFAULTS, pad_bind[C_COUNT] = PAD_DEFAULTS;
 const char *input_control_label(int c) { return c >= 0 && c < C_COUNT ? ctrl_label[c] : ""; }
@@ -81,7 +81,23 @@ const char *input_control_key(int c) { return c >= 0 && c < C_COUNT ? ctrl_key[c
 int *input_key_binds(void) { return key_bind; }
 int *input_pad_binds(void) { return pad_bind; }
 void input_default_keys(void) { memcpy(key_bind, key_default, sizeof key_bind); }
-void input_default_pad(void) { memcpy(pad_bind, pad_default, sizeof pad_bind); }
+/* The default face buttons go by the pad's letters where those are Nintendo's (#29, 2026-12-19: on a Switch Pro Controller
+   the game's A was on the bottom button as on any pad, the one marked B, so B chose and A went back): its A, on the right,
+   is the game's A and its B the game's B; X and Y are there already. Followed as the pad in use changes, until the player
+   sets A or B (settings.ini [native_controls] face_auto). */
+static int face_auto = 1, face_letters;
+int input_face_auto(void) { return face_auto; }
+static int face_follow(void) {
+    const int a = face_letters ? SDL_CONTROLLER_BUTTON_B : SDL_CONTROLLER_BUTTON_A, b = face_letters ? SDL_CONTROLLER_BUTTON_A : SDL_CONTROLLER_BUTTON_B;
+    if (!face_auto || (pad_bind[C_A] == a && pad_bind[C_B] == b)) return 0;
+    if (pad_bind[C_A] != b || pad_bind[C_B] != a) return 0;   /* (not the two of them) */
+    pad_bind[C_A] = a; pad_bind[C_B] = b;
+    input_release_all();
+    return 1;
+}
+void input_set_face_auto(int on) { face_auto = on != 0; face_follow(); }
+int input_face_pad(int letters) { face_letters = letters != 0; return face_follow(); }
+void input_default_pad(void) { memcpy(pad_bind, pad_default, sizeof pad_bind); input_set_face_auto(1); }
 /* the control a key or pad button is bound to, or -1 */
 int input_key_control(int sym) { for (int c = 0; c < C_COUNT; c++) if (key_bind[c] == sym) return c; return -1; }
 int input_pad_control(int button) { for (int c = 0; c < C_COUNT; c++) if (pad_bind[c] == button) return c; return -1; }
@@ -187,6 +203,7 @@ void input_bind_key(int c, int sym) {
 }
 void input_bind_pad(int c, int button) {
     if (c < 0 || c >= C_COUNT) return;
+    if (c == C_A || c == C_B || pad_bind[C_A] == button || pad_bind[C_B] == button) face_auto = 0;   /* the player's own */
     for (int o = 0; o < C_COUNT; o++) if (pad_bind[o] == button) pad_bind[o] = -1;
     pad_bind[c] = button; input_release_all();
 }
@@ -196,11 +213,13 @@ void input_bind_pad(int c, int button) {
 void input_set_face(int button, int c) {
     if (c < 0 || c >= C_COUNT || button < SDL_CONTROLLER_BUTTON_A || button > SDL_CONTROLLER_BUTTON_Y) return;
     const int old = pad_bind[c];
+    face_auto = 0;   /* the player's own (input_face_default puts it back) */
     for (int o = 0; o < C_COUNT; o++) if (o != c && pad_bind[o] == button) pad_bind[o] = old;
     pad_bind[c] = button; input_release_all();
 }
 void input_face_default(void) {
     for (int c = C_A; c <= C_Y; c++) input_set_face(pad_default[c], c);
+    input_set_face_auto(1);
 }
 void input_face_3ds(void) {   /* by position as on the 3DS: A on the right, B at the bottom, X at the top, Y at the left */
     static const int pos[4] = { SDL_CONTROLLER_BUTTON_B, SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_BUTTON_Y, SDL_CONTROLLER_BUTTON_X };
@@ -254,7 +273,7 @@ void input_key(int sym, int down) {
     switch (c) {
     case C_CLEFT: set_bit(&stick_l, bit, down); break;  case C_CRIGHT: set_bit(&stick_r, bit, down); break;
     case C_CUP: set_bit(&stick_u, bit, down); break;    case C_CDOWN: set_bit(&stick_d, bit, down); break;
-    case C_ZL: case C_ZR: case C_GEAR: keys_second = down ? keys_second | ctrl_bit[c] : keys_second & ~ctrl_bit[c]; break;
+    case C_ZL: case C_ZR: case C_GEAR: case C_MINIMAP: keys_second = down ? keys_second | ctrl_bit[c] : keys_second & ~ctrl_bit[c]; break;
     default: if (ctrl_bit[c]) keys = down ? keys | ctrl_bit[c] : keys & ~ctrl_bit[c]; break;
     }
     pthread_mutex_unlock(&I);
@@ -305,6 +324,15 @@ void input_pad_stick(int x, int y) { pthread_mutex_lock(&I); pad_x = x; pad_y = 
 /* the pad's sticks as they are (-32768..32767, up +): albw/screen.cpp's pointer */
 void input_sticks(int *lx, int *ly, int *rx, int *ry) { *lx = pad_x; *ly = pad_y; *rx = rs_x; *ry = rs_y; }
 
+/* The touch controls (albw/touch_controls.cpp, #45), every frame: the controls their fingers hold (a bit per C_*), the
+   circle pad their stick gives (-32767..32767, y up) while a finger holds it. The 3DS's own buttons: no bindings. */
+static uint32_t touch_keys; static int touch_sx, touch_sy, touch_stick;
+void input_touchpad(unsigned controls, int sx, int sy, int stick) {
+    uint32_t k = 0;
+    for (int c = 0; c < C_COUNT; c++) if (controls & (1u << c)) k |= ctrl_bit[c];
+    pthread_mutex_lock(&I); touch_keys = k; touch_sx = sx; touch_sy = sy; touch_stick = stick; pthread_mutex_unlock(&I);
+}
+
 /* the mouse in play (video.c): fire = the left button (3DS Y, Shoot); aim = the right one, Free Aim (L held) with the
    circle pad all the way toward (x, y), a unit vector, y up */
 void input_mouse(int fire, int aim, float x, float y) {
@@ -327,13 +355,13 @@ void input_release_all(void) {
 }
 int input_stick_active(void) {
     pthread_mutex_lock(&I); int a = stick_l || stick_r || stick_u || stick_d || pad_cl || pad_cr || pad_cu || pad_cd ||
-                                    abs(pad_x) > 6000 || abs(pad_y) > 6000; pthread_mutex_unlock(&I);
+                                    abs(pad_x) > 6000 || abs(pad_y) > 6000 || touch_stick; pthread_mutex_unlock(&I);
     return a;
 }
 /* the mouse's camera turn (video.c mouse_frame: the right button held, moved sideways, in a course): the D-pad's Left
    or Right, as the right stick gives them */
 static uint32_t mouse_buttons(void) { return mouse_aim > 0 ? B_RIGHT : mouse_aim < 0 ? B_LEFT : 0; }
-uint32_t input_buttons(void) { pthread_mutex_lock(&I); uint32_t b = keys | keys_second | pad_keys | rstick_bits | mouse_buttons(); pthread_mutex_unlock(&I); return b; }
+uint32_t input_buttons(void) { pthread_mutex_lock(&I); uint32_t b = keys | keys_second | pad_keys | rstick_bits | mouse_buttons() | touch_keys; pthread_mutex_unlock(&I); return b; }
 
 /* PWR_TEST_TOUCH=<s>:<x>:<y>,...: a test finger on the touch screen (its pixels) from that run time on, going in a
    straight line to the next point, and <s>:- lifting it, e.g. "22:75:228,22.5:140:120,22.8:-" (tests of the touch
@@ -393,10 +421,14 @@ void input_update(void) {
             ay = (int)lrint(pad_y * k * CIRCLE_MAX / 32768.0);
         }
     }
+    if (touch_stick && (touch_sx || touch_sy)) {   /* the touch controls' stick */
+        ax = (int)lrint((double)touch_sx * CIRCLE_MAX / 32767.0);
+        ay = (int)lrint((double)touch_sy * CIRCLE_MAX / 32767.0);
+    }
     int cx = dx * CIRCLE_MAX, cy = dy * CIRCLE_MAX;
     if (!cx && !cy) { cx = ax; cy = ay; }
     /* (the right stick is the pointer's while the touch screen shows over the view: albw/screen.cpp) */
-    uint32_t btn = keys | keys_second | pad_keys | (albw_pointer_stick() ? 0 : rstick_bits) | mouse_buttons();
+    uint32_t btn = keys | keys_second | pad_keys | (albw_pointer_stick() ? 0 : rstick_bits) | mouse_buttons() | touch_keys;
     /* A Teleport Station's area map (#69; 2026-11-22, the user: "the mouse does work but the wasd keys do not work on
        that"): the game chooses the station with the D-pad's Left and Right only, its circle pad moving the map, while
        the world map before it takes either. There the circle pad's digital Left and Right (WASD, the arrows, a pad's
@@ -433,7 +465,7 @@ void input_update(void) {
         if (cx > 0x28) btn |= B_CRIGHT; if (cx < -0x28) btn |= B_CLEFT;
         if (cy > 0x28) btn |= B_CUP;    if (cy < -0x28) btn |= B_CDOWN;
     }
-    if (td) btn |= B_TOUCH;
+    if (td) { extern void albw_touch_note(int x, int y); btn |= B_TOUCH; albw_touch_note(tx, ty); }   /* (screen.cpp: the map's pause) */
     uint64_t now = k_ticks();
     /* pad ring */
     uint32_t idx = (rd32(base + 0x10) + 1) & 7;

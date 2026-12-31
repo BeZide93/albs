@@ -1,0 +1,154 @@
+# What the compiler brings along
+00100118 __aeabi_vec_ctor_nocookie_nodtor
+00100948 __aeabi_vec_dtor
+001002F4 _printf_input_char
+001002FE _printf_char_common
+00100324 _sputc
+0010032E _snputc
+00300E4A _printf_wchar_common
+00300E70 _snputwc
+00301084 _mbrtowc
+# The engine's basics
+00115C54 sead::Vector3f::setAdd
+00115C70 sead::Vector3f::setSub
+00115D70 sead::Vector3f::setMul
+00115D88 sead::Vector3f::setDiv
+00115DAC sead::Vector3f::setMulAdd
+00115DC8 sead::Vector3f::normalize
+007A9260 sead::Vector3f::zero
+00688C34 chase(f32*, f32, f32)
+0051D27C chase(s32*, s32, s32)
+0068C794 chaseRate(f32*, f32, f32, f32, f32)
+0051D2F4 chaseRate(s32*, s32, s32, s32, f32)
+0051D2CC approach
+0051D39C approachIn
+004F8964 applyGravity
+0068C690 angleOf
+006F5988 vtable for sead::SafeString
+006F7088 vtable for sead::BufferedSafeString
+006F5C98 vtable for sead::FixedSafeString<64>
+006F5BBC vtable for sead::FixedSafeString<24>
+006F5B94 vtable for sead::FixedSafeString<16>
+006F5B30 vtable for sead::FixedSafeString<100>
+006F5B80 vtable for sead::FixedSafeString<128>
+006F5BA8 vtable for sead::FixedSafeString<20>
+006F5BD0 vtable for sead::FixedSafeString<256>
+006F5BE4 vtable for sead::FixedSafeString<30>
+006F5BF8 vtable for sead::FixedSafeString<32>
+006F5C0C vtable for sead::FixedSafeString<33>
+006F5C20 vtable for sead::FixedSafeString<36>
+006F5C34 vtable for sead::FixedSafeString<3>
+006F5C5C vtable for sead::FixedSafeString<48>
+006F5C70 vtable for sead::FixedSafeString<50>
+006F5C84 vtable for sead::FixedSafeString<512>
+006F6B40 vtable for sead::FixedSafeStringBase<128>
+006F6B54 vtable for sead::FixedSafeStringBase<16>
+006F6B68 vtable for sead::FixedSafeStringBase<20>
+006F6B7C vtable for sead::FixedSafeStringBase<24>
+006F6B90 vtable for sead::FixedSafeStringBase<256>
+006F6BA4 vtable for sead::FixedSafeStringBase<30>
+006F6BB8 vtable for sead::FixedSafeStringBase<32>
+006F6BCC vtable for sead::FixedSafeStringBase<33>
+006F6BE0 vtable for sead::FixedSafeStringBase<36>
+006F6BF4 vtable for sead::FixedSafeStringBase<3>
+006F6C1C vtable for sead::FixedSafeStringBase<48>
+006F6C44 vtable for sead::FixedSafeStringBase<64>
+006F6F84 vtable for sead::FormatFixedSafeString<128>
+006F6F98 vtable for sead::FormatFixedSafeString<16>
+006F6FAC vtable for sead::FormatFixedSafeString<256>
+006F6FC0 vtable for sead::FormatFixedSafeString<32>
+006F6FD4 vtable for sead::FormatFixedSafeString<36>
+006F6FE8 vtable for sead::FormatFixedSafeString<64>
+006F599C vtable for sead::WSafeString
+006F709C vtable for sead::WBufferedSafeString
+006F6874 vtable for sead::WFixedSafeString<16>
+006F6888 vtable for sead::WFixedSafeString<256>
+006F689C vtable for sead::WFixedSafeString<32>
+006F68B0 vtable for sead::WFixedSafeString<64>
+006F68C4 vtable for sead::WFixedSafeString<8>
+006F6C58 vtable for sead::WFixedSafeStringBase<16>
+006F6C80 vtable for sead::WFixedSafeStringBase<64>
+006F70D0 vtable for sead::WFormatFixedSafeString<16>
+0049125C sead::FixedSafeString<64>::~FixedSafeString
+00689A2C sead::BufferedSafeString::BufferedSafeString
+004994B0 sead::BufferedSafeString::format
+00111A20 sead::BufferedSafeString::formatV
+0049940C sead::BufferedSafeString::appendWithFormat
+00689928 sead::BufferedSafeString::append(const sead::SafeString&, s32)
+004994FC sead::WBufferedSafeString::format
+00499548 sead::WBufferedSafeString::formatV
+0010F1DC sead::ListNode::insertFront
+0010F1F8 sead::ListNode::erase
+0049F5FC sead::ListImpl::clear
+0049F634 sead::ListImpl::popBack
+0049F688 sead::ListImpl::popFront
+0058077C sead::ListImpl::nth
+0058080C sead::ListImpl::indexOf
+0010B3EC sead::PtrArrayImpl::setBuffer
+0048C378 sead::PtrArrayImpl::insert
+0048C320 sead::PtrArrayImpl::erase
+0010DB90 sead::Heap::getCurrent
+00111A64 sead::Random::getU32
+0010FD28 sead::Random::init()
+0049BB30 sead::Random::init(unsigned int)
+0049BB88 sead::Random::init(unsigned int, unsigned int, unsigned int, unsigned int)
+0058A7D4 getRandom
+0010CE7C sead::IDisposer::IDisposer()
+0010DA7C sead::IDisposer::IDisposer(sead::Heap*, sead::HeapNullOption)
+004A1520 sead::IDisposer::~IDisposer
+006F7DF0 vtable for sead::IDisposer
+0010BAB4 operator new(unsigned int)
+0010BA78 operator new[](unsigned int)
+0010CEE0 operator new[](unsigned int, sead::Heap*, int)
+0010CF28 operator new(unsigned int, sead::Heap*, int)
+0010A794 StateMachineBase::StateMachineBase
+0010BEC4 StateMachineBase::setName
+003931EC StateMachineBase::setState
+00110490 __aeabi_memclr
+00100186 _printf_str
+001001E0 _printf_int_dec
+00100254 _printf_longlong_dec
+001002CC _printf_charcount
+00100340 _printf_wctomb
+00100404 _printf_longlong_oct
+00100448 _printf_int_oct
+00100460 _printf_ll_oct
+0010047C _printf_longlong_hex
+001004D4 _printf_int_hex
+001004F0 _printf_ll_hex
+001004FA _printf_hex_ptr
+0010051C _printf_cs_common
+00100532 _printf_char
+00100542 _printf_string
+00100554 _printf_lcs_common
+0010056A _printf_wchar
+0010057A _printf_wstring
+00100584 _btod_etento
+00100658 _printf_fp_infnan
+0010097C __read_errno
+00100994 _printf_mbtowc
+00100A24 _printf_wstr
+00100A7A __rt_SIGPVFN
+00300028 _printf_pre_padding
+00300054 _printf_post_padding
+00300076 _printf_truncate_signed
+0030008C _printf_truncate_unsigned
+003000D0 _printf_int_common
+0030036C __printf
+003004F4 _wcrtomb
+00300538 _is_digit
+00300E40 _printf_input_wchar
+003007D2 _fp_digits
+0030096C _printf_fp_dec_real
+006F5B6C vtable for sead::FixedSafeString<11>
+006F6B2C vtable for sead::FixedSafeStringBase<11>
+007A9230 sead::Vector3f::ex
+007A923C sead::Vector3f::ey
+007A9248 sead::Vector3f::ez
+007A9254 sead::Vector3f::ones
+006F5B44 vtable for sead::FixedSafeString<1024>
+0049117C sead::FixedSafeString<1024>::~FixedSafeString
+00491180 sead::FixedSafeString<16>::~FixedSafeString
+00491184 sead::FixedSafeString<30>::~FixedSafeString
+00491254 sead::FixedSafeString<32>::~FixedSafeString
+00491258 sead::FixedSafeString<512>::~FixedSafeString

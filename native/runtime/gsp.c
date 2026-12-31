@@ -14,6 +14,7 @@
 #include "release.h"
 #include "state.h"
 #include "albw/albw.h"
+#include <math.h>
 #include <pthread.h>
 #include <time.h>
 #include <unistd.h>
@@ -21,6 +22,7 @@
 #include <string.h>
 #include <stdlib.h>
 int k_current_index(void);
+static void gx_wake_up(void);   /* (the worker's, below) */
 
 #define HDR(id, normal, translate) (((uint32_t)(id) << 16) | ((normal) << 6) | (translate))
 #define MAX_GSP_THREADS 4
@@ -271,6 +273,23 @@ static void stereo_slider(void) {
 }
 
 /* framebuffer info for one screen: apply the pending entry if the update flag is set */
+/* The top screen's framebuffers by eye, from the game's swaps (FrameBufferInfo: the left one's address, the right one's;
+   three of each, used in turn): which eye a picture sent to one of them is (pica.c pica_top_eye). The newest swap that
+   names an address decides. Written at the VBlank, read by the GX thread. */
+#define EYE_FBS 12
+static uint32_t eye_fb[EYE_FBS];   /* the address, bit 0: the right eye's */
+static void eye_fb_note(uint32_t addr, int right) {
+    static unsigned next;
+    if (addr < 0x00100000u) return;
+    for (int i = 0; i < EYE_FBS; i++)
+        if ((__atomic_load_n(&eye_fb[i], __ATOMIC_RELAXED) & ~1u) == (addr & ~1u)) { __atomic_store_n(&eye_fb[i], (addr & ~1u) | (uint32_t)right, __ATOMIC_RELAXED); return; }
+    __atomic_store_n(&eye_fb[next++ % EYE_FBS], (addr & ~1u) | (uint32_t)right, __ATOMIC_RELAXED);
+}
+int gsp_eye_of(uint32_t addr) {   /* 0 the left eye's, 1 the right one's, -1 never shown yet */
+    for (int i = 0; i < EYE_FBS; i++) { const uint32_t e = __atomic_load_n(&eye_fb[i], __ATOMIC_RELAXED); if (e && (e & ~1u) == (addr & ~1u)) return (int)(e & 1u); }
+    return -1;
+}
+
 static void take_fb_info(int screen) {
     for (int t = 0; t < nthreads; t++) {
         uint32_t base = sh() + 0x200u + 0x80u * (uint32_t)t + (screen ? 0x40u : 0u);
@@ -280,6 +299,11 @@ static void take_fb_info(int screen) {
         screens[screen].addr = rd32(e + 4); screens[screen].stride = rd32(e + 12);
         screens[screen].right = screen ? 0 : right_eye(rd32(e + 8), rd32(e + 16));
         screens[screen].format = rd32(e + 16) & 7; screens[screen].valid = 1;
+        if (!screen) {
+            const uint32_t l = rd32(e + 4), r = right_eye(rd32(e + 8), rd32(e + 16));
+            if (r && r != l) eye_fb_note(r, 1);
+            eye_fb_note(l, 0);
+        }
         wr8(base + 1, 0);
         {   /* PWR_GSP_SCREENLOG=1: each swap (the screen, its framebuffers, the format word) */
             static int sl = -1; if (sl < 0) sl = getenv("PWR_GSP_SCREENLOG") != NULL;
@@ -400,6 +424,8 @@ void gsp_vblank(void) {
         static int off = -1; if (off < 0) off = getenv("PWR_VK_NO_VBLANK_WB") != NULL;
         const uint64_t l0 = gxs_now();
         if (!off && !gx_busy) pica_vk_sync_ready();   /* never waits for the GPU */
+        pica_vk_ask_vblank();   /* (OpenGL: the worker reads out what it put off, at its next wait: busy or not now) */
+        if (pica_vk_owed_asked() && !gx_busy) gx_wake_up();
         const uint64_t land = gxs_now() - l0;
         if (!after) deliver_vblank();
         vb_hold_note(h0, land);
@@ -407,10 +433,20 @@ void gsp_vblank(void) {
     pthread_mutex_unlock(&G);
 }
 
+static int gx_loads;                    /* copies from main memory into VRAM since the last top screen's picture (the GX worker) */
+static volatile uint32_t loading_out;   /* the framebuffer that holds a frame an area comes in with (fi_loading_frame), 0 none */
 int gsp_screens(ScreenSource *top, ScreenSource *bottom) {
     g_lock();
     if (screen_from_regs) { screen_from_lcd_regs(0); screen_from_lcd_regs(1); }
     *top = screens[0]; *bottom = screens[1]; pthread_mutex_unlock(&G);
+    if (top->valid && !video_stereo()) {   /* the frame before, still in the other framebuffer, in that one's place (40 ms at most) */
+        static uint32_t shown; static uint64_t since;
+        if (top->addr != loading_out || !shown) { shown = top->addr; since = 0; }
+        else {
+            const uint64_t now = gxs_now(); if (!since) since = now;
+            if (now - since < 40000000u) top->addr = shown;
+        }
+    }
     if (top->valid && fi_has_picture() && !video_stereo()) top->addr = FI_OUT_VA;   /* frame interpolation's picture (frame_interp.c) */
     return top->valid || bottom->valid;
 }
@@ -450,9 +486,14 @@ static uint32_t morton_offset(uint32_t x, uint32_t y, uint32_t width, uint32_t b
 static void memory_fill(uint32_t start, uint32_t value, uint32_t end, uint32_t control) {
     if (!start || end <= start) return;
     int width = (control >> 8) & 3;   /* 0: 16-bit, 1: 24-bit, 2/3: 32-bit */
-    if (width == 0) { for (uint32_t a = start; a + 2 <= end; a += 2) wr16(a, value); }
-    else if (width == 1) { for (uint32_t a = start; a + 3 <= end; a += 3) { wr8(a, value); wr8(a + 1, value >> 8); wr8(a + 2, value >> 16); } }
-    else { uint8_t *p = g_mem + start; for (uint32_t n = (end - start) / 4; n--; p += 4) memcpy(p, &value, 4); }
+    if (width != 1) {   /* 64 bytes at a time, then the rest */
+        uint8_t pat[64]; const uint32_t unit = width ? 4 : 2, w32 = width ? value : (value & 0xffff) | value << 16;
+        for (int i = 0; i < 16; i++) memcpy(pat + 4 * i, &w32, 4);
+        uint8_t *p = g_mem + start; uint32_t n = (end - start) / unit * unit;
+        for (; n >= 64; n -= 64, p += 64) memcpy(p, pat, 64);
+        memcpy(p, pat, n);
+    }
+    else { for (uint32_t a = start; a + 3 <= end; a += 3) { wr8(a, value); wr8(a + 1, value >> 8); wr8(a + 2, value >> 16); } }
 }
 
 static void display_transfer(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t out_dim, uint32_t flags) {
@@ -631,6 +672,7 @@ static uint8_t *take_snapshot(int t, int slot, uint32_t va, uint32_t size) {
 }
 
 static pthread_cond_t gx_wake = PTHREAD_COND_INITIALIZER, gx_idle = PTHREAD_COND_INITIALIZER;
+static void gx_wake_up(void) { pthread_cond_signal(&gx_wake); }   /* (under G) */
 static uint64_t spin_until, spin_ns = 300000;   /* the worker's look-again window after a command (PWR_GX_SPIN_US, 0 = off) */
 static int gx_pending;
 static pthread_t gx_thread;
@@ -687,7 +729,15 @@ static void gx_exec(const uint32_t *w_in, uint8_t *snap, int irqs[2]) {
     k_ev(0x10, w[0] & 0xff, w[2]);
     int irq = -1, irq2 = -1;
     switch (w[0] & 0xff) {
-    case 0x00: pica_vk_sync_range(w[1], w[1] + w[3]); pica_vk_sync_range(w[2], w[2] + w[3]); memcpy(g_mem + w[2], g_mem + w[1], w[3]); rt_mem_written(w[2], w[2] + w[3]); pica_vk_scanout_invalidate(w[2], w[2] + w[3]); irq = GSP_IRQ_DMA; break;   /* RequestDma */
+    case 0x00: {
+        if (!g_fi_replaying && (w[1] < 0x1F000000u || w[1] >= 0x1F600000u) && w[2] >= 0x1F000000u && w[2] < 0x1F600000u) gx_loads++;
+        /* RequestDma: a render target's bytes onto another's are copied by the GPU too (pica_vk_dma, #30) */
+        const int gpu = pica_vk_dma(w[1], w[2], w[3]);
+        pica_vk_sync_range(w[1], w[1] + w[3]); pica_vk_sync_range(w[2], w[2] + w[3]);
+        memcpy(g_mem + w[2], g_mem + w[1], w[3]); rt_mem_written(w[2], w[2] + w[3]);
+        if (gpu) pica_vk_dma_done();
+        pica_vk_scanout_invalidate(w[2], w[2] + w[3]); irq = GSP_IRQ_DMA; break;
+    }
     case 0x01: {                                                                                  /* ProcessCommandList */
         static int ll = -1; if (ll < 0) ll = getenv("PWR_PICA_LISTLOG") != NULL;
         uint64_t h0 = 0, h1 = 0;   /* PWR_PICA_LISTLOG: did the game write into the list while it ran? */
@@ -731,6 +781,14 @@ static void gx_exec(const uint32_t *w_in, uint8_t *snap, int irqs[2]) {
     case 0x03: {
         { void pica_order_transfer(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t out_dim); pica_order_transfer(w[1], w[2], w[3], w[4]); }
         { void pica_seq_transfer(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t out_dim); pica_seq_transfer(w[1], w[2], w[3], w[4]); }   /* (PWR_ALBW_SEQLOG) */
+        if (!g_fi_replaying && (w[4] >> 16) == 400) {   /* PWR_GX_SLOW_MS=<ms>[@<s>] (a test): each of the top screen's pictures takes that
+                                                            much longer (from that run time on), as on a phone: the game falls behind and leaves
+                                                            its touch screen out of some frames */
+            static double ms = -1, from; static uint64_t t0;
+            if (ms < 0) { const char *e = getenv("PWR_GX_SLOW_MS"), *a = e ? strchr(e, '@') : NULL; ms = e ? atof(e) : 0; from = a ? atof(a + 1) : 0; t0 = gxs_now(); }
+            if (ms > 0 && (double)(gxs_now() - t0) / 1e9 >= from) { const struct timespec ts = { (time_t)(ms / 1e3), (long)(fmod(ms, 1e3) * 1e6) }; nanosleep(&ts, NULL); }
+        }
+        if (!g_fi_replaying) { void pica_top_eye(uint32_t out, uint32_t out_dim); pica_top_eye(w[2], w[4]); }   /* which eye's it is (pica.c) */
         { void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim); pica_overlay_transfer(w[1], w[3], w[4]); }   /* the touch screen's menu on the top screen (pica.c) */
         uint32_t in_end = w[1] + (w[3] & 0xffff) * (w[3] >> 16) * 4, out_end = w[2] + (w[4] & 0xffff) * (w[4] >> 16) * 4;
         pica_vk_gx_reads(w[1], in_end);
@@ -806,7 +864,12 @@ static void gx_exec(const uint32_t *w_in, uint8_t *snap, int irqs[2]) {
     k_ev(0x11, w[0] & 0xff, 0);
     irqs[0] = irq; irqs[1] = irq2;
     if (!g_fi_replaying && (w[0] & 0xff) == 0x03) {
-        fi_note_transfer(w[4]);
+        extern int g_pica_top_eye;
+        if ((w[4] >> 16) == 400 && g_pica_top_eye == 0) {
+            const int loading = fi_loading_frame(gx_loads); gx_loads = 0;
+            if (loading) loading_out = w[2]; else if (loading_out == w[2]) loading_out = 0;
+        }
+        fi_note_transfer(w[4], g_pica_top_eye);
         { void pica_eye_transfer(uint32_t out_dim); pica_eye_transfer(w[4]); }   /* the right eye left out (pica.c) */
     }
 }
@@ -894,6 +957,9 @@ static void gx_done(const uint32_t *w, uint64_t t0, const int irqs[2]) {
 }
 
 static void *gx_worker(void *arg) {
+#ifdef __SWITCH__
+    { extern void albw_nx_sample_me(const char *name); albw_nx_sample_me("gx"); }
+#endif
     (void)arg;
     k_game_thread();
     k_name_host_thread(K_HOST_GX);
@@ -932,6 +998,10 @@ static void *gx_worker(void *arg) {
                 if (n < spin_until) { pthread_mutex_unlock(&G); sched_yield(); g_lock(); continue; }
                 spin_until = 0;
             }
+            if (pica_vk_owed_asked()) {   /* (OpenGL's read-backs put off, which the VBlank asked for: without G, then look again) */
+                pthread_mutex_unlock(&G); pica_vk_issue_owed(); g_lock();
+                continue;
+            }
             pthread_cond_wait(&gx_wake, &G); g_holder = k_who();
         }
         gx_busy = 1;
@@ -954,7 +1024,10 @@ static void *gx_worker(void *arg) {
 /* under G, gx_busy clear: TriggerCmdReqQueue with only small commands queued, which the game waits for (PWR_GX_SYNC_MAX),
    runs them itself, in order, instead of waking the worker and waiting to be woken in turn: most of the game's ~30 GX
    commands a frame are small and run one at a time (each waits for the one before), and with the PC lightly loaded
-   (60 FPS) the two wake-ups took 0.15-0.35 ms each, more than the commands. PWR_GX_NO_INLINE=1: the worker. */
+   (60 FPS) the two wake-ups took 0.15-0.35 ms each, more than the commands. Not with 4 processor threads or fewer: there the commands take
+   most of a frame, which the game can use meanwhile (a Cortex-A57 at 1.6 GHz: 3DNewLand 26 -> 30 FPS, A Link Between
+   Screens 33 -> 42). PWR_GX_NO_INLINE=1: the worker. */
+int k_cpu_threads(void);
 static void gx_inline(void) {
     gx_busy = 1;
     uint32_t w[8];
@@ -1000,8 +1073,26 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s) {
         }
         cmd[0] = HDR(id, 1, 0); cmd[1] = RES_OK; break;
     }
+    case 0x18: {   /* ImportDisplayCaptureInfo: for each screen its left and right pictures' addresses, format and stride, as the
+                      game last gave them. A game saves both screens' pictures with it before it opens a library applet; an
+                      answer with nothing but the result had Super Mario 3D Land copy from address 1, all over the 4 GiB:
+                      zeros on a PC, a crash on the Switch (3DNewLand's #50) */
+        cmd[0] = HDR(0x18, 9, 0); cmd[1] = RES_OK;
+        for (int scr = 0; scr < 2; scr++) {
+            uint32_t *o = &cmd[2 + 4 * scr];
+            o[0] = o[1] = screens[scr].addr; o[2] = screens[scr].format; o[3] = screens[scr].stride;
+            if (screens[scr].right) o[1] = screens[scr].right;
+            for (int q = 0; shmem && shmem->addr && q < nthreads; q++) {
+                const uint32_t b = sh() + 0x200u + 0x80u * (uint32_t)q + (scr ? 0x40u : 0u), e = b + 4 + 0x1Cu * (rd8(b) & 1);
+                if (!rd32(e + 4)) continue;
+                o[0] = rd32(e + 4); o[1] = rd32(e + 8); o[2] = rd32(e + 16); o[3] = rd32(e + 12); break;
+            }
+        }
+        k_trace("gsp: ImportDisplayCaptureInfo top %08x %08x %x %u, bottom %08x %08x %x %u", cmd[2], cmd[3], cmd[4], cmd[5], cmd[6], cmd[7], cmd[8], cmd[9]);
+        break;
+    }
     case 0x04: case 0x08: case 0x09: case 0x0B: case 0x10: case 0x16: case 0x17:
-    case 0x18: case 0x19: case 0x1A: case 0x1E: case 0x1F:
+    case 0x19: case 0x1A: case 0x1E: case 0x1F:
         /* WriteHWRegs, WriteHWRegsWithMask, ReadHWRegs (zeros), Flush/InvalidateDataCache, SetLcdForceBlack,
            SetAxiConfigQoSMode, AcquireRight, ReleaseRight, ImportDisplayCaptureInfo, Save/RestoreVramSysArea, ... */
         if (id == 0x08) rt_mem_written(cmd[1], cmd[1] + cmd[2]);   /* FlushDataCache: the game's writes there reach the GPU */
@@ -1051,7 +1142,7 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s) {
                 }
             }
             /* (not with OpenGL: its renderer's context is the GX worker's alone, pica_gl.c) */
-            static int inl = -1; if (inl < 0) inl = getenv("PWR_GX_NO_INLINE") == NULL && !video_gl();
+            static int inl = -1; if (inl < 0) inl = getenv("PWR_GX_NO_INLINE") == NULL && !video_gl() && k_cpu_threads() > 4;
             int here = inl && sync_max && nq && big <= sync_max && !gx_busy;
             if (!here) { gx_pending = 1; pthread_cond_signal(&gx_wake); }
             else gxl_trig = 0;
@@ -1063,8 +1154,18 @@ void gsp_handle(KThread *t, uint32_t *cmd, KObject *s) {
                    PWR_GX_WAIT_HOLDS=1: the token kept, as before. */
                 static int holds = -1; if (holds < 0) holds = getenv("PWR_GX_WAIT_HOLDS") != NULL;
                 irq_hold++;
-                if (here) gx_inline();
                 int outside = 0;
+                if (here) {
+                    /* Run here, the commands kept the run token too: A Link Between Worlds' GSP interrupt thread drew the
+                       frame's small lists and copies with it, and the game's own thread stood still ~1.5 ms a frame on a
+                       PC. gx_busy keeps every other GX command behind these, as in the wait below. */
+                    if (!holds && k_current_index() >= 0) {
+                        outside = 1;
+                        gx_busy = 1;   /* (before G is let go: another trigger must not run commands too) */
+                        pthread_mutex_unlock(&G); k_wait_outside_begin("running small GX commands itself"); g_lock();
+                    }
+                    gx_inline();
+                }
                 const uint64_t own0 = !here && frame_thread_here() ? gxs_now() : 0;
                 const int was_at = own0 ? k_frame_at_set(K_AT_GX) : 0;
                 for (int tries = 0; !here && tries < 400; tries++) {   /* at most ~2 s */
@@ -1144,6 +1245,12 @@ int gsp_quiesce(int timeout_ms) {
     for (int i = 0; i < timeout_ms; i++) {
         int lag = gx_busy || gx_pending;
         for (int q = 0; shmem && shmem->addr && q < nthreads; q++) lag += rd8(sh() + 0x801u + 0x200u * (uint32_t)q);
+        if (!lag && !irq_hold && pica_vk_owed()) {   /* the worker reads out what it put off first */
+            pica_vk_ask_owed(); pthread_cond_signal(&gx_wake);
+            struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts); ts.tv_nsec += 1000000; if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+            pthread_cond_timedwait(&gx_idle, &G, &ts);
+            continue;
+        }
         if (!lag && !irq_hold) { pica_vk_sync_all(); return 0; }   /* render targets' bytes all in guest memory */
         if (!gx_busy && lag) { gx_pending = 1; pthread_cond_signal(&gx_wake); }
         struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts); ts.tv_nsec += 1000000; if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }

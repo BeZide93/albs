@@ -1,0 +1,334 @@
+class 006C982C NpcGameRace
+class 006C9C9C NpcClimberStateBase
+class 006C9DB8 NpcSoldierStateBase
+class 006C9ED4 NpcBardStateBase
+class 006C9FF0 NpcFairyBigStateBase
+class 006CA10C NpcFollowerStateBase
+class 006CA228 NpcGameRaceStateBase
+class 006CA344 NpcGuardManStateBase
+class 006CA460 NpcKokkoBigStateBase
+class 006CA57C NpcMobwomanStateBase
+class 006CA698 NpcWoodGirlStateBase
+class 006CA7B4 NpcCommanderStateBase
+class 006CA8D0 NpcGameKokkoStateBase
+class 006CA9EC NpcGameTowerStateBase
+class 006CAB08 NpcHintGhostStateBase
+class 006CAC24 NpcSahasGirlStateBase
+class 006CAD40 NpcZeldaDemoStateBase
+class 006E16C8 TextureHook
+same S_0030DAA0 C_006DF7B4
+same S_NpcGuardMan_998 TextureHook
+same S_00184538 NpcGuardMan
+enum Actor/Npc/NpcGuardManCaughtStep u8 { cGuardCaughtStep_None = 0, cGuardCaughtStep_Found = 1, cGuardCaughtStep_ChangeScene = 2, cGuardCaughtStep_SceneChanged = 3 }
+file C_006C982C Actor/Npc/NpcGameRace
+file C_006C9C9C Actor/Npc/NpcClimberStateBase
+file C_006C9DB8 Actor/Npc/NpcSoldierStateBase
+file C_006C9ED4 Actor/Npc/NpcBardStateBase
+file C_006C9FF0 Actor/Npc/NpcFairyBigStateBase
+file C_006CA10C Actor/Npc/NpcFollowerStateBase
+file C_006CA228 Actor/Npc/NpcGameRaceStateBase
+file C_006CA344 Actor/Npc/NpcGuardManStateBase
+file C_006CA460 Actor/Npc/NpcKokkoBigStateBase
+file C_006CA57C Actor/Npc/NpcMobwomanStateBase
+file C_006CA698 Actor/Npc/NpcWoodGirlStateBase
+file C_006CA7B4 Actor/Npc/NpcCommanderStateBase
+file C_006CA8D0 Actor/Npc/NpcGameKokkoStateBase
+file C_006CA9EC Actor/Npc/NpcGameTowerStateBase
+file C_006CAB08 Actor/Npc/NpcHintGhostStateBase
+file C_006CAC24 Actor/Npc/NpcSahasGirlStateBase
+file C_006CAD40 Actor/Npc/NpcZeldaDemoStateBase
+file NpcFairyBig Actor/Npc/NpcFairyBig
+file F_00182D24 Actor/Npc/NpcGameRaceStates
+file NpcGuardMan Actor/Npc/NpcGuardMan
+file C_006E16C8 Gfx/TextureHook
+file NpcKokkoBig Actor/Npc/NpcKokkoBig
+file NpcMobwoman Actor/Npc/NpcMobwoman
+note NpcGameRace The race's men at the start and at the goal, each with a flag in the hand.
+note NpcClimberStateBase The same template as NpcStateBase, made for NpcClimber: a state machine that speaking and events switch.
+note NpcSoldierStateBase The same template as NpcStateBase, made for NpcSoldier: a state machine that speaking and events switch.
+note NpcBardStateBase The same template as NpcStateBase, made for NpcBardBase: a state machine that speaking and events switch.
+note NpcFairyBigStateBase The same template as NpcStateBase, made for NpcFairyBig: a state machine that speaking and events switch.
+note NpcFollowerStateBase The same template as NpcStateBase, made for NpcFollower: a state machine that speaking and events switch.
+note NpcGameRaceStateBase The same template as NpcStateBase, made for NpcGameRace: a state machine that speaking and events switch.
+note NpcGuardManStateBase The same template as NpcStateBase, made for NpcGuardMan: a state machine that speaking and events switch.
+note NpcKokkoBigStateBase The same template as NpcStateBase, made for NpcKokkoBig: a state machine that speaking and events switch.
+note NpcMobwomanStateBase The same template as NpcStateBase, made for NpcMobwoman: a state machine that speaking and events switch.
+note NpcWoodGirlStateBase The same template as NpcStateBase, made for NpcWoodGirl: a state machine that speaking and events switch.
+note NpcCommanderStateBase The same template as NpcStateBase, made for NpcCommander: a state machine that speaking and events switch.
+note NpcGameKokkoStateBase The same template as NpcStateBase, made for NpcGameKokko: a state machine that speaking and events switch.
+note NpcGameTowerStateBase The same template as NpcStateBase, made for NpcGameTower: a state machine that speaking and events switch.
+note NpcHintGhostStateBase The same template as NpcStateBase, made for NpcHintGhost: a state machine that speaking and events switch.
+note NpcSahasGirlStateBase The same template as NpcStateBase, made for NpcSahasGirl: a state machine that speaking and events switch.
+note NpcZeldaDemoStateBase The same template as NpcStateBase, made for NpcZeldaDemo: a state machine that speaking and events switch.
+note NpcFairyBig Great Fairy: heals the player with light that flies to them, then fades away.
+note 0017DDA4 Action 0 heals (the light reaches the player after 60 frames), action 1 fades out.
+note TextureHook Sets another texture on one of a material's three texture units when it is drawn.
+note NpcGuardMan Guard who throws the player out when they step into the light of the lamp. mArgs: 0 entrance to go to, 1 how he looks around, 2 his textures, 3 kind (0 to 2 only talk, 3 to 9 search).
+note 00183CCC Keeps where the player was every six frames, so that the guard can follow the way later.
+note 00184538 In a circle of 1.1 around him, or ahead in the light that is 1 wide on each side and 2 from its end on.
+note 00184B1C Tests nine points of the way there, for he doesn't look over holes.
+note 001833BC 0 to 2 let the guard of this kind speak, 3 and 4 let all talking guards join and leave, 5 changes the scene, 6 and 7 let the other guards move during the event.
+note NpcKokkoBig The giant cucco for whoever reached the highest score at dodging cuccos: dances and heals the player.
+note NpcMobwoman An ordinary woman, the same model for many places.
+note 00182D24 Ten frames after he was spoken to, the flag that he waved comes to rest, unless a race is on.
+field Talker 4 sead::ListNode mListNode
+field Talker C s32 mActorId
+field Talker 14 C_006DF7B4* mFlowPlayer
+field Talker 18 Talker* mTalkTarget
+field NpcClimberStateBase 984 s32 mFirstState
+field NpcSoldierStateBase 984 s32 mFirstState
+field NpcBardStateBase 984 s32 mFirstState
+field NpcBardStateBase 988 u8 mTalkPhase
+field NpcFairyBigStateBase 984 s32 mFirstState
+field NpcFairyBigStateBase 988 u8 mTalkPhase
+field NpcFollowerStateBase 984 s32 mFirstState
+field NpcFollowerStateBase 988 u8 mTalkPhase
+field NpcGameRaceStateBase 984 s32 mFirstState
+field NpcGameRaceStateBase 988 u8 mTalkPhase
+field NpcGuardManStateBase 984 s32 mFirstState
+field NpcGuardManStateBase 988 u8 mTalkPhase
+field NpcKokkoBigStateBase 984 s32 mFirstState
+field NpcKokkoBigStateBase 988 u8 mTalkPhase
+field NpcMobwomanStateBase 984 s32 mFirstState
+field NpcMobwomanStateBase 988 u8 mTalkPhase
+field NpcWoodGirlStateBase 984 s32 mFirstState
+field NpcWoodGirlStateBase 988 u8 mTalkPhase
+field NpcCommanderStateBase 984 s32 mFirstState
+field NpcCommanderStateBase 988 u8 mTalkPhase
+field NpcGameKokkoStateBase 984 s32 mFirstState
+field NpcGameTowerStateBase 984 s32 mFirstState
+field NpcGameTowerStateBase 988 u8 mTalkPhase
+field NpcHintGhostStateBase 984 s32 mFirstState
+field NpcHintGhostStateBase 988 u8 mTalkPhase
+field NpcSahasGirlStateBase 984 s32 mFirstState
+field NpcSahasGirlStateBase 988 u8 mTalkPhase
+field NpcZeldaDemoStateBase 984 s32 mFirstState
+field NpcZeldaDemoStateBase 988 u8 mTalkPhase
+field NpcFairyBig 990 xlink::HandleELink mRemedyEffect
+field NpcFairyBig 998 sead::Vector3f mRemedyPosition
+field NpcFairyBig 9A4 f32 mAlpha
+field NpcFairyBig 9A8 u16 mFadeFrames
+field NpcFairyBig 9AA u16 mDisappearFrames
+field NpcFairyBig 9AC u16 mFadeTimer
+field NpcFairyBig 9AE u16 mTalkActionTimer
+field NpcFairyBig 9B0 bool mIsDisappearing
+field NpcGameRace 998 u8 mRaceLevel
+field NpcGuardMan 98C ModelResource* mLightResource
+field NpcGuardMan 990 ActorModel* mLightModel
+field NpcGuardMan 994 Animator* mLightAnimator
+field NpcGuardMan 998 TextureHook* mTextureHook0
+field NpcGuardMan 99C TextureHook* mTextureHook1
+field NpcGuardMan 9AC sead::Vector3f mSearchDirection
+field NpcGuardMan 9B8 s32 mLightScaleAngle
+field NpcGuardMan 9BC f32 mLightLength
+field NpcGuardMan 9C0 u16 mChaseTimer
+field NpcGuardMan 9C2 u16 mTrailTimer
+field NpcGuardMan 9C4 u16 mCheckTimer
+field NpcGuardMan 9C6 NpcGuardManCaughtStep mCaughtStep
+field NpcGuardMan 9C7 bool mSnapsToGround
+field NpcGuardMan 9C8 bool mIsStoppedByRail
+field NpcGuardMan 9C9 bool mIsInRange
+field NpcGuardMan 9CC f32 mSightDistance
+field NpcGuardMan 9D0 s32 mSearchAngle
+field NpcGuardMan 9D4 s32 mTargetSearchAngle
+field NpcGuardMan 9E4 s32 mSearchTurnSpeed
+field NpcGuardMan 9E8 s32 mSearchCenterAngle
+field NpcGuardMan 9EC s32 mBeamJoint
+field NpcGuardMan 9F0 u16 mSearchPauseTimer
+field NpcGuardMan 9F2 u16 mSurpriseTimer
+field NpcGuardMan 9F4 s16 mTrailNum
+field NpcGuardMan 9F6 s16 mTrailIndex
+field NpcGuardMan 9F8 u8 mSearchStep
+field NpcGuardMan 9F9 u8 mKind
+field NpcGuardMan 9FB u8 mSearchKind
+field NpcGuardMan 9FC u8 mEntrance
+field NpcGuardMan A0C sead::Vector2f mTrail[30]
+field NpcKokkoBig 98C s32 mHealStep
+field NpcKokkoBig 990 s32 mHealTimer
+field TextureHook 3C H3dTexture* mTexture
+field TextureHook 40 s32 mTextureUnit
+field NpcGameRace 98C Timer mAnimResetTimer
+field NpcGuardMan 9FA u8 mTextureIndex
+field NpcGameRace 999 bool mHasRungBell
+func 00556068 Actor* Talker::getActor()
+func 0030DAA0 void C_006DF7B4::removeTalker(Talker* talker)
+func 004BFF60 void NpcBase::initRailWalker(bool isOneWay, bool isReversed, bool skipsRandomly, f32 speed, s32 a4, s32 angle, sead::Vector3f* position)
+func 004BD784 void NpcBase::snapToGround(f32 startOffset, f32 endOffset)
+func 0060B6E8 void NpcClimberStateBase::changeState(s32 state, u8 talkPhase)
+func 0060C36C NpcClimberStateBase::NpcClimberStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0060C57C void NpcSoldierStateBase::changeState(s32 state, u8 talkPhase)
+func 0060D1E8 NpcSoldierStateBase::NpcSoldierStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0060D3F8 void NpcBardStateBase::changeState(s32 state, u8 talkPhase)
+func 0060E270 NpcBardStateBase::NpcBardStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0060E480 void NpcFairyBigStateBase::changeState(s32 state, u8 talkPhase)
+func 0060F068 NpcFairyBigStateBase::NpcFairyBigStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0060E640 bool NpcFairyBig::updateWait(bool looksAtPlayer)
+func 0060F278 void NpcFollowerStateBase::changeState(s32 state, u8 talkPhase)
+func 0060FEFC NpcFollowerStateBase::NpcFollowerStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061010C void NpcGameRaceStateBase::changeState(s32 state, u8 talkPhase)
+func 00610F88 NpcGameRaceStateBase::NpcGameRaceStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006102CC bool NpcGameRace::updateWait(bool looksAtPlayer)
+func 00611198 void NpcGuardManStateBase::changeState(s32 state, u8 talkPhase)
+func 00611E1C NpcGuardManStateBase::NpcGuardManStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00611358 bool NpcGuardMan::updateWait(bool looksAtPlayer)
+func 0061202C void NpcKokkoBigStateBase::changeState(s32 state, u8 talkPhase)
+func 00612CB0 NpcKokkoBigStateBase::NpcKokkoBigStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006121EC bool NpcKokkoBig::updateWait(bool looksAtPlayer)
+func 00612EC0 void NpcMobwomanStateBase::changeState(s32 state, u8 talkPhase)
+func 00613B44 NpcMobwomanStateBase::NpcMobwomanStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00613080 bool NpcMobwoman::updateWait(bool looksAtPlayer)
+func 00613D54 void NpcWoodGirlStateBase::changeState(s32 state, u8 talkPhase)
+func 006149EC NpcWoodGirlStateBase::NpcWoodGirlStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00614BFC void NpcCommanderStateBase::changeState(s32 state, u8 talkPhase)
+func 00615880 NpcCommanderStateBase::NpcCommanderStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00615A90 void NpcGameKokkoStateBase::changeState(s32 state, u8 talkPhase)
+func 00616714 NpcGameKokkoStateBase::NpcGameKokkoStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00616924 void NpcGameTowerStateBase::changeState(s32 state, u8 talkPhase)
+func 006175B0 NpcGameTowerStateBase::NpcGameTowerStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006177C0 void NpcHintGhostStateBase::changeState(s32 state, u8 talkPhase)
+func 00618444 NpcHintGhostStateBase::NpcHintGhostStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00618654 void NpcSahasGirlStateBase::changeState(s32 state, u8 talkPhase)
+func 006192D8 NpcSahasGirlStateBase::NpcSahasGirlStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006194E8 void NpcZeldaDemoStateBase::changeState(s32 state, u8 talkPhase)
+func 0061A16C NpcZeldaDemoStateBase::NpcZeldaDemoStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006196A8 bool NpcZeldaDemo::updateWait(bool looksAtPlayer)
+func 0017E2C0 NpcFairyBig::NpcFairyBig(ActorParam* param)
+func 00182E50 NpcGameRace::NpcGameRace(ActorParam* param)
+func 00184D18 NpcGuardMan::NpcGuardMan(ActorParam* param)
+func 00183820 void NpcGuardMan::updateModelAndLight()
+func 001843B0 void NpcGuardMan::updateLightPosition()
+func 00183A34 void NpcGuardMan::updateSearchDirection()
+func 00183CCC void NpcGuardMan::recordTrail()
+func 00184440 static bool NpcGuardMan::isPlayerCatchable()
+func 00184538 bool NpcGuardMan::isPlayerInSight()
+func 001846B0 bool NpcGuardMan::isWallBefore(sead::Vector3f* position, s32 a2, s32 a3, f32 height)
+func 00184B1C bool NpcGuardMan::isGroundUntil(sead::Vector3f* position)
+func 00185C54 NpcKokkoBig::NpcKokkoBig(ActorParam* param)
+func 004BF828 void NpcBase::registerStaticBody()
+func 00186188 NpcMobwoman::NpcMobwoman(ActorParam* param)
+func 0060ED88 void NpcFairyBig::exitEventEnd(s32 next)
+func 00613F28 bool NpcWoodGirl::updateWait(bool looksAtPlayer)
+func 00614DBC bool NpcCommander::updateWait(bool looksAtPlayer)
+func 00615C50 bool NpcGameKokko::updateWait(bool looksAtPlayer)
+func 00616AE8 bool NpcGameTower::updateWait(bool looksAtPlayer)
+func 00618814 bool NpcSahasGirl::updateWait(bool looksAtPlayer)
+func 00617980 bool NpcHintGhost::updateWait(bool looksAtPlayer)
+var 00771F6C NpcParam sNpcFairyBigParam
+var 00771F94 NpcModelInfo sNpcFairyBigModelInfo
+var 0070DEC0 sead::SafeString sNpcGameRaceSubModelJointName
+var 00773A04 NpcParam sNpcGameRaceStartParam
+var 00773A2C NpcParam sNpcGameRaceGoalParam
+var 00774CBC NpcParam sNpcGuardManParam
+var 0069F71C s32 sNpcGuardManSearchAngles[4]
+var 0069F72C s32 sNpcGuardManSearchSpeeds[4]
+var 0069F73C s32 sNpcGuardManSearchMinSpeeds[4]
+var 0069F74C s32 sNpcGuardManSearchPauses[4]
+var 00775CDC NpcParam sNpcKokkoBigParam
+var 00775D04 NpcModelInfo sNpcKokkoBigModelInfo
+var 00776D14 NpcParam sNpcMobwomanParam
+local 0060E640 timerBits=68,0.1.r0
+local 006102CC timerBits=68,0.1.r0
+local 006121EC timerBits=68,0.1.r0
+local 00613080 timerBits=68,0.1.r0
+local 00611358 timerBits=68,0.1.r0
+local 006196A8 timerBits=68,0.1.r0
+local 0060E950 waitFrames=e,1.0.r0
+local 00610620 waitFrames=e,1.0.r0
+local 00612540 waitFrames=e,1.0.r0
+local 006133D4 waitFrames=e,1.0.r0
+local 006116AC waitFrames=e,1.0.r0
+local 006199FC waitFrames=e,1.0.r0
+local 0060BA9C animName=b18
+local 0060C9C8 animName=b18
+local 0060D7AC animName=b18
+local 0060E834 animName=b18
+local 0060F62C animName=b18
+local 006104C0 animName=b18
+local 0061154C animName=b18
+local 006123E0 animName=b18
+local 00613274 animName=b18
+local 0061411C animName=b18
+local 00614FB0 animName=b18
+local 00615E44 animName=b18
+local 00616CDC animName=b18
+local 00617B74 animName=b18
+local 00618A08 animName=b18
+local 0061989C animName=b18
+local 0060BD64 toTarget=b18
+local 0060CBF0 toTarget=b18
+local 0060DA74 toTarget=b18
+local 0060EAB8 toTarget=b18
+local 0060F8F4 toTarget=b18
+local 00610788 toTarget=b18
+local 00611814 toTarget=b18
+local 006126A8 toTarget=b18
+local 0061353C toTarget=b18
+local 006143E4 toTarget=b18
+local 00615278 toTarget=b18
+local 0061610C toTarget=b18
+local 00616FA4 toTarget=b18
+local 00617E3C toTarget=b18
+local 00618CD0 toTarget=b18
+local 00619B64 toTarget=b18
+local 0060CB28 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0061174C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00619A9C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0060D030 result=11,0.6.r0 point=28,0.0.r0 waitFrames=2b,0.0.r0
+local 00611C64 result=11,0.6.r0 point=28,0.0.r0 waitFrames=2b,0.0.r0
+local 00619FB4 result=11,0.6.r0 point=28,0.0.r0 waitFrames=2b,0.0.r0
+local 0060B6E8 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0060C57C oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00615A90 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0060D3F8 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0060E480 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0060F278 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0061010C oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0061202C oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00612EC0 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00613D54 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00614BFC oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00616924 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 006177C0 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00618654 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 006194E8 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 00611198 oldState=7,0.2.r3 newState=1b,0.5.r3
+local 0017DDA4 timer=e,0.2.r0 toPlayer=b34 playerPos=b44 step=b50 framesLeft=52,0.6.r0 fadeFrames=9b,0.19.r0 actionTimer=ba,0.2.r0 fadeTimer=c0,0.4.r1 fadeFramesLeft=c0,0.5.r0 playerPosition=52,0.5.r1 newAlpha=ca,0.8.s0 stepXY=b38
+local 001833BC entry=2b,0.6.r2 guard=35,0.0.r0 entry2=6d,0.4.r4 guard2=61,0.0.r0 entry3=78,0.6.r4 guard3=82,0.0.r0 entry4=a5,0.6.r1 guard4=af,0.0.r0 entry5=c1,0.6.r1 guard5=cb,0.0.r0
+local 00183820 position=b20 cosine=46,0.16.s0 lightScale=46,0.17.s0 lightScaleZ=5c,0.2.s1 sinCos=46,0.11.r0
+local 00183A34 searchPosition=b20 direction=b14 sinCos=0,0.13.r1
+local 00183AE8 result=e,0.9.r0 point=21,0.0.r0
+local 00183CCC timer=0,0.5.r0 entry=10,1.1.r5
+local 00183D58 heightDiff=47,0.5.s0 distance=6f,0.11.s3
+local 00184024 distance=1e,0.17.s3 isReached=33,0.1.r7 nextIndex=5f,0.2.r0
+local 001841F0 nextStep=16,0.1.r0 swingAngle=23,0.6.r0
+local 001843B0 lampPosition=b18 lookAngle=0,0.22.r1 beamMatrix=0,0.10.r1
+local 00184538 position=b30 toPlayer=b24 turnedPosition=b18 lookAngle=1e,0.4.r5 heightDiff=0,0.5.s0 ahead=1e,0.29.s1 sideways=1e,0.34.s3 rate=1e,0.35.s0 halfWidth=47,0.0.s0
+local 001846B0 query=b58 start=b2c end=b20 correction=b14 lineY=0,0.28.s0 isHit=0,0.52.r0
+local 00184820 wasCulled=0,0.2.r6 isVisible=f,1.1.r1
+local 0018498C trailPosition=b38 startIndex=0,0.4.r7 index=c,0.0.r4 heightDiff=19,0.8.s1
+local 00184B1C stepLength=0,0.27.s16 distance=1f,0.10.s3 isHit=70,0.0.r0
+local 00184D18 modelInfo=b48 request=bb0 hook0=23b,0.2.r0 hook1=25a,0.2.r0 lightLength=1ca,0.11.s0 kindArg=0,0.85.r0 entranceArg=56,0.3.r0
+local 00182E50 modelInfo=b38
+local 00185820 isDone=4,1.0.r0 nextStep=15,1.0.r0 request=b70 healTimer=40,0.1.r0
+local 00185A10 request=b88 isFound=0,0.2.r0 isOther=2b,0.0.r6
+local 00185B7C request=b70
+local 004BF828 newState=a,0.5.r0
+local 0060BE24 talkPhase=d,0.0.r0 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 0060CCB0 talkPhase=d,0.0.r0 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 006161CC talkPhase=d,0.0.r0 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 0060DB34 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 0060EB78 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 0060F9B4 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00610848 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 006118D4 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00612768 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 006135FC lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 006144A4 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00615338 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00617064 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00617EFC lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00618D90 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00619C24 lookPosition=b30 toPlayer=b24 turn=b18 angleDiff=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playAnimFunc=3e,0.3.r3
+local 00184440 playerMove=b18 isCatchable=0,0.1.r4 isScaled=17,0.1.r0
+local 00185C54 request=b90
+local 00186188 modelInfo=b38

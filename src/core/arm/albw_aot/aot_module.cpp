@@ -46,4 +46,8 @@ extern "C" ALBW_AOT_EXPORT const AlbwAot::RegionSpan* albw_aot_region_spans(Albw
     *count = AlbwAot::kRegionSpanCount;
     return AlbwAot::kRegionSpans;
 }
+// The decompiled functions' part, looked up the same way; null when there are none.
+extern "C" ALBW_AOT_EXPORT const AlbwAot::Decomp* albw_aot_decomp() {
+    return AlbwAot::kDecomp.functions ? &AlbwAot::kDecomp : nullptr;
+}
 #endif

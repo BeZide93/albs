@@ -24,7 +24,14 @@ def main():
     exe = build / 'albs.exe'
     if not exe.is_file():
         sys.exit(f'{exe}: build it first (cmake -S native -B build -G Ninja; cmake --build build -j 8)')
-    version = re.search(r'set\(ALBW_NATIVE_VERSION "([^"]+)"\)', (ROOT / 'native/CMakeLists.txt').read_text()).group(1)
+    cmake = (ROOT / 'native/CMakeLists.txt').read_text()
+    version = re.search(r'set\(ALBW_NATIVE_VERSION "([^"]+)"\)', cmake).group(1)
+    # the releases it looks for updates in: 0.0.1 to 0.0.3 asked another repository (a stale build folder's), and no
+    # Windows player was ever offered an update
+    repo = re.search(r'set\(ALBW_UPDATE_REPO "([^"]+)"\)', cmake).group(1)
+    asked = set(re.findall(rb'api\.github\.com/repos/([\w.-]+/[\w.-]+)/releases', exe.read_bytes()))
+    if asked != {repo.encode()}:
+        sys.exit(f'{exe}: looks for updates in {sorted(a.decode() for a in asked)}, not {repo} (a stale build folder?)')
     name = f'alinkbetweenscreens-{version}-windows-x64'
     out = ROOT / 'dist' / name
     if out.exists():
@@ -64,6 +71,8 @@ def main():
     # the recompiler, as the launcher looks for it: recomp/tools/albw/recomp/build_module.py
     bundle = ROOT / 'tools/albw/recomp/bundle_files.txt'
     files = [l.strip() for l in bundle.read_text().splitlines() if l.strip() and not l.startswith('#')]
+    if not (ROOT / 'tools/albw/recomp/decomp.bin').is_file():
+        sys.exit('tools/albw/recomp/decomp.bin: missing, the decompiled game code (python tools/albw/decomp.py makes it)')
     for f in files:
         d = out / 'recomp' / f
         d.parent.mkdir(parents=True, exist_ok=True)
@@ -84,10 +93,18 @@ def main():
     shutil.copy2(ROOT / 'native/LICENSE', out / 'LICENSE-GPL-3.0.txt')
     shutil.copy2(ROOT / 'license.txt', out / 'LICENSE-GPL-2.0.txt')
     shutil.copy2(ROOT / 'externals/albw-imgui/LICENSE.txt', out / 'LICENSE-Dear-ImGui.txt')
+    shutil.copy2(ROOT / 'externals/fonts/Inter/OFL.txt', out / 'LICENSE-Inter.txt')
     shutil.copy2(ROOT / 'native/runtime/shaders/fsr/LICENSE-AMD-FidelityFX.txt', out / 'LICENSE-AMD-FidelityFX.txt')
     if 'libzstd.dll' in dlls:   # zstd (compressed game files), BSD: MSYS2 keeps its license beside the package's files
         shutil.copy2(MSYS / 'ucrt64/share/licenses/zstd/LICENSE', out / 'LICENSE-zstd.txt')
     shutil.copy2(MSYS / 'ucrt64/share/licenses/shaderc/LICENSE', out / 'LICENSE-shaderc.txt')   # Apache 2.0
+    # online co-op's libraries (tools/build_netdeps.sh, linked statically): a release without room codes is a mistake
+    cache = (build / 'CMakeCache.txt').read_text(errors='replace')
+    netdeps = re.search(r'^ALBW_NETDEPS:PATH=(.+)$', cache, re.M)
+    if not netdeps or not (pathlib.Path(netdeps.group(1).strip()) / 'licenses').is_dir():
+        sys.exit(f'{build}: built without ALBW_NETDEPS (tools/build_netdeps.sh): online co-op would have no room codes')
+    for f in sorted((pathlib.Path(netdeps.group(1).strip()) / 'licenses').iterdir()):
+        shutil.copy2(f, out / f'LICENSE-online-{f.name}')
 
     archive = ROOT / 'dist' / f'{name}.zip'
     if archive.exists():

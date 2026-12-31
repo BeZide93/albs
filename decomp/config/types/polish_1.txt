@@ -1,0 +1,803 @@
+inside EaseOutAngle EaseOutAngle(f32 step) : mFrom(0.0f), mTo(1.0f), mStep(step), mProgress(0.0f), mValue(0.0f), mStartAngle(0), mEndAngle(0) {}
+func 00323DEC BlockedDirection::BlockedDirection()
+inside BlockedDirection BlockedDirection() {}
+inside BlockedDirections BlockedDirections() : mPositions(mPositionBuffer), mPositionNumMax(10), mFirstPosition(0), mPositionNum(0), mRadius(0.0f), mSpeed(0.0f) {}
+inside WallRing WallRing() : mCenter(sead::Vector3f::zero), mWallNum(0), mIsSet(false) {}
+inside PlayerWallInfo PlayerWallInfo() : mActorId(0) { reset(); }
+func 004FC988 static void EnemyParts::clear(Collider** collider)
+inside EnemyParts EnemyParts() : mModelNum(0), mShadowNum(0), mAttackNum(0), mBodyNum(0) { for (s32 i = 0; i < 7; i++) clear(&mAttacks[i]); for (s32 i = 0; i < 7; i++) clear(&mBodies[i]); }
+inside SphereSweepQuery SphereSweepQuery(ContactQuery* query) : SweepQuery(query), mRadius(0.0f), mOrigin(sead::Vector3f::zero) {}
+func 0014F5A8 s32 Actor::moveAndCollide2(sead::Vector3f* position, sead::Vector3f* offset, s32 codeMask, f32 radius)
+func 0014FFEC s32 Actor::moveAndCollideMore(sead::Vector3f* position, sead::Vector3f* offset, s32 codeMask, f32 radius)
+func 001503F4 s32 Actor::moveAndCollideMore2(sead::Vector3f* position, sead::Vector3f* offset, s32 codeMask, f32 radius)
+func 002C3524 void Shadow::setListKind(s8 kind)
+func 002227F4 void EnemySubModel::playAnim(s32 anim, s32 blendFrames)
+func 002228D0 void EnemySubModel::changeAnim(s32 anim, s32 blendFrames)
+func 00222718 void EnemySubModel::playMaterialAnim(s32 anim, s32 blendFrames)
+func 002227BC void EnemySubModel::startAnim()
+field EnemyJointModel 28 sead::ListNode mNode
+field EnemyBase 884 sead::OffsetListHead mJointModels
+parent C_006E747C EnemyJointModel
+size EnemyMediumStick 34
+inside EnemyMediumStick EnemyMediumStick(EnemyBase* owner, sead::SafeString* animNames, s32 animNum) : EnemyJointModel(owner, "wrist_r", 0, "Medium_Enemy_stick", animNames, animNum, NULL, 0, 0xB) {}
+field EnemyMedium 960 EnemyMediumStick* mStick
+parent 006E8B38 EnemyJointModel
+size EnemyJewelRockMask 34
+inside EnemyJewelRockMask EnemyJewelRockMask(EnemyBase* owner, const sead::SafeString& modelName, sead::SafeString* materialAnimNames, s32 materialAnimNum) : EnemyJointModel(owner, "nose", 0, modelName, NULL, 0, materialAnimNames, materialAnimNum, 2) { if (mMaterialAnimator != NULL) mMaterialAnimator->mTracks->mSpeed = 0.0f; }
+field EnemyJewelRock 8EC EnemyJewelRockMask* mMasks[2]
+func 002B6B0C bool EnemyShadowLink::avoidActor(s32 actorId, s32* angle, f32* distance, f32 range, s32* actorAngle)
+func 002B6898 bool EnemyShadowLink::avoidBoomerang(s32* angle)
+func 002B6DEC bool EnemyShadowLink::turnFromActor(s32 actorId, s32* angle, f32 range)
+note 002B6B0C Turns away from the actors of this kind that lie ahead; says whether there are any.
+class 006E71F0 EnemyTogegomaBossEvent
+file C_006E71F0 Actor/Boss/EnemyTogegomaBossEvent
+field EnemyTogegomaBossEvent 100 s32 mDieFunction[2]
+slot EnemyTogegomaBossEvent 08 void onDie()
+class 006E7204 EnemyWirtBodyBossEvent
+file C_006E7204 Actor/Boss/EnemyWirtBodyBossEvent
+field EnemyWirtBodyBossEvent 100 s32 mDieFunction[2]
+slot EnemyWirtBodyBossEvent 08 void onDie()
+inside EnemyMediumBossEvent EnemyMediumBossEvent(ActorBase* owner, bool watchesLife, void (EnemyMedium::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyMedium::*&)())mDieFunction = dieFunction; }
+field EnemyMedium E60 EnemyMediumBossEvent mAngryEvent
+inside EnemyDegTailBossEvent EnemyDegTailBossEvent(ActorBase* owner, bool watchesLife, void (EnemyDegTail::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyDegTail::*&)())mDieFunction = dieFunction; }
+inside EnemyDeguRockBossEvent EnemyDeguRockBossEvent(ActorBase* owner, bool watchesLife, void (EnemyDeguRock::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyDeguRock::*&)())mDieFunction = dieFunction; }
+field EnemyDeguRock A7C EnemyDeguRockBossEvent mEvent
+inside EnemySandBossEvent EnemySandBossEvent(ActorBase* owner, bool watchesLife, void (EnemySandBoss::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemySandBoss::*&)())mDieFunction = dieFunction; }
+field EnemySandBoss 8E8 EnemySandBossEvent mBossEvent
+inside EnemyTogegomaBossEvent EnemyTogegomaBossEvent(ActorBase* owner, bool watchesLife, void (EnemyTogegoma::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyTogegoma::*&)())mDieFunction = dieFunction; }
+field EnemyTogegoma 48C EnemyTogegomaBossEvent mBossEvent
+inside EnemyWirtBodyBossEvent EnemyWirtBodyBossEvent(ActorBase* owner, bool watchesLife, void (EnemyWirtBody::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyWirtBody::*&)())mDieFunction = dieFunction; }
+field EnemyWirtBody 968 EnemyWirtBodyBossEvent mBossEvent
+inside EnemyJewelRockBossEvent EnemyJewelRockBossEvent(ActorBase* owner, bool watchesLife, void (EnemyJewelRock::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyJewelRock::*&)())mDieFunction = dieFunction; }
+field EnemyJewelRock 9AC EnemyJewelRockBossEvent mEvent
+inside EnemyHagureBossEvent EnemyHagureBossEvent(ActorBase* owner, bool watchesLife, void (EnemyHagureBoss::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyHagureBoss::*&)())mDieFunction = dieFunction; }
+field EnemyHagureBoss 8D4 EnemyHagureBossEvent mEvent
+inside EnemyMediumGanonBossEvent EnemyMediumGanonBossEvent(ActorBase* owner, bool watchesLife, void (EnemyMediumGanon::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyMediumGanon::*&)())mDieFunction = dieFunction; }
+field EnemyMediumGanon 964 EnemyMediumGanonBossEvent mEvent
+inside EnemyBlackShueyesBossEvent EnemyBlackShueyesBossEvent(ActorBase* owner, bool watchesLife, void (EnemyBlackShueyes::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyBlackShueyes::*&)())mDieFunction = dieFunction; }
+field EnemyBlackShueyes AA0 EnemyBlackShueyesBossEvent mBossEvent
+inside EnemyKnuckleMasterBossEvent EnemyKnuckleMasterBossEvent(ActorBase* owner, bool watchesLife, void (EnemyKnuckleMaster::*dieFunction)() = NULL) : BossEvent(owner, watchesLife) { (void (EnemyKnuckleMaster::*&)())mDieFunction = dieFunction; }
+field EnemyKnuckleMaster 8C8 EnemyKnuckleMasterBossEvent mBossEvent
+field EnemyJewelRock C5C EnemyJewelRockDelegate mHitContactFilter
+field EnemyJewelRock C6C EnemyJewelRockDelegate mHitContactDelegate
+field EnemyJewelRock C7C EnemyJewelRockDelegate mMoveContactDelegate
+field EnemyDeguRock A6D u8 unkA6D
+field EnemyDeguRock BA6 u8 unkBA6
+field EnemyDeguRock BC8 s32 unkBC8
+field EnemyDeguRock BF4 s32 unkBF4
+field EnemyDeguRock C1E u16 unkC1E
+field EnemyDeguRock C34 f32 unkC34
+field EnemyDeguRock C48 Timer unkC48
+field EnemyDeguRock C5C s32 unkC5C
+field EnemyDeguRock C78 u8 unkC78
+field EnemyDeguRock A5C EnemyDeguRockModelDelegate mNoShapeDelegate
+field EnemyDeguRockJointCallback 24 s32 unk24
+func 0020D4F0 void EnemyDeguRock::updateNoShape()
+func 00207AD4 void EnemyDeguRock::doNothing(s32 a1)
+note 0020D4F0 A shape update that does nothing.
+field EnemyMediumGanon CB8 EnemyMediumGanonContactDelegate mBodyHitDelegate
+field EnemyMediumGanon CC8 EnemyMediumGanonContactDelegate mBodyFilterDelegate
+field EnemyMediumGanon CD8 EnemyMediumGanonContactDelegate mFlatContactDelegate
+inside EnemyMediumGanonContactDelegate EnemyMediumGanonContactDelegate() {}
+inside EnemyMediumGanonContactDelegate EnemyMediumGanonContactDelegate(EnemyMediumGanon* owner, bool (EnemyMediumGanon::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyMediumGanon::*&)(ContactInfo*))mFunction = function; }
+field EnemyBase 730 Timer unk730
+field EnemyBase 851 u8 mFlashAlpha
+field EnemyBase 882 u8 unk882
+field EnemyBase 898 f32 mDieModelHeight
+field EnemyBase 89E bool unk89E
+field EnemyBase 89F bool unk89F
+field EnemyBase 8B5 bool mIsInDungeonGanon
+field EnemyBase 8B6 bool mIsOutsideDungeons
+field EnemyBase 8B8 bool mIsInDungeonHera
+note EnemyBase.mDieModelHeight What mModelOffset.y goes to when the enemy dies.
+class S_0026EEE0 ModelGroundColors
+note ModelGroundColors The colors that the ground lends to a model, by its material and by its kind; they change slowly.
+size ModelGroundColors 28
+struct ModelColorTransition 14
+file ModelColorTransition Gfx/ModelColorTransition
+note ModelColorTransition One color on its way to another.
+field ModelColorTransition 0 s8 mColor
+field ModelColorTransition 1 s8 mNextColor
+field ModelColorTransition 2 bool mIsDefault
+field ModelColorTransition 4 Timer mTimer
+field ModelColorTransition 10 sead::Color4u8 mValue
+func 0026F0F0 ModelColorTransition::ModelColorTransition()
+field ModelGroundColors 0 ModelColorTransition mColors[2]
+func 0026F124 ModelGroundColors::ModelGroundColors()
+func 0026EEE0 bool ModelGroundColors::update(bool isAtOnce)
+field ActorModel 150 ModelGroundColors* mGroundColors
+inside DemoPaintingDelegate DemoPaintingDelegate() {}
+inside DemoPaintingDelegate DemoPaintingDelegate(DemoPainting* owner, bool (DemoPainting::*function)(ContactInfo*)) : mOwner(owner) { (bool (DemoPainting::*&)(ContactInfo*))mFunction = function; }
+inside MassTileIceTouchDelegate MassTileIceTouchDelegate() {}
+inside MassTileIceTouchDelegate MassTileIceTouchDelegate(MassTileIceUnit* owner, void (MassTileIceUnit::*function)(s32*, bool)) : mOwner(owner) { (void (MassTileIceUnit::*&)(s32*, bool))mFunction = function; }
+inside MassTileIceContactDelegate MassTileIceContactDelegate() {}
+inside MassTileIceContactDelegate MassTileIceContactDelegate(MassTileIceUnit* owner, bool (MassTileIceUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassTileIceUnit::*&)(ContactInfo*))mFunction = function; }
+inside MiniGameStartDelegate MiniGameStartDelegate() : mOwner(NULL) { (void (MiniGameMgr::*&)())mFunction = NULL; }
+inside MiniGameStartDelegate MiniGameStartDelegate(MiniGameMgr* owner, void (MiniGameMgr::*function)()) : mOwner(owner) { (void (MiniGameMgr::*&)())mFunction = function; }
+inside MiniGameCheckDelegate MiniGameCheckDelegate() : mOwner(NULL) { (bool (MiniGameMgr::*&)())mFunction = NULL; }
+inside MiniGameCheckDelegate MiniGameCheckDelegate(MiniGameMgr* owner, bool (MiniGameMgr::*function)()) : mOwner(owner) { (bool (MiniGameMgr::*&)())mFunction = function; }
+inside MiniGameEndDelegate MiniGameEndDelegate() : mOwner(NULL) { (void (MiniGameMgr::*&)(MiniGameEnd))mFunction = NULL; }
+inside MiniGameEndDelegate MiniGameEndDelegate(MiniGameMgr* owner, void (MiniGameMgr::*function)(MiniGameEnd)) : mOwner(owner) { (void (MiniGameMgr::*&)(MiniGameEnd))mFunction = function; }
+inside MassIceBlockTouchDelegate MassIceBlockTouchDelegate() {}
+inside MassIceBlockTouchDelegate MassIceBlockTouchDelegate(MassIceBlockUnit* owner, void (MassIceBlockUnit::*function)(s32*, bool)) : mOwner(owner) { (void (MassIceBlockUnit::*&)(s32*, bool))mFunction = function; }
+inside SandDiverDelegate SandDiverDelegate() {}
+inside SandDiverDelegate SandDiverDelegate(SandDiver* owner, bool (SandDiver::*function)(ContactInfo*)) : mOwner(owner) { (bool (SandDiver::*&)(ContactInfo*))mFunction = function; }
+inside MassGrassContactDelegate MassGrassContactDelegate() {}
+inside MassGrassContactDelegate MassGrassContactDelegate(MassGrassUnit* owner, bool (MassGrassUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassGrassUnit::*&)(ContactInfo*))mFunction = function; }
+inside MassGrassTouchDelegate MassGrassTouchDelegate() {}
+inside MassGrassTouchDelegate MassGrassTouchDelegate(MassGrassUnit* owner, void (MassGrassUnit::*function)(s32*, bool)) : mOwner(owner) { (void (MassGrassUnit::*&)(s32*, bool))mFunction = function; }
+inside MassShrubContactDelegate MassShrubContactDelegate() {}
+inside MassShrubContactDelegate MassShrubContactDelegate(MassShrubUnit* owner, bool (MassShrubUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassShrubUnit::*&)(ContactInfo*))mFunction = function; }
+inside HammerStopContactDelegate HammerStopContactDelegate() {}
+inside HammerStopContactDelegate HammerStopContactDelegate(HammerStop* owner, bool (HammerStop::*function)(ContactInfo*)) : mOwner(owner) { (bool (HammerStop::*&)(ContactInfo*))mFunction = function; }
+inside LineHitDelegate LineHitDelegate() {}
+inside LineHitDelegate LineHitDelegate(LineHitFinder* owner, bool (LineHitFinder::*function)(ContactInfo*)) : mOwner(owner) { (bool (LineHitFinder::*&)(ContactInfo*))mFunction = function; }
+inside MassYukaByunUnitDelegate MassYukaByunUnitDelegate() {}
+inside MassYukaByunUnitDelegate MassYukaByunUnitDelegate(MassYukaByunUnit* owner, bool (MassYukaByunUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassYukaByunUnit::*&)(ContactInfo*))mFunction = function; }
+inside ShadowLinkAIDelegate ShadowLinkAIDelegate() {}
+inside ShadowLinkAIDelegate ShadowLinkAIDelegate(ShadowLinkAI* owner, bool (ShadowLinkAI::*function)(ContactInfo*)) : mOwner(owner) { (bool (ShadowLinkAI::*&)(ContactInfo*))mFunction = function; }
+inside MassPotContactDelegate MassPotContactDelegate() {}
+inside MassPotContactDelegate MassPotContactDelegate(MassPotUnit* owner, bool (MassPotUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassPotUnit::*&)(ContactInfo*))mFunction = function; }
+inside MassPotTouchDelegate MassPotTouchDelegate() {}
+inside MassPotTouchDelegate MassPotTouchDelegate(MassPotUnit* owner, void (MassPotUnit::*function)(s32*, bool)) : mOwner(owner) { (void (MassPotUnit::*&)(s32*, bool))mFunction = function; }
+inside MassRockContactDelegate MassRockContactDelegate() {}
+inside MassRockContactDelegate MassRockContactDelegate(MassRockUnit* owner, bool (MassRockUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassRockUnit::*&)(ContactInfo*))mFunction = function; }
+inside MassRockTouchDelegate MassRockTouchDelegate() {}
+inside MassRockTouchDelegate MassRockTouchDelegate(MassRockUnit* owner, void (MassRockUnit::*function)(s32*, bool)) : mOwner(owner) { (void (MassRockUnit::*&)(s32*, bool))mFunction = function; }
+inside MassRupeeUnitDelegate MassRupeeUnitDelegate() {}
+inside MassRupeeUnitDelegate MassRupeeUnitDelegate(MassRupeeUnit* owner, bool (MassRupeeUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassRupeeUnit::*&)(ContactInfo*))mFunction = function; }
+inside ShadowLinkSwordDelegate ShadowLinkSwordDelegate() {}
+inside ShadowLinkSwordDelegate ShadowLinkSwordDelegate(ShadowLinkSword* owner, bool (ShadowLinkSword::*function)(ContactInfo*)) : mOwner(owner) { (bool (ShadowLinkSword::*&)(ContactInfo*))mFunction = function; }
+inside ShadowLinkShieldDelegate ShadowLinkShieldDelegate() {}
+inside ShadowLinkShieldDelegate ShadowLinkShieldDelegate(ShadowLinkShield* owner, bool (ShadowLinkShield::*function)(ContactInfo*)) : mOwner(owner) { (bool (ShadowLinkShield::*&)(ContactInfo*))mFunction = function; }
+inside ShadowLinkInsectNetDelegate ShadowLinkInsectNetDelegate() {}
+inside ShadowLinkInsectNetDelegate ShadowLinkInsectNetDelegate(ShadowLinkInsectNet* owner, bool (ShadowLinkInsectNet::*function)(ContactInfo*)) : mOwner(owner) { (bool (ShadowLinkInsectNet::*&)(ContactInfo*))mFunction = function; }
+inside SoundSourceMainSendDelegate SoundSourceMainSendDelegate() {}
+inside SoundSourceMainSendDelegate SoundSourceMainSendDelegate(SoundSourceMainSendSetter* owner, void (SoundSourceMainSendSetter::*function)(f32)) : mOwner(owner) { (void (SoundSourceMainSendSetter::*&)(f32))mFunction = function; }
+inside SoundSourceFxSendDelegate SoundSourceFxSendDelegate() {}
+inside SoundSourceFxSendDelegate SoundSourceFxSendDelegate(SoundSourceFxSendSetter* owner, void (SoundSourceFxSendSetter::*function)(f32)) : mOwner(owner) { (void (SoundSourceFxSendSetter::*&)(f32))mFunction = function; }
+inside EnemyBaseDelegate EnemyBaseDelegate() {}
+inside EnemyBaseDelegate EnemyBaseDelegate(EnemyBase* owner, bool (EnemyBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyBase::*&)(ContactInfo*))mFunction = function; }
+inside EnemyPoeDelegate EnemyPoeDelegate() {}
+inside EnemyPoeDelegate EnemyPoeDelegate(EnemyPoe* owner, bool (EnemyPoe::*function)(s32)) : mOwner(owner) { (bool (EnemyPoe::*&)(s32))mFunction = function; }
+inside EnemyGibdoDelegate EnemyGibdoDelegate() {}
+inside EnemyGibdoDelegate EnemyGibdoDelegate(EnemyGibdo* owner, bool (EnemyGibdo::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyGibdo::*&)(ContactInfo*))mFunction = function; }
+inside EnemyGiiboDelegate EnemyGiiboDelegate() {}
+inside EnemyGiiboDelegate EnemyGiiboDelegate(EnemyGiibo* owner, bool (EnemyGiibo::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyGiibo::*&)(ContactInfo*))mFunction = function; }
+inside EnemyKeeseDelegate EnemyKeeseDelegate() {}
+inside EnemyKeeseDelegate EnemyKeeseDelegate(EnemyKeese* owner, bool (EnemyKeese::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyKeese::*&)(ContactInfo*))mFunction = function; }
+inside EnemyLynelDelegate EnemyLynelDelegate() {}
+inside EnemyLynelDelegate EnemyLynelDelegate(EnemyLynel* owner, bool (EnemyLynel::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyLynel::*&)(ContactInfo*))mFunction = function; }
+inside EnemyPametDelegate EnemyPametDelegate() {}
+inside EnemyPametDelegate EnemyPametDelegate(EnemyPamet* owner, bool (EnemyPamet::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyPamet::*&)(ContactInfo*))mFunction = function; }
+inside EnemyPeaceDelegate EnemyPeaceDelegate() {}
+inside EnemyPeaceDelegate EnemyPeaceDelegate(EnemyPeaceBase* owner, bool (EnemyPeaceBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyPeaceBase::*&)(ContactInfo*))mFunction = function; }
+inside WorldRendererCmdlistDelegate WorldRendererCmdlistDelegate() {}
+inside MojBarrierDelegate MojBarrierDelegate() {}
+inside MojBarrierDelegate MojBarrierDelegate(MojBarrier* owner, bool (MojBarrier::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojBarrier::*&)(ContactInfo*))mFunction = function; }
+inside MojCurtainDelegate MojCurtainDelegate() {}
+inside MojCurtainDelegate MojCurtainDelegate(MojCurtain* owner, bool (MojCurtain::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojCurtain::*&)(ContactInfo*))mFunction = function; }
+inside MojIceCubeDelegate MojIceCubeDelegate() {}
+inside MojIceCubeDelegate MojIceCubeDelegate(MojIceCube* owner, bool (MojIceCube::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojIceCube::*&)(ContactInfo*))mFunction = function; }
+inside MojLiftIceDelegate MojLiftIceDelegate() {}
+inside MojLiftIceDelegate MojLiftIceDelegate(MojLiftIce* owner, bool (MojLiftIce::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojLiftIce::*&)(ContactInfo*))mFunction = function; }
+inside MojLiftIceTouchDelegate MojLiftIceTouchDelegate() {}
+inside MojLiftIceTouchDelegate MojLiftIceTouchDelegate(MojLiftIce* owner, void (MojLiftIce::*function)(s32*, bool)) : mOwner(owner) { (void (MojLiftIce::*&)(s32*, bool))mFunction = function; }
+inside MojMokuzouDelegate MojMokuzouDelegate() {}
+inside MojMokuzouDelegate MojMokuzouDelegate(MojMokuzou* owner, bool (MojMokuzou::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojMokuzou::*&)(ContactInfo*))mFunction = function; }
+inside ObjBombContactDelegate ObjBombContactDelegate() {}
+inside ObjBombContactDelegate ObjBombContactDelegate(ObjBombBase* owner, bool (ObjBombBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjBombBase::*&)(ContactInfo*))mFunction = function; }
+inside ObjEyeBallDelegate ObjEyeBallDelegate() {}
+inside ObjEyeBallDelegate ObjEyeBallDelegate(ObjEyeBall* owner, bool (ObjEyeBall::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjEyeBall::*&)(ContactInfo*))mFunction = function; }
+inside ObjGoroIwaDelegate ObjGoroIwaDelegate() {}
+inside ObjGoroIwaDelegate ObjGoroIwaDelegate(ObjGoroIwa* owner, bool (ObjGoroIwa::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjGoroIwa::*&)(ContactInfo*))mFunction = function; }
+inside KokkoContactDelegate KokkoContactDelegate() {}
+inside KokkoContactDelegate KokkoContactDelegate(Kokko* owner, bool (Kokko::*function)(ContactInfo*)) : mOwner(owner) { (bool (Kokko::*&)(ContactInfo*))mFunction = function; }
+inside KokkoActionDelegate KokkoActionDelegate() {}
+inside KokkoActionDelegate KokkoActionDelegate(Kokko* owner, bool (Kokko::*function)(s32)) : mOwner(owner) { (bool (Kokko::*&)(s32))mFunction = function; }
+inside KokkoBranchDelegate KokkoBranchDelegate() {}
+inside KokkoBranchDelegate KokkoBranchDelegate(Kokko* owner, s32 (Kokko::*function)(s32, s32)) : mOwner(owner) { (s32 (Kokko::*&)(s32, s32))mFunction = function; }
+inside ObjJavelinDelegate ObjJavelinDelegate() {}
+inside ObjJavelinDelegate ObjJavelinDelegate(ObjJavelin* owner, bool (ObjJavelin::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjJavelin::*&)(ContactInfo*))mFunction = function; }
+inside ObjPendantDelegate ObjPendantDelegate() {}
+inside ObjPendantDelegate ObjPendantDelegate(ObjPendant* owner, void (ObjPendant::*function)()) : mOwner(owner) { (void (ObjPendant::*&)())mFunction = function; }
+inside ObjSandRodDelegate ObjSandRodDelegate() {}
+inside ObjSandRodDelegate ObjSandRodDelegate(ObjSandRod* owner, bool (ObjSandRod::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjSandRod::*&)(ContactInfo*))mFunction = function; }
+inside ObjTornadeDelegate ObjTornadeDelegate() {}
+inside ObjTornadeDelegate ObjTornadeDelegate(ObjTornade* owner, bool (ObjTornade::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjTornade::*&)(ContactInfo*))mFunction = function; }
+inside EnemyBubbleDelegate EnemyBubbleDelegate() {}
+inside EnemyBubbleDelegate EnemyBubbleDelegate(EnemyBubble* owner, bool (EnemyBubble::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyBubble::*&)(ContactInfo*))mFunction = function; }
+inside EnemyBubbleModelDelegate EnemyBubbleModelDelegate() {}
+inside EnemyBubbleModelDelegate EnemyBubbleModelDelegate(EnemyBubble* owner, void (EnemyBubble::*function)()) : mOwner(owner) { (void (EnemyBubble::*&)())mFunction = function; }
+inside EnemyKuLandDelegate EnemyKuLandDelegate() {}
+inside EnemyKuLandDelegate EnemyKuLandDelegate(EnemyKuLand* owner, bool (EnemyKuLand::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyKuLand::*&)(ContactInfo*))mFunction = function; }
+inside EnemyLeeverDelegate EnemyLeeverDelegate() {}
+inside EnemyLeeverDelegate EnemyLeeverDelegate(EnemyLeever* owner, bool (EnemyLeever::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyLeever::*&)(ContactInfo*))mFunction = function; }
+inside EnemyMediumCameraDelegate EnemyMediumCameraDelegate() {}
+inside EnemyMediumCameraDelegate EnemyMediumCameraDelegate(EnemyMedium* owner, void (EnemyMedium::*function)(CameraParam*, sead::Vector3f*)) : mOwner(owner) { (void (EnemyMedium::*&)(CameraParam*, sead::Vector3f*))mFunction = function; }
+inside EnemyOmugaiDelegate EnemyOmugaiDelegate() {}
+inside EnemyOmugaiDelegate EnemyOmugaiDelegate(EnemyOmugai* owner, bool (EnemyOmugai::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyOmugai::*&)(ContactInfo*))mFunction = function; }
+inside EnemyTainonDelegate EnemyTainonDelegate() {}
+inside EnemyTainonDelegate EnemyTainonDelegate(EnemyTainonBase* owner, bool (EnemyTainonBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyTainonBase::*&)(ContactInfo*))mFunction = function; }
+inside MojSunlightContactDelegate MojSunlightContactDelegate() {}
+inside MojSunlightContactDelegate MojSunlightContactDelegate(MojSunlight* owner, bool (MojSunlight::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojSunlight::*&)(ContactInfo*))mFunction = function; }
+inside PushPullActorTouchDelegate PushPullActorTouchDelegate() {}
+inside PushPullActorTouchDelegate PushPullActorTouchDelegate(PushPullActor* owner, void (PushPullActor::*function)(s32*, bool)) : mOwner(owner) { (void (PushPullActor::*&)(s32*, bool))mFunction = function; }
+inside MojWindDelegate MojWindDelegate() {}
+inside MojWindDelegate MojWindDelegate(MojWindBase* owner, bool (MojWindBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojWindBase::*&)(ContactInfo*))mFunction = function; }
+inside NpcBirdLiftDelegate NpcBirdLiftDelegate() {}
+inside NpcBirdLiftDelegate NpcBirdLiftDelegate(NpcBirdLift* owner, bool (NpcBirdLift::*function)(ContactInfo*)) : mOwner(owner) { (bool (NpcBirdLift::*&)(ContactInfo*))mFunction = function; }
+inside ObjFireBallDelegate ObjFireBallDelegate() {}
+inside ObjFireBallDelegate ObjFireBallDelegate(ObjFireBall* owner, bool (ObjFireBall::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjFireBall::*&)(ContactInfo*))mFunction = function; }
+inside ObjHookShotDelegate ObjHookShotDelegate() {}
+inside ObjHookShotDelegate ObjHookShotDelegate(ObjHookShot* owner, bool (ObjHookShot::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjHookShot::*&)(ContactInfo*))mFunction = function; }
+inside ObjKeySmallDelegate ObjKeySmallDelegate() {}
+inside ObjKeySmallDelegate ObjKeySmallDelegate(ObjKeySmall* owner, bool (ObjKeySmall::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjKeySmall::*&)(ContactInfo*))mFunction = function; }
+inside ObjKeySmallGetDelegate ObjKeySmallGetDelegate() {}
+inside ObjKeySmallGetDelegate ObjKeySmallGetDelegate(ObjKeySmall* owner, void (ObjKeySmall::*function)()) : mOwner(owner) { (void (ObjKeySmall::*&)())mFunction = function; }
+inside ObjWirtBeamDelegate ObjWirtBeamDelegate() {}
+inside ObjWirtBeamDelegate ObjWirtBeamDelegate(ObjWirtBeam* owner, bool (ObjWirtBeam::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjWirtBeam::*&)(ContactInfo*))mFunction = function; }
+inside ObjZoraFireDelegate ObjZoraFireDelegate() {}
+inside ObjZoraFireDelegate ObjZoraFireDelegate(ObjZoraFire* owner, bool (ObjZoraFire::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjZoraFire::*&)(ContactInfo*))mFunction = function; }
+inside AreaWarpHoleDelegate AreaWarpHoleDelegate(AreaWarpHole* owner, bool (AreaWarpHole::*function)(ContactInfo*)) : mOwner(owner) { (bool (AreaWarpHole::*&)(ContactInfo*))mFunction = function; }
+inside AreaWarpTileDelegate AreaWarpTileDelegate() {}
+inside AreaWarpTileDelegate AreaWarpTileDelegate(AreaWarpTile* owner, bool (AreaWarpTile::*function)(ContactInfo*)) : mOwner(owner) { (bool (AreaWarpTile::*&)(ContactInfo*))mFunction = function; }
+inside EnemyDegTailDelegate EnemyDegTailDelegate() {}
+inside EnemyDegTailDelegate EnemyDegTailDelegate(EnemyDegTail* owner, bool (EnemyDegTail::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyDegTail::*&)(ContactInfo*))mFunction = function; }
+inside EnemyEyegoreDelegate EnemyEyegoreDelegate() {}
+inside EnemyEyegoreDelegate EnemyEyegoreDelegate(EnemyEyegore* owner, bool (EnemyEyegore::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyEyegore::*&)(ContactInfo*))mFunction = function; }
+inside EnemyEyegoreTouchDelegate EnemyEyegoreTouchDelegate() {}
+inside EnemyEyegoreTouchDelegate EnemyEyegoreTouchDelegate(EnemyEyegore* owner, void (EnemyEyegore::*function)(s32*, bool)) : mOwner(owner) { (void (EnemyEyegore::*&)(s32*, bool))mFunction = function; }
+inside EnemyFunguinDelegate EnemyFunguinDelegate() {}
+inside EnemyFunguinDelegate EnemyFunguinDelegate(EnemyFunguin* owner, bool (EnemyFunguin::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyFunguin::*&)(ContactInfo*))mFunction = function; }
+inside EnemyHipLoopDelegate EnemyHipLoopDelegate() {}
+inside EnemyHipLoopDelegate EnemyHipLoopDelegate(EnemyHipLoop* owner, bool (EnemyHipLoop::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyHipLoop::*&)(ContactInfo*))mFunction = function; }
+inside EnemyKodongoDelegate EnemyKodongoDelegate() {}
+inside EnemyKodongoDelegate EnemyKodongoDelegate(EnemyKodongo* owner, bool (EnemyKodongo::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyKodongo::*&)(ContactInfo*))mFunction = function; }
+inside EnemyKuChaseDelegate EnemyKuChaseDelegate() {}
+inside EnemyKuChaseDelegate EnemyKuChaseDelegate(EnemyKuChase* owner, bool (EnemyKuChase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyKuChase::*&)(ContactInfo*))mFunction = function; }
+inside EnemyOctorokDelegate EnemyOctorokDelegate() {}
+inside EnemyOctorokDelegate EnemyOctorokDelegate(EnemyOctorok* owner, bool (EnemyOctorok::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyOctorok::*&)(ContactInfo*))mFunction = function; }
+inside EnemyShooterStateBaseDelegate EnemyShooterStateBaseDelegate() {}
+inside EnemyShooterStateBaseDelegate EnemyShooterStateBaseDelegate(EnemyShooterStateBase* owner, bool (EnemyShooterStateBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyShooterStateBase::*&)(ContactInfo*))mFunction = function; }
+inside EnemyShooterStateBaseModelDelegate EnemyShooterStateBaseModelDelegate() {}
+inside EnemyShooterStateBaseModelDelegate EnemyShooterStateBaseModelDelegate(EnemyShooterStateBase* owner, void (EnemyShooterStateBase::*function)()) : mOwner(owner) { (void (EnemyShooterStateBase::*&)())mFunction = function; }
+inside EnemyShooterDelegate EnemyShooterDelegate() {}
+inside EnemyShooterDelegate EnemyShooterDelegate(EnemyShooter* owner, bool (EnemyShooter::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyShooter::*&)(ContactInfo*))mFunction = function; }
+inside EnemySoldierDelegate EnemySoldierDelegate() {}
+inside EnemySoldierDelegate EnemySoldierDelegate(EnemySoldier* owner, bool (EnemySoldier::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemySoldier::*&)(ContactInfo*))mFunction = function; }
+inside EnemyStalfosDelegate EnemyStalfosDelegate() {}
+inside EnemyStalfosDelegate EnemyStalfosDelegate(EnemyStalfos* owner, bool (EnemyStalfos::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyStalfos::*&)(ContactInfo*))mFunction = function; }
+inside EnemyZazakkuDelegate EnemyZazakkuDelegate() {}
+inside EnemyZazakkuDelegate EnemyZazakkuDelegate(EnemyZazakku* owner, bool (EnemyZazakku::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyZazakku::*&)(ContactInfo*))mFunction = function; }
+inside MassIceBlockContactDelegate MassIceBlockContactDelegate() {}
+inside MassIceBlockContactDelegate MassIceBlockContactDelegate(MassIceBlock* owner, bool (MassIceBlock::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassIceBlock::*&)(ContactInfo*))mFunction = function; }
+inside MojArrowWallDelegate MojArrowWallDelegate() {}
+inside MojArrowWallDelegate MojArrowWallDelegate(MojArrowWall* owner, bool (MojArrowWall::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojArrowWall::*&)(ContactInfo*))mFunction = function; }
+inside MojBoardFallDelegate MojBoardFallDelegate() {}
+inside MojBoardFallDelegate MojBoardFallDelegate(MojBoardFall* owner, bool (MojBoardFall::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojBoardFall::*&)(ContactInfo*))mFunction = function; }
+inside MojCubeBreakDelegate MojCubeBreakDelegate() {}
+inside MojCubeBreakDelegate MojCubeBreakDelegate(MojCubeBreak* owner, bool (MojCubeBreak::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojCubeBreak::*&)(ContactInfo*))mFunction = function; }
+inside MojIcePillarDelegate MojIcePillarDelegate() {}
+inside MojIcePillarDelegate MojIcePillarDelegate(MojIcePillar* owner, bool (MojIcePillar::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojIcePillar::*&)(ContactInfo*))mFunction = function; }
+inside MojSignboardDelegate MojSignboardDelegate() {}
+inside MojSignboardDelegate MojSignboardDelegate(MojSignboard* owner, bool (MojSignboard::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojSignboard::*&)(ContactInfo*))mFunction = function; }
+inside MojSwitchHitDelegate MojSwitchHitDelegate() {}
+inside MojSwitchHitDelegate MojSwitchHitDelegate(MojSwitchHit* owner, bool (MojSwitchHit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojSwitchHit::*&)(ContactInfo*))mFunction = function; }
+inside MojTelephoneDelegate MojTelephoneDelegate() {}
+inside MojTelephoneDelegate MojTelephoneDelegate(MojTelephone* owner, bool (MojTelephone::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojTelephone::*&)(ContactInfo*))mFunction = function; }
+inside MojTrapFloatDelegate MojTrapFloatDelegate() {}
+inside MojTrapFloatDelegate MojTrapFloatDelegate(MojTrapFloat* owner, bool (MojTrapFloat::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojTrapFloat::*&)(ContactInfo*))mFunction = function; }
+inside MojWarpSagesDelegate MojWarpSagesDelegate() {}
+inside MojWarpSagesDelegate MojWarpSagesDelegate(MojWarpSages* owner, bool (MojWarpSages::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojWarpSages::*&)(ContactInfo*))mFunction = function; }
+inside MojWaterFlowDelegate MojWaterFlowDelegate() {}
+inside MojWaterFlowDelegate MojWaterFlowDelegate(MojWaterFlow* owner, bool (MojWaterFlow::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojWaterFlow::*&)(ContactInfo*))mFunction = function; }
+inside ObjBoomerangBaseDelegate ObjBoomerangBaseDelegate() {}
+inside ObjBoomerangBaseDelegate ObjBoomerangBaseDelegate(ObjBoomerangBase* owner, bool (ObjBoomerangBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjBoomerangBase::*&)(ContactInfo*))mFunction = function; }
+inside ObjDemonDelegate ObjDemonDelegate() {}
+inside ObjDemonDelegate ObjDemonDelegate(ObjDemonBase* owner, void (ObjDemonBase::*function)()) : mOwner(owner) { (void (ObjDemonBase::*&)())mFunction = function; }
+inside ObjGrassLiftDelegate ObjGrassLiftDelegate() {}
+inside ObjGrassLiftDelegate ObjGrassLiftDelegate(ObjGrassLift* owner, bool (ObjGrassLift::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjGrassLift::*&)(ContactInfo*))mFunction = function; }
+inside ObjLynelFireDelegate ObjLynelFireDelegate() {}
+inside ObjLynelFireDelegate ObjLynelFireDelegate(ObjLynelFire* owner, bool (ObjLynelFire::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjLynelFire::*&)(ContactInfo*))mFunction = function; }
+inside RupeeDelegate RupeeDelegate() {}
+inside RupeeDelegate RupeeDelegate(RupeeBase* owner, void (RupeeBase::*function)()) : mOwner(owner) { (void (RupeeBase::*&)())mFunction = function; }
+inside ObjScarecrowDelegate ObjScarecrowDelegate() {}
+inside ObjScarecrowDelegate ObjScarecrowDelegate(ObjScarecrow* owner, bool (ObjScarecrow::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjScarecrow::*&)(ContactInfo*))mFunction = function; }
+inside ObjSwordBeamDelegate ObjSwordBeamDelegate() {}
+inside ObjSwordBeamDelegate ObjSwordBeamDelegate(ObjSwordBeam* owner, bool (ObjSwordBeam::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjSwordBeam::*&)(ContactInfo*))mFunction = function; }
+inside AreaEventTalkSoundDelegate AreaEventTalkSoundDelegate() {}
+inside AreaEventTalkSoundDelegate AreaEventTalkSoundDelegate(AreaEventTalk* owner, s32 (AreaEventTalk::*function)()) : mOwner(owner) { (s32 (AreaEventTalk::*&)())mFunction = function; }
+inside AreaEventTalkActorDelegate AreaEventTalkActorDelegate() {}
+inside AreaEventTalkActorDelegate AreaEventTalkActorDelegate(AreaEventTalk* owner, bool (AreaEventTalk::*function)(ActorBase*)) : mOwner(owner) { (bool (AreaEventTalk::*&)(ActorBase*))mFunction = function; }
+inside AreaEventTalkEndDelegate AreaEventTalkEndDelegate() {}
+inside AreaEventTalkEndDelegate AreaEventTalkEndDelegate(AreaEventTalk* owner, void (AreaEventTalk::*function)()) : mOwner(owner) { (void (AreaEventTalk::*&)())mFunction = function; }
+inside AreaFirstSaveEventDelegate AreaFirstSaveEventDelegate() {}
+inside AreaFirstSaveEventDelegate AreaFirstSaveEventDelegate(AreaFirstSave* owner, bool (AreaFirstSave::*function)(s32)) : mOwner(owner) { (bool (AreaFirstSave::*&)(s32))mFunction = function; }
+inside EnemyBiriDelegate EnemyBiriDelegate() {}
+inside EnemyBiriDelegate EnemyBiriDelegate(EnemyBiriBase* owner, bool (EnemyBiriBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyBiriBase::*&)(ContactInfo*))mFunction = function; }
+inside EnemyBombZakoDelegate EnemyBombZakoDelegate() {}
+inside EnemyBombZakoDelegate EnemyBombZakoDelegate(EnemyBombZako* owner, bool (EnemyBombZako::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyBombZako::*&)(ContactInfo*))mFunction = function; }
+inside EnemyDeadRockDelegate EnemyDeadRockDelegate() {}
+inside EnemyDeadRockDelegate EnemyDeadRockDelegate(EnemyDeadRock* owner, bool (EnemyDeadRock::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyDeadRock::*&)(ContactInfo*))mFunction = function; }
+inside EnemyDeguRockDelegate EnemyDeguRockDelegate() {}
+inside EnemyDeguRockDelegate EnemyDeguRockDelegate(EnemyDeguRock* owner, bool (EnemyDeguRock::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyDeguRock::*&)(ContactInfo*))mFunction = function; }
+inside EnemyDeguRockModelDelegate EnemyDeguRockModelDelegate() {}
+inside EnemyDeguRockModelDelegate EnemyDeguRockModelDelegate(EnemyDeguRock* owner, void (EnemyDeguRock::*function)()) : mOwner(owner) { (void (EnemyDeguRock::*&)())mFunction = function; }
+inside EnemyDeguRockEmptyDelegate EnemyDeguRockEmptyDelegate() {}
+inside EnemyDeguRockEmptyDelegate EnemyDeguRockEmptyDelegate(EnemyDeguRock* owner, void (EnemyDeguRock::*function)(s32)) : mOwner(owner) { (void (EnemyDeguRock::*&)(s32))mFunction = function; }
+inside EnemyDeguRockCameraDelegate EnemyDeguRockCameraDelegate() {}
+inside EnemyDeguRockCameraDelegate EnemyDeguRockCameraDelegate(EnemyDeguRock* owner, void (EnemyDeguRock::*function)(CameraParam*, sead::Vector3f*)) : mOwner(owner) { (void (EnemyDeguRock::*&)(CameraParam*, sead::Vector3f*))mFunction = function; }
+inside EnemyDevilandDelegate EnemyDevilandDelegate() {}
+inside EnemyDevilandDelegate EnemyDevilandDelegate(EnemyDeviland* owner, bool (EnemyDeviland::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyDeviland::*&)(ContactInfo*))mFunction = function; }
+inside EnemyGueldManDelegate EnemyGueldManDelegate() {}
+inside EnemyGueldManDelegate EnemyGueldManDelegate(EnemyGueldMan* owner, bool (EnemyGueldMan::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyGueldMan::*&)(ContactInfo*))mFunction = function; }
+inside EnemyHockBockDelegate EnemyHockBockDelegate() {}
+inside EnemyHockBockDelegate EnemyHockBockDelegate(EnemyHockBock* owner, bool (EnemyHockBock::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyHockBock::*&)(ContactInfo*))mFunction = function; }
+inside EnemyKyameronDelegate EnemyKyameronDelegate() {}
+inside EnemyKyameronDelegate EnemyKyameronDelegate(EnemyKyameron* owner, bool (EnemyKyameron::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyKyameron::*&)(ContactInfo*))mFunction = function; }
+inside EnemyNuranuruDelegate EnemyNuranuruDelegate() {}
+inside EnemyNuranuruDelegate EnemyNuranuruDelegate(EnemyNuranuru* owner, bool (EnemyNuranuru::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyNuranuru::*&)(ContactInfo*))mFunction = function; }
+inside EnemySandBossDelegate EnemySandBossDelegate() {}
+inside EnemySandBossDelegate EnemySandBossDelegate(EnemySandBoss* owner, bool (EnemySandBoss::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemySandBoss::*&)(ContactInfo*))mFunction = function; }
+inside EnemyTektightDelegate EnemyTektightDelegate() {}
+inside EnemyTektightDelegate EnemyTektightDelegate(EnemyTektight* owner, bool (EnemyTektight::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyTektight::*&)(ContactInfo*))mFunction = function; }
+inside EnemyTogegomaDelegate EnemyTogegomaDelegate() {}
+inside EnemyTogegomaDelegate EnemyTogegomaDelegate(EnemyTogegoma* owner, bool (EnemyTogegoma::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyTogegoma::*&)(ContactInfo*))mFunction = function; }
+inside EnemyTogegomaTouchDelegate EnemyTogegomaTouchDelegate() {}
+inside EnemyTogegomaTouchDelegate EnemyTogegomaTouchDelegate(EnemyTogegoma* owner, void (EnemyTogegoma::*function)(s32*, bool)) : mOwner(owner) { (void (EnemyTogegoma::*&)(s32*, bool))mFunction = function; }
+inside EnemyWirtBodyDelegate EnemyWirtBodyDelegate() {}
+inside EnemyWirtBodyDelegate EnemyWirtBodyDelegate(EnemyWirtBody* owner, bool (EnemyWirtBody::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyWirtBody::*&)(ContactInfo*))mFunction = function; }
+inside BellEventDelegate BellEventDelegate() {}
+inside BellEventDelegate BellEventDelegate(BellEvent* owner, bool (BellEvent::*function)(s32)) : mOwner(owner) { (bool (BellEvent::*&)(s32))mFunction = function; }
+inside MiniGameRSContactDelegate MiniGameRSContactDelegate() {}
+inside MiniGameRSContactDelegate MiniGameRSContactDelegate(MiniGameRSMgr* owner, bool (MiniGameRSMgr::*function)(ContactInfo*)) : mOwner(owner) { (bool (MiniGameRSMgr::*&)(ContactInfo*))mFunction = function; }
+inside MiniGameRSActionDelegate MiniGameRSActionDelegate() {}
+inside MiniGameRSActionDelegate MiniGameRSActionDelegate(MiniGameRSMgr* owner, bool (MiniGameRSMgr::*function)(s32)) : mOwner(owner) { (bool (MiniGameRSMgr::*&)(s32))mFunction = function; }
+inside MiniGameRSBranchDelegate MiniGameRSBranchDelegate() {}
+inside MiniGameRSBranchDelegate MiniGameRSBranchDelegate(MiniGameRSMgr* owner, s32 (MiniGameRSMgr::*function)(s32, s32)) : mOwner(owner) { (s32 (MiniGameRSMgr::*&)(s32, s32))mFunction = function; }
+inside MiniGameRSObjDelegate MiniGameRSObjDelegate() {}
+inside MiniGameRSObjDelegate MiniGameRSObjDelegate(MiniGameRSObj* owner, bool (MiniGameRSObj::*function)(ContactInfo*)) : mOwner(owner) { (bool (MiniGameRSObj::*&)(ContactInfo*))mFunction = function; }
+inside MiniGameRSPotDelegate MiniGameRSPotDelegate() {}
+inside MiniGameRSPotDelegate MiniGameRSPotDelegate(MiniGameRSPot* owner, bool (MiniGameRSPot::*function)(ContactInfo*)) : mOwner(owner) { (bool (MiniGameRSPot::*&)(ContactInfo*))mFunction = function; }
+inside MojBlockBoundDelegate MojBlockBoundDelegate() {}
+inside MojBlockBoundDelegate MojBlockBoundDelegate(MojBlockBound* owner, bool (MojBlockBound::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojBlockBound::*&)(ContactInfo*))mFunction = function; }
+inside MojBlockBoundTouchDelegate MojBlockBoundTouchDelegate() {}
+inside MojBlockBoundTouchDelegate MojBlockBoundTouchDelegate(MojBlockBound* owner, void (MojBlockBound::*function)(s32*, bool)) : mOwner(owner) { (void (MojBlockBound::*&)(s32*, bool))mFunction = function; }
+inside MojHeartPaintDelegate MojHeartPaintDelegate() {}
+inside MojHeartPaintDelegate MojHeartPaintDelegate(MojHeartPaint* owner, bool (MojHeartPaint::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojHeartPaint::*&)(ContactInfo*))mFunction = function; }
+inside MojJumpStandDelegate MojJumpStandDelegate() {}
+inside MojJumpStandDelegate MojJumpStandDelegate(MojJumpStandBase* owner, bool (MojJumpStandBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojJumpStandBase::*&)(ContactInfo*))mFunction = function; }
+inside MojJumpStandTouchDelegate MojJumpStandTouchDelegate() {}
+inside MojJumpStandTouchDelegate MojJumpStandTouchDelegate(MojJumpStandBase* owner, void (MojJumpStandBase::*function)(s32*, bool)) : mOwner(owner) { (void (MojJumpStandBase::*&)(s32*, bool))mFunction = function; }
+inside MojRupeePaintDelegate MojRupeePaintDelegate() {}
+inside MojRupeePaintDelegate MojRupeePaintDelegate(MojRupeePaint* owner, bool (MojRupeePaint::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojRupeePaint::*&)(ContactInfo*))mFunction = function; }
+inside ObjFirePillarDelegate ObjFirePillarDelegate() {}
+inside ObjFirePillarDelegate ObjFirePillarDelegate(ObjFirePillar* owner, bool (ObjFirePillar::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjFirePillar::*&)(ContactInfo*))mFunction = function; }
+inside ObjEnemyFireBallDelegate ObjEnemyFireBallDelegate() {}
+inside ObjEnemyFireBallDelegate ObjEnemyFireBallDelegate(ObjEnemyFireBall* owner, bool (ObjEnemyFireBall::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjEnemyFireBall::*&)(ContactInfo*))mFunction = function; }
+inside ObjSandNeedleDelegate ObjSandNeedleDelegate() {}
+inside ObjSandNeedleDelegate ObjSandNeedleDelegate(ObjSandNeedle* owner, bool (ObjSandNeedle::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjSandNeedle::*&)(ContactInfo*))mFunction = function; }
+inside ObjSandPillarDelegate ObjSandPillarDelegate() {}
+inside ObjSandPillarDelegate ObjSandPillarDelegate(ObjSandPillar* owner, bool (ObjSandPillar::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjSandPillar::*&)(ContactInfo*))mFunction = function; }
+inside ObjTurtleTurnDelegate ObjTurtleTurnDelegate() {}
+inside ObjTurtleTurnDelegate ObjTurtleTurnDelegate(ObjTurtleTurn* owner, bool (ObjTurtleTurn::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjTurtleTurn::*&)(ContactInfo*))mFunction = function; }
+inside ObjTurtleTurnFlowDelegate ObjTurtleTurnFlowDelegate() {}
+inside ObjTurtleTurnFlowDelegate ObjTurtleTurnFlowDelegate(ObjTurtleTurn* owner, bool (ObjTurtleTurn::*function)(s32)) : mOwner(owner) { (bool (ObjTurtleTurn::*&)(s32))mFunction = function; }
+inside ObjTurtleTurnStartDelegate ObjTurtleTurnStartDelegate() {}
+inside ObjTurtleTurnStartDelegate ObjTurtleTurnStartDelegate(ObjTurtleTurn* owner, void (ObjTurtleTurn::*function)()) : mOwner(owner) { (void (ObjTurtleTurn::*&)())mFunction = function; }
+inside ObjTurtleWallDelegate ObjTurtleWallDelegate() {}
+inside ObjTurtleWallDelegate ObjTurtleWallDelegate(ObjTurtleWall* owner, bool (ObjTurtleWall::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjTurtleWall::*&)(ContactInfo*))mFunction = function; }
+inside ObjTurtleWallFlowDelegate ObjTurtleWallFlowDelegate() {}
+inside ObjTurtleWallFlowDelegate ObjTurtleWallFlowDelegate(ObjTurtleWall* owner, bool (ObjTurtleWall::*function)(s32)) : mOwner(owner) { (bool (ObjTurtleWall::*&)(s32))mFunction = function; }
+inside ObjTurtleWallStartDelegate ObjTurtleWallStartDelegate() {}
+inside ObjTurtleWallStartDelegate ObjTurtleWallStartDelegate(ObjTurtleWall* owner, void (ObjTurtleWall::*function)()) : mOwner(owner) { (void (ObjTurtleWall::*&)())mFunction = function; }
+inside SceneCreatedDelegate SceneCreatedDelegate() {}
+inside SceneCreatedDelegate SceneCreatedDelegate(SceneMgr* owner, void (SceneMgr::*function)(sead::TaskBase*)) : mOwner(owner) { (void (SceneMgr::*&)(sead::TaskBase*))mFunction = function; }
+inside AreaSwitchContactDelegate AreaSwitchContactDelegate() {}
+inside AreaSwitchContactDelegate AreaSwitchContactDelegate(AreaSwitchBase* owner, bool (AreaSwitchBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (AreaSwitchBase::*&)(ContactInfo*))mFunction = function; }
+inside EnemyIceBubbleDelegate EnemyIceBubbleDelegate() {}
+inside EnemyIceBubbleDelegate EnemyIceBubbleDelegate(EnemyIceBubble* owner, bool (EnemyIceBubble::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyIceBubble::*&)(ContactInfo*))mFunction = function; }
+inside EnemyIceBubbleModelDelegate EnemyIceBubbleModelDelegate() {}
+inside EnemyIceBubbleModelDelegate EnemyIceBubbleModelDelegate(EnemyIceBubble* owner, void (EnemyIceBubble::*function)()) : mOwner(owner) { (void (EnemyIceBubble::*&)())mFunction = function; }
+inside EnemyJewelRockDelegate EnemyJewelRockDelegate() {}
+inside EnemyJewelRockDelegate EnemyJewelRockDelegate(EnemyJewelRock* owner, bool (EnemyJewelRock::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyJewelRock::*&)(ContactInfo*))mFunction = function; }
+inside EnemyJewelRockModelDelegate EnemyJewelRockModelDelegate() {}
+inside EnemyJewelRockModelDelegate EnemyJewelRockModelDelegate(EnemyJewelRock* owner, void (EnemyJewelRock::*function)()) : mOwner(owner) { (void (EnemyJewelRock::*&)())mFunction = function; }
+inside MapRoomsContactDelegate MapRoomsContactDelegate() {}
+inside MapRoomsContactDelegate MapRoomsContactDelegate(MapRooms* owner, bool (MapRooms::*function)(ContactInfo*)) : mOwner(owner) { (bool (MapRooms::*&)(ContactInfo*))mFunction = function; }
+inside MojGuruGuruBarContactDelegate MojGuruGuruBarContactDelegate() {}
+inside MojGuruGuruBarContactDelegate MojGuruGuruBarContactDelegate(MojGuruGuruBar* owner, bool (MojGuruGuruBar::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojGuruGuruBar::*&)(ContactInfo*))mFunction = function; }
+inside MojSwitchColorContactDelegate MojSwitchColorContactDelegate() {}
+inside MojSwitchColorContactDelegate MojSwitchColorContactDelegate(MojSwitchColor* owner, bool (MojSwitchColor::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojSwitchColor::*&)(ContactInfo*))mFunction = function; }
+inside MojTileTornadoDelegate MojTileTornadoDelegate() {}
+inside MojTileTornadoDelegate MojTileTornadoDelegate(MojTileTornado* owner, bool (MojTileTornado::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojTileTornado::*&)(ContactInfo*))mFunction = function; }
+inside NpcShopManBombDelegate NpcShopManBombDelegate() {}
+inside NpcShopManBombDelegate NpcShopManBombDelegate(NpcShopManBomb* owner, bool (NpcShopManBomb::*function)(Actor*)) : mOwner(owner) { (bool (NpcShopManBomb::*&)(Actor*))mFunction = function; }
+inside ObjCreepeeBombDelegate ObjCreepeeBombDelegate() {}
+inside ObjCreepeeBombDelegate ObjCreepeeBombDelegate(ObjCreepeeBomb* owner, bool (ObjCreepeeBomb::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjCreepeeBomb::*&)(ContactInfo*))mFunction = function; }
+inside ObjIceFloatingDelegate ObjIceFloatingDelegate() {}
+inside ObjIceFloatingDelegate ObjIceFloatingDelegate(ObjIceFloating* owner, bool (ObjIceFloating::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjIceFloating::*&)(ContactInfo*))mFunction = function; }
+inside ObjIceFloatingTouchDelegate ObjIceFloatingTouchDelegate() {}
+inside ObjIceFloatingTouchDelegate ObjIceFloatingTouchDelegate(ObjIceFloating* owner, void (ObjIceFloating::*function)(s32*, bool)) : mOwner(owner) { (void (ObjIceFloating::*&)(s32*, bool))mFunction = function; }
+inside ObjMagicBottleDelegate ObjMagicBottleDelegate() {}
+inside ObjOctorokRockDelegate ObjOctorokRockDelegate() {}
+inside ObjOctorokRockDelegate ObjOctorokRockDelegate(ObjOctorokRock* owner, bool (ObjOctorokRock::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjOctorokRock::*&)(ContactInfo*))mFunction = function; }
+inside ObjOmugaiShellDelegate ObjOmugaiShellDelegate() {}
+inside ObjOmugaiShellDelegate ObjOmugaiShellDelegate(ObjOmugaiShell* owner, bool (ObjOmugaiShell::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjOmugaiShell::*&)(ContactInfo*))mFunction = function; }
+inside TagSwitchPauseDelegate TagSwitchPauseDelegate() {}
+inside TagSwitchPauseDelegate TagSwitchPauseDelegate(TagSwitchPause* owner, void (TagSwitchPause::*function)()) : mOwner(owner) { (void (TagSwitchPause::*&)())mFunction = function; }
+inside EnemyFallMasterDelegate EnemyFallMasterDelegate() {}
+inside EnemyFallMasterDelegate EnemyFallMasterDelegate(EnemyFallMaster* owner, bool (EnemyFallMaster::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyFallMaster::*&)(ContactInfo*))mFunction = function; }
+inside EnemyHagureBossTouchDelegate EnemyHagureBossTouchDelegate() {}
+inside EnemyHagureBossTouchDelegate EnemyHagureBossTouchDelegate(EnemyHagureBoss* owner, void (EnemyHagureBoss::*function)(s32*, bool)) : mOwner(owner) { (void (EnemyHagureBoss::*&)(s32*, bool))mFunction = function; }
+inside EnemyHagureBossDelegate EnemyHagureBossDelegate() {}
+inside EnemyHagureBossDelegate EnemyHagureBossDelegate(EnemyHagureBoss* owner, bool (EnemyHagureBoss::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyHagureBoss::*&)(ContactInfo*))mFunction = function; }
+inside EnemyJellyGiiboDelegate EnemyJellyGiiboDelegate() {}
+inside EnemyJellyGiiboDelegate EnemyJellyGiiboDelegate(EnemyJellyGiibo* owner, bool (EnemyJellyGiibo::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyJellyGiibo::*&)(ContactInfo*))mFunction = function; }
+inside EnemySalamanderDelegate EnemySalamanderDelegate() {}
+inside EnemySalamanderDelegate EnemySalamanderDelegate(EnemySalamander* owner, bool (EnemySalamander::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemySalamander::*&)(ContactInfo*))mFunction = function; }
+inside EnemyShadowLinkDelegate EnemyShadowLinkDelegate() {}
+inside EnemyShadowLinkDelegate EnemyShadowLinkDelegate(EnemyShadowLink* owner, bool (EnemyShadowLink::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyShadowLink::*&)(ContactInfo*))mFunction = function; }
+inside EnemyWirtShieldDelegate EnemyWirtShieldDelegate() {}
+inside EnemyWirtShieldDelegate EnemyWirtShieldDelegate(EnemyWirtShield* owner, bool (EnemyWirtShield::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyWirtShield::*&)(ContactInfo*))mFunction = function; }
+inside MojBeltConveyorTouchDelegate MojBeltConveyorTouchDelegate() {}
+inside MojBeltConveyorTouchDelegate MojBeltConveyorTouchDelegate(MojBeltConveyor* owner, void (MojBeltConveyor::*function)(s32*, bool)) : mOwner(owner) { (void (MojBeltConveyor::*&)(s32*, bool))mFunction = function; }
+inside MojNeedleRollerDelegate MojNeedleRollerDelegate() {}
+inside MojNeedleRollerDelegate MojNeedleRollerDelegate(MojNeedleRoller* owner, bool (MojNeedleRoller::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojNeedleRoller::*&)(ContactInfo*))mFunction = function; }
+inside MojSwitchCandleDelegate MojSwitchCandleDelegate() {}
+inside MojSwitchCandleDelegate MojSwitchCandleDelegate(MojSwitchCandle* owner, bool (MojSwitchCandle::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojSwitchCandle::*&)(ContactInfo*))mFunction = function; }
+inside MojTreasureBoxDelegate MojTreasureBoxDelegate() {}
+inside MojTreasureBoxDelegate MojTreasureBoxDelegate(MojTreasureBoxBase* owner, bool (MojTreasureBoxBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojTreasureBoxBase::*&)(ContactInfo*))mFunction = function; }
+inside MojVolcanicRockDelegate MojVolcanicRockDelegate() {}
+inside MojVolcanicRockDelegate MojVolcanicRockDelegate(MojVolcanicRock* owner, bool (MojVolcanicRock::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojVolcanicRock::*&)(ContactInfo*))mFunction = function; }
+inside NpcTurtleMotherTouchDelegate NpcTurtleMotherTouchDelegate() {}
+inside NpcTurtleMotherTouchDelegate NpcTurtleMotherTouchDelegate(NpcTurtleMother* owner, void (NpcTurtleMother::*function)(s32*, bool)) : mOwner(owner) { (void (NpcTurtleMother::*&)(s32*, bool))mFunction = function; }
+inside ObjVolcanicBombDelegate ObjVolcanicBombDelegate() {}
+inside ObjVolcanicBombDelegate ObjVolcanicBombDelegate(ObjVolcanicBomb* owner, bool (ObjVolcanicBomb::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjVolcanicBomb::*&)(ContactInfo*))mFunction = function; }
+inside PlayerStateDashDelegate PlayerStateDashDelegate() {}
+inside PlayerStateDashDelegate PlayerStateDashDelegate(PlayerStateDash* owner, bool (PlayerStateDash::*function)(ContactInfo*)) : mOwner(owner) { (bool (PlayerStateDash::*&)(ContactInfo*))mFunction = function; }
+inside EnemyBigIceGimosDelegate EnemyBigIceGimosDelegate() {}
+inside EnemyBigIceGimosDelegate EnemyBigIceGimosDelegate(EnemyBigIceGimos* owner, bool (EnemyBigIceGimos::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyBigIceGimos::*&)(ContactInfo*))mFunction = function; }
+inside EnemyIronSoldierDelegate EnemyIronSoldierDelegate() {}
+inside EnemyIronSoldierDelegate EnemyIronSoldierDelegate(EnemyIronSoldierBase* owner, bool (EnemyIronSoldierBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyIronSoldierBase::*&)(ContactInfo*))mFunction = function; }
+inside EnemyMediumGanonWaitDelegate EnemyMediumGanonWaitDelegate() {}
+inside EnemyMediumGanonWaitDelegate EnemyMediumGanonWaitDelegate(EnemyMediumGanonWait* owner, void (EnemyMediumGanonWait::*function)()) : mOwner(owner) { (void (EnemyMediumGanonWait::*&)())mFunction = function; }
+inside EnemyMediumGanonCameraDelegate EnemyMediumGanonCameraDelegate() {}
+inside EnemyMediumGanonCameraDelegate EnemyMediumGanonCameraDelegate(EnemyMediumGanon* owner, void (EnemyMediumGanon::*function)(CameraParam*, sead::Vector3f*)) : mOwner(owner) { (void (EnemyMediumGanon::*&)(CameraParam*, sead::Vector3f*))mFunction = function; }
+inside EnemyStalfosBoneDelegate EnemyStalfosBoneDelegate() {}
+inside EnemyStalfosBoneDelegate EnemyStalfosBoneDelegate(EnemyStalfosBone* owner, bool (EnemyStalfosBone::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyStalfosBone::*&)(ContactInfo*))mFunction = function; }
+inside CatchInsectEventBranchDelegate CatchInsectEventBranchDelegate() {}
+inside CatchInsectEventBranchDelegate CatchInsectEventBranchDelegate(CatchInsectEvent* owner, s32 (CatchInsectEvent::*function)(s32, s32)) : mOwner(owner) { (s32 (CatchInsectEvent::*&)(s32, s32))mFunction = function; }
+inside CatchInsectEventActionDelegate CatchInsectEventActionDelegate() {}
+inside CatchInsectEventActionDelegate CatchInsectEventActionDelegate(CatchInsectEvent* owner, bool (CatchInsectEvent::*function)(s32)) : mOwner(owner) { (bool (CatchInsectEvent::*&)(s32))mFunction = function; }
+inside TriForceBraveGetEventActionDelegate TriForceBraveGetEventActionDelegate() {}
+inside TriForceBraveGetEventActionDelegate TriForceBraveGetEventActionDelegate(TriForceBraveGetEvent* owner, bool (TriForceBraveGetEvent::*function)(s32)) : mOwner(owner) { (bool (TriForceBraveGetEvent::*&)(s32))mFunction = function; }
+inside ObjTriForceBraveDelegate ObjTriForceBraveDelegate() {}
+inside ObjTriForceBraveDelegate ObjTriForceBraveDelegate(ObjTriForceBrave* owner, bool (ObjTriForceBrave::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjTriForceBrave::*&)(ContactInfo*))mFunction = function; }
+inside ObjTurtleBulliedFlowDelegate ObjTurtleBulliedFlowDelegate() {}
+inside ObjTurtleBulliedFlowDelegate ObjTurtleBulliedFlowDelegate(ObjTurtleBullied* owner, bool (ObjTurtleBullied::*function)(s32)) : mOwner(owner) { (bool (ObjTurtleBullied::*&)(s32))mFunction = function; }
+inside ObjTurtleBulliedStartDelegate ObjTurtleBulliedStartDelegate() {}
+inside ObjTurtleBulliedStartDelegate ObjTurtleBulliedStartDelegate(ObjTurtleBullied* owner, void (ObjTurtleBullied::*function)()) : mOwner(owner) { (void (ObjTurtleBullied::*&)())mFunction = function; }
+inside EnemyBlackShueyesDelegate EnemyBlackShueyesDelegate() {}
+inside EnemyBlackShueyesDelegate EnemyBlackShueyesDelegate(EnemyBlackShueyes* owner, bool (EnemyBlackShueyes::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyBlackShueyes::*&)(ContactInfo*))mFunction = function; }
+inside EnemyBlackShueyesEmptyDelegate EnemyBlackShueyesEmptyDelegate() {}
+inside EnemyBlackShueyesEmptyDelegate EnemyBlackShueyesEmptyDelegate(EnemyBlackShueyes* owner, void (EnemyBlackShueyes::*function)()) : mOwner(owner) { (void (EnemyBlackShueyes::*&)())mFunction = function; }
+inside MojFloorBreakDelegate MojFloorBreakDelegate() {}
+inside MojFloorBreakDelegate MojFloorBreakDelegate(MojFloorBreakBase* owner, bool (MojFloorBreakBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojFloorBreakBase::*&)(ContactInfo*))mFunction = function; }
+inside MojHeartDelegate MojHeartDelegate() {}
+inside MojHeartDelegate MojHeartDelegate(MojHeart* owner, void (MojHeart::*function)()) : mOwner(owner) { (void (MojHeart::*&)())mFunction = function; }
+inside MojPushPullDelegate MojPushPullDelegate() {}
+inside MojPushPullDelegate MojPushPullDelegate(MojPushPull* owner, bool (MojPushPull::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojPushPull::*&)(ContactInfo*))mFunction = function; }
+inside MojSwitchSunlightDelegate MojSwitchSunlightDelegate() {}
+inside MojSwitchSunlightDelegate MojSwitchSunlightDelegate(MojSwitchSunlight* owner, bool (MojSwitchSunlight::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojSwitchSunlight::*&)(ContactInfo*))mFunction = function; }
+inside MojWindowSunlightDelegate MojWindowSunlightDelegate() {}
+inside MojWindowSunlightDelegate MojWindowSunlightDelegate(MojWindowSunlight* owner, bool (MojWindowSunlight::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojWindowSunlight::*&)(ContactInfo*))mFunction = function; }
+inside ObjFlatLightArrowDelegate ObjFlatLightArrowDelegate() {}
+inside ObjFlatLightArrowDelegate ObjFlatLightArrowDelegate(ObjFlatLightArrow* owner, bool (ObjFlatLightArrow::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjFlatLightArrow::*&)(ContactInfo*))mFunction = function; }
+inside ObjSalamanderFireDelegate ObjSalamanderFireDelegate() {}
+inside ObjSalamanderFireDelegate ObjSalamanderFireDelegate(ObjSalamanderFire* owner, bool (ObjSalamanderFire::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjSalamanderFire::*&)(ContactInfo*))mFunction = function; }
+inside ObjStopGoroNeedleDelegate ObjStopGoroNeedleDelegate() {}
+inside ObjStopGoroNeedleDelegate ObjStopGoroNeedleDelegate(ObjStopGoroNeedle* owner, bool (ObjStopGoroNeedle::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjStopGoroNeedle::*&)(ContactInfo*))mFunction = function; }
+inside PlayerMoverDelegate PlayerMoverDelegate() {}
+inside PlayerMoverDelegate PlayerMoverDelegate(PlayerMover* owner, bool (PlayerMover::*function)(ContactInfo*)) : mOwner(owner) { (bool (PlayerMover::*&)(ContactInfo*))mFunction = function; }
+inside EnemyKnuckleMasterDelegate EnemyKnuckleMasterDelegate() {}
+inside EnemyKnuckleMasterDelegate EnemyKnuckleMasterDelegate(EnemyKnuckleMaster* owner, bool (EnemyKnuckleMaster::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyKnuckleMaster::*&)(ContactInfo*))mFunction = function; }
+inside EnemySandBossChildDelegate EnemySandBossChildDelegate() {}
+inside EnemySandBossChildDelegate EnemySandBossChildDelegate(EnemySandBossChild* owner, bool (EnemySandBossChild::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemySandBossChild::*&)(ContactInfo*))mFunction = function; }
+inside MojWaterMoveStatueDelegate MojWaterMoveStatueDelegate() {}
+inside MojWaterMoveStatueDelegate MojWaterMoveStatueDelegate(MojWaterMoveStatue* owner, bool (MojWaterMoveStatue::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojWaterMoveStatue::*&)(ContactInfo*))mFunction = function; }
+inside ObjJewelRockBulletDelegate ObjJewelRockBulletDelegate() {}
+inside ObjJewelRockBulletDelegate ObjJewelRockBulletDelegate(ObjJewelRockBullet* owner, bool (ObjJewelRockBullet::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjJewelRockBullet::*&)(ContactInfo*))mFunction = function; }
+inside ObjMediumGanonBallDelegate ObjMediumGanonBallDelegate() {}
+inside ObjMediumGanonBallDelegate ObjMediumGanonBallDelegate(ObjMediumGanonBall* owner, bool (ObjMediumGanonBall::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjMediumGanonBall::*&)(ContactInfo*))mFunction = function; }
+inside AreaEventTalkBranchDelegate AreaEventTalkBranchDelegate() {}
+inside AreaEventTalkBranchDelegate AreaEventTalkBranchDelegate(AreaEventTalk_* owner, s32 (AreaEventTalk_::*function)(s32, s32)) : mOwner(owner) { (s32 (AreaEventTalk_::*&)(s32, s32))mFunction = function; }
+inside AreaEventTalkEventDelegate AreaEventTalkEventDelegate() {}
+inside AreaEventTalkEventDelegate AreaEventTalkEventDelegate(AreaEventTalk_* owner, bool (AreaEventTalk_::*function)(s32)) : mOwner(owner) { (bool (AreaEventTalk_::*&)(s32))mFunction = function; }
+inside EnemyHockBockBulletDelegate EnemyHockBockBulletDelegate() {}
+inside EnemyHockBockBulletDelegate EnemyHockBockBulletDelegate(EnemyHockBockBullet* owner, bool (EnemyHockBockBullet::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyHockBockBullet::*&)(ContactInfo*))mFunction = function; }
+inside ObjBlackShueyesBallDelegate ObjBlackShueyesBallDelegate() {}
+inside ObjBlackShueyesBallDelegate ObjBlackShueyesBallDelegate(ObjBlackShueyesBall* owner, bool (ObjBlackShueyesBall::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjBlackShueyesBall::*&)(ContactInfo*))mFunction = function; }
+inside TagCameraFocusEnemyDelegate TagCameraFocusEnemyDelegate() {}
+inside TagCameraFocusEnemyDelegate TagCameraFocusEnemyDelegate(TagCameraFocusEnemy* owner, void (TagCameraFocusEnemy::*function)()) : mOwner(owner) { (void (TagCameraFocusEnemy::*&)())mFunction = function; }
+inside AreaPlayerStateCheckDelegate AreaPlayerStateCheckDelegate() {}
+inside AreaPlayerStateCheckDelegate AreaPlayerStateCheckDelegate(AreaPlayerStateCheck* owner, bool (AreaPlayerStateCheck::*function)(ContactInfo*)) : mOwner(owner) { (bool (AreaPlayerStateCheck::*&)(ContactInfo*))mFunction = function; }
+inside EnemySoldierStateBaseDelegate EnemySoldierStateBaseDelegate() {}
+inside EnemySoldierStateBaseDelegate EnemySoldierStateBaseDelegate(EnemySoldierStateBase* owner, bool (EnemySoldierStateBase::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemySoldierStateBase::*&)(ContactInfo*))mFunction = function; }
+inside EnemySoldierStateBaseModelDelegate EnemySoldierStateBaseModelDelegate() {}
+inside EnemySoldierStateBaseModelDelegate EnemySoldierStateBaseModelDelegate(EnemySoldierStateBase* owner, void (EnemySoldierStateBase::*function)()) : mOwner(owner) { (void (EnemySoldierStateBase::*&)())mFunction = function; }
+inside PlayerStateItemDelegate PlayerStateItemDelegate() {}
+inside PlayerStateItemDelegate PlayerStateItemDelegate(PlayerStateItem* owner, bool (PlayerStateItem::*function)(ContactInfo*)) : mOwner(owner) { (bool (PlayerStateItem::*&)(ContactInfo*))mFunction = function; }
+inside AreaEventTalkEpilogueBranchDelegate AreaEventTalkEpilogueBranchDelegate() {}
+inside AreaEventTalkEpilogueBranchDelegate AreaEventTalkEpilogueBranchDelegate(AreaEventTalkEpilogue* owner, s32 (AreaEventTalkEpilogue::*function)(s32, s32)) : mOwner(owner) { (s32 (AreaEventTalkEpilogue::*&)(s32, s32))mFunction = function; }
+inside AreaEventTalkEpilogueEventDelegate AreaEventTalkEpilogueEventDelegate() {}
+inside AreaEventTalkEpilogueEventDelegate AreaEventTalkEpilogueEventDelegate(AreaEventTalkEpilogue* owner, bool (AreaEventTalkEpilogue::*function)(s32)) : mOwner(owner) { (bool (AreaEventTalkEpilogue::*&)(s32))mFunction = function; }
+inside ObjMediumGanonFireObjDelegate ObjMediumGanonFireObjDelegate() {}
+inside ObjMediumGanonFireObjDelegate ObjMediumGanonFireObjDelegate(ObjMediumGanonFireObj* owner, bool (ObjMediumGanonFireObj::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjMediumGanonFireObj::*&)(ContactInfo*))mFunction = function; }
+inside TagMiniGameTowerStartDelegate TagMiniGameTowerStartDelegate() {}
+inside TagMiniGameTowerStartDelegate TagMiniGameTowerStartDelegate(TagMiniGameTowerStart* owner, void (TagMiniGameTowerStart::*function)()) : mOwner(owner) { (void (TagMiniGameTowerStart::*&)())mFunction = function; }
+inside MaterialHookDelegate MaterialHookDelegate() {}
+inside MaterialHookDelegate MaterialHookDelegate(MaterialHook* owner, void (MaterialHook::*function)(MaterialHookArg*)) : mOwner(owner) { (void (MaterialHook::*&)(MaterialHookArg*))mFunction = function; }
+inside ObjMediumGanonBallChildDelegate ObjMediumGanonBallChildDelegate() {}
+inside ObjMediumGanonBallChildDelegate ObjMediumGanonBallChildDelegate(ObjMediumGanonBallChild* owner, bool (ObjMediumGanonBallChild::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjMediumGanonBallChild::*&)(ContactInfo*))mFunction = function; }
+inside ObjMediumGanonMagicDarkDelegate ObjMediumGanonMagicDarkDelegate() {}
+inside ObjMediumGanonMagicDarkDelegate ObjMediumGanonMagicDarkDelegate(ObjMediumGanonMagicDark* owner, bool (ObjMediumGanonMagicDark::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjMediumGanonMagicDark::*&)(ContactInfo*))mFunction = function; }
+inside ObjPotDelegate ObjPotDelegate() {}
+inside ObjPotDelegate ObjPotDelegate(ObjPot* owner, bool (ObjPot::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjPot::*&)(ContactInfo*))mFunction = function; }
+inside MojRaftDelegate MojRaftDelegate() {}
+inside MojRaftDelegate MojRaftDelegate(MojRaft* owner, bool (MojRaft::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojRaft::*&)(ContactInfo*))mFunction = function; }
+inside MojRaftTouchDelegate MojRaftTouchDelegate() {}
+inside MojRaftTouchDelegate MojRaftTouchDelegate(MojRaft* owner, void (MojRaft::*function)(s32*, bool)) : mOwner(owner) { (void (MojRaft::*&)(s32*, bool))mFunction = function; }
+inside EnemyBeeDelegate EnemyBeeDelegate() {}
+inside EnemyBeeDelegate EnemyBeeDelegate(EnemyBee* owner, bool (EnemyBee::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyBee::*&)(ContactInfo*))mFunction = function; }
+inside MapBlockTouchDelegate MapBlockTouchDelegate() {}
+inside MapBlockTouchDelegate MapBlockTouchDelegate(MapBlock* owner, void (MapBlock::*function)(s32*, bool)) : mOwner(owner) { (void (MapBlock::*&)(s32*, bool))mFunction = function; }
+inside MassFireContactDelegate MassFireContactDelegate() {}
+inside MassFireContactDelegate MassFireContactDelegate(MassFire* owner, bool (MassFire::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassFire::*&)(ContactInfo*))mFunction = function; }
+inside ObjArrowDelegate ObjArrowDelegate() {}
+inside ObjArrowDelegate ObjArrowDelegate(ObjArrow* owner, bool (ObjArrow::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjArrow::*&)(ContactInfo*))mFunction = function; }
+inside ObjBombLDelegate ObjBombLDelegate() {}
+inside ObjBombLDelegate ObjBombLDelegate(ObjBombL* owner, bool (ObjBombL::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjBombL::*&)(ContactInfo*))mFunction = function; }
+inside ObjFairyContactDelegate ObjFairyContactDelegate() {}
+inside ObjFairyContactDelegate ObjFairyContactDelegate(ObjFairy* owner, bool (ObjFairy::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjFairy::*&)(ContactInfo*))mFunction = function; }
+inside EnemyAmosDelegate EnemyAmosDelegate() {}
+inside EnemyAmosDelegate EnemyAmosDelegate(EnemyAmos* owner, bool (EnemyAmos::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyAmos::*&)(ContactInfo*))mFunction = function; }
+inside EnemyPopoDelegate EnemyPopoDelegate() {}
+inside EnemyPopoDelegate EnemyPopoDelegate(EnemyPopo* owner, bool (EnemyPopo::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyPopo::*&)(ContactInfo*))mFunction = function; }
+inside EnemyStalDelegate EnemyStalDelegate() {}
+inside EnemyStalDelegate EnemyStalDelegate(EnemyStal* owner, bool (EnemyStal::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyStal::*&)(ContactInfo*))mFunction = function; }
+inside EnemyTailDelegate EnemyTailDelegate() {}
+inside EnemyTailDelegate EnemyTailDelegate(EnemyTail* owner, bool (EnemyTail::*function)(ContactInfo*)) : mOwner(owner) { (bool (EnemyTail::*&)(ContactInfo*))mFunction = function; }
+inside GameOverBranchDelegate GameOverBranchDelegate() {}
+inside GameOverBranchDelegate GameOverBranchDelegate(GameOverEvent* owner, s32 (GameOverEvent::*function)(s32, s32)) : mOwner(owner) { (s32 (GameOverEvent::*&)(s32, s32))mFunction = function; }
+inside GameOverActionDelegate GameOverActionDelegate() {}
+inside GameOverActionDelegate GameOverActionDelegate(GameOverEvent* owner, bool (GameOverEvent::*function)(s32)) : mOwner(owner) { (bool (GameOverEvent::*&)(s32))mFunction = function; }
+inside MojBeamosDelegate MojBeamosDelegate() {}
+inside MojBeamosDelegate MojBeamosDelegate(MojBeamos* owner, bool (MojBeamos::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojBeamos::*&)(ContactInfo*))mFunction = function; }
+inside MojLavaUpDelegate MojLavaUpDelegate() {}
+inside MojLavaUpDelegate MojLavaUpDelegate(MojLavaUp* owner, bool (MojLavaUp::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojLavaUp::*&)(ContactInfo*))mFunction = function; }
+inside MojSeesawDelegate MojSeesawDelegate() {}
+inside MojSeesawDelegate MojSeesawDelegate(MojSeesaw* owner, bool (MojSeesaw::*function)(ContactInfo*)) : mOwner(owner) { (bool (MojSeesaw::*&)(ContactInfo*))mFunction = function; }
+inside MojSeesawTouchDelegate MojSeesawTouchDelegate() {}
+inside MojSeesawTouchDelegate MojSeesawTouchDelegate(MojSeesaw* owner, void (MojSeesaw::*function)(s32*, bool)) : mOwner(owner) { (void (MojSeesaw::*&)(s32*, bool))mFunction = function; }
+inside ObjIceRodDelegate ObjIceRodDelegate() {}
+inside ObjIceRodDelegate ObjIceRodDelegate(ObjIceRod* owner, bool (ObjIceRod::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjIceRod::*&)(ContactInfo*))mFunction = function; }
+inside ObjIcicleDelegate ObjIcicleDelegate() {}
+inside ObjIcicleDelegate ObjIcicleDelegate(ObjIcicle* owner, bool (ObjIcicle::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjIcicle::*&)(ContactInfo*))mFunction = function; }
+inside ObjKinStaContactDelegate ObjKinStaContactDelegate() {}
+inside ObjKinStaContactDelegate ObjKinStaContactDelegate(ObjKinSta* owner, bool (ObjKinSta::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjKinSta::*&)(ContactInfo*))mFunction = function; }
+inside ObjKinStaDelegate ObjKinStaDelegate() {}
+inside ObjKinStaDelegate ObjKinStaDelegate(ObjKinSta* owner, void (ObjKinSta::*function)()) : mOwner(owner) { (void (ObjKinSta::*&)())mFunction = function; }
+inside ObjMedusaDelegate ObjMedusaDelegate() {}
+inside ObjMedusaDelegate ObjMedusaDelegate(ObjMedusa* owner, bool (ObjMedusa::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjMedusa::*&)(ContactInfo*))mFunction = function; }
+inside ObjWinderDelegate ObjWinderDelegate() {}
+inside ObjWinderDelegate ObjWinderDelegate(ObjWinder* owner, bool (ObjWinder::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjWinder::*&)(ContactInfo*))mFunction = function; }
+inside MainSystemBaseDelegate MainSystemBaseDelegate() {}
+inside MainSystemBaseDelegate MainSystemBaseDelegate(MainSystemBase* owner, void (MainSystemBase::*function)()) : mOwner(owner) { (void (MainSystemBase::*&)())mFunction = function; }
+inside CollectContentsLoadDelegate CollectContentsLoadDelegate() {}
+inside CollectContentsLoadDelegate CollectContentsLoadDelegate(CollectContents* owner, void (CollectContents::*function)(GameLoadArg*)) : mOwner(owner) { (void (CollectContents::*&)(GameLoadArg*))mFunction = function; }
+inside SelectPowerUpDelegate SelectPowerUpDelegate() {}
+inside SelectPowerUpDelegate SelectPowerUpDelegate(SelectPowerUp* owner, void (SelectPowerUp::*function)()) : mOwner(owner) { (void (SelectPowerUp::*&)())mFunction = function; }
+inside NpcFollowerDelegate NpcFollowerDelegate() {}
+inside NpcFollowerDelegate NpcFollowerDelegate(NpcFollower* owner, bool (NpcFollower::*function)(ContactInfo*)) : mOwner(owner) { (bool (NpcFollower::*&)(ContactInfo*))mFunction = function; }
+inside ObjIceBlockDelegate ObjIceBlockDelegate() {}
+inside ObjIceBlockDelegate ObjIceBlockDelegate(ObjIceBlock* owner, bool (ObjIceBlock::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjIceBlock::*&)(ContactInfo*))mFunction = function; }
+inside PlayerObjectDelegate PlayerObjectDelegate() {}
+inside PlayerObjectDelegate PlayerObjectDelegate(PlayerObject* owner, bool (PlayerObject::*function)(ContactInfo*)) : mOwner(owner) { (bool (PlayerObject::*&)(ContactInfo*))mFunction = function; }
+inside PlayerStateSwordDelegate PlayerStateSwordDelegate() {}
+inside PlayerStateSwordDelegate PlayerStateSwordDelegate(PlayerStateSword* owner, bool (PlayerStateSword::*function)(ContactInfo*)) : mOwner(owner) { (bool (PlayerStateSword::*&)(ContactInfo*))mFunction = function; }
+inside PlayerCollidersDelegate PlayerCollidersDelegate() {}
+inside PlayerCollidersDelegate PlayerCollidersDelegate(PlayerColliders* owner, bool (PlayerColliders::*function)(ContactInfo*)) : mOwner(owner) { (bool (PlayerColliders::*&)(ContactInfo*))mFunction = function; }
+inside ObjMediumGanonTridentDelegate ObjMediumGanonTridentDelegate() {}
+inside ObjMediumGanonTridentDelegate ObjMediumGanonTridentDelegate(ObjMediumGanonTrident* owner, bool (ObjMediumGanonTrident::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjMediumGanonTrident::*&)(ContactInfo*))mFunction = function; }
+inside ObjRockDelegate ObjRockDelegate() {}
+inside ObjRockDelegate ObjRockDelegate(ObjRock* owner, bool (ObjRock::*function)(ContactInfo*)) : mOwner(owner) { (bool (ObjRock::*&)(ContactInfo*))mFunction = function; }
+inside MassTreeUnitDelegate MassTreeUnitDelegate() {}
+inside MassTreeUnitDelegate MassTreeUnitDelegate(MassTreeUnit* owner, bool (MassTreeUnit::*function)(ContactInfo*)) : mOwner(owner) { (bool (MassTreeUnit::*&)(ContactInfo*))mFunction = function; }
+inside AttackColliderDelegate AttackColliderDelegate() {}
+inside AttackColliderDelegate AttackColliderDelegate(AttackCollider* owner, bool (AttackCollider::*function)(ContactInfo*)) : mOwner(owner) { (bool (AttackCollider::*&)(ContactInfo*))mFunction = function; }
+inside HitCheckerDelegate HitCheckerDelegate() {}
+inside HitCheckerDelegate HitCheckerDelegate(HitChecker* owner, bool (HitChecker::*function)(ContactInfo*)) : mOwner(owner) { (bool (HitChecker::*&)(ContactInfo*))mFunction = function; }
+inside KimoSelectorCancelDelegate KimoSelectorCancelDelegate() {}
+inside KimoSelectorCancelDelegate KimoSelectorCancelDelegate(SellKimo* owner, void (SellKimo::*function)()) : mOwner(owner) { (void (SellKimo::*&)())mFunction = function; }
+inside WallTracerPolygonDelegate WallTracerPolygonDelegate() {}
+inside WallTracerPolygonDelegate WallTracerPolygonDelegate(WallTracer* owner, void (WallTracer::*function)(KclShape*)) : mOwner(owner) { (void (WallTracer::*&)(KclShape*))mFunction = function; }
+inside TaskStaffrollCalcDelegate TaskStaffrollCalcDelegate() {}
+inside TaskStaffrollCalcDelegate TaskStaffrollCalcDelegate(TaskStaffroll* owner, void (TaskStaffroll::*function)(Event*)) : mOwner(owner) { (void (TaskStaffroll::*&)(Event*))mFunction = function; }
+inside TaskFileSelectCalcDelegate TaskFileSelectCalcDelegate() {}
+inside TaskFileSelectCalcDelegate TaskFileSelectCalcDelegate(TaskFileSelect* owner, void (TaskFileSelect::*function)(Event*)) : mOwner(owner) { (void (TaskFileSelect::*&)(Event*))mFunction = function; }
+inside FlowPlayerCalcDelegate FlowPlayerCalcDelegate() {}
+inside FlowPlayerCalcDelegate FlowPlayerCalcDelegate(FlowPlayer* owner, void (FlowPlayer::*function)(Event*)) : mOwner(owner) { (void (FlowPlayer::*&)(Event*))mFunction = function; }
+inside HangonGaugeCalcDelegate HangonGaugeCalcDelegate() {}
+inside HangonGaugeCalcDelegate HangonGaugeCalcDelegate(HangonGauge* owner, void (HangonGauge::*function)(Event*)) : mOwner(owner) { (void (HangonGauge::*&)(Event*))mFunction = function; }
+inside AreaNoCalcWallNrmDelegate AreaNoCalcWallNrmDelegate() {}
+inside AreaNoCalcWallNrmDelegate AreaNoCalcWallNrmDelegate(AreaNoCalcWallNrm* owner, void (AreaNoCalcWallNrm::*function)(KclShape*)) : mOwner(owner) { (void (AreaNoCalcWallNrm::*&)(KclShape*))mFunction = function; }
+inside BossEventCalcDelegate BossEventCalcDelegate() {}
+inside BossEventCalcDelegate BossEventCalcDelegate(BossEvent* owner, void (BossEvent::*function)(Event*)) : mOwner(owner) { (void (BossEvent::*&)(Event*))mFunction = function; }
+inside EnemyMediumGanonWaitCalcDelegate EnemyMediumGanonWaitCalcDelegate() {}
+inside EnemyMediumGanonWaitCalcDelegate EnemyMediumGanonWaitCalcDelegate(EnemyMediumGanonWait* owner, void (EnemyMediumGanonWait::*function)(Event*)) : mOwner(owner) { (void (EnemyMediumGanonWait::*&)(Event*))mFunction = function; }
+inside DemoMgrCalcDelegate DemoMgrCalcDelegate() {}
+inside StageMgrCalcDelegate StageMgrCalcDelegate() {}
+inside StageMgrCalcDelegate StageMgrCalcDelegate(StageMgr* owner, void (StageMgr::*function)(Event*)) : mOwner(owner) { (void (StageMgr::*&)(Event*))mFunction = function; }
+inside StageMgrLoadDelegate StageMgrLoadDelegate() {}
+inside StageMgrLoadDelegate StageMgrLoadDelegate(StageMgr* owner, void (StageMgr::*function)(GameLoadArg*)) : mOwner(owner) { (void (StageMgr::*&)(GameLoadArg*))mFunction = function; }
+inside GameOverEventCalcDelegate GameOverEventCalcDelegate() {}
+inside GameOverEventCalcDelegate GameOverEventCalcDelegate(GameOverEvent* owner, void (GameOverEvent::*function)(Event*)) : mOwner(owner) { (void (GameOverEvent::*&)(Event*))mFunction = function; }
+inside WallTracerShapeDelegate WallTracerShapeDelegate() {}
+inside WallTracerShapeDelegate WallTracerShapeDelegate(WallTracer* owner, void (WallTracer::*function)(CollisionShape*, s32*)) : mOwner(owner) { (void (WallTracer::*&)(CollisionShape*, s32*))mFunction = function; }
+inside Timer Timer() : mTime(0), mDuration(0), mRate(1.0f) {}
+inside Timer Timer(u32 duration) { start(duration); }
+inside Timer Timer(u32 duration, f32 rate) : mTime(0), mDuration(duration), mRate(rate) {}
+inside Timer void start(u32 duration) { mDuration = duration; mRate = duration == 0 ? 0.0f : 1.0f / duration; mTime = 0; }
+func 00139B44 void MojLiftIce::onTouch(s32* actorId, bool isTouching)
+func 0016F814 void MassTileIceUnit::onTouch(s32* actorId, bool isTouching)
+func 001A2B80 void EnemyEyegore::onTouch(s32* actorId, bool isTouching)
+func 002272E4 void EnemyTogegoma::onTouch(s32* actorId, bool isTouching)
+func 0023D438 void MojBlockBound::onTouch(s32* actorId, bool isTouching)
+func 00287740 void ObjIceFloating::onTouch(s32* actorId, bool isTouching)
+func 002C5B3C void MojBeltConveyor::onTouch(s32* actorId, bool isTouching)
+func 002CC144 void NpcTurtleMother::onTouch(s32* actorId, bool isTouching)
+func 00305DC8 void MojJumpStandBase::onTouch(s32* actorId, bool isTouching)
+func 003256E4 void PushPullActor::onTouch(s32* actorId, bool isTouching)
+func 004BC12C void MojRaft::onTouch(s32* actorId, bool isTouching)
+func 004D0EB4 void MapBlock::onTouch(s32* actorId, bool isTouching)
+func 0050C4B0 void MojSeesaw::onTouch(s32* actorId, bool isTouching)
+func 003248F0 bool Kokko::onGuardContact(ContactInfo* contact)
+func 001D41C0 bool ObjLynelFire::onGuardContact(ContactInfo* contact)
+func 0029D164 void TaskFileSelect::requestStage(Event* event)
+func 0036BA50 void BossEvent::onEventCalc(Event* event)
+func 0036CC60 void EnemyMediumGanonWait::onEventCalc(Event* event)
+func 0036B9EC void BossEvent::onWaitStart()
+func 0036CC2C void EnemyMediumGanonWait::onWaitStart()
+func 003939F0 s32 AreaEventTalkEpilogue::checkBranch(s32 branchNum, s32 branch)
+func 0049E3C8 void sead::TaskMgr::prepareTask(sead::Thread* thread, s32 message)
+inside BossEventDelegate BossEventDelegate() {}
+inside BossEventDelegate BossEventDelegate(BossEvent* owner, void (BossEvent::*function)()) : mOwner(owner) { (void (BossEvent::*&)())mFunction = function; }
+field EnemyReaction 0 StateMachine<EnemyReaction> mStateMachine
+field EnemyReaction 17C f32 unk17C
+func 002AB2B4 void EnemyReaction::executeBoyoyon()
+func 002AC3FC void EnemyReaction::executeAttackBack()
+func 002ACF20 void EnemyReaction::executeIceKnockBack()
+func 002AB92C void EnemyReaction::exitNone(EnemyReactionKind next)
+func 002B05E4 void EnemyReaction::exitBoyoyon(EnemyReactionKind next)
+func 002B1638 void EnemyReaction::exitSpecialDieKnockBack(EnemyReactionKind next)
+func 002B1704 void EnemyReaction::exitBoomerangHookshotFreeze(EnemyReactionKind next)
+func 002B05F0 void EnemyReaction::endKnockBack(EnemyReactionKind reaction, EnemyReactionKind next)
+func 002B1644 void EnemyReaction::endDieKnockBack(EnemyReactionKind reaction, EnemyReactionKind next)
+func 002B0754 void EnemyReaction::updateDieKnockBack(EnemyReactionKind reaction)
+func 002B193C void EnemyReaction::startDieKnockBack(EnemyReactionKind reaction, f32 rate)
+func 00542AE4 bool EnemyReaction::canStart(EnemyReactionKind reaction)
+field BgmMgr 14 sead::OffsetListHead mPlaying
+field BgmMgr 24 sead::OffsetListHead mPreparing
+field BgmMgr 34 sead::OffsetListHead mPrepared
+field BgmMgr 44 sead::OffsetListHead mStopping
+field BgmMgr 54 sead::OffsetListHead mFree
+field SndObjPool 14 sead::OffsetListHead mFree
+field SndObjPool 24 sead::OffsetListHead mUsed
+field SoundSourceMgr 14 sead::OffsetListHead mFree
+field SoundSourceMgr 24 sead::OffsetListHead mUsed
+field SoundGroupMgr 14 sead::OffsetListHead mFree
+field SoundGroupMgr 24 sead::OffsetListHead mUsed
+inside sead::OffsetListHead OffsetListHead() : mOffset(-1) {}
+struct sead::OffsetListHead 10 sead::ListImpl
+same S_0010BDD8 sead::OffsetListHead
+struct ModelLoadArg 50 GameLoadArg
+same S_00504BC4 ModelLoadArg
+field ModelLoadArg 3C sead::SafeString mName
+field ModelLoadArg 44 sead::Heap* mHeap
+field ModelLoadArg 48 sead::FileDevice* mModelDevice
+field ModelLoadArg 4C bool mLoadsToVram
+note ModelLoadArg.mHeap For the model and for its data.
+func 00504BC4 ModelLoadArg::ModelLoadArg(const sead::SafeString& name)
+inside ModelLoadArg ModelLoadArg() : mHeap(NULL), mModelDevice(NULL), mLoadsToVram(false) {}
+field GameLoadArg 36 u8 unk36
+inside GameLoadArg GameLoadArg() : mInstanceHeap(NULL), mLoadDataHeap(NULL), mInstanceAlignment(32), mLoadDataAlignment(0), mLoadDataBuffer(NULL), mLoadDataBufferSize(0), mFactory(NULL), mDevice(NULL), mDivSize(0), mFolder("World"), mLevel(7), mArchive(4), unk36(0), mCopiesData(false), mIsUnlisted(false) {}
+inside DynamicMeshDrawable DynamicMeshDrawable(ActorModel* model, H3dMesh* mesh) : MeshDrawable(model, mesh) {}
+field CrossMgr 8E0 CrossOwnPacket mOwnPacket
+func 002C11E8 AnimRequest::AnimRequest(s32 anim, s32 blendFrames, bool keepsPrevMoving)
+class C_007263D0 FaderBase
+file C_007263D0 Scene/FaderBase
+note FaderBase The base of all the game's own faders; what sead::DynamicCast asks for before a fader gets other times.
+slot FaderNone 64 bool isCovering()
+class C_007268BC EnemySoldierType
+note EnemySoldierType Only the type that sead::DynamicCast knows EnemySoldierBase by.
+class C_00726118 EnemyBiriType
+note EnemyBiriType Only the type that sead::DynamicCast knows EnemyBiriBase by.
+class C_00726188 EnemyLikeLikeType
+note EnemyLikeLikeType Only the type that sead::DynamicCast knows EnemyLikeLikeBase by.
+class C_007261A8 EnemyRopeType
+note EnemyRopeType Only the type that sead::DynamicCast knows EnemyRopeBase by.
+class C_007261D0 EnemyZoraType
+note EnemyZoraType Only the type that sead::DynamicCast knows EnemyZoraBase by.
+class C_00725ED0 EnemyPoeType
+note EnemyPoeType Only the type that sead::DynamicCast knows EnemyPoe by.
+class C_00726428 EnemyGoozeType
+note EnemyGoozeType Only the type that sead::DynamicCast knows EnemyGoozeBase by.
+class C_00726430 EnemyHinoxType
+note EnemyHinoxType Only the type that sead::DynamicCast knows EnemyHinoxBase by.
+class C_00726448 EnemyPeaceType
+note EnemyPeaceType Only the type that sead::DynamicCast knows EnemyPeaceBase by.
+class C_00726B84 MojSwitchTileType
+note MojSwitchTileType Only the type that sead::DynamicCast knows MojSwitchTileBase by.
+class C_00726C0C CounterWidgetType
+note CounterWidgetType Only the type that sead::DynamicCast knows CounterWidget by.
+class C_00727188 CollisionShapeOrientedBoxType
+note CollisionShapeOrientedBoxType Only the type that sead::DynamicCast knows CollisionShapeOrientedBox by.
+class C_007276B4 sead::ReverbParamNw
+file C_007276B4 Sound/ReverbParamNw
+note sead::ReverbParamNw The settings that a sead::AudioFxNwReverb takes.
+class C_0072769C sead::DelayParamNw
+file C_0072769C Sound/DelayParamNw
+note sead::DelayParamNw The settings that a sead::AudioFxNwDelay takes.
+class C_007276AC sead::ReverbParamSoftware
+file C_007276AC Sound/ReverbParamSoftware
+note sead::ReverbParamSoftware The settings that a sead::AudioFxSoftwareReverb takes.
+class C_00727694 sead::DelayParamSoftware
+file C_00727694 Sound/DelayParamSoftware
+note sead::DelayParamSoftware The settings that a sead::AudioFxSoftwareDelay takes.
+field DefaultShaderMgr 37ACC s32 mScreen[4]
+enum Collision/HitKind s8 { cHitKind_Object = 0, cHitKind_Fire = 1, cHitKind_Ice = 2, cHitKind_Rod = 3, cHitKind_Shield = 4, cHitKind_Sword = 5, cHitKind_SwordBeam = 6, cHitKind_Arrow = 7, cHitKind_Hammer = 8, cHitKind_HookShot = 9, cHitKind_Boomerang = 10, cHitKind_Tornado = 11, cHitKind_ShockWave = 12, cHitKind_Lantern = 13, cHitKind_Net = 14, cHitKind_Bomb = 15, cHitKind_Bomber = 16, cHitKind_Body = 17 }
+enum Collision/FloorKind s32 { cFloorKind_Valley = 0, cFloorKind_Water = 1, cFloorKind_Lava = 2, cFloorKind_Sand = 3, cFloorKind_Normal = 4, cFloorKind_None = 5 }
+same S_00135778 ContactInfo
+same S_0042AFC4 CollisionLine
+class C_006F0F80 ContactInfo
+class C_006F0EE8 CollisionLine
+parent 006E61D0 EnemySoldierBase
+parent 006E60E4 EnemySoldierBase
+parent 006CEBA4 EnemySoldierStateBase
+field EnemySoldierBase 8BC EnemySoldierJointCallback mJointCallback
+field EnemySoldierBase 8D0 sead::Vector3f mTarget
+field EnemySoldierBase 8DC s32 mTargetAngle
+field EnemySoldierBase 8E0 s8 mLastDirection
+field EnemySoldierBase 8E4 f32 mSpeed
+field EnemySoldierBase 8E8 f32 mTerritoryRadius
+field EnemySoldierBase 8EC f32 mTerritoryRadiusSq
+field EnemySoldierBase 8F0 s32 mLookFrames
+field EnemySoldierBase 8F4 s32 mLookPhase
+field EnemySoldierBase 8F8 f32 mNoticeDistance
+field EnemySoldierBase 8FC s32 mShadowJoint
+field EnemySoldierBase 900 s32 mRightHandJoint
+field EnemySoldierBase 904 s32 mLeftHandJoint
+field EnemySoldierBase 908 bool mIsAlert
+field EnemySoldierBase 909 bool mWatchesForPlayer
+field EnemySoldierBase 90A bool mIsWalkBlocked
+field EnemySoldierStateBase 90C StateMachine<EnemySoldier> mStateMachine
+field EnemyShooterStateBase 90C StateMachine<EnemyShooter> mStateMachine
+func 002F8E54 bool EnemySoldierBase::walk()
+func 002F9008 void EnemySoldierBase::lookAround()
+func 002F93C8 bool EnemySoldierBase::chooseTarget(bool isRandom)
+func 002F9100 bool EnemySoldierBase::noticesPlayer()
+func 002F928C s32 EnemySoldierBase::checkPlayer(s32* angleOut)
+func 002F97EC void EnemySoldierBase::walkToward(sead::Vector3f* target, s32 maxTurn, f32 speed)
+func 0065B098 static void exitState(StateMachine<EnemySoldier>* machine, s32 next)
+func 0065B104 static void enterState(StateMachine<EnemySoldier>* machine)
+func 0065AE94 static void exitState(StateMachine<EnemyShooter>* machine, s32 next)
+func 0065AF00 static void enterState(StateMachine<EnemyShooter>* machine)
+note EnemySoldierBase What all soldiers and Moriblins share: the model with its head that turns, the territory and the look for the player.
+note EnemySoldierJointCallback Turns the head and, less, the chest of a soldier.
+field xlink::UserInstanceELink 44 sead::OffsetListHead mEvents
+field xlink::UserInstanceSLink 3C sead::OffsetListHead mEvents
+field xlink::UserInstanceELink 18 sead::Matrix34f* mGivenRootMatrix
+note xlink::UserInstanceELink.mGivenRootMatrix The root as it was given; mRootMatrix is a unit matrix where nothing was given.
+inside StageMosaicFader StageMosaicFader(sead::TaskConstructArg* arg) : MosaicFader(arg) {}

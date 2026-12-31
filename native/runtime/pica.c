@@ -21,6 +21,7 @@ uint32_t pica_regs[PICA_REG_COUNT];
 void pica_sw_write(uint32_t id, uint32_t v);
 void pica_sw_draw(int indexed);
 void pica_sw_imm_flush(void);
+void pica_sw_uniforms(const void *words, uint32_t n);
 static uint32_t n_lists, n_draws;
 static pthread_mutex_t P = PTHREAD_MUTEX_INITIALIZER;
 
@@ -47,7 +48,36 @@ static void order_flush(void) {
    to the next transfer, draws with the top screen's viewport (240 x 400) are left out; one with the touch screen's
    (240 x 320) ends it (a scene drawing one eye). The register writes go on as the game sends them. PWR_BOTH_EYES=1 draws
    both (A/B). */
-static int right_eye_skip, eye_after_bottom = 1;
+static int right_eye_skip;
+/* Which eye a picture of the top screen is, and where a frame ends. At 60 FPS each frame of A Link Between Worlds sends
+   the left eye, the right eye and the touch screen. When it falls behind (a phone; here held to one processor thread) it
+   leaves the touch screen out of every other frame: left, right, left, right, touch. The eyes were told by the touch
+   screen alone (the first top picture after it the left one), so each frame without it had its left eye taken for a right
+   one: the touch screen's menus, the title's prompt and the rupees were not drawn into it, and showed in every other
+   picture only (issue #6, "menus flicker like crazy", 2026-12-12); its right eye was drawn though nothing shows it; and
+   frame interpolation never had it. The eye is told by the framebuffer the picture goes to now (gsp.c gsp_eye_of; before
+   the game has shown that one, by turns), and a frame also ends where the next one's draws begin right after the right
+   eye (top_frame_begins). PWR_EYES_BY_TOUCH=1: as before (A/B). */
+int g_pica_top_eye = -1;        /* the transfer being run: 0 the left eye's, 1 the right one's, -1 not the top screen's */
+static int top_eye_last = 1;    /* the last top picture's eye (1 at the touch screen's: a left one comes next) */
+static int one_eye;             /* the game draws only the left eye (a picture of it with no right one after it) */
+static int after_right;         /* the right eye was sent out: the touch screen's draws come next, or a new frame's */
+static int left_eye_next = 1;   /* the draws now are a left eye's */
+unsigned g_frames_no_touch;     /* frames without the touch screen's (main.c: the log's) */
+static int eyes_by_touch(void) { static int v = -1; if (v < 0) v = getenv("PWR_EYES_BY_TOUCH") != NULL; return v; }
+void pica_top_eye(uint32_t out, uint32_t out_dim) {   /* gsp.c: before each display transfer the game sends */
+    const uint32_t w = out_dim & 0xffff, h = out_dim >> 16;
+    extern int gsp_eye_of(uint32_t addr);
+    g_pica_top_eye = -1;
+    if (w != 240) return;
+    if (h == 320) { if (!top_eye_last) one_eye = 1; top_eye_last = 1; return; }
+    if (h != 400) return;
+    int eye = eyes_by_touch() ? !left_eye_next : gsp_eye_of(out);
+    if (eye < 0) eye = left_eye_next ? 0 : !top_eye_last;
+    if (eye) one_eye = 0; else if (!top_eye_last) one_eye = 1;
+    top_eye_last = g_pica_top_eye = eye;
+}
+static int g_pica_eye_log;      /* PWR_EYE_LOG=1 (a test) */
 static unsigned eye_count[2];   /* this frame's top-screen draws: drawn (the left eye), left out (the right eye's) */
 unsigned long long g_right_eye_draws_skipped;
 static int pica_right_eye_skip(void) {
@@ -61,18 +91,18 @@ void pica_eye_transfer(uint32_t out_dim) {
     extern int video_stereo(void);
     static int both = -1; if (both < 0) both = getenv("PWR_BOTH_EYES") != NULL;
     const uint32_t h = out_dim >> 16;
-    right_eye_skip = h == 400 && eye_after_bottom && !both && !video_stereo();
-    eye_after_bottom = h == 320;
+    right_eye_skip = g_pica_top_eye == 0 && !one_eye && !both && !video_stereo();
     if (h == 320) { extern unsigned g_pica_ui_frame; g_pica_ui_frame++; }   /* a frame's end: its interface's groups (pica_sw.c) */
     if (h == 320) {   /* PWR_EYE_LOG=1 (a test): frames whose eyes' draw counts differ (a left eye's draw left out?) */
-        static int el = -1, told; if (el < 0) el = getenv("PWR_EYE_LOG") != NULL;
+        static int el = -1, told; if (el < 0) g_pica_eye_log = el = getenv("PWR_EYE_LOG") != NULL;
         if (el && eye_count[1] && eye_count[0] != eye_count[1] && told++ < 200)
             fprintf(stderr, "eyes: frame with %u top draws drawn, %u left out as the right eye's\n", eye_count[0], eye_count[1]);
         eye_count[0] = eye_count[1] = 0;
     }
 }
 static void pica_order_draw(void);
-static void pica_overlay_draw_note(void);
+static void pica_overlay_draw_note(int indexed);
+static void pica_fade_note(int indexed);
 /* the touch screen's menu being drawn again into the top screen (pica_sw.c: its draws are placed already) */
 static int overlay_replaying;
 int pica_overlay_replaying(void) { return overlay_replaying; }
@@ -90,6 +120,7 @@ int pica_overlay_replaying(void) { return overlay_replaying; }
 static int ov_under, ov_under_done[2];
 static void overlay_under_dim(int indexed);
 uint32_t g_pica_list_va;   /* (a test, PWR_DRAWSTAT) the command buffer being read */
+static struct { uint32_t va, dim, fmt, key; } tex_keys[64]; static int tex_keys_n;   /* tex_key: this list's */
 static int jump_req = -1;   /* write_reg: the list jumps to command buffer 0 or 1 (0x23C, 0x23D) */
 /* PWR_ALBW_SEQLOG=<s>: from that run time, the next 300 changes of color buffer (0x11D, its size 0x11E), each run of
    draws into one, and each DisplayTransfer (pica_overlay_transfer), in order: how the game lays out its frame (a test) */
@@ -107,65 +138,128 @@ void pica_seq_transfer(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t out_
     seq_flush(); seq_left--;
     fprintf(stderr, "seq: transfer %08x (%ux%u) -> %08x (%ux%u)\n", in, in_dim & 0xffff, in_dim >> 16, out, out_dim & 0xffff, out_dim >> 16);
 }
-static void write_reg(uint32_t id, uint32_t value, uint32_t mask) {
-    if (g_fi_replaying) value = fi_remap_reg(id, value);   /* frame interpolation: the shadow VRAM */
+static void top_frame_begins(void);
+/* PWR_PICA_REGLOG=<hex reg>[,<hex reg>...]: log every write to those registers with the list number */
+static long reglog[8]; static int reglog_n = -1;   /* -1: not looked yet */
+static int rec_on;   /* (below) the touch screen's writes are being kept */
+extern uint32_t pica_imm_n;   /* pica_sw.c: immediate-mode vertices waiting for their draw */
+static void pica_overlay_rec(uint32_t id, uint32_t value, uint32_t mask);
+static __attribute__((noinline)) void write_reg_tests(uint32_t id, uint32_t value, uint32_t mask) {
+    if (reglog_n < 0) { const char *e = getenv("PWR_PICA_REGLOG"); reglog_n = 0; while (e && *e && reglog_n < 8) { char *x; reglog[reglog_n++] = strtol(e, &x, 16); e = *x ? x + 1 : x; } }
+    if (dump_f) fprintf(dump_f, "%03x %08x %x\n", id, value, mask);
+    for (int i = 0; i < reglog_n; i++)
+        if (reglog[i] == (long)id) fprintf(stderr, "pica: list %u reg %03x = %08x mask %x (fb %08x)\n", n_lists, id, value, mask, regs[0x11D]);
+}
+#define RARE(x) __builtin_expect(!!(x), 0)
+/* the color and depth buffers' registers and the draws: a test's log, and the top screen's frame beginning */
+static __attribute__((noinline)) void write_reg_marks(uint32_t id, uint32_t value) {
     if ((id == 0x11D || id == 0x11C) && seq_on()) { seq_flush(); seq_left--; fprintf(stderr, "seq: %s = %08x (va %08x), 0x11E %08x\n", id == 0x11D ? "color" : "depth", value, pa_to_va((value & 0x0fffffffu) << 3), regs[0x11E]); }
     if ((id == 0x22E || id == 0x22F) && seq_on()) seq_draws++;
-    { extern void pica_overlay_rec(uint32_t id, uint32_t value, uint32_t mask); pica_overlay_rec(id, value, mask); }
-    if (dump_f) fprintf(dump_f, "%03x %08x %x\n", id, value, mask);
-    {   /* PWR_PICA_REGLOG=<hex reg>[,<hex reg>...]: log every write to those registers with the list number */
-        static long rl[8]; static int nrl = -1;
-        if (nrl < 0) { const char *e = getenv("PWR_PICA_REGLOG"); nrl = 0; while (e && *e && nrl < 8) { char *x; rl[nrl++] = strtol(e, &x, 16); e = *x ? x + 1 : x; } }
-        for (int i = 0; i < nrl; i++)
-            if (rl[i] == (long)id) fprintf(stderr, "pica: list %u reg %03x = %08x mask %x (fb %08x)\n", n_lists, id, value, mask, regs[0x11D]);
+    if (after_right && (id == 0x22E || id == 0x22F) && !overlay_replaying && !g_fi_replaying) top_frame_begins();
+}
+static const uint32_t byte_mask[16] = {   /* a header's byte enables as bits */
+    0x00000000, 0x000000ff, 0x0000ff00, 0x0000ffff, 0x00ff0000, 0x00ff00ff, 0x00ffff00, 0x00ffffff,
+    0xff000000, 0xff0000ff, 0xff00ff00, 0xff00ffff, 0xffff0000, 0xffff00ff, 0xffffff00, 0xffffffff };
+static __attribute__((noinline)) void write_reg_proctex(uint32_t id, uint32_t value) {
+    static int seen; if (!seen) { seen = 1; fprintf(stderr, "pica: first procedural texture register write %03x = %08x, list %u\n", id, value, n_lists); }
+}
+/* a draw (0x22E, 0x22F): out of line, so the writes around it save no registers for it */
+static __attribute__((noinline)) void write_reg_draw(uint32_t id) {
+    {   /* first real use of fog / gas / stencil (none seen in the title, menus, trial flight or the first mission): say where */
+        static int seen[3]; int fm = regs[0x0E0] & 7, k = fm == 5 ? 0 : fm == 7 ? 1 : (regs[0x105] & 1) && (regs[0x116] & 3) == 3 ? 2 : -1;
+        if (k >= 0 && !seen[k]) { seen[k] = 1; static const char *nm[3] = { "fog", "gas (not implemented)", "stencil" };
+            fprintf(stderr, "pica: first draw with %s, list %u, color buffer %08x, 0x0E0=%08x 0x105=%08x 0x106=%08x\n", nm[k], n_lists, regs[0x11D] << 3, regs[0x0E0], regs[0x105], regs[0x106]); }
+        static int seen_pt;   /* texture unit 3 = procedural texture (not implemented; the game never looks up its uniforms) */
+        if ((regs[0x080] & 0x400) && !seen_pt) { seen_pt = 1;
+            fprintf(stderr, "pica: first draw with a procedural texture (not implemented), list %u, color buffer %08x, 0x080=%08x 0x0A8=%08x\n", n_lists, regs[0x11D] << 3, regs[0x080], regs[0x0A8]); }
     }
+    /* renderer checks without a scene that uses these: PWR_TEST_FOG=1 forces fog on 3D draws (red, full at the far plane), PWR_TEST_STENCIL=1
+       lets only the first fragment drawn at each pixel through (stencil == 0, increment on pass) on D24S8 targets */
+    static int tfog = -1, tst; if (tfog < 0) { tfog = getenv("PWR_TEST_FOG") != NULL; tst = getenv("PWR_TEST_STENCIL") != NULL;
+        /* z-buffer depth sits at 0.99+ for most of a scene: no fog up to entry 127, which ramps to full fog over depth 0.992-1 */
+        if (tfog) for (int i = 0; i < 128; i++) { extern uint32_t fog_lut[128]; fog_lut[i] = 2047u << 13 | (i == 127 ? (uint32_t)-2047 & 0x1fff : 0); } }
+    uint32_t s0e0 = regs[0x0E0], s0e1 = regs[0x0E1], s105 = regs[0x105], s106 = regs[0x106];
+    if (tfog && (regs[0x107] & 1)) { regs[0x0E0] = (regs[0x0E0] & ~7u) | 5; regs[0x0E1] = 0x0000ff; }   /* depth-tested (3D) draws only */
+    if (tst) { regs[0x105] = 1 | 2 << 4 | 0xffu << 8 | 0u << 16 | 0xffu << 24; regs[0x106] = 3u << 8; }
+    pica_order_draw();
+    pica_overlay_draw_note(id == 0x22F);
+    pica_fade_note(id == 0x22F);
+    if (pica_right_eye_skip()) { eye_count[1]++; goto skipped; }   /* the right eye, which only stereoscopic 3D shows */
+    if (f24(regs[0x043]) == 200.f && !g_fi_replaying && !pica_overlay_replaying()) eye_count[0]++;
+    if (!overlay_replaying && !ov_under_done[g_fi_replaying ? 1 : 0]) overlay_under_dim(id == 0x22F);
+    fi_draw_pre(id == 0x22F);   /* frame interpolation: the draw's uniforms kept, or moved toward the frame before's */
+    n_draws++; pica_sw_draw(id == 0x22F);
+    fi_draw_post();
+skipped:;
+    if (tfog || tst) { regs[0x0E0] = s0e0; regs[0x0E1] = s0e1; regs[0x105] = s105; regs[0x106] = s106; }
+}
+/* Thousands of these run a frame (a third of the GX thread's time on a Cortex-A57), so what is seldom on costs one look */
+static void write_reg(uint32_t id, uint32_t value, uint32_t mask) {
+    if (RARE(g_fi_replaying)) value = fi_remap_reg(id, value);   /* frame interpolation: the shadow VRAM */
+    if (RARE((id & ~1u) == 0x11C || (id & ~1u) == 0x22E)) write_reg_marks(id, value);
+    if (rec_on && !overlay_replaying && !g_fi_replaying) pica_overlay_rec(id, value, mask);
+    if (RARE(dump_f || reglog_n)) write_reg_tests(id, value, mask);
     if (id >= PICA_REG_COUNT) return;
-    if (id >= 0x0A8 && id <= 0x0B7 && value) {   /* procedural texture registers: say so the first time */
-        static int seen; if (!seen) { seen = 1; fprintf(stderr, "pica: first procedural texture register write %03x = %08x, list %u\n", id, value, n_lists); }
-    }
+    if (RARE(id - 0x0A8u < 0x10 && value)) write_reg_proctex(id, value);   /* procedural texture registers: say so the first time */
     /* immediate-mode vertices are drawn with the state they were sent under */
-    if (id < 0x232 || id > 0x235) pica_sw_imm_flush();
-    uint32_t m = (mask & 1 ? 0xffu : 0) | (mask & 2 ? 0xff00u : 0) | (mask & 4 ? 0xff0000u : 0) | (mask & 8 ? 0xff000000u : 0);
+    if (RARE(pica_imm_n) && (id < 0x232 || id > 0x235)) pica_sw_imm_flush();
+    const uint32_t m = byte_mask[mask & 15];
     regs[id] = (regs[id] & ~m) | (value & m);
     if (id >= 0x232 || (id >= 0x1C5 && id <= 0x1CF) || id == 0x0E6 || (id >= 0x0E8 && id <= 0x0EF)) pica_sw_write(id, regs[id]);
     /* any write starts the draw, whatever its value (as on the PICA and in Azahar): the game's effect library writes 0, and
        its particles (the world map's sparkle and rings as Mario jumps into a course, 2026-12-05) were never drawn */
-    if (id == 0x22E || id == 0x22F) {
-        {   /* first real use of fog / gas / stencil (none seen in the title, menus, trial flight or the first mission): say where */
-            static int seen[3]; int fm = regs[0x0E0] & 7, k = fm == 5 ? 0 : fm == 7 ? 1 : (regs[0x105] & 1) && (regs[0x116] & 3) == 3 ? 2 : -1;
-            if (k >= 0 && !seen[k]) { seen[k] = 1; static const char *nm[3] = { "fog", "gas (not implemented)", "stencil" };
-                fprintf(stderr, "pica: first draw with %s, list %u, color buffer %08x, 0x0E0=%08x 0x105=%08x 0x106=%08x\n", nm[k], n_lists, regs[0x11D] << 3, regs[0x0E0], regs[0x105], regs[0x106]); }
-            static int seen_pt;   /* texture unit 3 = procedural texture (not implemented; the game never looks up its uniforms) */
-            if ((regs[0x080] & 0x400) && !seen_pt) { seen_pt = 1;
-                fprintf(stderr, "pica: first draw with a procedural texture (not implemented), list %u, color buffer %08x, 0x080=%08x 0x0A8=%08x\n", n_lists, regs[0x11D] << 3, regs[0x080], regs[0x0A8]); }
-        }
-        /* renderer checks without a scene that uses these: PWR_TEST_FOG=1 forces fog on 3D draws (red, full at the far plane), PWR_TEST_STENCIL=1
-           lets only the first fragment drawn at each pixel through (stencil == 0, increment on pass) on D24S8 targets */
-        static int tfog = -1, tst; if (tfog < 0) { tfog = getenv("PWR_TEST_FOG") != NULL; tst = getenv("PWR_TEST_STENCIL") != NULL;
-            /* z-buffer depth sits at 0.99+ for most of a scene: no fog up to entry 127, which ramps to full fog over depth 0.992-1 */
-            if (tfog) for (int i = 0; i < 128; i++) { extern uint32_t fog_lut[128]; fog_lut[i] = 2047u << 13 | (i == 127 ? (uint32_t)-2047 & 0x1fff : 0); } }
-        uint32_t s0e0 = regs[0x0E0], s0e1 = regs[0x0E1], s105 = regs[0x105], s106 = regs[0x106];
-        if (tfog && (regs[0x107] & 1)) { regs[0x0E0] = (regs[0x0E0] & ~7u) | 5; regs[0x0E1] = 0x0000ff; }   /* depth-tested (3D) draws only */
-        if (tst) { regs[0x105] = 1 | 2 << 4 | 0xffu << 8 | 0u << 16 | 0xffu << 24; regs[0x106] = 3u << 8; }
-        pica_order_draw();
-        pica_overlay_draw_note();
-        if (pica_right_eye_skip()) { eye_count[1]++; goto skipped; }   /* the right eye, which only stereoscopic 3D shows */
-        if (f24(regs[0x043]) == 200.f && !g_fi_replaying && !pica_overlay_replaying()) eye_count[0]++;
-        if (!overlay_replaying && !ov_under_done[g_fi_replaying ? 1 : 0]) overlay_under_dim(id == 0x22F);
-        fi_draw_pre(id == 0x22F);   /* frame interpolation: the draw's uniforms kept, or moved toward the frame before's */
-        n_draws++; pica_sw_draw(id == 0x22F);
-        fi_draw_post();
-    skipped:;
-        if (tfog || tst) { regs[0x0E0] = s0e0; regs[0x0E1] = s0e1; regs[0x105] = s105; regs[0x106] = s106; }
-    }
+    if (id == 0x22E || id == 0x22F) { write_reg_draw(id); return; }
     if (id == 0x23C || id == 0x23D) jump_req = (int)(id - 0x23C);   /* a jump to command buffer 0 or 1 (pica_run_buf) */
+}
+
+/* The depth range of a draw (pica_vk.c, pica_gl.c: 0 to 1 unless changed here). A neighbouring area's terrain
+   (albw/neighbours.cpp: its vertices in its block) goes behind whatever the game draws itself, its depth range drawn
+   toward the far end by a quarter (the far end as the game's depth test has it: 0 for "greater", 1 for "less"), so where
+   both draw (the strips the game's own area reaches past its square, its low-detail copies of the areas around) the game's
+   pixels stay. Such a draw is told by any of its vertex buffers or textures: a mesh can take some of its attributes from a
+   buffer of the game's own. Frame interpolation's pictures draw from copies of the buffers: looked for where the game's
+   list has them (fi_draw_buffers). A piece with the game's own textures was not known by its copies, and lay over the
+   game's ground in every picture between, a pale square on the path by the weathervane below Link's house above 60 FPS;
+   OpenGL had none of this, and the square always (2026-12-12). */
+void pica_neighbour_depth(float range[2]) {
+    extern int albw_neighbour_draw(uint32_t va);
+    extern const uint32_t *fi_draw_buffers(void);
+    const uint32_t *const fb = fi_draw_buffers(), b200 = fb ? fb[0] : regs[0x200];
+    uint32_t va = 0;
+    for (int l = 0; l < 12 && !va; l++) {
+        const uint32_t off = fb ? fb[2 + l] : regs[0x203 + 3 * l];
+        if (!(regs[0x205 + 3 * l] >> 16 & 0xff) && !off) continue;   /* (a loader with nothing) */
+        const uint32_t a = pa_to_va(((b200 & 0x1fffffffu) << 3) + off);
+        if (a && albw_neighbour_draw(a)) va = a;
+    }
+    const int kind = va ? albw_neighbour_draw(va) : 0, trees = kind == 2;   /* (a tree by the border leans over it) */
+    static const uint16_t treg[3] = { 0x085, 0x095, 0x09D };
+    for (int u = 0; u < 3 && !va; u++) if (regs[0x080] >> u & 1) { const uint32_t a = pa_to_va(regs[treg[u]] << 3); if (a && albw_neighbour_draw(a)) va = a; }
+    {   /* PWR_ALBW_NEIGHBOUR_DRAWLOG=1: each second, the draws from the block by their depth test (a test) */
+        static int dl = -1; static unsigned nb[9], other; static double last;
+        if (dl < 0) dl = getenv("PWR_ALBW_NEIGHBOUR_DRAWLOG") != NULL;
+        if (dl) {
+            if (va) nb[(regs[0x107] & 1) ? (regs[0x107] >> 4 & 7) : 8]++; else other++;
+            struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); const double now = ts.tv_sec + ts.tv_nsec * 1e-9;
+            if (now - last > 1.) { last = now; fprintf(stderr, "nbdraw: block draws by depth func: never %u always %u eq %u ne %u lt %u le %u gt %u ge %u, no test %u; others %u\n",
+                                                       nb[0], nb[1], nb[2], nb[3], nb[4], nb[5], nb[6], nb[7], nb[8], other); memset(nb, 0, sizeof nb); other = 0; }
+        }
+    }
+    if (!va || !(regs[0x107] & 1)) return;
+    static float push = -1.f; if (push < 0.f) { const char *e = getenv("PWR_ALBW_NEIGHBOUR_PUSH"); push = e ? (float)atof(e) : .25f; }
+    static float far_push = -1.f; if (far_push < 0.f) { const char *e = getenv("PWR_ALBW_NEIGHBOUR_FAR"); far_push = e ? (float)atof(e) : .8f; }
+    const int deep = kind == 3 || albw_neighbour_draw(va) == 3;   /* (behind Death Mountain's canyon, still before the sky) */
+    const float by = deep ? far_push : trees ? .004f : push;   /* trees: where they stand, but for a hair (the game's own tree may stand at the very same place: the two showed in stripes) */
+    const uint32_t fn = regs[0x107] >> 4 & 7;
+    if (fn == 6 || fn == 7) range[1] = 1.f - by;   /* greater: the far end is 0 */
+    else if (fn == 4 || fn == 5) range[0] = by;    /* less: the far end is 1 */
 }
 
 /* buf holds the list's bytes: guest memory, or the copy gsp.c took when the game queued the list */
 void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     #define LW(a) ({ uint32_t w_; memcpy(&w_, buf + ((a) - va), 4); w_; })
     pthread_mutex_lock(&P);
-    n_lists++;
+    n_lists++; tex_keys_n = 0;
     { static int ll = -1; if (ll < 0) ll = getenv("PWR_PICA_LISTLOG") != NULL;   /* PWR_PICA_LISTLOG=1: address/size of every list */
       if (ll) fprintf(stderr, "pica: run list %u va %08x size %x\n", n_lists, va, size); }
     if (dump_list < 0) { const char *e = getenv("PWR_PICA_DUMP"); dump_list = e ? atol(e) : 0; }   /* dump list #N's writes */
@@ -195,6 +289,15 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     while (p + 8 <= end) {
         uint32_t param = LW(p), hdr = LW(p + 4);
         uint32_t id = hdr & 0xffff, mask = (hdr >> 16) & 15, extra = (hdr >> 20) & 0xff, consec = hdr >> 31;
+        if (extra && !consec && id - 0x2C1u < 8 && mask == 15 && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
+            /* a run of float uniform words to one port: what write_reg does with each, without asking again every time */
+            const uint8_t *more = buf + (p + 8 - va);
+            if (rec_on && !overlay_replaying) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            pica_sw_uniforms(&param, 1); pica_sw_uniforms(more, extra);
+            memcpy(&regs[id], more + 4 * (extra - 1), 4);
+            p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
+            continue;
+        }
         write_reg(id, param, mask);
         p += 8;
         for (uint32_t i = 0; i < extra && jump_req < 0; i++, p += 4) write_reg(consec ? id + 1 + i : id, LW(p), mask);
@@ -300,7 +403,6 @@ static int touch_area; static uint32_t touch_used;   /* the touch screen's buffe
                                                        recorded copies into, bytes taken */
 static uint32_t rec_base_rows, rec_ready_base_rows;   /* the touch screen's first line in the buffer (80) */
 static uint32_t top_fb[5], top_fb_ok;                  /* the top screen's 0x116, 0x117, 0x11C, 0x11D, 0x11E at its last draw */
-static int last_was_bottom = 1;                        /* the last transfer was the touch screen's: the next top one is a left eye */
 /* Stereoscopic 3D (#4; 3DNewLand #8): the right eye's 0x116... as top_fb, from its draws (those between the left eye's
    transfer and its own). What is drawn into the left eye from the touch screen (the menus, the map, the rupees) is drawn
    into the right one too, or it showed in one eye only. */
@@ -308,19 +410,25 @@ static uint32_t top_fb_r[5]; static int top_fb_r_ok, right_eye_next;
 static int overlay_shown_left;   /* this frame's left eye got the touch screen's menu */
 static int ov_right_eye;         /* overlay_replay into the right eye: reported for the left one already */
 static float ov_sx = 1.f, ov_sy = 1.f, ov_x0, ov_y0;   /* the placement in use while replaying */
-static void rec_push(uint32_t id, uint32_t value, uint32_t mask) {
-    if (rec_n == rec_cap) {
+static __attribute__((noinline)) int rec_grow(void);
+static inline void rec_push(uint32_t id, uint32_t value, uint32_t mask) {
+    if (RARE(rec_n == rec_cap) && !rec_grow()) return;
+    rec_cur[rec_n++] = (RecWrite){ (uint16_t)id, (uint8_t)mask, value };
+}
+static int rec_grow(void) {
+    {
         size_t cap = rec_cap ? rec_cap * 2 : 16384;
-        if (cap > (1u << 22)) { rec_on = 0; return; }   /* far more than a menu draws */
-        RecWrite *p = realloc(rec_cur, cap * sizeof *p); if (!p) { rec_on = 0; return; }
+        if (cap > (1u << 22)) { rec_on = 0; return 0; }   /* far more than a menu draws */
+        RecWrite *p = realloc(rec_cur, cap * sizeof *p); if (!p) { rec_on = 0; return 0; }
         rec_cur = p; rec_cap = cap;
     }
-    rec_cur[rec_n++] = (RecWrite){ (uint16_t)id, (uint8_t)mask, value };
+    return 1;
 }
 /* The touch screen's frame told by its textures: each draw's texture 0 (its first level's bytes, size and format) as a
    key (FNV-1a), the frame's keys kept (at most 64); screen.cpp decides from them which screen it is (albw_overlay_frame).
    Content, not addresses: the same for every player and session. PWR_ALBW_OVSIG=1 logs a frame's keys when they change. */
 static uint32_t sig_cur[64], sig_ready[64]; static int sig_cur_n, sig_ready_n;
+static int sig_covered;   /* the touch screen's last draw is a solid black over all of it: nothing drawn there shows */
 static uint32_t tex_key(void) {
     if (!(regs[0x080] & 1)) return 0;
     static const uint8_t bits[16] = { 32, 24, 16, 16, 16, 16, 16, 8, 8, 8, 4, 4, 4, 8, 0, 0 };
@@ -330,19 +438,38 @@ static uint32_t tex_key(void) {
     if (size > 0x10000u) size = 0x10000u;
     const uint32_t va = pa_to_va((regs[0x085] & 0x0fffffffu) << 3);
     if (!va || va < 0x00100000u) return 0;
+    /* (once for each texture in a command list, not for each draw with it: the GPU reads it during the list, so the game
+       leaves it alone; pica_run_buf and pica_overlay_transfer forget them) */
+    for (int i = 0; i < tex_keys_n; i++) if (tex_keys[i].va == va && tex_keys[i].dim == dim && tex_keys[i].fmt == fmt) return tex_keys[i].key;
     uint32_t hsh = 2166136261u ^ (w << 20 | h << 8 | fmt);
     const uint8_t *p = g_mem + va;
     for (uint32_t i = 0; i < size; i += 4) { uint32_t v; memcpy(&v, p + i, 4); hsh = (hsh ^ v) * 16777619u; }
-    return hsh ? hsh : 1;
+    if (!hsh) hsh = 1;
+    if (tex_keys_n < (int)(sizeof tex_keys / sizeof *tex_keys)) { tex_keys[tex_keys_n].va = va; tex_keys[tex_keys_n].dim = dim; tex_keys[tex_keys_n].fmt = fmt; tex_keys[tex_keys_n++].key = hsh; }
+    return hsh;
 }
 uint32_t pica_tex_key(void) { return tex_key(); }   /* (pica_sw.c: the top screen's draws left out by their texture) */
-static void pica_overlay_draw_note(void) {
+/* How far the game has faded the top screen out: the plain black sheet it lays over both screens as it leaves an area (a draw
+   without a texture over all of the screen, its vertices' alpha the fade), 0 without one. The last whole picture's
+   (pica_fade: albw/neighbours.cpp, the land round the area stays until the fade hides it). */
+static volatile float fade_shown; static float fade_now;
+static void pica_fade_note(int indexed) {
+    extern float pica_fade_draw(int indexed);
+    if (overlay_replaying || g_fi_replaying || (regs[0x080] & 7) || regs[0x228] != 6 || f24(regs[0x043]) != 200.f) return;
+    const float a = pica_fade_draw(indexed);
+    if (a > fade_now) fade_now = a;
+}
+float pica_fade(void) { return fade_shown; }
+static void pica_overlay_draw_note(int indexed) {
     if (overlay_replaying || g_fi_replaying) return;
-    if (rec_on && sig_cur_n < 64) {
+    if (rec_on) {
         const uint32_t k = tex_key();
+        extern int pica_touch_cover_draw(int indexed);
+        if (k == 0xdc38d7a7u) { if (pica_touch_cover_draw(indexed)) sig_covered = 1; }   /* (a dim after it changes nothing) */
+        else if (k) sig_covered = 0;   /* (nor a draw without a texture: the plain black sheet the game fades both screens with) */
         int seen = 0;
         for (int i = 0; i < sig_cur_n; i++) seen |= sig_cur[i] == k;
-        if (k && !seen) sig_cur[sig_cur_n++] = k;
+        if (k && !seen && sig_cur_n < 64) sig_cur[sig_cur_n++] = k;
     }
     const uint32_t fh = ((regs[0x11E] >> 12) & 0x3ff) + 1, fw = regs[0x11E] & 0x7ff;
     if (fw == 240 && fh == 400 && !rec_on) { top_fb[0] = regs[0x116]; top_fb[1] = regs[0x117]; top_fb[2] = regs[0x11C]; top_fb[3] = regs[0x11D]; top_fb[4] = regs[0x11E]; top_fb_ok = 1; }
@@ -454,7 +581,7 @@ static void hud_depth_reset(void) {
 static int overlay_card_drawing;   /* the cards are the port's own, never left out */
 /* The course's HUD from the touch screen on the top screen (hud_replay): its draws looked at first (hud_classify: each
    one's box, nothing drawn), then drawn by group, each group placed on its own. */
-enum { HUD_NONE = -1, HUD_RING, HUD_NAME, HUD_MEDALS, HUD_LIVES, HUD_GROUPS };
+enum { HUD_NONE = -1, HUD_RING, HUD_NAME, HUD_MEDALS, HUD_LIVES, HUD_MAP, HUD_GROUPS };   /* (here: the rupees, the X and Y slots, -, the minimap) */
 #define HUD_MAX_DRAWS 256
 static int hud_classify, hud_placing, hud_draw;   /* the passes; the draw being replayed (its index) */
 /* pica_sw.c: the placing pass's draws (each in a group, every vertex in front: hud_classify's boxes) need no shading on
@@ -464,6 +591,8 @@ static float hud_box[HUD_MAX_DRAWS][4]; static signed char hud_group[HUD_MAX_DRA
 static uint32_t hud_key[HUD_MAX_DRAWS];   /* each draw's texture key (tex_key: screen.cpp's groups go by it) */
 static uint32_t hud_tex[HUD_MAX_DRAWS], hud_cb[HUD_MAX_DRAWS], hud_dim[HUD_MAX_DRAWS], hud_fmt[HUD_MAX_DRAWS];   /* (PWR_ALBW_HUDLOG=2: each draw's texture, 0x085, and color buffer as
                                                                     its lists set it, 0x11D) */
+static uint32_t hud_scis[HUD_MAX_DRAWS][3], hud_blend[HUD_MAX_DRAWS];   /* each draw's scissor as its lists set it (0x065 to 0x067), its blending (0x101) */
+static signed char hud_ground[HUD_MAX_DRAWS]; static float hud_window[4];   /* the minimap's ground (screen.cpp albw_hud_map), drawn see-through and cut to its window (clip units) */
 static float hud_place[HUD_GROUPS][4];   /* each group's scale (across, along) and offset (x0, y0), as ov_sx, ov_sy, ov_x0, ov_y0 */
 static int hud_shown;   /* the game's last frame had it (frame interpolation's pictures do as it did: pica_overlay_hud_shown) */
 int pica_overlay_hud_shown(void) { return hud_shown; }
@@ -846,6 +975,7 @@ static void hud_run(int classify) {
     for (size_t i = 0; i < rec_ready_n; i++) {
         const RecWrite *w = &rec_ready[i];
         const uint32_t id = w->id, m = w->mask;
+        if (id >= 0x230) { write_reg(id, w->value, m); continue; }   /* (no target, viewport, scissor or draw up there) */
         if (id == 0x11D) L11D = w->value;
         if (target_reg(id)) continue;
         const uint32_t M = (m & 1 ? 0xffu : 0) | (m & 2 ? 0xff00u : 0) | (m & 4 ? 0xff0000u : 0) | (m & 8 ? 0xff000000u : 0);
@@ -857,7 +987,8 @@ static void hud_run(int classify) {
         if (id == 0x067) { L067 = (L067 & ~M) | (w->value & M); continue; }
         if (id == 0x22E || id == 0x22F) {
             hud_draw++;
-            if (classify && hud_draw < HUD_MAX_DRAWS) { hud_tex[hud_draw] = regs[0x085]; hud_cb[hud_draw] = L11D; hud_dim[hud_draw] = regs[0x082]; hud_fmt[hud_draw] = regs[0x08E] & 15; hud_key[hud_draw] = tex_key(); }
+            if (classify && hud_draw < HUD_MAX_DRAWS) { hud_tex[hud_draw] = regs[0x085]; hud_cb[hud_draw] = L11D; hud_dim[hud_draw] = regs[0x082]; hud_fmt[hud_draw] = regs[0x08E] & 15; hud_key[hud_draw] = tex_key();
+                hud_scis[hud_draw][0] = L065; hud_scis[hud_draw][1] = L066; hud_scis[hud_draw][2] = L067; hud_blend[hud_draw] = regs[0x101]; }
             /* (a draw in no group is not started: nothing of it shaded) */
             if (!classify && (hud_draw >= HUD_MAX_DRAWS || hud_group[hud_draw] == HUD_NONE)) continue;
             if (!classify) {   /* its group's place */
@@ -873,6 +1004,20 @@ static void hud_run(int classify) {
             /* (its depth test and writes as its lists set them, against a depth buffer cleared first: hud_depth_reset) */
             static int no_depth = -1; if (no_depth < 0) no_depth = getenv("PWR_ALBW_HUD_NO_DEPTH") != NULL;   /* (=1: off, the old way; a test) */
             if (!classify && no_depth) write_reg(0x107, regs[0x107] & ~0x1001u, 0xf);
+            if (!classify && hud_ground[hud_draw]) {   /* the minimap's ground: by the blend constant's alpha, in its window */
+                extern float albw_hud_map_opacity(void);
+                const uint32_t bl = regs[0x101], kc = regs[0x103];
+                const int wx0 = (int)lroundf((hud_window[0] + 1.f) * 120.f), wx1 = (int)lroundf((hud_window[1] + 1.f) * 120.f) - 1;
+                const int wy0 = (int)lroundf((hud_window[2] + 1.f) * 160.f), wy1 = (int)lroundf((hud_window[3] + 1.f) * 160.f) - 1;
+                write_reg(0x065, 3, 0xf);
+                write_reg(0x066, overlay_reg(0x066, (uint32_t)wy0 << 16 | (uint32_t)wx0), 0xf);
+                write_reg(0x067, overlay_reg(0x067, (uint32_t)wy1 << 16 | (uint32_t)wx1), 0xf);
+                write_reg(0x101, 0x76DC0000u, 0xf);
+                write_reg(0x103, (uint32_t)lroundf(albw_hud_map_opacity() * 255.f) << 24, 0xf);
+                write_reg(id, w->value, m);
+                write_reg(0x101, bl, 0xf); write_reg(0x103, kc, 0xf);
+                continue;
+            }
         }
         write_reg(id, w->value, m);
     }
@@ -909,11 +1054,15 @@ static int hud_replay(void) {
         if (hud_boxed[i]) {   /* (the game's groups: screen.cpp) */
             extern int albw_hud_group(uint32_t key, const float box[4]);
             const int whole = b[0] <= -.97f && b[1] >= .97f && b[2] <= -.97f && b[3] >= .97f;
-            g = whole ? HUD_NONE : albw_hud_group(hud_key[i], b);
+            extern int albw_hud_map(int draw, uint32_t key, const float box[4], const uint32_t scissor[3], float window[4]);
+            const int map = albw_hud_map(i, hud_key[i], b, hud_scis[i], hud_window);
+            hud_ground[i] = map == 1;
+            g = map ? HUD_MAP : whole ? HUD_NONE : albw_hud_group(hud_key[i], b);
             if (g < 0 || g >= HUD_GROUPS) g = HUD_NONE;
         }
         hud_group[i] = (signed char)g;
-        if (g != HUD_NONE) {
+        if (g == HUD_MAP) memcpy(gb[g], hud_window, sizeof hud_window);   /* (its window, whatever its draws reach) */
+        else if (g != HUD_NONE) {
             if (b[0] < gb[g][0]) gb[g][0] = b[0]; if (b[1] > gb[g][1]) gb[g][1] = b[1];
             if (b[2] < gb[g][2]) gb[g][2] = b[2]; if (b[3] > gb[g][3]) gb[g][3] = b[3];
         }
@@ -939,7 +1088,7 @@ static int hud_replay(void) {
                 for (int i = 0; i < n; i++) {
                     const float *b = hud_box[i];
                     if (!hud_boxed[i]) { fprintf(stderr, "  draw %d: no box (a vertex at w <= 0, or none), tex %08x cb %08x\n", i, hud_tex[i] << 3, hud_cb[i] << 3); continue; }
-                    fprintf(stderr, "  draw %d: x %.3f..%.3f y %.3f..%.3f tex %08x cb %08x -> %s\n", i, b[0], b[1], b[2], b[3], hud_tex[i] << 3, hud_cb[i] << 3, hud_group[i] == HUD_RING ? "ring" : hud_group[i] == HUD_NONE ? "none" : "other");
+                    fprintf(stderr, "  draw %d: x %.3f..%.3f y %.3f..%.3f key %08x scissor %u %08x %08x blend %08x tex %08x cb %08x -> %s\n", i, b[0], b[1], b[2], b[3], hud_key[i], hud_scis[i][0], hud_scis[i][1], hud_scis[i][2], hud_blend[i], hud_tex[i] << 3, hud_cb[i] << 3, hud_group[i] == HUD_RING ? "ring" : hud_group[i] == HUD_NONE ? "none" : "other");
                 }
                 strcpy(last, cur);
             }
@@ -969,7 +1118,7 @@ static int hud_replay(void) {
         if (told < 8 || (every && look)) {
             told++;
             fprintf(stderr, "hud: timer x %.3f..%.3f y %.3f..%.3f; %d draws;", tb[0], tb[1], tb[2], tb[3], n);
-            static const char *const name[HUD_GROUPS] = { "ring", "name", "medals", "lives" };
+            static const char *const name[HUD_GROUPS] = { "ring", "name", "medals", "lives", "map" };
             for (int g = 0; g < HUD_GROUPS; g++) fprintf(stderr, " %s x %.2f..%.2f y %.2f..%.2f scale %.3f %.3f at %.1f %.1f;", name[g], gb[g][0], gb[g][1], gb[g][2], gb[g][3],
                                                        hud_place[g][0], hud_place[g][1], hud_place[g][2], hud_place[g][3]);
             fputc('\n', stderr);
@@ -1003,10 +1152,14 @@ static void overlay_eye_right(int on) {
     if (on) { memcpy(keep, top_fb, sizeof keep); memcpy(top_fb, top_fb_r, sizeof keep); } else memcpy(top_fb, keep, sizeof keep);
     ov_right_eye = on;
 }
+/* A picture between two of the game's frames gets the touch screen's menu as its frame had it, if the touch screen still has
+   it: its frame's touch screen has come since. As a menu closed, a picture had what came after it, the map with the menu
+   on its way out, whole in the view's middle (2026-12-29, 120 fps). */
+int pica_overlay_between(void) { return fi_frame_menu() && albw_overlay_wanted(); }
 /* the draws now are the right eye's, shown, and the left one had the touch screen's menu or HUD this frame */
 static int right_eye_wants(int shown) {
     extern int video_stereo(void);
-    return !last_was_bottom && right_eye_next && top_fb_r_ok && shown && video_stereo();
+    return !left_eye_next && right_eye_next && top_fb_r_ok && shown && video_stereo();
 }
 static void overlay_under_dim(int indexed) {
     static int off = -1; if (off < 0) off = getenv("PWR_ALBW_NO_UNDER_DIM") != NULL;   /* (=1: the menu after the frame, as before; a test) */
@@ -1014,11 +1167,11 @@ static void overlay_under_dim(int indexed) {
     if (off || !top_fb_ok || !rec_ready_n || !rec_ready_draws) return;
     extern int pica_top_dim_draw(int indexed);
     const int dim = pica_top_dim_draw(indexed);
-    if (lg && dim) { static unsigned n; if (n++ < 5000) fprintf(stderr, "under: dim, fi %d, last_was_bottom %d, menu %d/%d\n", g_fi_replaying, last_was_bottom, fi_frame_menu(), albw_overlay_wanted()); }
+    if (lg && dim) { static unsigned n; if (n++ < 5000) fprintf(stderr, "under: dim, fi %d, left eye's %d, menu %d/%d\n", g_fi_replaying, left_eye_next, fi_frame_menu(), albw_overlay_wanted()); }
     /* (the game's frame: its left eye's, as after it, pica_overlay_transfer; a picture between: as the game's frame had it) */
     extern int albw_touch_dimmed(void);   /* (the game dims its touch screen too: else the menu stays bright, after the frame) */
     const int right = !g_fi_replaying && right_eye_wants(overlay_shown_left);
-    if (!dim || !(g_fi_replaying ? fi_frame_menu() : right || (last_was_bottom && albw_overlay_wanted())) || !albw_touch_dimmed()) return;
+    if (!dim || !(g_fi_replaying ? pica_overlay_between() : right || (left_eye_next && albw_overlay_wanted())) || !albw_touch_dimmed()) return;
     static int told; if (!told) { told = 1; fprintf(stderr, "pica: the touch screen's menu drawn under the top screen's dim\n"); }
     ov_under = 1; ov_under_done[g_fi_replaying ? 1 : 0] = 1;
     if (right) overlay_eye_right(1);
@@ -1032,12 +1185,13 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
     const uint32_t w = out_dim & 0xffff, h = out_dim >> 16;
     if ((in_dim & 0xffff) != 240 || w != 240 || (h != 400 && h != 320)) return;
     pthread_mutex_lock(&P);
+    tex_keys_n = 0;
     { static int lg = -1; if (lg < 0) lg = getenv("PWR_ALBW_UNDERLOG") != NULL; static unsigned n;   /* (PWR_ALBW_UNDERLOG=1, a test) */
       if (lg && h == 400 && n++ < 5000) fprintf(stderr, "under: transfer, picture between %d, drawn under %d, menu %d\n", g_fi_replaying, ov_under_done[g_fi_replaying ? 1 : 0],
                                                g_fi_replaying ? fi_frame_menu() : albw_overlay_wanted()); }
     if (g_fi_replaying) {   /* frame interpolation's picture: the menu drawn into it too, nothing else changed */
         const uint32_t cb = fi_remap_va(pa_to_va((top_fb[3] & 0x0fffffffu) << 3));
-        if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && fi_frame_menu()) {   /* (as the game's frame had it) */
+        if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && pica_overlay_between()) {
             if (!ov_under_done[1]) overlay_replay();   /* (drawn already, under the top screen's dim) */
             if (pica_vk_enabled()) pica_vk_flush();
         } else if (h == 400 && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && fi_frame_hud()) {   /* the course's HUD too */
@@ -1049,7 +1203,7 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
     }
     if (h == 400) {   /* a top screen (an eye): the touch screen's last frame drawn into the left eye's, then its next kept */
         const uint32_t cb = pa_to_va((top_fb[3] & 0x0fffffffu) << 3);
-        const int left_eye = last_was_bottom;
+        const int left_eye = g_pica_top_eye == 0;
         int shown = 0;
         int hud = 0;
         if (left_eye && top_fb_ok && cb == in && rec_ready_n && rec_ready_draws && albw_overlay_wanted()) {
@@ -1073,11 +1227,12 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
         if (left_eye) overlay_shown_left = shown;
         right_eye_next = left_eye; if (left_eye) top_fb_r_ok = 0;   /* (the right eye's draws come next, if any) */
         ov_under_done[0] = 0;
+        fade_shown = fade_now; fade_now = 0.f;
         { extern void pica_top_dim_reset(int picture); pica_top_dim_reset(0); }
-        last_was_bottom = 0;
+        left_eye_next = 0; after_right = !left_eye && !eyes_by_touch();
         rec_on = 1; rec_n = 0; rec_draws = 0;   /* the touch screen's writes come next (after the right eye's, if any) */
         touch_used = 0;
-        sig_cur_n = 0;
+        sig_cur_n = sig_covered = 0;
     } else {   /* the touch screen: its writes since the last top transfer are its frame */
         if (rec_on && rec_draws) {
             RecWrite *t = rec_ready; size_t tc = rec_ready_cap;
@@ -1105,13 +1260,24 @@ void pica_overlay_transfer(uint32_t in, uint32_t in_dim, uint32_t out_dim) {
                 fprintf(stderr, "\n");
             }
             memcpy(sig_ready, sig_cur, sizeof sig_cur); sig_ready_n = sig_cur_n;
-            albw_overlay_textures(sig_ready, sig_ready_n);
+            albw_overlay_textures(sig_ready, sig_ready_n, sig_covered);
         }
-        sig_cur_n = 0;
+        sig_cur_n = sig_covered = 0;
         rec_on = 0; rec_n = 0; rec_draws = 0;
-        last_was_bottom = 1;
+        if (g_pica_eye_log && !after_right && left_eye_next) fprintf(stderr, "eyes: the touch screen's picture after a draw taken for a new frame's\n");
+        left_eye_next = 1; after_right = 0;
     }
     pthread_mutex_unlock(&P);
+}
+int pica_touch_viewport(void) { return f24(regs[0x041]) == 120.f && f24(regs[0x043]) == 160.f; }   /* (frame_interp.c) */
+/* a draw right after the right eye was sent out: one into the whole top screen begins a new frame, without the touch
+   screen's (the game behind). What was kept since is no touch screen's, and the HUD's frame (pica_sw.c) ends here. */
+static void top_frame_begins(void) {
+    if (f24(regs[0x041]) != 120.f || f24(regs[0x043]) != 200.f || (regs[0x11E] & 0x7ff) != 240 || ((regs[0x11E] >> 12) & 0x3ff) + 1 != 400) return;
+    after_right = 0; left_eye_next = 1;
+    rec_on = 0; rec_n = 0; rec_draws = 0; sig_cur_n = sig_covered = 0;
+    { extern unsigned g_pica_ui_frame; g_pica_ui_frame++; }
+    if (!g_frames_no_touch++) fprintf(stderr, "pica: the game leaves its touch screen out of a frame when it falls behind (its menus stay from the frame before)\n");
 }
 
 /* The touch screen's draws replayed a frame later (overlay_replay, hud_replay) read their vertices from copies taken as
@@ -1140,7 +1306,8 @@ static void rec_draw(uint32_t id, uint32_t value, uint32_t mask) {
     if (id == 0x22F) rec_push(0x227, b227, 0xf);
     for (int l = 0; l < 12; l++) rec_push(0x203 + 3 * l, regs[0x203 + 3 * l], 0xf);
 }
-void pica_overlay_rec(uint32_t id, uint32_t value, uint32_t mask) {
-    if (rec_on && !overlay_replaying && !g_fi_replaying && (id == 0x22E || id == 0x22F)) { rec_draw(id, value, mask); return; }
-    if (rec_on && !overlay_replaying && !g_fi_replaying && (id < 0x238 || id > 0x23D)) rec_push(id, value, mask);   /* (jumps are followed: their targets' writes come in order) */
+static void pica_overlay_rec(uint32_t id, uint32_t value, uint32_t mask) {
+    /* (write_reg and pica_run_buf ask first: rec_on, and neither replay) */
+    if (RARE(id == 0x22E || id == 0x22F)) { rec_draw(id, value, mask); return; }
+    if (id < 0x238 || id > 0x23D) rec_push(id, value, mask);   /* (jumps are followed: their targets' writes come in order) */
 }

@@ -1,0 +1,363 @@
+class 006CAE5C NpcGhostGanonStateBase
+class 006CAF78 NpcPriestGirlStateBase
+class 006CB094 NpcSahasrahlaStateBase
+class 006CB1B0 NpcShadowLinkStateBase
+class 006CB2CC NpcCrossOldManStateBase
+class 006CB3E8 NpcFortuneStateBase
+class 006CB504 NpcGameOctorokStateBase
+class 006CB620 NpcMountaineerStateBase
+class 006CB73C NpcShopManBombStateBase
+class 006CB858 NpcTurtleMotherStateBase
+class 006CB974 NpcZoraQueenBigStateBase
+class 006CBA90 NpcFairyBigRupeeStateBase
+class 006CBBAC NpcShopManKinStaStateBase
+class 006CBCC8 NpcShopManRentalStateBase
+class 006CBDE4 NpcZoraAttendantStateBase
+class 006CC01C NpcZoraQueenSmallStateBase
+class 006CC138 NpcGameStadiumStateBase
+class 006CC254 NpcGameGiriGiriStateBase
+class 006CC370 NpcGameTreasureStateBase
+class 006CC48C NpcShopManMagicStateBase
+class 006CC5A8 NpcShopManItemStateBase
+class 006CC6C4 NpcBlacksmithWifeUraStateBase
+class 006CC7E0 NpcMilkBarMasterStateBase
+class 006CC8FC NpcTreasureHunterStateBase
+class 006CCA18 NpcInpaStateBase
+class 006CCB34 NpcHildaStateBase
+class 006CCC50 NpcHinoxStateBase
+class 006CCD6C NpcMapleStateBase
+same S_0062C3F0 C_006E5394
+same S_0062C618 C_006E5394
+same S_0062C82C C_006E5394
+same S_0062E30C C_006D98CC
+same S_0062E534 C_006D98CC
+same S_0062E748 C_006D98CC
+same S_0062BD1C C_006E5394
+same S_0062DC38 C_006D98CC
+file C_006CAE5C Actor/Npc/NpcGhostGanonStateBase
+file C_006CAF78 Actor/Npc/NpcPriestGirlStateBase
+file C_006CB094 Actor/Npc/NpcSahasrahlaStateBase
+file C_006CB1B0 Actor/Npc/NpcShadowLinkStateBase
+file C_006CB2CC Actor/Npc/NpcCrossOldManStateBase
+file C_006CB3E8 Actor/Npc/NpcFortuneStateBase
+file C_006CB504 Actor/Npc/NpcGameOctorokStateBase
+file C_006CB620 Actor/Npc/NpcMountaineerStateBase
+file C_006CB73C Actor/Npc/NpcShopManBombStateBase
+file C_006CB858 Actor/Npc/NpcTurtleMotherStateBase
+file C_006CB974 Actor/Npc/NpcZoraQueenBigStateBase
+file C_006CBA90 Actor/Npc/NpcFairyBigRupeeStateBase
+file C_006CBBAC Actor/Npc/NpcShopManKinStaStateBase
+file C_006CBCC8 Actor/Npc/NpcShopManRentalStateBase
+file C_006CBDE4 Actor/Npc/NpcZoraAttendantStateBase
+file C_006CC01C Actor/Npc/NpcZoraQueenSmallStateBase
+file C_006CC138 Actor/Npc/NpcGameStadiumStateBase
+file C_006CC254 Actor/Npc/NpcGameGiriGiriStateBase
+file C_006CC370 Actor/Npc/NpcGameTreasureStateBase
+file C_006CC48C Actor/Npc/NpcShopManMagicStateBase
+file C_006CC5A8 Actor/Npc/NpcShopManItemStateBase
+file C_006CC6C4 Actor/Npc/NpcBlacksmithWifeUraStateBase
+file C_006CC7E0 Actor/Npc/NpcMilkBarMasterStateBase
+file C_006CC8FC Actor/Npc/NpcTreasureHunterStateBase
+file C_006CCA18 Actor/Npc/NpcInpaStateBase
+file C_006CCB34 Actor/Npc/NpcHildaStateBase
+file C_006CCC50 Actor/Npc/NpcHinoxStateBase
+file C_006CCD6C Actor/Npc/NpcMapleStateBase
+note NpcGhostGanonStateBase The same template as NpcStateBase, made for NpcGhostGanon: a state machine that speaking and events switch.
+note NpcPriestGirlStateBase The same template as NpcStateBase, made for NpcPriestGirl: a state machine that speaking and events switch.
+note NpcSahasrahlaStateBase The same template as NpcStateBase, made for NpcSahasrahla: a state machine that speaking and events switch.
+note NpcShadowLinkStateBase The same template as NpcStateBase, made for NpcShadowLink: a state machine that speaking and events switch.
+note NpcCrossOldManStateBase The same template as NpcStateBase, made for NpcCrossOldMan: a state machine that speaking and events switch.
+note NpcFortuneStateBase The same template as NpcStateBase, made for the fortune-tellers (NpcFortuneBase): a state machine that speaking and events switch.
+note NpcGameOctorokStateBase The same template as NpcStateBase, made for NpcGameOctorok: a state machine that speaking and events switch.
+note NpcMountaineerStateBase The same template as NpcStateBase, made for NpcMountaineer: a state machine that speaking and events switch.
+note NpcShopManBombStateBase The same template as NpcStateBase, made for NpcShopManBomb: a state machine that speaking and events switch.
+note NpcTurtleMotherStateBase The same template as NpcStateBase, made for NpcTurtleMother: a state machine that speaking and events switch.
+note NpcZoraQueenBigStateBase The same template as NpcStateBase, made for NpcZoraQueenBig: a state machine that speaking and events switch.
+note NpcFairyBigRupeeStateBase The same template as NpcStateBase, made for NpcFairyBigRupee: a state machine that speaking and events switch.
+note NpcShopManKinStaStateBase The same template as NpcStateBase, made for NpcShopManKinSta: a state machine that speaking and events switch.
+note NpcShopManRentalStateBase The same template as NpcStateBase, made for NpcShopManRental: a state machine that speaking and events switch.
+note NpcZoraAttendantStateBase The same template as NpcStateBase, made for NpcZoraAttendant: a state machine that speaking and events switch.
+note NpcZoraQueenSmallStateBase The same template as NpcStateBase, made for NpcZoraQueenSmall: a state machine that speaking and events switch.
+note NpcGameStadiumStateBase The same template as NpcStateBase, made for the people of the Octoball Derby (NpcGameStadium, NpcGameStadiumGirl): a state machine that speaking and events switch.
+note NpcGameGiriGiriStateBase The same template as NpcStateBase, made for NpcGameGiriGiri and NpcGameGiriGiriUra: a state machine that speaking and events switch.
+note NpcGameTreasureStateBase The same template as NpcStateBase, made for NpcGameTreasure and NpcGameTreasureUra: a state machine that speaking and events switch.
+note NpcShopManMagicStateBase The same template as NpcStateBase, made for NpcShopManMagic and NpcShopManMagicUra: a state machine that speaking and events switch.
+note NpcShopManItemStateBase The same template as NpcStateBase, made for the shopkeepers from NpcShopManItem to NpcShopManStallkeeper: a state machine that speaking and events switch.
+note NpcBlacksmithWifeUraStateBase The same template as NpcStateBase, made for NpcBlacksmithWifeUra: a state machine that speaking and events switch.
+note NpcMilkBarMasterStateBase The same template as NpcStateBase, made for NpcMilkBarMaster and NpcMilkBarMasterUra: a state machine that speaking and events switch.
+note NpcTreasureHunterStateBase The same template as NpcStateBase, made for the treasure hunters (NpcTreasureHunterDark, Grave and Light): a state machine that speaking and events switch.
+note NpcInpaStateBase The same template as NpcStateBase, made for NpcInpa: a state machine that speaking and events switch.
+note NpcHildaStateBase The same template as NpcStateBase, made for NpcHilda: a state machine that speaking and events switch.
+note NpcHinoxStateBase The same template as NpcStateBase, made for NpcHinox: a state machine that speaking and events switch.
+note NpcMapleStateBase The same template as NpcStateBase, made for NpcMaple: a state machine that speaking and events switch.
+note 00625B9C Goes on with the event where the character speaks, without turning to the player first.
+note 00635180 Goes on with the event where the character speaks, without turning to the player first.
+note NpcPriestGirlStateBase.mKind Belongs to NpcPriestGirl, whose fields begin in the space that is left here; 10 is the one in the Chamber of Sages.
+note NpcInpaStateBase.mKind Belongs to NpcInpa, whose fields begin in the space that is left here; 10 is the one in the Chamber of Sages.
+note NpcZoraQueenSmallStateBase.mKind Belongs to NpcZoraQueenSmall, whose fields begin in the space that is left here; 10 is the one in the Chamber of Sages.
+field NpcGhostGanonStateBase 984 s32 mFirstState
+field NpcGhostGanonStateBase 988 u8 mTalkPhase
+field NpcPriestGirlStateBase 984 s32 mFirstState
+field NpcPriestGirlStateBase 988 u8 mTalkPhase
+field NpcSahasrahlaStateBase 984 s32 mFirstState
+field NpcSahasrahlaStateBase 988 u8 mTalkPhase
+field NpcShadowLinkStateBase 984 s32 mFirstState
+field NpcShadowLinkStateBase 988 u8 mTalkPhase
+field NpcCrossOldManStateBase 984 s32 mFirstState
+field NpcCrossOldManStateBase 988 u8 mTalkPhase
+field NpcFortuneStateBase 984 s32 mFirstState
+field NpcFortuneStateBase 988 u8 mTalkPhase
+field NpcGameOctorokStateBase 984 s32 mFirstState
+field NpcGameOctorokStateBase 988 u8 mTalkPhase
+field NpcMountaineerStateBase 984 s32 mFirstState
+field NpcMountaineerStateBase 988 u8 mTalkPhase
+field NpcShopManBombStateBase 984 s32 mFirstState
+field NpcShopManBombStateBase 988 u8 mTalkPhase
+field NpcTurtleMotherStateBase 984 s32 mFirstState
+field NpcTurtleMotherStateBase 988 u8 mTalkPhase
+field NpcZoraQueenBigStateBase 984 s32 mFirstState
+field NpcZoraQueenBigStateBase 988 u8 mTalkPhase
+field NpcFairyBigRupeeStateBase 984 s32 mFirstState
+field NpcFairyBigRupeeStateBase 988 u8 mTalkPhase
+field NpcShopManKinStaStateBase 984 s32 mFirstState
+field NpcShopManKinStaStateBase 988 u8 mTalkPhase
+field NpcShopManRentalStateBase 984 s32 mFirstState
+field NpcShopManRentalStateBase 988 u8 mTalkPhase
+field NpcZoraAttendantStateBase 984 s32 mFirstState
+field NpcZoraAttendantStateBase 988 u8 mTalkPhase
+field NpcZoraQueenSmallStateBase 984 s32 mFirstState
+field NpcZoraQueenSmallStateBase 988 u8 mTalkPhase
+field NpcGameStadiumStateBase 984 s32 mFirstState
+field NpcGameStadiumStateBase 988 u8 mTalkPhase
+field NpcGameGiriGiriStateBase 984 s32 mFirstState
+field NpcGameTreasureStateBase 984 s32 mFirstState
+field NpcGameTreasureStateBase 988 u8 mTalkPhase
+field NpcShopManMagicStateBase 984 s32 mFirstState
+field NpcShopManMagicStateBase 988 u8 mTalkPhase
+field NpcShopManItemStateBase 984 s32 mFirstState
+field NpcShopManItemStateBase 988 u8 mTalkPhase
+field NpcBlacksmithWifeUraStateBase 984 s32 mFirstState
+field NpcBlacksmithWifeUraStateBase 988 u8 mTalkPhase
+field NpcMilkBarMasterStateBase 984 s32 mFirstState
+field NpcMilkBarMasterStateBase 988 u8 mTalkPhase
+field NpcTreasureHunterStateBase 984 s32 mFirstState
+field NpcTreasureHunterStateBase 988 u8 mTalkPhase
+field NpcInpaStateBase 984 s32 mFirstState
+field NpcInpaStateBase 988 u8 mTalkPhase
+field NpcHildaStateBase 984 s32 mFirstState
+field NpcHildaStateBase 988 u8 mTalkPhase
+field NpcHinoxStateBase 984 s32 mFirstState
+field NpcHinoxStateBase 988 u8 mTalkPhase
+field NpcMapleStateBase 984 s32 mFirstState
+field NpcMapleStateBase 988 u8 mTalkPhase
+field NpcPriestGirlStateBase 989 u8 mKind
+field NpcInpaStateBase 989 u8 mKind
+field NpcZoraQueenSmallStateBase 989 bool mUsesNpcRange
+field NpcZoraQueenSmallStateBase 98A u8 mKind
+func 0061A37C void NpcGhostGanonStateBase::changeState(s32 state, u8 talkPhase)
+func 0061B000 NpcGhostGanonStateBase::NpcGhostGanonStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061A53C bool NpcGhostGanon::updateWait(bool looksAtPlayer)
+func 0061B210 void NpcPriestGirlStateBase::changeState(s32 state, u8 talkPhase)
+func 0061BE94 NpcPriestGirlStateBase::NpcPriestGirlStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061B3D0 bool NpcPriestGirl::updateWait(bool looksAtPlayer)
+func 0061C0A4 void NpcSahasrahlaStateBase::changeState(s32 state, u8 talkPhase)
+func 0061CDF8 NpcSahasrahlaStateBase::NpcSahasrahlaStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061C26C bool NpcSahasrahla::updateWait(bool looksAtPlayer)
+func 0061D008 void NpcShadowLinkStateBase::changeState(s32 state, u8 talkPhase)
+func 0061DC8C NpcShadowLinkStateBase::NpcShadowLinkStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061DE9C void NpcCrossOldManStateBase::changeState(s32 state, u8 talkPhase)
+func 0061EB20 NpcCrossOldManStateBase::NpcCrossOldManStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061ED30 void NpcFortuneStateBase::changeState(s32 state, u8 talkPhase)
+func 0061F9B4 NpcFortuneStateBase::NpcFortuneStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061FBC4 void NpcGameOctorokStateBase::changeState(s32 state, u8 talkPhase)
+func 00620848 NpcGameOctorokStateBase::NpcGameOctorokStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0061FD84 bool NpcGameOctorok::updateWait(bool looksAtPlayer)
+func 00620A58 void NpcMountaineerStateBase::changeState(s32 state, u8 talkPhase)
+func 006216DC NpcMountaineerStateBase::NpcMountaineerStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00620C18 bool NpcMountaineer::updateWait(bool looksAtPlayer)
+func 006218EC void NpcShopManBombStateBase::changeState(s32 state, u8 talkPhase)
+func 00622570 NpcShopManBombStateBase::NpcShopManBombStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00621AAC bool NpcShopManBomb::updateWait(bool looksAtPlayer)
+func 00622780 void NpcTurtleMotherStateBase::changeState(s32 state, u8 talkPhase)
+func 00623368 NpcTurtleMotherStateBase::NpcTurtleMotherStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00622940 bool NpcTurtleMother::updateWait(bool looksAtPlayer)
+func 00623578 void NpcZoraQueenBigStateBase::changeState(s32 state, u8 talkPhase)
+func 006241FC NpcZoraQueenBigStateBase::NpcZoraQueenBigStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00623738 bool NpcZoraQueenBig::updateWait(bool looksAtPlayer)
+func 0062440C void NpcFairyBigRupeeStateBase::changeState(s32 state, u8 talkPhase)
+func 00625040 NpcFairyBigRupeeStateBase::NpcFairyBigRupeeStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006245CC bool NpcFairyBigRupee::updateWait(bool looksAtPlayer)
+func 00625250 void NpcShopManKinStaStateBase::changeState(s32 state, u8 talkPhase)
+func 00625EEC NpcShopManKinStaStateBase::NpcShopManKinStaStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00625410 bool NpcShopManKinSta::updateWait(bool looksAtPlayer)
+func 006260FC void NpcShopManRentalStateBase::changeState(s32 state, u8 talkPhase)
+func 00626D94 NpcShopManRentalStateBase::NpcShopManRentalStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006262BC bool NpcShopManRental::updateWait(bool looksAtPlayer)
+func 00626FA4 void NpcZoraAttendantStateBase::changeState(s32 state, u8 talkPhase)
+func 00627C48 NpcZoraAttendantStateBase::NpcZoraAttendantStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00627170 bool NpcZoraAttendant::updateWait(bool looksAtPlayer)
+func 00628EF0 void NpcZoraQueenSmallStateBase::changeState(s32 state, u8 talkPhase)
+func 00629B74 NpcZoraQueenSmallStateBase::NpcZoraQueenSmallStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006290B0 bool NpcZoraQueenSmall::updateWait(bool looksAtPlayer)
+func 00629D84 void NpcGameStadiumStateBase::changeState(s32 state, u8 talkPhase)
+func 0062AC00 NpcGameStadiumStateBase::NpcGameStadiumStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00629F48 bool C_006E4150::updateWait(bool looksAtPlayer)
+func 0062AE54 void NpcGameGiriGiriStateBase::changeState(s32 state, u8 talkPhase)
+func 0062BCCC NpcGameGiriGiriStateBase::NpcGameGiriGiriStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0062BEDC void NpcGameTreasureStateBase::changeState(s32 state, u8 talkPhase)
+func 0062CD54 NpcGameTreasureStateBase::NpcGameTreasureStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0062C09C bool C_006E5394::updateWait(bool looksAtPlayer)
+func 0062CF64 void NpcShopManMagicStateBase::changeState(s32 state, u8 talkPhase)
+func 0062DBE8 NpcShopManMagicStateBase::NpcShopManMagicStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0062D124 bool C_006D97AC::updateWait(bool looksAtPlayer)
+func 0062DDF8 void NpcShopManItemStateBase::changeState(s32 state, u8 talkPhase)
+func 0062EA7C NpcShopManItemStateBase::NpcShopManItemStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0062DFB8 bool C_006D98CC::updateWait(bool looksAtPlayer)
+func 0062EC8C void NpcBlacksmithWifeUraStateBase::changeState(s32 state, u8 talkPhase)
+func 0062F910 NpcBlacksmithWifeUraStateBase::NpcBlacksmithWifeUraStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0062EE4C bool NpcBlacksmithWifeUra::updateWait(bool looksAtPlayer)
+func 0062FB20 void NpcMilkBarMasterStateBase::changeState(s32 state, u8 talkPhase)
+func 00630998 NpcMilkBarMasterStateBase::NpcMilkBarMasterStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 0062FCE0 bool C_006E6828::updateWait(bool looksAtPlayer)
+func 00630BA8 void NpcTreasureHunterStateBase::changeState(s32 state, u8 talkPhase)
+func 00631A20 NpcTreasureHunterStateBase::NpcTreasureHunterStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00630D68 bool C_006E7B94::updateWait(bool looksAtPlayer)
+func 00631C30 void NpcInpaStateBase::changeState(s32 state, u8 talkPhase)
+func 006328B4 NpcInpaStateBase::NpcInpaStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00631DF0 bool NpcInpa::updateWait(bool looksAtPlayer)
+func 00632AC4 void NpcHildaStateBase::changeState(s32 state, u8 talkPhase)
+func 00633748 NpcHildaStateBase::NpcHildaStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00632C84 bool NpcHilda::updateWait(bool looksAtPlayer)
+func 006339A0 void NpcHinoxStateBase::changeState(s32 state, u8 talkPhase)
+func 00634624 NpcHinoxStateBase::NpcHinoxStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 00633B60 bool NpcHinox::updateWait(bool looksAtPlayer)
+func 00634834 void NpcMapleStateBase::changeState(s32 state, u8 talkPhase)
+func 006354D0 NpcMapleStateBase::NpcMapleStateBase(ActorParam* param, s32 firstState, s8 runAnim, NpcModelInfo* model)
+func 006349F4 bool NpcMaple::updateWait(bool looksAtPlayer)
+func 0062BD1C void C_006E5394::executeEvent()
+func 0062C338 void C_006E5394::executeEventEnd()
+func 0062C37C void C_006E5394::exitHide(s32 next)
+func 0062C3A4 void C_006E5394::enterHide()
+func 0062C3F0 void C_006E5394::enterWait()
+func 0062C490 void C_006E5394::enterWalk()
+func 0062C618 void C_006E5394::enterEvent()
+func 0062C828 void C_006E5394::exitEventEnd(s32 next)
+func 0062C82C void C_006E5394::enterEventEnd()
+func 0062CB88 void C_006E5394::executeHide()
+func 0062CB8C void C_006E5394::executeWait()
+func 0062CB9C void C_006E5394::executeWalk()
+func 0062DC38 void C_006D98CC::executeEvent()
+func 0062E254 void C_006D98CC::executeEventEnd()
+func 0062E298 void C_006D98CC::exitHide(s32 next)
+func 0062E2C0 void C_006D98CC::enterHide()
+func 0062E30C void C_006D98CC::enterWait()
+func 0062E3AC void C_006D98CC::enterWalk()
+func 0062E534 void C_006D98CC::enterEvent()
+func 0062E744 void C_006D98CC::exitEventEnd(s32 next)
+func 0062E748 void C_006D98CC::enterEventEnd()
+func 0062E8B0 void C_006D98CC::executeHide()
+func 0062E8B4 void C_006D98CC::executeWait()
+func 0062E8C4 void C_006D98CC::executeWalk()
+func 00623088 void NpcTurtleMother::exitEventEnd(s32 next)
+func 00625B9C void NpcShopManKinStaStateBase::startSpeaking()
+func 00635180 void NpcMapleStateBase::startSpeaking()
+local 0061A9F8 toTarget=b18
+local 0061AAB8 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0061B88C toTarget=b18
+local 0061B94C lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0061C7F0 toTarget=b18
+local 0061C8B0 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0061D684 toTarget=b18
+local 0061E518 toTarget=b18
+local 0061F3AC toTarget=b18
+local 0061F46C lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00620240 toTarget=b18
+local 00620300 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 006210D4 toTarget=b18
+local 00621194 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00621F68 toTarget=b18
+local 00622028 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00622DB8 toTarget=b18
+local 00622E78 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00623BF4 toTarget=b18
+local 00623CB4 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00624A3C toTarget=b18
+local 00624AFC lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 006258CC toTarget=b18
+local 0062598C lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00626778 toTarget=b18
+local 00626838 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0062762C toTarget=b18
+local 006276EC lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 006290B0 timerBits=68,0.1.r0
+local 00629404 waitFrames=e,1.0.r0
+local 006294A4 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0062956C toTarget=b18
+local 0062962C lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 006299BC result=11,0.6.r0 pointIndex=11,0.0.r7 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062A404 toTarget=b18
+local 0062A4C4 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0062B4D0 toTarget=b18
+local 0062B590 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0062C09C timerBits=68,0.1.r0
+local 0062C3F0 waitFrames=e,1.0.r0
+local 0062C490 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0062C558 toTarget=b18
+local 0062C618 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0062CB9C result=11,0.6.r0 pointIndex=11,0.0.r7 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062D124 timerBits=68,0.1.r0
+local 0062D478 waitFrames=e,1.0.r0
+local 0062D518 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0062D5E0 toTarget=b18
+local 0062D6A0 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0062DA30 result=11,0.6.r0 pointIndex=11,0.0.r7 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062DFB8 timerBits=68,0.1.r0
+local 0062E30C waitFrames=e,1.0.r0
+local 0062E3AC blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0062E474 toTarget=b18
+local 0062E534 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0062E8C4 result=11,0.6.r0 pointIndex=11,0.0.r7 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0062F308 toTarget=b18
+local 0062F3C8 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0063019C toTarget=b18
+local 0063025C lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00631224 toTarget=b18
+local 006312E4 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 006322AC toTarget=b18
+local 0063236C lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00633140 toTarget=b18
+local 00633200 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0063401C toTarget=b18
+local 006340DC lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 00634EB0 toTarget=b18
+local 00634F70 lookPosition=b30 toPlayer=b24 angleDiff=b18 turnAngle=18,0.30.r0 maxAngle=39,1.0.r1 blendFrames=3e,0.2.r2 playFunction=3e,0.3.r3 anim=3e,0.4.r1 partner=4e,0.0.r0 partner2=54,1.0.r7
+local 0061A730 animName=b18
+local 0061B5C4 animName=b18
+local 0061C528 animName=b18
+local 0061D3BC animName=b18
+local 0061E250 animName=b18
+local 0061F0E4 animName=b18
+local 0061FF78 animName=b18
+local 00620E0C animName=b18
+local 00621CA0 animName=b18
+local 00622B34 animName=b18
+local 0062392C animName=b18
+local 006247C0 animName=b18
+local 00625604 animName=b18
+local 006264B0 animName=b18
+local 00627364 animName=b18
+local 006292A4 animName=b18
+local 0062A13C animName=b18
+local 0062B208 animName=b18
+local 0062C290 animName=b18
+local 0062D318 animName=b18
+local 0062E1AC animName=b18
+local 0062F040 animName=b18
+local 0062FED4 animName=b18
+local 00630F5C animName=b18
+local 00631FE4 animName=b18
+local 00632E78 animName=b18
+local 00633D54 animName=b18
+local 00634BE8 animName=b18
+local 0062BD1C isTurned=2b,0.6.r0
+local 0062DC38 isTurned=2b,0.6.r0

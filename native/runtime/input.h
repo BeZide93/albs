@@ -8,7 +8,7 @@ void input_pad_sdl(int sdl_button, int down);   /* a game controller's button (S
 /* The bindings (the settings overlay's Controls tab): the 3DS buttons in its order, then the circle pad's four directions
    (keys or pad buttons; the left stick and the arrows move it too), a key and a pad button each (-1: none) */
 enum { C_A, C_B, C_X, C_Y, C_L, C_R, C_ZL, C_ZR, C_START, C_SELECT, C_UP, C_DOWN, C_LEFT, C_RIGHT,
-       C_CUP, C_CDOWN, C_CLEFT, C_CRIGHT, C_GEAR, C_COUNT };
+       C_CUP, C_CDOWN, C_CLEFT, C_CRIGHT, C_GEAR, C_MINIMAP, C_COUNT };
 const char *input_control_label(int c);         /* "A", ..., "D-pad right" */
 const char *input_control_key(int c);           /* its settings.ini name */
 int *input_key_binds(void);                     /* C_COUNT SDL keycodes */
@@ -25,9 +25,14 @@ void input_bind_pad(int c, int sdl_button);
 /* the Controls tab's face buttons: control c on face button sdl_button (SDL_CONTROLLER_BUTTON_A..Y), the control that was
    there taking c's old button (a swap) */
 void input_set_face(int sdl_button, int c);
-/* ...as they are by default (Cross / A the game's A), or as on the 3DS (A on the right) */
+/* ...as they are by default (Cross / A the game's A; a Nintendo pad's by its letters), or as on the 3DS (A on the right) */
 void input_face_default(void);
 void input_face_3ds(void);
+/* the default ones follow the pad in use until the player sets A or B; the pad now in use has Nintendo's letters or not
+   (video.c): 1 when that moved A and B */
+int input_face_auto(void);
+void input_set_face_auto(int on);
+int input_face_pad(int nintendo_letters);
 /* The triggers as buttons a control can be bound to (#35), pressed past the press point (input_trigger_press, % of their
    travel) and let go under 60% of it; ZL and ZR's by default. Beyond SDL's buttons, so a pad button is never one. */
 #define PAD_TRIGGER_LEFT 100
@@ -52,6 +57,7 @@ void input_set_right_stick_dpad(int on);        /* the Aeion abilities (D-pad) o
 int input_right_stick_dpad(void);
 void input_touch(int down, int x, int y);       /* bottom-screen pixel coordinates */
 void input_mouse(int fire, int aim, float x, float y);   /* the mouse in play: Shoot, and Free Aim toward (x, y) (unit, y up) */
+void input_touchpad(unsigned controls, int sx, int sy, int stick);   /* the touch controls (#45): C_* bits held, their stick (-32767..32767, y up) */
 void input_update(void);                        /* once per VBlank */
 void input_release_all(void);                 /* settings overlay opened: nothing stays held in the game */
 int input_stick_active(void);                   /* circle pad deflected (keys or gamepad): flying, for the auto screen layout */

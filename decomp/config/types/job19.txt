@@ -1,0 +1,537 @@
+class S_00149C08_ PlayerSaveData
+class 006DA464 PlayerStateGetDemo
+class 006E493C GetItemModel
+class 006CEE60 GetDemoEvent
+class S_C_006E493C_30 GetItemParam
+class S_001E38D4 CounterDisplay
+class 006E4B10 RupeeCounter
+class 006E4AB8 LiverCounter
+class 006F0C4C ItemShortCutPanel
+class S_C_006F21E0_C4 ShortCutItem
+class C_006EF5C8 FaderMgrDisposer
+class C_006D3B20 WorldCapture
+class 006ED7DC TaskRoot
+class S_00297AD8 ConsoleSettings
+class S_003D2490 nn::cfg::SimpleAddress
+class S_003D23D8 nn::cfg::UserName
+class S_003E081C nn::snd::ReverbParam
+class S_003DFF6C nn::snd::DelayParam
+class S_003E081C_14 nn::snd::ReverbFilterSize
+same S_00149C2C PlayerSaveData
+same S_00255370 PlayerItems
+same S_002552B0 PlayerItems
+same S_002559E4 PlayerItems
+same S_00255B98 PlayerItems
+same S_00537B90 PlayerItems
+same S_00537C60 PlayerItems
+same S_00363750 GetItemModel
+same S_00362854 GetItemModel
+same S_00363750_10 PlayerObject
+same S_0028F220_6C GetDemoEvent
+same S_002919F0 PlayerStateMgr
+same S_001E3294 CounterDisplay
+same S_0036ABF4 RupeeCounter
+same S_00369E80 LiverCounter
+same S_00369ED0 LiverCounter
+same S_002D3B28 PlayerMagic
+same S_0043D280 MainSystemBase
+same S_002D4088 PlayerMagic
+same S_0045F6B0 ItemShortCut
+same S_0045F6F8 ItemShortCut
+same S_00460710_0 ItemShortCutPanel
+same S_0043CE28 MainSystemBase
+same S_0043D898 MainSystemBase
+same S_0043DD68 MainSystemBase
+same S_001E05E8 SndObj
+same S_002319B8 WorldCapture
+same S_C_006D7798_74 WorldCapture
+same S_00297C44 ConsoleSettings
+same S_0014AE80 SceneMgr
+same S_0019ACC8 PadMgr
+same S_0019AA9C PadMgr
+same S_003E40F4 nn::swkbd::Config
+same S_0019A6C8 SoundSource
+same S_0019A38C SoundSource
+same S_00257F98 Bgm
+same S_004C4268_ SaveMgr
+same S_0040C8E0 nn::snd::DelayParam
+same S_003E00A8 nn::snd::SoftwareDelay
+same S_003DC2BC nn::snd::FxReverb
+same S_003DBB54 nn::snd::FxDelay
+same S_004E9534 SaveFile
+same S_00495BD0 sead::AudioDataMgr
+same S_0041E1C4 sead::AudioDataHeap
+same S_005801EC sead::Camera
+enum Actor/Item/GetItem s32 { cGetItem_None = 0, cGetItem_KeySmall = 1, cGetItem_KeyBoss = 2, cGetItem_Compass = 3, cGetItem_HeartContainer = 4, cGetItem_RupeeRed = 5, cGetItem_RupeeGreen = 6, cGetItem_RupeeBlue = 7, cGetItem_HeartParts = 8, cGetItem_IceRod = 9, cGetItem_SandRod = 10, cGetItem_TornadeRod = 11, cGetItem_Bomb = 12, cGetItem_FireRod = 13, cGetItem_HookShot = 14, cGetItem_Boomerang = 15, cGetItem_Hammer = 16, cGetItem_Bow = 17, cGetItem_Shield = 18, cGetItem_Bottle = 19, cGetItem_PotionRed = 20, cGetItem_PotionBlue = 21, cGetItem_StoneBeauty = 22, cGetItem_PendantPower = 23, cGetItem_PendantWisdom = 24, cGetItem_PendantCourage = 25, cGetItem_Kandelaar = 26, cGetItem_SwordLv1 = 27, cGetItem_SwordLv2 = 28, cGetItem_SwordLv3 = 29, cGetItem_SwordLv4 = 30, cGetItem_Mizukaki = 31, cGetItem_RentalIceRod = 32, cGetItem_RentalSandRod = 33, cGetItem_RentalTornadeRod = 34, cGetItem_RentalBomb = 35, cGetItem_RentalFireRod = 36, cGetItem_RentalHookShot = 37, cGetItem_RentalBoomerang = 38, cGetItem_RentalHammer = 39, cGetItem_RentalBow = 40, cGetItem_RentalShield = 41, cGetItem_RingRental = 42, cGetItem_RingHekiga = 43, cGetItem_Bell = 44, cGetItem_RupeeGold = 45, cGetItem_RupeeSilver = 46, cGetItem_PowerGlove = 47, cGetItem_InsectNet = 48, cGetItem_PowerfulGlove = 49, cGetItem_KinSta = 50, cGetItem_BadgeBee = 51, cGetItem_GoldenBee = 52, cGetItem_HintGlasses = 53, cGetItem_EscapeFruit = 54, cGetItem_StopFruit = 55, cGetItem_Bee = 56, cGetItem_Fairy = 57, cGetItem_LiverBlue = 58, cGetItem_LiverPurple = 59, cGetItem_LiverYellow = 60, cGetItem_PackageSword = 61, cGetItem_ZeldaAmulet = 62, cGetItem_ClothesBlue = 63, cGetItem_ClothesRed = 64, cGetItem_HyruleShield = 65, cGetItem_OreYellow = 66, cGetItem_OreGreen = 67, cGetItem_OreBlue = 68, cGetItem_GanbariPowerUp = 69, cGetItem_Pouch = 70, cGetItem_DashBoots = 71, cGetItem_OreRed = 72, cGetItem_MessageBottle = 73, cGetItem_MilkMatured = 74, cGetItem_PotionPurple = 75, cGetItem_PotionYellow = 76, cGetItem_IceRodLv2 = 77, cGetItem_SandRodLv2 = 78, cGetItem_TornadeRodLv2 = 79, cGetItem_BombLv2 = 80, cGetItem_FireRodLv2 = 81, cGetItem_HookShotLv2 = 82, cGetItem_BoomerangLv2 = 83, cGetItem_HammerLv2 = 84, cGetItem_BowLv2 = 85, cGetItem_SpecialMove = 86, cGetItem_Milk = 87, cGetItem_KandelaarLv2 = 88, cGetItem_InsectNetLv2 = 89, cGetItem_GanbariTubo = 90, cGetItem_RupeePurple = 91, cGetItem_BowLight = 92, cGetItem_TriforceCourage = 93, cGetItem_Heart = 94, cGetItem_RentalSandRodFirst = 95, cGetItem_GoldenBee2 = 96 }
+enum Actor/Item/ItemId s32 { cItem_Sword = 0, cItem_Shield = 1, cItem_Bomb = 2, cItem_Boomerang = 3, cItem_Bow = 4, cItem_BowLight = 5, cItem_Hammer = 6, cItem_SandRod = 7, cItem_FireRod = 8, cItem_IceRod = 9, cItem_TornadeRod = 10, cItem_HookShot = 11, cItem_Kandelaar = 12, cItem_InsectNet = 13, cItem_HintGlasses = 14, cItem_Bell = 15, cItem_EscapeFruit = 16, cItem_StopFruit = 17, cItem_Bottle0 = 18, cItem_Bottle1 = 19, cItem_Bottle2 = 20, cItem_Bottle3 = 21, cItem_Bottle4 = 22, cItem_RingRental = 23, cItem_PendantWisdom = 24, cItem_PendantPower = 25, cItem_PendantCourage = 26, cItem_ZeldaAmulet = 27, cItem_Mizukaki = 28, cItem_StoneBeauty = 29, cItem_PowerGlove = 30, cItem_Clothes = 31, cItem_DashBoots = 32, cItem_BadgeBee = 33, cItem_PackageSword = 36, cItem_GanbariPowerUp = 38, cItem_Pouch = 39, cItem_OreGreen = 40, cItem_OreYellow = 41, cItem_OreRed = 42, cItem_OreBlue = 43, cItem_SpecialMove = 44, cItem_Num = 45 }
+enum Actor/Item/BottleContent s32 { cBottleContent_Empty = 0, cBottleContent_PotionRed = 1, cBottleContent_PotionBlue = 2, cBottleContent_PotionPurple = 3, cBottleContent_PotionYellow = 4, cBottleContent_Fairy = 5, cBottleContent_Bee = 6, cBottleContent_GoldenBee = 7, cBottleContent_Heart = 8, cBottleContent_AppleRed = 9, cBottleContent_AppleGreen = 10, cBottleContent_Message = 11, cBottleContent_Milk = 12, cBottleContent_MilkMatured = 13, cBottleContent_NoBottle = 14 }
+enum Hud/ShortCutInput u8 { cShortCutInput_Up = 1, cShortCutInput_Down = 2, cShortCutInput_None = 3 }
+enum System/Language u8 { cLanguage_Japanese = 0, cLanguage_English = 1, cLanguage_French = 3, cLanguage_Spanish = 4 }
+size PlayerSaveData DC
+size PlayerItems 18C
+size Life 3
+size GetItemParam EC
+size CounterDisplay 78
+size ShortCutItem 2
+size ConsoleSettings 1084
+size nn::cfg::SimpleAddress 1008
+size nn::cfg::UserName 18
+file C_006DA464 Actor/Player/PlayerStateGetDemo
+file ItemShortCut Hud/ItemShortCut
+file F_0014A0F4 Sound/GameAudio3DMgrPlayer
+file F_0014A354 Scene/FaderMgr
+file C_006EF5C8 Scene/FaderMgrDisposer
+file C_006D7798 Layout/CaptureWindow
+file C_006ED7DC System/TaskRoot
+file F_0014A980 Scene/SceneMgrSetCanSkipBottom
+file F_0014AFE8 Scene/TaskCourseRequest
+note PlayerInventory What the player has. An item's level is 0 without it, 1 while it is rented and 2 or more once it is the player's own.
+note PlayerLife In quarters of a heart, at most 20 hearts; four pieces make another heart.
+note PlayerSaveData The player's part of a save file.
+note PlayerItems What the player has. An item's level is 0 without it, 1 while it is rented and 2 or more once it is the player's own.
+note Life In quarters of a heart, at most 20 hearts; four pieces make another heart.
+note PlayerStateGetDemo The player gets an item: turns to the camera, holds it up and waits until its message is read.
+note GetItemModel The item that the player holds up, in front of the camera.
+note GetItemParam How the model of an item is shown when the player gets it.
+note GetDemoEvent The event that runs while the player gets an item; the item's model has a heap of its own in it.
+note CounterDisplay The counters that slide in when a number changes: rupees, monster parts and two more, one after the other.
+note RupeeCounter The rupees at the edge of the screen; counts up or down to what the player has.
+note LiverCounter The monster parts of the three kinds at the edge of the screen.
+note 0051D1C0 Turns from one angle to another the short way, along a curve with the given slopes at its ends.
+note ItemShortCut The bar in which an item for X or Y can be picked during play without opening the item screen.
+note ItemShortCutPanel One item in the bar of ItemShortCut.
+note 0014A124 From a table with ten steps per semitone, three octaves up and down.
+note ShortCutItem Item -1 with mIsValid is the choice of no item; without it, it only fills the bar.
+note WorldCapture Takes the picture of the world for both eyes that stands still behind a menu.
+note TaskRoot The first task: creates the game's managers and updates scenes and sound every frame.
+note ConsoleSettings What the game needs from the console's system settings.
+note 002974A0 After all sounds were resumed, pauses those again whose source is paused.
+note nn::snd::ReverbParam For the reverb that the program calculates itself; the DSP's has FxReverbParam.
+note nn::snd::DelayParam For the delay that the program calculates itself; the DSP's has FxDelayParam.
+note 0014AC44 Three buttons held together (L, R and one more) go back to the file select, unless something is being saved.
+note 003446B4 Items that have a place on the item screen; it opens by itself to show them.
+note 0051BB74 Demo kind 3 is a sword.
+note 0028E480 The fanfare depends on the item. Monster parts, the golden bee and the Bow of Light have a camera of their own.
+note 004ECA48 Sound first, then the scenes with their threads, the two archives that everything needs, and drawing.
+note 0043D898 Once the item buttons are gone, their place is taken by what is shown while the bar is open.
+field PlayerSaveData 0 u8 mLife
+field PlayerSaveData 1 u8 mLifeMax
+field PlayerSaveData 2 u8 mHeartPieceNum
+field PlayerSaveData 3 u8 mBottleContents[5]
+field PlayerSaveData 8 u8 mItemLevels[45]
+field PlayerSaveData 88 u8 mCourseSmallKeyNums[32]
+field PlayerSaveData A8 u8 mCourseBossKeyNums[32]
+field PlayerSaveData C8 s8 mButtonItems[3]
+field PlayerSaveData CB u8 mLiverBlueNum
+field PlayerSaveData CC u8 mLiverPurpleNum
+field PlayerSaveData CD u8 mLiverYellowNum
+field PlayerSaveData CE u16 mRupeeNum
+field PlayerSaveData D0 u8 mKinStaTotal
+field PlayerSaveData D1 u8 mKinStaNum
+field PlayerSaveData D2 u16 mFairyRupeeNum
+field PlayerSaveData D4 s32 mGameOverNum
+field PlayerSaveData D8 s32 mRupeeTotal
+field PlayerObject 40C PlayerItems mItems
+field PlayerObject 598 Life mLife
+field Life 0 u8 mLife
+field Life 1 u8 mLifeMax
+field Life 2 u8 mPieceNum
+field PlayerItems 0 PlayerObject* mPlayer
+field PlayerItems 4 BottleContent mSavedBottleContents[5]
+field PlayerItems 18 s32 mSavedStopFruitLevel
+field PlayerItems 1C s8 mStopFruitButton
+field PlayerItems 20 bool mIsCrossBattle
+field PlayerItems 24 u8 mSmallKeyNum
+field PlayerItems 25 u8 mBossKeyNum
+field PlayerItems 28 s32 mLevels[45]
+field PlayerItems DC BottleContent mBottleContents[5]
+field PlayerItems F0 u16 mRupeeNum
+field PlayerItems F4 s32 mCountedRupees
+field PlayerItems F8 bool mIsCountingRupees
+field PlayerItems F9 u8 mLiverBlueNum
+field PlayerItems FA u8 mLiverPurpleNum
+field PlayerItems FB u8 mLiverYellowNum
+field PlayerItems FC u8 mKinStaTotal
+field PlayerItems FD u8 mKinStaNum
+field PlayerItems 102 u16 mFairyRupeeNum
+field PlayerItems 104 s32 mGameOverNum
+field PlayerItems 108 s32 mRupeeTotal
+field PlayerItems 10C u8 mCourseSmallKeyNums[64]
+field PlayerItems 14C u8 mCourseBossKeyNums[64]
+field PlayerStateGetDemo 70 GetItemModel* mItemModel
+field PlayerStateGetDemo 74 GetItem mItem
+field PlayerStateGetDemo 78 s32 mGiverId
+field PlayerStateGetDemo 7C bool mIsMessageClosed
+field PlayerStateGetDemo 7D bool mIsRental
+field PlayerStateGetDemo 80 s16 mPrevState
+field PlayerStateGetDemo 88 s32 mStartAngle
+field PlayerStateGetDemo 8C const char* mFanfareName
+field GetDemoEvent 108 sead::ExpHeap* mModelHeap
+field PlayerStateMgr 6C GetDemoEvent* mGetDemoEvent
+field PlayerStateMgr C3 bool mIsGettingSword
+field GetItemModel 10 PlayerObject* mPlayer
+field GetItemModel 14 ActorModel* mModel
+field GetItemModel 18 Animator* mSkeletalAnimator
+field GetItemModel 24 s32 mWobbleAngle
+field GetItemModel 28 f32 mWobble
+field GetItemModel 2C GetItem mItem
+field GetItemModel 30 GetItemParam* mParam
+field GetItemModel 34 xlink::HandleELink mEffect
+field GetItemParam B0 sead::Vector3f mOffset
+field GetItemParam BC sead::Vector3f mModelOffset
+field GetItemParam C8 f32 mScale
+field GetItemParam CC sead::Vector3f mRotation
+field GetItemParam D8 s32 mSkeletalAnimFrame
+field GetItemParam E8 u8 mDemoKind
+field CounterDisplay C StateMachine<CounterDisplay> mStateMachine
+field CounterDisplay 30 LayoutWindow* mWindow
+field CounterDisplay 34 sead::PtrArrayImpl mIdleCounters
+field CounterDisplay 50 sead::PtrArray<RupeeCounter> mShownCounters
+field CounterDisplay 6C RupeeCounter* mRupeeCounter
+field CounterDisplay 70 LiverCounter* mLiverCounter
+field CounterDisplay 74 u8 mFlags
+field MenuMgr 130 CounterDisplay* mCounterDisplay
+field RupeeCounter 3C StateMachine<RupeeCounter> mStateMachine
+field LiverCounter 3C sead::PtrArrayImpl mCounters
+field PlayerMagic 38 bool mIsExtended
+field GetItemModel 1C Animator* mMaterialAnimators[2]
+field GetItemParam 0 sead::FixedSafeString<32> mModelName
+field GetItemParam 2C sead::FixedSafeString<32> mSkeletalAnimName
+field GetItemParam 58 sead::FixedSafeString<32> mMaterialAnimNames[2]
+field GetItemParam DC s32 mMaterialAnimFrames[2]
+field PlayerMagic 20 s32 mRefillTimer
+field PlayerMagic 24 f32 mRefillSpeed
+field PlayerMagic 28 f32 mRefillAmount
+field PlayerModelResources 3D4 GetItemParam* mGetItemParams
+field ShortCutItem 0 s8 mItem
+field ShortCutItem 1 bool mIsValid
+field ItemShortCut 98 ItemShortCutPanel* mPanels[11]
+field ItemShortCut C4 ShortCutItem* mItems
+field ItemShortCut C8 s32 mItemNumMax
+field ItemShortCut CC s32 mFirstItem
+field ItemShortCut D0 s32 mItemNum
+field ItemShortCut D4 ShortCutItem mItemBuffer[21]
+field ItemShortCut 100 LayoutAnim mScrollAnim
+field ItemShortCut 10C LayoutAnim mDecideAnim
+field ItemShortCut 118 s8 mButtonItem
+field ItemShortCut 119 s8 mOtherButtonItem
+field ItemShortCut 11A s8 mButton
+field ItemShortCut 11B s8 mOtherButton
+field ItemShortCut 11C ShortCutInput mInput
+field ItemShortCut 11E s16 mRepeatDelay
+field ItemShortCut 125 s8 mQueuedSteps
+field ItemShortCut 126 bool mIsRolling
+field ItemShortCut 127 bool mIsFast
+field ItemShortCutPanel 20 ItemIcon mIcon
+field ItemShortCutPanel 70 LayoutAnim mScrollAnim
+field ItemShortCutPanel 7C LayoutAnim mStateAnim
+field ItemShortCutPanel 88 s8 mItem
+field SndObj 118 f32 mPitch
+field WorldCapture 4 sead::Heap* mHeap
+field WorldCapture 80 u8 mKind
+field CaptureWindow 74 WorldCapture* mCapture
+field CaptureWindow 7C s32 mFrame
+field CaptureWindow 80 s32 mFrameNum
+field CaptureWindow 84 f32 mFrameStep
+field CaptureWindow 88 f32 mAlpha
+field CaptureWindow 8C u8 mShownNum
+field CaptureWindow 8E bool mFreesCaptureHeap
+field WorldCapture 81 bool mIsCaptured
+field WorldCapture 82 bool mFreesCaptureHeap
+field ConsoleSettings 1 Language mLanguage
+field ConsoleSettings 2 bool mIsEulaAgreed
+field ConsoleSettings 3 bool mIsStreetPassRestricted
+field ConsoleSettings 8 sead::FixedSafeString<32> mRegionName
+field ConsoleSettings 34 sead::FixedSafeString<32> mLanguageFolder
+field ConsoleSettings 60 u8 mRegion
+field ConsoleSettings 62 u16 mCountry
+field ConsoleSettings 64 nn::cfg::SimpleAddress mAddress
+field ConsoleSettings 106C nn::cfg::UserName mUserName
+field nn::cfg::SimpleAddress 0 u32 mId
+field nn::cfg::SimpleAddress 4 u16 mCountryNames[1024]
+field nn::cfg::SimpleAddress 804 u16 mAreaNames[1024]
+field nn::cfg::SimpleAddress 1004 u16 mLatitude
+field nn::cfg::SimpleAddress 1006 u16 mLongitude
+field SceneMgr 2C ConsoleSettings mSettings
+field nn::swkbd::Config 26 u16 mButtonTexts[51]
+field nn::swkbd::Config 8C u16 mNumpadKeys[2]
+field nn::swkbd::Config 90 u16 mHintText[65]
+field nn::swkbd::Config 112 bool mHasPrediction
+field nn::swkbd::Config 113 bool mIsMultiline
+field nn::swkbd::Config 114 bool mIsFixedWidth
+field nn::swkbd::Config 115 bool mIsHomeAllowed
+field nn::swkbd::Config 116 bool mIsResetAllowed
+field nn::swkbd::Config 117 bool mIsPowerAllowed
+field nn::swkbd::Config 119 bool mIsQwertyFirst
+field nn::swkbd::Config 11A bool mButtonSubmitsText[4]
+field SoundMgr 7A bool mAreSndObjsPaused
+field EnvSoundMgr 6C sead::ReverbParamDsp* mReverbParam
+field EnvSoundMgr 74 sead::DelayParamDsp* mDelayParam
+field sead::PrimitiveRenderer 20 sead::PrimitiveRendererCtr* mRenderer
+field nn::snd::ReverbParam 0 s32 mEarlyReflectionTime
+field nn::snd::ReverbParam 4 s32 mFusedTime
+field nn::snd::ReverbParam 8 s32 mPreDelayTime
+field nn::snd::ReverbParam C f32 mColoration
+field nn::snd::ReverbParam 10 f32 mDamping
+field nn::snd::ReverbParam 14 nn::snd::ReverbFilterSize* mFilterSize
+field nn::snd::ReverbParam 18 f32 mEarlyGain
+field nn::snd::ReverbParam 1C f32 mFusedGain
+field nn::snd::ReverbParam 20 bool mUsesHighPassDamping
+field nn::snd::DelayParam 0 s32 mDelayTime
+field nn::snd::DelayParam 4 f32 mFeedbackGain
+field nn::snd::DelayParam 8 f32 mDamping
+field nn::snd::DelayParam C bool mIsSurround
+field sead::ReverbParamDsp 4 nn::snd::ReverbParam mParam
+field sead::DelayParamDsp 4 nn::snd::DelayParam mParam
+field SoundSource 14 C_006F59B0* mSoundActor
+field SceneMgr 14 TaskRoot* mRootTask
+field SceneMgr 10B0 C_006F54FC mSceneCreatedSlot
+field SceneMgr 23 bool mIsJustUnpaused
+field MenuMgr 338 s32 mShownRupeeNum
+field MenuMgr 33E u16 mFlags
+slot GetItemModel 10 void load()
+slot GetItemModel 14 void update()
+slot WorldCapture 0 sead::ExpHeap* start(s32 a1, u8 kind, bool allocates)
+slot C_006F59B0 10 void initialize(GameAudio3DMgr* mgr)
+func 001DE09C bool PlayerObject::addHeartPiece()
+func 001DD450 bool PlayerObject::addLifeMax(s32 num)
+func 001DD48C bool PlayerObject::addLife(s32 num, s32 a2)
+func 001DB87C void PlayerObject::save(PlayerSaveData* out)
+func 001DBC9C void PlayerObject::load(PlayerSaveData* data)
+func 001DBC94 void PlayerObjectMgr::load(PlayerSaveData* data)
+func 002552A0 void PlayerMgr::emptyBottleWith(BottleContent content)
+func 00537B80 bool PlayerMgr::hasEmptyBottle()
+func 00537C50 bool PlayerMgr::hasBottle()
+func 00255980 s32 PlayerMgr::takeCountedRupees()
+func 002559D4 void PlayerMgr::useKinSta(u32 num)
+func 00255868 void PlayerMgr::addFairy()
+func 00255880 void PlayerMgr::addHeart()
+func 00255A00 void PlayerMgr::addAppleRed()
+func 00255BB8 void PlayerMgr::addAppleGreen()
+func 003614BC void PlayerMgr::addBee()
+func 00255B88 void PlayerMgr::startCountingRupees()
+func 00255BD0 bool PlayerMgr::addLiverBlue()
+func 00255C14 void PlayerMgr::useLiverBlue(s32 num)
+func 00255C40 bool PlayerMgr::addLiverPurple()
+func 00255C84 bool PlayerMgr::addLiverYellow()
+func 00255CC8 void PlayerMgr::useLiverPurple(s32 num)
+func 00255CF4 void PlayerMgr::useLiverYellow(s32 num)
+func 00255D20 void PlayerMgr::addFairyRupees(s32 num)
+func 00361458 void PlayerMgr::useBossKey()
+func 00361494 void PlayerMgr::addGameOver()
+func 00556984 u8 PlayerMgr::getBossKeyNum()
+func 00556A2C u8 PlayerMgr::getKinStaTotal()
+func 00556A9C u8 PlayerMgr::getKinStaNum()
+func 00556A38 u8 PlayerMgr::getLiverBlueNum()
+func 00556AE0 u8 PlayerMgr::getLiverPurpleNum()
+func 00556AEC u8 PlayerMgr::getLiverYellowNum()
+func 00556C94 s32 PlayerMgr::getFairyRupeeNum()
+func 00344834 bool giveItem(GetItem item, PlayerObject* player)
+func 00149B68 void Life::addMax(s32 num, s32 a2, bool heals)
+func 00149BD4 void Life::add(s32 num)
+func 00149C08 void Life::save(PlayerSaveData* out)
+func 00149C2C void Life::load(PlayerSaveData* data)
+func 00149CA4 void Life::addPiece(bool heals)
+func 00255070 void PlayerItems::leaveCourse()
+func 00255120 void PlayerItems::useFairyBottle()
+func 002551F0 s32 PlayerItems::setBottleContent(ItemId item, BottleContent content)
+func 0025520C s32 PlayerItems::addBottle()
+func 002552B0 bool PlayerItems::emptyBottleWith(BottleContent content)
+func 0025535C void PlayerItems::addBossKey()
+func 00255370 bool PlayerItems::loseShield()
+func 0025538C void PlayerItems::save(PlayerSaveData* out)
+func 00255494 void PlayerItems::setLevel(ItemId item, s32 level)
+func 002554A0 void PlayerItems::load(PlayerSaveData* data)
+func 00255708 s32 PlayerItems::addBee()
+func 00255710 s32 PlayerItems::fillBottle(BottleContent content)
+func 002557A0 void PlayerItems::enterCourse(bool isCrossBattle)
+func 0025583C void PlayerItems::addSmallKey()
+func 00255850 s32 PlayerItems::addPotionRed()
+func 00255858 s32 PlayerItems::addPotionBlue()
+func 00255860 s32 PlayerItems::addMilk()
+func 00255878 s32 PlayerItems::addFairy()
+func 00255890 void PlayerItems::addHeart()
+func 00255898 s32 PlayerItems::addPotionPurple()
+func 002558A0 s32 PlayerItems::addPotionYellow()
+func 002558A8 bool PlayerItems::emptyBottle(ItemId item)
+func 002558DC s32 PlayerItems::addMessageBottle()
+func 00255990 s32 PlayerItems::takeCountedRupees()
+func 002559B4 bool PlayerItems::addKinSta()
+func 002559E4 bool PlayerItems::useKinSta(u32 num)
+func 00255A10 void PlayerItems::addAppleRed()
+func 00255A18 s32 PlayerItems::changeMessageToMilk()
+func 00255AAC s32 PlayerItems::addGoldenBee()
+func 00255AC4 bool PlayerItems::addRupees(s32 num)
+func 00255B98 void PlayerItems::startCountingRupees()
+func 00255BC8 void PlayerItems::addAppleGreen()
+func 00255BE0 bool PlayerItems::addLiverBlue()
+func 00255C24 bool PlayerItems::useLiverBlue(s32 num)
+func 00255C50 bool PlayerItems::addLiverPurple()
+func 00255C94 bool PlayerItems::addLiverYellow()
+func 00255CD8 bool PlayerItems::useLiverPurple(s32 num)
+func 00255D04 bool PlayerItems::useLiverYellow(s32 num)
+func 00255D30 bool PlayerItems::addFairyRupees(s32 num)
+func 00255D48 void PlayerItems::initialize(PlayerObject* player)
+func 00537AD4 s32 PlayerItems::getFairyNum()
+func 00537B18 s32 PlayerItems::getLevel(ItemId item)
+func 00537B90 bool PlayerItems::hasEmptyBottle()
+func 00537C14 BottleContent PlayerItems::getBottleContent(ItemId item)
+func 00537C60 bool PlayerItems::hasBottle()
+func 0028F108 PlayerStateGetDemo::PlayerStateGetDemo(PlayerStateArg* arg)
+func 0028EC10 void PlayerStateGetDemo::startAnim(bool playsSound)
+func 002919F0 void PlayerStateMgr::setGettingSword(bool isOn)
+func 00363888 GetItemModel::GetItemModel(PlayerObject* player, GetItem item)
+func 00362860 void GetItemModel::updateModel()
+func 00362854 void GetItemModel::setVisible(bool isVisible)
+func 00363750 void GetItemModel::startEffect()
+func 00363850 void GetItemModel::fadeEffect()
+func 003446B4 bool isItemScreenItem(GetItem item)
+func 001E38D4 CounterDisplay::CounterDisplay()
+func 004B92E4 void CounterDisplay::createCounters()
+func 001E3294 void CounterDisplay::prepareStage()
+func 001E3328 void CounterDisplay::endHold()
+func 00369EBC void CounterDisplay::holdLivers(s32 kind)
+func 00369ED0 void LiverCounter::setHeldNum(s32 kind)
+func 001E3704 void CounterDisplay::update()
+func 001E337C void CounterDisplay::showLivers()
+func 001E34F0 void CounterDisplay::showRupees()
+func 00369E80 void LiverCounter::restart()
+func 0036ABF4 void RupeeCounter::restart()
+func 0051BB74 void MenuMgr::showGetItemMessage(const sead::SafeString& label, bool opensItemScreen, s32 demoKind)
+func 0045F178 void MessageWindow::setGetItemMessage(const sead::SafeString& label)
+func 0058DFB0 bool MenuMgr::isGetItemMessageClosed()
+func 0051AE88 void MenuMgr::setMessagePosition(u8 kind)
+func 0051D1C0 void hermiteAngle(s32* out, s32 from, s32 to, f32 startSlope, f32 endSlope, f32 rate)
+func 00295FA0 void BgmMgr::pauseForFanfare()
+func 00295F98 void SoundMgr::pauseBgmForFanfare()
+func 004EA120 void SoundMgr::prepareBgm(const sead::SafeString& name)
+func 0051D530 void MainCamera::getParam(CameraParam* out)
+func 002D3B28 void PlayerMagic::setExtended(bool isExtended)
+func 0053ED3C sead::Matrix34f* PlayerModel::getLeftHandMatrix()
+func 005826A4 bool MessageMgr::getMessage(S_001788DC_* out, const sead::SafeString& file, const sead::SafeString& label)
+func 0043D280 void MainSystemBase::openForGetItem(u8 kind)
+func 0051AC2C void MenuMgr::openItemScreenForGetItem(u8 kind)
+func 002D4088 void PlayerMagic::refill()
+func 002D4080 void PlayerObject::refillMagic()
+func 002918E0 bool PlayerStateMgr::loseShield()
+func 00491AFC void scaleMatrix(sead::Matrix34f* matrix, f32 scale)
+func 00168D60 void Animator::setFrame(f32 frame, f32 speed)
+func 00423158 ItemShortCutPanel::ItemShortCutPanel(AnimLayout* parent, const sead::SafeString& partName)
+func 0045F6B0 void ItemShortCut::setInput(ShortCutInput input, bool isRolling)
+func 0045F6F8 void ItemShortCut::queueStep(ShortCutInput input)
+func 0045F76C void ItemShortCut::updatePanels()
+func 0045FCE4 void ItemShortCut::playMoveSE()
+func 0045FDF0 void ItemShortCut::startClose()
+func 0046019C void ItemShortCut::open(s8 button)
+func 0014A124 f32 semitonesToPitch(f32 semitones)
+func 0025B760 void SoundHandle::setPitch(f32 semitones)
+func 005190AC void MenuMgr::onItemShortCutOpen()
+func 005194D8 void MenuMgr::onItemShortCutClose()
+func 0051C22C void MenuMgr::startItemShortCut()
+func 0051C2F0 void MenuMgr::endItemShortCut()
+func 0043DCD4 void MainSystemBase::startItemShortCut()
+func 0043DD68 void MainSystemBase::endItemShortCut()
+func 0045FFD4 void ItemShortCut::setItems(sead::PtrArrayImpl* items, bool isLong)
+func 001E05E8 void SndObj::setPitch(f32 pitch)
+func 00532CC0 void WorldCapture::draw(bool isLeftEye, f32 alpha)
+func 0026E034 void CaptureWindow::startFrame()
+func 00231CE4 void WorldCapture::request(s32 a1, u8 kind)
+func 00297AD8 void ConsoleSettings::load()
+func 00297C44 ConsoleSettings::ConsoleSettings()
+func 003D2360 u8 nn::cfg::getCountry()
+func 003D239C u8 nn::cfg::getLanguage()
+func 003D23D8 void nn::cfg::getUserName(nn::cfg::UserName* out)
+func 003D2410 bool nn::cfg::isEulaAgreed()
+func 003D2490 void nn::cfg::getSimpleAddress(nn::cfg::SimpleAddress* out)
+func 003D252C bool nn::cfg::isStreetPassRestricted()
+func 0014AE80 SceneMgr::SceneMgr()
+func 0014ADB4 void SceneMgr::startFirstScene()
+func 003E40F4 void nn::swkbd::initializeConfig(nn::swkbd::Config* config)
+func 003E41D0 s32 nn::swkbd::getBufferSize(nn::swkbd::Config* config, bool hasInitialStatus, bool hasInitialLearningData)
+func 0019AB64 static void PadMgr::createInstance(sead::Heap* heap)
+func 0019AF4C PadMgr::PadMgr()
+func 0019ACC8 void PadMgr::setUpKeyboard(sead::Heap* heap)
+func 0019AA9C void PadMgr::pausePad(s32 pad, s32 frames)
+func 0019A38C void SoundSource::restorePause()
+func 002974A0 void SoundSourceMgr::restorePauses()
+func 00257F98 void Bgm::restorePause()
+func 00294E2C void BgmMgr::restorePauses()
+func 0019A6C8 void SoundSource::initialize()
+func 00297750 void SoundSourceMgr::initialize()
+func 0025BC5C void SEPlayer::initialize()
+func 00296AF0 void BgmMgr::initialize()
+func 00296ACC void SoundMgr::initializePlayers()
+func 004E9A68 void SoundMgr::update()
+func 00588054 void SoundMgr::setUpTaskArg(sead::TaskCreateArg* arg)
+func 00407880 void SoundMgr::initializeSoundActor(nw::snd::SoundActor* actor)
+func 00493800 bool sead::AudioFxObjectCtr::create(AudioFxKind kind, sead::AudioFxParam* param, sead::Heap* heap)
+func 00494F60 static void sead::PrimitiveRenderer::createInstance(sead::Heap* heap)
+func 004950E8 void sead::PrimitiveRenderer::prepare(sead::Heap* heap, const sead::SafeString& shaderPath)
+func 0049F838 void sead::TaskBase::adjustHeapAll()
+func 004A13D4 void initializeCrc32Table()
+func 004C4110 void SaveMgr::update()
+func 004C4218 bool SaveMgr::requestFormat()
+func 004C4268 SaveMgr::SaveMgr()
+func 003E0828 bool nn::snd::SoftwareReverb::setParam(nn::snd::ReverbParam* param)
+func 003DFF78 bool nn::snd::SoftwareDelay::setParam(nn::snd::DelayParam* param)
+func 003E00A8 nn::snd::SoftwareDelay::SoftwareDelay()
+func 003DC2BC nn::snd::FxReverb::FxReverb()
+func 003DBB54 nn::snd::FxDelay::FxDelay()
+func 004B9AF4 void getGetItemModelName(sead::SafeString* out, GetItem item)
+func 004E9534 SaveFile::SaveFile()
+func 00688458 void createTaskFileFormatCheck(sead::TaskConstructArg* arg)
+func 0068821C void createTaskRender(sead::TaskConstructArg* arg)
+func 00688340 void createTaskFileSelect(sead::TaskConstructArg* arg)
+func 006881E4 void createTaskCourse(sead::TaskConstructArg* arg)
+func 0056D3E4 s32 nw::snd::MemorySoundArchive::getItemId(const char* name)
+func 00495BD0 bool sead::AudioDataMgr::loadData(s32 itemId, s32 loadFlags, s32 loadBlockSize, sead::AudioDataHeap* heap)
+func 0041E1C4 s32 sead::AudioDataHeap::getCurrentLevel()
+func 00588078 void SoundMgr::initialize3DActor(C_006F59B0* actor)
+func 0043D898 void MainSystemBase::playShortCutIn()
+func 005801EC sead::Vector3f* sead::Camera::worldPosToCameraPos(sead::Vector3f* out, sead::Vector3f* position)
+template 0065CD54 StateMachine<CounterDisplay>::change(s32 state)
+template 0066DA28 StateMachine<ItemShortCut>::change(s32 state)
+var 00711120 const char* sFanfareItemGet
+var 00711124 const char* sFanfareItemGetMini
+var 00711128 const char* sFanfarePendant
+var 0071112C const char* sFanfareKinStaGet
+var 00711130 const char* sFanfareRental
+var 00711134 const char* sFanfareLightArrow
+var 006A3890 f32 sPitchTable[721]
+var 006A6204 f32 sShortCutMovePitches[5]
+var 006A61E4 u8 sShortCutItemOrder[29]
+var 007124F4 sead::IDisposer* sPadMgrDisposer
+var 00715194 sead::IDisposer* sPrimitiveRendererDisposer
+var 0079D790 u32 sGeneratedCrc32Table[256]
+var 00714E80 bool sIsCrc32TableReady
+var 00711DEC sead::IDisposer* sSaveMgrDisposer
+local 00149CA4 pieceNum=0,0.2.r2 raisedMax=b,1.0.r2 lifeMax=f,0.1.r3 newLife=17,0.0.r2
+local 00255AC4 rupeeTotal=10,0.2.r0 newTotal=1f,0.1.r1 cappedTotal=16,0.2.r2 rupeesLeft=a,0.1.r0
+local 00255710 slot=b,1.1.r0
+local 0025520C slot=10,1.3.r0
+local 002558DC slot=10,1.1.r1
+local 00255A18 slot=c,1.1.r0
+local 0028E480 messageLabel=b90 lookAt=b5c viewPosition=b50 toLookAt=b44 fanfareName=80,1.0.r0 prevHeap=0,0.5.r6 newItem=17,0.5.r0 giverId=3a,0.6.r1 heartPieceLabel=131,1.0.r0 limit=ac,0.4.r3 cameraParam=ac,0.5.r2 setCamera=ac,0.6.r12 opensItemScreen=1aa,0.0.r0 opensItemScreen2=15d,0.0.r0 isKinStaFlagOn=141,0.2.r0 isSandRodFlagOn=151,0.2.r0 distance=b5,0.30.s3 scale=d7,0.1.s2
+local 0028ED74 handPosition=b30 lightId=b24 rate=6c,1.0.s17 isClosed=96,0.3.r5 cameraParamIndex=a8,1.0.r1
+local 0028EC10 blendFrames=37,0.7.r0 anim=37,0.8.r1
+local 00344834 bottleSlot=11d,0.2.r0 redSlot=12b,0.2.r0 blueSlot=134,0.2.r0 goldenBeeSlot=284,0.2.r0 beeSlot=2b2,0.2.r0 fairySlot=2bc,0.2.r0 messageSlot=351,0.3.r4 maturedSlot=361,0.2.r0 purpleSlot=36b,0.2.r0 yellowSlot=375,0.2.r0 milkSlot=40e,0.2.r0
+local 002554A0 level=3b,0.4.r1 itemsLeft=3b,0.3.r3 item=3b,0.0.r2 course=74,0.2.r1 smallKeyNum=78,0.1.r2 bossKeyNum=82,0.1.r2 zero=3b,0.5.r12
+local 0046019C index=a,0.1.r5 position=11,0.1.r0 position2=1d,0.2.r0 to=2d,0.0.r0 from=33,0.2.r6 toPosition=33,0.3.r2 fromPosition=39,0.0.r3 position3=a8,0.1.r3 oldButtonPane=57,0.5.r0 buttonPane=71,0.5.r0 middlePanel=bf,0.2.r6
+local 0045F76C position=13,0.3.r1 position2=1e,0.3.r1 panel=25,0.0.r4
+local 0045FCE4 handle=b70 position=15,0.2.r1 position2=20,0.2.r1 pitch=2c,0.0.s0
+local 004E9A68 flags=42,0.0.r0 newFlags=50,0.3.r0
+local 0014B00C classId=b18 arg=b98 faderTask=0,0.7.r6
+local 0014ADB4 classId=b18 arg=b98 faderTask=0,0.5.r5
+local 0014AC44 classId=b18 pad=0,0.6.r5 sleepState=0,0.13.F0 isHomeIconShown=1e,1.0.r0 isSaving=21,0.1.r1
+local 00297AD8 language=0,0.20.r0
+local 003D2360 result=0,0.7.r0 address=b8
+local 003D239C result=0,0.7.r0 language=b8
+local 003D23D8 result=0,0.4.r0 userName=b28
+local 003D252C result=0,0.3.r0 parentalControls=bc8
+local 003D2410 agreedVersion=b10 result=0,0.4.r0 readResult=8,0.3.r0 versionLow=12,0.1.r4 versionHigh=12,0.2.r5
+local 003D2490 coordinates=b10 result=0,0.4.r0 result2=8,0.3.r0 result3=f,0.4.r0 result4=17,0.3.r0
+local 003E41D0 textSize=2,1.7.r12 neededSize=2,1.11.r3 savedSize=19,0.1.r1
+local 0049DBDC isRequested=10,0.4.r5 isRequestedByFader=9,0.2.r5
+local 004A13D4 crc=a,1.0.r0
+local 004C4268 tickLow=0,0.36.r0 tickHigh=0,0.36.r1
+local 004ECA48 classId=b30 argCopy=bb8 arg=b138 audioTask=1c,0.36.r6 renderTask=8f,0.11.r5

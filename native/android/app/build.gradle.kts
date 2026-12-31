@@ -10,7 +10,8 @@ plugins {
 // alinkbetweenscreens's version, as the PC builds have it (native/CMakeLists.txt)
 val albwVersion: String = Regex("""set\(ALBW_NATIVE_VERSION "([^"]+)"\)""")
     .find(rootProject.file("../CMakeLists.txt").readText())?.groupValues?.get(1) ?: error("no ALBW_NATIVE_VERSION")
-val albwVersionCode: Int = albwVersion.split(".").map { it.takeWhile(Char::isDigit).toInt() }.let {
+// (a playtest label's letter left out: 0.0.6f is 0.0.6's code)
+val albwVersionCode: Int = albwVersion.split(".").map { it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }.let {
     it.getOrElse(0) { 0 } * 10000 + it.getOrElse(1) { 0 } * 100 + it.getOrElse(2) { 0 }
 }
 
@@ -162,6 +163,7 @@ android.applicationVariants.configureEach {
 // APK's assets/sysdata/: the game unpacks them into its user/sysdata/ at its start (native/runtime/sysdata.c)
 val sysdataAssets = tasks.register<Copy>("sysdataAssets") {
     from("../../../externals/open_source_archives") { include("*.romfs", "README.md", "OFL-Montserrat.txt") }
+    from("../../../externals/fonts/Inter") { include("OFL.txt"); rename { "OFL-Inter.txt" } }   // the start screen's font
     into(layout.buildDirectory.dir("generated/sysdata-assets/sysdata"))
 }
 tasks.named("preBuild") { dependsOn(sysdataAssets) }

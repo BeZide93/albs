@@ -9,8 +9,11 @@
 
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <atomic>
+#include <cstdlib>
+#include <deque>
 #include <functional>
 #include <mutex>
 #include <string>
@@ -20,7 +23,11 @@
 #ifndef ALBW_NATIVE
 #include <QString>
 #endif
+#include "albw/look.h"
 #include "albw/overlay_hook.h"
+#include "albw/randomizer.h"
+#include "albw/rows.h"
+#include "albw/tunic_colors.h"
 
 struct ImGuiContext;
 
@@ -32,6 +39,7 @@ struct PlayerSettings {
     bool ultrawide = true;   ///< With widescreen: the view fills a window wider than 16:9, up to 32:9 (never on without it)
     bool fill_16_10 = true;  ///< With widescreen: the view fills a window taller than 16:9, down to 16:10 (never on without it)
     bool aspect_4_3 = false; ///< alinkbetweenscreens: 4:3 mode (Presentation::aspect_4_3), in place of widescreen while on
+    bool aspect_5_3 = false; ///< aLinkBetweenScreens: 5:3 mode, the 3DS's top screen's own shape, in place of widescreen while on (#28)
     float camera_zoom = .7f; ///< The view in play: below 1 wider, above 1 closer (0.7: pulled back, the default since 2026-12-09)
     bool wide_culling = true; ///< alinkbetweenscreens: the game draws all of a wider view (Presentation::wide_culling)
     float hud_scale = .6f;
@@ -45,16 +53,28 @@ struct PlayerSettings {
     bool hud_within_16_9 = false; ///< Ultrawide: the HUD at the corners of the view's middle 16:9
     bool show_hud = true; ///< The HUD in play (hearts, energy, rupees, the action prompt, counters); off: left out
     float hearts_size = .7f; ///< The hearts and the energy gauge at this size (.5 to 1), toward their corner
-    /// The HUD's pieces in play, each in a place of the view (the HUD tab's grid): HudPiece order, a HudPlace each (the
-    /// lower right is the action prompt's alone). By default the hearts at the upper left, the rupees at the lower
-    /// left, the equipped items at the upper right, the counters at the top's middle.
-    std::array<int, 4> hud_place{0, 3, 2, 1};
+    /// The HUD's pieces in play, each in a place of the view (the HUD tab's grid): HudPiece order, a HudPlace each. By
+    /// default the hearts at the upper left, the rupees at the lower left, the equipped items at the upper right, the
+    /// counters at the top's middle, the minimap under the items, the A button's prompt at the lower right.
+    std::array<int, 6> hud_place{0, 3, 2, 1, 2, 5};
+    std::array<int, 6> hud_order{0, 1, 2, 3, 4, 5};   ///< The pieces from the edge inward, for those in one place (#49)
+    bool corner_map = false;          ///< The minimap in play (Presentation::corner_map), its size and opacity
+    float corner_map_size = .4f, corner_map_opacity = .7f;
+    bool touch_controls = true;       ///< Phones and tablets: the 3DS's buttons over the picture (#45), their size and opacity
+    float touch_size = 1.f, touch_opacity = .75f;
+    bool hero_mode = false;           ///< Hero Mode offered to a new file from the start (Presentation::hero_mode, #56)
+    bool seamless = false;            ///< The overworld without its screen changes (Presentation::seamless, #52)
+    bool straight_stick = false;      ///< Link goes exactly where the stick points (Presentation::straight_stick, #44)
+    bool map_pauses = true;           ///< The game stopped while the map is up (Presentation::map_pauses)
     float panel_scale = 1.f;
     bool fit_pause = true;  ///< The pause screen laid out over the whole window, its pieces keeping their shape
     float menu_backdrop = .5f; ///< How dark the game behind the touch-screen menus is (albw_overlay_place)
     bool control_hints = true;  ///< Help text beside the pause menu, file select and touch mode
     float menu_scale = 1.34f;
     bool show_fps = false;
+    int fps_place = 1;           ///< The FPS counter's place: a HudPlace, HudTopMiddle by default (#16)
+    float fps_size = 1.f;        ///< Its size, 1 = as before there was a choice
+    bool fps_background = true;  ///< Its dark box; off, the number alone, with an outline
     int frame_rate = 60; ///< One of FrameRate::Choices (albw/frame_rate.h)
     // alinkbetweenscreens's picture (EmulatorSettings::bloom_option, hdr_option)
     float bloom = .75f;    ///< The game's glow, 1 = as the game draws it
@@ -67,7 +87,7 @@ struct PlayerSettings {
     float contrast = 1.f;
     float saturation = 1.f;
     int stereo = 0;             ///< Stereoscopic 3D (#17): 0 off, 1 side by side at half width, 2 at full width
-    float stereo_depth = 1.f;   ///< 3D depth: the 3DS's 3D slider (StereoDepthMin..1)
+    float stereo_depth = 1.f;   ///< 3D depth: the 3DS's 3D slider (StereoDepthMin..StereoDepthMax; 1 its top)
     bool stereo_swap = false;   ///< The eyes swapped: the right eye's picture on the left
     // Extras otherwise given by amiibo (albw/cheats.h)
     bool unlock_galleries = true;
@@ -82,6 +102,8 @@ struct PlayerSettings {
     bool infinite_lives = false;   ///< aLinkBetweenScreens: no life is lost (Cheats::InfiniteLives)
     bool invincible = false;   ///< aLinkBetweenScreens: Link takes no damage (Cheats::Invincible)
     bool max_rupees = false;   ///< aLinkBetweenScreens: the rupees kept at 9999 (Cheats::MaxRupees)
+    std::array<Tunic::Choice, 3> tunics{};   ///< aLinkBetweenScreens: the green, blue and red tunics' colors (albw/tunic_colors.h)
+    std::array<Tunic::Choice, 3> caps{{{Tunic::Same}, {Tunic::Same}, {Tunic::Same}}};   ///< ...and the cap's of each
     int damage_taken = 100;   ///< alinkbetweenscreens: percent of a hit's damage Samus takes (Cheats::DamageTakenChoices)
     int damage_dealt = 100;   ///< alinkbetweenscreens: percent of a hit's damage enemies take (Cheats::DamageDealtChoices)
     int language = 1; ///< The game's text: a 3DS system language, one of Languages (alinkbetweenscreens)
@@ -96,6 +118,15 @@ struct PlayerSettings {
     /// once (as alinkbetweenscreens-direct); the launcher still opens when the game can't start, a newer release waits, the game
     /// crashed or its menu's Quit to the launcher asked (native/runtime/albw/launcher.cpp). Off by default.
     bool skip_launcher = false;
+    // Online co-op (native/runtime/coop_net.h): the CO-OP tab's
+    int online_mode = 0;         ///< How players connect: 0 the private relay, 1 direct when possible, 2 LAN or address
+    std::string online_name;     ///< This player's name, as the others see it ("": Player)
+    bool online_public = false;  ///< Rooms hosted here are in the public list
+    bool online_names = true;    ///< The others' names over their Links
+    bool online_save = false;    ///< The game plays the co-op save, whose progress a room shares (from its next start)
+    bool online_enemies = true;  ///< With it: the enemies of an area are shared too
+    std::string online_code;     ///< The room code last typed
+    std::string online_address;  ///< The host's address last typed
     // The video settings the player last set by hand, which no preset makes (the Display tab's Custom): kept when a
     // preset replaces them, so Custom brings them back
     bool custom_video = false; ///< The values below are the player's (none yet: Custom is not offered)
@@ -142,10 +173,12 @@ inline constexpr std::array<Language, 5> Languages{{
 inline constexpr float CameraZoomMin = .5f;
 inline constexpr float CameraZoomMax = 1.5f;
 
-/// Stereoscopic 3D choices (PlayerSettings::stereo) and the depth's lowest value (the 3DS's slider at its first step).
+/// Stereoscopic 3D choices (PlayerSettings::stereo) and the depth's range: the 3DS's slider from its first step, and past
+/// its top up to three times as deep (#15: a 3DS's full 3D looks shallow on a large 3D display or in VR)
 inline constexpr std::array<const char*, 3> StereoNames = {"Off", "Side by side (half width)",
                                                            "Side by side (full width)"};
 inline constexpr float StereoDepthMin = .1f;
+inline constexpr float StereoDepthMax = 3.f;
 
 /// Frame rate choices, as FrameRate::Choices: the game's own 60, and 90, 120 and 144 by frame interpolation.
 inline constexpr std::array<const char*, 4> FrameRateNames = {"60 FPS (original)", "90 FPS (experimental)", "120 FPS (experimental)",
@@ -202,11 +235,16 @@ inline bool PowerSavingDefault() {
 /// Emulator options shown in the overlay. Read and applied on the Qt thread.
 struct EmulatorSettings {
     bool fullscreen = false;
+    /// alinkbetweenscreens: the display the game opens on, by name ("": the system's main one); settings.ini [native]
+    /// display. The row shows with two displays or more connected, or one chosen that is gone.
+    std::string display;
+    std::vector<std::pair<std::string, std::string>> displays; ///< Those connected: the name, the name with its size
     int resolution = 9; ///< Internal resolution factor, 0 = match the window
     bool vsync = true;
     int volume = 100;   ///< Percent
     int max_resolution = 10; ///< The largest factor offered
     bool quick_saves = true; ///< Quick save and load
+    std::string state_when;  ///< When the state that Load state goes back to was saved ("Today, 13:04"; empty: there is none)
     bool bloom_option = false; ///< The Bloom slider (alinkbetweenscreens)
     bool stereo_option = false; ///< The Stereoscopic 3D rows (alinkbetweenscreens; with Vulkan only: renderer_active)
     bool ultrawide_option = false; ///< The Ultrawide and HUD within 16:9 rows (alinkbetweenscreens)
@@ -285,12 +323,6 @@ struct ModsSnapshot {
     bool dump_option = true;     ///< Dump can be changed (not on a alinkbetweenscreens without libpng)
     unsigned dumped = 0;         ///< alinkbetweenscreens: the textures dumped this session
     std::string dump_folder;     ///< alinkbetweenscreens: where they go
-    /// alinkbetweenscreens: Henriko Magnifico's SM3DL 4K pack: 0 not offered, 1 downloaded here, 2 its page opened
-    int download_option = 0;
-    int download_installed = 0;      ///< The pack this downloaded is in the packs folder: 1 its 4K download, 2 its 1080p one
-    int download_state = 0;          ///< 0 none, 1 under way, 2 installed, 3 failed
-    float download_progress = -1.f;  ///< 0..1, or -1
-    std::string download_note;       ///< The download's step, or what went wrong
     /// alinkbetweenscreens: AlonBorodAHub's 60 FPS patch, made into a game mod: 0 not offered, 1 installed from here
     int fps60_option = 0;
     bool fps60_installed = false;    ///< The mod this made is in the game mods folder
@@ -317,6 +349,7 @@ struct LauncherSnapshot {
     enum class Update { None, Available, Working, Failed };
     Update update = Update::None;
     std::string update_version;      ///< "0.2.0"
+    std::vector<std::string> update_news; ///< What is new in it: its release notes' first points
     std::string update_note;         ///< Its size, the download's progress, or what failed
     float update_progress = -1.f;    ///< The download's progress, 0..1, or -1
     bool update_installable = false; ///< The launcher can put it in place (else: its download page)
@@ -332,6 +365,13 @@ struct LauncherSnapshot {
     /// alinkbetweenscreens on a PC: the Android app's native code can be built too (Build for Android)
     bool android_build = false;
     std::string android_note; ///< The Android build's result: where to copy it, or what failed
+    /// alinkbetweenscreens's Android app (#27): the game file (Browse...) or the native code (Import the native code...)
+    /// chosen with the system's file picker and copied into the user folder
+    bool can_import_code = false;
+    int import_what = 0;             ///< 0 the game file, 1 the native code
+    float import_progress = -1.f;    ///< The copy's progress, 0..1, or -1 when none is under way
+    std::string import_note;         ///< Its progress, or how it ended
+    bool import_bad = false;         ///< The note is a failure
     /// Save import (launcher.cpp, the saves section): the saves of a 3DS backup or another emulator,
     /// looked for under a folder the player chooses, then put in place of the ones here once confirmed
     enum class Saves { Idle, Searching, Confirm, Done, Failed };
@@ -339,7 +379,9 @@ struct LauncherSnapshot {
     std::string saves_from;   ///< Confirm: the folder holding the saves found
     std::string saves_detail; ///< Confirm: how many files, when last saved, other save folders there
     std::string saves_note;   ///< Searching: where; Done: where the previous saves went; Failed: why
+    std::string coop_note;    ///< What Copy my normal save did
     std::string saves_folder; ///< Where the game keeps its saves
+    bool albw_native_saves = false; ///< albw-native, another PC port, has saves on this PC: they can be imported (#46)
     /// alinkbetweenscreens: save sync with the player's own save server (native/runtime/albw/save_sync.cpp), the launcher's and
     /// the game's "Save sync" row; Off (no row) unless the user folder has save_server.json. recomp_saves_c.h's order.
     enum class Sync { Off, Checking, Synced, Uploading, Downloading, Conflict, Offline, Failed };
@@ -428,13 +470,17 @@ struct OverlayAction {
         LauncherUpdate,   ///< Download the newer release and put it in place
         LauncherUpdatePage, ///< Open the newer release's page (what's new; its download)
         LauncherImportSaves,   ///< Choose a folder with saves to import (a folder dialog, then a search)
+        LauncherImportAlbwNative, ///< The same, looking in albw-native's own folder (no dialog)
         LauncherImportConfirm, ///< Import the saves found
         LauncherImportCancel,  ///< Leave the saves found
         LauncherSavesFolder,   ///< Open the saves folder
+        LauncherCoopCopy,      ///< The normal save copied into the co-op save (the old one kept in its backups)
         LauncherGpuDriver,        ///< alinkbetweenscreens (Android): the game's GPU driver, `text` its folder name ("": the system's)
         LauncherGpuDriverInstall, ///< alinkbetweenscreens (Android): install a GPU driver package (the system's file picker)
+        LauncherImportCode,       ///< alinkbetweenscreens (Android): the native code from a PC, its folder chosen with the system's file picker
         LauncherGpuDriverRemove,  ///< alinkbetweenscreens (Android): remove the GPU driver `text`
         LauncherDiscord,          ///< Open the project's Discord invite
+        LauncherCoffee,           ///< Open the project's Buy Me a Coffee page
         LauncherReportLogs,       ///< Look at the play sessions' logs again (the REPORT tab shown)
         LauncherReportSend,       ///< Sign in if needed, then send the report: `text` its fields, '\x1f' between them
         LauncherReportCancel,     ///< Stop signing in
@@ -448,8 +494,14 @@ struct OverlayAction {
         LauncherPlaceConfirm,     ///< alinkbetweenscreens (Android): the move confirmed
         LauncherPlaceCancel,      ///< alinkbetweenscreens (Android): the move not wanted
         QuitToLauncher,           ///< alinkbetweenscreens: end the game and open the launcher (a game started without it)
-        TexturePackDownload,      ///< alinkbetweenscreens: download the ALBW 4K pack (`value` 1 its 4K download, 2 its 1080p one), or stop (0)
         Fps60Install,             ///< alinkbetweenscreens: make AlonBorodAHub's 60 FPS patch a game mod (`value` 1)
+        RandomizerOptions,        ///< alinkbetweenscreens: the randomizer's options: `text` their values, ',' between them (albw/randomizer.h)
+        RandomizerMake,           ///< alinkbetweenscreens: make a seed (`text` its number, empty: any)
+        RandomizerCancel,         ///< alinkbetweenscreens: stop making it
+        RandomizerUse,            ///< alinkbetweenscreens: play the seed in the folder `text` (empty: the normal game)
+        RandomizerPage,           ///< alinkbetweenscreens: the randomizer's page
+        ArchipelagoAdd,           ///< alinkbetweenscreens: choose the zip of an Archipelago game
+        ArchipelagoPage,          ///< alinkbetweenscreens: its add-on's page
         LauncherSyncKeep,         ///< alinkbetweenscreens: save sync's conflict: this device's save goes to the server
         LauncherSyncUseServer,    ///< alinkbetweenscreens: save sync's conflict: the server's save in place of this device's
         LauncherSyncRetry,        ///< alinkbetweenscreens: save sync: ask the server again (it was away, or something failed)
@@ -461,6 +513,16 @@ struct OverlayAction {
     int value = 0;
     std::string text{};
 };
+
+/// The Switch's menu is wider: its screen is seen from closer. PWR_SWITCH_MENU=1 shows it in a PC's build (tests).
+inline bool SwitchMenu() {
+#ifdef __SWITCH__
+    return true;
+#else
+    static const bool test = std::getenv("PWR_SWITCH_MENU") != nullptr;
+    return test;
+#endif
+}
 
 class Overlay final : public OverlayHook::Interface {
 public:
@@ -480,6 +542,8 @@ public:
         return visible.load() && typing.load();
     }
     void ShowStartupHint();
+    /// A word over the game for a moment (a state saved or loaded)
+    void ShowToast(const std::string& text, double seconds);
     /// A Link Between Worlds' Rename: the 3DS's software keyboard, as a name box over the game (services.c answers the
     /// game with what it gives). Started with the name the game offers and its length; NamePromptResult: 0 open (or
     /// none), 1 confirmed (the name in *name), 2 canceled; each answer given once.
@@ -489,8 +553,8 @@ public:
     void SetPlayerSettings(const PlayerSettings& settings);
     void SetControls(const ControlsSnapshot& controls);
     void SetMods(const ModsSnapshot& mods);
-    /// alinkbetweenscreens: the 4K pack's download, each frame while it changes (the rest of the snapshot stays)
-    void SetDownload(int state, float progress, const std::string& note, int installed);
+    /// alinkbetweenscreens: the randomizer's part of the MODS tab, as it changes
+    void SetRandomizer(const Randomizer::Snapshot& snapshot);
     void SetFps60(int state, const std::string& note, bool installed);
     /// alinkbetweenscreens: the launcher's state; while it is active the menu stays open.
     void SetLauncher(const LauncherSnapshot& launcher);
@@ -530,36 +594,64 @@ private:
 
     void Push(const Event& event);
     void Act(OverlayAction::Kind kind, int value = 0, std::string text = {});
-    /// The launcher's part of the Game tab: Play, the game file, the native code. after_play draws the rows that go
-    /// right under Play (how it starts the game).
-    void DrawLauncher(const LauncherSnapshot& launcher, float label_width,
-                      const std::function<void()>& default_focus, const std::function<void()>& after_play);
-    /// The launcher's REPORT tab: a bug report, sent to GitHub with a play session's log.
-    void DrawReport(const LauncherSnapshot& launcher, float label_width,
-                    const std::function<void()>& default_focus);
-    /// alinkbetweenscreens: the Save sync row (the launcher's Game tab and the game's), only while save sync is on.
-    void DrawSaveSync(const LauncherSnapshot& launcher, float label_width);
-    void DrawControls(float scale, float label_width, const std::function<void()>& default_focus);
-    void DrawGameMods(const std::function<void()>& default_focus);
-    void DrawTexturePacks(float label_width, const std::function<void()>& default_focus);
-    /// The rows of a mod list: enable each one, move it up or down. Returns how many there are.
-    int DrawModList(const ModsSnapshot& snapshot,
-                    std::vector<ModsSnapshot::Entry> ModsSnapshot::*list, OverlayAction::Kind toggle,
-                    OverlayAction::Kind up, OverlayAction::Kind down,
-                    const std::function<void()>& default_focus);
+    // ---- the settings (menu.cpp) ----
+public:
+    enum Tab { TabPrelaunch, TabGameplay, TabStates, TabCoop, TabVideo, TabHud, TabControls, TabMods, TabCheats, TabReport, TabQuit, TabCount };
+
+private:
+    enum class Screen { Start, Files, Browse, Update, Settings };
+    /// What a page reads and changes: copies of the settings, given back once it is drawn, and which of them changed
+    struct Edit {
+        PlayerSettings p;
+        EmulatorSettings e;
+        LauncherSnapshot l;
+        bool player = false, emulator = false;
+    };
+    void DrawMenu(float k, bool appearing);
+    void DrawSettings(Edit& s, float k, Rows::Keys& keys);
+    void DrawTabs(const LauncherSnapshot& launcher, float k, Rows::Keys& keys);
+    static bool Shows(int tab, const LauncherSnapshot& launcher);   ///< The tab is there: in the launcher, in the game
+    void OpenTab(int tab, bool on_bar);
+    void OfferRestart(const std::string& why);
+    void Original3ds(Edit& s);
+    void SaveSync(const LauncherSnapshot& launcher);
+    void PagePrelaunch(Edit& s);
+    void PageGameplay(Edit& s);
+    void PageStates(Edit& s, const ControlsSnapshot& controls);
+    void PageCoop(Edit& s);
+    void PageVideo(Edit& s);
+    void PageHud(Edit& s);
+    void PageControls(Edit& s, const ControlsSnapshot& controls);
+    void PageMods(Edit& s);
+    void PageCheats(Edit& s);
+    void PageReport(Edit& s);
+    void PageQuit(Edit& s);
+    static std::string FaceDoes(const ControlsSnapshot& controls, int control);
+    void Tunics(Edit& s);
+    void RandomizerRows();
+    void ModList(const ModsSnapshot& snapshot, std::vector<ModsSnapshot::Entry> ModsSnapshot::*list, OverlayAction::Kind toggle, OverlayAction::Kind up, OverlayAction::Kind down);
     /// A Mods change shows at once; the Qt thread applies it and sends a fresh snapshot.
-    void ChangeMods(OverlayAction::Kind kind, int value,
-                    const std::function<void(ModsSnapshot&)>& edit);
-    /// Below a mod list: the restart offer after a change, else `note`.
-    void DrawModsFooter(const ModsSnapshot& snapshot, const char* note);
+    void ChangeMods(OverlayAction::Kind kind, int value, const std::function<void(ModsSnapshot&)>& edit);
     ModsSnapshot ModsCopy();
+    // ---- the launcher's start screen and its pages (start.cpp) ----
+    static float StartScale(float width, float height) { return std::min(height / 720.f, width / 1100.f) * (SwitchMenu() ? 1.1f : 1.f); }
+    void DrawStart(Edit& s, Rows::Keys& keys);
+    void DrawHome(const LauncherSnapshot& launcher);
+    void DrawFiles(const LauncherSnapshot& launcher);
+    void DrawBrowser(const LauncherSnapshot& launcher);
+    void DrawUpdate(const LauncherSnapshot& launcher);
+    void Browse(const LauncherSnapshot& launcher, bool saves);   ///< Choose the game's file, or a folder with saves
+    // ---- over the game (overlay.cpp) ----
     /// Beside the pause menu and file select: the controls the game only offers by touch, and
     /// how to reach them with touch mode; in touch mode, its own controls.
     void DrawControlHints(float width, float height);
-    void DrawMenu(float scale, bool appearing);
+    void DrawToast(float scale, float width);
+    void DrawCoop(float scale, float width, float height);   ///< Online co-op over the game: the others' names, who came and went, the room's code
     void DrawNamePrompt(float scale, bool appearing);
     void DrawHint(float scale, float width, float height);
-    void DrawFps(float scale, float width);
+    void DrawFps(const PlayerSettings& p, float scale, float k, float width, float height);
+    /// The lettering made for rows of `row` pixels and the start screen's scale `start` (0: none); again once those have stayed for a moment
+    void FitFonts(float row, float start);
     /// One frame of the menu up to ImGui::Render, after the backend's `new_frame`; the backend then draws it.
     void BuildFrame(std::uint32_t width, std::uint32_t height, void (*new_frame)());
     void PlayerChanged(bool layout);
@@ -568,7 +660,7 @@ private:
     std::atomic<bool> visible{false};
     std::atomic<bool> typing{false};   ///< ImGui wanted text input in the last frame (Typing)
     std::atomic<int> name_state{0};    ///< the name box: 0 none, 1 open, 2 confirmed, 3 canceled (under `mutex`: name_text)
-    std::array<char, 64> name_text{};
+    std::array<char, 192> name_text{};   ///< (UTF-8: up to three bytes a letter)
     int name_max = 10;
     std::atomic<bool> launcher_active{false};
     std::atomic<double> hint_started{-1.0};
@@ -580,28 +672,37 @@ private:
     EmulatorSettings emulator;
     ControlsSnapshot controls;
     ModsSnapshot mods;
+    Randomizer::Snapshot randomizer;
+    std::array<char, 11> randomizer_seed{};   ///< The seed typed in
+    bool randomizer_options = false;          ///< Its options shown
     LauncherSnapshot launcher;
 
     // Renderer thread only
     ImGuiContext* context{};
     bool backend_ready = false;
     bool opengl = false; ///< The backend is OpenGL's (InitOpenGL), not Vulkan's
-    float font_size = 32.f;
+    float font_row = 38.f, font_start = 0.f;       ///< What the lettering is made for now (FitFonts)
+    float row_wanted = 0.f, start_wanted = 0.f;    ///< ...and what was last asked for, for so many frames
+    int font_steady = 0;
+    bool fonts_fitted = false;
     double previous_time = 0.0;
-    int tab = 0;
-    int requested_tab = -1;
+    int tab = TabGameplay;
+    Screen screen = Screen::Start, browse_from = Screen::Start;
+    bool on_tabs = false;            ///< The keys are on the tab bar, not in the page
+    double opened_at = 0.0;          ///< When the settings came up over the game
+    std::string toast;               ///< ShowToast's (under `mutex`)
+    double toast_since = 0.0, toast_until = 0.0;
     bool was_visible = false;
     float fps = 0.f;
+    float fps_bottom = 0.f;      ///< The FPS counter's lower edge where it is at the top's middle (DrawToast goes below it)
+    std::deque<std::pair<double, std::string>> coop_notices;   ///< Online co-op's news and when each goes (the drawing thread's)
     int hint_set = -1;      ///< Control hints shown (or fading out), an index in the hint sets
     float hint_alpha = 0.f;
     std::uint64_t fps_frames = 0; ///< Game frames when the count started
     double fps_started = 0.0;
-    std::array<char, 1024> game_input{}; ///< The launcher's game file field
-    std::string game_input_from;         ///< The path it was last filled from
     int sync_confirm = 0;                ///< Save sync's conflict: the answer being asked again (1 keep, 2 the server's)
     // The REPORT tab's fields, kept while the launcher (or the game) is open
     std::string report_log;               ///< The chosen log's file name ("": the newest)
-    bool report_logs_pending = false;     ///< The tab opened before the logs were read: focus the list when they come
     std::array<char, 256> report_title{};
     std::array<char, 4096> report_what{};
     std::array<char, 4096> report_where{};

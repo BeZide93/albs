@@ -1,0 +1,921 @@
+class C_006F59B0 sead::Audio3DActorCtr
+class C_006F7220 sead::MemoryAudioArchive
+class C_006F02DC nw::snd::ErrorTolerantSoundArchive
+class C_006F0390 nw::snd::internal::MemoryFileStream
+class S_0056B80C nw::snd::internal::FileInfoRecord
+class S_0056EDBC nw::snd::internal::BankInfoBlock
+class S_0056ED08 nw::snd::internal::BankInstrument
+class S_0056EFDC nw::snd::internal::BankKeyRegion
+class S_0056EE18 nw::snd::internal::BankVelocityRegion
+class S_0056A6FC nw::snd::internal::VelocityRegionInfo
+class S_0056F248 nw::snd::internal::WaveInfoBlock
+class S_0056F230 nw::snd::internal::WaveChannelRecord
+class S_0056D6B0 nw::snd::internal::driver::Bank
+class C_006F043C nw::snd::FxDelay
+class C_006F045C nw::snd::FxReverb
+class C_006F5A80 sead::AudioFxNwDelay
+class C_006F5AA8 sead::AudioFxNwReverb
+class S_0040E968 nw::snd::internal::ThreadStack
+class C_006F0738 nw::snd::internal::driver::StreamHeaderLoadTask
+class C_006F0724 nw::snd::internal::driver::StreamDataLoadTask
+class S_00413320 nw::snd::internal::StreamSoundFileReader
+class S_00413124 nw::snd::internal::StreamSoundFileHeader
+class S_0056ABDC nw::snd::internal::StreamSoundFileInfoBlock
+class S_0056AC2C nw::snd::internal::StreamTrackInfoTable
+class S_0056AC60 nw::snd::internal::StreamChannelInfoTable
+class S_0056ABC4 nw::snd::internal::StreamChannelInfoRecord
+class S_0056C7C4 nw::snd::internal::StreamSoundFileInfo
+class S_0056C890 nw::snd::internal::StreamSoundTrackInfo
+class S_0056C80C_ nw::snd::internal::AdpcmChannelInfo
+class S_00415838 nw::snd::internal::driver::StreamHeaderLoadedCommand
+class S_00416204 nw::snd::internal::driver::StreamDataLoadedCommand
+class S_007164CC nw::snd::internal::driver::StreamDecoder
+class C_006F05E8 nw::snd::internal::BiquadFilterLpf
+class C_006F05D4 nw::snd::internal::BiquadFilterHpf
+class C_006F065C nw::snd::internal::BiquadFilterBpf512
+class C_006F06AC nw::snd::internal::BiquadFilterBpf1024
+class C_006F06C0 nw::snd::internal::BiquadFilterBpf2048
+class S_00410840 nw::snd::internal::GroupFileReader
+class S_0056AA80 nw::snd::internal::GroupItemLocationInfo
+class S_0056AA40 nw::snd::internal::GroupItemInfoEx
+class C_006F05FC nw::snd::internal::CachedFileStream
+class S_00412404 nw::snd::SoundMemoryAllocatable
+parent C_006C6380 C_006F014C
+parent C_006F0738 C_006F0710
+parent C_006F0774 C_006F0710
+parent C_006F086C C_006F0710
+same S_00405910 nw::lyt::TextBox
+same S_004085E8 nw::snd::Sound3DActor
+same S_00408838 nw::snd::Sound3DActor
+same S_00412868 nw::snd::internal::ExternalSoundPlayer
+same S_00408A10 nw::snd::internal::MemoryFileStream
+same S_005698CC nw::snd::SoundArchive
+same S_0056EE00 nw::snd::internal::BankInfoBlock
+same S_0056EF40 nw::snd::internal::BankVelocityRegion
+same S_0056F23C nw::snd::internal::WaveChannelRecord
+same S_0056A6FC_ nw::snd::internal::BankFileReader
+same S_0040B738 nw::snd::internal::driver::NoteOnInfo
+same S_003DFED0 nw::snd::FxDelay
+same S_0040D01C nw::snd::FxReverb
+same S_007A3A98 nn::snd::ReverbFilterSize
+same S_0067F924 nw::snd::internal::MoveValue
+same S_0040F1C4_ nw::snd::internal::TaskManager
+same S_0040F3F8 nw::snd::internal::TaskManager
+same S_0040F1C4 nw::snd::internal::Task
+same S_00413384 nw::snd::internal::StreamSoundFileReader
+same S_0056C830 nw::snd::internal::StreamSoundFileHeader
+same S_0056AAD4 nw::snd::internal::StreamSoundFileHeader
+same S_0056AB84 nw::snd::internal::StreamSoundFileHeader
+same S_0056AB0C nw::snd::internal::StreamSoundFileHeader
+same S_00413320_0 nw::snd::internal::StreamSoundFileHeader
+same S_0056ABF8 nw::snd::internal::StreamSoundFileInfoBlock
+same S_0056AC10 nw::snd::internal::StreamSoundFileInfoBlock
+same S_00413124_ nw::snd::internal::driver::StreamSoundLoader
+same S_00416E34 nw::snd::internal::driver::StreamSoundLoader
+same S_00408920 nw::snd::internal::driver::StreamTrackParam
+same S_0056A988 nn::snd::BiquadFilterCoefs
+same S_0056A9DC nn::snd::BiquadFilterCoefs
+same S_0056BB80 nn::snd::BiquadFilterCoefs
+same S_0056C524 nn::snd::BiquadFilterCoefs
+same S_0056C588 nn::snd::BiquadFilterCoefs
+same S_00410840_0 nw::snd::internal::InfoTable
+same S_0056AA30 nw::snd::internal::InfoTable
+same S_0056AD24 nw::snd::internal::WaveArchiveFileHeader
+same S_00411438 nw::snd::SoundMemoryAllocatable
+same S_00411EB4 nw::snd::SoundMemoryAllocatable
+same S_0056BD28 nw::snd::internal::SoundArchiveLoader
+enum Sound/TaskState u8 { cTaskState_Free = 0, cTaskState_Appended = 1, cTaskState_Done = 3, cTaskState_Canceled = 4 }
+struct nw::snd::GroupInfo 8
+struct nw::snd::internal::InternalFileInfo C
+struct nw::snd::internal::GroupInfoRecord 4
+struct nw::snd::internal::InfoTable 4
+struct nw::snd::internal::WaveId 8
+struct nw::snd::internal::WaveIdTable C
+struct nw::snd::FxDelayParam 10
+struct nw::snd::FxReverbParam 24
+struct nw::snd::internal::BlockReference C
+struct nw::snd::internal::driver::StreamAdpcmInfo 2C
+struct nw::snd::internal::WaveArchiveFileTable 10
+struct nw::snd::internal::WaveArchiveFileHeader 2C
+struct nw::snd::internal::PlayerHeapFileAddress 8
+size nw::lyt::TextBox 104
+size nw::lyt::ResTextBox A0
+size sead::Audio3DActorCtr 88
+size nw::snd::internal::VelocityRegionInfo 18
+size nw::snd::FxReverb 110
+size sead::AudioFxNwDelay C
+size sead::AudioFxNwReverb C
+size nw::snd::internal::driver::StreamSoundLoader C34
+size nw::snd::internal::StreamSoundFileReader 8
+size nw::snd::internal::StreamSoundFileHeader 38
+size nw::snd::internal::StreamSoundFileInfoBlock 18
+size nw::snd::internal::StreamSoundTrackInfo 8
+size nw::snd::internal::GroupFileReader C
+size nw::snd::internal::GroupItemLocationInfo 8
+size nw::snd::internal::driver::SequenceSoundFileSet 2C
+file C_006F014C Layout/TextBox
+file C_006F01C0 Layout/Bounding
+file F_004060E0 Layout/MaterialMemory
+file F_00406660 Layout/Material
+file C_006F59B0 Sound/Audio3DActorCtr
+file F_004079B4 Sound/SoundActorFinalize
+file F_00407DD8 Sound/SoundPlayerSort
+file F_00408838 Sound/Sound3DActorFinalize
+file F_00409200 Sound/Sound3DListenerReset
+file F_00409258 Sound/Sound3DListener
+file F_004090A0 Sound/SoundStartable
+file C_006F7220 Sound/MemoryAudioArchive
+file F_00408920 Sound/StreamTrackData
+file F_00408A10 Sound/SoundArchiveOpenFileStream
+file C_006F02A0 Sound/SoundArchive
+file C_006F02DC Sound/ErrorTolerantSoundArchive
+file C_006F0334 Sound/RomSoundArchive
+file C_006F03F0 Sound/MemorySoundArchive
+file C_006F0390 Sound/MemoryFileStream
+file F_00410AFC Sound/FileSoundArchiveHeader
+file C_006F0410 Sound/SequenceNoteOnCallback
+file C_006F0598 Sound/SequenceSound
+file F_00410690 Sound/BankFileReader
+file F_00410790 Sound/WaveFileReader
+file F_0040C58C Sound/SequenceSoundHandleDetach
+file C_006F043C Sound/FxDelay
+file C_006F5A80 Sound/AudioFxNwDelay
+file F_0040C878 Sound/FxDelayBufferSize
+file F_0040C8EC Sound/FxDelayParam
+file C_006F045C Sound/FxReverb
+file C_006F5AA8 Sound/AudioFxNwReverb
+file F_0040D050 Sound/FxReverbBufferSize
+file F_0040D150 Sound/FxReverbParam
+file C_006F04CC Sound/StreamSound
+file F_00409B8C Sound/StreamSoundHandleDetach
+file C_006F047C Sound/BasicSound
+file F_0040D9C8 Sound/BasicSoundAutoStop
+file F_0040E2D0 Sound/EnvGenerator
+file C_006F04B8 Sound/PlayerHeap
+file F_0040E860 Sound/TaskThread
+file F_0040EAA4 Sound/TaskThreadDestructor
+file F_0040F3F8 Sound/TaskManager
+file F_0040FA70 Sound/LoadItemInfo
+file F_004100E4 Sound/DriverCommandStreamSurroundPan
+file C_006F0738 Sound/StreamHeaderLoadTask
+file C_006F0724 Sound/StreamDataLoadTask
+file C_006F05E8 Sound/BiquadFilterLpf
+file C_006F05D4 Sound/BiquadFilterHpf
+file C_006F065C Sound/BiquadFilterBpf512
+file C_006F06AC Sound/BiquadFilterBpf1024
+file C_006F06C0 Sound/BiquadFilterBpf2048
+file F_00410840 Sound/GroupFileReader
+file C_006F05FC Sound/CachedFileStream
+file C_006F0774 Sound/WaveSoundLoader
+file C_006F086C Sound/SequenceSoundLoader
+file C_006F06D4 Sound/PlayerHeapDataManager
+note nw::lyt::TextBox A pane with text in it. The string is UTF-16; what the graphics chip gets for it is made anew when mFlags says that something changed.
+note nw::lyt::TextBox.mTextPosition Bits 0 and 1: horizontal; 2 and 3: vertical. 0 is left or top, 1 the center, 2 right or bottom.
+note nw::lyt::Bounding A pane that draws nothing: it only marks an area.
+note 00405684 Everything that decides what the text looks like goes to the writer.
+note 00405AE0 The text comes from the game if there is a searcher for it, else from the layout's file.
+note nw::lyt::ResTextBox.mTextBoxFlags 1: shadow; 2: the text has a fixed length; 4: invisible border; 8: border in two passes.
+note nw::lyt::TextInfo.mForcedTextLength -1: the text may have any length.
+note nw::lyt::BuildArgSet.mOverrideFlags 1: a text box takes nothing but the text from the pane that overrides it.
+note nw::lyt::Material.mUsedFlags As mContentFlags, but only what is in use of the memory.
+note nw::lyt::Material.mCombinerKind Which of the ready-made ways to blend the textures fits; 0 if none does.
+note nw::lyt::ResMaterial What mContentFlags counts stands behind it, one after the other.
+note nw::lyt::TexCoordAry The texture coordinates of a pane's four corners, once for each texture.
+note sead::Audio3DActorCtr The actor that a place in the world plays its sounds with: it holds one of nw::snd's.
+note nw::snd::Sound3DActor.mIsReset No position yet, so that the first one gives no speed.
+note 00408794 The way from the last position is the speed that the Doppler effect works with.
+note sead::MemoryAudioArchive A sound archive that lies in memory as a whole.
+note nw::snd::ErrorTolerantSoundArchive As RomSoundArchive, but an error while reading doesn't stop the game.
+note nw::snd::RomSoundArchive A sound archive in the game's own files, where an error while reading stops the game.
+note nw::snd::MemorySoundArchive A sound archive that lies in memory as a whole.
+note nw::snd::internal::MemoryFileStream Reads memory as if it were a file.
+note nw::snd::internal::FileInfoRecord Where the sound archive has a file: inside itself or beside it.
+note nw::snd::internal::FileInfoRecord.mLocationType 0x220C: inside the archive, 0x220D: a file of its own.
+note 0056B838 0: inside the archive, 1: a file of its own, 2: nowhere.
+note 0056AFD8 The kind of the item stands in the upper 8 bits: 1 sound, 2 sound group, 3 bank, 5 wave archive, 6 group. For a sound group it is the file of its first sound.
+note nw::snd::internal::BankInfoBlock A bank: instruments, which are divided by key, then by velocity; each of the pieces has a wave.
+note nw::snd::internal::BankInstrument.mDivisionType 0x6000: one region for all keys; 0x6001: a list of the regions' upper ends; 0x6002: one region for each key.
+note nw::snd::internal::BankKeyRegion.mDivisionType As the instrument's, for the velocity.
+note 0056EED4 All the options in one piece, if the region has every one of them.
+note nw::snd::internal::driver::Bank Has nothing in it; only its function is needed.
+note nw::snd::FxDelay The sound library's own echo, worked out by the CPU, a frame of 160 samples at a time.
+note nw::snd::FxReverb The sound library's own echoing room, worked out by the CPU: early reflections, two comb filters side by side, an all-pass filter and a damping filter.
+note sead::AudioFxNwDelay Kind 2 of AudioFxObjectCtr: nw::snd's delay.
+note sead::AudioFxNwReverb Kind 1 of AudioFxObjectCtr: nw::snd's reverb.
+note nw::snd::FxDelayParam.mDelayTime In milliseconds.
+note nw::snd::FxReverbParam Times are in milliseconds.
+note nw::snd::FxDelay.mFeedbackCoef 128 is all of it, as with the other coefficients.
+note nw::snd::FxDelay.mMaxDelayTime What the work buffer was laid out for: setParam refuses longer ones from then on.
+note nw::snd::internal::BasicSound.mPlayingCounter As mUpdateCounter, but it stands still while the sound is paused.
+note nw::snd::internal::Task A piece of loading that the task thread does while the game goes on.
+note nw::snd::internal::Task.mId The address of the loader that the task belongs to: tasks are canceled by it.
+note nw::snd::internal::PlayerHeap Memory for what one sound of a player loads; it is only filled up, and cleared in one go for the next sound.
+note nw::snd::internal::driver::StreamHeaderLoadTask Reads the start of a stream's file and tells the player what is in it.
+note nw::snd::internal::driver::StreamDataLoadTask Fills one block of a stream's ring buffer.
+note nw::snd::internal::driver::StreamDataLoadTask.mStartOffset In samples; only for the first block, if the sound doesn't start at its beginning.
+note nw::snd::internal::StreamSoundFileReader Reads the header of a CSTM file.
+note nw::snd::internal::BlockReference.mType In a stream's file 0x4000 is the information, 0x4001 the seek table, 0x4002 the samples.
+note nw::snd::internal::StreamSoundFileInfo.mSamplesOffset From behind the head of the block with the samples.
+note 0056C934 Files newer than version 2.1.0.0 have it no more: the sound archive has it then.
+note 0041077C 0: 8 bits, 1: 16 bits, 3: ADPCM.
+note nw::snd::internal::driver::StreamSoundLoader Gets a stream's samples out of its file, block by block; everything that reads runs in the task thread.
+note nw::snd::internal::driver::StreamSoundLoader.mStreamType 0: a CSTM file; 1: a file that sStreamDecoder unpacks.
+note nw::snd::internal::driver::StreamSoundLoader.mRegionCallback Decides which part of the stream comes after the last one; the game doesn't seem to have one.
+note nw::snd::internal::driver::StreamDecoder Unpacks streams that aren't CSTM files. The game never sets one.
+note nw::snd::internal::BiquadFilterLpf Filter type 1: lets the low sounds through.
+note nw::snd::internal::BiquadFilterHpf Filter type 2: lets the high sounds through.
+note nw::snd::internal::BiquadFilterBpf512 Filter type 3: lets the sounds around 512 Hz through.
+note nw::snd::internal::BiquadFilterBpf1024 Filter type 4: lets the sounds around 1024 Hz through.
+note nw::snd::internal::BiquadFilterBpf2048 Filter type 5: lets the sounds around 2048 Hz through.
+note nw::snd::internal::GroupFileReader Reads a CGRP file: several files of the sound archive in one.
+note nw::snd::internal::CachedFileStream Puts a buffer in front of another stream, so that small reads don't each go to the card.
+note nw::snd::internal::CachedFileStream.mCachePosition Where in the file the buffer's content comes from; -1: nothing is in it.
+note 0056CA3C The table with the addresses of waves loaded one by one stands where the file's second block would be.
+note nw::snd::SoundMemoryAllocatable Whatever can give memory for loaded files: a player's heap or the game's sound heap.
+note nw::snd::internal::SoundArchiveLoader Loads files of the sound archive. Load flags: 1 sequence, 2 wave sound, 4 bank, 8 waves.
+note 004117F4 Makes the files inside a loaded group known and loads the items that the group only names.
+note 0041166C Waves can be loaded one by one: then only the archive's head is loaded, with a table for their addresses behind it.
+note 00412404 needsDeviceMemory: refuses memory that the sound chip can't read.
+note nw::snd::internal::PlayerHeapDataManager Keeps track of the files loaded for a single sound while a loader task runs.
+note nw::snd::internal::PlayerHeapDataManager.mFileAddresses A sequence, four banks and four wave archives at most.
+note nw::snd::internal::driver::WaveSoundLoader Loads the files of a wave sound that aren't in memory yet into the player's heap.
+note nw::snd::internal::driver::SequenceSoundLoader Loads the files of a sequence sound that aren't in memory yet into the player's heap.
+note nw::snd::internal::driver::SequenceSoundLoader.mLoadedSequenceFile From here to 77 as in SequenceSoundFileSet.
+note 006C04C4 In tenths of a decibel.
+note 006C05C4 What the volume in decibels is multiplied by each millisecond while a note swells.
+field nw::lyt::TextBox A4 char16* mTextBuffer
+field nw::lyt::TextBox A8 const char* mTextId
+field nw::lyt::TextBox AC sead::Color4u8 mTextColors[2]
+field nw::lyt::TextBox B4 nw::font::Font* mFont
+field nw::lyt::TextBox B8 sead::Vector2f mFontSize
+field nw::lyt::TextBox C0 f32 mLineSpace
+field nw::lyt::TextBox C4 f32 mCharSpace
+field nw::lyt::TextBox C8 nw::font::TagProcessorBase* mTagProcessor
+field nw::lyt::TextBox CC u16 mTextBufferLength
+field nw::lyt::TextBox CE u16 mTextLength
+field nw::lyt::TextBox D0 u8 mTextPosition
+field nw::lyt::TextBox D4 f32 mItalicRatio
+field nw::lyt::TextBox D8 sead::Vector2f mShadowOffset
+field nw::lyt::TextBox E0 sead::Vector2f mShadowScale
+field nw::lyt::TextBox E8 sead::Color4u8 mShadowTopColor
+field nw::lyt::TextBox EC sead::Color4u8 mShadowBottomColor
+field nw::lyt::TextBox F0 f32 mShadowItalicRatio
+field nw::lyt::TextBox F8 nw::lyt::Material* mMaterial
+field nw::lyt::TextBox FC nw::font::DispStringBuffer* mDispStringBuffer
+field nw::lyt::ResTextBox 54 u16 mTextBufferBytes
+field nw::lyt::ResTextBox 56 u16 mTextBytes
+field nw::lyt::ResTextBox 58 u16 mMaterialIndex
+field nw::lyt::ResTextBox 5A u16 mFontIndex
+field nw::lyt::ResTextBox 5C u8 mTextPosition
+field nw::lyt::ResTextBox 5D u8 mTextAlignment
+field nw::lyt::ResTextBox 5E u8 mTextBoxFlags
+field nw::lyt::ResTextBox 60 f32 mItalicRatio
+field nw::lyt::ResTextBox 64 s32 mTextOffset
+field nw::lyt::ResTextBox 68 sead::Color4u8 mTextColors[2]
+field nw::lyt::ResTextBox 70 sead::Vector2f mFontSize
+field nw::lyt::ResTextBox 78 f32 mCharSpace
+field nw::lyt::ResTextBox 7C f32 mLineSpace
+field nw::lyt::ResTextBox 80 s32 mTextIdOffset
+field nw::lyt::ResTextBox 84 sead::Vector2f mShadowOffset
+field nw::lyt::ResTextBox 8C sead::Vector2f mShadowScale
+field nw::lyt::ResTextBox 94 sead::Color4u8 mShadowColors[2]
+field nw::lyt::ResTextBox 9C f32 mShadowItalicRatio
+field nw::lyt::TextInfo 4 s32 mTextLength
+field nw::lyt::TextInfo C s32 mForcedTextLength
+field nw::lyt::BuildArgSet 14 LayoutTextSearcher* mTextSearcher
+field nw::lyt::BuildArgSet 24 u32 mOverrideFlags
+field nw::lyt::Material 78 u32 mUsedFlags
+field nw::lyt::Material 80 u8 mCombinerKind
+field nw::lyt::Material 81 char mName[29]
+field nw::lyt::ResMaterial 0 char mName[28]
+field nw::lyt::ResMaterial 1C sead::Color4u8 mColors[2]
+field nw::lyt::ResMaterial 24 u32 mContentFlags
+field nw::lyt::TexCoordAry 0 u8 mCapacity
+field nw::lyt::TexCoordAry 1 u8 mNum
+field nw::lyt::TexCoordAry 4 nw::lyt::TexCoordQuad* mQuads
+field nw::snd::SoundActor 55 bool mIsFinalized
+field nw::snd::Sound3DActor 80 bool mIsReset
+field sead::Audio3DActorCtr 4 nw::snd::Sound3DActor mActor
+field nw::snd::GroupInfo 0 u32 mFileId
+field nw::snd::GroupInfo 4 s32 mFileSize
+field nw::snd::MemorySoundArchive 11C const void* mData
+field nw::snd::MemorySoundArchive 120 nw::snd::internal::SoundArchiveFileReader mReader
+field nw::snd::internal::MemoryFileStream 14 const u8* mData
+field nw::snd::internal::MemoryFileStream 18 u32 mSize
+field nw::snd::internal::MemoryFileStream 1C u32 mPosition
+field nw::snd::internal::InternalFileInfo 4 s32 mOffset
+field nw::snd::internal::InternalFileInfo 8 u32 mSize
+field nw::snd::internal::GroupInfoRecord 0 u32 mFileId
+field nw::snd::internal::InfoTable 0 u32 mCount
+field nw::snd::internal::WaveId 0 u32 mWaveArchiveId
+field nw::snd::internal::WaveId 4 u32 mWaveIndex
+field nw::snd::internal::WaveIdTable 0 u32 mCount
+field nw::snd::internal::WaveIdTable 4 nw::snd::internal::WaveId mItems[1]
+field nw::snd::internal::FileInfoRecord 0 u16 mLocationType
+field nw::snd::internal::FileInfoRecord 4 s32 mLocationOffset
+field nw::snd::internal::BankInfoBlock 4 s32 mWaveIdTableOffset
+field nw::snd::internal::BankInfoBlock C s32 mInstrumentTableOffset
+field nw::snd::internal::BankInstrument 0 u16 mDivisionType
+field nw::snd::internal::BankInstrument 4 s32 mDivisionOffset
+field nw::snd::internal::BankKeyRegion 0 u16 mDivisionType
+field nw::snd::internal::BankKeyRegion 4 s32 mDivisionOffset
+field nw::snd::internal::BankVelocityRegion 0 s32 mWaveIdIndex
+field nw::snd::internal::BankVelocityRegion 4 nw::snd::internal::BitFlag mOptions
+field nw::snd::internal::VelocityRegionInfo 0 u32 mWaveArchiveId
+field nw::snd::internal::VelocityRegionInfo 4 u32 mWaveIndex
+field nw::snd::internal::VelocityRegionInfo 8 f32 mPitch
+field nw::snd::internal::VelocityRegionInfo 11 u8 mOriginalKey
+field nw::snd::internal::VelocityRegionInfo 12 u8 mVolume
+field nw::snd::internal::VelocityRegionInfo 13 u8 mPan
+field nw::snd::internal::VelocityRegionInfo 14 bool mIsIgnoreNoteOff
+field nw::snd::internal::VelocityRegionInfo 15 u8 mKeyGroup
+field nw::snd::internal::VelocityRegionInfo 16 u8 mInterpolationType
+field nw::snd::internal::BankFileReader 4 nw::snd::internal::BankInfoBlock* mInfoBlock
+field nw::snd::internal::WaveInfoBlock 0 u8 mEncoding
+field nw::snd::internal::WaveInfoBlock 1 bool mIsLoop
+field nw::snd::internal::WaveInfoBlock 4 s32 mSampleRate
+field nw::snd::internal::WaveInfoBlock 8 s32 mLoopStartFrame
+field nw::snd::internal::WaveInfoBlock C s32 mLoopEndFrame
+field nw::snd::internal::WaveInfoBlock 14 s32 mChannelCount
+field nw::snd::internal::WaveChannelRecord 4 s32 mSamplesOffset
+field nw::snd::internal::WaveChannelRecord C s32 mAdpcmInfoOffset
+field nw::snd::internal::WaveFileReader 0 nw::snd::internal::WaveInfoBlock* mFile
+field nw::snd::internal::WaveFileReader 4 const void* mDataAddress
+field nw::snd::internal::SequenceSound 114 nw::snd::SequenceSoundHandle* mTempSpecialHandle
+field nw::snd::internal::SequenceSound 118 nw::snd::internal::SequenceSoundInstanceManager* mManager
+field nw::snd::internal::SequenceSound 11C bool mIsInitialized
+field nw::snd::internal::SequenceSound 11D bool mIsPrepareCalled
+field nw::snd::internal::SequenceSound 124 nw::snd::internal::driver::SequenceSoundPlayer mPlayer
+field nw::snd::internal::SequenceSound 11E bool mHasStartOffset
+field nw::snd::internal::SequenceSound 11F u8 mStartOffsetType
+field nw::snd::internal::SequenceSound 120 s32 mStartOffset
+field nw::snd::FxDelayParam 0 u32 mDelayTime
+field nw::snd::FxDelayParam 4 f32 mFeedbackGain
+field nw::snd::FxDelayParam 8 f32 mDamping
+field nw::snd::FxDelayParam C bool mIsSurround
+field nw::snd::FxReverbParam 0 u32 mEarlyReflectionTime
+field nw::snd::FxReverbParam 4 u32 mFusedTime
+field nw::snd::FxReverbParam 8 u32 mPreDelayTime
+field nw::snd::FxReverbParam C f32 mColoration
+field nw::snd::FxReverbParam 10 f32 mDamping
+field nw::snd::FxReverbParam 14 nn::snd::ReverbFilterSize* mFilterSize
+field nw::snd::FxReverbParam 18 f32 mEarlyGain
+field nw::snd::FxReverbParam 1C f32 mFusedGain
+field nw::snd::FxReverbParam 20 bool mIsSurround
+field nw::snd::FxReverbParam 21 bool mUsesHighPassDamping
+field nw::snd::FxDelay 4 nw::ut::internal::LinkListNode mLink
+field nw::snd::FxDelay C nw::snd::FxDelayParam mParam
+field nw::snd::FxDelay 1C void* mWorkBuffer
+field nw::snd::FxDelay 20 u32 mWorkBufferSize
+field nw::snd::FxDelay 24 s32* mLines[4]
+field nw::snd::FxDelay 34 s32 mFilterStates[4]
+field nw::snd::FxDelay 44 u32 mDelayFrames
+field nw::snd::FxDelay 48 u32 mCurrentFrame
+field nw::snd::FxDelay 4C s32 mFeedbackCoef
+field nw::snd::FxDelay 50 s32 mInputCoef
+field nw::snd::FxDelay 54 s32 mDampingCoef
+field nw::snd::FxDelay 58 u32 mMaxDelayTime
+field nw::snd::FxDelay 5C bool mIsMaxSurround
+field nw::snd::FxDelay 5D u8 mChannelNum
+field nw::snd::FxDelay 5E bool mIsInitialized
+field nw::snd::FxReverb 4 nw::ut::internal::LinkListNode mLink
+field nw::snd::FxReverb C nw::snd::FxReverbParam mParam
+field nw::snd::FxReverb 30 void* mWorkBuffer
+field nw::snd::FxReverb 34 u32 mWorkBufferSize
+field nw::snd::FxReverb 38 nn::snd::ReverbFilterSize mFilterSize
+field nw::snd::FxReverb 44 s32* mEarlyLines[4]
+field nw::snd::FxReverb 54 s32* mPreDelayLines[4]
+field nw::snd::FxReverb 64 s32* mCombLines[4][2]
+field nw::snd::FxReverb 84 s32* mAllPassLines[4]
+field nw::snd::FxReverb A4 s32 mEarlyLength
+field nw::snd::FxReverb A8 s32 mEarlyPosition
+field nw::snd::FxReverb AC s32 mPreDelayLength
+field nw::snd::FxReverb B0 s32 mPreDelayPosition
+field nw::snd::FxReverb B4 s32 mCombLengths[2]
+field nw::snd::FxReverb BC s32 mCombPositions[2]
+field nw::snd::FxReverb C4 s32 mCombGains[2]
+field nw::snd::FxReverb CC s32 mAllPassLength
+field nw::snd::FxReverb D0 s32 mAllPassPosition
+field nw::snd::FxReverb D4 s32 mAllPassGain
+field nw::snd::FxReverb D8 s32 mFilterStates[4]
+field nw::snd::FxReverb E8 s32 mEarlyGain
+field nw::snd::FxReverb EC s32 mFusedGain
+field nw::snd::FxReverb F0 s32 mInputCoef
+field nw::snd::FxReverb F4 s32 mDampingCoef
+field nw::snd::FxReverb F8 u32 mMaxEarlyReflectionTime
+field nw::snd::FxReverb FC u32 mMaxPreDelayTime
+field nw::snd::FxReverb 100 nn::snd::ReverbFilterSize mMaxFilterSize
+field nw::snd::FxReverb 10C bool mIsMaxSurround
+field nw::snd::FxReverb 10D u8 mChannelNum
+field nw::snd::FxReverb 10E bool mIsInitialized
+field sead::AudioFxNwDelay 4 nw::snd::FxDelay* mEffect
+field sead::AudioFxNwDelay 8 nw::snd::FxDelayParam* mParam
+field sead::AudioFxNwReverb 4 nw::snd::FxReverb* mEffect
+field sead::AudioFxNwReverb 8 nw::snd::FxReverbParam* mParam
+field nw::snd::internal::Command 4 DriverCommandId mId
+field nw::snd::internal::BasicSound A8 u32 mPlayingCounter
+field nw::snd::internal::StreamSound 114 nw::snd::internal::driver::StreamSoundPlayer mPlayer
+field nw::snd::internal::StreamSound 1DAC nw::snd::internal::driver::StreamSoundLoader mLoader
+field nw::snd::internal::StreamSound 29E0 nw::snd::StreamSoundHandle* mTempSpecialHandle
+field nw::snd::internal::StreamSound 29E4 nw::snd::internal::StreamSoundInstanceManager* mManager
+field nw::snd::internal::StreamSound 29E8 nw::snd::internal::MoveValue mTrackVolumes[4]
+field nw::snd::internal::StreamSound 2C2C u16 mAllocTrackFlags
+field nw::snd::internal::StreamSound 2C2E bool mIsInitialized
+field nw::snd::internal::Task 4 nw::ut::internal::LinkListNode mLink
+field nw::snd::internal::Task C nn::os::LightEvent mFinishedEvent
+field nw::snd::internal::Task 14 TaskState mState
+field nw::snd::internal::Task 18 u32 mId
+field nw::snd::internal::ThreadStack 0 s32 mAddress
+field nw::snd::internal::ThreadStack 4 s32 mSize
+field nw::snd::internal::PlayerHeap 18 u8 mState
+field nw::snd::internal::driver::StreamHeaderLoadTask 1C nw::snd::internal::driver::StreamSoundLoader* mLoader
+field nw::snd::internal::driver::StreamDataLoadTask 1C void* mBuffers[8]
+field nw::snd::internal::driver::StreamDataLoadTask 3C s32 mBlockIndex
+field nw::snd::internal::driver::StreamDataLoadTask 40 s32 mStartOffset
+field nw::snd::internal::driver::StreamDataLoadTask 44 nw::snd::internal::driver::StreamSoundLoader* mLoader
+field nw::snd::internal::driver::StreamDataLoadTask 48 nw::ut::internal::LinkListNode mLoaderLink
+field nw::snd::internal::BlockReference 0 u16 mType
+field nw::snd::internal::BlockReference 4 s32 mOffset
+field nw::snd::internal::BlockReference 8 s32 mSize
+field nw::snd::internal::StreamSoundFileHeader 0 u32 mSignature
+field nw::snd::internal::StreamSoundFileHeader 8 u32 mVersion
+field nw::snd::internal::StreamSoundFileHeader 14 nw::snd::internal::BlockReference mBlocks[3]
+field nw::snd::internal::StreamSoundFileInfoBlock 0 u16 mStreamInfoType
+field nw::snd::internal::StreamSoundFileInfoBlock 4 s32 mStreamInfoOffset
+field nw::snd::internal::StreamSoundFileInfoBlock 8 u16 mTrackTableType
+field nw::snd::internal::StreamSoundFileInfoBlock C s32 mTrackTableOffset
+field nw::snd::internal::StreamSoundFileInfoBlock 10 u16 mChannelTableType
+field nw::snd::internal::StreamSoundFileInfoBlock 14 s32 mChannelTableOffset
+field nw::snd::internal::StreamTrackInfoTable 0 u32 mCount
+field nw::snd::internal::StreamChannelInfoTable 0 u32 mCount
+field nw::snd::internal::StreamChannelInfoRecord 0 u16 mAdpcmInfoType
+field nw::snd::internal::StreamChannelInfoRecord 4 s32 mAdpcmInfoOffset
+field nw::snd::internal::StreamSoundFileInfo 0 u8 mEncoding
+field nw::snd::internal::StreamSoundFileInfo 1 u8 mIsLoop
+field nw::snd::internal::StreamSoundFileInfo 2 u8 mChannelCount
+field nw::snd::internal::StreamSoundFileInfo 4 u32 mSampleRate
+field nw::snd::internal::StreamSoundFileInfo 8 u32 mLoopStart
+field nw::snd::internal::StreamSoundFileInfo C u32 mSampleCount
+field nw::snd::internal::StreamSoundFileInfo 10 u32 mBlockCount
+field nw::snd::internal::StreamSoundFileInfo 14 u32 mBlockSize
+field nw::snd::internal::StreamSoundFileInfo 18 u32 mBlockSampleCount
+field nw::snd::internal::StreamSoundFileInfo 1C u32 mLastBlockSize
+field nw::snd::internal::StreamSoundFileInfo 20 u32 mLastBlockSampleCount
+field nw::snd::internal::StreamSoundFileInfo 24 u32 mLastBlockPaddedSize
+field nw::snd::internal::StreamSoundFileInfo 28 u32 mSeekEntrySize
+field nw::snd::internal::StreamSoundFileInfo 2C u32 mSeekIntervalSampleCount
+field nw::snd::internal::StreamSoundFileInfo 30 u32 mSamplesType
+field nw::snd::internal::StreamSoundFileInfo 34 s32 mSamplesOffset
+field nw::snd::internal::StreamSoundTrackInfo 0 u8 mVolume
+field nw::snd::internal::StreamSoundTrackInfo 1 u8 mPan
+field nw::snd::internal::StreamSoundTrackInfo 2 u8 mSurroundPan
+field nw::snd::internal::StreamSoundTrackInfo 3 u8 mSurroundMode
+field nw::snd::internal::StreamSoundTrackInfo 4 u8 mChannelCount
+field nw::snd::internal::StreamSoundTrackInfo 5 u8 mChannelIndices[2]
+field nw::snd::internal::AdpcmChannelInfo 0 nn::snd::AdpcmParam mParam
+field nw::snd::internal::AdpcmChannelInfo 20 nn::snd::AdpcmContext mContext
+field nw::snd::internal::StreamSoundFileReader 0 nw::snd::internal::StreamSoundFileHeader* mFile
+field nw::snd::internal::StreamSoundFileReader 4 nw::snd::internal::StreamSoundFileInfoBlock* mInfoBlock
+field nw::snd::internal::driver::StreamAdpcmInfo 0 nn::snd::AdpcmParam mParam
+field nw::snd::internal::driver::StreamAdpcmInfo 20 nn::snd::AdpcmContext mContext
+field nw::snd::internal::driver::StreamAdpcmInfo 26 nn::snd::AdpcmContext mLoopContext
+field nw::snd::internal::driver::StreamSoundLoader 0 nw::snd::internal::ArchiveFileStream* mHeaderStream
+field nw::snd::internal::driver::StreamSoundLoader 4 nw::snd::internal::StreamSoundFileReader mReader
+field nw::snd::internal::driver::StreamSoundLoader C s32 mSeekBlockOffset
+field nw::snd::internal::driver::StreamSoundLoader 14 nw::snd::internal::ArchiveFileStream* mFileStream
+field nw::snd::internal::driver::StreamSoundLoader 3C u32 mLoadingBlockIndex
+field nw::snd::internal::driver::StreamSoundLoader 40 u32 mLastBlockIndex
+field nw::snd::internal::driver::StreamSoundLoader 44 u32 mLoopStartBlockIndex
+field nw::snd::internal::driver::StreamSoundLoader 48 s32 mSamplesFilePosition
+field nw::snd::internal::driver::StreamSoundLoader 4C s32 mLoopStartFilePosition
+field nw::snd::internal::driver::StreamSoundLoader 50 s32 mLoopStartBlockOffset
+field nw::snd::internal::driver::StreamSoundLoader 54 bool mIsLoopJumped
+field nw::snd::internal::driver::StreamSoundLoader 58 s32 mRegionIndex
+field nw::snd::internal::driver::StreamSoundLoader 5C u32 mSamplePosition
+field nw::snd::internal::driver::StreamSoundLoader 60 u32 mRegionStart
+field nw::snd::internal::driver::StreamSoundLoader 64 u32 mRegionEnd
+field nw::snd::internal::driver::StreamSoundLoader 68 nw::snd::internal::driver::StreamHeaderLoadTask mHeaderLoadTask
+field nw::snd::internal::driver::StreamSoundLoader 98 nw::snd::internal::driver::StreamDataLoadTask mDataLoadTasks[32]
+field nw::snd::internal::driver::StreamSoundLoader A98 u8 mSampleFormat
+field nw::snd::internal::driver::StreamSoundLoader A9A nw::snd::internal::driver::StreamAdpcmInfo mAdpcmInfos[8]
+field nw::snd::internal::driver::StreamSoundLoader BFA nn::snd::AdpcmContext mAdpcmContexts[8]
+field nw::snd::internal::driver::StreamSoundLoader C2C void* mRegionCallback
+field nw::snd::internal::driver::StreamSoundLoader C30 void* mRegionCallbackArg
+field nw::snd::internal::driver::StreamHeaderLoadedCommand 10 nw::snd::internal::driver::StreamSoundPlayer* mPlayer
+field nw::snd::internal::driver::StreamHeaderLoadedCommand 14 bool mIsSucceeded
+field nw::snd::internal::driver::StreamHeaderLoadedCommand 18 nw::snd::internal::driver::StreamAdpcmInfo* mAdpcmInfos[8]
+field nw::snd::internal::driver::StreamHeaderLoadedCommand 38 u16 mAssignNumber
+field nw::snd::internal::driver::StreamDataLoadedCommand 10 nw::snd::internal::driver::StreamSoundPlayer* mPlayer
+field nw::snd::internal::driver::StreamDataLoadedCommand 14 bool mIsSucceeded
+field nw::snd::internal::driver::StreamDataLoadedCommand 18 s32 mBlockIndex
+field nw::snd::internal::driver::StreamDataLoadedCommand 1C s32 mStartSample
+field nw::snd::internal::driver::StreamDataLoadedCommand 20 s32 mSampleCount
+field nw::snd::internal::driver::StreamDataLoadedCommand 24 nn::snd::AdpcmContext* mAdpcmContexts[8]
+field nw::snd::internal::driver::StreamDataLoadedCommand 44 s32 mStartOffset
+field nw::snd::internal::driver::StreamDataLoadedCommand 48 s32 mLoopCount
+field nw::snd::internal::driver::StreamDataLoadedCommand 4C bool mIsLastBlock
+field nw::snd::internal::driver::StreamDataInfoDetail 10 f32 mPitch
+field nw::snd::internal::driver::StreamDataInfoDetail 14 u8 mMainSend
+field nw::snd::internal::driver::StreamDataInfoDetail 15 u8 mFxSends[2]
+field nw::snd::internal::driver::StreamDataInfoDetail 2C u32 mChannelCount
+field nw::snd::internal::driver::StreamDataInfoDetail 30 u32 mTrackCount
+field nw::snd::internal::GroupFileReader 0 nw::snd::internal::InfoTable* mItemTable
+field nw::snd::internal::GroupFileReader 4 u8* mFileData
+field nw::snd::internal::GroupFileReader 8 nw::snd::internal::InfoTable* mItemExTable
+field nw::snd::internal::GroupItemLocationInfo 0 u32 mFileId
+field nw::snd::internal::GroupItemLocationInfo 4 void* mAddress
+field nw::snd::internal::GroupItemInfoEx 0 u32 mItemId
+field nw::snd::internal::GroupItemInfoEx 4 u32 mLoadFlags
+field nw::snd::internal::WaveArchiveFileTable 0 u32 mCount
+field nw::snd::internal::WaveArchiveFileTable 4 nw::snd::internal::BlockReference mFiles[1]
+field nw::snd::internal::WaveArchiveFileHeader 0 u32 mSignature
+field nw::snd::internal::WaveArchiveFileHeader 8 u32 mVersion
+field nw::snd::internal::WaveArchiveFileHeader 14 nw::snd::internal::BlockReference mBlocks[2]
+field nw::snd::internal::SoundArchiveLoader 208 u16 mLoadingCount
+field nw::snd::internal::SoundArchiveLoader 20A bool mIsCanceling
+field nw::snd::internal::PlayerHeapFileAddress 0 u32 mFileId
+field nw::snd::internal::PlayerHeapFileAddress 4 void* mAddress
+field nw::snd::internal::PlayerHeapDataManager C nw::snd::internal::SoundArchiveLoader mSoundArchiveLoader
+field nw::snd::internal::PlayerHeapDataManager 218 nw::snd::internal::PlayerHeapFileAddress mFileAddresses[9]
+field nw::snd::internal::PlayerHeapDataManager 260 bool mIsInitialized
+field nw::snd::internal::PlayerHeapDataManager 261 bool mIsFinalized
+field nw::snd::internal::driver::WaveSoundLoader 1C nw::snd::SoundArchive* mSoundArchive
+field nw::snd::internal::driver::WaveSoundLoader 20 nw::snd::SoundDataManager* mSoundDataManager
+field nw::snd::internal::driver::WaveSoundLoader 24 nw::snd::SoundPlayer* mSoundPlayer
+field nw::snd::internal::driver::WaveSoundLoader 28 nw::snd::internal::LoadItemInfo mWaveSoundFile
+field nw::snd::internal::driver::WaveSoundLoader 30 s32 mWaveSoundIndex
+field nw::snd::internal::driver::WaveSoundLoader 34 void* mLoadedWaveSoundFile
+field nw::snd::internal::driver::WaveSoundLoader 38 void* mLoadedWaveFile
+field nw::snd::internal::driver::WaveSoundLoader 3C nw::snd::internal::PlayerHeap* mPlayerHeap
+field nw::snd::internal::driver::WaveSoundLoader 40 bool mIsSucceeded
+field nw::snd::internal::driver::SequenceSoundLoader 1C nw::snd::SoundArchive* mSoundArchive
+field nw::snd::internal::driver::SequenceSoundLoader 20 nw::snd::SoundDataManager* mSoundDataManager
+field nw::snd::internal::driver::SequenceSoundLoader 24 nw::snd::SoundPlayer* mSoundPlayer
+field nw::snd::internal::driver::SequenceSoundLoader 28 nw::snd::internal::LoadItemInfo mSequenceFile
+field nw::snd::internal::driver::SequenceSoundLoader 30 nw::snd::internal::LoadItemInfo mBankFiles[4]
+field nw::snd::internal::driver::SequenceSoundLoader 7C bool mIsSucceeded
+field nw::snd::internal::driver::SequenceSoundLoader 50 void* mLoadedSequenceFile
+field nw::snd::internal::driver::SequenceSoundLoader 54 void* mLoadedBankFiles[4]
+field nw::snd::internal::driver::SequenceSoundLoader 64 void* mLoadedWaveArchiveFiles[4]
+field nw::snd::internal::driver::SequenceSoundLoader 74 bool mIsLoadIndividual[4]
+field nw::snd::internal::driver::SequenceSoundLoader 78 nw::snd::internal::PlayerHeap* mPlayerHeap
+slot nw::lyt::TextBox 54 void allocateStringBuffer(u16 length)
+slot nw::lyt::TextBox 58 void freeStringBuffer()
+slot nw::lyt::TextBox 5C void setString(const char16* string, s32 offset)
+slot nw::lyt::TextBox 60 void setString(const char16* string, s32 offset, s32 length)
+slot nw::lyt::TextBox 64 void makeTextCommands(nw::font::StringDrawer* drawer)
+slot nw::lyt::TextBox 68 void setUpTextWriter(nw::font::TextWriterBase* writer)
+slot sead::Audio3DActorCtr 14 void finalize()
+slot sead::Audio3DActorCtr 18 void setPosition(const sead::Vector3f* position)
+slot sead::Audio3DActorCtr 1C void resetPosition()
+slot sead::MemoryAudioArchive 10 bool open(const void* data)
+slot nw::snd::MemorySoundArchive 08 void* getFileAddress(u32 fileId)
+slot nw::snd::MemorySoundArchive 0C u32 getRequiredStreamBufferSize()
+slot nw::snd::MemorySoundArchive 10 nw::snd::internal::ArchiveFileStream* openStream(void* buffer, s32 size, u32 begin, u32 length)
+slot nw::snd::MemorySoundArchive 14 void* openExternalStream(void* buffer, s32 size, const char* path, void* cacheBuffer, u32 cacheSize, s32 priority)
+slot nw::snd::FileSoundArchive 0C u32 getRequiredStreamBufferSize()
+slot nw::snd::internal::MemoryFileStream 0C bool canRead()
+slot nw::snd::internal::MemoryFileStream 24 s32 read(void* buffer, s32 size)
+slot nw::snd::internal::MemoryFileStream 38 void close()
+slot nw::snd::internal::MemoryFileStream 3C s32 getSize()
+slot nw::snd::internal::MemoryFileStream 40 void seek(s32 offset, s32 origin)
+slot nw::snd::internal::MemoryFileStream 4C bool canSeek()
+slot nw::snd::internal::MemoryFileStream 54 s32 getPosition()
+slot nw::snd::internal::SequenceNoteOnCallback 08 nw::snd::internal::driver::Channel* noteOn(nw::snd::internal::driver::SequenceSoundPlayer* player, s32 bankIndex, nw::snd::internal::driver::NoteOnInfo* info)
+slot nw::snd::internal::BasicSound 00 const void* getRuntimeTypeInfo()
+slot nw::snd::FxDelay 08 bool initialize()
+slot nw::snd::FxDelay 0C void finalize()
+slot nw::snd::FxDelay 10 void updateBuffer(s32 channelNum, nn::snd::AuxBusData* data, s32 sampleNum)
+slot nw::snd::FxReverb 08 bool initialize()
+slot nw::snd::FxReverb 0C void finalize()
+slot sead::AudioFxNwDelay 08 void setParam(nw::snd::FxDelayParam* param)
+slot sead::AudioFxNwDelay 0C u32 getWorkBufferSize()
+slot sead::AudioFxNwDelay 10 bool assignWorkBuffer(void* buffer, u32 size)
+slot sead::AudioFxNwDelay 14 void releaseWorkBuffer()
+slot sead::AudioFxNwDelay 18 nw::snd::FxDelay* getEffect()
+slot sead::AudioFxNwDelay 1C nw::snd::FxDelayParam* getParam()
+slot sead::AudioFxNwReverb 0C u32 getWorkBufferSize()
+slot sead::AudioFxNwReverb 10 bool assignWorkBuffer(void* buffer, u32 size)
+slot sead::AudioFxNwReverb 14 void releaseWorkBuffer()
+slot sead::AudioFxNwReverb 18 nw::snd::FxReverb* getEffect()
+slot sead::AudioFxNwReverb 1C nw::snd::FxReverbParam* getParam()
+slot nw::snd::FxReverb 10 void updateBuffer(s32 channelNum, nn::snd::AuxBusData* data, s32 sampleNum, f32 unused1, f32 unused2)
+slot sead::AudioFxNwReverb 08 void setParam(nw::snd::FxReverbParam* param, s32 unused1, s32 unused2)
+slot nw::snd::internal::BasicSound 20 nw::snd::internal::driver::BasicSoundPlayer* getBasicSoundPlayer()
+slot nw::snd::internal::PlayerHeap 08 void* alloc(u32 size)
+slot nw::snd::internal::driver::StreamHeaderLoadTask 08 void execute()
+slot nw::snd::internal::driver::StreamDataLoadTask 08 void execute()
+slot nw::snd::internal::BiquadFilterLpf 08 void getCoefs(s32 type, nn::snd::BiquadFilterCoefs* coefs, f32 value)
+slot nw::snd::internal::BiquadFilterHpf 08 void getCoefs(s32 type, nn::snd::BiquadFilterCoefs* coefs, f32 value)
+slot nw::snd::internal::BiquadFilterBpf512 08 void getCoefs(s32 type, nn::snd::BiquadFilterCoefs* coefs, f32 value)
+slot nw::snd::internal::BiquadFilterBpf1024 08 void getCoefs(s32 type, nn::snd::BiquadFilterCoefs* coefs, f32 value)
+slot nw::snd::internal::BiquadFilterBpf2048 08 void getCoefs(s32 type, nn::snd::BiquadFilterCoefs* coefs, f32 value)
+slot nw::snd::internal::CachedFileStream 0C bool canRead()
+slot nw::snd::internal::CachedFileStream 24 s32 read(void* buffer, s32 size)
+slot nw::snd::internal::CachedFileStream 38 void close()
+slot nw::snd::internal::CachedFileStream 3C s32 getSize()
+slot nw::snd::internal::CachedFileStream 40 void seek(s32 offset, s32 origin)
+slot nw::snd::internal::CachedFileStream 4C bool canSeek()
+slot nw::snd::internal::CachedFileStream 54 s32 getPosition()
+slot nw::snd::internal::PlayerHeapDataManager 08 void invalidateData(void* start, void* end)
+slot nw::snd::internal::PlayerHeapDataManager 0C void* setFileAddressToTable(u32 fileId, void* address)
+slot nw::snd::internal::PlayerHeapDataManager 10 void* getFileAddressFromTable(u32 fileId)
+slot nw::snd::internal::driver::WaveSoundLoader 08 void execute()
+slot nw::snd::internal::driver::SequenceSoundLoader 08 void execute()
+func 00405910 void nw::lyt::TextBox::initialize()
+func 00405AE0 nw::lyt::TextBox::TextBox(const nw::lyt::ResTextBox* block, const nw::lyt::ResTextBox* overrideBlock, const nw::lyt::BuildArgSet* args, bool isBufferless)
+func 00403FE4 void nw::lyt::TextBox::allocateStringBuffer(u16 length)
+func 00405F04 nw::lyt::Bounding::Bounding(const nw::lyt::ResPane* block, const nw::lyt::ResPane* overrideBlock, const nw::lyt::BuildArgSet* args)
+func 004060E0 bool nw::lyt::Material::reserveMemory(s32 texMapNum, s32 texMtxNum, s32 texCoordGenNum, s32 tevStageNum, s32 alphaTestNum, s32 blendModeNum, s32 indirectNum, s32 projectionNum, s32 fontShadowNum)
+func 00406660 void nw::lyt::Material::clearContentFlags(u32* flags)
+func 00406674 void nw::lyt::Material::initialize()
+func 004066B4 nw::lyt::Material::Material(const nw::lyt::ResMaterial* resource, const nw::lyt::BuildResSet* resSet)
+func 00407524 void nw::lyt::TexCoordAry::initialize()
+func 004074A4 void nw::lyt::TexCoordAry::reserve(u8 num)
+func 004073FC void nw::lyt::TexCoordAry::copy(const nw::lyt::TexCoordQuad* source, s32 num)
+func 00568AA4 nw::ut::Rect nw::lyt::Pane::getPaneRect()
+func 0040789C void nw::snd::SoundActor::initialize(nw::snd::SoundArchivePlayer* player)
+func 004079B4 void nw::snd::SoundActor::finalize()
+func 00412868 void nw::snd::internal::ExternalSoundPlayer::setPlayableSoundCount(s32 count)
+func 004085E8 void nw::snd::Sound3DActor::initialize(nw::snd::SoundArchivePlayer* player, nw::snd::Sound3DManager* manager)
+func 00408794 void nw::snd::Sound3DActor::setPosition(const sead::Vector3f* position)
+func 004087F0 void nw::snd::Sound3DActor::resetPosition()
+func 00408838 void nw::snd::Sound3DActor::finalize()
+func 0040881C void nw::snd::SoundHandle::clearAmbientInfo()
+func 00409200 void nw::snd::Sound3DListener::reset()
+func 00409258 void nw::snd::Sound3DListener::setMatrix(const sead::Matrix34f* matrix)
+func 00409C60 bool nw::snd::MemorySoundArchive::initialize(const void* data)
+func 00408B58 void nw::snd::MemorySoundArchive::finalize()
+func 00408A10 nw::snd::internal::ArchiveFileStream* nw::snd::SoundArchive::openFileStream(u32 fileId, void* buffer, s32 size, void* cacheBuffer, u32 cacheSize, const char* externalPath, s32 priority)
+func 005698CC nw::snd::internal::ArchiveFileStream* nw::snd::SoundArchive::openExternalFileStream(void* buffer, s32 size, const char* path, void* cacheBuffer, u32 cacheSize, s32 priority)
+func 0056CBDC u32 nw::snd::SoundArchive::getGroupCount()
+func 005696BC bool nw::snd::SoundArchive::readGroupInfo(u32 groupId, nw::snd::GroupInfo* info)
+func 0056CB68 bool nw::snd::internal::SoundArchiveFileReader::readFileInfo(u32 fileId, nw::snd::FileInfo* info)
+func 0056CBE4 u32 nw::snd::internal::SoundArchiveFileReader::getGroupCount()
+func 0056CC00 u32 nw::snd::internal::SoundArchiveFileReader::getItemFileId(u32 itemId)
+func 0056CC08 bool nw::snd::internal::SoundArchiveFileReader::readGroupInfo(u32 groupId, nw::snd::GroupInfo* info)
+func 0056B80C const char* nw::snd::internal::FileInfoRecord::getExternalFilePath()
+func 0056B838 s32 nw::snd::internal::FileInfoRecord::getLocationType()
+func 0056B85C nw::snd::internal::InternalFileInfo* nw::snd::internal::FileInfoRecord::getInternalFileInfo()
+func 0056AF34 nw::snd::internal::FileInfoRecord* nw::snd::internal::SoundArchiveInfoBlock::getFileInfo(u32 fileId)
+func 0056AF60 nw::snd::internal::GroupInfoRecord* nw::snd::internal::SoundArchiveInfoBlock::getGroupInfo(u32 groupId)
+func 0056AFD8 u32 nw::snd::internal::SoundArchiveInfoBlock::getItemFileId(u32 itemId)
+func 0056B470 nw::snd::internal::InfoTable* nw::snd::internal::SoundArchiveInfoBlock::getGroupInfoTable()
+func 0056EDBC nw::snd::internal::BankInstrument* nw::snd::internal::BankInfoBlock::getInstrument(s32 programNo)
+func 0056EE00 nw::snd::internal::WaveIdTable* nw::snd::internal::BankInfoBlock::getWaveIdTable()
+func 0056EE0C nw::snd::internal::InfoTable* nw::snd::internal::BankInfoBlock::getInstrumentTable()
+func 0056ED08 nw::snd::internal::BankKeyRegion* nw::snd::internal::BankInstrument::getKeyRegion(s32 key)
+func 0056EFDC nw::snd::internal::BankVelocityRegion* nw::snd::internal::BankKeyRegion::getVelocityRegion(s32 velocity)
+func 0056EE18 s32 nw::snd::internal::BankVelocityRegion::getKeyGroup()
+func 0056EE44 void* nw::snd::internal::BankVelocityRegion::getAdshrCurve()
+func 0056EE80 s32 nw::snd::internal::BankVelocityRegion::getOriginalKey()
+func 0056EEA8 bool nw::snd::internal::BankVelocityRegion::isIgnoreNoteOff()
+func 0056EED4 void* nw::snd::internal::BankVelocityRegion::getRegionParameter()
+func 0056EEEC s32 nw::snd::internal::BankVelocityRegion::getInterpolationType()
+func 0056EF18 s32 nw::snd::internal::BankVelocityRegion::getPan()
+func 0056EF40 f32 nw::snd::internal::BankVelocityRegion::getPitch()
+func 0056EFB4 s32 nw::snd::internal::BankVelocityRegion::getVolume()
+func 00410690 void nw::snd::internal::BankFileReader::initialize(const void* file)
+func 004106E4 void nw::snd::internal::BankFileReader::finalize()
+func 00410704 nw::snd::internal::BankFileReader::BankFileReader(const void* file)
+func 0056A6E0 nw::snd::internal::WaveIdTable* nw::snd::internal::BankFileReader::getWaveIdTable()
+func 0056A6FC bool nw::snd::internal::BankFileReader::readVelocityRegionInfo(nw::snd::internal::VelocityRegionInfo* info, s32 programNo, s32 key, s32 velocity)
+func 0056F248 nw::snd::internal::WaveChannelRecord* nw::snd::internal::WaveInfoBlock::getChannelInfo(s32 index)
+func 0056F230 void* nw::snd::internal::WaveChannelRecord::getAdpcmInfo()
+func 0056F23C void* nw::snd::internal::WaveChannelRecord::getSampleAddress(const void* dataBlock)
+func 00410790 nw::snd::internal::WaveFileReader::WaveFileReader(const void* file, s8 waveType)
+func 0056A888 bool nw::snd::internal::WaveFileReader::readWaveInfo(nw::snd::internal::WaveInfo* info)
+func 0056D6B0 nw::snd::internal::driver::Channel* nw::snd::internal::driver::Bank::noteOn(nw::snd::internal::BankFileReader* bankReader, nw::snd::internal::WaveArchiveFileReader* waveArchiveReader, nw::snd::internal::driver::NoteOnInfo* info)
+func 0041062C nw::snd::internal::SequenceSound::SequenceSound(nw::snd::internal::SequenceSoundInstanceManager* manager)
+func 0040C844 bool nw::snd::FxDelay::assignWorkBuffer(void* buffer, u32 size)
+func 0040C864 void nw::snd::FxDelay::releaseWorkBuffer()
+func 0040C878 u32 nw::snd::FxDelay::getWorkBufferSize()
+func 0040C8EC bool nw::snd::FxDelay::setParam(const nw::snd::FxDelayParam* param)
+func 0040CE44 void nw::snd::FxReverb::updateCoefs()
+func 0040D01C bool nw::snd::FxReverb::assignWorkBuffer(void* buffer, u32 size)
+func 0040D03C void nw::snd::FxReverb::releaseWorkBuffer()
+func 0040D050 u32 nw::snd::FxReverb::getWorkBufferSize()
+func 0040D150 bool nw::snd::FxReverb::setParam(const nw::snd::FxReverbParam* param, s32 unused1, s32 unused2)
+func 0067F924 nw::snd::internal::MoveValue::MoveValue()
+func 0040E390 void nw::snd::internal::EnvGenerator::reset(f32 decibels)
+func 0040F100 nw::snd::internal::StreamSound::StreamSound(nw::snd::internal::StreamSoundInstanceManager* manager)
+func 0040F1C4 void nw::snd::internal::TaskManager::appendTask(nw::snd::internal::Task* task, s32 priority)
+func 0040F3F4 void nw::snd::internal::TaskManager::cancelTaskById(u32 id)
+func 0040F3F8 void nw::snd::internal::TaskManager::cancelTaskByIdImpl(u32 id)
+func 0040F508 nw::snd::internal::TaskManager* nw::snd::internal::TaskManager::destruct()
+func 0040F528 void nw::snd::internal::ThreadStack::finalize()
+func 0040F538 nw::snd::internal::ThreadStack* nw::snd::internal::ThreadStack::destruct()
+func 0040E7F4 void nw::snd::internal::PlayerHeap::clear()
+func 0056AAD4 s32 nw::snd::internal::StreamSoundFileHeader::getInfoBlockSize()
+func 0056AB0C s32 nw::snd::internal::StreamSoundFileHeader::getDataBlockOffset()
+func 0056AB4C s32 nw::snd::internal::StreamSoundFileHeader::getInfoBlockOffset()
+func 0056AB84 s32 nw::snd::internal::StreamSoundFileHeader::getSeekBlockOffset()
+func 0056ABC4 void* nw::snd::internal::StreamChannelInfoRecord::getAdpcmInfo()
+func 0056ABDC nw::snd::internal::StreamTrackInfoTable* nw::snd::internal::StreamSoundFileInfoBlock::getTrackInfoTable()
+func 0056ABF8 nw::snd::internal::StreamSoundFileInfo* nw::snd::internal::StreamSoundFileInfoBlock::getStreamSoundInfo()
+func 0056AC10 nw::snd::internal::StreamChannelInfoTable* nw::snd::internal::StreamSoundFileInfoBlock::getChannelInfoTable()
+func 0056AC2C void* nw::snd::internal::StreamTrackInfoTable::getTrackInfo(s32 index)
+func 0056AC60 nw::snd::internal::StreamChannelInfoRecord* nw::snd::internal::StreamChannelInfoTable::getChannelInfo(s32 index)
+func 00413320 void nw::snd::internal::StreamSoundFileReader::initialize(const void* file)
+func 00413374 void nw::snd::internal::StreamSoundFileReader::finalize()
+func 00413384 nw::snd::internal::StreamSoundFileReader::StreamSoundFileReader()
+func 0056C830 bool nw::snd::internal::StreamSoundFileReader::isValidFileHeader(const void* file)
+func 0056C860 bool nw::snd::internal::StreamSoundFileReader::readStreamSoundInfo(nw::snd::internal::StreamSoundFileInfo* info)
+func 0056C890 bool nw::snd::internal::StreamSoundFileReader::readTrackInfo(nw::snd::internal::StreamSoundTrackInfo* info, s32 index)
+func 0056C934 bool nw::snd::internal::StreamSoundFileReader::isTrackInfoAvailable()
+func 0056C954 bool nw::snd::internal::StreamSoundFileReader::readAdpcmInfo(nw::snd::internal::AdpcmChannelInfo* info, nn::snd::AdpcmContext* loopContext, s32 channel)
+func 0041077C u8 nw::snd::internal::getSampleFormat(u8 encoding)
+func 004157F4 void nw::snd::internal::driver::StreamSoundLoader::initialize()
+func 00415EB4 void nw::snd::internal::driver::StreamSoundLoader::waitFinalize()
+func 004161EC void nw::snd::internal::driver::StreamSoundLoader::cancelRequest()
+func 00416E34 nw::snd::internal::driver::StreamSoundLoader::StreamSoundLoader()
+func 00416EAC nw::snd::internal::driver::StreamSoundLoader::~StreamSoundLoader()
+func 00413124 bool nw::snd::internal::driver::StreamSoundLoader::loadFileHeader(void* buffer, u32 size)
+func 0041336C void nw::snd::internal::driver::StreamSoundLoader::finalizeReader()
+func 00415838 bool nw::snd::internal::driver::StreamSoundLoader::loadHeader(nw::snd::internal::driver::StreamHeaderLoadedCommand* command)
+func 00415C34 bool nw::snd::internal::driver::StreamSoundLoader::loadDecoderHeader(nw::snd::internal::driver::StreamHeaderLoadedCommand* command)
+func 00416204 bool nw::snd::internal::driver::StreamSoundLoader::loadData(nw::snd::internal::driver::StreamDataLoadedCommand* command, void** buffers, s32 blockIndex, s32 startOffset)
+func 004169CC bool nw::snd::internal::driver::StreamSoundLoader::loadDecoderData(nw::snd::internal::driver::StreamDataLoadedCommand* command, void** buffers, s32 blockIndex, s32 startOffset)
+func 00413250 bool nw::snd::internal::driver::StreamSoundLoader::readSeekInfo(u16* history1, u16* history2, s32 blockIndex, s32 channelCount)
+func 0056C7C4 bool nw::snd::internal::driver::StreamSoundLoader::readStreamSoundInfo(nw::snd::internal::StreamSoundFileInfo* info)
+func 0056C7E8 u32 nw::snd::internal::driver::StreamSoundLoader::getFileChannelCount()
+func 0056C80C bool nw::snd::internal::driver::StreamSoundLoader::readAdpcmInfo(nw::snd::internal::AdpcmChannelInfo* info, nn::snd::AdpcmContext* loopContext, s32 channel)
+func 00408920 nw::snd::internal::driver::StreamTrackParam::StreamTrackParam()
+func 00410840 nw::snd::internal::GroupFileReader::GroupFileReader(nw::ut::BinaryFileHeader* file)
+func 0056AA80 bool nw::snd::internal::GroupFileReader::readItemLocationInfo(nw::snd::internal::GroupItemLocationInfo* info, u32 index)
+func 0056AA30 u32 nw::snd::internal::GroupFileReader::getItemExCount()
+func 0056AA40 bool nw::snd::internal::GroupFileReader::readItemInfoEx(nw::snd::internal::GroupItemInfoEx* info, u32 index)
+func 0056F2D0 static void* nw::snd::internal::GroupFileReader::getInfoBlock(nw::ut::BinaryFileHeader* file)
+func 0056F268 static void* nw::snd::internal::GroupFileReader::getFileBlock(nw::ut::BinaryFileHeader* file)
+func 0056F33C static void* nw::snd::internal::GroupFileReader::getInfoExBlock(nw::ut::BinaryFileHeader* file)
+func 0056EC9C static void* nw::snd::internal::BankFileReader::getInfoBlock(nw::ut::BinaryFileHeader* file)
+func 0056F1C4 static void* nw::snd::internal::WaveFileReader::getInfoBlock(nw::ut::BinaryFileHeader* file)
+func 0056F15C static void* nw::snd::internal::WaveFileReader::getDataBlock(nw::ut::BinaryFileHeader* file)
+func 00410AB8 nw::snd::internal::CachedFileStream::CachedFileStream(nw::snd::internal::ArchiveFileStream* stream)
+func 0056ACF4 s32 nw::snd::internal::WaveArchiveFileHeader::getFileBlockOffset()
+func 0056AC94 void* nw::snd::internal::WaveArchiveFileHeader::getFileBlock()
+func 0056AD24 s32 nw::snd::internal::WaveArchiveFileHeader::getInfoBlockOffset()
+func 0056ACC8 void* nw::snd::internal::WaveArchiveFileHeader::getInfoBlock()
+func 0056C9FC u32 nw::snd::internal::WaveArchiveFileReader::getWaveFileSize(s32 waveIndex)
+func 0056CA24 u32 nw::snd::internal::WaveArchiveFileReader::getWaveFileCount()
+func 0056CA3C bool nw::snd::internal::WaveArchiveFileReader::hasLoadTable()
+func 0056CA78 s32 nw::snd::internal::WaveArchiveFileReader::getWaveFileOffset(s32 waveIndex)
+func 0041134C void nw::snd::internal::SoundArchiveLoader::setSoundArchive(nw::snd::SoundArchive* soundArchive)
+func 004121F8 bool nw::snd::internal::SoundArchiveLoader::loadData(u32 itemId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlags, s32 loadBlockSize)
+func 00411354 bool nw::snd::internal::SoundArchiveLoader::loadSequenceSound(u32 soundId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlags, s32 loadBlockSize)
+func 00410FB8 bool nw::snd::internal::SoundArchiveLoader::loadWaveSound(u32 soundId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlags, s32 loadBlockSize, u32 waveSoundSetId)
+func 0041114C bool nw::snd::internal::SoundArchiveLoader::loadSoundGroup(u32 soundGroupId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlags, s32 loadBlockSize)
+func 00411FEC bool nw::snd::internal::SoundArchiveLoader::loadBank(u32 bankId, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlags, s32 loadBlockSize)
+func 004117F4 bool nw::snd::internal::SoundArchiveLoader::postProcessGroupFile(nw::ut::BinaryFileHeader* groupFile, nw::snd::SoundMemoryAllocatable* allocator, s32 loadBlockSize)
+func 00412404 nw::ut::BinaryFileHeader* nw::snd::internal::SoundArchiveLoader::loadFile(u32 fileId, nw::snd::SoundMemoryAllocatable* allocator, s32 loadBlockSize, bool needsDeviceMemory)
+func 0041252C s32 nw::snd::internal::SoundArchiveLoader::readFile(u32 fileId, void* buffer, s32 size, s32 offset, s32 loadBlockSize)
+func 00411438 bool nw::snd::internal::SoundArchiveLoader::loadIndividualWave(u32 waveArchiveId, u32 waveIndex, nw::snd::SoundMemoryAllocatable* allocator, s32 loadBlockSize)
+func 004115AC bool nw::snd::internal::SoundArchiveLoader::loadWaveArchive(u32 waveArchiveId, u32 waveIndex, nw::snd::SoundMemoryAllocatable* allocator, u32 loadFlags, s32 loadBlockSize)
+func 0041166C void* nw::snd::internal::SoundArchiveLoader::loadWaveArchiveTable(u32 waveArchiveId, nw::snd::SoundMemoryAllocatable* allocator, s32 loadBlockSize)
+func 00411D0C bool nw::snd::internal::SoundArchiveLoader::loadWaveArchivesOfBank(void* bankFile, nw::snd::SoundMemoryAllocatable* allocator)
+func 00411E2C bool nw::snd::internal::SoundArchiveLoader::loadWaveArchiveOfWaveSound(void* waveSoundFile, s32 waveSoundIndex, nw::snd::SoundMemoryAllocatable* allocator)
+func 00411EB4 void nw::snd::internal::SoundArchiveLoader::setWaveArchiveTableInEmbeddedGroup(u32 waveArchiveId, nw::snd::SoundMemoryAllocatable* allocator)
+func 004112FC void nw::snd::internal::PlayerHeapDataManager::initialize(nw::snd::SoundArchive* soundArchive)
+func 00413060 void nw::snd::internal::PlayerHeapDataManager::finalize()
+func 00410838 nw::snd::internal::BiquadFilterHpf::~BiquadFilterHpf()
+func 0041083C nw::snd::internal::BiquadFilterLpf::~BiquadFilterLpf()
+func 00410AF8 nw::snd::internal::BiquadFilterBpf512::~BiquadFilterBpf512()
+func 0041273C nw::snd::internal::BiquadFilterBpf1024::~BiquadFilterBpf1024()
+func 00412740 nw::snd::internal::BiquadFilterBpf2048::~BiquadFilterBpf2048()
+var 00714CAC void* sSequenceSoundTypeInfo
+var 007A3A98 nn::snd::ReverbFilterSize sDefaultNwReverbFilterSize
+var 00714CA4 u32 sNextSoundInstanceId
+var 00714CA8 void* sBasicSoundTypeInfo
+var 00714CC4 void* sStreamSoundTypeInfo
+var 00714CBC nw::snd::internal::ThreadStack sTaskThreadStack
+var 007164CC nw::snd::internal::driver::StreamDecoder* sStreamDecoder
+var 007A4000 u8 sStreamLoadBuffer[16384]
+var 007A8800 u8 sSeekInfoBuffer[32]
+var 006BF08C nn::snd::BiquadFilterCoefs sLpfCoefs[112]
+var 006BF4EC nn::snd::BiquadFilterCoefs sHpfCoefs[97]
+var 006BF8B6 nn::snd::BiquadFilterCoefs sBpf512Coefs[122]
+var 006BFD7A nn::snd::BiquadFilterCoefs sBpf1024Coefs[93]
+var 006C011C nn::snd::BiquadFilterCoefs sBpf2048Coefs[93]
+var 007164A4 nw::snd::internal::BiquadFilterLpf sBiquadFilterLpf
+var 007164A8 nw::snd::internal::BiquadFilterHpf sBiquadFilterHpf
+var 007164AC nw::snd::internal::BiquadFilterBpf512 sBiquadFilterBpf512
+var 007164B0 nw::snd::internal::BiquadFilterBpf1024 sBiquadFilterBpf1024
+var 007164B4 nw::snd::internal::BiquadFilterBpf2048 sBiquadFilterBpf2048
+var 00714C6C s32 sBoundingTypeInfo
+var 0079D170 nw::ut::internal::LinkListImpl sSortedPriorityLists[128]
+var 00714CB0 s32 sSortedPriorityListsGuard
+var 007A8000 nw::snd::internal::TaskManager sTaskManager
+var 007164D0 s32 sTaskManagerGuard
+var 006C04C0 f32 cSilenceDecibels
+var 006C04C4 s16 sSustainDecibels[128]
+var 006C05C4 f32 sAttackFactors[128]
+var 00725790 nw::snd::internal::AdshrCurve sDefaultVelocityRegionAdshrCurve
+var 006BDF9C u32 cWaveArchiveTableSignature
+local 004066B4 source=0,0.14.r0 nameEnd=0,0.16.r1 texMapNum=65,1.0.r9 texMtxsOffset=32,0.6.r1 texMtxNum=68,1.0.r2 texCoordGensOffset=32,0.10.r1 texCoordGenNum=32,0.14.r12 tevStagesOffset=32,0.15.r1 tevStageNum=32,0.19.r14 alphaCompareOffset=32,0.20.r1 alphaCompareSize=32,0.23.r3 blendModeOffset=4b,0.0.r1 blendModeSize=4b,0.3.r3 blendModeAlphaOffset=50,0.0.r1 blendModeAlphaSize=50,0.3.r3 indirectOffset=55,0.0.r1 indirectSize=55,0.3.r3 resProjections=5a,0.2.k-68 projectionNum=74,1.0.r1 resFontShadow=5a,0.9.k-72 usedTexMtxNum=69,0.0.k-96 usedTexCoordGenNum=6d,0.0.k-100 usedTevStageNum=71,0.0.k-128 usedProjectionNum=75,0.0.k-124 hasAlphaCompare=78,0.0.k-116 hasBlendMode=32,0.17.k-48 hasBlendModeAlpha=7e,0.0.k-44 hasIndirect=32,0.22.k-52 hasFontShadow=85,0.1.k-108 blendModeNum=87,1.0.r0 newTexMap=a9,0.1.r0 texMapIndex=bb,0.1.r7 resTexMapIndex=bb,0.2.r6 textureOffsets=bb,0.3.r8 texMaps=bb,0.5.k-76 resTexMap=c2,0.1.r5 texMap=c2,0.11.k-152 texMtxs=e5,0.4.r0 newTexMtx=ee,0.1.r3 texCoordGens=119,0.8.r0 newTexCoordGen=126,0.0.r2 texCoordGenIndex=119,0.10.r1 projectionIndex=130,0.12.r12 usedTexCoordGenIndex=130,0.13.r2 texCoordGen=143,0.1.r3 projection=166,1.0.r1 tevStages=171,0.24.r0 newTevStage=18b,0.0.r2 tevStageIndex=171,0.22.r1 indirect=1f0,0.17.r0 projections=20a,0.24.r2 newProjection=228,0.1.r3 newProjectionIndex=20a,0.26.r0 hasIndirectStage=278,0.1.r12 checkedStageIndex=278,0.2.r0 checkedTevStages=27e,0.22.r2 combinedTevStages=2f9,0.20.r3 combinerKind=2a3,1.0.r0 combinedStageIndex=2f2,0.1.r0 indirectCombinerKind=2a8,1.0.r0
+local 004060E0 isSucceeded=0,0.9.k-64 newMemory=31,0.15.r0 newContentFlags=46,0.38.r1 newUsedFlags=46,0.41.r12 usedTexMtxNum=46,0.51.r2 texMtx=7d,0.2.r12 alphaCompare=90,0.9.r3 indirect=f0,0.13.r1 fontShadowOffset=109,0.23.r0
+local 00407538 found=b60 contentIndex=0,0.4.r5 contentOffsets=0,0.15.r8 paneContent=10,0.1.r0 paneNameChar=17,0.0.r12 materialIndex=27,0.6.r5 materialName=30,0.6.r7 materialContentOffsets=30,0.10.r9 materialContentIndex=30,0.12.r12 materialContent=3e,0.1.r0 materialNameChar=45,0.0.r6 foundMaterialNum=69,0.12.r0 copiedIndex=75,0.2.r1 copiedNum=75,0.0.r0
+local 00405AE0 textInfo=b38 isShadowEnabled=23,0.5.k-64 bufferCharNum=f0,1.0.r10 textCharNum=2c,0.0.r7 alignmentFlags=45,0.11.r0 borderFlags=45,0.68.r0 isTextFound=ac,0.2.r9 foundCharNum=ca,0.2.r4 fontOffsets=45,0.81.r0 newMaterial=a9,0.4.r0
+local 0040CBD4 work=b68 nextChannel=7d,0.3.r1 channelBase=18,0.1.r1 preDelayLine=18,0.8.r11 dampedSample=6c,0.6.r2 channel=27,0.1.r9 input=7b,1.0.r1 output=27,0.6.k-120 inputSample=2e,0.0.r10 earlyLine=2e,0.1.r1 earlySample=2e,0.3.r14 preDelayedSample=2e,0.5.r9 combLine0=2e,0.9.r10 combSample0=2e,0.10.r1 combFeedback0=40,0.0.r14 combLine1=42,0.3.r14 combSample1=42,0.5.r10 allPassLine=50,0.9.r1 allPassSample=50,0.11.r9 allPassFeedback=60,0.0.r10 allPassInput=62,0.0.r10 allPassForward=69,0.1.r1 combPosition1=18,0.10.r6 combPosition0=18,0.10.r5
+local 0040C73C channelSamples=b38 channelBase=14,0.0.r2 samples=14,0.1.r5 delayLine=14,0.2.r6 linePosition=14,0.5.r1 delayedSample=1c,0.0.r12 inputSample=1c,0.4.r14 feedback=24,0.1.r9 dampedPart=24,0.2.r10 lineSample=29,0.2.r9 nextFrame=37,0.2.r1 delayFrames=37,0.3.F0
+local 0040CABC lineMemory=17,0.3.r1 earlyFrames=17,0.8.r12 preDelayFrames=26,0.4.r3 channelBase=2e,0.0.r2 preDelayLine=2e,0.1.r3 combLine0=2e,0.4.r1 combLine1=2e,0.7.r3 allPassLine=2e,0.10.r1 combLines=2e,0.5.r8
+local 0040CE44 earlyFrames=13,0.2.r1 preDelayFrames=1e,0.5.r0 combBase=2e,0.0.r6 fusedTime=1e,0.7.s0 earlyGain=3c,0.12.s2 fusedGain=3c,0.13.s1 allPassGain=3c,0.14.s3
+local 00416204 offsetInBlock=b9c state=b98 history1=b58 history2=b48 remainingSamples=16,0.1.r4 hasNextRegion=31,0.4.r0 startSample=47,0.1.r0 startBlockIndex=47,0.5.r0 bufferOffset=103,0.12.r10 sampleInBlock=6b,0.2.r1 alignedSampleInBlock=71,1.0.r6 needsContext=76,0.1.F0 filePosition=7c,0.4.r4 isSucceeded=7c,0.11.r0 nextHistory1=94,0.0.r1 nextHistory2=94,0.1.r2 channelHistory1=97,0.0.r4 channelHistory2=97,0.9.r4 copySize=a1,0.11.k-160 readChannelNum=c6,0.2.r8 readSize=cb,0.6.r0 needsContextOffset=da,0.2.r11 channelBlock=dd,0.3.r6 loadedSamples=103,0.0.r3 hasFollowingRegion=121,0.4.r0 nextBlockIndex=12f,0.6.r0
+local 00415838 isSucceeded=0,0.4.r0 info=b98 loopContext=b58 adpcmInfo=b50 region=ba0 channelCount=14,0.2.r8 isLoop=14,0.12.r0 trackOffset=52,0.3.r0 commandSlot=e3,0.10.r0 samplesPosition=a8,0.2.r5 lastBlockIndex=a8,0.8.r10 loopStartBlockIndex=a8,0.13.r6 loopStartPosition=a8,0.17.r7
+local 004117F4 work=ba8 itemCount=0,0.7.r5 isSucceeded=c,0.3.r0 itemExIndex=13d,0.2.r0 itemExCount3=13d,0.3.F1 itemKind=35,0.1.r0 sequenceSoundId=5d,0.2.r1 bankId=6f,0.2.r1 bankFile=7b,0.4.r0 firstSoundId=c2,1.0.r0 groupSoundId=ce,0.1.r7 groupBankId=e4,0.1.r1 groupBankFile=ef,0.5.r1 waveSoundId=10d,0.0.r5 waveSoundIndex=128,0.7.r2 waveSoundFile=121,0.4.r0 itemBankId=96,0.0.r1 itemBankFile=a0,0.5.r1
+local 004169CC channelBuffers=b60 loopCount=0,0.5.r8 remainingSamples=0,0.7.r6 blockToLoad=0,0.9.F0 lastBlock=0,0.9.F1 isSucceeded=d7,0.6.r0 startSample=72,0.1.r6 startBlockIndex=72,0.6.r0 filePosition=b1,0.5.r6 newFilePosition=e0,0.4.r5 offsetInBlock=0,0.4.r10 blockSampleNum=d,1.0.r9
+local 0056AFD8 fileId=0,0.2.r2 soundTable=10,0.2.r0 soundOffset=16,0.1.r1 infoRecord=16,0.2.r0 soundGroupTable=4b,0.2.r1 soundGroupOffset=51,0.1.r3 firstSoundId=55,0.0.r1 groupSoundTable=58,0.2.r0 groupSoundOffset=5e,0.1.r1 bankTable=21,0.2.r0 bankOffset=27,0.1.r1 waveArchiveTable=2f,0.2.r0 waveArchiveOffset=35,0.1.r1 groupTable=3d,0.2.r0 groupOffset=43,0.1.r1
+local 0040D65C volume=22,0.16.s5 playerVolume=22,0.12.s6 externalVolume=22,0.13.s7 fadedVolume=22,0.3.s8 pauseFadedVolume=22,0.1.s9 surroundPan=22,0.4.s10 lowPassFilterFrequency=22,0.18.s23 pitch=22,0.20.s21 pan=22,0.21.s19 mainSend=3e,0.4.s22 fxSendB=3e,0.10.s17 fxSendA=3e,0.12.s18
+local 0040E588 widePath=b240 convertState=b30 source=0,0.2.r6 dest=2e,0.2.r5 charBytes=35,0.3.r0 openResult=45,0.8.r0 allowedDest=1d,1.0.r5 allowedCharBytes=10,0.3.r0 allowedResult=20,0.8.r0
+local 00415C34 region=b50 streamInfo=b34 channelCount=f,0.6.r5 lastBlockIndex=4e,0.15.r2 isSucceeded=0,0.3.r0 clearedNum=3e,0.0.r0 clearedIndex=3e,0.2.r1
+local 0041166C waveArchiveInfo=bb0 fileId=0,0.6.r11 table=0,0.11.r0 waveNum=1d,0.0.r6 fileBlockOffset=29,0.3.r5 tableSize=31,0.1.r8 memory=31,0.7.r6 deviceMemory=31,0.9.r9 deviceMemoryEnd=31,0.12.r1 reader=b38
+local 00405684 textAlignment=1c,0.1.r1 drawFlags=1c,0.3.r0 horizontalPosition=2e,0.1.r2 verticalPosition=34,0.1.r1
+local 0040CA14 lineBase=18,0.0.r12 historyBase=21,0.0.r12
+local 0041B2F0 dataManager=b2d4 waveArchives=b70 isIndividual=b38 bankBase=27,0.0.r6 bankId=2b,0.0.r7 bankFile=3d,1.0.r2 isBankIndividual=43,0.5.r7 waveArchiveState=43,0.7.r0
+local 00413124 info=bb8 isSucceeded=15,0.5.r0 infoBlockOffset=1d,0.2.r8 headerSize=1d,0.5.r5 reader=b20
+local 00410FB8 waveSoundInfo=b48 reader=b30 fileId=0,0.9.r10 isSucceeded=e,0.5.r0 waveSoundFile=18,0.5.r10 waveArchiveId=4f,0.2.r1
+local 00411438 reader=b58 fileId=0,0.7.r11 waveArchiveFile=0,0.13.r1 isSucceeded=22,1.0.r0 waveMemory=24,0.10.r4 deviceMemory=30,0.2.r8 deviceMemoryEnd=30,0.5.r1
+local 00413250 isSucceeded=15,1.0.r0 nextHistory1=19,0.2.r1 nextHistory2=19,0.3.r2 source=19,0.0.r0 pairCount=23,0.0.r3
+local 004077E4 rect=b68 localPosition=b58 globalPosition=b4c inverseMtx=b40 localX=0,0.18.s0
+local 00569DE8 groupInfo=b60 groupFileInfo=b58 groupReader=b4c fileInfo=b40 location=b30 itemCount=2a,0.10.r5
+local 0041114C groupInfo=b50 sequenceSoundInfo=b44 isSucceeded=0,0.12.r0 firstSoundId=11,0.0.r0 sequenceSoundId=1c,0.1.r6 waveSoundId=65,0.1.r4
+local 00411EB4 waveArchiveInfo=b48 embeddedFile=f,0.4.r0 embeddedReader=b38 fileBlockOffset=1d,0.2.r4 copiedFile=1d,0.9.r0 copiedReader=b28
+local 0056ED08 division=0,0.3.r2 region=0,0.5.r0 indexCount=14,0.0.r12 regionOffset=1c,0.5.r0 lowestKey=e,0.0.r0
+local 0056EFDC division=0,0.3.r2 region=0,0.5.r0 indexCount=14,0.0.r12 regionOffset=1c,0.5.r0 lowestVelocity=e,0.0.r0
+local 0040C694 isInitialized=27,0.0.r0 lineMemory=6,0.9.r3 line=14,0.0.r5 lineBase=14,0.1.r12 historyBase=22,0.0.r2
+local 0040E74C result=16,0.3.r0 allowedResult=e,0.3.r0
+local 0056C890 channelCount=b,0.12.r2 infoBase=1e,0.1.r12 channelIndex=1e,0.3.r3
+local 00411E2C noteInfo=b30 reader=b18 isSucceeded=17,0.7.r0 waveArchiveId=17,0.0.r1 waveIndex=17,0.0.r2
+local 00411FEC waveArchiveInfo=b48 reader=b34 fileId=0,0.8.r5 bankFile=17,0.4.r0 embeddedWaveArchiveId=6d,0.2.r1
+local 00412404 fileInfo=b30 file=0,0.8.r0 memory=1b,0.5.r6 deviceMemory=24,0.1.r7 deviceMemoryEnd=24,0.4.r1
+local 0041252C dest=0,0.3.r10 isSeekable=17,0.2.r0 wholeReadSize=48,0.6.r0 remainingSize=6f,0.0.r5 readSize=5b,0.6.r0
+local 00408838 handle=b20 listBase=8,0.0.r0 node=d,0.1.r4
+local 00412868 lowestPriority=14,1.0.r3 lowestSound=12,1.0.r2 priority=d,0.3.r1 lastLowestPriority=d,0.4.F0
+local 0056EDBC table=0,0.1.r2 entry=0,0.2.r3 entryType=0,0.3.r0 instrument=c,1.1.r0
+local 004189C8 dataManager=b27c waveFile=22,0.1.r0 isFileLoaded=11,0.5.r0 isWaveLoaded=27,0.4.r0
+local 0056A888 isSucceeded=5,1.0.r0 sampleFormat=c,1.0.r0 isLoop=d,0.8.r0
+local 0056D6B0 waveInfo=bac region=b38 waveReader=b20
+local 0056EF40 hasPitch=0,0.1.r12 storedCount=0,0.4.r0 optionIndex=0,0.5.r1
+local 0040D0F0 channel=3,0.3.r2 lineBase=9,0.0.r3 combLineBase=9,0.1.r12
+local 0040D050 earlyFrames=b,0.2.r1 reflectionTime=0,0.2.s0 preDelayFrames=15,0.4.r2
+local 0040E6E8 readSize=b10 result=f,0.2.r0 allowedResult=8,0.2.r0
+local 00410790 infoBlock=f,0.3.r5
+local 0056A988 index=0,0.3.r0
+local 0056A9DC index=0,0.3.r0
+local 0056BB80 index=0,0.6.r0
+local 0056C524 index=0,0.6.r0
+local 0056C588 index=0,0.6.r0
+local 00410AFC readSize=b20 infoBlockOffset=0,0.6.r8
+local 004121F8 isCanceling=f,0.4.F0 isSucceeded=71,0.3.r0 shiftedLoadingCount=30,0.2.r1
+local 0056C768 index=12,0.0.r2
+local 00405998 copyLength=0,0.5.r6 freeLength=15,0.0.r0
+local 00405A44 copyLength=0,0.3.r6 freeLength=12,0.0.r0
+local 00407DD8 priority=19,0.9.r0 listOffset=2b,0.0.r0
+local 00409C60 infoBlockOffset=0,0.9.r6 stringBlockOffset=0,0.17.r6
+local 00408A10 fileInfo=b3c
+local 0040ECC8 trackBits=0,0.7.r4
+local 0040ED7C trackBits1=e,0.0.r1 trackBits2=18,0.0.r1
+local 0040EE8C priority=0,0.5.r6 otherPriority=15,0.4.r0
+local 004103A8 priority=0,0.5.r6 otherPriority=f,0.4.r2
+local 0056A6FC velocityRegion=19,0.2.r6 waveIdIndex=1d,0.1.r5
+local 0056EE44 curveReferenceOffset=b10 reference=9,0.1.r0
+local 0056EE80 optionValue=b8 originalKey=6,1.1.r0
+local 0056EEA8 optionValue=b8 hasValue=0,0.5.F0
+local 0056EF18 optionValue=b8 pan=6,1.1.r0
+local 0056EFB4 optionValue=b8 volume=6,1.1.r0
+local 0040DA3C remainingFrames=2a,0.10.r6 pauseFrames=10,0.9.r6
+local 0040E800 start=0,0.2.r1 isSucceeded=4,1.0.r0
+local 0056AC2C entry=4,0.0.r1 info=a,0.0.r0
+local 0056AC60 entry=4,0.0.r1 info=a,0.0.r0
+local 00411354 sequenceSoundInfo=b3c isSucceeded=a,0.7.r0
+local 004115AC waveArchiveInfo=b2c isSucceeded=0,0.13.r0
+local 00411D0C waveArchiveInfo=b3c reader=b30
+local 0056AA40 itemOffset=6,0.1.r2 item=6,0.2.r0
+local 0056EE18 optionValue=b8
+local 0056EEEC optionValue=b8
+local 0040B738 bank=b18
+local 0040E318 rate=1,1.0.s0
+local 0040E4BC squared=0,0.1.r1
+local 0040E4DC rate=1,1.0.s0
+local 0040E7C8 memory=4,1.0.r0
+local 0040C894 lineBase=d,0.0.r12
+local 0040C844 isAssigned=1,1.3.r0
+local 0040C878 lineFrames=0,0.2.r0
+local 0040D01C isAssigned=1,1.3.r0
+local 00416158 isSucceeded=f,1.0.r0
+local 00416044 isSucceeded=17,1.0.r0
+local 0056C954 source=0,0.8.r4
+local 004108E4 readSize=31,0.3.r0
+local 00410A30 position=c,1.1.r0
+local 004112FC index=b,0.6.r2
+local 00415EB4 task=8,0.0.r6
+local 00409CD8 stream=6,0.0.r0
+local 0056AF34 table=0,0.2.r0
+local 0056AF60 table=3,0.2.r0
+local 0056AF9C table=3,0.2.r0
+local 0056B3E0 table=3,0.2.r0
+local 0056B838 type=3,0.1.r0
+local 00409D30 readSize=0,0.4.r4
+local 00410690 infoBlock=c,0.4.r0
+local 00410704 infoBlock=10,0.3.r0
+local 0040F394 listOffset=0,0.6.r0
+local 0040EAE4 trackIndex=12,0.9.r1

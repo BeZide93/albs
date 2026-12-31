@@ -1,0 +1,543 @@
+class C_006E021C ObjBoomerangBase
+class 006F4A34 ObjBoomerangBaseDelegate
+class 006E9148 ShadowLinkBoomerang
+class 006F4A40 ObjEnemyFireBallDelegate
+class 006F4A4C ObjTriForceBraveDelegate
+class 006F4A58 ObjTurtleBulliedFlowDelegate
+class 006F7730 ObjTurtleBulliedStartDelegate
+class 006F77F0 SelectPowerUpDelegate
+class 006EF790 HangonGaugeEvent
+class S_00320B3C CourseFlagsSaveData
+same S_00315930 ObjBoomerangBase
+same S_003154F4 ContactInfo
+same S_00315760 ContactInfo
+same S_00315C50 ContactInfo
+same S_0031520C ObjBoomerangBase
+same S_00315E64 ActorParam
+same S_003165A0 ContactInfo
+same S_0031688C ContactInfo
+same S_00316CD0 ActorParam
+same S_00317A18 ActorParam
+same S_003183C0 ActorParam
+same S_004A2DAC xlink::EventELink
+same S_004A2DAC_C xlink::ResAssetELink
+same S_ObjTriForceBrave_41C TriForceBraveGetEvent
+same S_003368B0 MojSagesPlaceStep
+same S_004BD99C NpcBase
+same S_00319FA8 ObjTurtleBullied
+same S_0031A0DC ObjTurtleBullied
+same S_0031A0F4 ObjTurtleBullied
+same S_0031A110 ObjTurtleBullied
+same S_0031A164 ObjTurtleBullied
+same S_0031A1F8 ObjTurtleBullied
+same S_0031A2AC ObjTurtleBullied
+same S_0031A524 ObjTurtleBullied
+same S_0031A57C ObjTurtleBullied
+same S_0031A710 ObjTurtleBullied
+same S_0031A7B0 ObjTurtleBullied
+same S_0031A7E8 ObjTurtleBullied
+same S_0031A804 ObjTurtleBullied
+same S_0031A96C ActorParam
+same S_00320B74 SaveFile
+enum Actor/Enemy/EnemyShotKind s32 { cEnemyShotKind_FireBall = 0, cEnemyShotKind_MedusaBall = 1, cEnemyShotKind_WizFireBall = 2, cEnemyShotKind_WizIceBall = 3, cEnemyShotKind_MedusaFireBall = 4 }
+struct ScrollSelector 40
+struct SelectPowerUpEntry 8
+struct EventBgm C
+struct ByamlHeader 10
+file C_006E021C Actor/Object/ObjBoomerangBase
+file C_006F4A34 Actor/Object/ObjBoomerangBaseDelegate
+file C_006E9148 Actor/Enemy/ShadowLinkBoomerang
+file ObjEnemyFireBall Actor/Object/ObjEnemyFireBall
+file C_006F4A40 Actor/Object/ObjEnemyFireBallDelegate
+file F_00317344 Actor/Boss/ObjMediumSummonsErase
+file F_00317EC8 Actor/Boss/ObjMediumThunderErase
+file ObjMediumSummons Actor/Boss/ObjMediumSummons
+file ObjMediumThunder Actor/Boss/ObjMediumThunder
+file ObjTriForceBrave Actor/Object/ObjTriForceBrave
+file F_00318C78 Actor/Object/ObjTriForceBraveStates
+file C_006F4A4C Actor/Object/ObjTriForceBraveDelegate
+file F_00319FA4 Actor/Object/ObjTurtleBulliedFlow
+file ObjTurtleBullied Actor/Object/ObjTurtleBullied
+file F_0031A520 Actor/Object/ObjTurtleBulliedStates
+file C_006F4A58 Actor/Object/ObjTurtleBulliedFlowDelegate
+file C_006F7730 Actor/Object/ObjTurtleBulliedStartDelegate
+file C_006F2854 Menu/SelectPowerUp
+file F_0031BC9C Layout/ItemIconKind
+file C_006E06EC Hud/HangonGauge
+file F_0031C0B8 Hud/HangonGaugeMinus
+file F_0031C464 Hud/HangonGaugeDown
+file C_006EF790 Hud/HangonGaugeEvent
+file C_006E0730 Scene/StaffrollPicture
+file F_0031D074 Scene/StaffrollPictureStates
+file C_006E0744 Actor/Player/PlayerInput
+file F_0031E2D0 Actor/Player/PlayerInputReset
+file F_0031E30C Actor/Player/PlayerInputLock
+file C_006E0784 Actor/Enemy/EnemyPoeJointCallback
+file F_00320B3C Save/SaveFileLocation
+file F_00320D50 Save/SaveFilePlayer
+file F_003213FC Sound/EventSoundCommandsBgm
+file F_003217B0 Sound/EventSoundCommandsPlay
+file TagDisableWallIn Actor/TagDisableWallIn
+file TagRupeeFountain Actor/TagRupeeFountain
+file F_00323994 Actor/TalkOption
+file F_00323BCC Scene/LoadingFaderFrames
+file F_00323DEC Actor/Enemy/BlockedDirections
+file C_006F77F0 Menu/SelectPowerUpDelegate
+note ObjBoomerangBase The boomerang of the player or of Shadow Link: flies out, turns around at a wall or after a while, and returns to the one who threw it.
+note ObjBoomerangBase.mHoverFrames How long it still slows down in the air before it flies back.
+note ObjBoomerangBase.mIsCrossBattle In the battles with Shadow Link it also flies on where the camera doesn't see it.
+note 003154F4 Turns back unless the material or the actor lets the boomerang through.
+note 00315930 For an item that the boomerang has caught.
+note ShadowLinkBoomerang Shadow Link's boomerang; the nice one is thrown three times before the first is back.
+note ShadowLinkBoomerang.mThrownIds The boomerangs in the air, as a ring buffer.
+note 0031520C Lets the boomerang hit the player.
+note 003AF488 Holds the model in the left hand, or throws the boomerang.
+note ObjEnemyFireBall A ball of fire or ice that an enemy shoots straight ahead.
+note 003165A0 Fire, ice, the rods and the lantern destroy it.
+note ObjMediumSummons The magic of Yuga out of which soldiers appear.
+note ObjMediumSummons.mReplacesSoldiers The soldiers that the same Yuga summoned before are removed.
+note ObjMediumThunder The lightning that Yuga sends along the floor from a wall.
+note ObjTriForceBrave The Triforce of Courage that rises in the chamber of the sages and waits at the end of the stairs.
+note ObjTriForceBrave.mSageId The sage who has made it appear.
+note ObjTriForceBrave.mStepId The stairs of the sages' chamber.
+note ObjTriForceBrave.mPlayerAnimFrames Until the player changes the animation while the Triforce comes down.
+note 00318BBC 0 rises, 1 waits, 2 is taken.
+note 00390098 Moves the camera up along with the Triforce and turns it once around.
+note ObjTurtleBullied The small turtle that is bullied: once its flag says that it is free, it jumps into the lake and goes to its mother.
+note ObjTurtleBullied.mLakePosition Where it jumps to: the last point of its rail.
+note 00319FA8 0 comes up out of the water, 1 dives and swims to the mother, 2 jumps into the lake.
+note SelectPowerUp The menu that asks which item should be made stronger; it lists the items of level 2.
+note ScrollSelector Moves a selection to the next or the previous entry, with an animation for each direction.
+note ScrollSelector.mRestAnim Its first frame is shown while nothing moves.
+note ScrollSelector.mTargetIndex Where scrollToTarget goes, by the shorter way.
+note ScrollSelector.mDirection 0 stands still, 1 to the next entry, 2 to the previous one.
+note ScrollSelector.mFlags 1 calls the end delegates, 2 the last move went to the next entry.
+note SelectPowerUp.mCancelText Shown for the entry after the last item, which leaves the menu.
+note SelectPowerUp.mNameArea The names are drawn on their own, cut off at the borders of this area.
+note SelectPowerUp.mClippedOutPane Hidden while the names are drawn.
+note 0031B570 Like setItem, but it knows the sword, the shield and the clothes, too.
+note HangonGauge The gauge of the energy that Link's items use up.
+note HangonGaugeEvent Does nothing: keeps the game waiting while the gauge is made longer.
+note HangonGauge.mFollowAnim The second bar, which shows what was just used and follows the first one after 40 frames.
+note HangonGauge.mFollowTimer -1 while the second bar has nothing to follow.
+note HangonGauge.mIsCautionOn The gauge blinks because it was used up completely.
+note StaffrollPicture The picture of the staff roll that turns around: the back shows while the next one is loaded.
+note StaffrollPicture.mChangeAnimator Which picture is shown: one frame for each.
+note StaffrollPicture.mHasTurnedToBack For one frame; the staff roll then goes to the next stage.
+note PlayerInput.mStickLockTimer The stick does nothing until it is 0.
+note PlayerInput.mStickReturnTimer Until it is 0, the stick comes back to its full power little by little.
+note EnemyPoeJointCallback Turns the eye of a Poe in the direction it looks.
+note CourseFlagsSaveData The saved flags of one course; a save file has 32 of them.
+note 00320B74 A place that doesn't exist becomes Link's house.
+note EventBgm Music that events can start by its number; entry 0 is the music of the place.
+note TagDisableWallIn While it is there, Link can't go into the walls; its flag removes it.
+note TagRupeeFountain Throws rupees out in all directions while it is on.
+note TagRupeeFountain.mIsRich More rupees of the higher values.
+note TagRupeeFountain.mKindWeights By RupeeKind: how often each comes up at random.
+note TagRupeeFountain.mKindNums By RupeeKind: how many are sure to be among the first mListNum rupees.
+note TagRupeeFountain.mKinds The order of the first mListNum rupees; the ones after them are random.
+note TagRupeeFountain.mLastAngle Two rupees in a row don't go in nearly the same direction.
+note 0032473C The strings must be in ascending order, each with its end.
+note sTagRupeeFountainUpwardAngles Least and greatest angle, for a common and for a rich fountain: 60 and 80 degrees.
+field ObjBoomerangBaseDelegate 4 ObjBoomerangBase* mOwner
+field ObjBoomerangBaseDelegate 8 s32 mFunction[2]
+field ObjBoomerangBase 410 ContactListenerDelegate mListenerDelegate
+field ObjBoomerangBase 420 ActorModel* mModel
+field ObjBoomerangBase 424 ObjBoomerangBaseDelegate mMoveDelegate
+field ObjBoomerangBase 434 CollisionShapeSphere* mShape
+field ObjBoomerangBase 438 Shadow* mShadow
+field ObjBoomerangBase 43C sead::Vector3f mScale
+field ObjBoomerangBase 448 sead::Vector3f mFirstPosition
+field ObjBoomerangBase 478 f32 mSpeed
+field ObjBoomerangBase 47C f32 mMaxSpeed
+field ObjBoomerangBase 480 s32 mSpinAngle
+field ObjBoomerangBase 484 s32 mSpinSpeed
+field ObjBoomerangBase 488 Timer mFlyTimer
+field ObjBoomerangBase 494 s32 mHoverFrames
+field ObjBoomerangBase 49C Collider mCollider
+field ObjBoomerangBase 500 bool mIsLv2
+field ObjBoomerangBase 504 HitInfo* mHitInfo
+field ObjBoomerangBase 508 xlink::HandleELink mReflectEffect
+field ObjBoomerangBase 510 xlink::HandleELink mLavaEffect
+field ObjBoomerangBase 518 bool mIsLavaEffectOn
+field ObjBoomerangBase 519 bool mIsCrossBattle
+field ObjBoomerangBase 51C ObjBoomerangBaseDelegate mHitDelegate
+field ShadowLinkBoomerang 34 ActorModel* mModel
+field ShadowLinkBoomerang 38 bool mIsThrowWanted
+field ShadowLinkBoomerang 39 bool mIsInHand
+field ShadowLinkBoomerang 3C s32* mThrownIds
+field ShadowLinkBoomerang 40 s32 mThrownNumMax
+field ShadowLinkBoomerang 44 s32 mFirstThrown
+field ShadowLinkBoomerang 48 s32 mThrownNum
+field ObjEnemyFireBallDelegate 4 ObjEnemyFireBall* mOwner
+field ObjEnemyFireBallDelegate 8 s32 mFunction[2]
+field ObjEnemyFireBall 430 CollisionShape* mShape
+field ObjEnemyFireBall 434 Collider* mCollider
+field ObjEnemyFireBall 438 Shadow* mShadow
+field ObjEnemyFireBall 444 ObjEnemyFireBallDelegate mMoveDelegate
+field ObjEnemyFireBall 454 ObjEnemyFireBallDelegate mAttackDelegate
+field ObjEnemyFireBall 464 ObjEnemyFireBallDelegate mHitDelegate
+field ObjEnemyFireBall 474 GuardContact* mGuardContact
+field ObjEnemyFireBall 478 f32 mRadius
+field ObjEnemyFireBall 47C EnemyShotKind mKind
+field ObjEnemyFireBall 480 sead::Vector3f mScale
+field ObjEnemyFireBall 48C sead::Matrix34f mMatrix
+field ObjEnemyFireBall 4BC Timer mTimer
+field ObjEnemyFireBall 4C8 s32 mAngleX
+field ObjMediumSummons 430 xlink::HandleELink mEffect
+field ObjMediumSummons 438 s32 mKind
+field ObjMediumSummons 43C bool mReplacesSoldiers
+field ObjMediumThunder 430 CollisionShapeOrientedBox* mShape
+field ObjMediumThunder 434 Collider* mCollider
+field ObjMediumThunder 438 xlink::HandleELink mPrepareEffect
+field ObjMediumThunder 440 f32 mLength
+field ObjMediumThunder 444 f32 mBaseLength
+field ObjTriForceBraveDelegate 4 ObjTriForceBrave* mOwner
+field ObjTriForceBraveDelegate 8 s32 mFunction[2]
+field ObjTriForceBrave 40C ModelResource* mModelResource
+field ObjTriForceBrave 410 ActorModel* mModel
+field ObjTriForceBrave 414 Animator* mAnimator
+field ObjTriForceBrave 418 Animator* mMaterialAnimator
+field ObjTriForceBrave 41C TriForceBraveGetEvent* mGetEvent
+field ObjTriForceBrave 420 HitInfo* mHitInfo
+field ObjTriForceBrave 424 CollisionShape* mShape
+field ObjTriForceBrave 428 ObjTriForceBraveDelegate mHitDelegate
+field ObjTriForceBrave 438 Collider mCollider
+field ObjTriForceBrave 4C0 s32 mSageId
+field ObjTriForceBrave 4C4 s32 mStepId
+field ObjTriForceBrave 4C8 f32 mAlpha
+field ObjTriForceBrave 4CC f32 mRiseSpeed
+field ObjTriForceBrave 4D0 u16 mEventStep
+field ObjTriForceBrave 4D2 u16 mVanishFrames
+field ObjTriForceBrave 4D4 u16 mPlayerWaitFrames
+field ObjTriForceBrave 4D6 u16 mTwinkleEndFrames
+field ObjTriForceBrave 4D8 u16 mPlayerAnimFrames
+field ObjTriForceBrave 4DA bool mIsEventWanted
+field ObjTriForceBrave 4DB bool mIsStageChangeWanted
+field ObjTriForceBrave 4DC bool mIsLastTurn
+field ObjTriForceBrave 4E0 CameraRequest mCameraRequest
+field ObjTriForceBrave 520 StageLocation mNextStage
+field ObjTriForceBrave 52C s32 mCameraMgrId
+field ObjTurtleBulliedFlowDelegate 4 ObjTurtleBullied* mOwner
+field ObjTurtleBulliedFlowDelegate 8 s32 mFunction[2]
+field ObjTurtleBulliedStartDelegate 4 ObjTurtleBullied* mOwner
+field ObjTurtleBulliedStartDelegate 8 s32 mFunction[2]
+field ObjTurtleBullied 410 ContactListenerDelegate mListenerDelegate
+field ObjTurtleBullied 444 Animator* mAnimator
+field ObjTurtleBullied 448 Timer unk448
+field ObjTurtleBullied 454 ActorModel* mModel
+field ObjTurtleBullied 458 sead::Vector3f mLakePosition
+field ObjTurtleBullied 464 NpcTurtleMother* mMother
+field ObjTurtleBullied 468 sead::Vector3f mRidePosition
+field ObjTurtleBullied 474 s32 mRideAngle
+field ObjTurtleBullied 478 f32 mModelScale
+field ObjTurtleBullied 47C MessageEvent mMessageEvent
+field ObjTurtleBullied 748 CollisionBody mBody
+field ObjTurtleBullied 790 CollisionShape* mShape
+field ObjTurtleBullied 7C4 bool mIsFlowEventDone
+field ObjTurtleBullied 7C8 ObjTurtleBulliedFlowDelegate mFlowDelegate
+field ObjTurtleBullied 7D8 ObjTurtleBulliedStartDelegate mStartDelegate
+field ObjTurtleBullied 7E8 bool mIsMessageRequested
+field SelectPowerUpDelegate 4 SelectPowerUp* mOwner
+field SelectPowerUpDelegate 8 s32 mFunction[2]
+field ScrollSelector 0 LayoutAnim mNextAnim
+field ScrollSelector C LayoutAnim mPrevAnim
+field ScrollSelector 18 SelectPowerUpDelegate* mNextStartDelegate
+field ScrollSelector 1C SelectPowerUpDelegate* mPrevStartDelegate
+field ScrollSelector 20 SelectPowerUpDelegate* mNextEndDelegate
+field ScrollSelector 24 SelectPowerUpDelegate* mPrevEndDelegate
+field ScrollSelector 28 LayoutAnim* mRestAnim
+field ScrollSelector 2C s32 mLastIndex
+field ScrollSelector 30 s32 mIndex
+field ScrollSelector 34 s32 mPrevIndex
+field ScrollSelector 38 s32 mTargetIndex
+field ScrollSelector 3C u8 mDirection
+field ScrollSelector 3D u8 mFlags
+field SelectPowerUpEntry 0 const char* mLabel
+field SelectPowerUpEntry 4 ItemId mItem
+field SelectPowerUp 98 const char16* mCancelText
+field SelectPowerUp 9C C_006E5868* mArrowL
+field SelectPowerUp A0 C_006E5868* mArrowR
+field SelectPowerUp A4 ItemIcon* mItemIcon
+field SelectPowerUp A8 ScrollSelector* mSelector
+field SelectPowerUp AC nw::lyt::Pane* mItemNamePane
+field SelectPowerUp B0 nw::lyt::Pane* mAreaPane
+field SelectPowerUp B4 nw::lyt::Pane* mClippedOutPane
+field SelectPowerUp B8 MessageWriter* mMessageWriter
+field SelectPowerUp BC nw::lyt::Pane* mNameTextR
+field SelectPowerUp C0 nw::lyt::Pane* mNameTextL
+field SelectPowerUp C4 TouchArea* mDecideArea
+field SelectPowerUp C8 SelectPowerUpEntry mEntries[9]
+field SelectPowerUp 110 s32 mEntryNum
+field SelectPowerUp 114 SelectPowerUpDelegate mNextDelegate
+field SelectPowerUp 124 SelectPowerUpDelegate mPrevDelegate
+field SelectPowerUp 134 SelectPowerUpDelegate mScrollEndDelegate
+field SelectPowerUp 144 sead::Viewport mNameArea
+field HangonGauge 20 HangonGaugeEvent mPowerUpEvent
+field HangonGauge 74 LayoutAnim mAppearAnim
+field HangonGauge 80 LayoutAnim mProgressAnim
+field HangonGauge 8C LayoutAnim mFollowAnim
+field HangonGauge 98 LayoutAnim mColorLoopAnim
+field HangonGauge A4 LayoutAnim mConsumeLoopAnim
+field HangonGauge B0 LayoutAnim mColorAnim
+field HangonGauge BC LayoutAnim mConsumeAnim
+field HangonGauge C8 LayoutAnim mCautionOnOffAnim
+field HangonGauge D4 LayoutAnim mCautionAnim
+field HangonGauge E0 f32 mRate
+field HangonGauge E4 f32 mPrevRate
+field HangonGauge E8 bool mIsActive
+field HangonGauge E9 bool mIsCautionOn
+field HangonGauge EA bool mIsPowerUpWanted
+field HangonGauge EC s32 mFollowTimer
+field HangonGauge F0 f32 mProgressFrames
+field StaffrollPicture 34 ActorModel* mPictureModel
+field StaffrollPicture 38 ActorModel* mStencilModel
+field StaffrollPicture 3C Animator* mChangeAnimator
+field StaffrollPicture 40 Animator* mRollAnimator
+field StaffrollPicture 44 f32 mAlpha
+field StaffrollPicture 48 f32 mRollFrames
+field StaffrollPicture 4C Timer mTimer
+field StaffrollPicture 58 sead::LookAtCamera mCamera
+field StaffrollPicture B0 sead::PerspectiveProjection mProjection
+field StaffrollPicture 168 bool mHasTurnedToBack
+field PlayerInput 18 s32 mStickLockTimer
+field PlayerInput 1C s32 mStickReturnTimer
+field PlayerInput 20 s32 mStickReturnFrames
+field EventBgm 0 const char* mName
+field EventBgm 4 s32 mStopFrames
+field EventBgm 8 s32 mStartDelay
+field SoundMgr 7F bool mOnlyPreparesStageBgm
+field TagRupeeFountain 320 sead::Vector3f mSpawnPosition
+field TagRupeeFountain 32C s32 mTimer
+field TagRupeeFountain 330 s32 mInterval
+field TagRupeeFountain 334 bool mIsOn
+field TagRupeeFountain 335 bool mIsRich
+field TagRupeeFountain 338 s32 mLastAngle
+field TagRupeeFountain 33C s32 mIntervalMin
+field TagRupeeFountain 340 s32 mIntervalMax
+field TagRupeeFountain 344 s32 mUpwardAngleMin
+field TagRupeeFountain 348 s32 mUpwardAngleMax
+field TagRupeeFountain 34C f32 mSpeedMin
+field TagRupeeFountain 350 f32 mSpeedMax
+field TagRupeeFountain 354 s32 mKindWeights[5]
+field TagRupeeFountain 368 s32 mKindNums[5]
+field TagRupeeFountain 37C s32 mListNum
+field TagRupeeFountain 380 u8 mKinds[200]
+field TagRupeeFountain 448 u16 mKindIndex
+field ByamlHeader 0 u16 mMagic
+field ByamlHeader 2 u16 mVersion
+field ByamlHeader 4 u32 mKeyTableOffset
+field ByamlHeader 8 u32 mStringTableOffset
+field ByamlHeader C u32 mRootOffset
+field SaveFile C char mLocationName[52]
+slot ObjBoomerangBase 4C bool onHit(ContactInfo* contact)
+slot StaffrollPicture 08 void calc()
+func 003150D8 void ObjBoomerangBase::playReflect()
+func 003154F4 bool ObjBoomerangBase::bounceOff(ContactInfo* contact)
+func 00315760 void ObjBoomerangBase::startLavaEffect(ContactInfo* contact)
+func 00315878 void ObjBoomerangBase::updateModel()
+func 00315930 bool ObjBoomerangBase::startReturn()
+func 00315960 bool ObjBoomerangBase::onMoveContact(ContactInfo* contact)
+func 00315E64 ObjBoomerangBase::ObjBoomerangBase(ActorParam* param)
+func 00556C7C ModelResource* getPlayerBoomerangResource()
+func 006043A0 void createObjBoomerang(ActorParam* param)
+func 006088A8 void createObjBoomerangHypha(ActorParam* param)
+func 00608F10 void createObjBoomerangRental(ActorParam* param)
+func 0031520C void ObjBoomerangBase::setThrownByShadowLink()
+func 003AF388 bool ShadowLinkBoomerang::canThrow()
+func 003AF488 void ShadowLinkBoomerang::updateHand()
+func 003AF6EC ShadowLinkBoomerang::ShadowLinkBoomerang(EnemyShadowLink* owner)
+func 005532B4 ModelData* PlayerModelResources::getItemModel(s32 item, s32 level, s32 index)
+func 003165A0 bool ObjEnemyFireBall::onHit(ContactInfo* contact)
+func 0031688C bool ObjEnemyFireBall::onMoveContact(ContactInfo* contact)
+func 003169F0 bool ObjEnemyFireBall::onAttackContact(ContactInfo* contact)
+func 00316CD0 ObjEnemyFireBall::ObjEnemyFireBall(ActorParam* param)
+func 00607EB0 void createObjEnemyFireBall(ActorParam* param)
+func 0060555C void createObjMedusaBall(ActorParam* param)
+func 006064FC void createObjWizFireBall(ActorParam* param)
+func 0060569C void createObjWizIceBall(ActorParam* param)
+func 00317414 void ObjMediumSummons::spawnSoldier()
+func 00317820 void ObjMediumSummons::fadeEffect()
+func 003178B4 void requestMediumSummons(sead::Vector3f* position, s32* angle, s32* parentId, s16 kind, bool isPaint, s32* angleX, bool replacesSoldiers)
+func 00317A18 ObjMediumSummons::ObjMediumSummons(ActorParam* param)
+func 00607EDC void createObjMediumSummons(ActorParam* param)
+func 0031816C void ObjMediumThunder::updateShape()
+func 003183C0 ObjMediumThunder::ObjMediumThunder(ActorParam* param)
+func 00607F04 void createObjMediumThunder(ActorParam* param)
+func 004A2DAC void xlink::EventELink::setMatrix(sead::Matrix34f* matrix, sead::Vector3f* scale)
+func 00318B98 bool ObjTriForceBrave::onHit(ContactInfo* contact)
+func 00318BBC void ObjTriForceBrave::playAnim(s32 anim)
+func 003197C0 ObjTriForceBrave::ObjTriForceBrave(ActorParam* param)
+func 00607F30 void createObjTriForceBrave(ActorParam* param)
+func 00390098 void TagSageRoomCameraMgr::followRise(sead::Vector3f* move)
+func 003368B0 f32 MojSagesPlaceStep::getAnimFrame()
+func 004BD99C void NpcBase::advanceSageRoomCamera()
+func 0031A0DC void ObjTurtleBullied::onFlowStart()
+func 00319FA8 bool ObjTurtleBullied::onFlowEvent(s32 kind)
+func 0031A0F4 void ObjTurtleBullied::enterWait()
+func 0031A968 void ObjTurtleBullied::executeWait()
+func 0031A1F8 void ObjTurtleBullied::enterErase()
+func 00319FA4 void ObjTurtleBullied::executeErase()
+func 0031A804 void ObjTurtleBullied::enterJumpReturnLake()
+func 0031A710 void ObjTurtleBullied::executeJumpReturnLake()
+func 0031A7E8 void ObjTurtleBullied::enterParentChase()
+func 0031A324 void ObjTurtleBullied::executeParentChase()
+func 0031A524 void ObjTurtleBullied::enterFallWater()
+func 0031A110 void ObjTurtleBullied::executeFallWater()
+func 0031A70C void ObjTurtleBullied::enterStartEvent()
+func 0031A204 void ObjTurtleBullied::executeStartEvent()
+func 0031A57C void ObjTurtleBullied::enterGoUpWater()
+func 0031A164 void ObjTurtleBullied::executeGoUpWater()
+func 0031A7B0 void ObjTurtleBullied::enterGoDownWater()
+func 0031A2AC void ObjTurtleBullied::executeGoDownWater()
+func 0031A520 void ObjTurtleBullied::enterEventWait()
+func 0031A10C void ObjTurtleBullied::executeEventWait()
+func 0031A208 void ObjTurtleBullied::updateModel()
+func 0031A96C ObjTurtleBullied::ObjTurtleBullied(ActorParam* param)
+func 00607F58 void createObjTurtleBullied(ActorParam* param)
+func 00421D24 ScrollSelector::ScrollSelector()
+func 00421CC8 void ScrollSelector::init(AnimLayout* layout, s16 nextAnim, s32 isNextReversed, s16 prevAnim, s32 isPrevReversed)
+func 00421C18 void ScrollSelector::setStartDelegates(SelectPowerUpDelegate* next, SelectPowerUpDelegate* prev)
+func 00421C24 void ScrollSelector::setEndDelegates(SelectPowerUpDelegate* next, SelectPowerUpDelegate* prev)
+func 0042198C void ScrollSelector::setRange(s32 lastIndex, s32 targetIndex)
+func 00421CC0 void ScrollSelector::showRest()
+func 00421D14 void ScrollSelector::stop()
+func 004219B0 void ScrollSelector::scrollNext(s32 goesToTarget)
+func 00421A38 void ScrollSelector::scrollPrev(s32 goesToTarget)
+func 00421ABC bool ScrollSelector::scrollToTarget()
+func 00421C30 void ScrollSelector::update()
+func 0046D984 void SelectPowerUp::showEntry(nw::lyt::Pane* pane, s32 index, s32 showsIcon)
+func 0046DAD0 void SelectPowerUp::updateNameArea()
+func 0046D930 void SelectPowerUp::onScrollEnd()
+func 0046DBE4 void SelectPowerUp::onScrollNext()
+func 0046DC38 void SelectPowerUp::onScrollPrev()
+func 0031B570 void ItemIcon::setAnyItem(s32 item, s32 keepsVisibility)
+func 0031B6A0 void ItemIcon::setItem(s32 item, s32 keepsVisibility)
+func 00426D60 s32 getItemNameIndex(s32 item)
+func 0031C6F4 void HangonGauge::requestPowerUpEvent()
+func 0031D1B0 void StaffrollPicture::setupCamera()
+func 0031D578 void StaffrollPicture::updateModels()
+func 0031E30C void PlayerInput::lockStick()
+func 00320B74 void SaveFile::fixLocation()
+func 00320DB0 void SaveFilePlayer::fillEmptyName()
+func 005278B4 const char16* getDefaultPlayerName()
+func 004EB4A4 void SoundMgr::stopStageBgm()
+func 00607FD4 TagDisableWallIn* createTagDisableWallIn(ActorParam* param)
+func 00361634 void PlayerMgr::setWallInDisabled(bool isDisabled)
+func 00323864 TagRupeeFountain::TagRupeeFountain(ActorParam* param)
+func 00608020 void createTagRupeeFountain(ActorParam* param)
+func 0032465C bool isValidByaml(const ByamlHeader* header)
+func 0032473C bool isValidByamlStringTable(const u32* table)
+func 00292568 void PlayerMgr::startItemGetB()
+func 00292570 bool PlayerStateMgr::startItemGetB()
+var 0070F350 s32 sBoomerangMaxHitAngle
+var 0070F354 s32 sBoomerangSpinSpeed
+var 0070F358 s32 sBoomerangSpinSpeedLv2
+var 0070F35C s32 sBoomerangMaxTurn
+var 0070F360 s32 sBoomerangLavaEffectAngle
+var 0078583C s32 sEnemyShotActorIds[5]
+var 0070FAE0 sead::SafeString sTriForceGetEventLabel
+var 006A6170 s32 sPowerUpItems[9]
+var 0070F8C0 f32 sStaffrollPictureFovy
+var 0070F8C4 const char* sStaffrollPictureAnimNames[2]
+var 0078EEDC sead::Vector3f sStaffrollPictureLightPosition
+var 0078EEE8 sead::Vector3f sStaffrollPictureCameraAt
+var 0078EEF4 sead::Vector3f sStaffrollPictureCameraPosition
+var 0078EF00 sead::Vector3f sStaffrollPicturePosition
+var 0078EF0C sead::Vector3f sStaffrollStencilScale
+var 007120E4 EventBgm sEventBgms[13]
+var 00712760 s32 sTagRupeeFountainUpwardAngles[4]
+var 00713C80 sead::SafeString sSelectPowerUpLayoutName
+var 00713C88 sead::SafeString sSelectPowerUpItemNamePaneName
+var 00713C90 sead::SafeString sSelectPowerUpAreaPaneName
+var 00713C98 sead::SafeString sSelectPowerUpClippedOutPaneName
+var 00713CA0 sead::SafeString sSelectPowerUpMessageFileName
+var 00713CA8 sead::SafeString sSelectPowerUpCancelLabel
+local 0031525C toParent=b50 position=b44 offset=b30 targetAngle=7c,0.7.r0
+local 003154F4 attribute=0,0.2.r0 material=0,0.6.r4 bounces=2b,1.0.r4
+local 003156A4 flyRate=1f,0.7.s0
+local 00315760 handle=b58 matrix=b50 angles=b20
+local 00315878 rotation=b30
+local 00315960 angleDifference=b18 otherActorId=22,0.1.r6 normalAngle=4f,0.1.r0 hitAngle=4f,0.8.r0 isBounced=5c,0.2.r0
+local 00315B14 cosine=b38 sine=b34 backStep=b30 trailPosition=b24
+local 00315CE8 aheadPosition=b38 offset=b2c isInView=24,1.6.r0 hitWall=31,0.8.r0
+local 00315E64 ownerId=b6c modelArg=b60 hitInfo=0,0.83.r0
+local 003AF248 modelArg=b58 prevHeap=a,0.2.r5
+local 003AF388 nextFirst=1d,0.3.r1 idNumMax=1d,0.4.F1
+local 003AF488 param=b2e0 handX=1a,0.9.s16 handY=1a,0.10.s17 handZ=1a,0.11.s18 slot=5e,0.3.r0
+local 003AF648 timer=f,0.3.r0
+local 003AF6EC thrownIds=a3,0.29.r0
+local 003165F4 speed=0,0.3.s0
+local 003167D4 param=b2e0
+local 0031688C material=0,0.4.r2 materialAgain=d,0.2.r2
+local 00316920 angles=b18 timer=12,0.4.r0
+local 00316A40 iceSoundName=b2040 fireSoundName=b1040 offset=b58 movedPosition=b4c rotation=b40 distanceX=16,0.4.s0 distanceZ=16,0.6.s1 safeDistance=1f,0.3.s0 hitWall=33,0.19.r0 hitDistanceX=4c,0.4.s0 hitDistanceZ=4c,0.5.s1
+local 00316CD0 eventPlayerArg=b70 ownerId=b6c angles=b4c collider=0,0.24.r0 guardContact=1b,0.35.r0 kindArg=3f,0.28.s16
+local 00317374 index=1d,0.0.r2 tableSize=4,0.9.r3
+local 00317414 param=b2d0
+local 003175F4 paintSoundPosition=b2058 magicSoundPosition=b1058 handle=b60 effectPosition=b58 angles=b4c matrix=b40 effectName=0,0.9.r6
+local 003178B4 param=b2e8
+local 003179A0 timer=10,0.3.r1
+local 00317A18 eventPlayerArg=b48
+local 00317F4C handle=b68 angles=b58 effectScale=b4c matrix=b40 lengthRate=f,0.13.s1
+local 00318074 handle=b68 matrix=b60 angles=b30 effectPosition=b20
+local 0031816C center=b30 sine=b24 cosine=b20 lengthRate=0,0.7.s16
+local 00318274 param=b2e0
+local 00318348 timer=10,0.3.r1
+local 003183C0 ownerId=b64 kind=1b,0.15.r8 collider=0,0.24.r0 wallX=92,0.2.s0 wallZ=92,0.2.s2 direction=92,0.6.r0 toWallX=9a,0.2.s1 toWallZ=9a,0.3.s0
+local 004A2D1C assetMatrix=b78 effectMatrix=b48 assetScale=b18
+local 004A2DAC assetScaleArg=ba4 assetScale=b94 assetOffset=b88 assetMatrix=b78 effectMatrix=b48
+local 00318BBC request=bd0 materialRequest=b74
+local 00319594 stepEntry=19,0.3.r0 step=13,0.0.r1
+local 003196BC position=b20 timer=12,0.4.r0
+local 003197C0 position=b58 ownerId=b34 request=bb4 hitInfo=db,0.155.r0 getEvent=191,0.35.r0
+local 00318C78 prevPosition=b30 moveArg=b24 move=b18 newAlpha=d,0.0.s2 newSpeed=46,1.0.s0 newHeight=59,1.0.s0 isOpaque=0,0.7.r2 speedDifference=3e,0.5.s2 heightDifference=4f,0.9.s2 newAngle=8a,0.1.r2 frames=90,0.3.r0 frame=90,0.4.s1 prevFrame=90,0.4.s2
+local 00318F9C modelName=b1028 target=b28 isDone=71,0.1.r0 newStep=94,0.2.r0 nextStep=2a,0.13.r0 sage=a6,0.2.r0 exitId=aa,1.0.r1 stageChange=ad,0.4.r0 entrance=b5,0.1.r1 stage=b5,0.2.r3
+local 003193FC mgrEntry=12,0.4.r0 cameraMgr=12,0.5.r0
+local 0031A164 request=b68
+local 0031A324 waitRequest=b70 rideRequest=b1070
+local 0031A498 isRequested=13,1.0.r0
+local 0031A57C toPlayer=b14 request=b70 angle=22,1.0.r0 toPlayerZ=0,0.24.s2 toPlayerX=0,0.26.s1
+local 0031A7B0 request=b68
+local 0031A804 request=b70
+local 0031A96C request=b90 stateNames=bc,0.2.r0 rail=1e0,1.1.r1 point=1e3,0.0.r0 pointsEnd=1e3,0.2.r1 railPoint=1ea,0.0.r12
+local 0031B570 iconKind=8,0.2.r5 level=11,0.2.r7 entry=20,0.2.r6 levels=20,0.6.r0 picture=28,1.0.r5 firstPicture=30,0.1.s16 pictureFrame=37,0.5.r5
+local 004219B0 newIndex=10,1.0.r1
+local 00421A38 newIndex=10,1.0.r1
+local 00421ABC lastIndex=8,0.3.s1 isAhead=10,1.0.r2 isNear=17,1.0.r1 startDelegate=2e,0.3.r0
+local 0046D808 itemIndex=0,0.7.r4 entryIndex=0,0.4.r5
+local 0046D930 lastIndex=9,0.5.F0
+local 0046D984 message=b30
+local 0046DAD0 areaMatrix=b40 areaX=c,0.6.s5 areaY=c,0.9.s4 halfWidth=c,0.13.s0 halfHeight=c,0.16.s6 left=c,0.20.s0 right=c,0.21.s2 bottom=c,0.22.s1 top=c,0.23.s3 oldRight=33,0.0.s0 oldLeft=33,0.1.s1 halfRange=33,0.5.s0 middle=33,0.6.s1
+local 0046DBE4 lastIndex=9,0.5.F0
+local 0046DC38 lastIndex=9,0.5.F0
+local 0046DC8C fullViewport=b38 widget=3a,0.1.r4
+local 0046E07C cancelMessage=b38 messageWriter=18,0.2.r0 itemIcon=f0,0.12.r0 arrowL=108,0.2.r0 arrowR=116,0.8.r0 touchArea=12a,0.8.r0 decideArea=137,0.9.r0 nameTextR=145,0.27.r5 nameTextL=18b,0.8.r5 typeInfoR=162,0.3.r0 typeInfoL=195,0.3.r0 widget=1d4,0.2.r0
+local 0031C110 newFollowTimer=46,0.6.r0 progressFrame=3b,0.0.s0 followFrame=66,0.2.r5 shownFrame=66,0.4.r0 progress=50,0.4.s16 follow=50,0.10.s0
+local 0031C3A4 rate=0,0.3.s0 usedRate=13,0.4.s0
+local 0031C7D4 layoutMemory=5c,0.3.r0 layout=64,0.3.r5
+local 0031D4FC timer=f,0.3.r0
+local 0031D75C request=b68
+local 0031D7E8 request=b68
+local 0031D8CC stateName=2c,0.3.r0
+local 0031DA18 stencilArg=b20a0 loadArg=bf0 changeAnimator=81,0.12.r12 rollAnimator=b9,0.5.r12
+local 0031E4DC pad=0,0.14.r2
+local 00320CF8 item=0,0.0.r1 itemNum=0,0.1.r3
+local 00320D78 copiedLength=0,0.1.r4
+local 00320DB0 nameString=b20 defaultName=8,0.9.r6 length=1d,0.0.r0 copiedLength=24,0.0.r4
+local 0032140C name=b58
+local 00321570 name=b58
+local 00321690 name=b60 offset=2,0.14.r4
+local 0032181C name=b58
+local 0032337C index=0,0.14.r5 weightSum1=34,0.5.r0 weightSum2=34,0.6.r3 weightSum3=34,0.8.r0 weightTotal=34,0.14.k-52 weight=34,0.17.r1 swapNum=5c,0.1.r5 swapIndex=5e,0.4.r9 swapIndex2=5e,0.9.r0 swappedKind=5e,0.12.r1
+local 00323570 angleDifference=b60 velocityArg=b5c direction=b50 velocity=b38 angle=1d,0.4.r6 timer=7,0.2.r0 interval=7,0.3.F0 newInterval=d,0.11.r0 tryNum=d,0.14.r5 difference=1d,0.8.r0 upwardAngle=32,0.11.r5 speedRange=32,0.9.s17 speed=32,0.31.s16 weightSum1=32,0.69.r9 weightSum2=32,0.71.r7 weightSum3=32,0.72.r8 weight=32,0.77.r0 kind=81,1.0.r5
+local 00323DFC neighbor=0,0.3.r4 wrapped=b,1.0.r0
+local 00323E88 freeDirections=b48 blockedNums=b40 emptyDirection=b30 left=f,0.1.r4 leftDirection=19,0.2.r9 right=19,0.3.r4 leftBlockedNum=22,0.0.r3
+local 00324030 blockedNums=b80 freeDirections=b40 wrapped=11,1.0.r0 neighborsEnd=5,0.1.r8 neighbor=19,0.0.r4 blockedAhead=2b,0.3.r1 chosen=2f,1.1.r0
+local 003241A4 maxDistanceSq=1f,1.0.s0 blockedPosition=12,0.0.r0 distanceX=12,0.5.s2 diameter=12,0.6.s0 distanceZ=12,0.8.s1
+local 0032427C emptyDirection=b20 index=0,0.8.r3
+local 003242F8 move=b18 lastPosition=c,1.0.r3 previousPosition=18,1.0.r2 lastSlot=e,0.3.r3 previousSlot=1a,0.3.r2
+local 003243A8 move=b28 slot=3b,0.3.r0 newPosition=5c,0.3.r0 lastPosition=16,1.0.r0 lastSlot=18,0.3.r0 movedX=21,0.4.s0 movedZ=21,0.6.s1 newFirst=32,0.2.r2 blockedIndex=82,0.6.r0 freeIndex=6e,0.6.r0 startPosition=4a,0.2.r0
+local 0032465C keyTableEnd=11,0.3.r7 stringTableEnd=15,0.2.r0 isValid=c,0.2.r0
+local 0032473C entries=0,0.1.r1 stringNum=5,0.2.r3 offsets=39,0.0.r0 offset=39,0.2.r12 order=4d,0.8.r0
+field HangonGauge F4 EventReceiver mEventReceiver

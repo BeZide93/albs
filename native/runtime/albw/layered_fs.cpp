@@ -701,11 +701,22 @@ extern "C" size_t albw_romfs_read(uint64_t offset, size_t length, uint8_t* out) 
 // A file by its path in the RomFS the game reads (the dump's, or rebuilt with the game mods' files): its directory and
 // file tables walked from the level-3 header, names compared as UTF-16. Any thread (the reads take their own locks).
 extern "C" uint64_t g_romfs_offset, g_romfs_size;   // fs.c: the dump's level-3 image
+template <class Read>
+static uint8_t* FileIn(const Read& read, const char* path, size_t* size);
 extern "C" uint8_t* albw_romfs_file(const char* path, size_t* size) {
-    const auto read = [](u64 offset, std::size_t length, void* out) {
+    return FileIn([](u64 offset, std::size_t length, void* out) {
         if (layered) return layered->Read(offset, length, static_cast<u8*>(out)) == length;
         return g_dump && offset + length <= g_romfs_size && dump_read(g_dump, g_romfs_offset + offset, out, length) == 0;
-    };
+    }, path, size);
+}
+// ... and in a game file that isn't the running game's (the launcher's: game_font.cpp), its level-3 image at `offset`
+extern "C" uint8_t* albw_romfs_file_of(DumpFile* dump, uint64_t image, uint64_t image_size, const char* path, size_t* size) {
+    return FileIn([&](u64 offset, std::size_t length, void* out) {
+        return offset + length <= image_size && dump_read(dump, image + offset, out, length) == 0;
+    }, path, size);
+}
+template <class Read>
+static uint8_t* FileIn(const Read& read, const char* path, size_t* size) {
     RomFSHeader header{};
     if (!read(0, sizeof header, &header)) return nullptr;
     const auto name_at = [&](u64 offset, u32 length) {

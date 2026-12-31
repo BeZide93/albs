@@ -28,7 +28,8 @@
 #include <zlib.h>
 #endif
 
-#define STATE_VERSION 1
+/* 2: threads in decompiled functions ("FRMS": kernel.c k_state_save_frames), which versions before 2026-12-28 can't run */
+#define STATE_VERSION 2
 extern uint32_t g_text_lo, g_text_hi;   /* main.c: the game's code, as loaded */
 void state_saves_save(SBuf *b);                           /* state_saves.cpp: the game's saves */
 int state_saves_load(SRd *r, char *note, size_t cap);
@@ -69,6 +70,12 @@ static int find_section(const uint8_t *p, size_t n, const char *tag, SRd *r) {
 typedef struct { uint32_t addr, size; } Range;
 static int add_range(Range *out, int n, int max, uint64_t lo, uint64_t hi) {   /* [lo, hi) without the code */
     if (hi <= lo) return n;
+    uint32_t own_lo, own_hi; rt_decomp_range(&own_lo, &own_hi);   /* (the decompiled functions' constants: the native code's) */
+    own_lo &= ~0xffffu; own_hi = (own_hi + 0xffffu) & ~0xffffu;   /* (committed 64 KB at a time) */
+    if (lo < own_hi && hi > own_lo) {
+        n = add_range(out, n, max, lo, own_lo);
+        return add_range(out, n, max, own_hi, hi);
+    }
     if (lo < g_text_hi && hi > g_text_lo) {
         n = add_range(out, n, max, lo, g_text_lo);
         return add_range(out, n, max, g_text_hi, hi);
@@ -167,6 +174,8 @@ static void quick_path(char *out, size_t n) {   /* <user>/states/native-quick.st
     const char *slash = strrchr(s, '/'), *bslash = strrchr(s, '\\');
     if (bslash && (!slash || bslash > slash)) slash = bslash;
     char dir[1024]; snprintf(dir, sizeof dir, "%.*s../states", slash ? (int)(slash - s + 1) : 0, s);
+    const char *own = getenv("ALBW_STATE_DIR");   /* a randomizer seed's own, beside its saves (launcher.cpp) */
+    if (own && *own) snprintf(dir, sizeof dir, "%s", own);
 #ifdef _WIN32
     _mkdir(dir);
 #else
@@ -174,13 +183,18 @@ static void quick_path(char *out, size_t n) {   /* <user>/states/native-quick.st
 #endif
     snprintf(out, n, "%s/native-quick.state", dir);
 }
+long long state_quick_time(void) {   /* when the state was saved (seconds since 1970); 0: there is none (the menu's Save states page) */
+    char path[1100]; quick_path(path, sizeof path);
+    struct stat st;
+    return stat(path, &st) ? 0 : (long long)st.st_mtime;
+}
 
-typedef struct { SBuf body; char path[1100]; } SaveJob;
+typedef struct { SBuf body; uint32_t version; char path[1100]; } SaveJob;
 static pthread_t save_thread; static int save_running;
 static void *save_job(void *p) {
     k_background_thread();   /* the game plays on while the state is compressed and written */
     SaveJob *j = p;
-    Header h = { { 'M', 'S', 'R', 'N', 'A', 'T', 'S', 'T' }, STATE_VERSION, 0, j->body.n, g_code_hash };
+    Header h = { { 'M', 'S', 'R', 'N', 'A', 'T', 'S', 'T' }, j->version, 0, j->body.n, g_code_hash };
     uint8_t *data = j->body.p; size_t size = j->body.n; uint8_t *packed = NULL;
 #ifdef ALBW_HAVE_ZLIB
     uLongf bound = compressBound((uLong)j->body.n);
@@ -219,6 +233,7 @@ void albw_state_quick_save(void) {
     fs_state_save(&s); section(&j->body, "FS  ", &s);
     state_saves_save(&s); section(&j->body, "SAVE", &s);       /* the game's saves as they are now (#111) */
     k_state_save_objects(&s); section(&j->body, "OBJS", &s);   /* last: every object named above */
+    k_state_save_frames(&s); j->version = s.n > 4 ? STATE_VERSION : 1; section(&j->body, "FRMS", &s);
     dsp_pause(0);
     gsp_release();
     k_thaw();
@@ -228,6 +243,7 @@ void albw_state_quick_save(void) {
     else save_job(j);
 }
 
+extern void albw_archipelago_state(int begins);   /* albw/archipelago.cpp */
 /* the settings overlay's Quick load */
 void albw_state_quick_load(void) {
     save_wait();   /* a save still being written goes first */
@@ -236,7 +252,7 @@ void albw_state_quick_load(void) {
     FILE *f = fopen(path, "rb");
     if (!f) { say("No quick save yet"); return; }
     Header h; uint8_t *data = NULL; size_t n = 0;
-    int ok = fread(&h, sizeof h, 1, f) == 1 && !memcmp(h.magic, "MSRNATST", 8) && h.version == STATE_VERSION && h.size < (4ull << 30);
+    int ok = fread(&h, sizeof h, 1, f) == 1 && !memcmp(h.magic, "MSRNATST", 8) && h.version >= 1 && h.version <= STATE_VERSION && h.size < (4ull << 30);
     if (ok) {
         fseek(f, 0, SEEK_END); long end = ftell(f); fseek(f, (long)sizeof h, SEEK_SET);
         size_t packed = end > (long)sizeof h ? (size_t)end - sizeof h : 0;
@@ -261,8 +277,17 @@ void albw_state_quick_load(void) {
         find_section(data, n, "GSP ", &gsp) || find_section(data, n, "PICA", &pica) || find_section(data, n, "DSP ", &dsp) ||
         find_section(data, n, "FS  ", &fs) || find_section(data, n, "OBJS", &objs)) { free(data); say("The quick save is damaged"); return; }
 
+    {   /* made where the game's functions were compiled from other sources: its threads would go back into other code */
+        SRd frames; uint32_t where = 0;
+        if (!find_section(data, n, "FRMS", &frames) && !k_state_frames_fit(&frames, &where)) {
+            free(data); fprintf(stderr, "state: a thread stands in a function at %08x that this version has not or has otherwise\n", where);
+            say("Not loaded: the quick save is from a version with other game code"); return;
+        }
+    }
+
     if (k_freeze(1000)) { free(data); say("Not loaded: the game is busy, try again"); return; }
     /* the threads leave first (one waiting in the GX enqueue hook needs the worker to go on), then the worker finishes */
+    albw_archipelago_state(1);   /* (its client reads the memory: not while it changes) */
     if (k_abandon_all(3000)) fprintf(stderr, "state: not every thread stopped in time; loading anyway\n");
     if (gsp_quiesce(2000)) fprintf(stderr, "state: the GX worker did not finish in time; loading anyway\n");
     dsp_pause(1);
@@ -284,6 +309,7 @@ void albw_state_quick_load(void) {
     dsp_pause(0);
     gsp_release();
     k_state_resume();
+    albw_archipelago_state(0);
     free(data);
     say(bad ? "Loaded, but the quick save was damaged"
         : saves_put < 0 ? "Loaded, but the saves could not be put back (see the log)"

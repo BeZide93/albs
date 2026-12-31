@@ -1,0 +1,841 @@
+class C_006F7574 sead::hostio::Curve
+same S_004F1998 sead::Color4f
+struct ActionSlotNames 20 sead::PtrArrayImpl
+struct sead::hostio::CurveDataInfo 4
+struct MassGrassBurnKind 8
+struct PackedColor 4
+size nn::hid::HidDevices 48
+file F_005931A4 System/StaticInitializersCollisionMgr
+file F_00598E08 System/StaticInitializersMassPot
+file F_0059D904 System/StaticInitializersObjArrow
+file F_005A1AF4 System/StaticInitializersMojBeamos
+file C_006F7574 Library/Curve
+note ActionSlotNames The action slots that a kind of actor's events have, up to five.
+note 005A3960 Where the video memory begins, for the graphics chip: in units of 8 bytes, as its registers take the addresses of vertices.
+note sead::hostio::Curve A curve through some points: what kind it is, and its values. It gives the value for a rate from 0 to 1.
+note MassGrassBurnKind How grass changes color while it burns: the color that it takes on, and how fast.
+note PackedColor A color as the library keeps it in a number, 0xRRGGBBAA: alpha comes first in memory. The graphics chip and the layouts have red first (sead::Color4u8).
+note 005937D8 The lights of the cutscenes, by the number of the cutscene: DemoChangeLightParamCommand and DemoChangeGAParamCommand choose among them.
+note 005A3A28 The library's colors, once as four floats and once as a number.
+note 005931E8 The compiler makes an initializer for every source file: it sets the file's constants and tables before the game starts. The files stand here by the length of their names and by the alphabet.
+note 0059A17C The heap of StreetPass.
+note 005A5A6C The tilt of the camera and the projection of textures onto the world (as in MTXLightPerspective).
+note 005902C0 Gets a static object, its destructor and the program, to remember the destructor for the end; the game never ends, so it does nothing and the tools leave out what it is given.
+field ActionSlotNames C const char* mBuffer[5]
+field ActorProfile 14 f32* mBaseScale
+field sead::hostio::CurveDataInfo 0 u8 mCurveType
+field sead::hostio::CurveDataInfo 2 u8 mFloatNum
+field sead::hostio::CurveDataInfo 3 u8 mUsedNum
+field C_006F7574 4 const f32* mFloats
+field C_006F7574 8 sead::hostio::CurveDataInfo mInfo
+field MassGrassBurnKind 0 const PackedColor* mColor
+field MassGrassBurnKind 4 sead::hostio::Curve* mCurve
+field PackedColor 0 u8 a
+field PackedColor 1 u8 b
+field PackedColor 2 u8 g
+field PackedColor 3 u8 r
+field DemoLightParam 0 PackedColor mDiffuse
+field DemoLightParam 4 PackedColor mAmbient
+field DemoLightParam 8 PackedColor mSpecular0
+field DemoLightParam C PackedColor mSpecular1
+slot C_006F7574 0 f32 interpolateToF32(f32 rate)
+func 0019B51C ActorProfile::ActorProfile(s32 create, s32 id, const sead::SafeString& name, sead::PtrArrayImpl* actionSlotNames, const sead::SafeString& label, f32* baseScale)
+func 004FC5F8 EnemyParam::EnemyParam(const sead::SafeString& resourceName, s32 flags, s32 modelFlags, s32 modelIndex, EnemyShapeIndices* shapes, s32 partFlags)
+func 004FC6FC EnemyParam::EnemyParam(s32 flags, s32 modelFlags, s32 modelIndex, s32 resourceIndex, EnemyShapeIndices* shapes, s32 partFlags)
+func 004F1998 sead::Color4f::Color4f(f32 r, f32 g, f32 b)
+func 00599D44 void initObjRockStatics()
+func 005A46AC void initEnemyGoozeStatics()
+func 005931A4 void initCollisionMgrStatics()
+func 005931E8 void initPauseMenuMgrStatics()
+func 00593214 void initMapMgrStatics()
+func 00593240 void initMojFanStatics()
+func 005934D4 void initMessageMgrStatics()
+func 0059352C void initObjPotStatics()
+func 005936CC void initFileSystemStatics()
+func 005937D8 void initDemoMgrStatics()
+func 00598E60 void initMassPotStatics()
+func 00599018 void initMojRaftStatics()
+func 005991C0 void initMojTombStatics()
+func 005993FC void initMojWindStatics()
+func 005995EC void initNpcBardStatics()
+func 00599968 void initNpcStandardStatics()
+func 00599B04 void initNpcInpaStatics()
+func 0059A0CC void initSaveMgrStatics()
+func 0059A17C void initCecHeapStatics()
+func 0059A200 void initCecSessionStatics()
+func 0059A214 void initCfgEulaLockStatics()
+func 0059A278 void initDspStatics()
+func 0059A2D4 void initErrStatics()
+func 0059A368 void initHidStatics()
+func 0059A414 void initSndWakeUpEventStatics()
+func 0059A43C void initSrvStatics()
+func 0059A4F0 void initActorMgrStatics()
+func 0059A548 void initShadowLinkMgrStatics()
+func 0059A5F8 void initEffectMgrStatics()
+func 0059A734 void initEnemyBeeStatics()
+func 0059AC40 void initEnemyMgrStatics()
+func 0059AC6C void initEnemyPoeStatics()
+func 0059B17C void initEventMgrStatics()
+func 0059B1D4 void initMapBlockStatics()
+func 0059B2A8 void initMapFieldStatics()
+func 0059B37C void initMapFixedStatics()
+func 0059B44C void initMapFloatStatics()
+func 0059B66C void initMassFireStatics()
+func 0059B738 void initMassRockStatics()
+func 0059B9F8 void initMassTreeStatics()
+func 0059BF70 void initMojCloudStatics()
+func 0059C094 void initMojDiaryStatics()
+func 0059C230 void initNpcHildaStatics()
+func 0059C528 void initNpcHinoxStatics()
+func 0059C840 void initNpcMapleStatics()
+func 0059CB8C void initNpcThiefStatics()
+func 0059CE54 void initNpcZeldaStatics()
+func 0059D488 void initObjAppleStatics()
+func 0059D904 void initObjArrowStatics()
+func 0059DA00 void initObjBombLStatics()
+func 0059DB94 void initObjBombStatics()
+func 0059E00C void initObjFairyStatics()
+func 0059E4FC void initObjHeartStatics()
+func 0059E8DC void initObjKokkoStatics()
+func 0059ED90 void initObjMapleStatics()
+func 0059F088 void initObjPouchStatics()
+func 0059F154 void initObjRupeeStatics()
+func 0059F24C void initSoundMgrStatics()
+func 0059F5D4 void initTagDummyStatics()
+func 0059F778 void initPaneTypeInfoStatics()
+func 0059F908 void initCameraMgrStatics()
+func 0059F9E0 void initStageMgrStatics()
+func 0059FB14 void initEnemyAmosStatics()
+func 0059FF94 void initEnemyBaseStatics()
+func 005A0014 void initEnemyPawnStatics()
+func 005A01F0 void initEnemyPopoStatics()
+func 005A04A0 void initEnemyRopaStatics()
+func 005A06F4 void initEnemyRopeStatics()
+func 005A0998 void initEnemyStalStatics()
+func 005A0B8C void initEnemyTailStatics()
+func 005A0D54 void initEnemyZoraStatics()
+func 005A123C void initLayoutArchiveMgrStatics()
+func 005A1414 void initFogMgrStatics()
+func 005A1448 void initModelResourceMgrStatics()
+func 005A14CC void initMassGrassStatics()
+func 005A1924 void initMassRupeeStatics()
+func 005A19FC void initMassShrubStatics()
+func 005A1AF4 void initMojBeamosStatics()
+func 005A1C44 void initMojLavaUpStatics()
+func 005A1E30 void initMojPebbleStatics()
+func 005A1FD0 void initMojSeesawStatics()
+func 005A2204 void initNpcDanpeiStatics()
+func 005A2494 void initNpcKinStaStatics()
+func 005A26D0 void initNpcMediumStatics()
+func 005A2A2C void initNpcMobmanStatics()
+func 005A2CA4 void initObjIceRodStatics()
+func 005A30FC void initObjIcicleStatics()
+func 005A31C8 void initObjKinStaStatics()
+func 005A34C8 void initObjMedusaStatics()
+func 005A35D4 void initObjWinderStatics()
+func 005A36A4 void initPlayerObjectMgrStatics()
+func 005A3960 void initVramBaseStatics()
+func 005A3984 void initPartsTypeInfoStatics()
+func 005A39C8 void initMainThreadStatics()
+func 005A3A28 void initColorStatics()
+func 005A3BC0 void initKeyboardStatics()
+func 005A3C20 void initAreaSwitchStatics()
+func 005A3F14 void initMainCameraStatics()
+func 005A3FD8 void initEnemyCoppiStatics()
+func 005A41D0 void initEnemyGibdoStatics()
+func 005A4430 void initEnemyGiiboStatics()
+func 005A497C void initEnemyHinoxStatics()
+func 005A4CF4 void initEnemyHoverStatics()
+func 005A4EB0 void initEnemyKeeseStatics()
+func 005A517C void initEnemyLynelStatics()
+func 005A5504 void initEnemyPametStatics()
+func 005A5740 void initEnemyPeaceStatics()
+func 005A5A38 void initLayoutMgrStatics()
+func 005A5A6C void initWorldRendererStatics()
+func 005A5B7C void initMapDungeonStatics()
+func 005A5C50 void initMapSurfaceStatics()
+func 0060A4D4 void createMojFanL(ActorParam* param)
+func 0060A50C void createMojFanS(ActorParam* param)
+func 00602B20 void createMojOutFanL(ActorParam* param)
+func 00602B58 void createMojOutFanS(ActorParam* param)
+func 0060A444 void createObjPot(ActorParam* param)
+func 0060A4A8 void createMassPot(ActorParam* param)
+func 0060A544 void createMojRaft(ActorParam* param)
+func 00605004 void createMojTombNormal(ActorParam* param)
+func 00603E94 void createMojTombBoneA(ActorParam* param)
+func 0060503C void createMojTombStairs(ActorParam* param)
+func 0060AB78 void createMojWindL(ActorParam* param)
+func 0060ABB0 void createMojWindS(ActorParam* param)
+func 0060A56C void createNpcBard(ActorParam* param)
+func 006033A4 void createNpcBardLute(ActorParam* param)
+func 0060A5A8 void createNpcInpa(ActorParam* param)
+func 0060A5D4 void createObjRock(ActorParam* param)
+func 0060A71C void createMapBlock(ActorParam* param)
+func 0060A748 void createMapField(ActorParam* param)
+func 00603AC4 void createMapFloatRoom(ActorParam* param)
+func 00604B0C void createMapFloatFloor(ActorParam* param)
+func 00605940 void createMapFloatAlways(ActorParam* param)
+func 0060AAF8 void createMassTree(ActorParam* param)
+func 0060AB4C void createMojDiary(ActorParam* param)
+func 0060ACFC void createNpcMaple(ActorParam* param)
+func 0060AD24 void createNpcThief(ActorParam* param)
+func 0060AD50 void createNpcZelda(ActorParam* param)
+func 00604374 void createNpcZeldaDemo(ActorParam* param)
+func 0060AD78 void createObjApple(ActorParam* param)
+func 0060ADA4 void createObjArrow(ActorParam* param)
+func 0060ADF8 void createObjBombS(ActorParam* param)
+func 00602E34 void createObjBombIce(ActorParam* param)
+func 0060AE34 void createObjFairy(ActorParam* param)
+func 0060AEC4 void createObjMaple(ActorParam* param)
+func 0060AF54 void createTagDummy(ActorParam* param)
+func 0060B21C void createMassRupee(ActorParam* param)
+func 0060B248 void createMojBeamos(ActorParam* param)
+func 0060B274 void createMojLavaUp(ActorParam* param)
+func 0060B2A0 void createMojPebble(ActorParam* param)
+func 0060B2CC void createMojSeesaw(ActorParam* param)
+func 0060B360 void createNpcDanpei(ActorParam* param)
+func 0060B38C void createNpcKinSta(ActorParam* param)
+func 0060B3E4 void createNpcMobman(ActorParam* param)
+func 0060B4F0 void createObjIceRod(ActorParam* param)
+func 0060B51C void createObjIcicle(ActorParam* param)
+func 0060B544 void createObjKinSta(ActorParam* param)
+func 0060B570 void createObjMedusa(ActorParam* param)
+func 0060B598 void createObjWinder(ActorParam* param)
+func 0060584C void createAreaSwitchCube(ActorParam* param)
+func 0060749C void createAreaSwitchSphere(ActorParam* param)
+func 00608A5C void createAreaSwitchCylinder(ActorParam* param)
+func 006067C0 void createAreaSwitchCheck(ActorParam* param)
+func 00602770 void createEnemyCoppi(ActorParam* param)
+func 00602814 void createEnemyGibdo(ActorParam* param)
+func 00602840 void createEnemyGiibo(ActorParam* param)
+func 006028E4 void createEnemyHover(ActorParam* param)
+func 0060290C void createEnemyKeese(ActorParam* param)
+func 00602938 void createEnemyLynel(ActorParam* param)
+func 00602960 void createEnemyPamet(ActorParam* param)
+func 006029C4 void createMapDungeon(ActorParam* param)
+func 006059A8 void createMapSurfaceRoom(ActorParam* param)
+func 00606ADC void createMapSurfaceFloor(ActorParam* param)
+func 00593500 void initTimeouts_00593500()
+func 005936A0 void initTimeouts_005936A0()
+func 00598E08 void initTimeouts_00598E08()
+func 00598E34 void initTimeouts_00598E34()
+func 0059A24C void initTimeouts_0059A24C()
+func 0059A33C void initTimeouts_0059A33C()
+func 0059A3E8 void initTimeouts_0059A3E8()
+func 0059A51C void initTimeouts_0059A51C()
+func 0059B1A8 void initTimeouts_0059B1A8()
+func 0059F220 void initTimeouts_0059F220()
+func 0059F6A4 void initTimeouts_0059F6A4()
+func 0059F738 void initTimeouts_0059F738()
+func 0059F78C void initTimeouts_0059F78C()
+func 0059F7B8 void initTimeouts_0059F7B8()
+func 0059F878 void initTimeouts_0059F878()
+func 0059F8DC void initTimeouts_0059F8DC()
+func 0059F9B4 void initTimeouts_0059F9B4()
+func 0059FA90 void initTimeouts_0059FA90()
+func 0059FABC void initTimeouts_0059FABC()
+func 0059FAE8 void initTimeouts_0059FAE8()
+func 005A1084 void initTimeouts_005A1084()
+func 005A1160 void initTimeouts_005A1160()
+func 005A14A0 void initTimeouts_005A14A0()
+func 005A21D8 void initTimeouts_005A21D8()
+func 005A36D0 void initTimeouts_005A36D0()
+func 005A36FC void initTimeouts_005A36FC()
+func 005A3728 void initTimeouts_005A3728()
+func 005A38B4 void initTimeouts_005A38B4()
+func 005A38E0 void initTimeouts_005A38E0()
+func 005A390C void initTimeouts_005A390C()
+func 005A399C void initTimeouts_005A399C()
+func 005A3B94 void initTimeouts_005A3B94()
+func 005A3EE8 void initTimeouts_005A3EE8()
+func 005A3F80 void initTimeouts_005A3F80()
+func 005A3FAC void initTimeouts_005A3FAC()
+func 005A59B4 void initTimeouts_005A59B4()
+func 005A59E0 void initTimeouts_005A59E0()
+func 005A5A0C void initTimeouts_005A5A0C()
+func 005A5B1C void initTimeouts_005A5B1C()
+func 005A5B48 void initTimeouts_005A5B48()
+func 0059F7E8 void initQuatConstants()
+func 0059F6D0 void initMatrix33Constants()
+func 005A10B0 void initArrowPaneNames21()
+func 005A118C void initArrowPaneNames14()
+func 005A3754 void initArrowPaneNames34()
+func 005A3804 void initArrowPaneNames26()
+func 004FA000 PackedColor* getFlashColor(s32 isBoss)
+func 005902C0 void __aeabi_atexit()
+func 0059F934 void initCollisionConstants()
+var 0078FE1C ActionSlotNames sObjRockActionSlotNames
+var 0078FE3C ActorProfile sObjRockProfile
+var 0069305C f32 sDefaultBaseScale
+var 0073C380 ActionSlotNames sEnemyGoozeActionSlotNames
+var 0073C3A0 ActorProfile sEnemyGoozeProfile
+var 0070A8C8 f32* sEnemyGoozeBaseScale
+var 006968A0 f32 sEnemyGoozeDefaultBaseScale
+var 0070A8D0 EnemyShapeIndices sEnemyGoozeShapeIndices
+var 007566B8 ActionSlotNames sMojFanLActionSlotNames
+var 007566D8 ActorProfile sMojFanLProfile
+var 00756920 ActionSlotNames sMojFanSActionSlotNames
+var 00756940 ActorProfile sMojFanSProfile
+var 00756B88 ActionSlotNames sMojOutFanLActionSlotNames
+var 00756BA8 ActorProfile sMojOutFanLProfile
+var 00756DF0 ActionSlotNames sMojOutFanSActionSlotNames
+var 00756E10 ActorProfile sMojOutFanSProfile
+var 0078F214 ActionSlotNames sObjPotLightActionSlotNames
+var 0078F234 ActorProfile sObjPotLightProfile
+var 0078F47C ActionSlotNames sObjPotSkullActionSlotNames
+var 0078F49C ActorProfile sObjPotSkullProfile
+var 0076B5B0 ActionSlotNames sMassPotLightActionSlotNames
+var 0076B5D0 ActorProfile sMassPotLightProfile
+var 0076B818 ActionSlotNames sMassPotSkullActionSlotNames
+var 0076B838 ActorProfile sMassPotSkullProfile
+var 0075C5DC ActionSlotNames sMojRaftActionSlotNames
+var 0075C5FC ActorProfile sMojRaftProfile
+var 0075C844 ActionSlotNames sMojLargeRaftActionSlotNames
+var 0075C864 ActorProfile sMojLargeRaftProfile
+var 00760D74 ActionSlotNames sMojTombNormalActionSlotNames
+var 00760D94 ActorProfile sMojTombNormalProfile
+var 00760FDC ActionSlotNames sMojTombBoneAActionSlotNames
+var 00760FFC ActorProfile sMojTombBoneAProfile
+var 00761244 ActionSlotNames sMojTombStairsActionSlotNames
+var 00761264 ActorProfile sMojTombStairsProfile
+var 00765D80 ActionSlotNames sMojWindLActionSlotNames
+var 00765DA0 ActorProfile sMojWindLProfile
+var 00765FE8 ActionSlotNames sMojWindSActionSlotNames
+var 00766008 ActorProfile sMojWindSProfile
+var 00770698 ActionSlotNames sNpcBardActionSlotNames
+var 007706B8 ActorProfile sNpcBardProfile
+var 00770900 ActionSlotNames sNpcBardLuteActionSlotNames
+var 00770920 ActorProfile sNpcBardLuteProfile
+var 007754F4 ActionSlotNames sNpcInpaActionSlotNames
+var 00775514 ActorProfile sNpcInpaProfile
+var 00790084 ActionSlotNames sObjRockLActionSlotNames
+var 007900A4 ActorProfile sObjRockLProfile
+var 007902EC ActionSlotNames sObjRockSDarkActionSlotNames
+var 0079030C ActorProfile sObjRockSDarkProfile
+var 00790554 ActionSlotNames sObjRockLDarkActionSlotNames
+var 00790574 ActorProfile sObjRockLDarkProfile
+var 00736AAC ActionSlotNames sEnemyBeeActionSlotNames
+var 00736ACC ActorProfile sEnemyBeeProfile
+var 00744418 ActionSlotNames sEnemyGraveyardPoeActionSlotNames
+var 00744438 ActorProfile sEnemyGraveyardPoeProfile
+var 00744680 ActionSlotNames sEnemyForestPoeActionSlotNames
+var 007446A0 ActorProfile sEnemyForestPoeProfile
+var 007448E8 ActionSlotNames sEnemyHyuActionSlotNames
+var 00744908 ActorProfile sEnemyHyuProfile
+var 00744B50 ActionSlotNames sEnemyGhiniActionSlotNames
+var 00744B70 ActorProfile sEnemyGhiniProfile
+var 00744DB8 ActionSlotNames sEnemyLightGhiniActionSlotNames
+var 00744DD8 ActorProfile sEnemyLightGhiniProfile
+var 007664D8 ActionSlotNames sMapBlockActionSlotNames
+var 007664F8 ActorProfile sMapBlockProfile
+var 007669A8 ActionSlotNames sMapFieldActionSlotNames
+var 007669C8 ActorProfile sMapFieldProfile
+var 00766D10 ActionSlotNames sMapFixedActionSlotNames
+var 00766D30 ActorProfile sMapFixedProfile
+var 00766F78 ActionSlotNames sMapFloatRoomActionSlotNames
+var 00766F98 ActorProfile sMapFloatRoomProfile
+var 007671E0 ActionSlotNames sMapFloatFloorActionSlotNames
+var 00767200 ActorProfile sMapFloatFloorProfile
+var 00767448 ActionSlotNames sMapFloatAlwaysActionSlotNames
+var 00767468 ActorProfile sMapFloatAlwaysProfile
+var 007698A0 ActionSlotNames sMassFireActionSlotNames
+var 007698C0 ActorProfile sMassFireProfile
+var 0076BA80 ActionSlotNames sMassRockActionSlotNames
+var 0076BAA0 ActorProfile sMassRockProfile
+var 0076BCE8 ActionSlotNames sMassRockLActionSlotNames
+var 0076BD08 ActorProfile sMassRockLProfile
+var 0076BF50 ActionSlotNames sMassRockSDarkActionSlotNames
+var 0076BF70 ActorProfile sMassRockSDarkProfile
+var 0076C1B8 ActionSlotNames sMassRockLDarkActionSlotNames
+var 0076C1D8 ActorProfile sMassRockLDarkProfile
+var 0076CBF8 ActionSlotNames sMassTreeActionSlotNames
+var 0076CC18 ActorProfile sMassTreeProfile
+var 0076CE60 ActionSlotNames sMassTreeDActionSlotNames
+var 0076CE80 ActorProfile sMassTreeDProfile
+var 0076D0C8 ActionSlotNames sMassTreeLightYellowActionSlotNames
+var 0076D0E8 ActorProfile sMassTreeLightYellowProfile
+var 0076D330 ActionSlotNames sMassTreeDarkYellowActionSlotNames
+var 0076D350 ActorProfile sMassTreeDarkYellowProfile
+var 0076D598 ActionSlotNames sMassTreeDarkRedActionSlotNames
+var 0076D5B8 ActorProfile sMassTreeDarkRedProfile
+var 0076D800 ActionSlotNames sMassTreeAppleActionSlotNames
+var 0076D820 ActorProfile sMassTreeAppleProfile
+var 0076DA68 ActionSlotNames sMassTreeSmallActionSlotNames
+var 0076DA88 ActorProfile sMassTreeSmallProfile
+var 0076DCD0 ActionSlotNames sMassTreeStumpActionSlotNames
+var 0076DCF0 ActorProfile sMassTreeStumpProfile
+var 0076DF38 ActionSlotNames sMassTreeStumpDActionSlotNames
+var 0076DF58 ActorProfile sMassTreeStumpDProfile
+var 007526C8 ActionSlotNames sMojCloudActionSlotNames
+var 007526E8 ActorProfile sMojCloudProfile
+var 00753338 ActionSlotNames sMojDiaryActionSlotNames
+var 00753358 ActorProfile sMojDiaryProfile
+var 00774CE4 ActionSlotNames sNpcHildaActionSlotNames
+var 00774D04 ActorProfile sNpcHildaProfile
+var 00774F94 ActionSlotNames sNpcHinoxActionSlotNames
+var 00774FB4 ActorProfile sNpcHinoxProfile
+var 00775D14 ActionSlotNames sNpcMapleActionSlotNames
+var 00775D34 ActorProfile sNpcMapleProfile
+var 0077FFD0 ActionSlotNames sNpcThiefActionSlotNames
+var 0077FFF0 ActorProfile sNpcThiefProfile
+var 00780FB0 ActionSlotNames sNpcZeldaActionSlotNames
+var 00780FD0 ActorProfile sNpcZeldaProfile
+var 00781218 ActionSlotNames sNpcZeldaDemoActionSlotNames
+var 00781238 ActorProfile sNpcZeldaDemoProfile
+var 00781E50 ActionSlotNames sObjAppleRedActionSlotNames
+var 00781E70 ActorProfile sObjAppleRedProfile
+var 007820B8 ActionSlotNames sObjAppleGreenActionSlotNames
+var 007820D8 ActorProfile sObjAppleGreenProfile
+var 00782320 ActionSlotNames sObjArrowActionSlotNames
+var 00782340 ActorProfile sObjArrowProfile
+var 00782808 ActionSlotNames sObjBombLActionSlotNames
+var 00782828 ActorProfile sObjBombLProfile
+var 00782BA0 ActionSlotNames sObjBombSActionSlotNames
+var 00782BC0 ActorProfile sObjBombSProfile
+var 00782E08 ActionSlotNames sObjBombIceActionSlotNames
+var 00782E28 ActorProfile sObjBombIceProfile
+var 00785E2C ActionSlotNames sObjFairyActionSlotNames
+var 00785E4C ActorProfile sObjFairyProfile
+var 00787CB4 ActionSlotNames sObjHeartActionSlotNames
+var 00787CD4 ActorProfile sObjHeartProfile
+var 00789ECC ActionSlotNames sObjKokkoActionSlotNames
+var 00789EEC ActorProfile sObjKokkoProfile
+var 0078A134 ActionSlotNames sObjHonekkoActionSlotNames
+var 0078A154 ActorProfile sObjHonekkoProfile
+var 0078A39C ActionSlotNames sObjKokkoMiniGameActionSlotNames
+var 0078A3BC ActorProfile sObjKokkoMiniGameProfile
+var 0078A604 ActionSlotNames sObjKokkoBigActionSlotNames
+var 0078A624 ActorProfile sObjKokkoBigProfile
+var 0078B05C ActionSlotNames sObjMapleActionSlotNames
+var 0078B07C ActorProfile sObjMapleProfile
+var 0078FBB4 ActionSlotNames sObjPouchActionSlotNames
+var 0078FBD4 ActorProfile sObjPouchProfile
+var 007907BC ActionSlotNames sObjRupeeActionSlotNames
+var 007907DC ActorProfile sObjRupeeProfile
+var 007989DC ActionSlotNames sTagDummyActionSlotNames
+var 007989FC ActorProfile sTagDummyProfile
+var 00735E4C ActionSlotNames sEnemyAmosActionSlotNames
+var 00735E6C ActorProfile sEnemyAmosProfile
+var 007360B4 ActionSlotNames sEnemyGimosActionSlotNames
+var 007360D4 ActorProfile sEnemyGimosProfile
+var 0073631C ActionSlotNames sEnemyIceGimosActionSlotNames
+var 0073633C ActorProfile sEnemyIceGimosProfile
+var 00736584 ActionSlotNames sEnemyFireGimosActionSlotNames
+var 007365A4 ActorProfile sEnemyFireGimosProfile
+var 00743BF0 ActionSlotNames sEnemyPawnActionSlotNames
+var 00743C10 ActorProfile sEnemyPawnProfile
+var 007450B0 ActionSlotNames sEnemyPopoActionSlotNames
+var 007450D0 ActorProfile sEnemyPopoProfile
+var 00745318 ActionSlotNames sEnemyRedPopoActionSlotNames
+var 00745338 ActorProfile sEnemyRedPopoProfile
+var 0074562C ActionSlotNames sEnemyRopaActionSlotNames
+var 0074564C ActorProfile sEnemyRopaProfile
+var 00745930 ActionSlotNames sEnemyRopeActionSlotNames
+var 00745950 ActorProfile sEnemyRopeProfile
+var 00745B98 ActionSlotNames sEnemyBubbleRopeActionSlotNames
+var 00745BB8 ActorProfile sEnemyBubbleRopeProfile
+var 0074BA24 ActionSlotNames sEnemyStalActionSlotNames
+var 0074BA44 ActorProfile sEnemyStalProfile
+var 0074C2F4 ActionSlotNames sEnemyTailActionSlotNames
+var 0074C314 ActorProfile sEnemyTailProfile
+var 0074C55C ActionSlotNames sEnemyUraTailActionSlotNames
+var 0074C57C ActorProfile sEnemyUraTailProfile
+var 0074EAF4 ActionSlotNames sEnemyZoraActionSlotNames
+var 0074EB14 ActorProfile sEnemyZoraProfile
+var 0074ED5C ActionSlotNames sEnemyKuActionSlotNames
+var 0074ED7C ActorProfile sEnemyKuProfile
+var 00769D70 ActionSlotNames sMassGrassActionSlotNames
+var 00769D90 ActorProfile sMassGrassProfile
+var 00769FD8 ActionSlotNames sMassGrassDarkActionSlotNames
+var 00769FF8 ActorProfile sMassGrassDarkProfile
+var 0076A240 ActionSlotNames sMassGrassHoleActionSlotNames
+var 0076A260 ActorProfile sMassGrassHoleProfile
+var 0076A4A8 ActionSlotNames sMassLawnLightActionSlotNames
+var 0076A4C8 ActorProfile sMassLawnLightProfile
+var 0076A710 ActionSlotNames sMassLawnDarkActionSlotNames
+var 0076A730 ActorProfile sMassLawnDarkProfile
+var 0076C420 ActionSlotNames sMassRupeeActionSlotNames
+var 0076C440 ActorProfile sMassRupeeProfile
+var 0076C688 ActionSlotNames sMassShrubLightActionSlotNames
+var 0076C6A8 ActorProfile sMassShrubLightProfile
+var 00750240 ActionSlotNames sMojBeamosActionSlotNames
+var 00750260 ActorProfile sMojBeamosProfile
+var 007599D0 ActionSlotNames sMojLavaUpActionSlotNames
+var 007599F0 ActorProfile sMojLavaUpProfile
+var 0075A8E0 ActionSlotNames sMojPebbleLightActionSlotNames
+var 0075A900 ActorProfile sMojPebbleLightProfile
+var 0075AB48 ActionSlotNames sMojPebbleDarkActionSlotNames
+var 0075AB68 ActorProfile sMojPebbleDarkProfile
+var 0075D29C ActionSlotNames sMojSeesawActionSlotNames
+var 0075D2BC ActorProfile sMojSeesawProfile
+var 00771A34 ActionSlotNames sNpcDanpeiActionSlotNames
+var 00771A54 ActorProfile sNpcDanpeiProfile
+var 007757A4 ActionSlotNames sNpcKinStaActionSlotNames
+var 007757C4 ActorProfile sNpcKinStaProfile
+var 00775FE0 ActionSlotNames sNpcMediumActionSlotNames
+var 00776000 ActorProfile sNpcMediumProfile
+var 007767DC ActionSlotNames sNpcMobmanActionSlotNames
+var 007767FC ActorProfile sNpcMobmanProfile
+var 00788ABC ActionSlotNames sObjIceRodActionSlotNames
+var 00788ADC ActorProfile sObjIceRodProfile
+var 00788D24 ActionSlotNames sObjIcicleActionSlotNames
+var 00788D44 ActorProfile sObjIcicleProfile
+var 00789954 ActionSlotNames sObjKinStaActionSlotNames
+var 00789974 ActorProfile sObjKinStaProfile
+var 0078C9B4 ActionSlotNames sObjMedusaActionSlotNames
+var 0078C9D4 ActorProfile sObjMedusaProfile
+var 00795904 ActionSlotNames sObjWinderActionSlotNames
+var 00795924 ActorProfile sObjWinderProfile
+var 0072F5B8 ActionSlotNames sAreaSwitchCubeActionSlotNames
+var 0072F5D8 ActorProfile sAreaSwitchCubeProfile
+var 0072F820 ActionSlotNames sAreaSwitchSphereActionSlotNames
+var 0072F840 ActorProfile sAreaSwitchSphereProfile
+var 0072FA88 ActionSlotNames sAreaSwitchCylinderActionSlotNames
+var 0072FAA8 ActorProfile sAreaSwitchCylinderProfile
+var 0072FCF0 ActionSlotNames sAreaSwitchCheckActionSlotNames
+var 0072FD10 ActorProfile sAreaSwitchCheckProfile
+var 00738D6C ActionSlotNames sEnemyCoppiActionSlotNames
+var 00738D8C ActorProfile sEnemyCoppiProfile
+var 0073BD84 ActionSlotNames sEnemyGibdoActionSlotNames
+var 0073BDA4 ActorProfile sEnemyGibdoProfile
+var 0073C088 ActionSlotNames sEnemyGiiboActionSlotNames
+var 0073C0A8 ActorProfile sEnemyGiiboProfile
+var 0073C5E8 ActionSlotNames sEnemyGeezeActionSlotNames
+var 0073C608 ActorProfile sEnemyGeezeProfile
+var 0073D644 ActionSlotNames sEnemyHinoxActionSlotNames
+var 0073D664 ActorProfile sEnemyHinoxProfile
+var 0073D8AC ActionSlotNames sEnemyIceHinoxActionSlotNames
+var 0073D8CC ActorProfile sEnemyIceHinoxProfile
+var 0073E7A8 ActionSlotNames sEnemyHoverActionSlotNames
+var 0073E7C8 ActorProfile sEnemyHoverProfile
+var 0074011C ActionSlotNames sEnemyKeeseActionSlotNames
+var 0074013C ActorProfile sEnemyKeeseProfile
+var 00740384 ActionSlotNames sEnemyChasupaActionSlotNames
+var 007403A4 ActorProfile sEnemyChasupaProfile
+var 00741AE8 ActionSlotNames sEnemyLynelActionSlotNames
+var 00741B08 ActorProfile sEnemyLynelProfile
+var 007438F8 ActionSlotNames sEnemyPametActionSlotNames
+var 00743918 ActorProfile sEnemyPametProfile
+var 00743EC8 ActionSlotNames sEnemyPeaceActionSlotNames
+var 00743EE8 ActorProfile sEnemyPeaceProfile
+var 00744130 ActionSlotNames sEnemyGooActionSlotNames
+var 00744150 ActorProfile sEnemyGooProfile
+var 00766740 ActionSlotNames sMapDungeonActionSlotNames
+var 00766760 ActorProfile sMapDungeonProfile
+var 00768070 ActionSlotNames sMapSurfaceRoomActionSlotNames
+var 00768090 ActorProfile sMapSurfaceRoomProfile
+var 007682D8 ActionSlotNames sMapSurfaceFloorActionSlotNames
+var 007682F8 ActorProfile sMapSurfaceFloorProfile
+var 00768540 ActionSlotNames sMapSurfaceFixedActionSlotNames
+var 00768560 ActorProfile sMapSurfaceFixedProfile
+var 0070A5C0 f32* sEnemyBeeBaseScale
+var 00695238 f32 sEnemyBeeDefaultBaseScale
+var 0070AE90 f32* sEnemyGraveyardPoeBaseScale
+var 006986D8 f32 sEnemyGraveyardPoeDefaultBaseScale
+var 0070AE94 f32* sEnemyForestPoeBaseScale
+var 006986DC f32 sEnemyForestPoeDefaultBaseScale
+var 0070AE98 f32* sEnemyHyuBaseScale
+var 006986E0 f32 sEnemyHyuDefaultBaseScale
+var 0070AE9C f32* sEnemyGhiniBaseScale
+var 006986E4 f32 sEnemyGhiniDefaultBaseScale
+var 0070AEA0 f32* sEnemyLightGhiniBaseScale
+var 006986E8 f32 sEnemyLightGhiniDefaultBaseScale
+var 0070A550 f32* sEnemyAmosBaseScale
+var 0069500C f32 sEnemyAmosDefaultBaseScale
+var 0070A554 f32* sEnemyGimosBaseScale
+var 00695010 f32 sEnemyGimosDefaultBaseScale
+var 0070A558 f32* sEnemyIceGimosBaseScale
+var 00695014 f32 sEnemyIceGimosDefaultBaseScale
+var 0070A55C f32* sEnemyFireGimosBaseScale
+var 00695018 f32 sEnemyFireGimosDefaultBaseScale
+var 0070AE58 f32* sEnemyPawnBaseScale
+var 00698634 f32 sEnemyPawnDefaultBaseScale
+var 0070AEC8 f32* sEnemyPopoBaseScale
+var 006988A8 f32 sEnemyPopoDefaultBaseScale
+var 0070AECC f32* sEnemyRedPopoBaseScale
+var 006988AC f32 sEnemyRedPopoDefaultBaseScale
+var 0070AF00 f32* sEnemyRopaBaseScale
+var 00698BE0 f32 sEnemyRopaDefaultBaseScale
+var 0070AF20 f32* sEnemyRopeBaseScale
+var 00698C34 f32 sEnemyRopeDefaultBaseScale
+var 0070AF24 f32* sEnemyBubbleRopeBaseScale
+var 00698C38 f32 sEnemyBubbleRopeDefaultBaseScale
+var 0070B440 f32* sEnemyStalBaseScale
+var 0069A8D0 f32 sEnemyStalDefaultBaseScale
+var 0070B4A8 f32* sEnemyTailBaseScale
+var 0069AA80 f32 sEnemyTailDefaultBaseScale
+var 0070B4AC f32* sEnemyUraTailBaseScale
+var 0069AA84 f32 sEnemyUraTailDefaultBaseScale
+var 0070B630 f32* sEnemyZoraBaseScale
+var 0069B2AC f32 sEnemyZoraDefaultBaseScale
+var 0070B634 f32* sEnemyKuBaseScale
+var 0069B2B0 f32 sEnemyKuDefaultBaseScale
+var 0070A6F8 f32* sEnemyCoppiBaseScale
+var 00695A80 f32 sEnemyCoppiDefaultBaseScale
+var 0070A898 f32* sEnemyGibdoBaseScale
+var 00696764 f32 sEnemyGibdoDefaultBaseScale
+var 0070A8B0 f32* sEnemyGiiboBaseScale
+var 0069683C f32 sEnemyGiiboDefaultBaseScale
+var 0070A8CC f32* sEnemyGeezeBaseScale
+var 006968A4 f32 sEnemyGeezeDefaultBaseScale
+var 0070A9F8 f32* sEnemyHinoxBaseScale
+var 00696BB4 f32 sEnemyHinoxDefaultBaseScale
+var 0070A9FC f32* sEnemyIceHinoxBaseScale
+var 00696BB8 f32 sEnemyIceHinoxDefaultBaseScale
+var 0070AA88 f32* sEnemyHoverBaseScale
+var 00696F88 f32 sEnemyHoverDefaultBaseScale
+var 0070ABB0 f32* sEnemyKeeseBaseScale
+var 0069745C f32 sEnemyKeeseDefaultBaseScale
+var 0070ABB4 f32* sEnemyChasupaBaseScale
+var 00697460 f32 sEnemyChasupaDefaultBaseScale
+var 0070ACB0 f32* sEnemyLynelBaseScale
+var 00697A3C f32 sEnemyLynelDefaultBaseScale
+var 0070AE40 f32* sEnemyPametBaseScale
+var 00698588 f32 sEnemyPametDefaultBaseScale
+var 0070AE78 f32* sEnemyPeaceBaseScale
+var 00698678 f32 sEnemyPeaceDefaultBaseScale
+var 0070AE7C f32* sEnemyGooBaseScale
+var 0069867C f32 sEnemyGooDefaultBaseScale
+var 00709D60 TimeoutConstants sCollisionMgrTimeouts
+var 0070BD70 TimeoutConstants sPauseMenuMgrTimeouts
+var 0070C8E8 TimeoutConstants sMapMgrTimeouts
+var 0070BFE0 TimeoutConstants sMojFanTimeouts
+var 0070D7E0 TimeoutConstants sMessageMgrTimeouts
+var 0070D800 TimeoutConstants sTimeouts_0070D800
+var 0070F910 TimeoutConstants sObjPotTimeouts
+var 00712900 TimeoutConstants sTimeouts_00712900
+var 0070A218 TimeoutConstants sDemoMgrTimeouts
+var 0070B820 TimeoutConstants sTimeouts_0070B820
+var 0070C480 TimeoutConstants sTimeouts_0070C480
+var 0070D500 TimeoutConstants sMassPotTimeouts
+var 0070C170 TimeoutConstants sMojRaftTimeouts
+var 0070C358 TimeoutConstants sMojTombTimeouts
+var 0070C430 TimeoutConstants sMojWindTimeouts
+var 0070D910 TimeoutConstants sNpcBardTimeouts
+var 0070D998 TimeoutConstants sNpcStandardTimeouts
+var 0070E298 TimeoutConstants sNpcInpaTimeouts
+var 0070F948 TimeoutConstants sObjRockTimeouts
+var 00711DF8 TimeoutConstants sSaveMgrTimeouts
+var 00725820 TimeoutConstants sTimeouts_00725820
+var 00715908 TimeoutConstants sDspTimeouts
+var 00714968 TimeoutConstants sErrTimeouts
+var 007149C0 TimeoutConstants sTimeouts_007149C0
+var 007149D8 TimeoutConstants sHidTimeouts
+var 00714A00 TimeoutConstants sTimeouts_00714A00
+var 00706E28 TimeoutConstants sActorMgrTimeouts
+var 00709E60 TimeoutConstants sTimeouts_00709E60
+var 00709F38 TimeoutConstants sShadowLinkMgrTimeouts
+var 0070A508 TimeoutConstants sEffectMgrTimeouts
+var 0070A5E0 TimeoutConstants sEnemyBeeTimeouts
+var 0070ADB8 TimeoutConstants sEnemyMgrTimeouts
+var 0070AEB8 TimeoutConstants sEnemyPoeTimeouts
+var 0070B730 TimeoutConstants sEventMgrTimeouts
+var 0070BB70 TimeoutConstants sTimeouts_0070BB70
+var 0070C450 TimeoutConstants sMapBlockTimeouts
+var 0070C4A0 TimeoutConstants sMapFieldTimeouts
+var 0070C8A0 TimeoutConstants sMapFixedTimeouts
+var 0070C8B0 TimeoutConstants sMapFloatTimeouts
+var 0070D2C0 TimeoutConstants sMassFireTimeouts
+var 0070D520 TimeoutConstants sMassRockTimeouts
+var 0070D570 TimeoutConstants sMassTreeTimeouts
+var 0070BE88 TimeoutConstants sMojCloudTimeouts
+var 0070BEF0 TimeoutConstants sMojDiaryTimeouts
+var 0070E0E0 TimeoutConstants sNpcHildaTimeouts
+var 0070E190 TimeoutConstants sNpcHinoxTimeouts
+var 0070E368 TimeoutConstants sNpcMapleTimeouts
+var 0070EEA8 TimeoutConstants sNpcThiefTimeouts
+var 0070F0E8 TimeoutConstants sNpcZeldaTimeouts
+var 0070F2F0 TimeoutConstants sObjAppleTimeouts
+var 0070F300 TimeoutConstants sObjArrowTimeouts
+var 0070F330 TimeoutConstants sObjBombLTimeouts
+var 0070F340 TimeoutConstants sObjBombTimeouts
+var 0070F480 TimeoutConstants sObjFairyTimeouts
+var 0070F538 TimeoutConstants sObjHeartTimeouts
+var 0070F6B0 TimeoutConstants sObjKokkoTimeouts
+var 0070F730 TimeoutConstants sObjMapleTimeouts
+var 0070F930 TimeoutConstants sObjPouchTimeouts
+var 0070F958 TimeoutConstants sObjRupeeTimeouts
+var 00711DB8 TimeoutConstants sTimeouts_00711DB8
+var 00711F78 TimeoutConstants sSoundMgrTimeouts
+var 007126A8 TimeoutConstants sTagDummyTimeouts
+var 00712F88 TimeoutConstants sTimeouts_00712F88
+var 00714710 TimeoutConstants sTimeouts_00714710
+var 00714740 TimeoutConstants sTimeouts_00714740
+var 007166C8 TimeoutConstants sTimeouts_007166C8
+var 00716618 TimeoutConstants sTimeouts_00716618
+var 00715058 TimeoutConstants sTimeouts_00715058
+var 00706CE0 TimeoutConstants sTimeouts_00706CE0
+var 007089A0 TimeoutConstants sCameraMgrTimeouts
+var 00709D80 TimeoutConstants sTimeouts_00709D80
+var 00709DA0 TimeoutConstants sTimeouts_00709DA0
+var 00709E08 TimeoutConstants sStageMgrTimeouts
+var 0070A1C0 TimeoutConstants sTimeouts_0070A1C0
+var 0070A1D0 TimeoutConstants sTimeouts_0070A1D0
+var 0070A200 TimeoutConstants sTimeouts_0070A200
+var 0070A560 TimeoutConstants sEnemyAmosTimeouts
+var 0070A5B0 TimeoutConstants sEnemyBaseTimeouts
+var 0070AE60 TimeoutConstants sEnemyPawnTimeouts
+var 0070AED0 TimeoutConstants sEnemyPopoTimeouts
+var 0070AF10 TimeoutConstants sEnemyRopaTimeouts
+var 0070AF28 TimeoutConstants sEnemyRopeTimeouts
+var 0070B448 TimeoutConstants sEnemyStalTimeouts
+var 0070B4B0 TimeoutConstants sEnemyTailTimeouts
+var 0070B638 TimeoutConstants sEnemyZoraTimeouts
+var 0070B650 TimeoutConstants sTimeouts_0070B650
+var 0070B6C8 TimeoutConstants sTimeouts_0070B6C8
+var 0070B6E8 TimeoutConstants sTimeouts_0070B6E8
+var 0070B750 TimeoutConstants sTimeouts_0070B750
+var 0070B8A0 TimeoutConstants sLayoutArchiveMgrTimeouts
+var 0070B9F8 TimeoutConstants sFogMgrTimeouts
+var 0070BC30 TimeoutConstants sModelResourceMgrTimeouts
+var 0070C988 TimeoutConstants sTimeouts_0070C988
+var 0070D2F0 TimeoutConstants sMassGrassTimeouts
+var 0070D530 TimeoutConstants sMassRupeeTimeouts
+var 0070D548 TimeoutConstants sMassShrubTimeouts
+var 0070BDC8 TimeoutConstants sMojBeamosTimeouts
+var 0070C0B0 TimeoutConstants sMojLavaUpTimeouts
+var 0070C118 TimeoutConstants sMojPebbleTimeouts
+var 0070C1D8 TimeoutConstants sMojSeesawTimeouts
+var 0070D810 TimeoutConstants sTimeouts_0070D810
+var 0070DBF0 TimeoutConstants sNpcDanpeiTimeouts
+var 0070E2D8 TimeoutConstants sNpcKinStaTimeouts
+var 0070E420 TimeoutConstants sNpcMediumTimeouts
+var 0070E510 TimeoutConstants sNpcMobmanTimeouts
+var 0070F588 TimeoutConstants sObjIceRodTimeouts
+var 0070F5F8 TimeoutConstants sObjIcicleTimeouts
+var 0070F660 TimeoutConstants sObjKinStaTimeouts
+var 0070F810 TimeoutConstants sObjMedusaTimeouts
+var 0070FB30 TimeoutConstants sObjWinderTimeouts
+var 00711018 TimeoutConstants sPlayerObjectMgrTimeouts
+var 00713170 TimeoutConstants sTimeouts_00713170
+var 00713310 TimeoutConstants sTimeouts_00713310
+var 00713330 TimeoutConstants sTimeouts_00713330
+var 007138C0 TimeoutConstants sTimeouts_007138C0
+var 007142D0 TimeoutConstants sTimeouts_007142D0
+var 00714700 TimeoutConstants sTimeouts_00714700
+var 00714750 TimeoutConstants sTimeouts_00714750
+var 007161B8 TimeoutConstants sTimeouts_007161B8
+var 00715970 TimeoutConstants sTimeouts_00715970
+var 00715138 TimeoutConstants sColorTimeouts
+var 00716518 TimeoutConstants sTimeouts_00716518
+var 007088B0 TimeoutConstants sAreaSwitchTimeouts
+var 00708900 TimeoutConstants sTimeouts_00708900
+var 00708960 TimeoutConstants sMainCameraTimeouts
+var 00709E20 TimeoutConstants sTimeouts_00709E20
+var 0070A1F0 TimeoutConstants sTimeouts_0070A1F0
+var 0070A700 TimeoutConstants sEnemyCoppiTimeouts
+var 0070A8A0 TimeoutConstants sEnemyGibdoTimeouts
+var 0070A8B8 TimeoutConstants sEnemyGiiboTimeouts
+var 0070A8D8 TimeoutConstants sEnemyGoozeTimeouts
+var 0070AA00 TimeoutConstants sEnemyHinoxTimeouts
+var 0070AA90 TimeoutConstants sEnemyHoverTimeouts
+var 0070ABC8 TimeoutConstants sEnemyKeeseTimeouts
+var 0070ACE8 TimeoutConstants sEnemyLynelTimeouts
+var 0070AE48 TimeoutConstants sEnemyPametTimeouts
+var 0070AE80 TimeoutConstants sEnemyPeaceTimeouts
+var 0070B6D8 TimeoutConstants sTimeouts_0070B6D8
+var 0070B7B0 TimeoutConstants sTimeouts_0070B7B0
+var 0070B7C0 TimeoutConstants sTimeouts_0070B7C0
+var 0070B810 TimeoutConstants sLayoutMgrTimeouts
+var 0070B980 TimeoutConstants sWorldRendererTimeouts
+var 0070BC10 TimeoutConstants sTimeouts_0070BC10
+var 0070BCF8 TimeoutConstants sTimeouts_0070BCF8
+var 0070C490 TimeoutConstants sMapDungeonTimeouts
+var 0070C958 TimeoutConstants sMapSurfaceTimeouts
+var 0079CA74 f32 sIdentityMatrix33Elements[9]
+var 007A0418 nn::applet::SleepAcceptedCallback sDspSleepAcceptedCallback
+var 0079CC98 nn::os::CriticalSection sCfgEulaLock
+var 00716124 nn::os::Thread sMainThread
+var 00716184 nn::os::Thread sNotificationThread
+var 007149BC u32 sVramStartAddress8
+var 0070BC40 sead::SafeString sLoadingResourceName
+var 00711F88 sead::SafeString sSoundArchivePath
+var 0070E430 sead::SafeString sNpcMediumHandJointName
+var 0079DFBC sead::Color4f sGray
+var 0079DFDC sead::Color4f sRed
+var 0079DFEC sead::Color4f sGreen
+var 0079DFFC sead::Color4f sBlue
+var 0079E00C sead::Color4f sYellow
+var 0079E01C sead::Color4f sMagenta
+var 0079E02C sead::Color4f sCyan
+var 00715110 PackedColor sBlackU8
+var 00715114 PackedColor sGrayU8
+var 00715118 PackedColor sWhiteU8
+var 0071511C PackedColor sRedU8
+var 00715120 PackedColor sGreenU8
+var 00715124 PackedColor sBlueU8
+var 00715128 PackedColor sYellowU8
+var 0071512C PackedColor sMagentaU8
+var 00715130 PackedColor sCyanU8
+var 0070A5A4 PackedColor sEnemyFlashColor
+var 0070A5A8 PackedColor sBossFlashColor
+var 0070A574 PackedColor sFlashColor
+var 0070B9F0 f32 sFogNoDistance
+var 0070B808 f32 sLayoutCameraFovy
+var 00708948 f32 sMainCameraFovy
+var 0070B97C f32 sTexProjectionFovy
+var 0070B990 f32 sTexProjectionScaleS
+var 0070B994 f32 sTexProjectionScaleT
+var 0070B998 f32 sTexProjectionTransS
+var 0070B99C f32 sTexProjectionTransT
+var 0070ACE0 s32 sEnemyLynelMouthAngleMax
+var 0070ACE4 s32 sEnemyLynelHeadLimitMargin
+var 00759C84 sead::Vector3f sMojLavaUpShapeOffset
+var 00770B88 NpcParam sNpcBardParam
+var 00770BB0 NpcParam sNpcBardLuteParam
+var 00776268 NpcParam sNpcMediumParam
+var 00739014 EnemyParam sEnemyCoppiParam
+var 0070D2E0 PackedColor sMassGrassBurnColors[4]
+var 0076A978 sead::hostio::Curve sMassGrassBurnCurves[4]
+var 0069E744 MassGrassBurnKind sMassGrassBurnKinds[4]
+var 007354C4 DemoLightParam sDemo0LightParams[3]
+var 0073550C DemoLightParam sDemo1LightParams[9]
+var 007355E4 DemoLightParam sDemo2LightParams[6]
+var 00735674 DemoLightParam sDemo3LightParams[12]
+var 00735794 DemoLightParam sDemo4LightParams[7]
+var 0073583C DemoLightParam sDemo5LightParams[4]
+var 0073589C DemoLightParam sDemo6LightParams[11]
+var 007359A4 DemoLightParam sDemo7LightParams[22]
+var 00735BB4 DemoLightParam sDemo8LightParams[8]
+var 00735C74 sead::Color4f sDemo0ActorLights[3]
+var 00735CA4 sead::Color4f sDemo1ActorLights[2]
+var 00735CC4 sead::Color4f sDemo2ActorLights[3]
+var 00735CF4 sead::Color4f sDemo3ActorLights[5]
+var 00735D44 sead::Color4f sDemo4ActorLights[3]
+var 00735D74 sead::Color4f sDemo5ActorLights[1]
+var 00735D84 sead::Color4f sDemo6ActorLights[1]
+var 00735D94 sead::Color4f sDemo7ActorLights[1]
+var 00735DA4 sead::Color4f sDemo8ActorLights[4]
+var 00776290 sead::Vector3f sNpcMediumCameraTarget
+var 007152E0 TimeoutConstants sQuatTimeouts
+var 0070D300 f32 sMassGrassBurnCurveValues0[28]
+var 0070D370 f32 sMassGrassBurnCurveValues1[28]
+var 0070D3E0 f32 sMassGrassBurnCurveValues2[28]
+var 0070D450 f32 sMassGrassBurnCurveValues3[28]
+var 0070B968 u32 sIsDrawPassDisabled
+local 0059A734 shapeIndices=b2c fifteenDegrees=0,0.132.r0
+local 0059AC6C shapeIndices=b68
+local 0059FB14 shapeIndices=b68 iceGimosShapeIndices=b74
+local 005A0014 shapeIndices=b28
+local 005A01F0 shapeIndices=b38
+local 005A04A0 shapeIndices=b28
+local 005A06F4 shapeIndices=b38
+local 005A0998 shapeIndices=b28
+local 005A0B8C shapeIndices=b38
+local 005A0D54 shapeIndices=b38
+local 005A3FD8 shapeIndices=b28
+local 005A41D0 shapeIndices=b28
+local 005A4430 shapeIndices=b30
+local 005A497C shapeIndices=b38
+local 005A4CF4 shapeIndices=b28
+local 005A4EB0 shapeIndices=b38
+local 005A517C shapeIndices=b3c oneDegree=0,0.62.r0 threeDegrees=0,0.68.r0 twoDegrees=0,0.79.r0
+local 005A5504 shapeIndices=b28
+local 005A5740 shapeIndices=b38
+local 005A39C8 threadHandle=b10 result=0,0.8.r0
+local 0059CE54 threeDegrees=0,0.146.r0 zeroDegrees=0,0.163.r0
+local 0059E8DC oneDegree=0,0.73.r0
+local 0059ED90 oneDegree=0,0.66.r0
+local 005A3F14 fiveDegrees=0,0.13.r0 zeroDegrees=0,0.20.r0
+local 005A1FD0 tenthDegree=0,0.49.r0
+local 00599D44 slotName=0,0.40.r0 slotName2=35,0.28.r0 slotName3=5e,0.28.r0 slotName4=87,0.28.r0

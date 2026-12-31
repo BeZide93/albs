@@ -1,0 +1,503 @@
+class 006F49A4 ObjVolcanicBombDelegate
+class S_0024E5BC VolcanicBombGroup
+class 006F4848 ObjSandNeedleDelegate
+class 006E911C MojTreasureBoxSandDiver
+class 006F4860 ObjTurtleTurnDelegate
+class 006F486C ObjTurtleTurnFlowDelegate
+class 006F76C0 ObjTurtleTurnStartDelegate
+class 006F4878 ObjTurtleWallDelegate
+class 006F4884 ObjTurtleWallFlowDelegate
+class 006F76D0 ObjTurtleWallStartDelegate
+same S_0024B360 ActorParam
+same S_0024AEBC ObjLittleBird
+same S_0024BBD8 ActorParam
+same S_0024BCF4 ObjMediumFire
+same S_0024C3E0__ ObjMediumFire
+same S_0024C3E0 sead::Vector3f
+same S_0024CC74 ActorParam
+same S_002D0B54 ActorParam
+same S_0024E438 VolcanicBombGroup
+same S_0024E438_ ObjVolcanicBomb
+same S_0024DF98 ObjMeganeLava
+same S_0024E038 ObjMeganeLava
+same S_0024E1F0 ObjMeganeLava
+same S_0024F544 ActorParam
+same S_002CBF8C NpcTurtleMother
+same S_002CBF8C_ sead::Vector3f
+same S_00251E4C ObjTurtleTurn
+same S_00251F00 ObjTurtleTurn
+same S_00251F44 ObjTurtleTurn
+same S_002520FC ObjTurtleTurn
+same S_00252160 ObjTurtleTurn
+same S_002521B8 ObjTurtleTurn
+same S_0025224C ObjTurtleTurn
+same S_00252384 ObjTurtleTurn
+same S_00252688 ObjTurtleTurn
+same S_00252728 ObjTurtleTurn
+same S_002528C4 ObjTurtleTurn
+same S_002528FC ObjTurtleTurn
+same S_00252C84 ActorParam
+same S_002543D0 ActorParam
+same S_002521B8_4F8 Animator
+same S_00252384_4F8 Animator
+same S_002528FC_4F4 ActorModel
+same S_00253580 ObjTurtleWall
+same S_00253AA8 ObjTurtleWall
+same S_00253AA8_444 Animator
+same S_00253C8C ObjTurtleWall
+same S_00253C8C_484 EaseOutAngle
+same S_ObjTurtleWall_484 EaseOutAngle
+same S_00253E08 ObjTurtleWall
+same S_00253E94 ObjTurtleWall
+same S_00254030 ObjTurtleWall
+same S_00254068 ObjTurtleWall
+same S_00254068_488 ActorModel
+same S_002540A4 ObjTurtleWall
+same S_002542A8 ObjTurtleWall
+same S_002542A8_ ContactInfo
+same S_002542A8__2C ColliderAttr
+same S_0025433C ObjTurtleWall
+same S_002543A4 ObjTurtleWall
+same S_00253660 ObjTurtleWall
+same S_0025367C ObjTurtleWall
+same S_00253884 ObjTurtleWall
+same S_002538A4 ObjTurtleWall
+same S_002538C8 ObjTurtleWall
+same S_00253924 ObjTurtleWall
+same S_00253924_444 Animator
+same S_002539B8 ObjTurtleWall
+enum Actor/Object/LittleBirdAnim s32 { cLittleBirdAnim_Fly = 0, cLittleBirdAnim_Glide = 1, cLittleBirdAnim_Landing = 2, cLittleBirdAnim_Wait = 3, cLittleBirdAnim_Grooming = 4, cLittleBirdAnim_Hopping = 5 }
+enum Actor/Object/LittleBirdKind u8 { cLittleBirdKind_Wait = 0, cLittleBirdKind_Grooming = 1, cLittleBirdKind_FlyLeft = 2, cLittleBirdKind_FlyRight = 3, cLittleBirdKind_Perched = 4 }
+enum Actor/Boss/MediumFireKind s32 { cMediumFireKind_Arc = 0, cMediumFireKind_Wall = 1, cMediumFireKind_Single = 2 }
+struct ActorStageWork 18
+size ObjVolcanicBombDelegate 10
+size VolcanicBombGroup 2C
+size ObjSandNeedleDelegate 10
+size ObjTurtleTurnDelegate 10
+size ObjTurtleTurnFlowDelegate 10
+size ObjTurtleTurnStartDelegate 10
+size ObjTurtleWallDelegate 10
+size ObjTurtleWallFlowDelegate 10
+size ObjTurtleWallStartDelegate 10
+file ObjLittleBird Actor/Object/ObjLittleBird
+file ObjMapleBroom Actor/Object/ObjMapleBroom
+file ObjMediumFire Actor/Boss/ObjMediumFire
+file F_0024BCF4 Actor/Boss/ObjMediumFireErase
+file ObjMedusaBall Actor/Object/ObjMedusaBall
+file ObjWizIceBall Actor/Object/ObjWizIceBall
+file F_0024DEB0 Actor/Object/ObjVolcanicBombExitDelete
+file ObjVolcanicBomb Actor/Object/ObjVolcanicBomb
+file F_0024DF98 Actor/Object/ObjMeganeLavaEvent
+file ObjMeganeLava Actor/Object/ObjMeganeLava
+file F_0024F180 Actor/Object/ObjSandNeedleStates
+file ObjSandNeedle Actor/Object/ObjSandNeedle
+file F_0024FB38 Actor/Object/ObjSandPillarExist
+file C_006EAC08 Actor/Enemy/SandDiver
+file C_006E911C Actor/Object/MojTreasureBoxSandDiver
+file F_002518A0 Actor/Object/ObjTainonWallStop
+file ObjTainonWall Actor/Object/ObjTainonWall
+file F_00251E4C Actor/Object/ObjTurtleTurnThrown
+file ObjTurtleTurn Actor/Object/ObjTurtleTurn
+file F_00253660 Actor/Object/ObjTurtleWallStates
+file F_0025357C Actor/Object/ObjTurtleWallFlow
+file ObjTurtleWall Actor/Object/ObjTurtleWall
+file NpcBugBoy Actor/Npc/NpcBugBoy
+file F_0025506C Actor/Player/PlayerItemsLeaveCourse
+file F_002551F0 Actor/Player/PlayerItemsSetBottle
+file F_002552B0 Actor/Player/PlayerItemsEmptyBottle
+file F_00255890 Actor/Player/PlayerItemsHeart
+file F_00255990 Actor/Player/PlayerItemsTakeRupees
+file F_002559D4 Actor/Player/PlayerItemsKinSta
+file F_00255A10 Actor/Player/PlayerItemsAppleRed
+file F_00255B98 Actor/Player/PlayerItemsCountRupees
+file F_00255BC8 Actor/Player/PlayerItemsAppleGreen
+file F_00255C24 Actor/Player/PlayerItemsLiverBlue
+file F_00255D04 Actor/Player/PlayerItemsLiverYellow
+note ObjLittleBird A small bird: waits on the ground or on someone's head, flies through the picture, and flees from Link.
+note ObjLittleBird.mPerchActorId The number of the actor it sits on: the bridge man or a scarecrow, -1 for none.
+note ObjLittleBird.mStep Where it is within its state.
+note 0024AEBC Looks for a bridge man or a scarecrow that it can sit on.
+note ObjMapleBroom Maple's broom, lying about.
+note ObjMediumFire Yuga's fire: a row of pillars that light up one after another, straight ahead, in an arc or along the walls of the room.
+note ObjMediumFire.mShowFrames When the first small flame of a pillar shows, in frames since the start.
+note ObjMediumFire.mIgniteFrames When the pillar burns and can hurt.
+note 0024C3E0 Puts the next pillar one step further and says how far it is past the end.
+note ObjLittleBird.mFlyStep While it flies away: 0 rises, 1 glides down.
+note ObjVolcanicBomb A lump of rock from the volcano: waits high above its place until its group falls, and breaks on the ground.
+note ObjVolcanicBomb.mIsCopy Made by another one to fall in its place: gone once it has broken, and it leaves rupees.
+note ObjVolcanicBomb.mFrames Frames to wait: before it falls, or after it broke.
+note 0024DEB4 Tells the volcano that one bomb of its group is no longer falling.
+note 002D0444 Falls, or lets a copy of itself fall, so that it can wait for the next time.
+note 005474A8 The copy gets no serial number.
+note VolcanicBombGroup Up to six bombs that fall together.
+note ObjMeganeLava The volcano's lava: erupts in an event, and from then on lets groups of bombs fall near Link.
+note ObjMeganeLava.mStateMachine States: 0 EventWait, 1 Event, 2 Eruption.
+note ObjMeganeLava.mGroupMask One bit for each group that has a bomb.
+note ObjMeganeLava.mIsPlayerBelow Link is at least 11 units lower: only then do bombs fall.
+note 0024E5BC One in twenty falls as a copy; if there are too few of them, one of the others becomes an EnemyDeadRock.
+note ActorStageWork What actors of one stage share or keep for each other while the stage lasts.
+note ActorStageWork.mDegTailLife The life that the EnemyDegTail had after its last hit, for the next try; -1 once it is dead.
+note ActorStageWork.mDeadRockNumMax How many there may be: as many as the map has, and one.
+note ActorStageWork.mEatingLikeLikeId The Like Like that has Link inside.
+note ActorStageWork.mMovesNextGoroIwa Rolling rocks move every other frame, in turns: whether the next one begins with moving.
+note ObjSandNeedle What hurts where a pillar of the sand rod comes up: only a shape that hits, for 25 frames.
+note ObjSandPillar.mIsBroken It broke on request and no longer holds anything.
+note 002508EC Says whether the pillar is up already.
+note 002506A8 Lets the pillars of the same rod go on during an event.
+note SandDiver.mBreaksSandPillars Whether it breaks one that it touches from below, too.
+note MojTreasureBoxSandDiver The SandDiver of a treasure box, which a sand pillar can lift out of the sand.
+note ObjTainonWall Stands tilted and can't be passed; EnemyTainonFake is made as this class, too.
+note 0051CE88 Only if it isn't known yet; says whether it was found just now.
+note 002CBF8C Where a child sits on its back: 0 the bullied one, 1 the one in the wall, 2 the one that lay on its back.
+note ObjTurtleTurn The small turtle that lies on its back: Link lifts it and throws it to the water, where it goes to its mother.
+note ObjTurtleTurn.mStateMachine States: 0 Wait, 1 Lifted, 2 Thrown, 3 Hide, 4 FallWater, 5 ParentChase, 6 StartEvent, 7 GoUpWater, 8 GoDownWater.
+note ObjTurtleTurn.mBaseY The height at which the model has its own size; it is shown larger above it.
+note ObjTurtleTurn.mThrowTarget The last point of its rail.
+note ObjTurtleTurn.mWaterPosition Where it fell into the water, and where it comes up again.
+note ObjTurtleTurn.mIsFlowEventDone Lets the message flow go on.
+note ObjTurtleWall The small turtle that is stuck in a wall: comes out when Link comes out of the wall where it is.
+note ObjTurtleWall.mStateMachine States: 0 Fall, 1 Stop, 2 BrokeOut, 4 Wait, 5 FallWater, 6 ParentChase, 7 StartEvent, 8 Erase, 9 GoUpWater, 10 GoDownWater.
+note ObjTurtleWall.mBaseY The height at which the model has its own size; it is shown larger above it.
+note ObjTurtleWall.mTurnEase Turns it over while it falls out of the wall.
+note ObjTurtleWall.mWaterPosition Where it fell into the water and comes up again.
+note ObjTurtleWall.mIsFlowEventDone Lets the message flow go on.
+note ObjTurtleWall.mIsPlayerBehind Link, in the wall, is where the turtle sticks.
+note NpcBugBoy Takes the bee or the golden bee out of the bottle when Link has sold it.
+note 0051D588 How far the position is from the line of sight, squared.
+note SandDiver.unk72 Set when something it touches has attribute 0x1E6; nothing reads it.
+note SandDiver.unk75 If set, the owner's flag 0x40000 stays as it is when it dives or comes up.
+note ObjTurtleTurn.unk568 Nothing but the constructor sets it.
+note ObjTurtleTurn.unk524 Nothing but the constructor sets it.
+note ObjTurtleWall.unk44C Never started.
+note ObjMediumFire.mIsStrong Yuga is angry: two rows start at once, and each goes only halfway along the walls.
+note ObjMediumFire.mMaxLength How long a burning pillar gets, growing by mLengthStep each frame.
+note ObjMeganeLava.mFrames Frames left of the event; later, frames since bombs last fell.
+note 00251E4C Rises from the water for 0, dives for 1; true once that is done.
+note 00253580 Rises from the water for 0, dives for 1; true once that is done.
+note ObjTurtleWall.mLastNormal The normal of the last thing it touched, to push it off a wall.
+note ObjSandNeedle.unk4CC Together with the next two: nothing but the constructor sets them.
+field ObjLittleBird 40C ActorModel* mModel
+field ObjLittleBird 410 Animator* mAnimator
+field ObjLittleBird 414 Animator* mMaterialAnimator
+field ObjLittleBird 418 Shadow* mShadow
+field ObjLittleBird 440 LittleBirdKind mKind
+field ObjLittleBird 444 s32 mStep
+field ObjLittleBird 448 s32 mFlyStep
+field ObjLittleBird 44C sead::Vector3f mScale
+field ObjLittleBird 458 Timer mOutScreenTimer
+field ObjLittleBird 464 sead::Vector3f mRailStart
+field ObjLittleBird 470 f32 mRailLength
+field ObjLittleBird 474 s32 mPerchActorId
+field ObjLittleBird 478 f32 mPerchOffsetZ
+field ObjLittleBird 47C sead::Vector3f mReturnStart
+field ObjLittleBird 488 f32 mReturnDistance
+field ObjMapleBroom 40C ActorModel* mModel
+field ObjMapleBroom 410 Shadow* mShadow
+field ObjMapleBroom 414 s32 mAngleX
+field ObjMapleBroom 418 s32 mAngleZ
+field ObjMediumFire 430 CollisionShapeOrientedBox* mShapes[32]
+field ObjMediumFire 4B0 Collider* mColliders[32]
+field ObjMediumFire 530 xlink::HandleELink mEffects[32]
+field ObjMediumFire 630 sead::Vector3f mPositions[32]
+field ObjMediumFire 7B0 s32 mAngles[32]
+field ObjMediumFire 830 sead::Vector3f mCenter
+field ObjMediumFire 83C s32 mWalls[32]
+field ObjMediumFire 8BC s32 mShowFrames[32]
+field ObjMediumFire 93C s32 mIgniteFrames[32]
+field ObjMediumFire 9BC f32 mLengths[32]
+field ObjMediumFire A3C f32 mMaxLength
+field ObjMediumFire A40 f32 mLengthStep
+field ObjMediumFire A44 bool mIsShown[32]
+field ObjMediumFire A64 bool mIsLit[32]
+field ObjMediumFire A84 bool mIsForward
+field ObjMediumFire A85 bool mIsStrong
+field ObjMediumFire A88 s32 mFireNum
+field ObjVolcanicBombDelegate 4 ObjVolcanicBomb* mOwner
+field ObjVolcanicBombDelegate 8 s32 mFunction[2]
+field ObjVolcanicBomb 410 ContactListenerDelegate mListenerDelegate
+field ObjVolcanicBomb 444 ActorModel* mModel
+field ObjVolcanicBomb 448 CollisionShapeSphere* mShape
+field ObjVolcanicBomb 44C Shadow* mShadow
+field ObjVolcanicBomb 450 Collider mCollider
+field ObjVolcanicBomb 4B4 ObjVolcanicBombDelegate mIgnoreDelegate
+field ObjVolcanicBomb 4C4 xlink::HandleELink mFallEffect
+field ObjVolcanicBomb 4CC s32 mFrames
+field ObjVolcanicBomb 4D0 bool mIsCopy
+field ObjVolcanicBomb 4D1 bool mSpawnsDeadRock
+field VolcanicBombGroup 0 s32 mBombIds[6]
+field VolcanicBombGroup 18 sead::Vector3f mCenter
+field VolcanicBombGroup 24 s32 mFallingNum
+field VolcanicBombGroup 28 s32 mBombNum
+field ObjMeganeLava 40C ActorModel* mModel
+field ObjMeganeLava 410 Animator* mAnimator
+field ObjMeganeLava 414 Animator* mMaterialAnimator
+field ObjMeganeLava 418 CameraEvent* mCameraEvent
+field ObjMeganeLava 440 VolcanicBombGroup mGroups[16]
+field ObjMeganeLava 700 u32 mGroupMask
+field ObjMeganeLava 704 u32 mFrames
+field ObjMeganeLava 708 bool mIsEventRequested
+field ObjMeganeLava 709 bool mIsPlayerBelow
+field ObjMeganeLava 70A bool mHasCountedDeadRocks
+field ActorStageWork 0 s32 mDegTailLife
+field ActorStageWork 4 u32 mDeadRockNumMax
+field ActorStageWork 8 s32 mMeganeLavaId
+field ActorStageWork C s32 mMagicDarkId
+field ActorStageWork 10 s32 mEatingLikeLikeId
+field ActorStageWork 14 bool mMovesNextGoroIwa
+field ActorMgr 3DBE8 ActorStageWork* mStageWork
+field ObjSandNeedleDelegate 4 ObjSandNeedle* mOwner
+field ObjSandNeedleDelegate 8 s32 mFunction[2]
+field ObjSandNeedle 40C ObjSandNeedleDelegate mBodyDelegate
+field ObjSandNeedle 4A4 sead::Vector3f mSize
+field ObjSandNeedle 4B0 CollisionBody* mBody
+field ObjSandNeedle 4B4 CollisionShape* mShape
+field ObjSandNeedle 4BC s32 mOwnerId
+field ObjSandNeedle 4D8 bool mIsLong
+field ObjSandNeedle 4DC ObjSandNeedleDelegate mHitDelegate
+field ObjSandPillar 490 bool mIsBroken
+field ObjSandPillar 491 bool mIsBreakRequested
+field SandDiver 77 bool mBreaksSandPillars
+field ObjTainonWall 40C ActorModel* mModel
+field ObjTainonWall 434 CollisionBody* mBody
+field ObjTainonWall 438 CollisionShape* mShape
+field NpcTurtleMother 9D2 bool mIsDocking
+field NpcTurtleMother 9D4 s32 mTurtleLJoint
+field NpcTurtleMother 9D8 s32 mTurtleMJoint
+field NpcTurtleMother 9DC s32 mTurtleSJoint
+field ObjTurtleTurnDelegate 4 ObjTurtleTurn* mOwner
+field ObjTurtleTurnDelegate 8 s32 mFunction[2]
+field ObjTurtleTurnFlowDelegate 4 ObjTurtleTurn* mOwner
+field ObjTurtleTurnFlowDelegate 8 s32 mFunction[2]
+field ObjTurtleTurnStartDelegate 4 ObjTurtleTurn* mOwner
+field ObjTurtleTurnStartDelegate 8 s32 mFunction[2]
+field ObjTurtleWallDelegate 4 ObjTurtleWall* mOwner
+field ObjTurtleWallDelegate 8 s32 mFunction[2]
+field ObjTurtleWallFlowDelegate 4 ObjTurtleWall* mOwner
+field ObjTurtleWallFlowDelegate 8 s32 mFunction[2]
+field ObjTurtleWallStartDelegate 4 ObjTurtleWall* mOwner
+field ObjTurtleWallStartDelegate 8 s32 mFunction[2]
+field ObjTurtleTurn 4F4 ActorModel* mTurtleModel
+field ObjTurtleTurn 4F8 Animator* mAnimator
+field ObjTurtleTurn 520 Shadow* mShadow
+field ObjTurtleTurn 528 sead::Vector3f mContactNormal
+field ObjTurtleTurn 534 sead::Vector3f mGroundMove
+field ObjTurtleTurn 540 sead::Vector3f mThrowTarget
+field ObjTurtleTurn 54C f32 mBaseY
+field ObjTurtleTurn 550 f32 mModelScale
+field ObjTurtleTurn 554 CollisionShapeSphere* mShape
+field ObjTurtleTurn 558 ObjTurtleTurnDelegate mMoveDelegate
+field ObjTurtleTurn 570 s32 mAngleX
+field ObjTurtleTurn 574 NpcTurtleMother* mMother
+field ObjTurtleTurn 578 sead::Vector3f mRidePosition
+field ObjTurtleTurn 584 s32 mRideAngle
+field ObjTurtleTurn 588 C_006DB998 mMessageEvent
+field ObjTurtleTurn 854 CollisionBody mBody
+field ObjTurtleTurn 89C sead::Vector3f mWaterPosition
+field ObjTurtleTurn 8A8 bool mIsFlowEventDone
+field ObjTurtleTurn 8AC ObjTurtleTurnFlowDelegate mFlowDelegate
+field ObjTurtleTurn 8BC ObjTurtleTurnStartDelegate mStartDelegate
+field ObjTurtleTurn 8CC bool mIsMessageRequested
+field ObjTurtleWall 410 ContactListenerDelegate mListenerDelegate
+field ObjTurtleWall 444 Animator* mAnimator
+field ObjTurtleWall 44C Timer unk44C
+field ObjTurtleWall 458 s32 mAngleX
+field ObjTurtleWall 45C CollisionShapeSphere* mShape
+field ObjTurtleWall 460 ObjTurtleWallDelegate mHitDelegate
+field ObjTurtleWall 470 ObjTurtleWallDelegate mMoveDelegate
+field ObjTurtleWall 480 bool mIsPlayerBehind
+field ObjTurtleWall 484 EaseOutAngle* mTurnEase
+field ObjTurtleWall 488 ActorModel* mModel
+field ObjTurtleWall 48C Shadow* mShadow
+field ObjTurtleWall 490 sead::Vector3f mContactNormal
+field ObjTurtleWall 49C sead::Vector3f mGroundMove
+field ObjTurtleWall 4A8 sead::Vector3f mLastNormal
+field ObjTurtleWall 4B4 f32 mModelScale
+field ObjTurtleWall 4B8 f32 mBaseY
+field ObjTurtleWall 4BC NpcTurtleMother* mMother
+field ObjTurtleWall 4C0 sead::Vector3f mRidePosition
+field ObjTurtleWall 4CC s32 mRideAngle
+field ObjTurtleWall 4D0 C_006DB998 mMessageEvent
+field ObjTurtleWall 79C CollisionBody mBody
+field ObjTurtleWall 7E4 CollisionShape* mBodyShape
+field ObjTurtleWall 7E8 sead::Vector3f mWaterPosition
+field ObjTurtleWall 7F4 bool mIsFlowEventDone
+field ObjTurtleWall 7F8 ObjTurtleWallFlowDelegate mFlowDelegate
+field ObjTurtleWall 808 ObjTurtleWallStartDelegate mStartDelegate
+field ObjTurtleWall 818 bool mIsMessageRequested
+slot ObjSandNeedle 4C bool onContact()
+slot MojTreasureBoxSandDiver 0 void onSandPillarStart()
+slot MojTreasureBoxSandDiver 4 void onSandPillarEnd()
+slot MojTreasureBoxSandDiver 8 void onSandPillarHold()
+slot C_006DB998 4C bool requestFlow(const sead::SafeString& startLabel, bool canInterrupt)
+func 0024AD28 void ObjLittleBird::playMaterialAnim(s32 anim, f32 frame, f32 speed)
+func 0024ADF4 void ObjLittleBird::playAnim(LittleBirdAnim anim, f32 frame, f32 speed)
+func 0024AEBC bool ObjLittleBird::findPerch()
+func 0024B360 ObjLittleBird::ObjLittleBird(ActorParam* param)
+func 0024BBD8 ObjMapleBroom::ObjMapleBroom(ActorParam* param)
+func 0024BCF4 void ObjMediumFire::executeErase()
+func 0024C544 void ObjMediumFire::enterErase()
+func 0024C548 void ObjMediumFire::enterAppear()
+func 0024BD00 void ObjMediumFire::executeAppear()
+func 0024C5D0 void ObjMediumFire::updateShapes()
+func 0024C3E0 f32 ObjMediumFire::placeNext(sead::Vector3f* position, sead::Vector3f* prev, sead::Vector3f* end, sead::Vector3f* step)
+func 00536CA4 void ObjMediumFire::calcStep(sead::Vector3f* step, sead::Vector3f* from, f32 toX, f32 toY, f32 toZ, f32 length)
+func 0024C740 void ObjMediumFire::placeAroundCorner(WallRing* walls, s32 fromWall, s32 toWall)
+func 0024D00C void ObjMediumFire::placeAlongWall(WallRing* walls, s32 fromWall, s32 toWall)
+func 0024CC74 bool ObjMediumFire::placeAtWalls(ActorParam* param)
+func 0024CDE4 bool ObjMediumFire::placeByAngle(ActorParam* param, MediumFireKind kind)
+func 0024D4D8 ObjMediumFire::ObjMediumFire(ActorParam* param)
+func 0039CB84 void spawnMediumGanonFireObj(sead::Vector3f* position, s32 angle, s32 parentId, s32 leavesNoFire)
+func 002D0B54 ObjVolcanicBomb::ObjVolcanicBomb(ActorParam* param)
+func 0024DEB4 void ObjVolcanicBomb::reportLanded()
+func 0024E838 bool ObjVolcanicBomb::joinGroup()
+func 002D068C void ObjVolcanicBomb::breakApart()
+func 002D0444 void ObjVolcanicBomb::startFall(bool asCopy)
+func 002D07EC bool ObjVolcanicBomb::ignoreContact(ContactInfo* contact)
+func 002CA950 void spawnBombRupees(sead::Vector3f* position)
+func 005474A8 void copyActorParam(ActorParam* from, ActorParam* to)
+func 0024EA18 ObjMeganeLava::ObjMeganeLava(ActorParam* param)
+func 0024E050 void ObjMeganeLava::playAnim(s32 anim)
+func 0024E82C void ObjMeganeLava::enterEventWait()
+func 0024E418 void ObjMeganeLava::executeEventWait()
+func 0024E038 void ObjMeganeLava::enterEvent()
+func 0024DF98 void ObjMeganeLava::executeEvent()
+func 0024E758 void ObjMeganeLava::enterEruption()
+func 0024E1F0 void ObjMeganeLava::executeEruption()
+func 0024E438 bool VolcanicBombGroup::add(ObjVolcanicBomb* bomb)
+func 0024E5BC void VolcanicBombGroup::startFall()
+func 0024E744 VolcanicBombGroup::VolcanicBombGroup()
+func 00100110 void* constructArray(void* array, void* constructor, s32 size, s32 num)
+func 004C457C void ActorMgr::createStageWork()
+func 0024F544 ObjSandNeedle::ObjSandNeedle(ActorParam* param)
+func 0024F260 void ObjSandNeedle::updateShape()
+func 0024F510 bool ObjSandNeedle::onHit(ContactInfo* contact)
+func 002508EC bool ObjSandPillar::requestBreak()
+func 002506A8 void ObjSandPillar::addActorsTo(CameraEvent* event)
+func 00520828 s32 ObjSandRod::getPillarIds(s32* ids)
+func 002518A8 void ObjTainonWall::updateModel()
+func 002519D0 ObjTainonWall::ObjTainonWall(ActorParam* param)
+func 0051CE88 bool findTurtleMother(NpcTurtleMother** mother)
+func 002CBF8C void NpcTurtleMother::getChildPosition(sead::Vector3f* position, s32* angle, s32 child)
+func 00251E4C bool ObjTurtleTurn::onFlowEvent(s32 kind)
+func 00251F00 void ObjTurtleTurn::executeLifted()
+func 00251F44 void ObjTurtleTurn::executeThrown()
+func 002520FC void ObjTurtleTurn::enterHide()
+func 00252124 void ObjTurtleTurn::enterWait()
+func 00252160 void ObjTurtleTurn::executeFallWater()
+func 002521B8 void ObjTurtleTurn::executeGoUpWater()
+func 0025224C void ObjTurtleTurn::enterLifted()
+func 00252288 void ObjTurtleTurn::enterThrown()
+func 00252380 void ObjTurtleTurn::executeStartEvent()
+func 00252384 void ObjTurtleTurn::executeGoDownWater()
+func 002523FC void ObjTurtleTurn::executeParentChase()
+func 00252578 void ObjTurtleTurn::updateModel()
+func 00252688 void ObjTurtleTurn::enterFallWater()
+func 00252728 void ObjTurtleTurn::enterGoUpWater()
+func 002528C0 void ObjTurtleTurn::enterStartEvent()
+func 002528C4 void ObjTurtleTurn::enterGoDownWater()
+func 002528FC void ObjTurtleTurn::enterParentChase()
+func 00252940 bool ObjTurtleTurn::onMoveContact(ContactInfo* contact)
+func 00252BC4 void ObjTurtleTurn::executeHide()
+func 00252BC8 void ObjTurtleTurn::executeWait()
+func 00252C84 ObjTurtleTurn::ObjTurtleTurn(ActorParam* param)
+func 0030A1E0 void ObjTurtleTurn::onFlowStart()
+func 0025357C void ObjTurtleWall::executeErase()
+func 00253580 bool ObjTurtleWall::onFlowEvent(s32 kind)
+func 00253660 void ObjTurtleWall::onFlowStart()
+func 0025367C void ObjTurtleWall::executeBrokeOut()
+func 00253884 void ObjTurtleWall::enterFall()
+func 002538A4 void ObjTurtleWall::enterStop()
+func 002538C4 void ObjTurtleWall::enterWait()
+func 002538C8 void ObjTurtleWall::executeFallWater()
+func 00253924 void ObjTurtleWall::executeGoUpWater()
+func 002539B8 void ObjTurtleWall::enterErase()
+func 002539C4 void ObjTurtleWall::executeStartEvent()
+func 002539C8 void ObjTurtleWall::updateModel()
+func 00253AA8 void ObjTurtleWall::executeGoDownWater()
+func 00253B20 void ObjTurtleWall::executeParentChase()
+func 00253C8C void ObjTurtleWall::enterBrokeOut()
+func 00253E08 void ObjTurtleWall::enterFallWater()
+func 00253E94 void ObjTurtleWall::enterGoUpWater()
+func 0025402C void ObjTurtleWall::enterStartEvent()
+func 00254030 void ObjTurtleWall::enterGoDownWater()
+func 00254068 void ObjTurtleWall::enterParentChase()
+func 002540A4 bool ObjTurtleWall::onMoveContact(ContactInfo* contact)
+func 002542A8 bool ObjTurtleWall::onHit(ContactInfo* contact)
+func 002542D8 void ObjTurtleWall::executeFall()
+func 0025433C void ObjTurtleWall::executeStop()
+func 002543A4 void ObjTurtleWall::executeWait()
+func 002543D0 ObjTurtleWall::ObjTurtleWall(ActorParam* param)
+func 0051D588 f32 getViewDistanceSq(MainCamera* camera, sead::Vector3f* position)
+func 0051D3E0 void initAngle(s32* angle)
+func 0025506C void destroyPlayerAnimInfo(void* info)
+var 0070F6D0 s32 sLittleBirdFlyTilt
+var 0078B808 sead::Vector3f sMediumFireArcSize
+var 0078B814 sead::Vector3f sMediumFireWallSize
+var 0078B820 sead::Vector3f sMediumFireSingleSize
+var 0070F760 u32 sMediumFireArcStep
+var 0070F764 u32 sMediumFireSingleStep
+var 0070F768 u32 sMediumFireSingleRange
+var 0070FB18 s32 sVolcanicBombFallAngle
+var 0070F820 s32 sMeganeLavaCameraAngleX
+var 0070F824 s32 sMeganeLavaCameraAngleY
+var 0078CEA0 sead::Vector3f sMeganeLavaCameraOffset
+var 007946A0 sead::Vector3f sTainonWallModelOffset
+var 007946AC sead::Vector3f sTainonWallShapeOffset
+var 0070FA78 s32 sTainonWallAngleX
+var 0069FE1C s32 sBugBoyBottleContents[2]
+var 0070F9B8 const char* sSandPillarMeshNames[2]
+local 0024A434 deltaX=0,0.7.s1 deltaZ=0,0.9.s0 flownDistance=0,0.3.s3
+local 0024A6C0 angle=11,1.0.r0
+local 0024A77C nextStep=25,0.21.r0 deltaX=46,0.4.s0 deltaZ=46,0.5.s1
+local 0024AB18 angle=0,0.7.r1
+local 0024AB60 deltaX=0,0.22.s2 deltaZ=0,0.23.s1
+local 0024AC98 duration=0,0.18.r0
+local 0024AEBC perchActorId=10,0.1.r7 deltaX=17,0.6.s1 deltaZ=17,0.7.s0 perchPosition=17,0.3.r0
+local 0024B040 offsetRate=0,0.10.s0
+local 0024B360 rail=0,0.57.r6 points=52,1.0.r0 firstPoint=57,0.0.r0 pointNum=63,0.0.r3 lastPoint=67,0.0.r1 deltaX=6a,0.13.s0 deltaZ=6a,0.14.s1 materialFrame=a8,0.39.s0 kindArg=d7,0.5.r0
+local 0024BD00 burnFrames=a,1.0.r10 burntNum=0,0.1.r9
+local 0024C3E0 direction=b38 ahead=b2c overshoot=d,0.0.s0
+local 0024C740 sideEnd=b74 from=b68 firstStep=b5c step=b50 wall=f,0.1.r8 lastWall=22,0.3.r11 middleWall=1e,0.1.r0 aheadWall=3e,0.0.r4 sideEndWall=3e,0.1.r10 firstLength=91,1.0.s3 overshoot=b1,0.5.s16
+local 0024CC74 parent=0,0.8.r6 fromAngle=3b,0.4.r7 fromWall=38,0.0.r6 toWall=3b,0.0.r5
+local 0024CDE4 parent=0,0.8.r6 isArc=3f,0.0.F0 step=b28 firstStep=b24 turn=5e,0.1.r0
+local 0024D00C lastWall=0,0.6.r4 wall=11,0.1.r9 wallSum=15,0.3.r0 middleWall=1f,0.1.r0 from=b50 lineEnd=b64 step=b40 length=7d,0.0.s1 stepNum=73,0.5.r0 overshoot=9d,0.5.s17
+local 0024D4D8 kind=35,0.3.r7 showFrame=7b,0.10.r10 totalFrames=87,1.0.r0 burnFrames=b0,0.0.s0 igniteRate=ae,1.0.s1 maxLength=25,0.2.s16 growRate=42,0.2.s19 isPlacedAtWalls=61,0.0.r0 isPlacedByAngle=4b,0.0.r0
+local 00536CA4 delta=b38 to=b24 angle=10,1.0.r0
+local 002D07F4 modelPosition=b18
+local 002D0968 modelPosition=b20
+local 002D0B54 isCopy=149,1.0.r0 startX=151,0.34.s0 startY=151,0.19.s17
+local 0024E1F0 distances=b78 nearest=b38 frames=7,0.1.r0 nearestDistanceSq=7c,0.0.s16 candidateNum=7c,0.2.r6 group=12,0.6.r1 distanceSq=70,0.7.s0 secondDistanceSq=80,0.0.s16 otherDistanceSq=39,0.1.s17 chosenGroup=54,0.0.r0 pick=57,0.3.r0 playerX=12,0.3.s1 playerZ=12,0.4.s2
+local 0024E438 bombNum=0,0.1.r7 slot=0,0.3.r4 isAdded=0,0.8.r9 sum=b4c center=b5c bombId=10,0.1.r1
+local 0024E5BC canSpawnDeadRock=f,1.0.r9 chance=38,0.4.r0
+local 0024E75C cameraParam=b38
+local 0024EA18 cameraEvent=0,0.24.r0 materialAnimator=24,0.38.r0
+local 0024F260 center=b2c offset=b18 halfHeight=0,0.5.s1
+local 002506A8 pillarNum=2a,0.1.r0 ids=b58 i=2a,0.3.r4
+local 002508EC isSquare=36,1.0.r5 mesh=38,0.6.r0
+local 003C2828 isSolid=0,0.3.r7 actorId=15,0.1.r9 result=5a,1.0.r0
+local 003C29D8 liftFramesLeft=6d,0.0.r0 liftDepth=70,0.4.s0 isDiveDone=87,1.2.r1 diveFramesLeft=8b,0.0.r0 diveDepth=8e,0.6.s0 isRiseDone=a2,1.2.r1 riseFramesLeft=a7,0.0.r0 riseDepth=aa,0.6.s0
+local 003C2D00 isMoved=8e,0.4.r7 wallQuery=bd4 query=ba8 wallEnd=b94 wallStart=b7c wallCorrection=b88 correction=b40
+local 002518A8 modelPosition=b18 scale=0,0.31.r0
+local 002519D0 body=0,0.17.r0 shapePosition=b40
+local 00251E4C isDone=17,1.0.r0
+local 00251F44 fallVelocityY=0,0.4.s1 velocityY=d,0.14.s2 modelScale=d,0.16.s0 scaleBits=d,0.25.r0 offset=b18
+local 00252288 toTarget=b18 distance=0,0.22.s5 speedRate=1d,0.0.s4
+local 002525F4 isRequested=16,1.0.r0
+local 00252728 toPlayer=b14 toPlayerX=0,0.28.s1 toPlayerZ=0,0.26.s2 angle=24,1.0.r0
+local 00252B6C isThrown=0,0.1.r0
+local 00252B98 isLifted=0,0.1.r0
+local 00252BC8 offset=b20
+local 00252C84 rail=1d2,1.1.r1 pointPtr=1d5,0.0.r0 pointsEnd=1d5,0.2.r1 point=1da,0.0.r12
+local 00253580 isDone=15,1.0.r0
+local 0025367C modelScale=0,0.16.s0
+local 002539C8 position=b20
+local 00253D78 isRequested=15,1.0.r0
+local 00253E94 toPlayer=b14 toPlayerX=0,0.28.s1 toPlayerZ=0,0.26.s2 angle=24,1.0.r0
+local 002540A4 attributeKind=0,0.11.r0 isSolid=10,1.0.r0
+local 002543D0 turnEase=1f1,0.51.r0
+local 002551F0 bottle=2,1.2.r0
+local 002552B0 item=a,1.0.r1
+local 00255990 rupees=2,1.0.r0
+local 002559E4 isUsed=2,1.2.r0
+local 00255C24 isUsed=2,1.2.r0
+local 00255D04 isUsed=2,1.2.r0

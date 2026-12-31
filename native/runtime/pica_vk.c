@@ -369,6 +369,8 @@ static void begin_batch(void) {
 typedef struct { uint32_t addr, w, h; int fmt, depth; Img im; uint64_t hash; uint32_t hgen; int synced; uint32_t dirty_batch, checked_list, last_batch, seg_id; void *seg_color; VkDeviceSize dl_off;
                  int pending_clear; uint8_t clear_px[4], clear_st; Img down; int sub; uint32_t use_seq, frame_last, frames;
                  int read_back;
+                 int shown;    /* sent to a screen (DisplayTransfer) and not drawn into or filled since (pica_vk_draw_) */
+                 int filled;   /* filled by the game once at least (clear_px: its value) */
                  int fill_lazy; uint32_t fill_value, fill_width, fill_phase;
                  int wb_pending, wb_set; const uint8_t *wb_ptr; int wb_scale;
                  VkDeviceSize dl_len; VkDeviceMemory wb_mem; VkDeviceSize wb_off, wb_len, wb_map; int wb_nc, wb_uc; } Surf;   /* wb_scale: a depth download's scale */   /* a download not yet in guest memory: in set wb_set's ring */   /* read_back: a depth target whose bytes the game copies (GX), written back too */   /* clear_px: RGBA8, or float depth; clear_st: stencil;
@@ -453,7 +455,7 @@ void pica_vk_filled(uint32_t start, uint32_t end, uint32_t value, uint32_t width
         if (s->addr < start || s->addr + surf_size(s) > end) continue;   /* the fill covers the whole surface */
         decode_px(s, g_mem + s->addr, s->clear_px);
         s->clear_st = s->depth && s->fmt == 3 ? g_mem[s->addr + 3] : 0;   /* D24S8: stencil in the top byte */
-        s->pending_clear = 1; s->synced = 1;
+        s->pending_clear = 1; s->synced = 1; s->shown = 0; s->filled = 1;
         if (width >= 2 && width <= 4 && s->addr + surf_size(s) <= written) {
             s->fill_lazy = 1; s->fill_value = value; s->fill_width = width; s->fill_phase = (s->addr - start) % width; s->hgen = rt_mem_gen();
         } else { s->fill_lazy = 0; s->hash = hash_note(s->addr, surf_size(s), &s->hgen); }
@@ -496,11 +498,31 @@ static uint8_t *up_alloc(VkDeviceSize n, VkBuffer *buf, VkDeviceSize *off) {
 
 /* guest bytes -> image, through the upload ring (recorded in cb_up, which runs before cb_draw) */
 static int surf_upload_(Surf *s);
-static int surf_upload(Surf *s) { double t = now_ms(); int r = surf_upload_(s); bs.surf_ms += now_ms() - t; bs.surfs++; return r; }
+/* PWR_VK_UPLOAD_SLOW_MS=<ms> (a test): each target upload takes that much longer, as on the PCs of #30 (about 27 ms each at
+   9x with the processor's enlarging, a Ryzen 5 5600X and a Ryzen 7 7800X3D) */
+static int surf_upload(Surf *s) {
+    static double slow = -1; if (slow < 0) { const char *e = getenv("PWR_VK_UPLOAD_SLOW_MS"); slow = e ? atof(e) : 0; }
+    double t = now_ms(); int r = surf_upload_(s);
+    if (slow > 0) { const struct timespec ts = { (time_t)(slow / 1e3), (long)((slow - (double)(time_t)(slow / 1e3) * 1e3) * 1e6) }; nanosleep(&ts, NULL); }
+    bs.surf_ms += now_ms() - t; bs.surfs++; return r;
+}
 static int surf_upload_(Surf *s) {
     uint32_t w = s->w, h = s->h, bpp = surf_bpp(s);
     if (vtrace) fprintf(stderr, "vk: upload %s %08x %ux%u fmt%d size %x (synced %d)\n", s->depth ? "depth" : "color", s->addr, w, h, s->fmt, surf_size(s), s->synced);
-    uint32_t S = (uint32_t)cur_scale, W = w * S;   /* higher internal resolution: each guest pixel fills S x S image pixels */
+    /* Higher internal resolution: each guest pixel fills S x S image pixels. They are uploaded at the guest's size into the
+       target's 1x image and the GPU stretches them (a nearest blit: the same pixels), as in Recomp Force. Copying each one
+       S x S times on the processor (as before, and still where the GPU can't blit the depth format) took 55 ms for two
+       targets at 9x on a Ryzen 5 5600X: the Tower of Hera's floor changes had reloaded the top screen's target every frame,
+       at 2-3 FPS (#30; pica_vk_dma). PWR_VK_CPU_UPSCALE=1: as before. */
+    const uint32_t FS = (uint32_t)cur_scale;
+    int gpu_scale = FS > 1 && (s->depth ? depth_blit : s->down.img != VK_NULL_HANDLE);
+    if (gpu_scale && s->depth && !s->down.img) {
+        if (!img_create(&s->down, w, h, depth_format, VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, ds_aspect)) to_general(cb_up, s->down.img, ds_aspect);
+        else { memset(&s->down, 0, sizeof s->down); gpu_scale = 0; }
+    }
+    { static int off_ = -1; if (off_ < 0) off_ = getenv("PWR_VK_CPU_UPSCALE") != NULL; if (off_) gpu_scale = 0; }   /* A/B */
+    VkImage to = gpu_scale ? s->down.img : s->im.img;
+    uint32_t S = gpu_scale ? 1 : FS, W = w * S;
     VkBuffer ub; VkDeviceSize off;
     uint8_t *d = up_alloc((VkDeviceSize)w * h * 4 * S * S, &ub, &off);
     if (!d) return -1;
@@ -513,7 +535,9 @@ static int surf_upload_(Surf *s) {
         for (uint32_t j = 0; j < S; j++) for (uint32_t i = 0; i < S; i++) memcpy(d + ((size_t)(y * S + j) * W + x * S + i) * 4, px, 4);
     }
     VkBufferImageCopy cp = { .bufferOffset = off, .imageSubresource = { s->depth ? VK_IMAGE_ASPECT_DEPTH_BIT : VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, .imageExtent = { W, h * S, 1 } };
-    vkCmdCopyBufferToImage(cb_up, ub, s->im.img, VK_IMAGE_LAYOUT_GENERAL, 1, &cp);
+    if (gpu_scale) barrier_all(cb_up, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
+                               VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT);   /* (its 1x image's last use done) */
+    vkCmdCopyBufferToImage(cb_up, ub, to, VK_IMAGE_LAYOUT_GENERAL, 1, &cp);
     if (s->depth && has_stencil) {   /* stencil aspect: the top byte of D24S8 pixels, 0 for the other depth formats */
         VkBuffer sb; VkDeviceSize so;
         uint8_t *sd = up_alloc((VkDeviceSize)w * h * S * S, &sb, &so);
@@ -523,7 +547,14 @@ static int surf_upload_(Surf *s) {
             for (uint32_t j = 0; j < S; j++) memset(sd + (size_t)(y * S + j) * W + x * S, v, S);
         }
         VkBufferImageCopy sc = { .bufferOffset = so, .imageSubresource = { VK_IMAGE_ASPECT_STENCIL_BIT, 0, 0, 1 }, .imageExtent = { W, h * S, 1 } };
-        vkCmdCopyBufferToImage(cb_up, sb, s->im.img, VK_IMAGE_LAYOUT_GENERAL, 1, &sc);
+        vkCmdCopyBufferToImage(cb_up, sb, to, VK_IMAGE_LAYOUT_GENERAL, 1, &sc);
+    }
+    if (gpu_scale) {   /* the 1x image stretched into the target */
+        const VkImageAspectFlags asp = s->depth ? ds_aspect : VK_IMAGE_ASPECT_COLOR_BIT;
+        barrier_all(cb_up, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT);
+        VkImageBlit b = { .srcSubresource = { asp, 0, 0, 1 }, .srcOffsets = { { 0, 0, 0 }, { (int32_t)w, (int32_t)h, 1 } },
+                          .dstSubresource = { asp, 0, 0, 1 }, .dstOffsets = { { 0, 0, 0 }, { (int32_t)(w * FS), (int32_t)(h * FS), 1 } } };
+        vkCmdBlitImage(cb_up, s->down.img, VK_IMAGE_LAYOUT_GENERAL, s->im.img, VK_IMAGE_LAYOUT_GENERAL, 1, &b, VK_FILTER_NEAREST);
     }
     s->hash = hash_note(s->addr, surf_size(s), &s->hgen); s->fill_lazy = 0; s->synced = 1; g_vk_uploads++;
     return 0;
@@ -531,7 +562,7 @@ static int surf_upload_(Surf *s) {
 
 /* image (downloaded to dlbuf) -> guest bytes */
 /* a write-back's bytes are in guest memory: what else is cached over them sees the write, the target its own hash */
-static void surf_written(Surf *s) { rt_mem_written(s->addr, s->addr + surf_size(s)); s->hash = hash_note(s->addr, surf_size(s), &s->hgen); s->fill_lazy = 0; s->synced = 1; }
+static void surf_written(Surf *s) { rt_mem_written_own(s->addr, s->addr + surf_size(s)); s->hash = hash_note(s->addr, surf_size(s), &s->hgen); s->fill_lazy = 0; s->synced = 1; }
 /* a download -> the guest's tiled layout at dst (guest memory: to_guest, which also notes its hash) */
 static void surf_detile(Surf *s, const uint8_t *src, uint8_t *dst, int to_guest) {
     uint32_t w = s->w, h = s->h, bpp = surf_bpp(s);
@@ -660,7 +691,13 @@ void pica_vk_sync_range(uint32_t start, uint32_t end) {
     wb_why = 0;
 }
 void pica_vk_sync_all(void) { GL_FWD_VOID(pica_gl_sync_all()); if (state != 1) return; aliases_writeback(0, 0xFFFFFFFFu, 1); if (pending_any()) wb_complete_range(0, 0xFFFFFFFFu, NULL); }
-/* the VBlank tick: the downloads whose batches have finished land; nothing waits for the GPU */
+void pica_vk_issue_owed(void) { GL_FWD_VOID(pica_gl_issue_owed()); }
+int pica_vk_owed(void) { GL_FWD(pica_gl_owed()); return 0; }
+void pica_vk_ask_owed(void) { GL_FWD_VOID(pica_gl_ask_owed()); }
+int pica_vk_owed_asked(void) { GL_FWD(pica_gl_owed_asked()); return 0; }
+void pica_vk_ask_vblank(void) { GL_FWD_VOID(pica_gl_ask_vblank()); }
+static void aliases_land(void);
+/* the VBlank tick: the downloads whose batches have finished land; nothing waits for the GPU (but aliases_land) */
 void pica_vk_sync_ready(void) {
     GL_FWD_VOID(pica_gl_sync_ready());
     if (state != 1) return;
@@ -668,6 +705,7 @@ void pica_vk_sync_ready(void) {
         Surf *s = &surfs[i];
         if (s->wb_pending && (!sets[s->wb_set].in_flight || gx_fence_done(sets[s->wb_set].fence))) wb_complete(s);
     }
+    aliases_land();
 }
 void pica_vk_alias_discard(uint32_t start, uint32_t end);
 void pica_vk_discard_range(uint32_t start, uint32_t end) {   /* a fill over the whole target: its download is not needed */
@@ -717,7 +755,8 @@ static void set_next(void) {
 /* ---------------- textures ---------------- */
 typedef struct { uint32_t addr, w, h; int fmt, levels; Img im; uint64_t hash; uint32_t hgen, checked_list, used_batch, last_batch;
                  uint64_t rep_key; Img rep; int rep_extra; int find_pending; unsigned dump_gen;
-                 int glyph_sheet; unsigned glyph_ver; uint32_t rep_w, rep_h, rep_levels; } Tex;   /* glyph_sheet: one of the game's face-button icon sheets (albw/glyphs.cpp) */   /* rep: a texture pack's replacement (albw/textures.cpp), rep_extra
+                 int glyph_sheet; unsigned glyph_ver; uint32_t rep_w, rep_h, rep_levels;
+                 int tunic, tunic_was; unsigned tunic_ver; } Tex;   /* tunic: Link's cloth on it (albw/tunic_colors.cpp), in the color of tunic_ver; tunic_was: colored this session */   /* glyph_sheet: one of the game's face-button icon sheets (albw/glyphs.cpp) */   /* rep: a texture pack's replacement (albw/textures.cpp), rep_extra
                                                                           more mip levels than the game's (its scale, as a power of two) */
 static int tex_lod_extra[3];   /* per unit, for sampler_for: the replacement's extra levels */
 static int tex_packed[3];      /* per unit, for sampler_for: a texture pack's replacement is bound (smooth_packs) */
@@ -743,6 +782,7 @@ static int tex_upload_(Tex *t) {
         uint32_t *d = dec;
         pica_decode_level(maddr, t->fmt, lw, lh, d);   /* image row j = texture coordinate t; memory rows run top-down */
         if (l == 0 && t->glyph_sheet) albw_glyph_patch(t->glyph_sheet, (uint8_t *)d, lw, lh);   /* the device's face-button icons */
+        if (t->tunic_ver) albw_tunic_tint(t->tunic, t->addr, t->w, t->h, t->fmt, (uint8_t *)d, (uint8_t *)d, lw, lh);
         if (l == 0) {   /* PWR_VK_DUMPTEX=<hex va>[,<hex va>] or "all": write each upload of that texture (level 0) to tex_<va>_<n>.pam (RGBA, top row = t 1) */
             static char *dl = (char *)1; if (dl == (char *)1) dl = getenv("PWR_VK_DUMPTEX");
             char key[16]; snprintf(key, sizeof key, "%08x", t->addr);
@@ -774,9 +814,9 @@ static int tex_upload_(Tex *t) {
    the copied memory rows end up at the top of the texture's image rows), recorded after the draws so far. tex_get uses
    it while the texture's guest bytes still hold what that copy wrote. */
 static void seal(void);
-typedef struct { uint32_t addr, w, h, fmt, span, checked_list, hgen; uint64_t hash; int valid, deferred; uint32_t cw, ch, batch; Img im; } CopyAlias;
+typedef struct { uint32_t addr, w, h, fmt, span, checked_list, hgen; uint64_t hash; int valid, deferred, opaque; uint32_t cw, ch, batch; int set; Img im; } CopyAlias;
 /* deferred: its guest bytes are not written (only the image has the copy); cw x ch: the part written (a TextureCopy of a
-   target: its width, the first ch memory rows), batch: the batch holding the GPU work */
+   target: its width, the first ch memory rows), batch: the batch holding the GPU work, set: its batch set */
 #define MAX_ALIAS 8
 static CopyAlias aliases[MAX_ALIAS];
 static unsigned alias_seq;
@@ -791,6 +831,7 @@ static int aliases_touch(uint32_t start, uint32_t end) {
    size on the GPU, then tiled here. Waits for the GPU (rare: nothing reads these bytes in the usual frame). */
 static void alias_writeback(CopyAlias *a, int can_flush) {
     if (!a->deferred) return;
+    if (vtrace) fprintf(stderr, "vk: alias write-back %08x span %x (%ux%u)\n", a->addr, a->span, a->w, a->h);
     if (recording && a->batch == batch_no) {   /* its copy is in the batch being recorded */
         if (!can_flush) return;   /* inside a draw: left for later */
         pica_vk_flush();
@@ -822,19 +863,42 @@ static void alias_writeback(CopyAlias *a, int can_flush) {
     /* image row j = memory row H - 1 - j (tex_upload's order); the copy wrote memory rows 0..ch-1, columns 0..cw-1 */
     static const uint8_t mx2[8] = { 0, 1, 4, 5, 16, 17, 20, 21 }, my2[8] = { 0, 2, 8, 10, 32, 34, 40, 42 };
     const uint8_t *src = mat_buf.ptr; uint8_t *base = g_mem + a->addr;
+    /* in the texture's own format: a 16-bit copy written as RGBA8 took twice its bytes and ran over what lies after it */
+    const uint32_t bpp = a->fmt == 0 ? 4 : a->fmt == 1 ? 3 : 2;
     for (uint32_t r2 = 0; r2 < a->ch; r2++) {
         const uint8_t *row = src + (size_t)(H - 1 - r2) * W * 4;
         for (uint32_t x = 0; x < a->cw; x++) {
-            uint8_t *q = base + (mx2[x & 7] + my2[r2 & 7] + (x & ~7u) * 8 + (r2 & ~7u) * W) * 4;
+            uint8_t *q = base + (mx2[x & 7] + my2[r2 & 7] + (x & ~7u) * 8 + (r2 & ~7u) * W) * bpp;
             const uint8_t *c = row + (size_t)x * 4;
-            q[0] = c[3]; q[1] = c[2]; q[2] = c[1]; q[3] = c[0];   /* RGBA8 in memory: A, B, G, R */
+            uint32_t v;
+            switch (a->fmt) {
+            case 0: q[0] = c[3]; q[1] = c[2]; q[2] = c[1]; q[3] = c[0]; break;   /* RGBA8 in memory: A, B, G, R */
+            case 1: q[0] = c[2]; q[1] = c[1]; q[2] = c[0]; break;                /* RGB8: B, G, R */
+            case 2: v = (uint32_t)(c[0] >> 3) << 11 | (uint32_t)(c[1] >> 3) << 6 | (uint32_t)(c[2] >> 3) << 1 | (c[3] >= 128); q[0] = (uint8_t)v; q[1] = (uint8_t)(v >> 8); break;   /* RGB5A1 */
+            case 3: v = (uint32_t)(c[0] >> 3) << 11 | (uint32_t)(c[1] >> 2) << 5 | (uint32_t)(c[2] >> 3); q[0] = (uint8_t)v; q[1] = (uint8_t)(v >> 8); break;   /* RGB565 */
+            default: v = (uint32_t)(c[0] >> 4) << 12 | (uint32_t)(c[1] >> 4) << 8 | (uint32_t)(c[2] >> 4) << 4 | (uint32_t)(c[3] >> 4); q[0] = (uint8_t)v; q[1] = (uint8_t)(v >> 8); break;   /* RGBA4 */
+            }
         }
     }
-    rt_mem_written(a->addr, a->addr + a->span);
+    rt_mem_written_own(a->addr, a->addr + a->span);
     a->hash = hash_note(a->addr, a->span, &a->hgen); a->checked_list = list_no;
 }
 static void aliases_writeback(uint32_t start, uint32_t end, int can_flush) {
     for (int i = 0; i < MAX_ALIAS; i++) { CopyAlias *a = &aliases[i]; if (a->valid && a->deferred && start < a->addr + a->span && a->addr < end) alias_writeback(a, can_flush); }
+}
+/* pica_vk_sync_ready (the VBlank tick, the GX worker idle): the aliases whose copies the GPU has finished get their guest
+   bytes, as a 3DS writes them at once. Left until something touched them, they could land long after the game had freed
+   and reused that memory: A Link Between Worlds' menus copy the view into two 256x512 textures (#9), and in the Tower of
+   Hera the next floor change put its pictures of the floors there; their DMA then wrote the stale menu pictures, 200 KB
+   each, over the game's objects: a TextureCopy of 0x91e291e2 bytes, a call through a zeroed table to address 0, frozen
+   (#30, from the menu and the trampoline here). Two copies a menu: the wait for the GPU (alias_writeback) is rare. */
+static void aliases_land(void) {
+    for (int i = 0; i < MAX_ALIAS; i++) {
+        CopyAlias *a = &aliases[i];
+        if (!a->valid || !a->deferred || (recording && a->batch == batch_no)) continue;
+        if (sets[a->set].in_flight && !gx_fence_done(sets[a->set].fence)) continue;   /* its copy not finished yet */
+        alias_writeback(a, 0);
+    }
 }
 /* gsp.c: a GX operation overwrites these bytes: the GPU-only textures wholly inside need never get their bytes */
 void pica_vk_alias_discard(uint32_t start, uint32_t end) {
@@ -853,17 +917,33 @@ int pica_vk_texture_copy(uint32_t in, uint32_t out, uint32_t size, uint32_t in_l
     for (int i = 0; i < nsurf; i++) if (!surfs[i].depth && !surfs[i].sub && surfs[i].addr == in && surfs[i].synced && surf_size(&surfs[i]) == size) { s = &surfs[i]; break; }
     if (!s) return 0;
     uint32_t bpp = surf_bpp(s), iw = (in_line & 0xffff) * 16, ig = (in_line >> 16) * 16, ow = (out_line & 0xffff) * 16, og = (out_line >> 16) * 16;
-    if (iw != s->w * 8 * bpp || ig || ow != iw || (iw + og) % (8 * bpp)) return 0;   /* whole tile rows, repacked with a gap */
-    uint32_t W = (iw + og) / (8 * bpp), H = 8; while (H < s->h) H <<= 1;   /* the texture's shape: its width from the stride, power-of-two height */
-    uint32_t S = (uint32_t)cur_scale, span = (s->h / 8) * (iw + og);
+    /* whole tile rows, repacked with a gap: read a tile row at a time (Samus Returns), or as one run (A Link Between
+       Worlds' Gear screen copies its top screen whole that way, for the picture of the view it shows behind itself: it came
+       from the 1x bytes, blocky at a high internal resolution, #9) */
+    const uint32_t row = s->w * 8 * bpp;
+    if (ig || ow != row || iw % row || (row + og) % (8 * bpp)) return 0;
+    uint32_t W = (row + og) / (8 * bpp), H = 8; while (H < s->h) H <<= 1;   /* the texture's shape: its width from the stride, power-of-two height */
+    uint32_t S = (uint32_t)cur_scale, span = (s->h / 8) * (row + og);
     CopyAlias *a = NULL;
     for (int i = 0; i < MAX_ALIAS && !a; i++) if (aliases[i].im.img && aliases[i].addr == out) a = &aliases[i];
     for (int i = 0; i < MAX_ALIAS && !a; i++) if (!aliases[i].im.img) a = &aliases[i];
     if (!a) a = &aliases[alias_seq++ % MAX_ALIAS];
+    /* A target without alpha (RGB8, RGB565: A Link Between Worlds' top screen) is sampled as opaque, as its bytes are; its
+       image keeps whatever alpha the draws left (the image is RGBA8), and the Gear screen's picture of the view, drawn
+       with it, let the buffer's old picture through: a ghost of the touch screen over the view (#9, 2026-12-16) */
+    const int opaque = s->fmt == 1 || s->fmt == 3;
     int fresh = 0;
-    if (!a->im.img || a->w != W || a->h != H) {
+    if (!a->im.img || a->w != W || a->h != H || a->opaque != opaque) {
         if (a->im.img) img_retire(&a->im);
         if (img_create(&a->im, W * S, H * S, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) { memset(a, 0, sizeof *a); return 0; }
+        if (opaque) {   /* its view reads alpha as 1 */
+            vkDestroyImageView(dev, a->im.view, NULL);
+            VkImageViewCreateInfo vi = { .sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO, .image = a->im.img, .viewType = VK_IMAGE_VIEW_TYPE_2D,
+                .format = VK_FORMAT_R8G8B8A8_UNORM, .components = { VK_COMPONENT_SWIZZLE_IDENTITY, VK_COMPONENT_SWIZZLE_IDENTITY, VK_COMPONENT_SWIZZLE_IDENTITY, VK_COMPONENT_SWIZZLE_ONE },
+                .subresourceRange = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1 } };
+            if (vkCreateImageView(dev, &vi, NULL, &a->im.view)) { a->im.view = VK_NULL_HANDLE; img_retire(&a->im); memset(a, 0, sizeof *a); return 0; }
+        }
+        a->opaque = opaque;
         fresh = 1;
     }
     begin_batch();
@@ -882,10 +962,57 @@ int pica_vk_texture_copy(uint32_t in, uint32_t out, uint32_t size, uint32_t in_l
     barrier_all(cb_draw, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_ACCESS_SHADER_READ_BIT);
     const int again = a->hgen && a->addr == out && a->span == span;   /* the same copy as last frame: its bytes' hash still holds */
     a->addr = out; a->w = W; a->h = H; a->fmt = (uint32_t)s->fmt; a->span = span; a->valid = 1;
-    a->deferred = 1; a->cw = s->w; a->ch = s->h; a->batch = batch_no;   /* guest bytes made from the image when needed */
+    a->deferred = 1; a->cw = s->w; a->ch = s->h; a->batch = batch_no; a->set = cur_set;   /* guest bytes made from the image soon after (aliases_land) */
+    if (vtrace) fprintf(stderr, "vk: alias %08x span %x from target %08x\n", out, span, in);
     if (again) bytes_changed(out, span, &a->hash, &a->hgen, "copy"); else a->hash = hash_note(out, span, &a->hgen);
     a->checked_list = list_no;
     return 1;
+}
+
+/* GX RequestDma of one color target's bytes onto another's of the same size and format: A Link Between Worlds' floor
+   changes in the Tower of Hera copy the picture of the floor left behind (a 240x400 RGB565 target in FCRAM, drawn once)
+   into the top screen's target in VRAM every frame and draw over it. Copied only by the processor, the picture was the
+   1x bytes (blocky, or black where they had not landed yet), and the top screen's target was made again from them every
+   frame: at 9x, 2-3 FPS on a Ryzen 5 5600X (#30). The images are copied here at the internal resolution; gsp.c
+   still copies the bytes, then pica_vk_dma_done notes them as the target's. The destination's download is dropped (its
+   bytes are overwritten). 1 when done here. PWR_VK_NO_GPUCOPY=1: the processor alone, as before. */
+static void surf_sync(Surf *t);
+static Surf *dma_dst;
+int pica_vk_dma(uint32_t in, uint32_t out, uint32_t size) {
+    static int off = -1; if (off < 0) off = getenv("PWR_VK_NO_GPUCOPY") != NULL;
+    dma_dst = NULL;
+    GL_FWD(0);
+    if (state != 1 || off || !size || (in < out + size && out < in + size)) return 0;
+    Surf *s = NULL, *d = NULL;
+    for (int i = 0; i < nsurf && !s; i++) if (!surfs[i].depth && !surfs[i].sub && surfs[i].addr == in && surf_size(&surfs[i]) == size) s = &surfs[i];
+    if (!s) return 0;
+    for (int i = 0; i < nsurf && !d; i++) if (!surfs[i].depth && !surfs[i].sub && surfs[i].addr == out && surfs[i].w == s->w && surfs[i].h == s->h && surfs[i].fmt == s->fmt) d = &surfs[i];
+    if (!d) return 0;
+    begin_batch();
+    surf_sync(s);   /* its own pending clear or guest upload goes first (cb_up) */
+    pica_vk_discard_range(out, out + size);
+    d->pending_clear = 0; d->fill_lazy = 0;   /* (overwritten as a whole) */
+    seal();   /* the draws recorded so far (both targets') reach cb_draw before the copy */
+    barrier_all(cb_draw, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT,
+                VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
+                VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT);
+    const uint32_t S = (uint32_t)cur_scale;
+    VkImageCopy ic = { .srcSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, .dstSubresource = { VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1 }, .extent = { s->w * S, s->h * S, 1 } };
+    vkCmdCopyImage(cb_draw, s->im.img, VK_IMAGE_LAYOUT_GENERAL, d->im.img, VK_IMAGE_LAYOUT_GENERAL, 1, &ic);
+    barrier_all(cb_draw, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+                VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT);
+    s->last_batch = d->last_batch = batch_no; d->shown = 0;
+    if (vtrace) fprintf(stderr, "vk: dma %08x -> %08x %ux%u fmt%d on the GPU\n", in, out, s->w, s->h, s->fmt);
+    { static int told; if (!told++) fprintf(stderr, "pica_vk: a target copied onto another by DMA (%08x -> %08x, %ux%u): its picture copied at the internal resolution\n", in, out, s->w, s->h); }
+    dma_dst = d;
+    return 1;
+}
+/* gsp.c, once the bytes are copied: they are the destination's own (no upload from them) */
+void pica_vk_dma_done(void) {
+    GL_FWD_VOID((void)0);
+    Surf *d = dma_dst; dma_dst = NULL;
+    if (state != 1 || !d) return;
+    d->hash = hash_note(d->addr, surf_size(d), &d->hgen); d->synced = 1;
 }
 
 /* The outputs of scaled (downscaling) DisplayTransfers: Samus Returns' bloom and light-shaft chains (bloom_scale). Both
@@ -923,9 +1050,10 @@ int pica_vk_transfer_gpu(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t ou
     for (int k = 0; k < MAX_ALIAS && !a; k++) { CopyAlias *c = &aliases[alias_seq++ % MAX_ALIAS]; if (c != src) a = c; }
     if (!a) return 0;
     int fresh = 0;
-    if (!a->im.img || a->w != ow || a->h != oh) {
+    if (!a->im.img || a->w != ow || a->h != oh || a->opaque) {   /* (not a view that reads alpha as 1: pica_vk_texture_copy) */
         if (a->im.img) img_retire(&a->im);
         if (img_create(&a->im, ow * S, oh * S, VK_FORMAT_R8G8B8A8_UNORM, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) { memset(a, 0, sizeof *a); return 0; }
+        a->opaque = 0;
         fresh = 1;
     }
     begin_batch();
@@ -938,7 +1066,7 @@ int pica_vk_transfer_gpu(uint32_t in, uint32_t out, uint32_t in_dim, uint32_t ou
     barrier_all(cb_draw, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_TRANSFER_READ_BIT);
     const int again = a->hgen && a->addr == out && a->span == ow * oh * 4;   /* (as in pica_vk_texture_copy) */
     a->addr = out; a->w = ow; a->h = oh; a->fmt = 0; a->span = ow * oh * 4; a->valid = 1;
-    a->deferred = 1; a->cw = ow; a->ch = oh; a->batch = batch_no;
+    a->deferred = 1; a->cw = ow; a->ch = oh; a->batch = batch_no; a->set = cur_set;
     if (again) bytes_changed(out, a->span, &a->hash, &a->hgen, "copy"); else a->hash = hash_note(out, a->span, &a->hgen);
     a->checked_list = list_no;
     bloom_out_note(out, flags);
@@ -1006,8 +1134,9 @@ static void tex_replace(Tex *t) {
     const uint8_t *px; uint32_t rw, rh; void *staged = NULL; int prepared = 0;
     BatchSet *bset = &sets[cur_set];
     if (bset->nsbuf == MAX_SBUF) return;   /* this batch has taken enough of them: the next batch */
-    /* the face-button icon sheets get the device's icons drawn into their pixels: uploaded here */
-    int r = albw_texture_take(t->rep_key, !t->glyph_sheet, &staged, &px, &rw, &rh);
+    /* the face-button icon sheets get the device's icons drawn into their pixels: uploaded here; and a tunic its color (and
+       its own again at once: a prepared upload would come some frames later, the game's texture showing meanwhile) */
+    int r = albw_texture_take(t->rep_key, !t->glyph_sheet && !t->tunic_was, &staged, &px, &rw, &rh);
     if (r < 0) { t->rep_key = 0; return; }
     if (r == 0 || !rw || !rh) { stage_drop(staged); return; }
     int extra = 0; while (extra < 6 && (t->w << (extra + 1)) <= rw && (t->h << (extra + 1)) <= rh) extra++;
@@ -1032,6 +1161,11 @@ static void tex_replace(Tex *t) {
                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, VK_IMAGE_ASPECT_COLOR_BIT)) {
             memset(&t->rep, 0, sizeof t->rep); t->rep_key = 0; return;
         }
+        if (t->tunic_ver) {   /* (in cached memory: the upload's is slow to read) */
+            uint8_t *c = malloc((size_t)n);
+            if (c) { albw_tunic_tint(t->tunic, t->addr, t->w, t->h, t->fmt, px, c, rw, rh); memcpy(dst, c, (size_t)n); free(c); }
+            else memcpy(dst, px, (size_t)n);
+        } else
         memcpy(dst, px, (size_t)n);
         if (t->glyph_sheet) {   /* the characters the pack's font lacks; the device's face-button icons, at the pack's size */
             albw_glyph_fill(t->glyph_sheet, g_mem + t->addr, t->w, t->h, px, dst, rw, rh);
@@ -1163,7 +1297,8 @@ static VkImageView tex_get_(int unit, int *full) {
     }
     if (!need && t->glyph_sheet && t->glyph_ver != albw_glyph_version_of(t->glyph_sheet) && t->rep.img && t->rep_w && glyph_cells_in_place(t))
         t->glyph_ver = albw_glyph_version_of(t->glyph_sheet);   /* (the font's cells alone, in the pack's sheet) */
-    if (!need && t->glyph_sheet && t->glyph_ver != albw_glyph_version_of(t->glyph_sheet)) {   /* another device's face-button icons: again */
+    if (!need && ((t->glyph_sheet && t->glyph_ver != albw_glyph_version_of(t->glyph_sheet)) ||   /* another device's face-button icons: again */
+                  (t->tunic && t->tunic_ver != albw_tunic_version(t->tunic)))) {   /* ...or another color for the tunic */
         need = 1;
         if (t->used_batch == batch_no) {
             img_retire(&t->im);
@@ -1173,6 +1308,8 @@ static VkImageView tex_get_(int unit, int *full) {
     }
     if (need) {   /* new bytes: a texture pack may replace them (looked up by their hash, albw/textures.cpp) */
         t->glyph_sheet = albw_glyph_sheet(g_mem + addr, w, h, fmt); t->glyph_ver = albw_glyph_version_of(t->glyph_sheet);
+        t->tunic = albw_tunic_texture(g_mem + addr, w, h, fmt); t->tunic_ver = albw_tunic_version(t->tunic);
+        t->tunic_was = t->tunic && (t->tunic_was || t->tunic_ver);
         static int ptrace = -1; if (ptrace < 0) ptrace = getenv("PWR_TEXPACK_TRACE") != NULL;
         if (ptrace && t->rep.img) fprintf(stderr, "texpack: %08x %ux%u fmt %d changed: its replacement dropped\n", addr, w, h, fmt);
         if (t->rep.img) img_retire(&t->rep);
@@ -1187,6 +1324,7 @@ static VkImageView tex_get_(int unit, int *full) {
     if (need && tex_upload(t)) { t->checked_list = 0; t->hash = 0; t->hgen = 0; *full = 1; return NULL; }   /* hash 0: re-upload after the flush */
     if (t->rep_key && !t->rep.img) tex_replace(t);
     t->used_batch = t->last_batch = batch_no;
+    if (t->tunic) albw_tunic_drawn(t->tunic, t->h);
     if (t->rep.img) { tex_lod_extra[unit] = t->rep_extra; tex_packed[unit] = 1; return t->rep.view; }
     return t->im.view;
 }
@@ -1348,6 +1486,7 @@ static VkPipeline make_pipeline(const PKey *kp) {
     return p;
 }
 
+static void pipe_made(void);   /* one compiled in play: worth saving, now that it is ready (a save takes the ready ones) */
 static void *pipe_worker(void *arg) {
     (void)arg;
     for (;;) {
@@ -1357,6 +1496,7 @@ static void *pipe_worker(void *arg) {
         pthread_mutex_unlock(&pq_lock);
         pipes[i].p = make_pipeline(&pipes[i].k);
         atomic_store_explicit(&pipes[i].ready, 1, memory_order_release);
+        pipe_made();
         atomic_fetch_sub(&pipes_pending, 1);
     }
     return NULL;
@@ -1396,25 +1536,73 @@ static int seed_cmp(const void *a, const void *b) {
     if (x->used != y->used) return x->used > y->used ? -1 : 1;   /* the most recently used first */
     return x->idx < y->idx ? -1 : x->idx > y->idx;   /* the rest (unused in this run) in the file's order */
 }
-static void seed_save(SeedPipe *sp, uint32_t np) {
+/* The vertex shaders the pipelines use: their keys in order, each once (*n). Only they are saved and loaded (#34, 2026-12-19):
+   every one ever seen was kept before, though the pipelines stop at SEED_KEEP. The user's file had 7312 of them, 507 MB, of
+   which its 4096 pipelines used 643, 49 MB; the rest was written again with every save and read again at every start. */
+static int key_cmp(const void *a, const void *b) { const uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b; return x < y ? -1 : x > y; }
+static uint32_t keys_once(uint64_t *keys, uint32_t n) {
+    qsort(keys, n, sizeof *keys, key_cmp);
+    uint32_t m = 0;
+    for (uint32_t i = 0; i < n; i++) if (!m || keys[m - 1] != keys[i]) keys[m++] = keys[i];
+    return m;
+}
+static int key_in(const uint64_t *keys, uint32_t n, uint64_t k) { return n && bsearch(&k, keys, n, sizeof k, key_cmp) != NULL; }
+
+/* The saves' share of the disk (#34, 2026-12-19: a 4-core PC with the game on a SATA drive froze for up to 3.5 s at a time
+   while new effects kept appearing, its processor idle and the log's own thread held up for 24 s: both files, hundreds of
+   MB, were written whole every 5 s, and the game's reads of its own files waited behind them). Now a save waits until the
+   ones before it average SAVE_RATE (save_after), and is itself written a piece at a time, SAVE_PACE at most, but for the last
+   ones, as the game closes (sv_hurry). */
+#define SAVE_RATE (1 << 20)          /* bytes a second, over the session */
+#define SAVE_PACE (20 << 20)         /* bytes a second, while one is written */
+#define SAVE_EVERY_MAX 600.0         /* seconds between two, however large they are */
+#define SAVE_AT_EXIT_MAX (64 << 20)  /* a driver's cache larger than this isn't written as the game closes (pica_vk_saves_wait) */
+static atomic_int sv_hurry; static atomic_ullong sv_bytes;   /* (sv_bytes: the last save's size, or the files' as loaded) */
+static double save_after(void) {
+    const double s = (double)atomic_load(&sv_bytes) / SAVE_RATE;
+    return s < 5.0 ? 5.0 : s > SAVE_EVERY_MAX ? SAVE_EVERY_MAX : s;
+}
+void k_sleep_ns(int64_t ns);   /* (kernel.c) */
+static size_t paced_write(const void *data, size_t n, FILE *f) {
+    size_t at = 0;
+    while (at < n) {
+        size_t piece = n - at < (1u << 20) ? n - at : (1u << 20);
+        const size_t w = fwrite((const uint8_t *)data + at, 1, piece, f);
+        at += w;
+        if (w < piece) break;
+        static _Thread_local size_t since; since += w;   /* (small pieces add up to one wait) */
+        if (since >= (1u << 20)) { if (!atomic_load(&sv_hurry)) k_sleep_ns((int64_t)(1e9 * (double)since / SAVE_PACE)); since = 0; }
+    }
+    return at;
+}
+
+/* the bytes written, 0 when it failed */
+static size_t seed_save(SeedPipe *sp, uint32_t np) {
     qsort(sp, np, sizeof *sp, seed_cmp);
     if (np > SEED_KEEP) np = SEED_KEEP;
+    uint64_t *want = malloc((np ? np : 1) * sizeof *want); uint32_t nw = 0;
+    if (!want) return 0;
+    for (uint32_t i = 0; i < np; i++) if (sp[i].kind == 2) want[nw++] = sp[i].vkey;
+    nw = keys_once(want, nw);
     FILE *f = fopen("pwr_shaders.bin.tmp", "wb");
-    if (!f) return;
+    if (!f) { free(want); return 0; }
     uint32_t pk = sizeof(PKey), nvs = 0; char stamp[64]; seed_stamp(stamp);
+    size_t total = 84 + (size_t)np * (12 + sizeof(PKey));
     int nc = pica_vsgen_count();
-    for (int i = 0; i < nc; i++) { uint64_t k; const uint32_t *s; size_t n; nvs += (uint32_t)pica_vsgen_get(i, &k, &s, &n); }
+    for (int i = 0; i < nc; i++) { uint64_t k; const uint32_t *s; size_t n; if (pica_vsgen_get(i, &k, &s, &n) && key_in(want, nw, k)) { nvs++; total += 12 + n; } }
     fwrite(SEED_MAGIC, 1, 8, f); fwrite(stamp, 1, 64, f); fwrite(&pk, 4, 1, f); fwrite(&nvs, 4, 1, f); fwrite(&np, 4, 1, f);
     uint32_t written = 0;
     for (int i = 0; i < nc && written < nvs; i++) {
         uint64_t k; const uint32_t *s; size_t n;
-        if (!pica_vsgen_get(i, &k, &s, &n)) continue;
-        uint32_t n32 = (uint32_t)n; fwrite(&k, 8, 1, f); fwrite(&n32, 4, 1, f); fwrite(s, 1, n, f); written++;
+        if (!pica_vsgen_get(i, &k, &s, &n) || !key_in(want, nw, k)) continue;
+        uint32_t n32 = (uint32_t)n; fwrite(&k, 8, 1, f); fwrite(&n32, 4, 1, f); paced_write(s, n, f); written++;
     }
+    free(want);
     for (uint32_t i = 0; i < np; i++) { fwrite(&sp[i].kind, 4, 1, f); fwrite(&sp[i].vkey, 8, 1, f); fwrite(&sp[i].k, sizeof sp[i].k, 1, f); }
     int ok = !ferror(f) && written == nvs; fclose(f);
     extern int rt_replace_file(const char *tmp, const char *dst);
     if (ok) rt_replace_file("pwr_shaders.bin.tmp", "pwr_shaders.bin"); else remove("pwr_shaders.bin.tmp");
+    return ok ? total : 0;
 }
 /* the pipeline keys worth saving, taken on the GX thread (pipes[] is its); the saver thread writes them */
 static SeedPipe *seed_snapshot(uint32_t *np) {
@@ -1430,20 +1618,25 @@ static SeedPipe *seed_snapshot(uint32_t *np) {
     *np = n; return sp;
 }
 /* pwr_pipelines.bin: the driver's pipeline cache (VkPipelineCache is internally synchronized: read while pipelines are
-   being made) */
-static void pcache_save(void) {
-    size_t n = 0;
-    if (vkGetPipelineCacheData(dev, pcache, &n, NULL) || !n) return;
+   being made). It only grows: one as large as the file's has nothing new (a start whose pipelines were all in it wrote
+   it again all the same). The bytes written, 0 when there was nothing to write or it failed; *size: what it holds. */
+static atomic_size_t pcache_file;   /* the file's size, as loaded or written last */
+static size_t pcache_save(size_t *size) {
+    size_t n = 0, wrote = 0;
+    *size = atomic_load(&pcache_file);
+    if (vkGetPipelineCacheData(dev, pcache, &n, NULL) || !n || n == atomic_load(&pcache_file)) return 0;
+    *size = n;
     void *data = malloc(n); FILE *f;
     if (data && !vkGetPipelineCacheData(dev, pcache, &n, data) && (f = fopen("pwr_pipelines.bin.tmp", "wb"))) {
-        int ok = fwrite(data, 1, n, f) == n; fclose(f);
+        int ok = paced_write(data, n, f) == n; if (fclose(f)) ok = 0;
         extern int rt_replace_file(const char *tmp, const char *dst);
-        if (ok) rt_replace_file("pwr_pipelines.bin.tmp", "pwr_pipelines.bin"); else remove("pwr_pipelines.bin.tmp");
+        if (ok) { rt_replace_file("pwr_pipelines.bin.tmp", "pwr_pipelines.bin"); atomic_store(&pcache_file, n); wrote = n; } else remove("pwr_pipelines.bin.tmp");
     }
     free(data);
+    return wrote;
 }
 /* The saves run on a thread of their own: on the GX thread they took 30-100 ms (about 21 MB serialized and written) every
-   5 s while new pipelines kept appearing, a frame of that length each time (firing in combat). */
+   5 s while new pipelines kept appearing, a frame of that length each time (firing in combat). How often: save_after. */
 static pthread_mutex_t sv_lock = PTHREAD_MUTEX_INITIALIZER; static pthread_cond_t sv_cond = PTHREAD_COND_INITIALIZER;
 static int sv_busy, sv_pcache; static SeedPipe *sv_seed; static uint32_t sv_np;
 static void *saver(void *arg) {
@@ -1455,10 +1648,14 @@ static void *saver(void *arg) {
         SeedPipe *sp = sv_seed; uint32_t np = sv_np; int pc = sv_pcache; sv_seed = NULL; sv_pcache = 0;
         pthread_mutex_unlock(&sv_lock);
         double t0 = now_ms();
-        if (sp) { seed_save(sp, np); free(sp); }
+        size_t seed_n = 0, pc_n = 0, pc_size = atomic_load(&pcache_file);
+        if (sp) { seed_n = seed_save(sp, np); free(sp); }
         double t1 = now_ms();
-        if (pc) pcache_save();
-        if (getenv("PWR_HITCH")) fprintf(stderr, "saver: shader seed %.1f ms, pipeline cache %.1f ms (at %.0f ms)\n", t1 - t0, now_ms() - t1, t0);
+        if (pc) pc_n = pcache_save(&pc_size);
+        atomic_store(&sv_bytes, (unsigned long long)seed_n + pc_size);
+        if (seed_n || pc_n)   /* (in every log: a slow drive shows here) */
+            fprintf(stderr, "[disk] shader cache saved: %.1f MB of shaders in %.1f s, %.1f MB of the driver's pipelines in %.1f s; the next in %.0f s at the earliest\n",
+                    (double)seed_n / 1048576.0, (t1 - t0) / 1e3, (double)pc_n / 1048576.0, (now_ms() - t1) / 1e3, save_after());
         pthread_mutex_lock(&sv_lock); sv_busy = 0; pthread_cond_broadcast(&sv_cond); pthread_mutex_unlock(&sv_lock);
     }
     return NULL;
@@ -1474,20 +1671,48 @@ static int saves_start(int seed, int pc) {
     pthread_mutex_unlock(&sv_lock);
     return 1;
 }
-/* at exit: the last saves land before the process ends */
-void pica_vk_saves_wait(void) {
-    GL_FWD_VOID(pica_gl_saves_wait());
+/* at exit: what is new since the last save, and the last saves land before the process ends. The driver's cache only while it
+   is small, or with many new pipelines: hundreds of MB held a closing game up for seconds on a slow drive, and the next start
+   builds the few it lacks from the shaders' file. */
+static atomic_int pipes_new;   /* pipelines compiled in play since the driver's cache was last saved */
+static int saves_idle(void) {
     pthread_mutex_lock(&sv_lock);
     while (sv_busy) pthread_cond_wait(&sv_cond, &sv_lock);
     pthread_mutex_unlock(&sv_lock);
+    return 1;
+}
+void pica_vk_saves_wait(void) {
+    GL_FWD_VOID(pica_gl_saves_wait());
+    atomic_store(&sv_hurry, 1);
+    saves_idle();
+    if (!dev || !pcache) return;
+    const int seed = atomic_exchange(&seed_dirty, 0) && preload_on && !getenv("PWR_NO_PRELOAD");
+    const int pc = atomic_exchange(&pcache_dirty, 0) && (atomic_load(&pcache_file) <= SAVE_AT_EXIT_MAX || atomic_load(&pipes_new) >= 200);
+    if ((seed || pc) && saves_start(seed, pc)) saves_idle();
 }
 
 static int *preload_idx; static int preload_n; static atomic_int preload_next;   /* the pipes registered by seed_load */
+/* The rebuild's progress, for the screen (video.c): a start after an update whose shaders changed, or after a driver update,
+   builds them all again before the game draws anything (48 s on a Steam Deck, 2026-12-17, where a player took the dark
+   screen for a game that did nothing). Shown once it has taken a second (a warm start takes a fraction of one), by the
+   overlay (src/albw/overlay.cpp, DrawShaderBuild). PWR_VK_PRELOAD_DELAY_US=<us>: each pipeline that much slower (a test). */
+static atomic_int preload_done, preload_all; static double preload_t0;
+int pica_vk_preload_progress(int *done, int *all) {
+    const int n = atomic_load(&preload_all);
+    if (!n || now_ms() - preload_t0 < 1000.0) return 0;
+    *done = atomic_load(&preload_done); *all = n;
+    return 1;
+}
+static void pipe_made(void) { atomic_fetch_add(&pipes_new, 1); atomic_store(&seed_dirty, 1); }
 static void *preload_worker(void *arg) {
     (void)arg;
+    static int delay = -1;
+    if (delay < 0) { const char *e = getenv("PWR_VK_PRELOAD_DELAY_US"); delay = e ? atoi(e) : 0; }
     for (int i; (i = atomic_fetch_add(&preload_next, 1)) < preload_n;) {
         Pipe *e = &pipes[preload_idx[i]];
         e->p = make_pipeline(&e->k);
+        atomic_fetch_add(&preload_done, 1);
+        if (delay > 0) k_sleep_ns((uint64_t)delay * 1000u);
         atomic_store_explicit(&e->ready, 1, memory_order_release);
     }
     return NULL;
@@ -1504,14 +1729,33 @@ static void seed_load(void) {
     }
     if (fread(&pk, 4, 1, f) != 1 || (pk != sizeof(PKey) && pk != sizeof(PKey30)) ||
         fread(&nvs, 4, 1, f) != 1 || fread(&np, 4, 1, f) != 1 || nvs > 65536 || np > MAX_PIPES) { fclose(f); return; }
+    /* the vertex shaders the pipelines use, from the pipelines at the file's end: the others are passed over (key_in) */
+    uint64_t *uses = malloc((np ? np : 1) * sizeof *uses); uint32_t nw = 0, left_out = 0;
+    const long at_vs = ftell(f), rec = (long)(12 + pk);
+    if (!uses || at_vs < 0 || fseek(f, 0, SEEK_END)) { free(uses); fclose(f); return; }
+    const long file_size = ftell(f);
+    for (uint32_t i = 0; i < np; i++) {
+        uint32_t kind; uint64_t vkey;
+        if (fseek(f, file_size - (long)(np - i) * rec, SEEK_SET) || fread(&kind, 4, 1, f) != 1 || fread(&vkey, 8, 1, f) != 1) { free(uses); fclose(f); return; }
+        if (kind == 2) uses[nw++] = vkey;
+    }
+    nw = keys_once(uses, nw);
+    atomic_fetch_add(&sv_bytes, (unsigned long long)(file_size > 0 ? file_size : 0));
+    if (fseek(f, at_vs, SEEK_SET)) { free(uses); fclose(f); return; }
     uint32_t vs_ok = 0;
     for (uint32_t i = 0; i < nvs; i++) {
         uint64_t k; uint32_t n;
-        if (fread(&k, 8, 1, f) != 1 || fread(&n, 4, 1, f) != 1 || n > (1u << 24)) { fclose(f); return; }
+        if (fread(&k, 8, 1, f) != 1 || fread(&n, 4, 1, f) != 1 || n > (1u << 24)) { free(uses); fclose(f); return; }
+        if (!key_in(uses, nw, k)) { left_out++; if (fseek(f, (long)n, SEEK_CUR)) { free(uses); fclose(f); return; } continue; }
         uint32_t *s = malloc(n ? n : 4);
-        if (!s || fread(s, 1, n, f) != n) { free(s); fclose(f); return; }
+        if (!s || fread(s, 1, n, f) != n) { free(s); free(uses); fclose(f); return; }
         vs_ok += pica_vsgen_preload(dev, k, s, n) != VK_NULL_HANDLE;
         free(s);
+    }
+    free(uses);
+    if (left_out > nvs / 8) {   /* the file written again without them, once */
+        atomic_store(&seed_dirty, 1);
+        fprintf(stderr, "[disk] pwr_shaders.bin (%.0f MB): %u of its %u vertex shaders are no longer used and go with the next save\n", (double)file_size / 1048576.0, left_out, nvs);
     }
     preload_idx = calloc(np ? np : 1, sizeof *preload_idx); preload_n = 0;
     for (uint32_t i = 0; i < np; i++) {
@@ -1538,12 +1782,22 @@ static void seed_load(void) {
         preload_idx[preload_n++] = (int)(e - pipes);
     }
     fclose(f);
-    pthread_t th[4]; int nt = preload_n > 64 ? 4 : preload_n > 0 ? 1 : 0;
-    atomic_store(&preload_next, 0);
-    for (int i = 0; i < nt; i++) pthread_create(&th[i], NULL, preload_worker, NULL);
+    /* (all but one of the processor's threads: nothing else runs until they are done; 4 before 2026-12-17) */
+    int cpus = k_cpu_threads() - 1; if (cpus < 4) cpus = 4; if (cpus > 12) cpus = 12;
+    pthread_t th[12]; int nt = preload_n > 64 ? cpus : preload_n > 0 ? 1 : 0;
+    atomic_store(&preload_next, 0); atomic_store(&preload_done, 0);
+    preload_t0 = t0; atomic_store(&preload_all, preload_n);
+    const char *was = stage_set(STAGE_GX, "building the saved shaders again (once after an update or a driver update)");
+    for (int i = 0; i < nt; i++) if (pthread_create(&th[i], NULL, preload_worker, NULL)) { nt = i; break; }
+    if (!nt) preload_worker(NULL);
     for (int i = 0; i < nt; i++) pthread_join(th[i], NULL);
+    atomic_store(&preload_all, 0);
+    stage_set(STAGE_GX, was);
     free(preload_idx); preload_idx = NULL;
-    fprintf(stderr, "pica_vk: preloaded %u vertex shaders and %d pipelines in %.0f ms\n", vs_ok, preload_n, now_ms() - t0);
+    fprintf(stderr, "pica_vk: preloaded %u vertex shaders and %d pipelines in %.0f ms (%d threads)\n", vs_ok, preload_n, now_ms() - t0, nt);
+    /* the first save of the run a whole wait from here, unless they took long to build (an update's or a new driver's: kept at
+       once, a run that ends badly would build them all again) */
+    pcache_saved = now_ms() - t0 > 5000.0 ? 0 : now_ms() / 1e3;
 }
 
 /* The threads that compile pipelines in play: three; on a Mac the performance cores less two, 3 to 8. A draw whose pipeline
@@ -1730,6 +1984,7 @@ static int init(void) {
                 n = 0;
             }
         }
+        atomic_store(&pcache_file, n); atomic_fetch_add(&sv_bytes, (unsigned long long)n);
         VkPipelineCacheCreateInfo pci = { .sType = VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO, .initialDataSize = n, .pInitialData = n ? data : NULL };
         if (vkCreatePipelineCache(dev, &pci, NULL, &pcache)) { pci.initialDataSize = 0; pci.pInitialData = NULL; vkCreatePipelineCache(dev, &pci, NULL, &pcache); }
         free(data);
@@ -1804,14 +2059,23 @@ int pica_vk_enabled(void) {
 typedef struct {
     Surf *c, *d; VkPipeline p; VkViewport vp; VkRect2D sc; float bc[4]; VkCullModeFlags cull; VkCompareOp dop;
     uint8_t dt, dw, gpu, ste, sref, scmask, swmask; VkCompareOp sfn; VkStencilOp sop[3];   /* sop: fail, depth fail, pass */
+    uint8_t clear; float clear_rgba[4], clear_z;   /* the target cleared first, and its depth (2) (pica_vk_draw_: shown) */
     VkDescriptorBufferInfo b[5]; VkDescriptorImageInfo ii[3]; VkDeviceSize voff, ioff; uint32_t nidx;
 } DrawRec;
 static DrawRec *recs; static uint32_t nrec, caprec, seg = 1;
+static int world_wide_seen;   /* the last world draw's camera saw more than the 3DS's (zoomed out, or a wider view) */
 
 static void replay(const DrawRec *r, VkPipeline *bound) {
     static unsigned dn; const int dbg = vk_dbg;   /* (GPU-cost tests: vk_dbg, above) */
     if (dbg == DBG_HALF && (dn++ & 1)) return;
     VkRect2D one = { { 0, 0 }, { 1, 1 } };
+    if (r->clear) {   /* (in the pass, in order with the target's draws) */
+        VkClearAttachment ca[2] = { { VK_IMAGE_ASPECT_COLOR_BIT, 0, { .color = { .float32 = { r->clear_rgba[0], r->clear_rgba[1], r->clear_rgba[2], r->clear_rgba[3] } } } } };
+        uint32_t nca = 1;
+        if (r->d && r->clear > 1) { ca[1] = (VkClearAttachment){ ds_aspect, 0, { .depthStencil = { r->clear_z, 0 } } }; nca = 2; }
+        const VkClearRect cr = { { { 0, 0 }, { r->c->w * (uint32_t)cur_scale, r->c->h * (uint32_t)cur_scale } }, 0, 1 };
+        vkCmdClearAttachments(cb_draw, nca, ca, 1, &cr);
+    }
     if (r->p != *bound) { vkCmdBindPipeline(cb_draw, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p); *bound = r->p; }
     /* dynamic state: only what changed since the previous draw of this command buffer (st_valid is cleared when a command buffer begins) */
     static VkViewport lvp; static VkRect2D lsc; static float lbc[4]; static VkCullModeFlags lcull; static VkCompareOp ldop; static uint8_t ldt, ldw;
@@ -1907,7 +2171,7 @@ static int run_uses_depth(const uint8_t *done, uint32_t j, const Surf *c, const 
     for (uint32_t k = j; k < nrec; k++) {
         if (recs[k].c != c || done[k]) continue;
         if (recs[k].d != d) break;
-        if (recs[k].dt | recs[k].dw | recs[k].ste) return 1;
+        if (recs[k].dt | recs[k].dw | recs[k].ste || recs[k].clear > 1) return 1;   /* (a depth cleared first: kept) */
     }
     return 0;
 }
@@ -2065,11 +2329,11 @@ static void pica_vk_flush_(void) {
     }
     set_next();
     cur_c = cur_d = NULL;
-    if (atomic_load(&pcache_dirty) || atomic_load(&seed_dirty)) {   /* new pipelines: keep them for the next run, at most every 5 s */
+    if (atomic_load(&pcache_dirty) || atomic_load(&seed_dirty)) {   /* new pipelines: keep them for the next run (save_after) */
         struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); double now = (double)ts.tv_sec + ts.tv_nsec * 1e-9;
-        if (now - pcache_saved >= 5.0) {
+        if (now - pcache_saved >= save_after()) {
             int seed = atomic_load(&seed_dirty) && preload_on && !getenv("PWR_NO_PRELOAD");
-            if (saves_start(seed, 1)) { pcache_saved = now; atomic_store(&pcache_dirty, 0); if (seed) atomic_store(&seed_dirty, 0); }
+            if (saves_start(seed, 1)) { pcache_saved = now; atomic_store(&pcache_dirty, 0); atomic_store(&pipes_new, 0); if (seed) atomic_store(&seed_dirty, 0); }
         }
     }
 }
@@ -2199,6 +2463,7 @@ int pica_vk_display_transfer(uint32_t in, uint32_t out, uint32_t in_dim, uint32_
         }
     }
     if (!src) return 0;
+    src->shown = 1;
     if (recording) pica_vk_flush();   /* the copy's own submission comes after the target's draws */
     pthread_mutex_lock(&scan_lock);
     int k = -1;
@@ -2283,6 +2548,16 @@ static void surf_sync(Surf *t) {
     t->checked_list = list_no;
     wb_complete_range(t->addr, t->addr + surf_size(t), t);   /* another target's (same bytes, another size) still on its way */
     if (t->fill_lazy && (hash_check() || rt_mem_written_since(t->addr, t->addr + surf_size(t), t->hgen))) surf_fill_hash(t);
+    /* a depth target the GPU alone holds (never written back) that the game wrote into: the game's again, its bytes the
+       same or not (runtime.c rt_mem_game_written_since: the game cleared it with the processor, to what memory held).
+       Its own pages only: Yuga's painting's color target begins in the page its depth ends in. */
+    if (t->synced && t->depth && !t->read_back && !t->sub && t->hgen &&
+        rt_mem_game_written_since((t->addr + 4095u) & ~4095u, (t->addr + surf_size(t)) & ~4095u, t->hgen)) {
+        static uint32_t told[8]; static int ntold; int known = 0;
+        for (int i = 0; i < ntold; i++) known |= told[i] == t->addr;
+        if (!known && ntold < 8) { told[ntold++] = t->addr; fprintf(stderr, "pica_vk: a depth buffer the game writes itself (%08x, %ux%u): loaded from memory each time\n", t->addr, t->w, t->h); }
+        t->synced = 0;
+    }
     if (!t->synced || bytes_changed(t->addr, surf_size(t), &t->hash, &t->hgen, "target")) { surf_upload(t); t->pending_clear = 0; }
     if (t->pending_clear) {
         t->pending_clear = 0;
@@ -2506,6 +2781,8 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
                Draws without depth test (the sky, the post-processing's screen quads) stay as they are: the game sizes them
                for its field of view, wider or not. */
             static float world_px;   /* the camera's projection (x scale) in the last world draw */
+            static float world_ms[4], world_p11, world_au;   /* the last world draw's placement (scale, offset: msx, msy, mox,
+                                                            moy) and its projection (pica_world_aspect: P11, aspect; 0 none) */
             const V4 c3 = pica_vs_cf[3];
             const int camera = c3.x == 0.f && c3.y == 0.f && c3.z == -1.f && c3.w == 0.f, depth = R(0x107) & 1, shadow = (R(0x100) & 3) == 3;
             const float px = -pica_vs_cf[1].x;
@@ -2530,6 +2807,8 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
                 extern float pica_screen_quad_k(void);
                 msx = msy = pica_screen_quad_k();
             } else if (depth && !shadow) {
+                {   extern float albw_zoom_factor(void);
+                    world_wide_seen = albw_zoom_factor() > 1.001f || pica_world_aspect() > 400.f / 240.f + .01f; }
                 {   /* PWR_ALBW_CFDUMP=<n> (a test): the float uniforms of n world draws, a second apart */
                     static int left = -1; static double last;
                     if (left < 0) { const char *e = getenv("PWR_ALBW_CFDUMP"); left = e ? atoi(e) : 0; }
@@ -2573,6 +2852,10 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
                 albw_world_shift(&mox, &moy);   /* (a world map's zoom about its bottom) */
                 if (camera) { float g = albw_fov_gain(px); msx *= g; msy *= g; world_px = px; }
                 pica_world_lens(lens_g, msx, msy, &mox, &moy);
+                {   extern float pica_world_p11(void);
+                    const float au = pica_world_aspect();
+                    world_au = au; world_p11 = au > 0.f ? pica_world_p11() : 0.f;
+                    world_ms[0] = msx; world_ms[1] = msy; world_ms[2] = mox; world_ms[3] = moy; }
                 {   /* the world map's stocked item, where its bubble went (pica_sw.c pica_ui_world_place) */
                     extern int pica_ui_world_place(const Vtx *shaded, const uint32_t *slots, uint32_t count, float g, float *dx, float *dy);
                     float dx, dy;
@@ -2584,7 +2867,18 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
                 const int ui_kind = pica_top_ui_scale(vcache, vlist_slot, nvlist, &msx, &msy, &mox, &moy, &ui_ext);   /* the game's interface (pica_sw.c) */
                 if (ui_kind == 3) return;   /* left out (pica_sw.c: the 3D's mode badge) */
                 ui_draw = ui_kind == 1;
-                if (!ui_kind) {   /* in perspective, without depth test (an effect, the sky): with the game's widened camera, as the world */
+                extern float pica_world_p11(void);
+                const float own_au = !ui_kind && world_p11 > 0.f ? pica_world_aspect() : 0.f;
+                if (own_au > 0.f && fabsf(own_au - world_au) < 1e-3f * world_au && fabsf(pica_world_p11() - world_p11) < 1e-3f * world_p11) {
+                    /* the world camera's own projection without depth test: a piece of the world drawn so, placed as the world's
+                       draws are. A Link Between Worlds draws Link's silhouette that way, flat and before him, for where a wall
+                       hides him (Link drawn over it covers the rest): left at the 3DS's width, it stood beside him, a teal
+                       Link on the floor and walls, wider and further out the wider the view (#9, 2026-12-16, Lorule Castle) */
+                    msx = world_ms[0]; msy = world_ms[1]; mox = world_ms[2]; moy = world_ms[3];
+                    {   static uint32_t told[16]; static int ntold; const uint32_t e = R(0x2BA) & 0xffff; int known = 0;   /* (the log: each shader once) */
+                        for (int i = 0; i < ntold; i++) known |= told[i] == e;
+                        if (!known && ntold < 16) { told[ntold++] = e; fprintf(stderr, "pica_vk: world draws without depth test placed as the world's (shader %x, %u vertices)\n", e, n); } }
+                } else if (!ui_kind) {   /* in perspective, without depth test (an effect, the sky): with the game's widened camera, as the world */
                     const float au = pica_world_aspect();
                     {   /* PWR_ALBW_PROJLOG=1 (a test): these draws by the projection found, each second */
                         static int pl = -1; static unsigned none, native, wide; static double last;
@@ -2780,45 +3074,36 @@ static void pica_vk_draw_(const Vtx *vcache, const uint32_t *vlist_index, const 
         if (nrec == caprec) { caprec = caprec ? caprec * 2 : 4096; recs = realloc(recs, (size_t)caprec * sizeof *recs); }
         DrawRec *rc = &recs[nrec++];
         rc->c = cur_c; rc->d = cur_d; rc->p = p; rc->gpu = (uint8_t)gpu; rc->voff = voff; rc->ioff = ioff; rc->nidx = nidx;
+        /* The top screen's first draw since it was shown, with no fill between: the game draws over what its target held.
+           A Link Between Worlds' final battle (DungeonBoss1) fills it never, the room covering the 3DS's whole view; there
+           it held the touch screen's last picture (its target is the top's last 320 of 400 lines) and whatever lay before
+           it, and a view seeing more than the 3DS's (the camera zoomed out, a wider screen) showed them where the room
+           ends: a strip of the map's title and the rupees on wood across the view's top (2026-12-16, the user's state,
+           21:9 at zoom 0.6). Its depth there was as old, and the touch screen's pieces the port draws in (pica.c
+           hud_replay, tested as their lists set them) came through it: the map's title band and the rupees' wood stayed
+           with the color alone cleared. Both cleared first, then, to the game's own last fills of them (black, and the
+           far plane, after a state); in the 3DS's view the game covers all of it, as there. Before the first draw of any
+           kind, in order with the target's draws and copies: the game's 2D drawn before its world (a sky) stays.
+           PWR_VK_NO_SHOWN_CLEAR=1: as before (a test). */
+        rc->clear = 0;
+        if (cur_c->shown) {
+            cur_c->shown = 0;
+            static int off = -1; if (off < 0) off = getenv("PWR_VK_NO_SHOWN_CLEAR") != NULL;
+            if (world_wide_seen && !off) {
+                rc->clear = cur_d && cur_d->w == cur_c->w && cur_d->h == cur_c->h ? 2 : 1;
+                for (int k = 0; k < 3; k++) rc->clear_rgba[k] = cur_c->clear_px[k] / 255.f;
+                rc->clear_rgba[3] = 1.f;
+                rc->clear_z = 1.f;   /* (the far plane, as the game fills it elsewhere: 0xFFFFFF) */
+                if (rc->clear > 1 && cur_d->filled) { float z; memcpy(&z, cur_d->clear_px, 4); if (z >= 0.f && z <= 1.f) rc->clear_z = z; }
+                static int told; if (!told) { told = 1; fprintf(stderr, "pica_vk: the top screen drawn over without a fill (%08x): cleared first, the view seeing past the game's\n", cur_c->addr); }
+            }
+        }
         float vw = f24(R(0x041)), vh = f24(R(0x043));
         int vx = (int)(R(0x068) & 0x3ff), vy = (int)(R(0x068) >> 16 & 0x3ff);
         if (vx & 0x200) vx -= 0x400; if (vy & 0x200) vy -= 0x400;
         float S = (float)cur_scale;
         rc->vp = (VkViewport){ (float)vx * S, (float)vy * S, 2 * vw * S, 2 * vh * S, 0, 1 };
-        {   /* a neighbouring area's terrain (albw/neighbours.cpp: its vertices in its block): behind whatever the game draws
-               itself, its depth range drawn toward the far end by a quarter (the far end as the game's depth test has it:
-               0 for "greater", 1 for "less"), so where both draw (the strips the game's own area reaches past its square,
-               its low-detail copies of the areas around) the game's pixels stay */
-            extern int albw_neighbour_draw(uint32_t va);
-            /* (any of its vertex buffers, or of its textures: frame interpolation's pictures draw from copies of some vertex
-               buffers, and a mesh can take some of its attributes from a buffer of the game's own) */
-            uint32_t va = 0;
-            const uint32_t nld = (R(0x201) >> 28 & 0) + 12;
-            for (uint32_t l = 0; l < nld && !va; l++) {
-                if (!(R(0x205 + 3 * l) >> 16 & 0xff) && !R(0x203 + 3 * l)) continue;   /* (a loader with nothing) */
-                const uint32_t a = pa_to_va(((R(0x200) & 0x1fffffffu) << 3) + R(0x203 + 3 * l));
-                if (a && albw_neighbour_draw(a)) va = a;
-            }
-            static const uint16_t treg[3] = { 0x085, 0x095, 0x09D };
-            for (int u = 0; u < 3 && !va; u++) if (R(0x080) >> u & 1) { const uint32_t a = pa_to_va(R(treg[u]) << 3); if (a && albw_neighbour_draw(a)) va = a; }
-            if (!va) va = pa_to_va(((R(0x200) & 0x1fffffffu) << 3) + R(0x203));
-            {   /* PWR_ALBW_NEIGHBOUR_DRAWLOG=1: each second, the draws from the block by their depth test (a test) */
-                static int dl = -1; static unsigned nb[9], other; static double last;
-                if (dl < 0) dl = getenv("PWR_ALBW_NEIGHBOUR_DRAWLOG") != NULL;
-                if (dl) {
-                    if (va && albw_neighbour_draw(va)) nb[(R(0x107) & 1) ? (R(0x107) >> 4 & 7) : 8]++; else other++;
-                    struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); const double now = ts.tv_sec + ts.tv_nsec * 1e-9;
-                    if (now - last > 1.) { last = now; fprintf(stderr, "nbdraw: block draws by depth func: never %u always %u eq %u ne %u lt %u le %u gt %u ge %u, no test %u; others %u\n",
-                                                               nb[0], nb[1], nb[2], nb[3], nb[4], nb[5], nb[6], nb[7], nb[8], other); memset(nb, 0, sizeof nb); other = 0; }
-                }
-            }
-            if ((R(0x107) & 1) && va && albw_neighbour_draw(va)) {
-                static float push = -1.f; if (push < 0.f) { const char *e = getenv("PWR_ALBW_NEIGHBOUR_PUSH"); push = e ? (float)atof(e) : .25f; }
-                const uint32_t fn = R(0x107) >> 4 & 7;
-                if (fn == 6 || fn == 7) rc->vp.maxDepth = 1.f - push;   /* greater: the far end is 0 */
-                else if (fn == 4 || fn == 5) rc->vp.minDepth = push;    /* less: the far end is 1 */
-            }
-        }
+        { extern void pica_neighbour_depth(float range[2]); float dr[2] = { 0.f, 1.f }; pica_neighbour_depth(dr); rc->vp.minDepth = dr[0]; rc->vp.maxDepth = dr[1]; }   /* (pica.c) */
         rc->sc = (VkRect2D){ { 0, 0 }, { cur_c->w * (uint32_t)cur_scale, cur_c->h * (uint32_t)cur_scale } };
         if (R(0x065) & 3) {
             int ax = (int)(R(0x066) & 0x3ff), ay = (int)(R(0x066) >> 16 & 0x3ff), bx = (int)(R(0x067) & 0x3ff), by = (int)(R(0x067) >> 16 & 0x3ff);

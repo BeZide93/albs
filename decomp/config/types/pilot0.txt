@@ -1,0 +1,670 @@
+class S_001103B0 sead::BlockingQueue
+class C_006ED844 ActorBase
+class S_004C4364 ActorMgr
+class S_0052FD7C ActorTable
+class S_004CD4D0 EventMgr
+class C_006EE328 Event
+class C_006F7B84 EventDelegate
+class C_006F8050 ActorMgrDisposer
+class C_006F80C8 EventMgrDisposer
+class S_0010983C sead::HeapMgr
+class C_006F7E20 sead::ThreadMgr
+class C_006F5B20 sead::CriticalSection
+class C_006F751C sead::Thread
+class S_0010F8E8 sead::MessageQueue
+class S_0010E294 sead::ThreadLocalStorage
+class C_006F78DC sead::TaskBase
+class S_00103C10 sead::TaskConstructArg
+class C_006F52FC sead::CalculateTask
+class C_006F7610 sead::TaskMgr
+class C_006F5930 sead::MethodTreeNode
+class C_006F562C sead::MethodTreeMgr
+class S_0010BA60 sead::TreeNode
+class C_006DBB6C EventPlayerHost
+class C_006C62EC Widget
+class C_006D3B3C LayoutWidget
+class C_006CEEA8 InOutWidget
+class S_002918E0 TouchArea
+class S_00166488 AnimLayout
+class S_001E3270 LayoutAnim
+class S_001672F8_C AnimLayoutTrack
+class C_006DD6C0 PlayerState
+class S_00255E6C PlayerStateChange
+class S_002567B0 PlayerStateArg
+class C_006DA494 PlayerStateMgr
+class C_006DD698 PlayerPart
+class C_006DB5F8 EnemyShadowLink
+class C_006E8B70 ShadowLinkWeapon
+class C_006E9198 ShadowLinkState
+class S_003ABA74 ShadowLinkStateMgr
+class C_0072771C sead::Resource
+class C_006F57F0 sead::DirectResource
+class C_006F3468 ItemMenu
+class C_006F0BC4 ItemPanel
+class C_006F0C90 ItemButton
+class C_006F0C08 ItemDrag
+class C_006F0CD4 ItemSlider
+same S_003FF898 nw::lyt::Pane
+class C_006EF588 MenuMgr
+class C_006F21E0 ItemShortCut
+class S_003838A8 ShadowLinkModel
+class C_006E0690 ItemIcon
+file C_006EE328 Event/Event
+file C_006F7B84 Event/EventDelegate
+file C_006F80C8 Event/EventMgrDisposer
+file C_006ED844 Actor/ActorBase
+file C_006F8050 Actor/ActorMgrDisposer
+file C_006F5B20 System/CriticalSection
+file C_006F751C System/Thread
+file C_006F78DC System/TaskBase
+file C_006F52FC System/CalculateTask
+file C_006DBB6C Actor/EventPlayerHost
+file C_006C62EC Layout/Widget
+file C_006D3B3C Layout/LayoutWidget
+file C_006CEEA8 Layout/InOutWidget
+file C_006DD6C0 Actor/Player/PlayerState
+file C_006DD698 Actor/Player/PlayerPart
+file C_006E8B70 Actor/Enemy/ShadowLinkWeapon
+file C_006E9198 Actor/Enemy/ShadowLinkState
+file C_006F57F0 Resource/DirectResource
+file C_006F3468 Menu/ItemMenu
+note Event Something that takes over the game for a while (a talk, a door, a cutscene); the event manager runs one at a time.
+note 00502758 Returns true when the event is over.
+note 00502734 An event of a higher priority starts in between.
+note 00502754 Taken back before it was its turn.
+note 00502764 The event's object goes away or is dropped while the event runs.
+note 0058B708 Whether an actor is updated while this event runs.
+note EventMgr Runs one event at a time by priority, lets actors watch it, and keeps the flags of the story.
+note 004CD4D4 Ends or drops the events that don't survive a change of the scene.
+note 004CDDEC Queues the event, or suspends the current one for it if it may interrupt and has the higher priority.
+note EventReceiver Whoever wants to be called in every frame with the event that is running.
+note ActorBase Base of everything that the actor manager creates and updates, also of what has no place in the room; begins with a copy of its ActorParam.
+note 004ECF6C From now on onEventCalc is called in every frame.
+note 004ECDE8 Kind 0 removes every actor, kind 1 those of the room that was left, except the ones that a flag of their parameters keeps.
+note 004ECEB0 Whether the actor is updated in this frame; an event stops all actors that don't take part in it.
+note 004ED008 Called in every frame in which preCalc says yes.
+note 004ECEFC Called in every frame: result is 0 if the actor wasn't updated, 1 if it died and 2 otherwise.
+note 004ECEAC Called when the actor is created, with its own heap as the current one.
+note 004ECF08 Called right after init.
+note 004ECF00 Another actor tells this one something; what the number means is up to the actor.
+note 004ECF80 Called in every frame with the event that is running, or NULL.
+note ActorTable All actors by number. An actor's id has its place here in the upper 10 bits and a serial number below.
+note 004C43E0 The actor is created at the next calc.
+note 004C4C80 Actors are updated in the order of their profiles' numbers.
+note 004C4D6C Tells all actors that are bound to a flag of the map that it was set or cleared.
+note sead::HeapMgr Nintendo's sead::HeapMgr: all root heaps, and the current heap of each thread.
+note 0010E2A4 The heap that an address lies in, or NULL.
+note 0010983C Returns the heap that was the current one before.
+note sead::CriticalSection Nintendo's sead::CriticalSection.
+note sead::Thread Nintendo's sead::Thread.
+note sead::ThreadMgr Nintendo's sead::ThreadMgr.
+note 0010EFDC The main thread, which runs already.
+note 0049BC70 With isJam the thread quits before it handles the messages that already wait.
+note 0049BE9C Only before the thread starts.
+note sead::MessageQueue Nintendo's sead::MessageQueue. Block type 0 waits until there is room, any other gives up.
+note 0048C098 Puts a message in front of all others.
+note sead::BlockingQueue The 3DS library's ring buffer between threads: whoever finds it full or empty can wait.
+note sead::TaskBase Nintendo's sead::TaskBase: a part of the program that the task manager prepares, runs and destroys.
+note sead::TaskMgr Nintendo's sead::TaskMgr.
+note 0049D774 Destroys the children first.
+note 0049DA04 1 preparing, 2 prepared, 4 running, 6 about to be destroyed, 7 destroyed.
+note sead::CalculateTask Nintendo's sead::CalculateTask: a task that is calculated every frame but draws nothing itself.
+note sead::MethodTreeNode Nintendo's sead::MethodTreeNode: a function in the tree of what runs in a frame, with its children.
+note 00109630 Stops the children, too.
+note 0048CF74 Puts the task's function under that of its parent, or right under the root.
+note 0010DA7C heap may be NULL: nullOption 0 and 1 take the heap that the object lies in, 2 none, 3 the current one.
+note EventPlayerHost What an event player asks of the actor that it belongs to, and the one-shot events (effect and sound) that many actors play.
+note 00544004 Name of the event player's data; empty if there is none.
+note 002C4318 The first flag of the actor's placement was set.
+note 002C4328 The second flag of the actor's placement was set.
+note 002C4348 The first flag of the actor's placement was cleared.
+note 002C4358 The second flag of the actor's placement was cleared.
+note Widget A part of a menu on the screen that appears, waits and disappears.
+note LayoutWidget A widget that shows a layout.
+note InOutWidget A widget whose layout has an animation for appearing and one for disappearing.
+note TouchArea Where a widget can be touched and what the pen does there. mFlags: 8 touched, 10h let go inside, 20h let go outside, 40h can be touched.
+note AnimLayout A layout with the animations that play on it.
+note LayoutAnim One of the animations of a layout, as a widget controls it.
+note 0012C85C States: 0 hidden, 1 appearing, 2 going away before it had appeared, 3 waiting, 4 disappearing.
+note 0012C6A4 Called in every frame while the widget waits.
+note 00232384 Moves the animations on and queues the layout for drawing if it changed.
+note 001670E0 Returns true if something in the layout changed.
+note 001672F8 Played backwards from frame 0, the animation starts at its end.
+note 002317C0 Modes: 0 from the start, 1 hold the first frame, 2 backwards, 3 hold the last frame, 4 from mFrame.
+note 00231340 Jumps to where the animation would end.
+note 001B6A48 Shows the widget at once if it is just about to appear.
+note PlayerState mNextState is -2 while no other state is asked for; what the next one needs to know follows it.
+note 002D5AD8 Called just before damage takes the player out of this state.
+note 002D55D0 Asks for another state and returns where its data goes, or NULL if the number is no state.
+note 002D55E8 Starts the fall into a waterfall, lava or a valley if the player is over one.
+note PlayerPart A model that belongs to the player and is only shown at times, such as a thing in Link's hand.
+note ShadowLinkWeapon A weapon or an item that Shadow Link can hold.
+note 003AB8DC Gives the model the same material colors as its owner has.
+note ShadowLinkState What Shadow Link does while it holds one of its weapons. Each weapon has a class of its own that adds states from 10 on.
+note 003B11CC Piyori: dizzy.
+note ShadowLinkStateMgr The state classes of all weapons and which of them is in use.
+note sead::Resource Nintendo's sead::Resource.
+note sead::DirectResource Nintendo's sead::DirectResource, a file that is used as it was loaded.
+note ItemMenu The items on the lower screen: the panels, the X and Y buttons that they are dragged to, and the slider for the shortcut list.
+note ItemPanel One item on the lower screen.
+note ItemButton The X or the Y button on the lower screen with the item that is set to it.
+note ItemDrag The picture of an item while it is moved.
+note ItemSlider Sets how many rows of items are in the shortcut list.
+note 0047A8C4 The place of an item in mPanelsByItem, or -1 if it has none.
+note 004778C8 Returns the panel that the buttons moved to, or -1.
+note 00231598 Lights up the panels of the rows that the slider puts in the shortcut list.
+note 0055696C 0 if the player doesn't have it.
+note 001B6B38 Hides the widget at once if it is about to disappear.
+note 00427688 0 if the player doesn't have it.
+note nw::lyt::Pane Nintendo's nw::lyt::Pane, one part of a layout.
+note MenuMgr Holds the menus and the parts of the lower screen, and shows and hides them.
+note ItemShortCut The list that a button opens during play to change its item quickly.
+note 0045F574 Puts the chosen items on the buttons and hides the list.
+note 003838A8 Some animations have other versions, for example while a shield is held.
+note ItemIcon The picture of an item in a layout; it depends on the item's level.
+note 004EB78C Picks one of the sounds at random, but never the same one twice in a row.
+note 0010DEF0 Nintendo's sead::Heap::appendDisposer_.
+note 0049AFE4 Nintendo's sead::Heap::removeDisposer_.
+field Event 11 bool mEndsOnClear
+field Event 12 bool mCanInterrupt
+field Event 13 s8 mPriority
+field Event 14 S_C_006EE328_14* mStartCallback
+field Event 18 S_C_006EE328_18* mEndCallback
+field Event 1C S_C_006EE328_1C* mActorCallback
+field Event 20 sead::ListNode mWaitingNode
+field Event 28 sead::ListNode mSuspendedNode
+field EventMgr 10 bool mIsCalculating
+field EventMgr 14 sead::ListImpl mWaiting
+field EventMgr 20 s32 mWaitingOffset
+field EventMgr 24 sead::ListImpl mSuspended
+field EventMgr 30 s32 mSuspendedOffset
+field EventMgr 38 sead::ListImpl mReceivers
+field EventMgr 44 Event* mCurrent
+field EventDelegate 4 ActorBase* mObject
+field ActorBase 2C8 sead::Heap* mHeap
+field ActorBase 2CC s32 mId
+field ActorBase 2D0 ActorProfile* mProfile
+field ActorBase 2D4 u8 mRoomParity
+field ActorBase 2D6 bool mIsReady
+field ActorBase 2D7 bool mIsDead
+field ActorBase 2D8 sead::ListNode mListNode
+field ActorBase 2E0 u32 mFlags
+field ActorTable 0 s32 mCapacity
+field ActorTable 4 ActorBase** mActors
+field ActorTable 8 s32 mFreeIndex
+field ActorTable C ActorBase** mEnd
+field ActorTable 10 s32 mSerial
+field ActorTable 14 bool mIsSerialReused
+field ActorMgr 14 sead::Heap* mPlayerHeap
+field ActorMgr 18 sead::Heap* mMassUnitHeap
+field ActorMgr 1C sead::Heap* mMassExpHeap
+field ActorMgr 20 sead::Heap* mSmallHeap
+field ActorMgr 24 sead::Heap* mActorHeap
+field ActorMgr 28 ActorParam* mRequests
+field ActorMgr 2C s32 mRequestCapacity
+field ActorMgr 30 s32 mRequestStart
+field ActorMgr 34 s32 mRequestNum
+field ActorMgr 3DB8C sead::ListImpl mNewActors
+field ActorMgr 3DB98 s32 mNewActorsOffset
+field ActorMgr 3DB9C sead::ListImpl mDeadActors
+field ActorMgr 3DBA8 s32 mDeadActorsOffset
+field ActorMgr 3DBAC sead::ListImpl mActors
+field ActorMgr 3DBB8 s32 mActorsOffset
+field ActorMgr 3DBBC ActorTable mTable
+field ActorMgr 3DBD4 s32 mNewId
+field ActorMgr 3DBDC ActorProfile* mCurrentProfile
+field ActorMgr 3DBE0 s32 mCurrentId
+field ActorMgr 3DBEC s32 mMassHeapSide
+field EventMgr 48 u32 mFlags[32]
+field ActorBase 4 ActorProfile* mParamProfile
+field ActorBase 8 sead::Vector3f mStartPosition
+field ActorBase 14 sead::Vector3f mStartScale
+field ActorBase 20 s32 mStartAngleX
+field ActorBase 24 s32 mStartAngleY
+field ActorBase 28 s32 mStartAngleZ
+field ActorBase 2C s16 mArgs[4]
+field ActorBase 34 u8 mFlagKinds[2]
+field ActorBase 36 u16 mFlagNums[2]
+field ActorBase 3A u8 mAppearFlagKind
+field ActorBase 3B u8 mEraseFlagKind
+field ActorBase 3C u16 mAppearFlagNum
+field ActorBase 3E u16 mEraseFlagNum
+field ActorBase 40 u8 mRailMode
+field ActorBase 41 u8 mRailSpeedKind
+field ActorBase 42 u16 mRailWaitFrames
+field ActorBase 44 u16 mRailTurnFrames
+field ActorBase 46 u16 mRailMoveFrames
+field ActorBase 50 s32 mParentId
+field ActorBase 54 s16 mRoom
+field ActorBase 58 s16 mPlacementId
+field ActorBase 2C0 sead::SafeString* mModelName
+field EventDelegate 8 s32 mFunction
+field EventDelegate C s32 mAdjust
+field sead::ThreadMgr 20 sead::Thread* mMainThread
+field sead::ThreadMgr 24 sead::ThreadLocalStorage mCurrentThread
+field sead::Thread 10 sead::SafeString mName
+field sead::Thread 54 s32 mStackSize
+field sead::Thread 58 sead::ListNode mListNode
+field sead::Thread 60 sead::Thread* mSelf
+field sead::Thread 68 sead::Heap* mCurrentHeap
+field sead::Thread 6C u8 mBlockType
+field sead::Thread 70 s32 mQuitMessage
+field sead::Thread 74 s32 mId
+field sead::Thread 78 s32 mState
+field sead::Thread 80 void* mStack
+field sead::Thread 84 s32 mPriority
+field sead::Thread 88 s32 mCore
+field sead::BlockingQueue 0 s32* mBuffer
+field sead::BlockingQueue 20 s32 mCapacity
+field sead::TaskBase 10 sead::TreeNode* mParentNode
+field sead::TaskBase 14 sead::TreeNode* mChildNode
+field sead::TaskBase 18 sead::TreeNode* mNextNode
+field sead::TaskBase 1C sead::TreeNode* mPrevNode
+field sead::TaskBase 20 sead::TaskBase* mNodeObject
+field sead::TaskBase 24 sead::SafeString mName
+field sead::TaskBase 2C s32 mParameter
+field sead::TaskBase 34 sead::ListNode mListNode
+field sead::TaskBase 3C sead::TaskBase* mListObject
+field sead::TaskBase 40 sead::ListImpl* mList
+field sead::TaskBase 44 sead::HeapArray mHeapArray
+field sead::TaskBase 5C sead::TaskMgr* mTaskMgr
+field sead::TaskBase 60 u8 mState
+field sead::TreeNode 0 sead::TreeNode* mParent
+field sead::TreeNode 4 sead::TreeNode* mChild
+field sead::TreeNode 8 sead::TreeNode* mNext
+field sead::TreeNode C sead::TreeNode* mPrev
+field sead::TreeNode 10 sead::TaskBase* mObject
+field sead::TaskMgr 4 sead::CriticalSection mCriticalSection
+field sead::CalculateTask 6C sead::MethodTreeNode mCalcNode
+field sead::TaskConstructArg 4 sead::TaskMgr* mTaskMgr
+field sead::TaskConstructArg 8 s32 mParameter
+field sead::MethodTreeMgr 4 sead::CriticalSection mCriticalSection
+field sead::MethodTreeNode 20 sead::MethodTreeNode* mNodeObject
+field sead::MethodTreeNode 24 sead::SafeString mName
+field sead::MethodTreeNode 3C sead::CriticalSection* mCriticalSection
+field sead::MethodTreeNode 44 s32 mPauseFlag
+field Widget C s8 mPrevState
+field Widget D s8 mState
+field Widget E s8 mNextState
+field Widget F u8 mPriority
+field Widget 14 TouchArea* mTouchArea
+field Widget 18 s32 mFlags
+field LayoutWidget 1C AnimLayout* mLayout
+field AnimLayoutTrack 14 f32 mFrame
+field AnimLayoutTrack 18 f32 mPrevFrame
+field AnimLayoutTrack 1C f32 mRate
+field AnimLayoutTrack 20 f32 mEndFrame
+field AnimLayoutTrack 24 s32 mLoopCount
+field AnimLayoutTrack 28 bool mIsLoop
+field AnimLayoutTrack 34 bool mIsChanged
+field AnimLayoutTrack 35 bool mIsPlaying
+field AnimLayout 4 AnimLayout* mParent
+field AnimLayout 8 s32 mTrackNum
+field AnimLayout C AnimLayoutTrack* mTracks
+field AnimLayout 24 sead::FixedSafeString<64> mName
+field AnimLayout 70 u8 mFlags
+field LayoutAnim 0 u16 mMode
+field LayoutAnim 2 s16 mIndex
+field LayoutAnim 4 f32 mFrame
+field LayoutAnim 8 AnimLayout* mLayout
+field TouchArea 14 u8 mPriority
+field TouchArea 16 u16 mFlags
+field InOutWidget 20 u16 mInMode
+field InOutWidget 22 s16 mInAnim
+field InOutWidget 24 f32 mInFrame
+field InOutWidget 28 AnimLayout* mInLayout
+field InOutWidget 2C u16 mOutMode
+field InOutWidget 2E s16 mOutAnim
+field InOutWidget 30 f32 mOutFrame
+field InOutWidget 34 AnimLayout* mOutLayout
+field PlayerStateChange 0 s16 mPrevState
+field PlayerStateChange 2 s16 mState
+field PlayerStateChange 4 u8 mPrevGroup
+field PlayerStateChange 5 u8 mGroup
+field PlayerStateArg 0 PlayerObject* mPlayer
+field PlayerStateMgr 10 PlayerObject* mPlayer
+field PlayerStateMgr 40 s16 mPrevState
+field PlayerStateMgr 42 s16 mState
+field PlayerStateMgr 44 s32 mStateTimer
+field PlayerStateMgr 48 PlayerState* mCurrentState
+field PlayerState 4 s16 mNextState
+field PlayerState 28 PlayerObject* mPlayer
+field PlayerState 30 sead::Vector3f* mPosition
+field PlayerState 34 sead::Vector3f* mVelocity
+field PlayerState 3C s32* mAngle
+field PlayerPart 4 ActorModel* mModel
+field PlayerPart C u32 mSavedColors[3]
+field PlayerPart 18 bool mIsShown
+field ShadowLinkWeapon 4 EnemyShadowLink* mOwner
+field ShadowLinkWeapon D bool mIsVisible
+field ShadowLinkState 4 EventPlayer mEventPlayer
+field ShadowLinkState 48 EnemyShadowLink* mOwner
+field ShadowLinkState 4C s32 mWaitTime
+field ShadowLinkState 64 sead::SafeString mEventPlayerName
+field ShadowLinkStateMgr 0 EnemyShadowLink* mOwner
+field ShadowLinkStateMgr 4 ShadowLinkState* mCurrentState
+field ItemPanel E0 s8 mItem
+field ItemPanel E1 bool mHasItem
+field ItemPanel E3 bool mIsSelected
+field ItemButton E4 s8 mItem
+field ItemDrag AC f32 mTargetX
+field ItemDrag B0 f32 mTargetY
+field ItemDrag B4 s8 mItem
+field ItemMenu 114 u8 mMessageRequest
+field ItemMenu 115 s8 mMessageItem
+field ItemMenu 118 ItemPanel* mPanelsByItem[20]
+field ItemMenu 168 ItemPanel* mPanels[20]
+field ItemMenu 1F4 ItemButton* mButtonX
+field ItemMenu 1F8 ItemButton* mButtonY
+field ItemMenu 200 ItemDrag* mDrag
+field ItemMenu 204 ItemDrag* mSwapDrag
+field ItemMenu 208 ItemSlider* mSlider
+field ItemMenu 298 s32 mWaitTimer
+field ItemMenu 308 s8 mSelected
+field ItemMenu 309 s8 mLastSelected
+field ItemMenu 30A s8 mGrabbed
+field ItemMenu 30B s8 mNewPanel
+field ItemMenu 30E bool mIsShown
+field ItemMenu 314 EventPlayer* mEventPlayer
+field ItemMenu 318 sead::Vector3f mEffectPosition
+field nw::lyt::Pane 1C sead::Vector3f mTranslate
+field nw::lyt::Pane 44 u8 mFlags
+field TouchArea 4 nw::lyt::Pane* mPane
+field ShadowLinkModel 10 EnemyShadowLink* mOwner
+field sead::DirectResource 14 u8* mRawData
+field sead::DirectResource 18 u32 mRawSize
+field sead::DirectResource 1C u32 mBufferSize
+field sead::DirectResource 20 u32 mSettingFlag
+slot Event 10 void start()
+slot Event 14 void suspend()
+slot Event 18 void resume()
+slot Event 1C bool calc()
+slot Event 20 void end()
+slot Event 24 void cancel()
+slot Event 28 void abort()
+slot Event 2C bool isActorActive(ActorBase* actor)
+slot ActorBase 08 void onReady()
+slot ActorBase 14 void init()
+slot ActorBase 18 bool preCalc()
+slot ActorBase 1C void calc()
+slot ActorBase 20 void postCalc(s32 result)
+slot ActorBase 24 void onRoomLeave(s32 kind, s32 roomParity)
+slot ActorBase 28 void onEventCalc(Event* event)
+slot sead::Thread 0C bool sendMessage(s32 message, s32 blockType)
+slot sead::Thread 14 void start()
+slot sead::Thread 18 void quit(bool isJam)
+slot sead::Thread 1C void waitDone()
+slot sead::Thread 20 void quitAndDestroySingleThread()
+slot sead::Thread 24 void quitAndWaitDoneSingleThread(bool isJam)
+slot sead::Thread 3C void calc(s32 message)
+slot sead::CalculateTask 10 void pauseCalc(bool isPaused)
+slot sead::CalculateTask 14 void pauseDraw(bool isPaused)
+slot sead::CalculateTask 18 void pauseCalcRec(bool isPaused)
+slot sead::CalculateTask 28 void prepare()
+slot sead::CalculateTask 2C void enterCommon()
+slot sead::CalculateTask 30 void enter()
+slot sead::CalculateTask 34 void exit()
+slot sead::CalculateTask 3C void attachCalcImpl()
+slot sead::CalculateTask 40 void attachDrawImpl()
+slot sead::CalculateTask 44 void detachCalcImpl()
+slot sead::CalculateTask 48 void detachDrawImpl()
+slot sead::CalculateTask 50 sead::MethodTreeNode* getMethodTreeNode(s32 methodType)
+slot EventPlayerHost 00 f32* getJointMatrix(const char* name)
+slot EventPlayerHost 24 sead::SafeString* getEventPlayerName()
+slot EventPlayerHost 28 f32* getMatrix()
+slot EventPlayerHost 2C sead::Vector3f* getScale()
+slot EventPlayerHost 30 void playBreak()
+slot EventPlayerHost 34 s32 playValley()
+slot EventPlayerHost 38 void playWaterFall()
+slot EventPlayerHost 3C void playLavaFall()
+slot EventPlayerHost 40 s32 playIceBreak()
+slot EventPlayerHost 44 s32 playHammerBreak()
+slot EventPlayerHost 48 void playOnSw0()
+slot EventPlayerHost 4C void playOnSw1()
+slot EventPlayerHost 50 void playOffSw0()
+slot EventPlayerHost 54 void playOffSw1()
+slot Widget 08 void updateLayout()
+slot Widget 0C void update()
+slot Widget 14 void startIn()
+slot Widget 18 bool isInDone()
+slot Widget 1C void startInCancel()
+slot Widget 20 bool isInCancelDone()
+slot Widget 24 void startWait()
+slot Widget 28 void updateWait()
+slot Widget 2C void startOut()
+slot Widget 30 bool isOutDone()
+slot Widget 34 void onHidden()
+slot PlayerState 10 void enter(PlayerStateChange* change)
+slot PlayerPart 08 void loadModel()
+slot PlayerPart 0C void clearModel()
+slot PlayerPart 10 void calc(PlayerObject* player)
+slot PlayerPart 14 void setColor(s32 kind, void* color)
+slot PlayerPart 1C void restoreColor(s32 kind)
+slot ShadowLinkWeapon 00 void update()
+slot ShadowLinkWeapon 04 void loadModel()
+slot ShadowLinkWeapon 08 void onTakeOut()
+slot ShadowLinkWeapon 0C void updateModel()
+slot ShadowLinkWeapon 10 void use(s32 a1)
+slot ShadowLinkWeapon 14 void onPutAway()
+slot ShadowLinkWeapon 18 void setModelVisible(bool isVisible)
+slot ShadowLinkState 5C void enterWait()
+slot ShadowLinkState 60 void executeWait()
+slot ShadowLinkState 64 void exitWait()
+slot ShadowLinkState 68 void enterAway()
+slot ShadowLinkState 6C void executeAway()
+slot ShadowLinkState 70 void exitAway()
+slot ShadowLinkState 74 void enterReaction()
+slot ShadowLinkState 78 void executeReaction()
+slot ShadowLinkState 7C void exitReaction()
+slot ShadowLinkState 80 void enterDie()
+slot ShadowLinkState 84 void executeDie()
+slot ShadowLinkState 88 void exitDie()
+slot ShadowLinkState 8C void enterApproach()
+slot ShadowLinkState 90 void executeApproach()
+slot ShadowLinkState 94 void exitApproach()
+slot ShadowLinkState 98 void enterAttack()
+slot ShadowLinkState 9C void executeAttack()
+slot ShadowLinkState A0 void exitAttack()
+slot ShadowLinkState A4 void enterPiyori()
+slot ShadowLinkState A8 void executePiyori()
+slot ShadowLinkState AC void exitPiyori()
+slot ShadowLinkState B0 void enterTornadoPiyori()
+slot ShadowLinkState B4 void executeTornadoPiyori()
+slot ShadowLinkState B8 void exitTornadoPiyori()
+slot ShadowLinkState BC void enterBoomerangPull()
+slot ShadowLinkState C0 void executeBoomerangPull()
+slot ShadowLinkState C4 void exitBoomerangPull()
+slot ShadowLinkState C8 void enterEventResult()
+slot ShadowLinkState CC void executeEventResult()
+slot ShadowLinkState D0 void exitEventResult()
+slot Widget 10 void draw(S_002C0E38* a1, S_00403DDC* a2)
+slot PlayerState 14 void execute(PlayerStateId state, s32 a2)
+slot PlayerState 18 void onEventCalc(s32 a1)
+slot PlayerState 20 void onDamage()
+slot ShadowLinkState D4 StateMachineBase* getStateMachine()
+slot ShadowLinkState 104 bool isState(s32 state)
+slot ShadowLinkState 138 bool changeState(s8 state, s32 isForced)
+slot ShadowLinkState 13C bool canChangeState(s32 state, s32 isForced)
+slot sead::DirectResource 14 s32 getLoadDataAlignment()
+slot sead::DirectResource 18 void doCreate(u8* buffer, u32 size, sead::Heap* heap)
+func 0010E2A4 sead::Heap* sead::HeapMgr::findContainHeap(void* address)
+func 0010983C sead::Heap* sead::HeapMgr::setCurrentHeap(sead::Heap* heap)
+func 0010DB24 void createThreadMgr(sead::Heap* heap)
+func 0010C0B8 void sead::CriticalSection::lock()
+func 0010EEE0 void sead::CriticalSection::unlock()
+func 003CD8E0 bool sead::CriticalSection::tryLock()
+func 00502768 Event::Event(sead::SafeString* name, s8 priority, bool endsOnClear)
+func 004CD6EC EventMgr* createEventMgr(sead::Heap* heap)
+func 004CDBEC void EventMgr::calc()
+func 004CD4D4 void EventMgr::clear()
+func 004CDDEC bool EventMgr::request(Event* event, bool canInterrupt)
+func 004CDB2C bool EventMgr::cancel(Event* event)
+func 004CD6A4 bool EventMgr::end(Event* event)
+func 004CDA44 bool EventMgr::endAndStartNext(Event* event)
+func 004CD668 void EventMgr::remove(Event* event)
+func 004CD960 bool EventMgr::startNext()
+func 00584B94 bool EventMgr::isFlagOn(u16 flag)
+func 004CDF40 void EventMgr::setFlag(u16 flag, bool isOn)
+func 004CDF88 bool EventMgr::isAnyFlagOn(u16 first, u16 last)
+func 004CDA10 void EventMgr::setFlagByIndex(s32 index, bool isOn)
+func 00120B44 u16 getEventFlagIndex(u16 flag)
+func 00584B1C bool EventMgr::isActorActive(ActorBase* actor)
+func 004ED00C ActorBase::ActorBase(ActorParam* param)
+func 004ECF6C void ActorBase::registerEventReceiver()
+func 00588BF0 bool ActorBase::isFlagOn(s32 index)
+func 00588C14 void ActorBase::setFlag(s32 index, bool isOn)
+func 0052FD7C void ActorTable::forEach(void* func, void* arg)
+func 001E5884 void ActorTable::add(ActorBase* actor)
+func 001E5810 void ActorTable::remove(ActorBase* actor)
+func 001E5A50 ActorTable::ActorTable(sead::Heap* heap, s32 capacity)
+func 001E5B00 ActorTable::~ActorTable()
+func 004C4D6C void ActorMgr::onFlagChange(s32 num, s32 kind, bool isOn)
+func 004C5100 void ActorMgr::calc()
+func 004C4884 ActorBase* ActorMgr::createActor(ActorParam* param, bool isImmediate)
+func 004C4AF4 ActorBase* ActorMgr::spawn(ActorParam* param, s32 list)
+func 004C43E0 void ActorMgr::requestSpawn(ActorParam* param)
+func 004C4C80 void ActorMgr::insertActor(ActorBase* actor)
+func 004C4674 void ActorMgr::deleteDeadActors()
+func 004C45C4 void ActorMgr::removeDeadActors()
+func 004C5080 void ActorMgr::discardNewActors()
+func 004C5070 void ActorMgr::cancelRequests()
+func 004C4364 void ActorMgr::removeAll()
+func 004C4FF8 void ActorMgr::removeRoomActors(s32 roomParity)
+func 004C4870 void removeActor(ActorBase* actor, s32 a2)
+func 004C505C void removeRoomActor(ActorBase* actor, s32 roomParity)
+func 004C4808 void createActorMgr(sead::Heap* heap)
+func 004C5B2C ActorMgr::ActorMgr()
+func 004C5C80 ActorMgr::~ActorMgr()
+func 004C4F6C void ActorMgr::createActorHeap(ActorHeap* heap, bool isMass)
+func 004C5030 void ActorMgr::destroyActorHeap(ActorHeap* heap)
+func 004C58F0 void ActorMgr::init(sead::Heap* heap)
+func 004C4708 void ActorMgr::createMassHeap(bool isExpHeap)
+func 00522C70 s32 func_00522C70(S_001053A8___* a0, s32 room)
+func 00522D28 s32 func_00522D28(S_001053A8___* a0, s32 room)
+func 00522E00 s32 func_00522E00(S_001053A8___* a0)
+func 0010E1C8 void sead::ThreadMgr::init(sead::Heap* heap)
+func 0010E1CC void sead::ThreadMgr::createMainThread(sead::Heap* heap)
+func 0010E294 s32 sead::ThreadLocalStorage::getValue()
+func 0010EDBC void sead::ThreadLocalStorage::setValue(s32 value)
+func 0049BE9C void sead::Thread::setCore(s32 core)
+func 0010F8E8 void sead::MessageQueue::allocate(s32 capacity, sead::Heap* heap)
+func 0010F924 void sead::MessageQueue::init()
+func 0048C098 bool sead::MessageQueue::jam(s32 message, s32 blockType)
+func 0048C0C0 void sead::MessageQueue::free()
+func 0048C11C bool sead::MessageQueue::push(s32 message, s32 blockType)
+func 0048C144 sead::MessageQueue* sead::MessageQueue::destroy()
+func 00676328 bool sead::BlockingQueue::tryPush(s32 item)
+func 0067660C void sead::BlockingQueue::push(s32 item)
+func 00676478 bool sead::BlockingQueue::tryPushFront(s32 item)
+func 006763A8 void sead::BlockingQueue::pushFront(s32 item)
+func 00676530 s32 sead::BlockingQueue::pop()
+func 0067629C bool sead::BlockingQueue::tryPop(s32* out)
+func 001103B0 void sead::BlockingQueue::init(s32* buffer, s32 capacity)
+func 006766E8 void sead::BlockingQueue::finalize()
+func 0010BA60 void sead::TreeNode::clearLinks()
+func 0049FCE8 void sead::TreeNode::detachAll()
+func 0049D774 void sead::TaskMgr::doDestroyTask(sead::TaskBase* task)
+func 0049D83C void sead::TaskMgr::destroyTaskSync(sead::TaskBase* task)
+func 0049DA04 bool sead::TaskMgr::changeTaskState(sead::TaskBase* task, s32 state)
+func 0010961C void sead::MethodTreeNode::lock()
+func 00109698 void sead::MethodTreeNode::unlock()
+func 00490A18 void sead::MethodTreeNode::pushBackChild(sead::MethodTreeNode* child)
+func 00490C38 void sead::MethodTreeNode::detachAll()
+func 0049F7D4 void sead::TaskBase::enterCommon()
+func 0049FA68 void sead::TaskBase::exit()
+func 0049FA6C void sead::TaskBase::enter()
+func 0049FA70 void sead::TaskBase::onEvent()
+func 00580850 sead::MethodTreeMgr* sead::TaskBase::getMethodTreeMgr()
+func 0051E300 bool Widget::isActive()
+func 0016739C void LayoutWidget::init(const sead::SafeString& name, LayoutTextSearcher* textSearcher)
+func 00232384 void LayoutWidget::updateLayout()
+func 0012C718 void LayoutWidget::requestOut()
+func 00533078 s32 LayoutWidget::playSE(const sead::SafeString& name, SoundHandle* handle)
+func 001670E0 bool AnimLayout::apply()
+func 001682A8 void AnimLayout::advance()
+func 001683EC void AnimLayout::stopAll()
+func 001673D0 void AnimLayout::load(const sead::SafeString& name, LayoutTextSearcher* textSearcher)
+func 001672F8 AnimLayoutTrack* AnimLayout::play(s32 index, f32 frame, f32 rate)
+func 00168260 void AnimLayout::stop(s32 index)
+func 001681E4 void AnimLayout::markChanged()
+func 002317C0 AnimLayoutTrack* LayoutAnim::play(f32 rate)
+func 00231524 void LayoutAnim::showLastFrame()
+func 002313DC void LayoutAnim::showFirstFrame()
+func 00231448 void LayoutAnim::stop()
+func 00231340 void LayoutAnim::finish()
+func 002316CC void LayoutAnim::setFrame(f32 frame)
+func 00532C78 bool LayoutAnim::isPlaying()
+func 002C00A8 void TouchArea::reset()
+func 001B6C2C s32 InOutWidget::requestIn()
+func 001B6A48 bool InOutWidget::skipIn()
+func 002908B8 bool PlayerStateMgr::applyStateChange()
+func 002D55E8 bool PlayerState::checkFall()
+func 002D5350 void PlayerState::playMoveAnim(bool isUpperBodyBusy, PlayerAnimId anim, f32 speed)
+func 002D56A8 void PlayerState::moveByStick(f32 rate)
+func 002D57FC void PlayerState::playFootstep(s32 anim, f32 volume)
+func 002D5320 void PlayerState::clearNextState()
+func 002D42E8 void PlayerPart::saveColors()
+func 002D439C void PlayerPart::setModelScale(sead::Vector3f* scale)
+func 003AB8DC void ShadowLinkWeapon::copyColors(ActorModel* model)
+func 003AB994 void ShadowLinkWeapon::copyVisibility(ActorModel* model)
+func 003ABB24 bool ShadowLinkStateMgr::changeWeapon(s32 weapon, s32 isForced)
+func 002C40E4 void EventPlayerHost::createEventPlayer(Actor* actor)
+func 0047A8C4 s32 getItemPanelIndex(s32 item)
+func 00478A6C s32 ItemMenu::swapPanels(s32 a, s32 b)
+func 00478CB8 void ItemMenu::select(s32 index, u8 a2)
+func 00479214 void ItemMenu::updatePanels(bool a1)
+func 00479404 void ItemMenu::updateButtonItems()
+func 00479548 void ItemMenu::setCursorPane(s32 index)
+func 0047A260 s32 ItemMenu::placeCursor(s32 index)
+func 0047A9DC void ItemMenu::showPanels(s32 a1)
+func 0047AE74 void ItemMenu::hidePanels()
+func 0047B5E4 void ItemMenu::updateShortCut()
+func 00231598 void ItemMenu::markShortCutPanels()
+func 004778C8 s32 ItemMenu::selectByButtons()
+func 00427688 s32 getItemLevel(s32 item)
+func 0055696C s32 PlayerMgr::getItemLevel(s32 item)
+func 00556AA8 s32 PlayerMgr::getButtonItem(s32 button)
+func 003616D4 bool PlayerMgr::setButtonItem(s32 button, s32 item)
+func 001B6B38 bool InOutWidget::skipOut()
+func 003FF898 void nw::lyt::Pane::appendChild(nw::lyt::Pane* child)
+func 003FF8D0 void nw::lyt::Pane::insertChild(nw::lyt::Pane* next, nw::lyt::Pane* child)
+func 003FF904 void nw::lyt::Pane::removeChild(nw::lyt::Pane* child)
+func 003FFE6C void nw::lyt::Pane::setTranslate(sead::Vector3f* translate)
+func 00167E04 void AnimLayout::setPaneVisible(nw::lyt::Pane* pane, s32 isVisible)
+func 005229AC nw::lyt::Pane* AnimLayout::findPane(const sead::SafeString& name)
+func 005438D8 nw::lyt::Pane* TouchArea::findPane(const sead::SafeString& name)
+func 0051BF44 void MenuMgr::showItemMessage(s8 item, bool isRestarted)
+func 0051B670 void MenuMgr::hideMessage()
+func 0058E15C bool MenuMgr::isItemMessageShown()
+func 0045FCA4 bool ItemShortCut::decide()
+func 0045F574 void ItemShortCut::close()
+func 00539200 bool SoundHandle::isAttached()
+func 003838A8 s32 ShadowLinkModel::getAnimIndex(s32 anim)
+func 003840A0 bool ShadowLinkModel::isAnim(s32 anim)
+func 003842C0 void ShadowLinkModel::playAnim(s32 anim, s32 blendFrame, s32 isChecked)
+func 0031B6A0 void ItemIcon::setItem(s32 item, s32 a2)
+func 0031BEC0 s32 ItemIcon::setSelected(s32 isSelected)
+func 0028F1FC bool isRunSpeed(f32 speed)
+func 0028F2B8 bool isWalkSpeed(f32 speed)
+func 004EB78C void SoundMgr::playFootstep(f32 volume)
+func 0010DEF0 void appendDisposer(sead::Heap* heap, sead::IDisposer* disposer)
+func 0049AFE4 void removeDisposer(sead::Heap* heap, sead::IDisposer* disposer)
+var 00715434 sead::IDisposer* sThreadMgrDisposer
+var 00706E20 ActorMgr* sActorMgr
+var 00706E24 sead::IDisposer* sActorMgrDisposer
+var 0070B728 EventMgr* sEventMgr
+var 0070B72C sead::IDisposer* sEventMgrDisposer
+var 00715210 sead::HeapMgr* sHeapMgr
+var 00715430 sead::ThreadMgr* sThreadMgr
+var 007142C8 MenuMgr* sMenuMgr
+same S_0010E1C8 sead::ThreadMgr
+same S_0028F220 PlayerStateMgr
+same S_0044D0EC MenuMgr
+same S_00580850 sead::MethodTreeMgr
+same S_004CD7C8 EventReceiver
+field EventReceiver 18 EventReceiver* mSelf
+field EventReceiver 20 EventDelegate* mDelegate
+field EventReceiver 24 EventDelegate mDefaultDelegate
+field ActorBase 2E4 EventReceiver mEventReceiver
+func 004CD7C8 void EventMgr::addReceiver(EventReceiver* receiver)
+func 004CD878 void EventMgr::removeReceiver(EventReceiver* receiver)

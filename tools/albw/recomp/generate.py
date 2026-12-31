@@ -28,6 +28,7 @@ import analyze  # noqa: E402
 import emit_arm  # noqa: E402
 import emit_thumb  # noqa: E402
 from emit_arm import Unsupported  # noqa: E402
+import decomp_code  # noqa: E402
 
 
 class Region:
@@ -38,6 +39,9 @@ class Region:
         self.gotos = set()
         self.interpret = {}   # address -> reason
         self.name = 'R_%08X_%d' % (entry, thumb)
+        # A decompiled function's (decomp_code.py): the analyzer its code is in, the game's functions it stands for
+        # (address, thumb), the first one's address and the recompiled regions it takes the place of
+        self.an, self.aliases, self.game, self.old = None, [], None, []
 
 
 class Flow:
@@ -59,6 +63,9 @@ class Flow:
 
     def dispatch(self):
         return 'goto dispatch;'
+
+    def literal(self, address):
+        return self.region.an.literal(address) if self.region.an else None
 
 
 def build_region(an, entry, thumb):
@@ -92,6 +99,7 @@ def build_region(an, entry, thumb):
 
 
 def instruction_body(an, region, a):
+    an = region.an or an
     rec = region.insns[a]
     flow = Flow(region, a)
     raw = an.word(a) if not region.thumb else struct.unpack_from('<H', an.code, a - an.base)[0]
@@ -120,6 +128,7 @@ def instruction_body(an, region, a):
 
 
 def render_region(an, region):
+    an = region.an or an
     order = sorted(region.insns)
     bodies = {a: instruction_body(an, region, a) for a in order}
     # Fallthrough into an address emitted elsewhere (or outside the region).
@@ -155,6 +164,8 @@ def render_region(an, region):
         out.append('    u32 %s;' % ', '.join('f%s = c.%s' % (f, f) for f in flags))
     out.append('    u64 tk = c.ticks;')
     out += ['dispatch:', '    switch (c.r[15]) {']
+    for pc, thumb in region.aliases:   # called at its address in the game (Thumb code there is ARM code here)
+        out.append('    case 0x%08Xu: %sgoto L_%08X;' % (pc, 'c.thumb = 0; ' if thumb else '', region.entry))
     for pc in sorted(region.resume):
         if pc in region.insns:
             out.append('    case 0x%08Xu: goto L_%08X;' % (pc, pc))
@@ -241,11 +252,19 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
         for pc in sorted(region.resume):
             if pc in region.insns:
                 owner.setdefault((pc, region.thumb), region)
+        for pc, thumb in region.aliases:
+            owner[(pc, bool(thumb))] = region
     shards, current, size = [], [], 0
     if shard_span:
         buckets = collections.defaultdict(list)
+        after = (an.text_end - an.base) // shard_span + 1
         for item in rendered:
-            buckets[(item[0].entry - an.base) // shard_span].append(item)
+            region = item[0]
+            if region.an is None or region.game is not None:   # (a decompiled function: where the game's is)
+                key = ((region.entry if region.an is None else region.game) - an.base) // shard_span
+            else:
+                key = after + (region.entry - region.an.base) // shard_span % 16
+            buckets[key].append(item)
         shards = [buckets[k] for k in range(max(buckets) + 1)]
     else:
         for item in rendered:
@@ -267,9 +286,9 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
         for region, text in shard:
             lines += text
             lines.append('')
-            for pc in sorted(region.resume):
-                if owner.get((pc, region.thumb)) is region:
-                    entries.append('    {0x%08Xu, %du, %s},' % (pc, region.thumb, region.name))
+            for pc, thumb in [(pc, region.thumb) for pc in sorted(region.resume)] + region.aliases:
+                if owner.get((pc, bool(thumb))) is region:
+                    entries.append('    {0x%08Xu, %du, %s},' % (pc, thumb, region.name))
         lines += ['} // namespace', '',
                   'extern const AlbwAot::Entry albw_aot_shard_%d[] = {' % index] + (entries or ['    {0u, 0u, nullptr},']) + \
                  ['};', 'extern const AlbwAot::u32 albw_aot_shard_%d_size = %du;' % (index, len(entries)), '']
@@ -295,8 +314,9 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
     # Each function's code by its entry, as runs of nearby instructions (a function may jump to code far
     # away, a shared tail, so one range would take in much of the game): alinkbetweenscreens interprets the
     # functions a game mod's code patch changes (native/runtime/dispatch.cpp).
+    # A decompiled function has the runs of the game's own code that it stands for, and the texts it has copies of.
     spans = []
-    for region in regions:
+    for region in [r for q in regions for r in (q.old if q.an else [q])]:
         lo = hi = None
         for a in sorted(region.insns):
             end = a + region.insns[a]['size']
@@ -308,10 +328,15 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
             lo, hi = a, end
         if lo is not None:
             spans.append('    {0x%08Xu, %du, 0x%08Xu, 0x%08Xu},' % (region.entry, region.thumb, lo, hi))
+    for region in regions:
+        if region.an and region.aliases:
+            spans += ['    {0x%08Xu, %du, 0x%08Xu, 0x%08Xu},' % (*region.aliases[0], lo, hi)
+                      for lo, hi in decomp_code.text_spans(an, region)]
     registry += ['const RegionSpan kRegionSpans[] = {'] + (spans or ['    {0u, 0u, 0u, 0u},']) + ['};']
     registry.append('const u32 kRegionSpanCount = %du;' % len(spans))
     registry.append('} // namespace AlbwAot')
     write_if_changed(out_dir / 'aot_registry.cpp', '\n'.join(registry) + '\n')
+    write_if_changed(out_dir / 'aot_decomp.cpp', decompiled(regions))
 
     reasons = collections.Counter()
     for region in regions:
@@ -324,9 +349,32 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
         'resume_points': sum(1 for r in owner.values()),
         'interpreted_instructions': sum(len(r.interpret) for r in regions),
         'interpreted_by_reason': reasons.most_common(),
+        'decompiled': sum(len(r.aliases) for r in regions if r.an),
+        'recompiled': sum(1 for r in regions if not r.an),
     }
     (out_dir / 'stats.json').write_text(json.dumps(stats, indent=1))
     return stats
+
+
+def decompiled(regions):
+    """aot_decomp.cpp: what the decompiled functions need besides their code (aot_generated.h, Decomp)."""
+    code = next((r.an for r in regions if r.an), None)
+    out = ['// Generated by tools/albw/recomp/generate.py. Do not edit.', '#include "aot_generated.h"', '', 'namespace AlbwAot {']
+    if code is None:
+        return '\n'.join(out + ['const Decomp kDecomp = {};', '} // namespace AlbwAot', ''])
+    words, runs = [], []
+    for address, size in code.constants:
+        size = size + 3 & ~3
+        runs.append('    {0x%08Xu, %du},' % (address, size // 4))
+        words += struct.unpack_from('<%dI' % (size // 4), code.code + bytes(4), address - code.base)
+    pieces = decomp_code.functions(code, regions)
+    out += ['static const u32 words[] = {'] + ['    ' + ', '.join('0x%Xu' % w for w in words[i:i + 16]) + ','
+                                                for i in range(0, len(words), 16)] + ['    0u};']
+    out += ['static const DecompRun runs[] = {'] + runs + ['    {0u, 0u}};']
+    out += ['static const DecompPiece pieces[] = {'] + ['    {0x%08Xu, %du, 0x%08Xu},' % p for p in pieces] + ['    {0u, 0u, 0u}};']
+    out.append('const Decomp kDecomp = {0x%08Xu, 0x%Xu, words, runs, %du, pieces, %du, %du};' % (
+        code.base, code.text_end - code.base, len(runs), len(pieces), sum(len(r.aliases) for r in regions if r.an)))
+    return '\n'.join(out + ['} // namespace AlbwAot', ''])
 
 
 def patchable_instructions(an):

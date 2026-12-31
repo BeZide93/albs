@@ -1,0 +1,174 @@
+class S_0063ADA0 StageRemovedFlags
+class S_0063ADE0 StageMassFlags
+class S_00688AB0 WallCandidateArray
+enum Collision/WallStepState s32 { cWallStepState_Done = 0, cWallStepState_Stopped = 1, cWallStepState_NoWallAbove = 2, cWallStepState_Missed = 3 }
+struct FrescoSegmentArray C
+size StageRemovedFlags 38
+size StageMassFlags C
+size WallCandidateArray 214
+file F_0062F240 Actor/Npc/NpcBlacksmithWifeUraEnterWalk
+file F_0062F744 Actor/Npc/NpcBlacksmithWifeUraExecuteHide
+file F_0062F758 Actor/Npc/NpcBlacksmithWifeUraExecuteWalk
+file F_0062F960 Actor/Npc/NpcMilkBarMasterExecuteEvent
+file F_0062FF7C Actor/Npc/NpcMilkBarMasterEventEndHide
+file F_006300D4 Actor/Npc/NpcMilkBarMasterEnterWalk
+file F_006307CC Actor/Npc/NpcMilkBarMasterExecuteHide
+file F_006307E0 Actor/Npc/NpcMilkBarMasterExecuteWalk
+file F_006309E8 Actor/Npc/NpcTreasureHunterExecuteEvent
+file F_00631004 Actor/Npc/NpcTreasureHunterEventEndHide
+file F_0063115C Actor/Npc/NpcTreasureHunterEnterWalk
+file F_00631854 Actor/Npc/NpcTreasureHunterExecuteHide
+file F_00631868 Actor/Npc/NpcTreasureHunterExecuteWalk
+file F_00631A70 Actor/Npc/NpcInpaExecuteEvent
+file F_0063208C Actor/Npc/NpcInpaEventEndHide
+file F_006321E4 Actor/Npc/NpcInpaEnterWalk
+file F_006326E8 Actor/Npc/NpcInpaExecuteHide
+file F_006326FC Actor/Npc/NpcInpaExecuteWalk
+file F_00632904 Actor/Npc/NpcHildaExecuteEvent
+file F_00632F20 Actor/Npc/NpcHildaEventEndHide
+file F_00633078 Actor/Npc/NpcHildaEnterWalk
+file F_0063357C Actor/Npc/NpcHildaExecuteHide
+file F_00633590 Actor/Npc/NpcHildaExecuteWalk
+file F_00633798 Actor/Npc/NpcHinoxExecuteEvent
+file F_00633DFC Actor/Npc/NpcHinoxEventEndHide
+file F_00633F54 Actor/Npc/NpcHinoxEnterWalk
+file F_00634458 Actor/Npc/NpcHinoxExecuteHide
+file F_0063446C Actor/Npc/NpcHinoxExecuteWalk
+file F_00634674 Actor/Npc/NpcMapleExecuteEvent
+file F_00634C90 Actor/Npc/NpcMapleEventEndHide
+file F_00634DE8 Actor/Npc/NpcMapleEnterWalk
+file F_00635304 Actor/Npc/NpcMapleExecuteHide
+file F_00635318 Actor/Npc/NpcMapleExecuteWalk
+file F_00635520 Actor/Npc/NpcThiefExecuteEvent
+file F_00635B50 Actor/Npc/NpcThiefEventEndHide
+file F_00635CA8 Actor/Npc/NpcThiefEnterWalk
+file F_006361AC Actor/Npc/NpcThiefExecuteHide
+file F_006361C0 Actor/Npc/NpcThiefExecuteWalk
+file F_006363C8 Actor/Npc/NpcZeldaExecuteEvent
+file F_006369E4 Actor/Npc/NpcZeldaEventEndHide
+file F_00636B3C Actor/Npc/NpcZeldaEnterWalk
+file F_00637040 Actor/Npc/NpcZeldaExecuteHide
+file F_00637054 Actor/Npc/NpcZeldaExecuteWalk
+file F_0063725C Actor/Npc/NpcDanpeiExecuteEvent
+file F_00637960 Actor/Npc/NpcDanpeiEventEndHide
+file F_00637AB8 Actor/Npc/NpcDanpeiEnterWalk
+file F_00637FC8 Actor/Npc/NpcDanpeiExecuteHide
+file F_00637FDC Actor/Npc/NpcDanpeiExecuteWalk
+file F_006381E4 Actor/Npc/NpcKinStaExecuteEvent
+file F_00638800 Actor/Npc/NpcKinStaEventEndHide
+file F_00638958 Actor/Npc/NpcKinStaEnterWalk
+file F_00638E5C Actor/Npc/NpcKinStaExecuteHide
+file F_00638E70 Actor/Npc/NpcKinStaExecuteWalk
+file F_00639078 Actor/Npc/NpcMediumExecuteEvent
+file F_00639694 Actor/Npc/NpcMediumEventEndHide
+file F_006397EC Actor/Npc/NpcMediumEnterWalk
+file F_00639CF0 Actor/Npc/NpcMediumExecuteHide
+file F_00639D04 Actor/Npc/NpcMediumExecuteWalk
+file F_00639F0C Actor/Npc/NpcMobmanExecuteEvent
+file F_0063A528 Actor/Npc/NpcMobmanEventEndHide
+file F_0063A680 Actor/Npc/NpcMobmanEnterWalk
+file F_0063AB84 Actor/Npc/NpcMobmanExecuteHide
+file F_0063AB98 Actor/Npc/NpcMobmanExecuteWalk
+file F_0063ADA0 Collision/WallTracerSteps
+file F_0064CB28 Collision/WallTracerStepRight
+note StageRemovedFlags One bit for each actor of a stage that is gone, by its serial number.
+note StageMassFlags One bit for each unit of a mass actor that is gone on this stage or floor.
+note FrescoSegmentArray The segments that the steps along the wall add to, in WallTracer and on the stack.
+note WallStepState Stopped is only told by the step that was stopped itself; where a step went on to another polygon, both become Done and WallStepResult.mRest says how it ended.
+note 0063ADF4 A step in a search of its own: all polygons are back in the lists first.
+note 00649E18 Walks from polygon to polygon and calls itself for the rest at each corner; a corner that turns too far or another object stops it.
+note 0064B4A0 The same as stepRightAnyHeight to the other side.
+note 0064CB28 Like stepRightAnyHeight, but where it ends, the wall must also be as high as the painting; at a slanted edge it goes back to where the wall is high enough.
+note WallCandidateArray The free ones are a list through their first member.
+note 0068906C Returns the length; a zero vector leaves out as it was.
+note 0063AEA8 For moving left: finds the wall for both halves of the painting, pushing it back by what does not fit, and with a model also the segments to draw it with; returns the width that is left over.
+note 0064268C The same as traceLeftFirst for moving right.
+note WallTracer.mSideEnds Where the right and the left end of the painting are on the wall.
+note FrescoSegment.mIsStartAdjusted The wall bends over at a corner next to it, so the start of the upper edge was moved onto its plane.
+note FrescoSegment.mIsBottom Found along the lower edge of the painting, not the upper one; mTopStart and mTopEnd then lie on the upper one, otherwise on the lower one.
+note FrescoSegment.mHasNoTop No segment of the upper edge lies on the same plane, so its upper points were calculated.
+field StageRemovedFlags 0 s32 mFlags[14]
+field StageMassFlags 0 s32 mFlags[3]
+field MapMgr 76A0 StageRemovedFlags* mRemovedFlags
+field MassRemovedFlags 8 StageMassFlags* mStageFlags
+field FrescoSegmentArray 0 s32 mNum
+field FrescoSegmentArray 4 s32 mMax
+field FrescoSegmentArray 8 FrescoSegment* mSegments
+field WallStepResult 24 FrescoSegmentArray* mSegments
+field WallCandidateArray C WallCandidate* mFreeCandidates
+field WallTracer 74 f32 mRestTolerance
+field WallTracer 3B70 sead::Vector3f mSideEnds[2]
+field FrescoSegment 91 bool mIsStartAdjusted
+field FrescoSegment 92 bool mIsEndAdjusted
+field FrescoSegment 93 bool mIsBottom
+field FrescoSegment 98 bool mHasNoTop
+func 0063ADA0 StageRemovedFlags::StageRemovedFlags()
+func 0063ADE0 StageMassFlags::StageMassFlags()
+func 0063ADF4 void WallTracer::startStepLeft(WallStepResult* result, WallStep* step)
+func 0064B4A0 WallStepState WallTracer::stepLeftAnyHeight(WallStepResult* result, WallStep* step)
+func 00649E18 WallStepState WallTracer::stepRightAnyHeight(WallStepResult* result, WallStep* step)
+func 0064CB28 WallStepState WallTracer::stepRight(WallStepResult* result, WallStep* step)
+func 0064E9F4 WallStepState WallTracer::stepLeft(WallStepResult* result, WallStep* step)
+func 00650A24 WallStepState WallTracer::stepUp(WallStepResult* result, WallStep* step)
+func 00688AB0 WallCandidateArray::WallCandidateArray()
+func 0068906C f32 normalizeVector(sead::Vector3f* out, const sead::Vector3f& vector)
+func 0063AEA8 f32 WallTracer::traceLeftFirst(bool isRetry, bool hasModel, f32 leftWidth, f32 rightWidth)
+func 0064268C f32 WallTracer::traceRightFirst(bool isRetry, bool hasModel, f32 rightWidth, f32 leftWidth)
+var 007AF19C sead::PtrArrayImpl sSortedSegments
+var 007AD3C4 sead::PtrArrayImpl sSortedTopSegments
+var 007AD450 FrescoSegmentArray sJoinedSegments
+var 007AB678 FrescoSegmentArray sJoinedTopSegments
+var 007A98A0 FrescoSegmentArray sMergedSegments
+var 007AF1A8 void* sSortedSegmentWork[32]
+var 007AD3D0 void* sSortedTopSegmentWork[32]
+var 007AD45C FrescoSegment sJoinedSegmentWork[48]
+var 007AB684 FrescoSegment sJoinedTopSegmentWork[48]
+var 007A98AC FrescoSegment sMergedSegmentWork[48]
+var 00726110 s32 sSortedSegmentsGuard
+var 0072610C s32 sJoinedSegmentsGuard
+var 00726108 s32 sSortedTopSegmentsGuard
+var 00726104 s32 sJoinedTopSegmentsGuard
+var 007260FC s32 sMergedSegmentsGuard
+local 0062F960 isTurned=2b,0.6.r0
+local 006309E8 isTurned=2b,0.6.r0
+local 00631A70 isTurned=2b,0.6.r0
+local 00632904 isTurned=2b,0.6.r0
+local 00633798 isTurned=2b,0.6.r0
+local 00634674 isTurned=2b,0.6.r0
+local 00635520 isTurned=2b,0.6.r0
+local 006363C8 isTurned=2b,0.6.r0
+local 0063725C isTurned=2b,0.6.r0
+local 006381E4 isTurned=2b,0.6.r0
+local 00639078 isTurned=2b,0.6.r0
+local 00639F0C isTurned=2b,0.6.r0
+local 0062F240 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 006300D4 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0063115C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 006321E4 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00633078 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00633F54 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00634DE8 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00635CA8 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00636B3C blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00637AB8 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 00638958 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 006397EC blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0063A680 blendFrames=b,1.0.r2 anim=e,0.2.r1
+local 0062F758 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 006307E0 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00631868 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 006326FC pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00633590 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0063446C pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00635318 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 006361C0 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00637054 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00637FDC pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00638E70 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 00639D04 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0063AB98 pointIndex=11,0.0.r7 result=11,0.6.r0 comparedResult=11,0.7.F0 reachedResult=11,0.7.F1 point=28,0.0.r0 waitTime=2b,0.0.r0
+local 0064268C pushedLength=0,0.24.s19 rightResult=b1e88 backSegments=b1de8 backTopPosition=b1e14 rightSegment=12,1.0.r0 rightRest=2e7,0.1.s16 backLength=d2,0.13.s20 backSegment=c9,1.0.r0 previousPiece=1fc,0.2.r0 piece=21e,1.0.r4 copiedPiece=266,0.6.r0 pieceIndex=1fc,0.3.r5 lengthSum=1fc,0.1.s16 movedLength=158,0.7.s0 topRightRest=57f,0.5.s22 topLeftRest=61c,0.4.s20 rightEnd=61c,0.10.s19 leftEnd=61c,0.12.s16 rightScale=63d,0.9.s0 leftScale=63d,0.18.s0 topRightScale=8e0,0.8.s0 topLeftScale=8e0,0.17.s0 segment=65c,1.0.r1 segmentIndex=63d,0.8.r7 sortIndex=6a6,0.2.r0 usedSegment=6bf,1.0.r3 firstSegment=6f5,1.1.r1 joinedSegment=6ff,0.8.r0 nextSegment=711,1.1.r1 normalDot=714,0.5.s0 newSegment=743,0.7.r0 sortedIndex=6ff,0.10.r2 hasCorner=7d6,0.1.r8 cornerStart=7d6,0.2.r2 cornerEnd=802,0.0.r3 joinedBefore=7e0,1.2.r0 joinedAfter=7e5,1.0.r12 joinedIndex=828,0.2.r2 joined=836,0.5.r1 cornerFlags=61c,0.6.k-7888 topSegment=8fc,1.0.r5 topIndex=8e0,0.7.r7 topSortIndex=947,0.2.r0 usedTopSegment=963,1.0.r12 firstTopSegment=999,1.1.r1 joinedTopSegment=9a3,0.8.r0 nextTopSegment=9b6,1.0.r1 topNormalDot=9b8,0.5.s0 sortedTopIndex=9a3,0.10.r2 hasTopCorner=a6f,0.1.r8 topCornerStart=a6f,0.2.r2 topCornerEnd=a9a,0.0.r3 joinedTopBefore=a78,1.2.r0 joinedTopAfter=a7d,1.0.r12 joinedTopIndex=ac0,0.2.r2 joinedTop=ace,0.5.r1 newTopSegment=9dd,0.9.r0 copiedTopSegment=adc,0.8.r0 nextTop=b81,0.2.r8 bottomIndex=b81,0.7.k-7884 bottomSegment=b91,1.1.r4 topCandidate=b99,0.1.r6 matchingTop=bd4,0.1.k-7908 candidateSegment=ba0,0.1.r0 candidateDot=ba6,0.8.s0 candidateDistance=bb5,0.10.s0 mergeKind=b8b,0.1.k-7900 skippedTop=c2c,0.1.r2 skippedSegment=c31,1.0.r1 mergedSegment=d33,1.0.r2 matchingSegment=d3e,1.0.r1 lastSegment=e2a,0.8.r3 restTop=e2a,0.10.r2 restSegment=e37,1.0.r1 mergedIndex=ee1,0.2.r2 overlapSum=f76,0.0.s16 cornerIndex=f76,0.3.r8 startCornerNum=f76,0.7.k-7708 endCornerNum=f76,0.6.k-7712 segmentCount=f76,0.4.r7 cornerBefore=f98,1.0.r4 cornerAfter=fa0,1.0.r6 endCornerBefore=109b,1.0.r4 endCornerAfter=10a2,1.0.r6 overlapBefore=fdd,0.37.s17 overlapAfter=103b,0.21.s17 endOverlapBefore=10e0,0.39.s17 endOverlapAfter=1142,0.21.s17 endCornerIndex=1092,0.1.r9 startShare=119c,0.0.s0 endShare=119c,0.4.s1 shareSum=121f,0.1.s1 startCut=121f,0.2.s16 endCut=121f,0.3.s17 totalCut=1198,0.0.s2 cutIndex=122a,0.0.r6 cutSegment=1233,1.0.r4 cutSegmentLength=1239,0.10.s0 cutLength=1249,0.2.s16 hasCutDirection=1249,0.1.r11 cutPosition=b4e84 adjustedIndex=12b9,0.1.r8 lastAdjusted=12bd,0.1.k-7916 adjustedSegment=12c2,1.0.r4 endCutLeft=135c,0.0.s16 endCutIndex=135c,0.1.r6 endCutSegment=1365,1.0.r4 endCutSegmentLength=136b,0.9.s2 endCutLength=137b,0.2.s17 hasEndCutDirection=137b,0.1.r11 endCutPosition=b5e84 endAdjustedIndex=13ee,0.2.r4 firstEndAdjusted=13eb,1.0.r8 endAdjustedSegment=13f4,1.0.r7 outerCornerIndex=1493,0.3.r10 outerStartNum=1493,0.7.k-7772 outerEndNum=1493,0.6.k-7672 outerSegmentCount=1493,0.4.r11 outerBefore=14b7,1.0.r7 outerAfter=14be,1.0.r9 gapBefore=14fc,0.39.s18 gapAfter=16f2,0.21.s18 lengthAfter=1529,0.0.s16 lengthBefore=170f,0.0.s16 bentSegment=18f5,1.0.r4 bentIndex=18f0,0.0.r5 outerEndIndex=1945,0.1.r8 outerEndBefore=194d,1.0.r7 outerEndAfter=1955,1.0.r9 endGapBefore=1993,0.42.s18 endGapAfter=1b8d,0.24.s18 endBentSegment=1d93,1.0.r4 endBentIndex=1d8b,0.0.r5 leftRest=3a6,0.0.s19 shiftLength=3a6,0.1.s16 movedLength2=414,0.7.s0 endLengthAfter=19c2,0.0.s16 endLengthBefore=1bac,0.0.s16
+local 0063AEA8 pushedLength=0,0.24.s19 backSegments=b1de8 backTopPosition=b1e14 leftSegment=12,1.0.r1 backLength=d3,0.13.s20 backSegment=ca,1.0.r0 previousPiece=1fb,0.1.r0 piece=21c,1.0.r4 copiedPiece=263,0.6.r0 pieceIndex=1fb,0.2.r5 lengthSum=b0,0.0.s16 movedLength=159,0.7.s0 segment=658,1.0.r1 segmentIndex=639,0.7.r7 sortIndex=6a2,0.2.r0 usedSegment=6bc,1.0.r3 firstSegment=6f2,1.1.r1 joinedSegment=6fc,0.8.r0 nextSegment=70c,1.1.r1 normalDot=70f,0.6.s0 newSegment=73f,0.7.r0 hasCorner=7d6,0.1.r8 cornerStart=7d6,0.2.r2 cornerEnd=802,0.0.r3 joinedBefore=7e0,1.2.r0 joinedAfter=7e5,1.0.r12 joinedIndex=828,0.2.r2 joined=836,0.5.r1 cornerFlags=618,0.6.k-7760 topSegment=8fc,1.0.r5 topIndex=8e0,0.7.r7 topSortIndex=947,0.2.r0 usedTopSegment=963,1.0.r12 firstTopSegment=999,1.1.r1 joinedTopSegment=9a3,0.8.r0 nextTopSegment=9b6,1.0.r1 topNormalDot=9b8,0.5.s0 sortedTopIndex=9a3,0.10.r2 hasTopCorner=a6f,0.1.r8 topCornerStart=a6f,0.2.r2 topCornerEnd=a9a,0.0.r3 joinedTopBefore=a78,1.2.r0 joinedTopAfter=a7d,1.0.r12 joinedTopIndex=ac0,0.2.r2 joinedTop=ace,0.5.r1 newTopSegment=9dd,0.9.r0 copiedTopSegment=adc,0.8.r0 nextTop=b85,0.2.r8 bottomSegment=b95,1.1.r4 topCandidate=b9d,0.1.r6 candidateSegment=ba4,0.1.r0 candidateDot=baa,0.8.s0 candidateDistance=bb9,0.10.s0 skippedTop=c30,0.1.r2 skippedSegment=c35,1.0.r1 mergedSegment=d3a,1.0.r2 matchingSegment=d45,1.0.r1 restTop=e31,0.10.r2 restSegment=e3e,0.0.r1 mergedIndex=ee7,0.2.r2 overlapSum=f7c,0.0.s16 cornerIndex=f7c,0.3.r8 startCornerNum=f7c,0.7.k-7744 endCornerNum=f7c,0.6.k-7608 segmentCount=f7c,0.4.r7 cornerBefore=f9e,1.0.r4 cornerAfter=fa6,1.0.r6 endCornerBefore=10a5,1.0.r4 endCornerAfter=10ac,1.0.r6 overlapBefore=fe4,0.38.s17 overlapAfter=1045,0.21.s17 endOverlapBefore=10ea,0.38.s17 endOverlapAfter=1149,0.21.s17 endCornerIndex=109c,0.1.r9 shareSum=1227,0.1.s1 startCut=1227,0.2.s16 endCut=1227,0.3.s17 totalCut=11a0,0.0.s2 cutIndex=1232,0.0.r6 cutSegment=123b,1.0.r4 cutSegmentLength=1241,0.10.s0 cutLength=1251,0.2.s16 hasCutDirection=1251,0.1.r11 adjustedIndex=12c1,0.1.r8 adjustedSegment=12ca,1.0.r4 endCutLeft=1364,0.0.s16 endCutIndex=1364,0.1.r6 endCutSegment=136d,1.0.r4 endCutSegmentLength=1373,0.10.s0 endCutLength=1383,0.2.s17 hasEndCutDirection=1383,0.1.r11 endAdjustedIndex=13f6,0.2.r4 firstEndAdjusted=13f3,1.0.r8 endAdjustedSegment=13fc,1.0.r7 endBentSegment=1da7,1.0.r4 matchingTop=d42,0.1.r1 mergeKind=d4b,0.0.r0 lastSegment=e31,0.8.r3 sortedIndex=6fc,0.6.r2 leftRest=2e4,0.1.s16 topLeftRest=57a,0.5.s22 topRightRest=618,0.4.s20 leftEnd=618,0.10.s19 rightEnd=618,0.12.s16 leftScale=639,0.9.s0 rightScale=639,0.18.s0 topLeftScale=8e0,0.8.s0 topRightScale=8e0,0.16.s0 rightRest=39f,0.0.s20 shiftLength=39f,0.1.s16 movedLength2=412,0.7.s0 startShare=11a4,0.4.s0 endShare=11a4,0.0.s1 gapBefore=1506,0.39.s18 lengthAfter=1533,0.0.s16 endGapBefore=19a4,0.39.s18 endLengthAfter=19d1,0.0.s16 endGapAfter=1b9c,0.23.s18 endLengthBefore=1bba,0.0.s16 outerStartNum=149d,0.7.k-7760 outerEndNum=149d,0.6.k-7652 bentIndex=18f9,0.0.r5 outerEndIndex=1956,0.1.r8 bentSegment=18fe,1.0.r4 gapAfter=16fd,0.21.s18 outerEndBefore=195e,1.0.r7 outerEndAfter=1966,1.0.r9 outerBefore=14c1,1.0.r7 outerAfter=14c8,1.0.r9 outerSegmentCount=149d,0.4.r11 outerCornerIndex=149d,0.3.r10 endBentIndex=1d9f,0.0.r5 cutPosition=b3e80 endCutPosition=b4e80
+local 00649E18 moved=9,0.2.s29 restLength=245,0.16.s24 state=53a,0.0.r0 nextState=528,0.3.r0 neighbor=45b,0.2.r8 candidate=43c,1.0.r2 planeDistance=456,1.0.s26 directionDot=318,0.9.s30 nextPolygon=49f,0.0.r4 hitDistance=17e,1.0.s0 otherDistance=1dc,0.13.s17 maxDistance=1ab,0.4.s16 otherDot=1be,0.8.s6 otherPolygon=1bb,1.1.r0 isBlocked=245,0.18.r1 isDone=25b,1.0.r0 fitsPolygon=179,0.0.r1 reachesLength=11c,1.1.r10 edgeDistance=112,0.0.s16 normalDot=9,0.131.s0 normalDistance=8d,0.13.s0 flatNormal=323,0.5.r5 isRight=500,0.6.r9 nextSegment=50c,1.0.r0 lastSegment=533,0.1.r1 previousSide=416,0.9.s16 side=423,1.0.s0 firstSide=416,0.10.s20 previousSide2=38c,0.9.s16 side2=398,1.0.s0 firstSide2=38c,0.10.s17 hitPolygon=171,1.0.r0 segmentMax=500,0.8.F0 node=53c,0.2.r0 polygonList=544,0.0.r4
+local 0064B4A0 moved=9,0.2.s29 restLength=245,0.16.s24 state=53a,0.0.r0 nextState=528,0.3.r0 neighbor=45b,0.2.r8 candidate=43c,1.0.r2 planeDistance=456,1.0.s26 directionDot=318,0.9.s30 nextPolygon=49f,0.0.r4 hitDistance=17e,1.0.s0 otherDistance=1dc,0.13.s17 maxDistance=1ab,0.4.s16 otherDot=1be,0.8.s6 otherPolygon=1bb,1.1.r0 isBlocked=245,0.18.r1 isDone=25b,1.0.r0 fitsPolygon=179,0.0.r1 reachesLength=11c,1.1.r10 edgeDistance=112,0.0.s16 normalDot=9,0.131.s0 normalDistance=8d,0.13.s0 flatNormal=323,0.5.r5 isRight=500,0.6.r9 nextSegment=50c,1.0.r0 lastSegment=533,0.1.r1 previousSide=416,0.9.s16 side=423,1.0.s0 firstSide=416,0.10.s20 previousSide2=38c,0.9.s16 side2=398,1.0.s0 firstSide2=38c,0.10.s17 hitPolygon=171,1.0.r0 segmentMax=500,0.8.F0 node=53c,0.2.r0 polygonList=544,0.0.r4
+local 0064CB28 moved=177,0.1.s29 restLength=24a,0.16.s24 state=647,0.0.r0 nextState=635,0.3.r0 neighbor=569,0.2.r8 candidate=54a,1.0.r2 planeDistance=413,0.5.s26 directionDot=43a,0.1.r0 nextPolygon=5ad,0.0.r4 hitDistance=17e,1.0.s0 otherDistance=1da,0.13.s17 maxDistance=1ab,0.4.s16 otherDot=1bd,0.7.s6 otherTriangle=1bd,0.0.r0 isBlocked=24a,0.18.r1 isDone=260,1.0.r0 fitsPolygon=177,0.0.r1 reachesLength=11a,1.1.r10 edgeDistance=110,0.0.s16 normalDistance=8d,0.13.s0 flatNormal=430,0.5.r5 isRight=60d,0.8.r3 nextSegment=619,1.0.r0 lastSegment=640,0.1.r2 previousSide=524,0.9.s16 side=531,1.0.s0 firstSide=524,0.10.s20 previousSide2=499,0.10.s16 side2=4a7,1.0.s0 firstSide2=499,0.11.s17 hitPolygon=16f,1.0.r0 segmentMax=60d,0.6.F0 node=649,0.2.r0 polygonList=651,0.0.r4 stepNode=7a9,0.4.r0 upState=2c9,0.2.r0 upState2=6b9,0.2.r0 topPolygon=2cf,0.0.r0 topPolygon2=6bf,0.0.r0 slantedEdge=2d2,0.25.r9 slantedEdge2=6c2,0.25.r9 edge=2d2,0.26.r4 edge2=6c2,0.26.r4 edgeNormal=2ed,0.0.r2 edgeNormal2=6dd,0.0.r2 nearestOffset=2d2,0.18.s6 nearestOffset2=6c2,0.18.s6 edgeOffset=2f8,0.3.s8 edgeOffset2=6e8,0.3.s8 edgeUpDot=30e,0.20.s0 edgeUpDot2=6fe,0.20.s0 backLength=327,0.6.s16 backLength2=717,0.6.s16 polygonIndex=270,0.37.r4 polygonIndex2=65c,0.41.r4 upTopPosition=76d,0.0.r0 topPosition=778,0.0.r0

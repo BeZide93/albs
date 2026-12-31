@@ -1,0 +1,261 @@
+class 006E49E4 PlayerStateSandRod
+class 006E4A14 PlayerStateTornade
+class 006E9CA4 ShadowLinkTornadeRod
+class 006E893C PlayerTornadeRod
+class 006E0744 PlayerInput
+class 006DA424 PlayerModel
+class S_0028D580 PlayerAnim
+class 006DD688 PlayerMagic
+class 006DD678 PlayerCameraTarget
+class S_0014D994 Spring
+class 006F44B8 ObjTornadeDelegate
+same S_0031E2D0 PlayerInput
+same S_0054C970 PlayerInput
+same S_00169A40 PlayerModel
+same S_0028DD64 PlayerAnim
+same S_0028D580_10_14 AnimTrack
+same S_0028D580_10 Animator
+same S_00584D14 ActorModel
+same S_00169A40_14 ActorModel
+same S_002D3CD4 PlayerMagic
+same S_00546264 PlayerMagic
+same S_002D12B4 PlayerCameraTarget
+same S_00546244 PlayerCameraTarget
+same S_0053F758 PlayerStateMgr
+same S_00537C98 sead::Vector3f
+same S_00149560 ActorParam
+same S_0014938C ContactInfo
+same S_00149178 ObjTornade
+same S_0014921C sead::Vector3f
+same S_001492CC sead::Vector3f
+same S_004A3018 xlink::EventELink
+same S_004A3018_ sead::Vector3f
+same S_0024F10C ObjSandNeedle
+same S_0024F308 sead::Vector3f
+same S_00148344 ObjSandRod
+same S_00250A30 sead::Vector3f
+same S_C_006DB5F8_8D4 ActorModel
+same S_C_006DB5F8_8DC Animator
+same S_003838A8_1C Animator
+same S_003838A8_20 Animator
+same S_003838A8_1C_14 AnimTrack
+same S_0031E30C PlayerInput
+same S_002B613C EnemyShadowLink
+same S_00491D78 sead::Matrix34f
+same S_00491D78_ sead::Vector3f
+same S_00491D78__ sead::Vector3f
+size ObjTornadeDelegate 10
+size PlayerPart 1C
+file C_006E49E4 Actor/Player/PlayerStateSandRod
+file C_006E4A14 Actor/Player/PlayerStateTornade
+file C_006E9CA4 Actor/Enemy/ShadowLinkTornadeRod
+file ObjTornade Actor/Object/ObjTornade
+note Spring A value that is pulled to a target and swings past it.
+note ObjTornade The whirlwind of the tornado rod. It lasts one second; the ceiling above it limits its height.
+note 0014938C The probe for the ceiling ignores one kind of collision.
+note 00149178 For Shadow Link: moves the collider to the layer of the enemies' attacks.
+note 001492CC The player's whirlwind.
+note 001491B8 It keeps moving during events that its owner takes part in.
+note 0054CE64 0 if the item is on neither of the two item buttons.
+note PlayerAnim The animation of one half of the player's body.
+note 0028D580 Takes the variant of the animation that fits what the player wears or carries; the change happens in the next update.
+note PlayerMagic The energy gauge that items and merging use up.
+note PlayerCameraTarget The point the camera follows. It stays where it is for mHoldFrames frames.
+note 002D5A38 For falls from a height: with ground close below, nothing happens.
+note PlayerStateSandRod The player raises, fires and removes the pillars of the sand rod.
+note 001488B8 The player's rod.
+note 00148724 Hands the pillars of the old rod over to the new one and returns the new rod's id.
+note 00147DA0 Only a rod that hasn't raised its pillars yet can be taken back.
+note 0024F10C For Shadow Link: moves the collider to the layer of the enemies' attacks.
+note 00291A70 For the wind of the fans. With isFallKept the player loses the speed along the ground, but keeps falling.
+note PlayerStateTornade The player rises with the tornado rod, floats, is blown along by fans and lands.
+note 005573B8 During the rise the camera stays at the place where it started.
+note ShadowLinkTornadeRod Shadow Link's tornado rod.
+note 001493A4 The first frame's effect starts here, stretched to the height that fits under the ceiling.
+note 003BB06C At frame 10 of the swing the whirlwind appears.
+note 003668D0 The wind of a fan turns the player to where it blows.
+note 0028C068 The model's tilt follows mTiltRate slowly.
+note 0024F308 With a delay the needle comes out that many frames later.
+field ObjTornadeDelegate 4 ObjTornade* mOwner
+field ObjTornadeDelegate 8 s32 mFunction[2]
+field Spring 0 f32 mValue
+field Spring 4 f32 mVelocity
+field ObjTornade 40C ActorModel* mModel
+field ObjTornade 410 Animator* mAnimator
+field ObjTornade 414 Animator* mMaterialAnimator
+field ObjTornade 418 Timer mTimer
+field ObjTornade 434 sead::Vector3f mSize
+field ObjTornade 440 sead::Vector3f mShapePosition
+field ObjTornade 44C f32 mHalfHeight
+field ObjTornade 450 f32 mHeightRate
+field ObjTornade 454 s32 mOwnerId
+field ObjTornade 458 bool mIsEffectPending
+field ObjTornade 459 bool mIsLarge
+field ObjTornade 45C CollisionShape* mShape
+field ObjTornade 460 Collider mCollider
+field ObjTornade 4C4 Spring mGrowth
+field ObjTornade 4CC ObjTornadeDelegate mCeilingDelegate
+field PlayerInput 10 PlayerObject* mPlayer
+field PlayerInput 24 f32 mStickPower
+field PlayerInput 2C s32 mStickAngle
+field PlayerModel 10 ActorModel* mModel
+field PlayerModel 18 Animator* mClothesAnimator
+field PlayerModel 1C Animator* mSheathAnimator
+field PlayerModel 20 Animator* mBraceletAnimator
+field PlayerModel 24 Animator* mGloveAnimator
+field PlayerModel 28 Animator* mBootsAnimator
+field PlayerModel 2C Animator* mFaceAnimator
+field PlayerModel 3C PlayerAnim mUpperAnim
+field PlayerModel 5C PlayerAnim mLowerAnim
+field PlayerModel 7C s32 mRootJoint
+field PlayerModel 80 s32 mCenterJoint
+field PlayerModel 84 s32 mChestJoint
+field PlayerModel 88 s32 mHeadJoint
+field PlayerModel 8C s32 mNeckJoint
+field PlayerModel 90 s32 mLeftHandJoint
+field PlayerModel 94 s32 mRightHandJoint
+field PlayerModel 98 s32 mLeftShoulderJoint
+field PlayerModel 9C s32 mLeftLegJoint
+field PlayerModel A0 s32 mRightLegJoint
+field PlayerModel A4 s32 mSheathMesh
+field PlayerModel A8 s32 mBraceletMesh
+field PlayerModel FC f32 mScaleRate
+field PlayerAnim 0 PlayerStateMgr* mStateMgr
+field PlayerAnim 4 bool mIsUpperBody
+field PlayerAnim 5 bool mIsRestarted
+field PlayerAnim 6 bool mIsBlended
+field PlayerAnim 8 s32 mBlendFrames
+field PlayerAnim C ActorModel* mModel
+field PlayerAnim 10 Animator* mAnimator
+field PlayerAnim 14 s16 mNextAnim
+field PlayerAnim 16 s16 mAnim
+field PlayerAnim 1C EventPlayer* mEventPlayer
+field PlayerMagic 10 f32 mAmount
+field PlayerMagic 1C s32 mRecoverDelay
+field PlayerCameraTarget 10 PlayerStateMgr* mStateMgr
+field PlayerCameraTarget 14 sead::Vector3f mPosition
+field PlayerCameraTarget 20 sead::Vector3f mPrevPosition
+field PlayerCameraTarget 2C u8 mKind
+field PlayerCameraTarget 2D u8 mPrevKind
+field PlayerCameraTarget 30 s32 mHoldFrames
+field PlayerObject 5F8 PlayerMagic* mMagic
+field PlayerObject 5FC PlayerInput* mInput
+field PlayerObject 600 PlayerModel* mModel
+field PlayerObject 618 PlayerCameraTarget* mCameraTarget
+field PlayerState 48 PlayerInput* mInput
+field PlayerState 4C PlayerModel* mModel
+field PlayerState 50 PlayerMover* mMover
+field PlayerState 58 s32 mTargetAngle
+field PlayerMover 165 bool mTouchesCeiling
+field PlayerMover 528 bool mIsPushed
+field ObjSandNeedle 41C Collider mCollider
+field ObjSandNeedle 4B8 u8 mLayer
+field ObjSandNeedle 4D9 bool mIsColliderAdded
+field PlayerStateTornade CC Collider mCollider
+field PlayerStateTornade 130 sead::Vector3f mTornadePosition
+field PlayerStateTornade 13C bool mIsCameraFixed
+field PlayerStateTornade 13D bool mIsFallKept
+field PlayerStateTornade 13E bool mHasLanded
+field PlayerStateTornade 13F bool mIsFallingFast
+field PlayerStateTornade 140 sead::Vector3f mCameraPosition
+field PlayerStateTornade 14C f32 mStartHeight
+field PlayerStateTornade 150 s32 mNoWindTimer
+field PlayerStateTornade 154 f32 mPrevHeight
+field PlayerStateTornade 158 PlayerTornadeRod* mRod
+field ShadowLinkTornadeRod 34 ActorModel* mModel
+field ShadowLinkTornadeRod 38 Animator* mAnimator
+field ShadowLinkTornadeRod 3C bool mHasAttacked
+field ShadowLinkWeapon C s8 mLevel
+field PlayerTornadeRod 1C Animator* mAnimator
+field SoundMgr 5C EnemyShadowLink* mShadowLink
+field xlink::ResAssetELink 3C f32 mScale
+field xlink::ResAssetELink 40 sead::Vector3f mOffset
+field xlink::ResAssetELink 4C sead::Vector3f mRotation
+field ActorModel 134 f32 mTiltBackRate
+field ActorModel 138 f32 mTiltFrontRate
+field PlayerModel 100 f32 mTiltRate
+field ObjSandNeedle 4C0 Timer mTimer
+field ActorShapeTable 14 f32 mTiltBackRate
+field ActorShapeTable 18 f32 mTiltFrontRate
+slot ObjTornade 4C bool onCeilingContact(ContactInfo* contact)
+slot PlayerState 24 s32 getCameraTarget(sead::Vector3f* outPosition)
+slot PlayerState 14 void execute(s32 state, s32 a2)
+func 0014D994 void Spring::update(f32 target, f32 rate, f32 damping)
+func 0014D9B4 void Spring::reset(f32 value)
+func 0014D9C4 Spring::Spring()
+func 00149560 ObjTornade::ObjTornade(ActorParam* param)
+func 00435610 void ObjTornade::updateModel()
+func 0014921C static ObjTornade* ObjTornade::create(s32 ownerId, sead::Vector3f* position, s32 angle, bool isLarge)
+func 001492CC static void ObjTornade::create(sead::Vector3f* position, s32 angle, bool isLarge)
+func 00149178 void ObjTornade::becomeEnemyAttack()
+func 004A3018 void xlink::EventELink::setPositionAndScale(sead::Vector3f* position, sead::Vector3f* scale)
+func 0031E4DC PlayerInput::PlayerInput(PlayerObject* player)
+func 0031E2D0 void PlayerInput::reset()
+func 0054CE64 s32 PlayerInput::getItemButtonMask(ItemId item)
+func 0054CC2C bool PlayerInput::isSandRodReleased()
+func 0054CEC0 bool PlayerInput::isTornadeRodReleased()
+func 0054CC78 bool PlayerInput::isSandRodPressed()
+func 0054CCA4 bool PlayerInput::isTornadeRodPressed()
+func 0054C998 s32 PlayerInput::getStickAngle(s32 defaultAngle)
+func 0028C8EC void PlayerModel::setFace(s32 face)
+func 0028D580 void PlayerAnim::play(s32 anim, bool isRestarted, bool isBlended, s32 blendFrames)
+func 0028D7A4 void PlayerAnim::setSpeed(f32 speed)
+func 0028DD64 PlayerAnim::PlayerAnim(PlayerModel* owner, ActorModel* model, bool isUpperBody)
+func 0053EE40 bool PlayerAnim::hasPassedFrame(f32 frame)
+func 0053EE30 f32 PlayerAnim::getFrame()
+func 0053EDBC bool PlayerAnim::isFinished()
+func 0053EDAC f32 PlayerAnim::getEndFrame()
+func 002D3C14 void PlayerMagic::useSandRod()
+func 002D3B94 void PlayerMagic::useTornadeRod()
+func 00546264 f32 PlayerMagic::getRate()
+func 002D12B4 void PlayerCameraTarget::reset()
+func 002D12F8 void PlayerCameraTarget::update()
+func 00546244 void PlayerCameraTarget::getCameraInfo(PlayerCameraInfo* outInfo)
+func 0053F758 s32 PlayerStateMgr::getCameraTarget(sead::Vector3f* outPosition)
+func 0052E5E4 bool PlayerObject::hasItemOnButton(ItemId item)
+func 001DC3C4 bool PlayerObject::throwCarried(sead::Vector3f* velocity, s32 a2)
+func 002D5A38 bool PlayerState::checkDrop()
+func 002D5AB0 void PlayerState::restoreModelScale()
+func 00291A70 bool PlayerStateMgr::startWinded(sead::Vector3f* velocity, bool isFallKept)
+func 00291A68 void PlayerMgr::startWinded(sead::Vector3f* velocity, bool isFallKept)
+func 004EB578 void SoundMgr::playHitHeadSound()
+func 004EB5E8 void SoundMgr::playLandingSound()
+func 004E9BEC void SoundMgr::playPlayerSE(const sead::SafeString& name, SoundHandle* outHandle)
+func 003665B4 PlayerStateSandRod::PlayerStateSandRod(PlayerStateArg* arg)
+func 001488B8 static s32 ObjSandRod::create(sead::Vector3f* position, s32 angle, s32 oldRodId, bool isLong)
+func 00148724 static s32 ObjSandRod::create(s32 ownerId, sead::Vector3f* position, s32 angle, s32 oldRodId, bool isLong)
+func 00147DA0 bool ObjSandRod::cancel()
+func 00148354 void ObjSandRod::destroy()
+func 0024F10C void ObjSandNeedle::becomeEnemyAttack()
+func 0024F308 static s32 ObjSandNeedle::create(s32 ownerId, sead::Vector3f* position, s32 delay, bool isLong, f32 size, f32 height)
+func 00366FC8 PlayerStateTornade::PlayerStateTornade(PlayerStateArg* arg)
+func 003A5CC4 void PlayerTornadeRod::playAttack()
+func 003BB388 ShadowLinkTornadeRod::ShadowLinkTornadeRod(EnemyShadowLink* owner)
+func 004EABB8 s32 SoundMgr::playShadowLinkSE(const sead::SafeString& name, SoundHandle* outHandle)
+func 00491D78 void makeSrtMatrix(sead::Matrix34f* out, sead::Vector3f* scale, sead::Vector3f* rotation, sead::Vector3f* translation)
+func 003E6DD4 void nw::eft::EmitterSet::setMatrix(sead::Matrix34f* matrix)
+local 0014921C param=b2d8 paramFields=b2d4
+local 001492CC param=b2d8 paramFields=b2d4 playerId=0,0.6.r4
+local 0024F308 param=b2e8 paramFields=b2e4 needle=41,1.0.r0
+local 00148724 param=b318 paramFields=b314 direction=b54 tilt=b48 rod=21,0.22.r5 oldActor=38,0.4.r4 oldRod=4a,0.1000.r0
+local 001491B8 isActive=13,1.0.r0 isActiveBase=0,0.3.r5 owner=8,0.6.r1
+local 001493A4 handle=b38 scale=b24 progress=3a,1.0.s0 sizeZ=43,0.10.s0 size=43,0.11.r0 growth=43,0.6.s0 elink=18,0.2.r1
+local 00149560 request=bf4 requestItems=be8 range=be4 query=b94 colliderOwnerId=b64 overlap=b58 lineStart=b4c lineEnd=b40 diameter=4e,0.2.s0 scaleX=bd,0.5.s0 scaleZ=bd,0.6.s1 isHit=cb,0.53.r0 height=115,0.11.s0 heightRate=126,0.1.s0 scaleY=12c,0.4.s0 shapeFlags=137,0.7.r1 colliderAttr=163,0.3.r2
+local 004A3018 offsetMatrix=b48 matrix=ba8 effectScale=b74 scaled=b64 offset=b58
+local 00366158 angle=16,0.6.r1
+local 003662C8 isMovingOn=6f,1.0.r5 nextState=24,0.0.r1 endFrame=64,0.4.s17
+local 00366694 noVelocity=b20
+local 003668D0 handle=b30 speedY=77,0.2.s0 windX=bc,0.2.s1 windZ=bc,0.1.s2 windAngle=c3,1.0.r0 isFalling=17,0.1.r0 isFalling2=39,0.1.r0 isFalling3=146,0.1.r0 isReleased=1c,0.15.r0 isBlown=3e,0.3.r0 isRisen=65,0.3.r0 frame=16a,0.2.s0 fallSpeed=11f,0.1.s0
+local 003A5CC4 request=b68
+local 003BAE58 modelArg=b60 modelArgFields=b50 prevHeap=a,0.2.r6 modelData=d,0.7.r0 joint=3e,0.29.r0 newModel=d,0.28.r0
+local 003BB06C frameNow=3,0.4.r1 frame=3,0.5.s1 prevFrame=3,0.5.s2 endFrame=3,0.6.s3
+local 003BB1AC request=b78 requestItem=b6c
+local 0053EE40 frameNow=0,0.2.r0 nowFrame=0,0.3.s1 prevFrame=0,0.3.s2 endFrame=0,0.4.s3
+local 0024F10C shapeFlags=12,0.4.r2
+local 0028C8EC track=0,0.2.r1
+local 00169A40 track=3,0.2.r1 frame=3,0.3.s0
+local 0054CE64 items=0,0.2.r0
+local 0028D580 chosen=0,0.1.r4 plain=13,0.0.F0
+local 002D3CD4 zero=5,0.3.s5
+local 00291A70 group=9,0.2.r0 eventOfState=16,0.2.r1
+local 0028C068 newTilt=0,0.71.s0

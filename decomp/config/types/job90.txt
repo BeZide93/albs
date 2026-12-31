@@ -1,0 +1,429 @@
+class C_006EA7A0 DemoSetLinkEquipmentCommand
+class C_006E822C DemoChangeAlphaCommand
+class C_006E4F44 DemoSetPushACommand
+class C_006EA764 DemoChangeLightParamCommand
+class C_006E825C DemoSetLightPosCommand
+class C_006EAC28 DemoSetLightDirectionCommand
+class C_006E913C DemoChangeGAParamCommand
+class C_006E4F2C DemoBgmStartCommand
+class C_006E5F60 DemoBgmFinishCommand
+class C_006EA770 DemoChangeMapVisibleCommand
+class C_006EBBAC DemoLink
+class C_006F8030 DemoMgrDisposer
+class C_006F8040 SaveMgrDisposer
+class C_006F8070 EffectMgrDisposer
+class S_MassPot_624 MassPotUnit
+class C_006F4D94 MassPotContactDelegate
+class C_006F7D10 MassPotTouchDelegate
+class S_00118528 ActorShapeParam
+class S_00119A18 ActorShadowParam
+parent C_006EBBAC C_006ED8BC
+parent C_006EBB80 C_006CE25C
+same S_004B2034_ DemoScript
+same S_004B21F8_ DemoScript
+same S_004B2304_ DemoScript
+same S_004B23A4_ DemoScript
+same S_004B28BC_ DemoScript
+same S_004B29B4_ DemoScript
+same S_004B2BD8_ DemoScript
+same S_004B32FC_ DemoScript
+same S_004B3428_ DemoScript
+same S_004B35D4_ DemoScript
+same S_004B37A8_ DemoScript
+same S_004B3B70_ DemoScript
+same S_004B3D38_ DemoScript
+same S_004B3EF8_ DemoScript
+same S_004B4210_ DemoScript
+same S_004B449C_ DemoScript
+same S_004B44B0_ DemoScript
+same S_004B4650_ DemoScript
+same S_004B47FC_ DemoScript
+same S_004B4914_ DemoScript
+same S_004B49B4_ DemoScript
+same S_004B4A54_ DemoScript
+same S_004B4C08_ DemoScript
+same S_004B4DE8_ DemoScript
+same S_004B4EDC_ DemoScript
+same S_004B58C8_ DemoScript
+same S_004B5A7C_ DemoScript
+same S_004B5BF4_ DemoScript
+same S_004B632C_ DemoScript
+same S_004B64B0_ DemoScript
+same S_004B6674_ DemoScript
+same S_004B67A8_ DemoScript
+same S_004B68DC_ DemoScript
+same S_004B6B68_ DemoScript
+same S_004B7024_ DemoScript
+same S_004B71D0_ DemoScript
+same S_004B7324_ DemoScript
+same S_004B2CF8_ DemoScript
+same S_004B5D70_ DemoScript
+same S_004B5024 DemoScript
+same S_004B2CF8 DemoMgr
+same S_004B5D70 DemoMgr
+same S_004B250C_ DemoMgr
+same S_004C8510 DemoLink
+same S_004C84F8 DemoMgr
+same S_004C86E8 LitEmitterSet
+same S_004BA5F0 MassPotUnit
+same S_004BA630 MassPotUnit
+same S_004B9DAC sead::Vector3f
+same S_004B9DAC_ sead::Vector3f
+same S_004DD410 ActorParam
+same S_004DD20C sead::Vector3f
+same S_004EF64C StageLocation
+same S_004C36DC SaveMgr
+enum Cutscene/DemoLinkPart u8 { cDemoLinkPart_Cloth = 0, cDemoLinkPart_Sheath = 1, cDemoLinkPart_Bracelet = 2, cDemoLinkPart_Glove = 3, cDemoLinkPart_Boots = 4 }
+enum Cutscene/DemoLightKind s32 { cDemoLightKind_All = 0, cDemoLightKind_Character = 1, cDemoLightKind_Background = 2 }
+enum Actor/Object/MassPotState u8 { cMassPotState_Idle = 0, cMassPotState_Break = 1, cMassPotState_Remove = 2, cMassPotState_Shake = 3, cMassPotState_Gone = 4 }
+enum Actor/Npc/NpcThiefKind u8 { cNpcThiefKind_Normal = 0, cNpcThiefKind_Escape = 1, cNpcThiefKind_Splash = 2 }
+struct DemoCommandReader C
+size DemoSetLinkEquipmentCommand 10
+size DemoChangeAlphaCommand 1C
+size DemoSetPushACommand C
+size DemoChangeLightParamCommand 18
+size DemoSetLightPosCommand 1C
+size DemoSetLightDirectionCommand 18
+size DemoChangeGAParamCommand 14
+size DemoBgmStartCommand 3C
+size DemoBgmFinishCommand 10
+size DemoChangeMapVisibleCommand 3C
+size DemoPainting A0
+size S_MassPot_624 104
+size MassPotContactDelegate 10
+size MassPotTouchDelegate 10
+size NpcThief 9CC
+file C_006EA7A0 Cutscene/DemoSetLinkEquipmentCommand
+file C_006EA770 Cutscene/DemoChangeMapVisibleCommand
+file C_006F8030 Cutscene/DemoMgrDisposer
+file C_006F8040 Save/SaveMgrDisposer
+file C_006F8070 Effect/EffectMgrDisposer
+file C_006F8060 Net/ShadowLinkMgrDisposer
+file C_006EBBAC Cutscene/DemoLink
+file C_006EB234 Cutscene/DemoMgr
+file F_004B2034 Cutscene/DemoMgrRead3
+file F_004B262C Cutscene/DemoMgrRead4
+file F_004B2BD8 Cutscene/DemoMgrRead5
+file F_004B3B10 Cutscene/DemoMgrRead6
+file F_004B6318 Cutscene/DemoMgrRead7
+file F_004C8510 Cutscene/DemoLinkSetLook
+file C_006F4D94 Actor/Object/MassPotContactDelegate
+file C_006F7D10 Actor/Object/MassPotTouchDelegate
+file MassPot Actor/Object/MassPot
+file C_006EBB80 Net/ShadowLinkMgr
+file NpcThief Actor/Npc/NpcThief
+file NpcInpa Actor/Npc/NpcInpa
+file NpcBard Actor/Npc/NpcBard
+file MojFanL Actor/Object/MojFanL
+file MojFanS Actor/Object/MojFanS
+file AreaLoad Actor/AreaLoad
+file F_004BF7DC Actor/Npc/NpcBaseHasBottle
+file F_004BFF60 Actor/Npc/NpcBaseRail
+file F_004C0C80 Actor/Npc/NpcBaseHasEmptyBottle
+file F_004C36DC Save/SaveMgrStart
+file F_004C3824 Save/SaveMgrDeleteFile
+file F_004C3A70 Save/SaveMgrFile
+file F_004C3E44 Save/SaveMgrSave
+file F_004C43E0 Actor/ActorMgrRequestSpawn
+file F_004C4674 Actor/ActorMgrDeleteDeadActors
+file F_004C4D6C Actor/ActorMgrFlagChange
+file F_004C5030 Actor/ActorMgrRoomLeave
+file F_004C6584 Net/CrossBoxRemove
+file F_004C6654 Net/ShadowLinkMgrMedal
+file F_004C6940 Net/ShadowLinkMgrBattle
+file F_004C6C50 Net/ShadowLinkMgrUseItem
+note DemoSetLinkEquipmentCommand Changes what Link wears at its frame of a cutscene.
+note DemoChangeMapVisibleCommand Shows or hides a map model at its frame of a cutscene.
+note 004B2B84 The word is known, but nothing is read: waiting is done by other words.
+note 004B4B88 Sets the flag while the script is read, not at a frame of it.
+note 004B250C A painting takes the place of the actor's model, shadow and props, or they come back.
+note 004B262C Looks for the map's part by the name of its model.
+note DemoLink Link in a cutscene: wears the clothes, the bracelet, the gloves and the boots that the player has.
+note DemoMgr.mLinkPainting Its class is one of its own, with a table at 006CE278 and one more number at the end, which stays -1.
+note DemoCommandReader A word of the cutscene scripts and the function of DemoMgr that reads the rest of its line.
+note MassPot All pots or skulls of a room; the ones that are gone stay gone until the course is left.
+note MassPotUnit One pot of a MassPot.
+note MassPotUnit.mItem What falls out when it breaks; with 15 it breaks with another effect.
+note 004B9DAC EnemyJewelRock does this to the skulls of its room when it appears.
+note 004BA260 Gives each pot its contents from the room's data and takes away those that were broken before.
+note ActorShapeParam.mType A CollisionShapeType.
+note ShadowLinkMgr.mDisposer Calls finalize, which does nothing, before the only instance goes away.
+note NpcThief A thief of Lorule. One of them runs off along one of three rails when the player comes close.
+note NpcThief.mEscapeRails The first one is for a player who stands higher, the others for one on either side.
+note NpcThief.mStepBackPosition Where it goes at the start of a talk: half a tile away from the player.
+note AreaLoad Where the player comes into it, the next stage's archive is loaded in the background.
+note 004C36DC Checks the format of the save data; if it is another one, it is formatted anew.
+note 004C3BB8 Puts the state of the game into the file in memory; answers whether anything has changed.
+note SaveMgr.mKeepsLastFile While files are copied or deleted.
+note NpcThief.mKind From the fourth argument.
+note 004F1108 Called when the actor turns into a painting.
+field DemoSetLinkEquipmentCommand 4 s32 mFrame
+field DemoSetLinkEquipmentCommand 8 DemoCommandKind mKind
+field DemoSetLinkEquipmentCommand C DemoLinkPart mPart
+field DemoSetLinkEquipmentCommand D u8 mLook
+field DemoChangeAlphaCommand 4 s32 mFrame
+field DemoChangeAlphaCommand 8 DemoCommandKind mKind
+field DemoChangeAlphaCommand C s32 mActorIndex
+field DemoChangeAlphaCommand 10 f32 mStart
+field DemoChangeAlphaCommand 14 f32 mEnd
+field DemoChangeAlphaCommand 18 s32 mFrameNum
+field DemoSetPushACommand 4 s32 mFrame
+field DemoSetPushACommand 8 DemoCommandKind mKind
+field DemoChangeLightParamCommand 4 s32 mFrame
+field DemoChangeLightParamCommand 8 DemoCommandKind mKind
+field DemoChangeLightParamCommand C s32 mParam
+field DemoChangeLightParamCommand 10 s32 mSlot
+field DemoChangeLightParamCommand 14 s32 mFrameNum
+field DemoSetLightPosCommand 4 s32 mFrame
+field DemoSetLightPosCommand 8 DemoCommandKind mKind
+field DemoSetLightPosCommand C sead::Vector3f mPosition
+field DemoSetLightPosCommand 18 DemoLightKind mLights
+field DemoSetLightDirectionCommand 4 s32 mFrame
+field DemoSetLightDirectionCommand 8 DemoCommandKind mKind
+field DemoSetLightDirectionCommand C s32 mLight
+field DemoSetLightDirectionCommand 10 f32 mAngleX
+field DemoSetLightDirectionCommand 14 f32 mAngleY
+field DemoChangeGAParamCommand 4 s32 mFrame
+field DemoChangeGAParamCommand 8 DemoCommandKind mKind
+field DemoChangeGAParamCommand C s32 mParam
+field DemoChangeGAParamCommand 10 s32 mFrameNum
+field DemoBgmStartCommand 4 s32 mFrame
+field DemoBgmStartCommand 8 DemoCommandKind mKind
+field DemoBgmStartCommand C sead::FixedSafeString<32> mName
+field DemoBgmStartCommand 38 s32 mFadeOutFrames
+field DemoBgmFinishCommand 4 s32 mFrame
+field DemoBgmFinishCommand 8 DemoCommandKind mKind
+field DemoBgmFinishCommand C s32 mFadeOutFrames
+field DemoChangeMapVisibleCommand 4 s32 mFrame
+field DemoChangeMapVisibleCommand 8 DemoCommandKind mKind
+field DemoChangeMapVisibleCommand C sead::FixedSafeString<32> mModelName
+field DemoChangeMapVisibleCommand 38 bool mIsVisible
+field DemoMgr 80 DemoLink mLink
+field DemoMgr 1620 DemoPainting mLinkPainting
+field DemoMgr 23F8 s32 mForceCullingFrame
+field DemoLink 138 ModelResource* mPlayerAnimResource
+field DemoLink 13C Animator* mClothAnimator
+field DemoLink 140 Animator* mSheathAnimator
+field DemoLink 144 Animator* mBraceletAnimator
+field DemoLink 148 Animator* mGloveAnimator
+field DemoLink 14C Animator* mBootsAnimator
+field EffectMgr 58 LitEmitterSet mLitEmitterSetBuffer[24]
+field DemoMgr 16C4 DemoPainting mPaintingBuffer[3]
+field DemoCommandReader 0 const char* mWord
+field DemoCommandReader 4 s32 mFunction[2]
+field MassPotContactDelegate 4 MassPotUnit* mOwner
+field MassPotContactDelegate 8 s32 mFunction[2]
+field MassPotTouchDelegate 4 MassPotUnit* mOwner
+field MassPotTouchDelegate 8 s32 mFunction[2]
+field MassPotUnit 0 MassPotState mState
+field MassPotUnit 4 s32 mAngleOffset
+field MassPotUnit 8 ActorModel* mModel
+field MassPotUnit C TextureHook* mTextureHook
+field MassPotUnit 10 CollisionShape* mShape
+field MassPotUnit 14 Collider mCollider
+field MassPotUnit 78 CollisionBody mBody
+field MassPotUnit C0 HitInfo* mHitInfo
+field MassPotUnit C4 MassPotContactDelegate mHitDelegate
+field MassPotUnit D4 MassPotTouchDelegate mTouchDelegate
+field MassPotUnit E4 Shadow* mShadow
+field MassPotUnit E8 sead::Vector3f mPosition
+field MassPotUnit F4 f32 mShakeRate
+field MassPotUnit F8 s32 mShakeDirection
+field MassPotUnit FC s32 mShakeAngle
+field MassPotUnit 100 u16 mItem
+field MassPotUnit 102 bool mIsColliderAdded
+field MassPotUnit 103 bool mIsBombed
+field MassPot 61C f32 mShapeOffsetY
+field ActorShapeParam 0 s16 mType
+field ActorShapeParam 4 sead::Vector3f mSize
+field ActorShadowParam 0 s16 mKind
+field ActorShadowParam 2 bool mIsValid
+field ActorShadowParam 4 sead::Vector3f mScale
+field ActorShadowParam 10 sead::Vector3f mOffset
+field ActorShapeTable 20 ActorShapeParam mShapes[4]
+field ActorShapeTable 60 ActorShadowParam mShadows[4]
+field NpcThief 98C Rail* mEscapeRail
+field NpcThief 99C sead::Vector3f mStepBackPosition
+field NpcThief 9BA u16 mHideFrames
+field NpcThief 9BC NpcThiefKind mKind
+field NpcThief 9C1 u8 mEscapeRailPoint
+field NpcThief 9C2 bool mHasStartedEscape
+field NpcThief 9C4 s16 mEscapeRails[3]
+field AreaLoad 424 StageLocation mLocation
+field SaveMgr 9B8 bool mWasCreated
+field SaveMgr 9BA bool mNeedsLoad
+field SaveMgr 9C4 bool mKeepsLastFile
+field SaveFile 360 MenuSaveData mMenu
+field DemoMgr 1D0 C_006ED8BC mActorBuffer[15]
+field DemoMgr 18C0 void* mCommandBuffer[512]
+field DemoMgr 20CC void* mWaitCommandBuffer[40]
+field NpcBase 938 s32 mTalkTurnSpeedMin
+field NpcBase 93C s32 mTalkTurnSpeedMax
+slot DemoSetLinkEquipmentCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoChangeAlphaCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetPushACommand 00 void execute(DemoMgr* demoMgr)
+slot DemoChangeLightParamCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetLightPosCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoSetLightDirectionCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoChangeGAParamCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoBgmStartCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoBgmFinishCommand 00 void execute(DemoMgr* demoMgr)
+slot DemoChangeMapVisibleCommand 00 void execute(DemoMgr* demoMgr)
+slot MassPotContactDelegate 00 bool invoke(ContactInfo* contact)
+slot MassPotTouchDelegate 00 void invoke(s32* actorId, bool isTouching)
+slot ShadowLinkMgr 04 void finalize()
+slot C_006ED8BC 14 sead::Matrix34f* getEventMatrix()
+slot C_006ED8BC 18 sead::Vector3f* getEventScale()
+func 004B2034 void DemoMgr::readBgmStart(DemoScript* script, sead::TokenIterator* token)
+func 004B21F8 void DemoMgr::readFogSetup(DemoScript* script, sead::TokenIterator* token)
+func 004B2304 void DemoMgr::readSetPushA(DemoScript* script)
+func 004B23A4 void DemoMgr::readSetScale(DemoScript* script, sead::TokenIterator* token)
+func 004B28BC void DemoMgr::readBgmFinish(DemoScript* script, sead::TokenIterator* token)
+func 004B29B4 void DemoMgr::readStartFade(DemoScript* script, sead::TokenIterator* token)
+func 004B2B84 static void DemoMgr::readWaitFrame()
+func 004B2BD8 void DemoMgr::readCameraStop(DemoScript* script, sead::TokenIterator* token)
+func 004B2CF8 void DemoMgr::readCreateItem(DemoScript* script, sead::TokenIterator* token)
+func 004B32FC void DemoMgr::readSetBasePos(DemoScript* script, sead::TokenIterator* token)
+func 004B3428 void DemoMgr::readSetFlatDir(DemoScript* script, sead::TokenIterator* token)
+func 004B35D4 void DemoMgr::readSetItemPos(DemoScript* script, sead::TokenIterator* token)
+func 004B3B70 void DemoMgr::readChangeAlpha(DemoScript* script, sead::TokenIterator* token)
+func 004B3D38 void DemoMgr::readChangeUseTR(DemoScript* script, sead::TokenIterator* token)
+func 004B3EE4 void DemoMgr::readMessageWait(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B3EF8 void DemoMgr::readSetFlatAnim(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B4210 void DemoMgr::readSetItemAnim(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B449C void DemoMgr::readSetLightPos(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B44B0 void DemoMgr::readStartEffect(DemoScript* script, sead::TokenIterator* token)
+func 004B4650 void DemoMgr::readAngleSetting(DemoScript* script, sead::TokenIterator* token)
+func 004B47FC void DemoMgr::readChangeVolume(DemoScript* script, sead::TokenIterator* token)
+func 004B4914 void DemoMgr::readForceCulling(DemoScript* script)
+func 004B49B4 void DemoMgr::readMessageClose(DemoScript* script)
+func 004B4A54 void DemoMgr::readSetAnimSpeed(DemoScript* script, sead::TokenIterator* token)
+func 004B4B88 static void DemoMgr::readSetEventFlag(DemoMgr* mgr, DemoScript* script, sead::TokenIterator* token)
+func 004B4C08 void DemoMgr::readSetFlatParam(DemoScript* script, sead::TokenIterator* token)
+func 004B4DE8 void DemoMgr::readSetNearParam(DemoScript* script, sead::TokenIterator* token)
+func 004B4EDC void DemoMgr::readChangeGAParam(DemoScript* script, sead::TokenIterator* token)
+func 004B58B4 void DemoMgr::readSetLightPosBg(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B58C8 void DemoMgr::readChangeFogColor(DemoScript* script, sead::TokenIterator* token)
+func 004B5A7C void DemoMgr::readSetStereoParam(DemoScript* script, sead::TokenIterator* token)
+func 004B5BF4 void DemoMgr::readSkyColorChange(DemoScript* script, sead::TokenIterator* token)
+func 004B5D70 void DemoMgr::readCreateFlatActor(DemoScript* script, sead::TokenIterator* token)
+func 004B6318 void DemoMgr::readSetLightPosChar(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end)
+func 004B632C void DemoMgr::readChangeLightParam(DemoScript* script, sead::TokenIterator* token)
+func 004B64B0 void DemoMgr::readChangeMapVisible(DemoScript* script, sead::TokenIterator* token)
+func 004B6674 void DemoMgr::readSetFlatAnimSpeed(DemoScript* script, sead::TokenIterator* token)
+func 004B67A8 void DemoMgr::readSetFlatMoveSpeed(DemoScript* script, sead::TokenIterator* token)
+func 004B68DC void DemoMgr::readSetItemConstrain(DemoScript* script, sead::TokenIterator* token)
+func 004B6B68 void DemoMgr::readSetLinkEquipment(DemoScript* script, sead::TokenIterator* token)
+func 004B7024 void DemoMgr::readSetShadowVisible(DemoScript* script, sead::TokenIterator* token)
+func 004B71D0 void DemoMgr::readChangeTrackVolume(DemoScript* script, sead::TokenIterator* token)
+func 004B7324 void DemoMgr::readSetLightDirection(DemoScript* script, sead::TokenIterator* token)
+func 004B250C void DemoMgr::setPaintingVisible(s32 paintingIndex, bool isVisible, bool hasPosition, const sead::Vector3f* position)
+func 004B262C static void DemoMgr::setMapVisible(DemoMgr* mgr, const sead::SafeString& modelName, bool isVisible)
+func 004B7460 void DemoMgr::readSetLightPosCommon(DemoScript* script, sead::TokenIterator* token, sead::TokenIterator* end, DemoLightKind lights)
+func 004C86E8 LitEmitterSet::LitEmitterSet()
+func 004C8510 void DemoLink::setLook(DemoLinkPart part, s32 look)
+func 004B9F18 void MassPot::createUnits(ActorParam* param)
+func 004BA260 void MassPot::initUnits()
+func 004BA3DC void MassPotUnit::onTouch(s32* actorId, bool isTouching)
+func 004BA5F0 bool MassPotUnit::onHit(ContactInfo* contact)
+func 004BA630 MassPotUnit::MassPotUnit()
+func 004BAF20 MassPot::MassPot(ActorParam* param)
+func 004B9DAC static void MassPot::setShadows(s32 actorId, const sead::Vector3f* scale, const sead::Vector3f* offset)
+func 00118528 ActorShapeParam::ActorShapeParam()
+func 00119A18 ActorShadowParam::ActorShadowParam()
+func 0054D884 ActorShapeParam* ActorShapeTable::getShape(s32 index)
+func 0054DD3C ActorShadowParam* ActorShapeTable::getShadow(s32 index)
+func 004DD410 NpcThief::NpcThief(ActorParam* param)
+func 006358B4 bool NpcThief::updateWait(bool looksAtPlayer)
+func 004BFFC4 f32 NpcBase::startRail(s32 rail, u8 isReversed)
+func 004C1E5C NpcInpa::NpcInpa(ActorParam* param)
+func 004EF64C bool StageMgr::preloadArchive(const StageLocation* location)
+func 004C36DC void SaveMgr::start(SaveThread* thread)
+func 004C3BB8 bool SaveMgr::storeFile(s32 entrance)
+func 004C3E44 bool SaveMgr::save(s32 entrance)
+func 00687850 bool parseU32(u32* out, const sead::SafeString& text, s32 base)
+func 004F1108 void DemoActor::fadeAfterImage()
+var 00694F14 u32 sDemoLightParamNums[10]
+var 00694F3C u32 sDemoActorLightNums[10]
+var 0070A228 DemoLightParam* sDemoLightParams[10]
+var 0070A250 sead::Color4f* sDemoActorLights[10]
+var 0070A278 DemoCommandReader sDemoCommandReaders[54]
+var 0070D4F0 s32 sMassPotShakeAngle
+var 0070D4F4 s32 sMassPotShakeDirectionSpeed
+var 0070D4F8 s32 sMassPotShakeSpeed
+var 0072AA58 ActorShapeParam sDefaultShapeParam
+var 00780258 NpcParam sNpcThiefParam
+var 0077577C NpcParam sNpcInpaParam
+local 004B2034 bgmName=b70 fadeOutFrames=b28 previousHeap=37,1.0.r5 command=3c,0.3.r0 text2=b40
+local 004B21F8 fogName=b60 nameField=22,0.14.r4 previousHeap=15,1.0.r5 command=1a,0.3.r0
+local 004B2304 previousHeap=6,1.0.r5 command=b,0.3.r0
+local 004B23A4 scale=b74 actorSlot=4c,0.2.r0 actor=50,0.0.r0 previousHeap=2c,1.0.r6 command=31,0.3.r0 actorIndex=0,0.17.r0 actorName=b60 text=b44
+local 004B250C paintingSlot=0,0.3.r0 painting=6,0.1.r4 actorSlot=1b,0.2.r0 actor=20,0.0.r4
+local 004B28BC fadeOutFrames=b18 previousHeap=19,1.0.r5 command=1e,0.3.r0 text=b30
+local 004B29B4 isBlack=2a,1.0.r4 fadeInFrames=b48 holdFrames=b44 fadeOutFrames=b40 previousHeap=45,1.0.r5 command=4a,0.3.r0 text=b60
+local 004B2BD8 isStop=23,0.10.r0 previousHeap=16,1.0.r6 command=1b,0.3.r0 text=b4c
+local 004B2CF8 resourceName=b140 modelName=bf0 itemName=bc0 actorName=b80 jointName=ba4 actorIndex=e3,0.12.r0 joint=104,0.2.r0 actorSlot=f3,0.12.r0 actor=101,0.0.r0 isSword=0,0.43.r0 isShield=9b,0.5.r0 isTaken=134,0.1.r0 isSame=155,0.1.r0
+local 004B32FC previousHeap=25,1.0.r5 command=2a,0.3.r0
+local 004B3428 isMirrored=39,1.0.r4 previousHeap=3f,1.0.r5 command=44,0.3.r0 paintingIndex=0,0.17.r0 paintingName=b48 text=b84
+local 004B35D4 previousHeap=41,1.0.r5 command=46,0.3.r0
+local 004B37A8 effectName=b70 nameChars=17,0.15.r1 previousHeap=32,1.0.r6 command=37,0.3.r0 actorIndex=0,0.17.r0 actorName=b40
+local 004B3B70 start=b4c end=b48 frameNum=b28 previousHeap=44,1.0.r6 command=49,0.3.r0 actorIndex=0,0.17.r0 actorName=b44 text=b78
+local 004B3D38 followsTransNode=39,1.0.r4 previousHeap=3f,1.0.r5 command=44,0.3.r0 actorIndex=0,0.17.r0 actorName=b54 text=b70
+local 004B3EF8 animName=bb0 isMaterial=59,1.0.r0 nameChars=23,0.14.r1 last=3e,0.0.r5 lastChar=42,0.2.r4 suffix=42,0.5.r2 suffixChar=49,0.0.r1 paintingSlots=6c,0.2.r1 paintingSlot=6f,1.0.r3 anim=9b,0.8.r1 nextAnim=9b,0.9.r2 setting=bcc previousHeap=8e,1.0.r4 command=93,0.3.r0 paintingIndex=0,0.19.r9 paintingName=b84
+local 004B4210 isSame=1c,0.1.r0 animKind=3a,0.4.r0 anim=7a,0.8.r1 nextAnim=7a,0.9.r2 previousHeap=6d,1.0.r5 command=72,0.3.r0
+local 004B44B0 effectName=b70 nameChars=17,0.15.r1 previousHeap=32,1.0.r6 command=37,0.3.r0 actorIndex=0,0.17.r0 actorName=b40
+local 004B4650 frontTilt=b44 backTilt=b40 previousHeap=3f,1.0.r6 command=44,0.3.r0 actorIndex=0,0.17.r0 actorName=b3c text=b70
+local 004B47FC volume=b44 frameNum=b28 previousHeap=1f,1.0.r5 command=24,0.3.r0 text=b40
+local 004B4914 previousHeap=6,1.0.r5 command=b,0.3.r0
+local 004B49B4 previousHeap=6,1.0.r5 command=b,0.3.r0
+local 004B4A54 speed=b74 previousHeap=27,1.0.r5 command=2c,0.3.r0 actorIndex=0,0.17.r0 actorName=b60 text=b44
+local 004B4B88 flag=b10 text=b28
+local 004B4C08 scale=b48 width=b6c height=b68 previousHeap=4a,1.0.r6 command=4f,0.3.r0 paintingIndex=0,0.17.r0 paintingName=b64 text=b90
+local 004B4DE8 nearParam=b1c previousHeap=18,1.0.r5 command=1d,0.3.r0 text=b38
+local 004B4EDC param=b1c frameNum=b18 previousHeap=29,1.0.r5 command=2e,0.3.r0 text=b48
+local 004B58C8 frameNum=b20 red=b2c green=b28 blue=b24 color=0,0.59.r5 previousHeap=0,0.60.r6 command=44,0.3.r0 text=b48
+local 004B5A7C levelDistance=b88 factor=b84 isOn=b28 distanceText=b44 factorText=b60 isOnText=b7c previousHeap=33,1.0.r4 command=38,0.3.r0
+local 004B5BF4 modelName=b5c text=b78 frameNum=b30 previousHeap=2c,1.0.r5 nameField=39,0.14.r4 command=31,0.3.r0
+local 004B5D70 paintingSlot=d5,0.1.r0 actorIndex=0,0.17.r0 isLinkActor=17,0.9.r0 isLinkTaken=22,1.6.r0 isSame=3b,0.1.r0 isLink=4f,0.29.r9 foundIndex=102,0.2.r0 paintingIndex=71,0.2.r4 isCreated=98,0.56.r0 animNameChars=129,0.11.r1 animNameChar=145,0.0.r1 last=141,0.0.r0
+local 004B632C slot=b20 param=b24 frameNum=b1c previousHeap=38,1.0.r5 command=3d,0.3.r0 text=b50
+local 004B64B0 modelName=b6c text=b98 isVisible=34,1.0.r4 nameField=48,0.14.r5 previousHeap=3a,1.0.r6 command=3f,0.4.r0
+local 004B6674 speed=b74 previousHeap=27,1.0.r6 command=2c,0.3.r0 paintingIndex=0,0.17.r0 paintingName=b60 text=b44
+local 004B67A8 speed=b74 previousHeap=27,1.0.r6 command=2c,0.3.r0 paintingIndex=0,0.17.r0 paintingName=b60 text=b44
+local 004B68DC itemName=b78 text=ba4 isAttached=51,1.0.r6 isMoved=70,1.0.r5 previousHeap=76,1.0.r7 command=7b,0.3.r0
+local 004B6B68 partName=b7c lookName=ba8 part=1a,1.0.r6 look=77,1.0.r5 previousHeap=106,1.0.r4 command=10b,0.3.r0
+local 004B7024 isVisible=39,1.0.r4 previousHeap=3f,1.0.r5 command=44,0.3.r0 actorIndex=0,0.17.r0 actorName=b54 text=b70
+local 004B71D0 track=b28 volume=b24 frameNum=b44 previousHeap=2d,1.0.r5 command=32,0.3.r0 text=b40
+local 004B7324 light=b1c angleX=b24 angleY=b20 previousHeap=27,1.0.r5 command=2c,0.3.r0 text=b50
+local 004B7460 previousHeap=27,1.0.r5 command=2c,0.3.r0
+local 004B9B18 param=b2e8 index=0,0.3.r6
+local 004B9DAC massPot=10,0.0.r8 block=2a,0.1.r6 blockEnd=2a,0.3.r9 unit=34,1.0.r4 shadow=3e,0.0.r0 shadowVolume=3e,0.11.r0
+local 004B9F18 end=0,0.5.r0 block=38,1.1.r8 hitInfo=6b,1.2.r0 textureHook=8d,0.1.r0 blockZ=1b,0.8.s0 blockX=1b,0.10.s1 shapeY=1b,0.12.s2 touchFunction=4e,0.19.r1 touchAdjust=4e,0.19.r12
+local 004BA260 end=0,0.10.r8 item=15,0.1.r0 isRemoved=3a,0.4.r0
+local 004BA3DC playerHeightDiff=17,0.5.s0 enemyHeightDiff=44,0.4.s0 statueHeightDiff=6c,0.3.s0
+local 004BA6BC isShaken=a0,0.0.r11 hasHit=30,0.16.F0 hitInfo=30,0.27.r0 hitKind=30,0.28.r2 isInReach=52,0.3.r0 newState=67,0.1.r1 block=26,1.1.r8 rate=74,0.4.r0 oldRate=74,0.6.s2 rateStep=74,0.8.s1 newRate=8c,0.0.s1 decay=121,0.3.s0 slowedRate=135,0.0.s0 rateBits=b7,0.35.r3 shakeAngle=b7,0.36.r1 shakeDirection=14a,0.8.r1 sinAngle=b7,0.48.s0 angleX=14a,0.38.s17 angleZ=14a,0.39.s16 breakY=193,0.8.k-96 breakPosition=b64 blockEvent=1d3,1.1.r0
+local 004BAF20 buffer=21,0.3.r0 end=32,0.6.r8
+local 0054D978 halfHeight=a4,0.10.s16 radius=a4,0.12.s17 cylinderSizeY=3c,0.35.s1 cylinderSizeZ=3c,0.36.s2 boxSizeY=62,0.35.s0 boxSizeZ=62,0.36.s1
+local 0054DE54 type=5,0.0.r2 scale=10,1.0.s0 size=1c,0.0.s1 halfSize=2,0.0.s2
+local 004BD784 query=b58 start=b2c end=b20 push=b14
+local 004DCAF4 toPlayer=b24 effect=b1030 isTurned=2a,0.5.r7 isDone=2a,0.12.r0
+local 004DCC50 railState=0,0.11.r0
+local 004DCCE0 timer=10,0.3.r0
+local 004DD410 kind=0,0.54.r1 isActive=19a,0.2.r0
+local 006358B4 timer=68,0.1.r0
+local 00635C08 walkWait=e,1.0.r0
+local 004BFFC4 speed=18,1.0.s0
+local 004C1DC4 timer=10,0.3.r0
+local 00631DF0 timer=68,0.1.r0
+local 00632144 walkWait=e,1.0.r0
+local 004C36DC fileNumMax=b10 directoryNumMax=b18 isDuplicateAll=b14 result=15,0.8.r0
+local 004C3824 flags=e,0.11.r0
+local 004C3BB8 newChecksum=69,0.9.r0 hasChanged=75,1.0.r0
+local 004C3E44 flags=21,0.1.r0 flags2=3d,0.1.r0
+local 004C43E0 slot=14,0.3.r0
+local 004C4674 listEnd=0,0.4.r8 next=0,0.9.r6
+local 004EF64C request=b50 isLoaded=1b,0.0.r0
+local 004C6584 isRemoved=4,1.0.r0
+local 004C6940 isFilled=1f,0.2.r5
+local 004C7BF4 result=67,0.7.r0 hasClothAnim=1f,0.4.r0 hasSheathAnim=7d,0.6.r0 hasBraceletAnim=f1,0.6.r0 hasGloveAnim=16e,0.6.r0 hasBootsAnim=1c8,0.6.r0 swordLevel=ad,0.20.r7 sheathFrame=cb,1.0.s0
+local 004F0864 blend=0,0.4.r5
+local 004C8510 isSheathVisible=20,0.1.r1 isBraceletVisible=37,0.1.r1 frame=0,0.2.s1
