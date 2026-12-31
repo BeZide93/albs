@@ -398,6 +398,96 @@ void FindWaterOver(const std::vector<Area>& all) {
     }
 }
 
+uint32_t UfFind(std::vector<uint32_t>& p, uint32_t x) { while (p[x] != x) x = p[x] = p[p[x]]; return x; }
+constexpr float kPieceMax = 8.f;
+// a mesh's pieces: which each point is of (UfFind), and at that one's place in box the piece's ground: x from, to, z from, to
+void JoinPieces(const BchMesh* m, const std::vector<float>& vx, const std::vector<float>& vy, const std::vector<float>& vz, std::vector<uint32_t>& par, std::vector<float>& box) {
+    const uint32_t nv = m->vertex_count;
+    par.resize(nv);
+    box.resize(static_cast<size_t>(nv) * 4);
+    for (uint32_t i = 0; i < nv; i++) par[i] = i;
+    const auto index = [&](const BchSubMesh* sm, uint32_t e) {
+        const uint32_t v = sm->index_16bit ? static_cast<uint32_t>(sm->indices[2 * e] | sm->indices[2 * e + 1] << 8) : sm->indices[e];
+        return v < nv ? v : 0u;
+    };
+    for (int si = 0; si < m->submesh_count; si++) {   // the pieces: each triangle's vertices joined
+        const BchSubMesh* sm = &m->submeshes[si];
+        if (sm->primitive != 0) continue;
+        for (uint32_t t = 0; t + 2 < sm->index_count; t += 3) {
+            const uint32_t r0 = UfFind(par, index(sm, t)), r1 = UfFind(par, index(sm, t + 1));
+            par[r1] = r0;
+            par[UfFind(par, index(sm, t + 2))] = r0;
+        }
+    }
+    for (uint32_t i = 0; i < nv; i++) { box[4 * i] = box[4 * i + 2] = 1e30f; box[4 * i + 1] = box[4 * i + 3] = -1e30f; }
+    for (uint32_t i = 0; i < nv; i++) {
+        float* b = &box[4 * static_cast<size_t>(UfFind(par, i))];
+        b[0] = std::min(b[0], vx[i]); b[1] = std::max(b[1], vx[i]);
+        b[2] = std::min(b[2], vz[i]); b[3] = std::max(b[3], vz[i]);
+    }
+    {   // small pieces that touch, joined: a tree's crown is in parts with the same points at their seams and no
+        // vertex shared, and each kept or dropped by its own middle, slivers of it lay over the trees at the edge (#9)
+        std::map<std::array<int32_t, 3>, uint32_t> at;
+        for (uint32_t i = 0; i < nv; i++) {
+            uint32_t a1 = UfFind(par, i);
+            const std::array<int32_t, 3> key{static_cast<int32_t>(std::lround(vx[i] * 64.f)), static_cast<int32_t>(std::lround(vy[i] * 64.f)),
+                                             static_cast<int32_t>(std::lround(vz[i] * 64.f))};
+            const auto [it, first] = at.try_emplace(key, i);
+            if (first) continue;
+            const uint32_t b1 = UfFind(par, it->second);
+            if (a1 == b1) continue;
+            float *ba = &box[4 * static_cast<size_t>(a1)], *bb = &box[4 * static_cast<size_t>(b1)];
+            const float u[4] = {std::min(ba[0], bb[0]), std::max(ba[1], bb[1]), std::min(ba[2], bb[2]), std::max(ba[3], bb[3])};
+            if (u[1] - u[0] > kPieceMax || u[3] - u[2] > kPieceMax) continue;   // (the ground, a row of trees: as they are)
+            par[a1] = b1;
+            std::copy(u, u + 4, bb);
+        }
+    }
+}
+bool IsTrees(const BchModel* md, const BchMesh* m) {
+    const char* name = m->material < md->material_count ? md->materials[m->material].name : nullptr;
+    return name && (!std::strcmp(name, "m_o_TreeLight") || !std::strcmp(name, "m_u_TreeDark"));
+}
+// The trees at the edges (2026-12-30): one over an edge is in both areas' land as a rule, and is kept in the one its middle is in.
+// But FieldDark27 has only the near half of the row between it and FieldDark18, which has it whole: with Link in FieldDark27 those
+// pumpkins lay cut through. So the pieces each area has (the ground each is over: x from, to, z from, to, on the world map), and one
+// the other area lacks stays (CutToSquare). All four sides count: a pumpkin's stem has the middle of its whole. As they are once read (ReadAreas).
+std::map<std::pair<int, int>, std::vector<std::array<float, 4>>> crowns;
+void ReadCrowns(const std::vector<uint8_t>& raw, const Area& a) {
+    BchFile bf;
+    std::memset(&bf, 0, sizeof bf);
+    std::vector<std::array<float, 4>>& out = crowns[{a.course, a.scene}];
+    if (bch_load(&bf, raw.data(), raw.size()) == 0)
+        for (int mi = 0; mi < bf.model_count; mi++) {
+            const BchModel* md = &bf.models[mi];
+            std::vector<float> bones(static_cast<size_t>(md->bone_count + 1) * 12), vx, vy, vz, box;
+            std::vector<uint32_t> par;
+            bch_bone_world(md, reinterpret_cast<float(*)[12]>(bones.data()));
+            for (int k = 0; k < md->mesh_count; k++) {
+                const BchMesh* m = &md->meshes[k];
+                const BchAttrib* pa = bch_mesh_attr(m, BCH_ATTR_POSITION);
+                if (!pa || !m->vertex_count || !IsTrees(md, m)) continue;
+                MeshPoints(md, m, pa, bones, vx, vy, vz);
+                JoinPieces(m, vx, vy, vz, par, box);
+                for (uint32_t i = 0; i < m->vertex_count; i++)
+                    if (const float* b = &box[4 * static_cast<size_t>(i)]; UfFind(par, i) == i && b[1] - b[0] <= kPieceMax && b[3] - b[2] <= kPieceMax)
+                        out.push_back({b[0] + a.x, b[1] + a.x, b[2] + a.z, b[3] + a.z});
+            }
+        }
+    bch_free(&bf);
+}
+// a piece over the edge of an area's square, its middle past it: whether the area there lacks it
+bool CrownNeeded(const std::vector<Area>& all, const Area& a, const float* b) {
+    if (b[1] < -a.hx + .1f || b[0] > a.hx - .1f || b[3] < -a.hz + .1f || b[2] > a.hz - .1f) return false;
+    const float x = (b[0] + b[1]) / 2 + a.x, z = (b[2] + b[3]) / 2 + a.z;
+    for (const Area& o : all) {
+        if (o.wood >= 0 || o.course != a.course || o.scene == a.scene || std::fabs(x - o.x) > o.hx || std::fabs(z - o.z) > o.hz) continue;
+        const auto c = crowns.find({o.course, o.scene});
+        if (c != crowns.end()) for (const auto& p : c->second)
+            if (std::fabs(p[0] - b[0] - a.x) < .3f && std::fabs(p[1] - b[1] - a.x) < .3f && std::fabs(p[2] - b[2] - a.z) < .3f && std::fabs(p[3] - b[3] - a.z) < .3f) return false;
+    }
+    return true;
+}
 // the plants an area's stage file lists: System entries of type 9, each taken by one of the "Mass" actors in Objs (LNK: which)
 void ReadThings(const Byaml& stage, std::vector<Thing>& out, float x, float y, float z) {
     int t; uint32_t v;
@@ -508,7 +598,9 @@ void ReadAreas() {
             a.model = own[0];
             a.archive = name;
             const auto land = files.find(SarcHash("World/MapActor/" + a.model + ".bch", key));
-            ReadWater(std::vector<uint8_t>(arc.begin() + land->second.first, arc.begin() + land->second.second), a);
+            const std::vector<uint8_t> raw(arc.begin() + land->second.first, arc.begin() + land->second.second);
+            ReadWater(raw, a);
+            ReadCrowns(raw, a);
             got.push_back(a);
         }
     }
@@ -710,14 +802,13 @@ bool TriOverlaps(const float* x, const float* z, float hx, float hz) {
     }
     return true;
 }
-uint32_t UfFind(std::vector<uint32_t>& p, uint32_t x) { while (p[x] != x) x = p[x] = p[p[x]]; return x; }
 int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
     BchFile bf;
     std::memset(&bf, 0, sizeof bf);
     if (bch_load(&bf, raw.data(), raw.size()) != 0) { std::fprintf(stderr, "albw: neighbours: %s: %s\n", a.model.c_str(), bf.error); bch_free(&bf); return -1; }
     int dropped = 0;
     static const bool keep_water = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_WATER"); return !e || *e != '0'; }();   // (a test: 0: water cut like the rest)
-    constexpr float kPieceMax = 8.f;
+    static const bool keep_crowns = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_CROWNS"); return !e || *e != '0'; }();   // (a test: 0: trees at the edges as before)
     for (int mi = 0; mi < bf.model_count; mi++) {
         const BchModel* md = &bf.models[mi];
         std::vector<float> bones(static_cast<size_t>(md->bone_count + 1) * 12);
@@ -727,48 +818,15 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
             const BchAttrib* pa = bch_mesh_attr(m, BCH_ATTR_POSITION);
             const uint32_t nv = m->vertex_count;
             if (!pa || !nv) continue;
-            std::vector<float> vx, vy, vz, box(static_cast<size_t>(nv) * 4);
-            std::vector<uint32_t> par(nv);
-            const bool water = IsWater(md, m), skinned = MeshPoints(md, m, pa, bones, vx, vy, vz);
-            for (uint32_t i = 0; i < nv; i++) par[i] = i;
+            std::vector<float> vx, vy, vz, box;
+            std::vector<uint32_t> par;
+            const bool water = IsWater(md, m), trees = keep_crowns && IsTrees(md, m), skinned = MeshPoints(md, m, pa, bones, vx, vy, vz);
             const auto index = [&](const BchSubMesh* sm, uint32_t e) {
                 const uint8_t* ix = raw.data() + (sm->indices - bf.data);
                 const uint32_t v = sm->index_16bit ? static_cast<uint32_t>(ix[2 * e] | ix[2 * e + 1] << 8) : ix[e];
                 return v < nv ? v : 0u;
             };
-            for (int si = 0; si < m->submesh_count; si++) {   // the pieces: each triangle's vertices joined
-                const BchSubMesh* sm = &m->submeshes[si];
-                if (sm->primitive != 0) continue;
-                for (uint32_t t = 0; t + 2 < sm->index_count; t += 3) {
-                    const uint32_t r0 = UfFind(par, index(sm, t)), r1 = UfFind(par, index(sm, t + 1));
-                    par[r1] = r0;
-                    par[UfFind(par, index(sm, t + 2))] = r0;
-                }
-            }
-            for (uint32_t i = 0; i < nv; i++) { box[4 * i] = box[4 * i + 2] = 1e30f; box[4 * i + 1] = box[4 * i + 3] = -1e30f; }
-            for (uint32_t i = 0; i < nv; i++) {
-                float* b = &box[4 * static_cast<size_t>(UfFind(par, i))];
-                b[0] = std::min(b[0], vx[i]); b[1] = std::max(b[1], vx[i]);
-                b[2] = std::min(b[2], vz[i]); b[3] = std::max(b[3], vz[i]);
-            }
-            {   // small pieces that touch, joined: a tree's crown is in parts with the same points at their seams and no
-                // vertex shared, and each kept or dropped by its own middle, slivers of it lay over the trees at the edge (#9)
-                std::map<std::array<int32_t, 3>, uint32_t> at;
-                for (uint32_t i = 0; i < nv; i++) {
-                    uint32_t a1 = UfFind(par, i);
-                    const std::array<int32_t, 3> key{static_cast<int32_t>(std::lround(vx[i] * 64.f)), static_cast<int32_t>(std::lround(vy[i] * 64.f)),
-                                                     static_cast<int32_t>(std::lround(vz[i] * 64.f))};
-                    const auto [it, first] = at.try_emplace(key, i);
-                    if (first) continue;
-                    const uint32_t b1 = UfFind(par, it->second);
-                    if (a1 == b1) continue;
-                    float *ba = &box[4 * static_cast<size_t>(a1)], *bb = &box[4 * static_cast<size_t>(b1)];
-                    const float u[4] = {std::min(ba[0], bb[0]), std::max(ba[1], bb[1]), std::min(ba[2], bb[2]), std::max(ba[3], bb[3])};
-                    if (u[1] - u[0] > kPieceMax || u[3] - u[2] > kPieceMax) continue;   // (the ground, a row of trees: as they are)
-                    par[a1] = b1;
-                    std::copy(u, u + 4, bb);
-                }
-            }
+            JoinPieces(m, vx, vy, vz, par, box);
             std::vector<uint8_t> big(nv, 0), whole(nv, 0);   // (whole: water the area beside lacks, left as it is)
             for (int si = 0; si < m->submesh_count; si++) {
                 const BchSubMesh* sm = &m->submeshes[si];
@@ -784,7 +842,10 @@ int CutToSquare(std::vector<uint8_t>& raw, const Area& a) {
                     }
                     const float* b = &box[4 * static_cast<size_t>(UfFind(par, v[0]))];
                     float cx, cz;
-                    if (b[1] - b[0] <= kPieceMax && b[3] - b[2] <= kPieceMax) { cx = (b[0] + b[1]) / 2; cz = (b[2] + b[3]) / 2; }
+                    if (b[1] - b[0] <= kPieceMax && b[3] - b[2] <= kPieceMax) {
+                        cx = (b[0] + b[1]) / 2; cz = (b[2] + b[3]) / 2;
+                        if (trees && (std::fabs(cx) > a.hx || std::fabs(cz) > a.hz) && CrownNeeded(areas, a, b)) continue;
+                    }
                     else {
                         const float tx[3] = {vx[v[0]], vx[v[1]], vx[v[2]]}, tz[3] = {vz[v[0]], vz[v[1]], vz[v[2]]};
                         big[v[0]] = big[v[1]] = big[v[2]] = 1;
