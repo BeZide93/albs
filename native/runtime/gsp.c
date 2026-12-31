@@ -425,11 +425,16 @@ static void pace_step(uint64_t now) {
      that would be 60 or fewer, none, and the game's own frames are shown. More again after 1.5 s without trouble; short
      again within 30 s: twice as long until the next try, a minute at most.
    Without a rate (FIB_FREE and up: as many pictures as there is time for, asked for one after another) the ticks say
-   nothing: there a picture is begun only in the pause after the last of a step's GX commands, never between two of them,
-   and only if it is done by the VBlank that brings the next ones (fib_room).
+   nothing, and those only made in the pauses of the game's GX commands were fewer than the 144 FPS setting's on a loaded PC
+   (58 a second, there 119). So main()'s loop runs as at 144 to begin with, ticks, levels and alarms, and only after 1.5 s
+   without trouble at all of 144's as fast as it can (fib.more, gsp_fi_more): those 144 are owed (fib_owed), and more are
+   begun in the pause after the last of a step's GX commands if they are done by the VBlank that brings the next ones
+   (fib_room). The first half second with trouble ends that, before any of 144's are given up, and it has a wait of its own
+   until the next try (2026-12-31).
    All under G but the reads. PWR_FI_ALL=1: a picture each tick whatever the game's pace (as before, a test);
-   PWR_FI_FREE=1: the rule without a rate at any rate (a test). */
+   PWR_FI_FREE=1: the rule without a rate at any rate; PWR_FI_LEVEL=<n>: that level, whatever happens (tests). */
 #define FIB_FREE 1000
+#define FIB_OWED 144   /* pictures a second without a rate, at least */
 #define FIB_WAIT 3   /* good windows (of half a second) before more pictures are tried */
 #define FIB_SETTLE 2000   /* ms after a load, a state or another long stop in which the steps' times say nothing */
 static struct {
@@ -441,6 +446,10 @@ static struct {
     double picture_dev;          /* (how far they are from that on average) */
     double own_ms;               /* what a step of the game's takes without waiting for them */
     int free;                    /* no rate */
+    volatile int more;           /* (then) more than 144 a second */
+    int more_wait; double more_at;   /* (then) good windows before that is tried again; when it was (ms) */
+    double owed, owed_at;        /* (then) the pictures owed by FIB_OWED at that time (ms) */
+    unsigned made, asked, same;  /* (stats) made; asked for because owed; the same moment of the same frame again */
     unsigned commands;           /* GX commands of the game's done in this step */
     double made_at;              /* the last one's end (ms) */
     unsigned steps, behind, missed, long_ones, pictures; double work_ms, blocked_ms, blocked_then, began;   /* this window's */
@@ -450,26 +459,43 @@ static struct {
 } fib = { .every = 1, .wait = FIB_WAIT, .share = 1, .own_ms = 5 };
 static void fib_begin(void) { fib.commands = 0; }   /* a step of the game's begins */
 /* whether the pictures of a level fit: a step's time with them, and each one in its ticks (3 ms, before one was made) */
-static double fib_with(int level) { return fib.own_ms + (level < fib.levels ? fib.fps / 60.0 * pace.need / (level + 1) : 0) * (fib.picture_ms > 0 ? fib.picture_ms : 3) * fib.share; }
+static int fib_rate(void) { return fib.free ? FIB_OWED : fib.fps; }
+static double fib_with(int level) { return fib.own_ms + (level < fib.levels ? fib_rate() / 60.0 * pace.need / (level + 1) : 0) * (fib.picture_ms > 0 ? fib.picture_ms : 3) * fib.share; }
 static int fib_fits(int level, double most) {   /* (most: of a step's time) */
-    return fib_with(level) < pace.need * 1000.0 / 60 * most && (fib.picture_ms > 0 ? fib.picture_ms : 3) * 1.1 < (level + 1) * 1000.0 / fib.fps;
+    return fib_with(level) < pace.need * 1000.0 / 60 * most && (fib.picture_ms > 0 ? fib.picture_ms : 3) * 1.1 < (level + 1) * 1000.0 / fib_rate();
+}
+/* the pictures owed by now: two at most (a stop is not made up for) */
+static double fib_owed(double now_ms) {
+    const double o = fib.owed + (fib.every ? (now_ms - fib.owed_at) * FIB_OWED / 1000.0 / fib.every : 0);
+    return o > 2 ? 2 : o;
 }
 volatile unsigned g_shown_frames;   /* the pictures shown: those between, or the game's own frames (the FPS counter) */
 static void fib_set(int level, double now_ms, const char *why) {
     static unsigned told;
     fib.level = level; fib.every = level < fib.levels ? level + 1 : 0;
     if (!fib.every) fib.off = 1;
+    if (level) fib.more = 0;
     fib.bad = fib.good = 0; fib.changed_at = now_ms;
     if (told++ < 40) {
         char how[80];
         if (!fib.every) snprintf(how, sizeof how, "none, the game's own 60 frames shown");
-        else if (fib.every == 1) snprintf(how, sizeof how, "%d a second", fib.fps);
-        else snprintf(how, sizeof how, "%d a second (of %d)", fib.fps / fib.every, fib.fps);
+        else if (fib.every == 1) snprintf(how, sizeof how, "%d a second", fib_rate());
+        else snprintf(how, sizeof how, "%d a second (of %d)", fib_rate() / fib.every, fib_rate());
         fprintf(stderr, "[perf] the pictures between two game frames: %s: %s\n", how, why);
     }
 }
+/* (no rate) more pictures than 144 a second, or no longer */
+static void fib_more(int on, double now_ms) {
+    static unsigned told;
+    if (on) { fib.more_at = fib.owed_at = now_ms; fib.owed = 0; }
+    else if (now_ms - fib.more_at < 30000) { fib.more_wait *= 2; if (fib.more_wait > 120) fib.more_wait = 120; }
+    else fib.more_wait = FIB_WAIT;   /* (it held) */
+    fib.more = on;
+    if (told++ < 40) fprintf(stderr, "[perf] the pictures between two game frames: %s (%u of the game's last %u steps not done at their VBlank)\n", on ? "more than 144 a second where there is time" : "144 a second, no more", fib.missed, fib.steps);
+}
 /* each half second of the game's steps */
 static void fib_window(double now_ms) {
+    static int pin = -2; if (pin == -2) { const char *e = getenv("PWR_FI_LEVEL"); pin = e ? atoi(e) : -1; }
     const double work = fib.work_ms / fib.steps;
     if (fib.pictures) {   /* how much of the pictures' time the game waited for */
         const double s = fib.blocked_ms / (fib.pictures * fib.picture_ms);
@@ -480,7 +506,10 @@ static void fib_window(double now_ms) {
         fib.own_ms += ((own > 0 ? own : 0) - fib.own_ms) * 0.5;
         if (fib.behind * 10 > fib.steps || fib.missed * 4 > fib.steps) { fib.bad++; fib.good = 0; }
         else { fib.bad = 0; fib.good = fib.behind ? 0 : fib.good + 1; }
-        if (fib.bad >= 2 && fib.level < fib.levels) {
+        if (fib.more && fib.bad) { fib_more(0, now_ms); fib.bad = 0; }   /* (these first) */
+        else if (fib.free && !fib.more && !fib.level && fib.good >= fib.more_wait) fib_more(1, now_ms);
+        if (pin >= 0) { if (fib.level != pin && pin <= fib.levels) fib_set(pin, now_ms, "a test"); }
+        else if (fib.bad >= 2 && fib.level < fib.levels) {
             if (fib.lowered_at > 0 && now_ms - fib.lowered_at < 30000) { fib.wait *= 2; if (fib.wait > 120) fib.wait = 120; }
             char why[140]; snprintf(why, sizeof why, "%u of the game's last %u steps not done at their VBlank, %u a whole step behind (%.1f ms each, a picture %.1f)", fib.missed, fib.steps, fib.behind, work, fib.picture_ms);
             int l = fib.level + 1;
@@ -508,20 +537,23 @@ static void fib_step(double work_ms, int behind, int missed, double now_ms) {
     fib.long_ones += now_ms < fib.settle;   /* (the seconds after a load or a new area: slower than what follows, 2026-12-30) */
     if (fib.steps >= 30 || (fib.steps >= 5 && now_ms - fib.began > 500)) fib_window(now_ms);
 }
-/* whether a picture begun now is done before the game needs the GX thread again */
+/* (more) whether a picture may be begun now: one that is owed, or one done before the game needs the GX thread again */
 static int fib_room(uint64_t now) {
+    if (pace_behind()) return fib.every && !fi_asked_open() && now / 1e6 - fib.made_at >= 1000.0 / 60;
+    if (fib.every && fib_owed(now / 1e6) >= 1) { fib.asked++; return 1; }   /* (behind one still being made too, as at 144: the worker goes straight on) */
     if (gx_busy || fi_asked_open()) return 0;
     for (int q = 0; shmem && shmem->addr && q < nthreads; q++) if (rd8(sh() + 0x801u + 0x200u * (uint32_t)q)) return 0;
-    const double t = now / 1e6, since = t - fib.made_at;
-    if (!pace.seen || !pace.went_at) return since >= 1000.0 / 144;   /* (no main loop to go by: a load) */
-    if (pace_behind()) return since >= 1000.0 / 60;
+    if (!pace.seen || !pace.went_at) return 0;   /* (no main loop to go by: a load) */
     /* among the step's commands: each follows the one before within ~0.1 ms (the worker looks again for 0.3: spin_ns), the
        first one the VBlank */
     if (fib.commands ? now - gxl_done_at < 400000u : now - pace.went_at < 3000000u) return 0;
-    return t + fib.picture_ms + 2 * fib.picture_dev + 0.3 <= pace.given_at / 1e6 + pace.need * 1000.0 / 60;
+    /* (letting it run past the VBlank by the time the steps have to spare brought nothing: 6 pairs side by side, 2026-12-30) */
+    return now / 1e6 + fib.picture_ms + 2 * fib.picture_dev + 0.3 <= pace.given_at / 1e6 + pace.need * 1000.0 / 60;
 }
-/* main.c, at each tick above 60 FPS, just before the picture's moment is taken: whether this one gets a picture. Without a
-   rate (fps FIB_FREE or more) it waits for the room for one, a step of the game's at most: 0, none came. */
+/* main.c, without a rate: as fast as it can, or as at 144 */
+int gsp_fi_more(void) { return fib.more; }
+/* main.c, at each tick above 60 FPS, just before the picture's moment is taken: whether this one gets a picture. With more
+   than 144 a second (gsp_fi_more) it waits for the room for one, a step of the game's at most: 0, none came. */
 int gsp_fi_wanted(int fps) {
     static int all = -1, any = -1; static unsigned tick;
     if (all < 0) { all = getenv("PWR_FI_ALL") != NULL || pace_old(); any = getenv("PWR_FI_FREE") != NULL; }
@@ -529,16 +561,16 @@ int gsp_fi_wanted(int fps) {
     __atomic_store_n(&fib.wanted_at, gxs_now(), __ATOMIC_RELAXED);
     if (fps != fib.fps) {   /* another frame rate: from the start */
         g_lock();
-        fib.fps = fps; fib.free = any || fps >= FIB_FREE; fib.levels = !fib.free;
-        while (!fib.free && fps > (fib.levels + 1) * 66) fib.levels++;   /* (more than the game's own 60, else its frames as they are) */
+        fib.fps = fps; fib.free = any || fps >= FIB_FREE; fib.levels = 1;
+        while (fib_rate() > (fib.levels + 1) * 66) fib.levels++;   /* (more than the game's own 60, else its frames as they are) */
         fib.level = 0;
         while (fib.level + 1 < fib.levels && !fib_fits(fib.level, 0.88)) fib.level++;   /* (240 FPS: not each tick's to begin with) */
-        fib.every = fib.level + 1; fib.bad = fib.good = 0; fib.wait = FIB_WAIT; fib.lowered_at = 0;
+        fib.every = fib.level + 1; fib.more = 0; fib.more_wait = FIB_WAIT; fib.bad = fib.good = 0; fib.wait = FIB_WAIT; fib.lowered_at = 0;
         fib.steps = fib.behind = fib.missed = fib.long_ones = fib.pictures = 0; fib.work_ms = fib.blocked_ms = fib.blocked_then = 0; fib.began = gxs_now() / 1e6;
         pthread_mutex_unlock(&G);
     }
     const int every = fib.every;
-    if (!fib.free) return every && ++tick % (unsigned)every == 0;
+    if (!fib.free || !fib.more) return every && ++tick % (unsigned)every == 0;
     const unsigned shown = g_shown_frames;
     for (const uint64_t end = gxs_now() + 17000000u;;) {
         g_lock();
@@ -644,7 +676,7 @@ void gsp_pace_install(void) {
 void gsp_pace_line(void) {
     g_lock();
     const uint64_t now = gxs_now(); const double s = pst.since ? (now - pst.since) / 1e9 : 0;
-    char line[400] = "";
+    char line[520] = "";
     if (pst.steps && s > 0) {
         double lo = 0, hi = 0; unsigned n = 0;   /* 98 of 100 steps are this far apart */
         const unsigned cut = pst.steps / 100;
@@ -652,11 +684,11 @@ void gsp_pace_line(void) {
         n = 0;
         for (int i = PACE_BINS; i >= 0; i--) { n += pst.bins[i]; if (n > cut) { hi = (i + 1) * .1; break; } }
         snprintf(line, sizeof line, "[perf] the game's steps: %.2f a second, %.1f to %.1f ms apart (98 of 100), the longest %.1f; its work %.1f ms a step, the longest %.1f; "
-                 "%u not done at their VBlank, %u more VBlanks came by then and were made up for, %u lost; %u pictures between left out for them\n", pst.steps / s, lo, hi, pst.gap_max / 1e6,
-                 pst.work_ns / 1e6 / pst.steps, pst.work_max / 1e6, pst.late, pst.made_up, pst.lost, fib.left_out);
+                 "%u not done at their VBlank, %u more VBlanks came by then and were made up for, %u lost; %u pictures between left out for them, %u made, %u of those a repeat, %u asked for to keep up 144 a second\n", pst.steps / s, lo, hi, pst.gap_max / 1e6,
+                 pst.work_ns / 1e6 / pst.steps, pst.work_max / 1e6, pst.late, pst.made_up, pst.lost, fib.left_out, fib.made, fib.same, fib.asked);
     }
     const unsigned overlooked = pst.overlooked;
-    memset(&pst, 0, sizeof pst); pst.since = now; fib.left_out = 0;
+    memset(&pst, 0, sizeof pst); pst.since = now; fib.left_out = fib.made = fib.same = fib.asked = 0;
     pthread_mutex_unlock(&G);
     if (line[0]) fputs(line, stderr);
     if (overlooked) fprintf(stderr, "[perf] the game's steps: %u VBlanks overlooked in its wait, given again\n", overlooked);
@@ -1286,6 +1318,7 @@ static void *gx_worker(void *arg) {
                 GXT("fi begin %u\n", seq);
                 const uint64_t fi_t0 = gxs_now();
                 fib.making = 1; fib.blocked_from = 0;
+                { const double o = fib_owed(fi_t0 / 1e6) - 1; fib.owed = o < -1 ? -1 : o; fib.owed_at = fi_t0 / 1e6; }
                 for (int q = 0; shmem && shmem->addr && q < nthreads; q++) if (rd8(sh() + 0x801u + 0x200u * (uint32_t)q)) fib.blocked_from = fi_t0;
                 pthread_mutex_unlock(&G);
                 stage_set(STAGE_GX, "making a picture between two game frames (frame interpolation)");
@@ -1301,6 +1334,8 @@ static void *gx_worker(void *arg) {
                     if (fib.blocked_from) fib.blocked_ms += (n - fib.blocked_from) / 1e6;
                     fib.pictures++; fib.making = 0; fib.made_at = n / 1e6;
                     if (fib.every) { fib.off = 0; g_shown_frames++; }
+                    static double was = -1; static unsigned of;   /* (a late frame of the game's: its last moment, again) */
+                    fib.made++; fib.same += t == was && of == g_gsp_top_frames; was = t; of = g_gsp_top_frames;
                 }
                 GXT("fi end %u\n", seq);
                 continue;
