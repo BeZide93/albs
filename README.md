@@ -246,6 +246,8 @@ to the next, and the board at the right says what the chosen row does:
 - **Gameplay**: volume, with a meter of the sound going out, whether the game **pauses while the map is up** (on by default, not in online co-op), straight
   movement, a **seamless overworld** (off by default: Link walks from one part of Hyrule or Lorule
   into the next without the stop while the screen scrolls over; not in 3DS mode or online co-op),
+  **draw the areas around Link** (on by default: all the parts of the map around the one Link is in stay ready, with
+  their trees, bushes, grass, rocks and pots, and show past its edges; people and enemies are only in the part Link is in),
   **Hero Mode from the start** (off by default: a new file asks for Normal or Hero
   without the game having been beaten), 3DS mode (from the next start), Discord Rich Presence, save sync.
 - **Save states** (in the game): save, load, undo the last load, and the buttons that save and load in play

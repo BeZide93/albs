@@ -774,7 +774,7 @@ void Overlay::PageGameplay(Edit& s) {
     Rows::Note("Link walks from one part of Hyrule or Lorule into the next without the stop while the screen scrolls over, and the camera follows him across. Doors, "
                "caves and the places the game fades to stay as they are, and so does the scroll while Link carries something. Not in 3DS mode or online co-op.");
     s.player |= Rows::Switch("Draw the areas around Link", &p.around);
-    Rows::Note("All the parts of Hyrule or Lorule around the one Link is in stay ready, on every side, and show as soon as the view reaches them. Off, each is read "
+    Rows::Note("All the parts of Hyrule or Lorule around the one Link is in stay ready, with their trees, bushes, grass, rocks and pots, and show as soon as the view reaches them. Off, each is read "
                "when it comes into view. It takes some more memory. Not in 3DS mode.");
     s.player |= Rows::Switch("Hero Mode from the start", &p.hero_mode);
     Rows::Note("A new file asks for Normal or Hero Mode right away. The game itself offers Hero Mode, in which enemies do four times the damage, only after it has been "
