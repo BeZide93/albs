@@ -35,7 +35,12 @@
 // castle, the flowers and a corner of the river were gone for two of them, as long as the frame that makes the area takes.
 // The game's own models win where both draw (pica_vk.c: a draw whose vertices are in the block is pushed back in depth),
 // so the neighbours only fill what would be the sky.
-// PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change (2: and what is shown and hidden).
+// The plants, rocks, pots, stakes and single trees of those areas (2026-12-30): seen across an edge only once Link was over it,
+// they came up all at once. Each is made here as its actor makes it (the "Mass" actors: a model for each, at the places the
+// area's stage file lists), but for the actor. Those in the view are shown, while the area's own are not there: it is not
+// the current area, nor the one just left, whose own stay until the game takes them away (its freeOldStage). What comes and goes
+// with a flag of the game's is left out, as are people and enemies.
+// PWR_ALBW_NEIGHBOUR_THINGS=0: without the plants and rocks; PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change (2: and what is shown and hidden).
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -65,6 +70,7 @@ int k_region_list(uint32_t* base, uint32_t* size, uint32_t* state, int max);
 unsigned albw_state_loads(void);   // state.c
 void k_frame_thread_note(void);    // kernel.c
 void albw_coop_frame(CPU* c);   // coop.cpp
+bool albw_seamless_before(int* course, int* scene);   // seamless.cpp: the area left, while its things are still there
 float pica_fade(void);             // pica.c: how far the game has faded the top screen to black
 unsigned albw_world_camera(float out[6]);   // screen.cpp: the world camera's place and the way back from what it looks at
 }
@@ -93,6 +99,12 @@ constexpr GameAddr kSetLights{0x004CE804u};        // ActorModel::setLightSet(mo
 constexpr GameAddr kSetVisible{0x004CF478u};       // ActorModel::setVisible(model, on)
 constexpr GameAddr kSwitch{0x004EF7ECu};           // StageMgr::switchToPreloaded: over an edge, the area beside becomes the current one
 constexpr GameAddr kOtherArea{0x005821DCu};        // MapMgr::isOtherFieldArea(mgr, area): whether a simple model of it is shown (MapField, the "_low" ones)
+constexpr GameAddr kFreeOld{0x004EF004u};          // StageMgr::freeOldStage: the area left goes, with all its actors
+constexpr GameAddr kActorMgr{0x00706E20u};         // *: ActorMgr: +0x3DBDC the profile an actor is being made from, +0x3DBE0 its id
+constexpr GameAddr kProfiles{0x00727C28u};         // the actors' profiles, by actor id: +0x18 ActorShapeTable
+constexpr GameAddr kHasShadow{0x0054DD54u}, kGetShadow{0x0054DD3Cu};   // ActorShapeTable::hasShadow, getShadow(table, i): +2 valid, +3 of the ground's kind
+constexpr GameAddr kSetMesh{0x004CEA18u};          // ActorModel::setMeshVisible(model, on, mesh)
+constexpr GameAddr kSetPriority{0x004CF230u};      // ActorModel::setPriority
 constexpr GameAddr kFreeSize{0x00580270u};         // ExpHeap::getFreeSize(heap)
 constexpr GameAddr kCullingMgr{0x0070B928u};       // *: CullingMgr: the models whose parts are culled one by one, 48 at most
 const GameAddr kCalls[] = {kMainLoop, kExpHeapCreate, kSetCurrentHeap, kNew, kNewBchResource, kBchSetUp, kModelResource, kModelCreate, kWorldMatrix, kSetVisible};
@@ -112,7 +124,10 @@ constexpr unsigned kOverlap = 12;                                      // (frame
 // (in the block, little-endian as the game's.) place, size: its heap's part of the block. trees: where its trees have their
 // points (from, to): their draws are not held back behind the game's (albw_neighbour_draw). hidden: not drawn by the game. close: the current area's,
 // drawn where the game's own land is, but for a hair. water_near: its water (two meshes at most: from, to) stands for the current area's
-struct SlotRec { int32_t area = -1; uint32_t place = 0, size = 0, heap = 0, res = 0, model = 0, freed_frame = 0, trees = 0, trees_end = 0, hidden = 0, close = 0, water_near = 0, water[4] = {}; };
+struct SlotRec { int32_t area = -1; uint32_t place = 0, size = 0, heap = 0, res = 0, model = 0, freed_frame = 0, trees = 0, trees_end = 0, hidden = 0, close = 0, water_near = 0, water[4] = {};
+                 uint32_t things = 0, own = 0, spare[2] = {}; };   // things: its plants' record (ThingsRec); own: the game's own are there
+// ... in the slot's heap: how many files, plants, and how many of those are made; the files' resources and models; then a plant's model and whether it shows
+constexpr uint32_t kMaxFiles = 12, kThingHead = 16 + 8 * kMaxFiles;
 uint32_t SlotAddr(int i) { return kBlock + 0x40u + static_cast<uint32_t>(i) * sizeof(SlotRec); }
 SlotRec ReadSlot(int i) { SlotRec s; std::memcpy(static_cast<void*>(&s), g_mem + SlotAddr(i), sizeof s); return s; }
 void WriteSlot(int i, const SlotRec& s) { std::memcpy(g_mem + SlotAddr(i), &s, sizeof s); }
@@ -121,6 +136,18 @@ void WriteSlot(int i, const SlotRec& s) { std::memcpy(g_mem + SlotAddr(i), &s, s
 struct Area { int course, scene; float x, z, hx, hz; std::string model, archive; int wood = -1; };   // (wood: kWoods' place, scene -1)
 std::mutex areas_lock;
 std::vector<Area> areas;                 // (areas_lock; as it is once read: areas_state 2)
+// The plants and rocks of each area (course, scene), as its stage file lists them (ReadAreas; as they are once read)
+struct Kind { int id, actor; const char* file; bool common; int hide; int priority; };   // (id: in the stage file; hide: a mesh not seen till it is cut or struck, -1; priority 0: as it is)
+constexpr Kind kKinds[] = {
+    {51, 316, "GrassLight", true, 0, 0x24},       {117, 317, "GrassDark", true, 0, 0x24},        {118, 319, "LawnLight", false, 0, 0},
+    {119, 320, "LawnDark", false, 0, 0},          {69, 323, "RockSLight", true, -1, 0},          {248, 325, "RockSDark", true, -1, 0},
+    {86, 324, "RockLLight", true, -1, 0},         {249, 326, "RockLDark", true, -1, 0},          {89, 327, "PotLight", true, -1, 0},
+    {106, 331, "HammerStopLight", false, -1, 0x24}, {107, 332, "HammerStopDark", false, 1, 0x24}, {110, 333, "TreeLight", false, -1, 0x24},
+    {111, 334, "TreeDark", false, -1, 0x24},      {251, 338, "TreeLight_Yellow", false, -1, 0x24}, {545, 339, "TreeDark_Yellow", false, -1, 0x24},
+    {546, 340, "TreeDark_Red", false, -1, 0x24},
+};
+struct Thing { uint8_t kind, look; float x, y, z, ax, ay; };   // (look: grass has two; ax, ay: turned, in radians)
+std::map<std::pair<int, int>, std::vector<Thing>> things;
 // The water of each area (course, scene), its triangles in the world, and the areas its water reaches into that have none of
 // their own there (ReadAreas; as they are once read)
 using Tri = std::array<float, 9>;
@@ -371,6 +398,42 @@ void FindWaterOver(const std::vector<Area>& all) {
     }
 }
 
+// the plants an area's stage file lists: System entries of type 9, each taken by one of the "Mass" actors in Objs (LNK: which)
+void ReadThings(const Byaml& stage, std::vector<Thing>& out, float x, float y, float z) {
+    int t; uint32_t v;
+    const auto numbers = [&](uint32_t dict, const char* key) {
+        int nt; uint32_t nv;
+        std::vector<float> f;
+        if (stage.Get(dict, key, nt, nv) && nt == 0xC0) for (const auto& [it, iv] : stage.Items(nv)) f.push_back(Byaml::Num(it, iv));
+        return f;
+    };
+    const auto number = [&](uint32_t dict, const char* key) { int nt; uint32_t nv; return stage.Get(dict, key, nt, nv) ? static_cast<int>(Byaml::Num(nt, nv)) : -1; };
+    const auto flags = [&](uint32_t dict) {   // (the first two are kinds of flag, the others their numbers: 0 none)
+        const std::vector<float> f = numbers(dict, "FLG"), a = numbers(dict, "ARG");
+        return (f.size() > 3 && (f[2] != 0.f || f[3] != 0.f)) || (a.size() > 7 && (a[6] != 0.f || a[7] != 0.f));
+    };
+    std::set<int> taken;   // (the plants of actors that are always there)
+    if (stage.Get(stage.Root(), "Objs", t, v) && t == 0xC0)
+        for (const auto& [it, iv] : stage.Items(v)) {
+            if (it != 0xC1) continue;
+            const int id = number(iv, "ID");
+            if (std::none_of(std::begin(kKinds), std::end(kKinds), [&](const Kind& k) { return k.id == id; }) || flags(iv)) continue;
+            int lt; uint32_t lv;
+            if (stage.Get(iv, "LNK", lt, lv) && lt == 0xC0)
+                for (const auto& [jt, jv] : stage.Items(lv)) if (jt == 0xC0) if (const auto l = stage.Items(jv); !l.empty()) taken.insert(static_cast<int>(Byaml::Num(l[0].first, l[0].second)));
+        }
+    if (stage.Get(stage.Root(), "System", t, v) && t == 0xC0)
+        for (const auto& [it, iv] : stage.Items(v)) {
+            if (it != 0xC1 || number(iv, "TYP") != 9 || flags(iv) || !taken.count(number(iv, "UNQ"))) continue;
+            const int id = number(iv, "ID");
+            const std::vector<float> s = numbers(iv, "SRT"), a = numbers(iv, "ARG");
+            if (s.size() < 9) continue;
+            constexpr float kRad = 3.14159265f / 180.f;
+            for (size_t k = 0; k < std::size(kKinds); k++)
+                if (kKinds[k].id == id) out.push_back({static_cast<uint8_t>(k), static_cast<uint8_t>(k < 2 && a.size() > 1 && a[1] == 1.f), x + s[6], y + s[7], z + s[8], s[3] * kRad, s[4] * kRad});
+        }
+}
+
 // the areas of both overworlds (worker thread)
 void ReadAreas() {
     std::vector<Area> got;
@@ -432,6 +495,7 @@ void ReadAreas() {
                         ox = f[6]; oz = f[8];
                         break;
                     }
+                ReadThings(stage, things[{c.number, number - 1}], Byaml::Num(pos[0].first, pos[0].second), Byaml::Num(pos[1].first, pos[1].second), Byaml::Num(pos[2].first, pos[2].second));
                 if (!ok) { if (dbg > 0) std::fprintf(stderr, "albw: neighbours: %s: %s not placed plainly, left out\n", name.c_str(), own[0].c_str()); continue; }
             }
             Area a;
@@ -588,6 +652,11 @@ void SlotFree(const CPU& at, int i, const char* why) {
     if (s.area < 0) return;
     const uint32_t mgr = rd32(kHeapMgr);
     const uint32_t prev = s.heap ? Call(at, kSetCurrentHeap, mgr, s.heap) : 0;
+    if (s.things) {   // (its plants, then their files)
+        const uint32_t files = std::min(rd32(s.things), kMaxFiles), made = rd32(s.things + 8);
+        for (uint32_t k = 0; k < made; k++) if (const uint32_t m = rd32(s.things + kThingHead + 8 * k)) VCall(at, m, 0);
+        for (uint32_t k = 0; k < files; k++) if (const uint32_t r = rd32(s.things + 16 + 8 * k)) VCall(at, r, 0x0C);
+    }
     if (s.model) VCall(at, s.model, 0);        // ~Model: out of the scene, the render list, the list draws
     if (s.res) VCall(at, s.res, 0x0C);         // the resource's deleting destructor
     if (s.heap) Call(at, kSetCurrentHeap, mgr, prev);
@@ -952,7 +1021,8 @@ int MakeWood(std::vector<uint8_t>& raw, const Area& a) {
 
 double Ms() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 // an area's terrain bytes, cut (a worker thread: Prepare); empty when they cannot be read
-struct Prepared { std::vector<uint8_t> bch; int dropped = 0; double ms = 0; uint32_t trees = 0, trees_end = 0, water[4] = {}; };   // (trees, water: where their points are in it)
+struct Prepared { std::vector<uint8_t> bch; int dropped = 0; double ms = 0; uint32_t trees = 0, trees_end = 0, water[4] = {};
+                  std::vector<std::pair<int, std::vector<uint8_t>>> files; };   // (trees, water: where their points are in it; files: its plants' models, by kind * 2 + look)
 void FindTrees(Prepared& p) {
     BchFile bf;
     std::memset(&bf, 0, sizeof bf);
@@ -970,6 +1040,49 @@ void FindTrees(Prepared& p) {
             p.trees_end = p.trees + m->vertex_count * m->stride;
         }
     bch_free(&bf);
+}
+// a plant's model file: in the area's archive, or in the one of what is met everywhere (kept: read once)
+std::vector<uint8_t> PlantFile(const Kind& k, const std::vector<uint8_t>& arc, const std::map<uint32_t, std::pair<uint32_t, uint32_t>>& files, uint32_t key) {
+    const std::string name = std::string("World/Actor/") + k.file + ".bch";
+    if (!k.common) {
+        const auto f = files.find(SarcHash(name, key));
+        return f == files.end() ? std::vector<uint8_t>{} : std::vector<uint8_t>(arc.begin() + f->second.first, arc.begin() + f->second.second);
+    }
+    static std::map<std::string, std::vector<uint8_t>> kept;   // (this thread's only)
+    if (kept.empty()) {
+        const std::vector<uint8_t> szs = RomFile("Archive/ActorCommon.szs"), all = Yaz0(szs.data(), szs.size());
+        std::map<uint32_t, std::pair<uint32_t, uint32_t>> in;
+        uint32_t key2 = 0;
+        if (Sarc(all, in, key2))
+            for (const Kind& c : kKinds)
+                if (const auto f = c.common ? in.find(SarcHash(std::string("World/Actor/") + c.file + ".bch", key2)) : in.end(); f != in.end())
+                    kept[c.file].assign(all.begin() + f->second.first, all.begin() + f->second.second);
+        kept[""];
+    }
+    const auto f = kept.find(k.file);
+    return f == kept.end() ? std::vector<uint8_t>{} : f->second;
+}
+// Grass comes in two looks, the same model with the other one of its two textures (MassGrass puts it there as it draws): here the
+// material names that one. In the file its names are a place in its strings each: three textures', then its own
+bool OtherLook(std::vector<uint8_t>& raw) {
+    BchFile bf;
+    std::memset(&bf, 0, sizeof bf);
+    bool ok = false;
+    if (raw.size() > 16 && bch_load(&bf, raw.data(), raw.size()) == 0 && bf.model_count > 0 && bf.models[0].material_count > 0 && bf.texture_count > 1) {
+        const BchMaterial& m = bf.models[0].materials[0];
+        const uint32_t strings = U32(&raw[0x0C]);
+        const auto place = [&](const char* s) { return static_cast<uint32_t>(reinterpret_cast<const uint8_t*>(s) - bf.data) - strings; };
+        const char* const now = m.texture_names[0];
+        const char* const other = now && !std::strcmp(now, bf.textures[0].name) ? bf.textures[1].name : bf.textures[0].name;
+        size_t at = 0;
+        int found = 0;
+        if (now && m.name)
+            for (size_t i = 0; i + 16 <= raw.size(); i += 4) if (U32(&raw[i]) == place(now) && U32(&raw[i + 12]) == place(m.name)) { at = i; found++; }
+        if (found == 1) { const uint32_t v = place(other); std::memcpy(&raw[at], &v, 4); ok = true; }
+        else std::fprintf(stderr, "albw: neighbours: %s: its other look not found (%d)\n", m.name ? m.name : "?", found);
+    }
+    bch_free(&bf);
+    return ok;
 }
 Prepared ReadTerrain(const Area& a) {
     Prepared r;
@@ -989,12 +1102,137 @@ Prepared ReadTerrain(const Area& a) {
         if (r.dropped < 0) r.bch.clear();
     } else r.dropped = uncut ? 0 : CutToSquare(r.bch, a);
     if (!r.bch.empty()) FindTrees(r);
+    if (const auto t = things.find({a.course, a.scene}); a.wood < 0 && !r.bch.empty() && t != things.end())
+        for (const Thing& g : t->second) {
+            const int key_of = g.kind * 2 + g.look;
+            if (r.files.size() >= kMaxFiles || std::any_of(r.files.begin(), r.files.end(), [&](const auto& f2) { return f2.first == key_of; })) continue;
+            std::vector<uint8_t> b = PlantFile(kKinds[g.kind], arc, files, key);
+            if (g.look && !OtherLook(b)) b.clear();
+            r.files.push_back({key_of, std::move(b)});
+        }
     r.ms = Ms() - t0;
     return r;
 }
 
 // what an area's land of n bytes takes: the file, what the game makes of it beside it (its commands, materials and culling)
 uint32_t HeapSize(uint32_t n) { return (n + n / 4 + 0x80000u + 0xFFFFu) & ~0xFFFFu; }
+
+// ---- the plants of an area (kKinds) ----
+bool ThingsCan() {
+    static const bool can = [] {
+        if (const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_THINGS"); e && *e == '0') return false;
+        for (const uint32_t pc : {uint32_t(kFreeOld), uint32_t(kHasShadow), uint32_t(kGetShadow), uint32_t(kSetMesh), uint32_t(kSetPriority), uint32_t(kFreeSize)}) if (!pc || !rt_has_code(pc)) return false;
+        return kActorMgr && kProfiles;
+    }();
+    return can;
+}
+// their files made ready in the area's heap (the current one), and the record of them: its place, 0 none
+uint32_t ThingsLoad(const CPU& at, uint32_t heap, uint32_t scratch, const Area& a, const Prepared& p) {
+    const std::vector<Thing>& all = things[{a.course, a.scene}];
+    const uint32_t n = static_cast<uint32_t>(all.size()), rec = Call(at, kNew, kThingHead + 8 * n, heap, 4);
+    if (!rec) return 0;
+    std::memset(g_mem + rec, 0, kThingHead + 8 * n);
+    wr32(rec + 4, n);
+    uint32_t k = 0;
+    for (const auto& [kind, bytes] : p.files) {
+        const uint32_t size = static_cast<uint32_t>(bytes.size()), at_file = rec + 16 + 8 * k++;
+        wr32(rec, k);
+        if (!size || Call(at, kFreeSize, heap) < size + 0x20000u) continue;
+        const uint32_t data = Call(at, kNew, size, heap, 0x80), res = data ? Call(at, kNewBchResource, 0, heap, 4) : 0;
+        if (!res) continue;
+        std::memcpy(g_mem + data, bytes.data(), size);
+        wr32(at_file, res);
+        wr32(res + RData, data);
+        wr32(res + RSize, size);
+        wr32(res + RBufSize, size);
+        wr32(res + RFlags, rd32(res + RFlags) & ~1u);
+        VCall(at, res, 0x18, data, size, heap);
+        Call(at, kBchSetUp, res, heap);
+        wr32(at_file + 4, Call(at, kModelResource, res, PutString(scratch, kKinds[kind / 2].file)));
+    }
+    return rec;
+}
+// the next of them made, as MassBase::createModels makes it; hidden until ThingsShow. False: none left to make
+bool ThingsMake(const CPU& at, int i) {
+    const SlotRec s = ReadSlot(i);
+    if (!s.things || s.area < 0 || s.area >= static_cast<int>(areas.size())) return false;
+    const Area& a = areas[s.area];
+    const auto all = things.find({a.course, a.scene});
+    const uint32_t made = rd32(s.things + 8);
+    if (all == things.end() || rd32(s.things + 4) != all->second.size() || made >= all->second.size()) return false;
+    const Thing& g = all->second[made];
+    // which of its files: in the order ReadTerrain has them
+    std::vector<int> keys;
+    for (const Thing& q : all->second) { const int key = q.kind * 2 + q.look; if (keys.size() < kMaxFiles && std::find(keys.begin(), keys.end(), key) == keys.end()) keys.push_back(key); }
+    const auto key = std::find(keys.begin(), keys.end(), g.kind * 2 + g.look);
+    const uint32_t mres = key == keys.end() ? 0 : rd32(s.things + 16 + 8 * static_cast<uint32_t>(key - keys.begin()) + 4);
+    const Kind& kind = kKinds[g.kind];
+    const uint32_t actors = rd32(kActorMgr), profile = rd32(kProfiles + 4u * static_cast<uint32_t>(kind.actor));
+    uint32_t model = 0;
+    if (mres && actors >= 0x00100000u && k_region_state(actors) && profile >= 0x00100000u && k_region_state(profile) && Call(at, kFreeSize, s.heap) > 0x10000u) {
+        const uint32_t mgr = rd32(kHeapMgr), prev = Call(at, kSetCurrentHeap, mgr, s.heap);
+        // (a model takes how far it leans back from the profile an actor is being made from; no actor: the lights of the place)
+        const uint32_t was_profile = rd32(actors + 0x3DBDCu), was_id = rd32(actors + 0x3DBE0u);
+        wr32(actors + 0x3DBDCu, profile);
+        wr32(actors + 0x3DBE0u, 0);
+        uint32_t scratch = kScratch;
+        const uint32_t empty = PutString(scratch, ""), arg = (scratch + 15) & ~15u;
+        std::memset(g_mem + arg, 0, 64);
+        wr32(arg + 0x00, rd32(empty)); wr32(arg + 0x04, rd32(empty + 4));
+        wr32(arg + 0x08, rd32(empty)); wr32(arg + 0x0C, rd32(empty + 4));
+        wr32(arg + 0x10, mres);
+        g_mem[arg + 0x1D] = 1;    // (not in the list the game culls whole models by: 320 at most, and what the view does not reach is hidden here)
+        g_mem[arg + 0x38] = 1;
+        g_mem[arg + 0x39] = 0xC4;
+        model = Call(at, kModelCreate, arg);
+        wr32(actors + 0x3DBDCu, was_profile);
+        wr32(actors + 0x3DBE0u, was_id);
+        if (model) {
+            // (its link to profile and actor: with a profile there it is drawn only while that actor lives, ActorMgr::isReady)
+            if (const uint32_t link = rd32(model + 0x54); link >= kHeaps && link < kHeapsEnd) wr32(link, 0);
+            for (uint32_t k = 0; k < 4; k++) {   // (createActorModel(ActorProfile*, ...): the ones with a shadow are marked)
+                if (!(Call(at, kHasShadow, profile + 0x18, k) & 0xFF)) continue;
+                const uint32_t shadow = Call(at, kGetShadow, profile + 0x18, k);
+                if (shadow >= 0x00100000u && k_region_state(shadow) && rd8(shadow + 2) && rd8(shadow + 3)) { wr32(model + MFlags, rd32(model + MFlags) | 0x100000u); break; }
+            }
+            const float sx = std::sin(g.ax), cx = std::cos(g.ax), sy = std::sin(g.ay), cy = std::cos(g.ay);
+            const float m[12] = {cy, sx * sy, cx * sy, g.x, 0, cx, -sx, g.y, -sy, sx * cy, cx * cy, g.z};
+            std::memcpy(g_mem + model + MLocal, m, sizeof m);
+            wr32(model + MFlags, rd32(model + MFlags) | MFlagDirty);
+            Call(at, kWorldMatrix, model);
+            if (kind.hide >= 0) Call(at, kSetMesh, model, 0, static_cast<uint32_t>(kind.hide));
+            if (kind.priority) Call(at, kSetPriority, model, static_cast<uint32_t>(kind.priority + g.look));
+            Call(at, kSetVisible, model, 0);
+        }
+        Call(at, kSetCurrentHeap, mgr, prev);
+    }
+    if (dbg > 2) std::fprintf(stderr, "albw: neighbours: %s: plant %u: %s at %.1f %.1f %.1f, model %08x (its file %08x, flags %08x, leaning %.2f)\n", a.archive.c_str(), made, kind.file, g.x, g.y, g.z, model, mres,
+                              model ? rd32(model + MFlags) : 0, [&] { float f = 0; if (model) std::memcpy(&f, g_mem + model + 0x134, 4); return f; }());
+    wr32(s.things + kThingHead + 8 * made, model);
+    wr32(s.things + 8, made + 1);
+    return true;
+}
+// those in the view shown, the others not (on: any at all)
+float view_x = 0, view_z = 0, view_hx = 0, view_hz = 0;   // the ground the view shows: its middle and half its size (FrameHook)
+int ThingsShow(const CPU& at, int i, bool on) {
+    const SlotRec s = ReadSlot(i);
+    if (!s.things || s.area < 0 || s.area >= static_cast<int>(areas.size())) return 0;
+    const Area& a = areas[s.area];
+    const auto all = things.find({a.course, a.scene});
+    if (all == things.end() || rd32(s.things + 4) != all->second.size()) return 0;
+    constexpr float kAround = 3.f;
+    int shown = 0;
+    for (uint32_t k = 0, n = std::min<uint32_t>(rd32(s.things + 8), rd32(s.things + 4)); k < n; k++) {
+        const uint32_t e = s.things + kThingHead + 8 * k, model = rd32(e);
+        const Thing& g = all->second[k];
+        const bool want = on && model && std::fabs(g.x - view_x) < view_hx + kAround && std::fabs(g.z - view_z) < view_hz + kAround;
+        shown += want;
+        if (!model || (rd32(e + 4) != 0) == want) continue;
+        Call(at, kSetVisible, model, want);
+        wr32(e + 4, want);
+    }
+    return shown;
+}
 
 bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
     if (p.bch.empty()) return false;
@@ -1052,6 +1290,7 @@ bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
         wr32(model + MFlags, rd32(model + MFlags) | MFlagDirty);
         Call(at, kWorldMatrix, model);
     }
+    if (model && !p.files.empty() && ThingsCan()) s.things = ThingsLoad(at, heap, scratch, a, p), WriteSlot(i, s);
     Call(at, kSetCurrentHeap, mgr, prev);
     if (!model) {
         std::fprintf(stderr, "albw: neighbours: %s: its %s failed\n", a.archive.c_str(), res ? "model" : "resource");
@@ -1155,6 +1394,22 @@ void WaterNear(int i, int course, int scene) {
 int was_course = -1, was_scene = -1;   // the current area at the last frame
 unsigned since = 0;                    // ... and since when it is
 
+// whether the game's own plants of an area are there
+void Own(int i, bool own) { SlotRec s = ReadSlot(i); if (s.area >= 0 && (s.own != 0) != own) { s.own = own; WriteSlot(i, s); } }
+// The game takes the area left away, with its plants: the ones here in their place, in the same frame
+void FreeOldHook(CPU* c) {
+    const uint32_t sm = c->r[0];
+    if (rd32(kBlock) != kMagic || areas_state.load() != 2 || sm < 0x00100000u || !k_region_state(sm)) return;
+    const CPU at = *c;
+    for (int i = 0; i < kSlots; i++) {
+        const SlotRec s = ReadSlot(i);
+        if (s.area < 0 || s.area >= static_cast<int>(areas.size()) || !s.own) continue;
+        const Area& a = areas[s.area];
+        if (a.course == static_cast<int8_t>(g_mem[sm + SmCourse]) && a.scene == static_cast<int32_t>(rd32(sm + SmScene))) continue;
+        Own(i, false);
+        ThingsShow(at, i, !s.hidden);
+    }
+}
 // The area beside becomes the current one, near the end of a frame whose picture is still to be recorded (the last one's
 // commands are done: the game has just waited for them). The game's own land there has its first picture in this frame
 void SwitchHook(CPU* c) {
@@ -1166,6 +1421,7 @@ void SwitchHook(CPU* c) {
         if (s.area < 0 || s.area >= static_cast<int>(areas.size())) continue;
         const Area& a = areas[s.area];
         const bool now = a.wood < 0 && a.course == static_cast<int8_t>(g_mem[sm + SmCourse]) && a.scene == static_cast<int32_t>(rd32(sm + SmScene));
+        if (now) Own(i, true), ThingsShow(at, i, false);
         if (now) Show(at, i, true, true);
         else if (s.close) Show(at, i, true, false);
         WaterNear(i, static_cast<int8_t>(g_mem[sm + SmCourse]), static_cast<int32_t>(rd32(sm + SmScene)));
@@ -1320,15 +1576,31 @@ void FrameHook(CPU* c) {
     }
     std::sort(cand.begin(), cand.end());
     if (const size_t most = around ? kSlots : kInView + (fresh ? 1 : 0); cand.size() > most) cand.resize(most);
-    // what is no longer wanted goes
+    // what is no longer wanted goes: at once with the land only; with the areas around one a frame, once Link is well in the new
+    // area (up to seven go at an edge, each with a hundred plants)
+    view_x = vx; view_z = vz;
+    view_hx = half_x > 0.f ? half_x : reach_x; view_hz = half_x > 0.f ? half_z : reach_z;
+    bool freed = false;
     for (int i = 0; i < kSlots; i++) {
         const SlotRec s = ReadSlot(i);
         if (s.area < 0) continue;
         bool keep = s.area < static_cast<int>(areas.size());
         if (keep) { keep = false; for (const auto& w : cand) keep |= w.second == s.area; }
-        if (!keep) SlotFree(at, i, "out of view");
+        if (keep) continue;
+        if (around && s.area < static_cast<int>(areas.size()) && (fresh || freed)) continue;   // (hidden till then: below)
+        SlotFree(at, i, "out of view");
+        freed = true;
     }
     for (int i = 0; i < kSlots; i++) if (const SlotRec s = ReadSlot(i); s.area >= 0) Show(at, i, shown.count(s.area) != 0, here && s.area == here - areas.data()), WaterNear(i, course, scene);
+    int plants = 0, before_course = -1, before_scene = -1;
+    const bool before = albw_seamless_before(&before_course, &before_scene);
+    for (int i = 0; i < kSlots; i++) {
+        const SlotRec s = ReadSlot(i);
+        if (s.area < 0 || s.area >= static_cast<int>(areas.size()) || !s.things) continue;
+        if (&areas[s.area] == here || (before && areas[s.area].course == before_course && areas[s.area].scene == before_scene)) Own(i, true);
+        plants += ThingsShow(at, i, around && !s.hidden && !ReadSlot(i).own);
+    }
+    if (dbg > 1) { static int told = -1; if (plants != told) { told = plants; std::fprintf(stderr, "albw: neighbours: frame %u: %d plants shown\n", frame_no, plants); } }
     // the nearest wanted area not loaded, one a frame, into a slot free for 3 frames (the game's last command list may
     // still read the bytes of one freed now). What does not show waits while the game is busy with a new area, and leaves
     // some of the game's room to cull for the game
@@ -1354,6 +1626,9 @@ void FrameHook(CPU* c) {
     for (const auto& w : cand) { Prepared p; bool loaded = false; for (int i = 0; i < kSlots; i++) loaded |= ReadSlot(i).area == w.second;
         if (!loaded) { std::lock_guard<std::mutex> g2(prep_lock); if (!prepared.count(w.second) && !prep_busy.count(w.second)) { prep_busy.insert(w.second); prep_queue.push_back(w.second); prep_cv.notify_one(); } } }
     TrimPrepared(cand);
+    int left = around && !fresh ? 4 : 0;   // (plants made: a few a frame, of the areas nearest the view first)
+    for (const auto& w : cand)
+        for (int i = 0; i < kSlots && left; i++) if (ReadSlot(i).area == w.second) while (left && ThingsMake(at, i)) left--;
     LightAsHere(at);
 }
 
@@ -1408,5 +1683,6 @@ extern "C" void albw_neighbours_install(void) {
         }
     if (kSwitch && rt_has_code(kSwitch)) rt_add_call_hook(kSwitch, SwitchHook);
     if (kOtherArea && rt_has_code(kOtherArea)) rt_add_call_hook(kOtherArea, OtherAreaHook);
+    if (kFreeOld && rt_has_code(kFreeOld)) rt_add_call_hook(kFreeOld, FreeOldHook);
     if (rt_add_call_hook(kMainLoop, MainLoopHook)) std::fprintf(stderr, "albw: neighbours: the terrain around the area drawn where the view reaches past it\n");
 }

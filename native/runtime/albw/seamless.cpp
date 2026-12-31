@@ -350,6 +350,15 @@ void LimitSmooth(CPU* c) {
 }
 }  // namespace
 
+// neighbours.cpp: the area left, while its land, plants and people are still there
+extern "C" bool albw_seamless_before(int* course, int* scene) {
+    const uint32_t s = kStageMgr ? Stage() : 0;
+    if (!s || !Lingers(s)) return false;
+    *course = static_cast<int8_t>(rd8(s + kBefore));
+    *scene = static_cast<int32_t>(rd32(s + kBefore + 4));
+    return true;
+}
+
 extern "C" void albw_seamless_install(void) {
     const char* e = std::getenv("PWR_ALBW_SEAMLESS_LOG");
     dbg = e ? std::atoi(e) : 0;
