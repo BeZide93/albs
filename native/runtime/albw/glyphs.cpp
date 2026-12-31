@@ -372,6 +372,11 @@ bool ShoulderMark(int which, char text[3], u32& symbol) {
     return true;
 }
 
+// A pixel's 4 x 4 samples lie within .54 of its middle, and no distance changes faster than its point moves: where the
+// middle is further than that from an edge, all sixteen are the same, and one is enough (the same picture; at a 4K
+// pack's sizes a badge took 0.37 s, a freeze as the bag first opened, 2026-12-30)
+constexpr float SampleReach = .54f;
+
 void PatchBadge(const Badge& b, uint8_t* rgba, uint32_t w, uint32_t h) {
     if (w % b.w || h % b.h || w / b.w != h / b.h || !w) return;
     const float k = static_cast<float>(w / b.w);   // (a pack's: a whole multiple)
@@ -423,7 +428,7 @@ void PatchBadge(const Badge& b, uint8_t* rgba, uint32_t w, uint32_t h) {
         const float unit = 2.f * hs / 6.f, lx = cx - 2.f * unit, ly = cy - 3.f * unit, width = hs * .17f;
         const auto seg = [](float qx, float qy, float ax, float ay, float bx, float by) {
             const float dx = bx - ax, dy = by - ay, t = std::clamp(((qx - ax) * dx + (qy - ay) * dy) / (dx * dx + dy * dy), 0.f, 1.f);
-            return std::hypot(qx - ax - t * dx, qy - ay - t * dy);
+            const float ex = qx - ax - t * dx, ey = qy - ay - t * dy; return std::sqrt(ex * ex + ey * ey);
         };
         const auto distance = [&](float qx, float qy) {
             for (int q = 0; q < (d.turn & 3); q++) {   // (the mark turned, and mirrored, as the texture holds its letter)
@@ -463,7 +468,10 @@ void PatchBadge(const Badge& b, uint8_t* rgba, uint32_t w, uint32_t h) {
                     uint8_t* p = px(x, y);
                     if (std::hypot(x + .5f - cx, y + .5f - cy) >= reach) continue;
                     float in = 0.f, out = 0.f;
-                    for (int j = 0; j < 4; j++)
+                    const float mid = distance(x + .5f, y + .5f);
+                    if (mid > wide + edge + SampleReach) { p[3] = 0; continue; }
+                    if (mid < wide - SampleReach) in = out = 1.f;
+                    else for (int j = 0; j < 4; j++)
                         for (int m = 0; m < 4; m++) {
                             const float dd = distance(x + (m + .5f) / 4.f, y + (j + .5f) / 4.f);
                             if (dd < wide) in += 1.f / 16;
@@ -486,7 +494,9 @@ void PatchBadge(const Badge& b, uint8_t* rgba, uint32_t w, uint32_t h) {
                 float v[4];
                 for (int c = 0; c < 4; c++) v[c] = p[c] + (base[c] - p[c]) * t;
                 float cover = 0.f;   // 4 x 4 samples a pixel
-                for (int j = 0; j < 4; j++)
+                const float mid = distance(x + .5f, y + .5f);
+                if (mid < width - SampleReach) cover = 1.f;
+                else if (mid < width + SampleReach) for (int j = 0; j < 4; j++)
                     for (int m = 0; m < 4; m++) cover += distance(x + (m + .5f) / 4.f, y + (j + .5f) / 4.f) < width ? 1.f / 16 : 0.f;
                 for (int c = 0; c < 3; c++) p[c] = static_cast<uint8_t>(std::lround(v[c] + (ink[c] - v[c]) * cover));
             }
@@ -540,7 +550,7 @@ void PatchOutline(const Outline& o, uint8_t* rgba, uint32_t w, uint32_t h) {
     const float total = nch ? (4.f * nch + 1.3f * (nch - 1)) * unit : 0.f;
     const auto seg = [](float qx, float qy, float ax, float ay, float bx, float by) {
         const float dx = bx - ax, dy = by - ay, t = std::clamp(((qx - ax) * dx + (qy - ay) * dy) / (dx * dx + dy * dy), 0.f, 1.f);
-        return std::hypot(qx - ax - t * dx, qy - ay - t * dy);
+        const float ex = qx - ax - t * dx, ey = qy - ay - t * dy; return std::sqrt(ex * ex + ey * ey);
     };
     const auto distance = [&](float qx, float qy) {
         for (int q = 0; q < (o.turn & 3); q++) { const float dx = qx - cx, dy = qy - cy; qx = cx - dy; qy = cy + dx; }
@@ -589,10 +599,13 @@ void PatchOutline(const Outline& o, uint8_t* rgba, uint32_t w, uint32_t h) {
             const bool in = inside(x + .5f, y + .5f);
             if (!in && halo <= 0.f) continue;
             float cover = 0.f;   // 4 x 4 samples a pixel, the edge softened over half a pixel as the game's, or the halo
-            for (int j = 0; j < 4; j++)
+            const float mh = nch > 1 ? halo * .75f : halo;   // (two letters: thinner strokes, a halo to match)
+            const float mid = distance(x + .5f, y + .5f), full = halo > 0.f ? wide : wide - .25f * k, none = halo > 0.f ? wide + mh : wide + .25f * k;
+            if (mid < full - SampleReach) cover = 1.f;
+            else if (halo > 0.f && k >= 4.f) cover = std::pow(std::clamp((wide + mh - mid) / mh, 0.f, 1.f), 1.5f);   // (a slope of many pixels: its middle)
+            else if (mid < none + SampleReach) for (int j = 0; j < 4; j++)
                 for (int m = 0; m < 4; m++) {
                     const float d = distance(x + (m + .5f) / 4.f, y + (j + .5f) / 4.f);
-                    const float mh = nch > 1 ? halo * .75f : halo;   // (two letters: thinner strokes, a halo to match)
                     const float c = halo > 0.f ? std::pow(std::clamp((wide + mh - d) / mh, 0.f, 1.f), 1.5f)
                                                : std::clamp((wide - d) / (.5f * k) + .5f, 0.f, 1.f);
                     cover += c / 16.f;
@@ -696,6 +709,9 @@ extern "C" void albw_glyph_patch(int sheet, uint8_t* rgba, uint32_t w, uint32_t 
     G::WriteShoulders(s, image, shoulders);
     G::WriteDpad(s, image, icons, dpad);
 }
+// whether drawing a sheet's icons reads its pixels again and again (pica_vk.c then has it done in ordinary memory; the
+// font's 128 MB are only written, its cells alone)
+extern "C" int albw_glyph_reads(int sheet) { return sheet != FontSheet; }
 extern "C" unsigned albw_glyph_version(void) { return version.load(std::memory_order_relaxed); }
 // the version a sheet's drawing has: the font sheet's changes only with what its spares hold (font_glyphs.cpp), so the
 // menus' layout coming and going (a dialog over play) never uploads ALBW 4K's 4096 x 8192 font again

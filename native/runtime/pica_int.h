@@ -84,6 +84,17 @@ void pica_decode_level(uint32_t addr, int fmt, uint32_t w, uint32_t h, uint32_t 
 extern const int pica_tex_bpp[14];
 extern uint32_t pica_vs_prog[4096 + 128], pica_vs_version;   /* vertex shader program + swizzles, bumped on upload */
 extern V4 pica_vs_cf[96];
+/* memcmp(a, b, n) == 0 for n a multiple of 64 (GCC calls the C library's on Windows, which looks at 8 bytes at a time: a
+   draw's 4 KB of uniforms, some 100,000 draws a second with frame interpolation) */
+static inline int pica_same(const void *a, const void *b, size_t n) {
+    const uint8_t *p = a, *q = b;
+    for (size_t i = 0; i < n; i += 64) {
+        uint64_t x[8], y[8], d = 0; memcpy(x, p + i, 64); memcpy(y, q + i, 64);
+        for (int k = 0; k < 8; k++) d |= x[k] ^ y[k];
+        if (d) return 0;
+    }
+    return 1;
+}
 int pica_fetch_attrs(uint32_t index, V4 *attr);
 void pica_fetch_attrs_n(const uint32_t *index, uint32_t count, V4 *out);   /* pica_num_attrs() vec4 per vertex */
 /* one attribute read of the array-mode vertex loaders: n components of type (0 s8, 1 u8, 2 s16, 3 f32) at

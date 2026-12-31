@@ -22,6 +22,7 @@ void pica_sw_write(uint32_t id, uint32_t v);
 void pica_sw_draw(int indexed);
 void pica_sw_imm_flush(void);
 void pica_sw_uniforms(const void *words, uint32_t n);
+int pica_sw_table(uint32_t id, const void *words, uint32_t n);
 static uint32_t n_lists, n_draws;
 static pthread_mutex_t P = PTHREAD_MUTEX_INITIALIZER;
 
@@ -195,7 +196,7 @@ skipped:;
 }
 /* Thousands of these run a frame (a third of the GX thread's time on a Cortex-A57), so what is seldom on costs one look */
 static void write_reg(uint32_t id, uint32_t value, uint32_t mask) {
-    if (RARE(g_fi_replaying)) value = fi_remap_reg(id, value);   /* frame interpolation: the shadow VRAM */
+    if (RARE(g_fi_replaying) && (id - 0x085u < 0x19 || (id & ~1u) == 0x11C)) value = fi_remap_reg(id, value);   /* frame interpolation: the shadow VRAM */
     if (RARE((id & ~1u) == 0x11C || (id & ~1u) == 0x22E)) write_reg_marks(id, value);
     if (rec_on && !overlay_replaying && !g_fi_replaying) pica_overlay_rec(id, value, mask);
     if (RARE(dump_f || reglog_n)) write_reg_tests(id, value, mask);
@@ -289,11 +290,19 @@ void pica_run_buf(const uint8_t *buf, uint32_t va, uint32_t size) {
     while (p + 8 <= end) {
         uint32_t param = LW(p), hdr = LW(p + 4);
         uint32_t id = hdr & 0xffff, mask = (hdr >> 16) & 15, extra = (hdr >> 20) & 0xff, consec = hdr >> 31;
-        if (extra && !consec && id - 0x2C1u < 8 && mask == 15 && !g_fi_replaying && !dump_f && !reglog_n && !pica_imm_n) {
+        if (extra && !consec && id - 0x2C1u < 8 && mask == 15 && !dump_f && !reglog_n && !pica_imm_n) {
             /* a run of float uniform words to one port: what write_reg does with each, without asking again every time */
             const uint8_t *more = buf + (p + 8 - va);
-            if (rec_on && !overlay_replaying) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
+            if (rec_on && !overlay_replaying && !g_fi_replaying) { pica_overlay_rec(id, param, mask); for (uint32_t i = 0; i < extra; i++) { uint32_t w; memcpy(&w, more + 4 * i, 4); pica_overlay_rec(id, w, mask); } }
             pica_sw_uniforms(&param, 1); pica_sw_uniforms(more, extra);
+            memcpy(&regs[id], more + 4 * (extra - 1), 4);
+            p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
+            continue;
+        }
+        if (extra && !consec && mask == 15 && !(rec_on && !overlay_replaying && !g_fi_replaying) && !dump_f && !reglog_n && !pica_imm_n && pica_sw_table(id, &param, 1)) {
+            /* the same for a shader program and the light tables: some 10,000 words a picture (2026-12-30) */
+            const uint8_t *more = buf + (p + 8 - va);
+            pica_sw_table(id, more, extra);
             memcpy(&regs[id], more + 4 * (extra - 1), 4);
             p += 8 + 4 * extra + (extra & 1 ? 4 : 0);
             continue;
