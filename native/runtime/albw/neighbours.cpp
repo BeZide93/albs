@@ -38,10 +38,14 @@
 // The game's own models win where both draw the same (pica_vk.c: a draw whose vertices are in the block is pushed back a hair
 // in depth).
 // The plants, rocks, pots, stakes and single trees of those areas (2026-12-30): seen across an edge only once Link was over it,
-// they came up all at once. Each is made here as its actor makes it (the "Mass" actors: a model for each, at the places the
-// area's stage file lists), but for the actor. Those in the view are shown, while the area's own are not there: it is not
+// they came up all at once. They are made here as their actors make them (the "Mass" actors: a model for each, at the places the
+// area's stage file lists), but for the actor, and since 2026-12-31 those of a kind near each other are one model (Group), each
+// leaning back from the camera about its own foot as the game's would (Lean). Those in the view are shown, while the area's own are not there: it is not
 // the current area, nor the one just left, whose own stay until the game takes them away (its freeOldStage). What comes and goes
 // with a flag of the game's is left out, as are people and enemies.
+// What is in the view (2026-12-31): the camera's own view (Look) against what stands in each area, by columns of 8 units with
+// their heights, and against each plant. By the rectangle on the ground the view covers, as before, 13 areas were drawn at Lorule
+// Castle's south gate for the 9 in the picture. PWR_ALBW_NEIGHBOUR_SEEN=0: so again; PWR_ALBW_NEIGHBOUR_TURNS=n: what costs what (Frame).
 // PWR_ALBW_NEIGHBOUR_THINGS=0: without the plants and rocks; PWR_ALBW_NEIGHBOUR_WALLS=0: no walls under the cut edges; PWR_ALBW_NEIGHBOUR_WOODS=0: without the forest;
 // PWR_ALBW_NEIGHBOUR_ANIMS=0: their water and lights stand still; PWR_ALBW_NEIGHBOUR_BARE=0: cut at the edge also where the area beside has no land; PWR_ALBW_NEIGHBOURS=0: off; PWR_ALBW_NEIGHBOUR_LOG=1: what is wanted and loaded, each change (2: and what is shown and hidden).
 #include <algorithm>
@@ -120,12 +124,14 @@ constexpr GameAddr kProfiles{0x00727C28u};         // the actors' profiles, by a
 constexpr GameAddr kHasShadow{0x0054DD54u}, kGetShadow{0x0054DD3Cu};   // ActorShapeTable::hasShadow, getShadow(table, i): +2 valid, +3 of the ground's kind
 constexpr GameAddr kSetMesh{0x004CEA18u};          // ActorModel::setMeshVisible(model, on, mesh)
 constexpr GameAddr kSetPriority{0x004CF230u};      // ActorModel::setPriority
+constexpr GameAddr kMakeTilt{0x0051E5F8u};        // WorldRenderer::makeTiltMatrix(renderer, out, facing, s0, s1): how a model leans back from the camera
 constexpr GameAddr kFreeSize{0x00580270u};         // ExpHeap::getFreeSize(heap)
 constexpr GameAddr kCullingMgr{0x0070B928u};       // *: CullingMgr: the models whose parts are culled one by one, 48 at most
 const GameAddr kCalls[] = {kMainLoop, kExpHeapCreate, kSetCurrentHeap, kNew, kNewBchResource, kBchSetUp, kModelResource, kModelCreate, kWorldMatrix, kSetVisible};
 enum : uint32_t {
     SmCourse = 0x18, SmScene = 0x1C, SmPending = 0x48, SmPreload = 0x68,
     MLocal = 0x80, MFlags = 0x164, MFlagMapField = 0x90000, MFlagDirty = 0x40000000,
+    MTilt = 0x134,   // (how far it leans back from the camera, and how much less facing away)
     RData = 0x14, RSize = 0x18, RBufSize = 0x1C, RFlags = 0x20,
 };
 
@@ -139,7 +145,11 @@ constexpr unsigned kOverlap = 12;                                      // (frame
 // (in the block, little-endian as the game's.) place, size: its heap's part of the block. hidden: not drawn by the game.
 // things: its plants' record (ThingsRec); own: the game's own plants of that area are there
 struct SlotRec { int32_t area = -1; uint32_t place = 0, size = 0, heap = 0, res = 0, model = 0, freed_frame = 0, hidden = 0, things = 0, own = 0, shared = 0, anims = 0, slits = 0, spare[3] = {}; };
-// ... in the slot's heap: how many files, plants, and how many of those are made; the files' resources and models; then a plant's model and whether it shows
+// ... in the slot's heap: how many groups of plants, how many plants, how many of the groups are made, kThingsNow, how far they
+// lean (Lean::angle, front's x and z); then each group's resource, its model there, the model and whether it shows. (Before
+// 2026-12-31 every plant had a model: files, plants, made, 0; the files' resources and models; then a plant's model and whether
+// it shows: a state from then has those, RemakeOne)
+constexpr uint32_t kThingsNow = 0x31505247u, kGroupHead = 32, kGroupSize = 16;   // "GRP1"
 constexpr uint32_t kMaxFiles = 12, kThingHead = 16 + 8 * kMaxFiles;
 uint32_t SlotAddr(int i) { return kBlock + 0x40u + static_cast<uint32_t>(i) * sizeof(SlotRec); }
 SlotRec ReadSlot(int i) { SlotRec s; std::memcpy(static_cast<void*>(&s), g_mem + SlotAddr(i), sizeof s); return s; }
@@ -161,6 +171,12 @@ constexpr Kind kKinds[] = {
 };
 struct Thing { uint8_t kind, look; float x, y, z, ax, ay; };   // (look: grass has two; ax, ay: turned, in radians)
 std::map<std::pair<int, int>, std::vector<Thing>> things;
+// Those drawn as one model: those of one kind and look in each 16 x 16 units of an area. Each with a model of its own they were
+// nearly all the areas around cost: at Lorule Castle's south gate 33 of them made 104 of a step's 621 draws, a tenth of the
+// game's work on its models and 0.8 ms of the command lists (2026-12-31). The pots alone (their places are packed) (ReadAreas)
+struct Group { int key; std::vector<int> of; };   // (key: kind * 2 + look; of: places in things)
+std::map<std::pair<int, int>, std::vector<Group>> groups;
+constexpr int kPot = 8;
 // How far each kind reaches: the middle of its model's height and the way from there to its furthest corner (its file read: ReadTerrain)
 std::atomic<float> kind_up[std::size(kKinds)], kind_reach[std::size(kKinds)];
 // All that is in an area's land model, on the map: x, y, z from, x, y, z to (ReadAreas, in areas' order; as it is once read)
@@ -757,6 +773,15 @@ void ReadAreas() {
         if (const auto it = land_columns.find({a.course, a.scene}); a.wood < 0 && it != land_columns.end())
             for (const auto& [at, y] : it->second) columns.back().push_back({static_cast<float>(at.first) * kColumn, y.first, static_cast<float>(at.second) * kColumn, static_cast<float>(at.first + 1) * kColumn, y.second, static_cast<float>(at.second + 1) * kColumn});
     }
+    for (const Area& a : keep) {
+        if (a.wood >= 0) continue;
+        constexpr float cell = 16.f;   // (a quarter of a small area: whole ones drew a third more points than the view has, smaller ones no fewer)
+        std::map<std::pair<int, int>, std::vector<int>> by;
+        const std::vector<Thing>& all = things[{a.course, a.scene}];
+        for (int i = 0; i < static_cast<int>(all.size()); i++)
+            by[{all[i].kind * 2 + all[i].look, all[i].kind == kPot ? i : static_cast<int>((all[i].x - a.x + a.hx) / cell) + 16 * static_cast<int>((all[i].z - a.z + a.hz) / cell)}].push_back(i);
+        for (auto& [at, of] : by) groups[{a.course, a.scene}].push_back({at.first, std::move(of)});
+    }
     std::lock_guard<std::mutex> g(areas_lock);
     areas = std::move(keep);
     on_map = std::move(layout);
@@ -868,9 +893,10 @@ void SlotFree(const CPU& at, int i, const char* why) {
     const uint32_t mgr = rd32(kHeapMgr);
     const uint32_t prev = s.heap ? Call(at, kSetCurrentHeap, mgr, s.heap) : 0;
     if (s.things) {   // (its plants, then their files)
-        const uint32_t files = std::min(rd32(s.things), kMaxFiles), made = rd32(s.things + 8);
-        for (uint32_t k = 0; k < made; k++) if (const uint32_t m = rd32(s.things + kThingHead + 8 * k)) VCall(at, m, 0);
-        for (uint32_t k = 0; k < files; k++) if (const uint32_t r = rd32(s.things + 16 + 8 * k)) VCall(at, r, 0x0C);
+        const bool now = rd32(s.things + 12) == kThingsNow;
+        const uint32_t files = now ? rd32(s.things) : std::min(rd32(s.things), kMaxFiles), made = rd32(s.things + 8);
+        for (uint32_t k = 0; k < made; k++) if (const uint32_t m = rd32(s.things + (now ? kGroupHead + kGroupSize * k + 8 : kThingHead + 8 * k))) VCall(at, m, 0);
+        for (uint32_t k = 0; k < files; k++) if (const uint32_t r = rd32(s.things + (now ? kGroupHead + kGroupSize * k : 16 + 8 * k))) VCall(at, r, 0x0C);
     }
     if (s.model) VCall(at, s.model, 0);        // ~Model: out of the scene, the render list, the list draws
     if (s.res) VCall(at, s.res, 0x0C);         // the resource's deleting destructor
@@ -1405,8 +1431,12 @@ int MakeWood(std::vector<uint8_t>& raw, const Area& a) {
 
 double Ms() { return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 // an area's terrain bytes, cut (a worker thread: Prepare); empty when they cannot be read
+// How the game's models lean back from the camera (WorldRenderer::makeTiltMatrix), as it is now: kept by the game's thread
+// (LeanNow), for the plants made into one here
+struct Lean { float axis[3] = {1, 0, 0}, front[3] = {}; int32_t angle = 0; float rate[std::size(kKinds)][2] = {}; } lean;   // (prep_lock)
+std::mutex prep_lock;
 struct Prepared { std::vector<uint8_t> bch; int dropped = 0; double ms = 0;
-                  std::vector<std::pair<int, std::vector<uint8_t>>> files; };   // (files: its plants' models, by kind * 2 + look)
+                  std::vector<std::vector<uint8_t>> files; Lean lean; };   // (files: its groups' models, in their order; empty: as the first of the same key has it)
 // a plant's model file: in the area's archive, or in the one of what is met everywhere (kept: read once)
 std::vector<uint8_t> PlantFile(const Kind& k, const std::vector<uint8_t>& arc, const std::map<uint32_t, std::pair<uint32_t, uint32_t>>& files, uint32_t key) {
     const std::string name = std::string("World/Actor/") + k.file + ".bch";
@@ -1473,6 +1503,73 @@ bool PlantSize(const std::vector<uint8_t>& raw, float& up, float& reach) {
     up = (lo + hi) / 2; reach = std::hypot(wide, (hi - lo) / 2);
     return true;
 }
+using Turn = std::array<float, 12>;   // (three rows of three, and the place)
+Turn PlantTurn(const Lean& l, const Thing& g, const Area& a) {
+    const float sx = std::sin(g.ax), cx = std::cos(g.ax), sy = std::sin(g.ay), cy = std::cos(g.ay);
+    const float r[9] = {cy, sx * sy, cx * sy, 0, cx, -sx, -sy, sx * cy, cx * cy};
+    const float back = l.rate[g.kind][0], away = std::max(l.front[0] * r[2] + l.front[1] * r[5] + l.front[2] * r[8], 0.f);
+    const double by = back > 0.f ? std::floor(static_cast<double>(static_cast<float>(l.angle) * ((back * l.rate[g.kind][1] - back) * away + back))) : 0.;
+    const float w = static_cast<float>(by * 6.283185307179586 / 4294967296.), s = std::sin(w), c = std::cos(w), x = l.axis[0], y = l.axis[1], z = l.axis[2];
+    const float t[9] = {c + x * x * (1 - c), x * y * (1 - c) - z * s, x * z * (1 - c) + y * s, y * x * (1 - c) + z * s, c + y * y * (1 - c), y * z * (1 - c) - x * s,
+                        z * x * (1 - c) - y * s, z * y * (1 - c) + x * s, c + z * z * (1 - c)};
+    Turn m;
+    for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) m[i * 4 + j] = t[i * 3] * r[j] + t[i * 3 + 1] * r[3 + j] + t[i * 3 + 2] * r[6 + j];
+    m[3] = g.x - a.x; m[7] = g.y; m[11] = g.z - a.z;
+    return m;
+}
+// a plant's model made into one of many: all its meshes (but the one not seen) once for each place. False: not made as expected
+bool MergePlants(std::vector<uint8_t>& raw, int hidden, const std::vector<Turn>& at) {
+    BchFile bf;
+    std::memset(&bf, 0, sizeof bf);
+    const std::vector<uint8_t> one = raw;
+    if (bch_load(&bf, one.data(), one.size()) != 0 || bf.model_count != 1) { bch_free(&bf); return false; }
+    bool ok = true;
+    for (int k = 0; k < bf.models[0].mesh_count && ok; k++) {
+        if (k == hidden) continue;
+        const BchMesh* m = &bf.models[0].meshes[k];
+        const BchAttrib* p = bch_mesh_attr(m, BCH_ATTR_POSITION);
+        const uint32_t nv = m->vertex_count, st = m->stride, all = nv * static_cast<uint32_t>(at.size());
+        ok = p && !p->fixed && p->type == BCH_TYPE_F32 && p->components == 3 && p->scale == 1.f && m->vertices && m->buffer_count == 1 && m->submesh_count == 1 && all <= 0xFFFF &&
+             m->submeshes[0].primitive == 0 && m->submeshes[0].skinning == 0 && !m->position_offset[0] && !m->position_offset[1] && !m->position_offset[2];
+        if (!ok) break;
+        const BchSubMesh* sm = &m->submeshes[0];
+        const std::vector<Ref> prefs = FindRefs(raw, static_cast<uint32_t>(m->vertices - bf.data), false, 0), irefs = FindRefs(raw, static_cast<uint32_t>(sm->indices - bf.data), true, sm->index_count);
+        if (prefs.empty() || irefs.empty()) { ok = false; break; }
+        std::vector<uint8_t> points(static_cast<size_t>(all) * st), list;
+        const bool wide = sm->index_16bit || all > 256;
+        for (size_t i = 0; i < at.size(); i++) {
+            const Turn& t = at[i];
+            uint8_t* const to = &points[i * nv * st];
+            std::memcpy(to, m->vertices, static_cast<size_t>(nv) * st);
+            for (uint32_t v = 0; v < nv; v++) {
+                float q[3], w[3];
+                std::memcpy(q, to + v * st + p->offset, 12);
+                for (int r = 0; r < 3; r++) w[r] = t[r * 4] * q[0] + t[r * 4 + 1] * q[1] + t[r * 4 + 2] * q[2] + t[r * 4 + 3];
+                std::memcpy(to + v * st + p->offset, w, 12);
+            }
+            for (const int which : {BCH_ATTR_NORMAL, BCH_ATTR_TANGENT}) {
+                const BchAttrib* d = bch_mesh_attr(m, which);
+                if (!d || d->fixed) continue;
+                if (d->type != BCH_TYPE_S8 || d->components != 3) { ok = false; break; }
+                for (uint32_t v = 0; v < nv; v++) {
+                    int8_t* n = reinterpret_cast<int8_t*>(to + v * st + d->offset);
+                    const float q[3] = {static_cast<float>(n[0]), static_cast<float>(n[1]), static_cast<float>(n[2])};
+                    for (int r = 0; r < 3; r++) n[r] = static_cast<int8_t>(std::clamp(std::lround(t[r * 4] * q[0] + t[r * 4 + 1] * q[1] + t[r * 4 + 2] * q[2]), -127l, 127l));
+                }
+            }
+            for (uint32_t e = 0; e < sm->index_count; e++) {
+                const uint32_t v = (sm->index_16bit ? static_cast<uint32_t>(sm->indices[2 * e] | sm->indices[2 * e + 1] << 8) : sm->indices[e]) + static_cast<uint32_t>(i) * nv;
+                list.push_back(static_cast<uint8_t>(v));
+                if (wide) list.push_back(static_cast<uint8_t>(v >> 8));
+            }
+        }
+        if (!ok) break;
+        Repoint(raw, prefs, Append(raw, points), 0, false);
+        Repoint(raw, irefs, Append(raw, list), sm->index_count * static_cast<uint32_t>(at.size()), wide);
+    }
+    bch_free(&bf);
+    return ok;
+}
 Prepared ReadTerrain(const Area& a) {
     Prepared r;
     const double t0 = Ms();
@@ -1490,17 +1587,30 @@ Prepared ReadTerrain(const Area& a) {
         r.dropped = MakeWood(r.bch, a);
         if (r.dropped < 0) r.bch.clear();
     } else r.dropped = uncut ? 0 : CutToSquare(r.bch, a);
-    if (const auto t = things.find({a.course, a.scene}); a.wood < 0 && !r.bch.empty() && t != things.end())
-        for (const Thing& g : t->second) {
-            const int key_of = g.kind * 2 + g.look;
-            if (r.files.size() >= kMaxFiles || std::any_of(r.files.begin(), r.files.end(), [&](const auto& f2) { return f2.first == key_of; })) continue;
+    Lean l;
+    { std::lock_guard<std::mutex> g(prep_lock); l = lean; }
+    r.lean = l;
+    if (const auto t = groups.find({a.course, a.scene}); a.wood < 0 && !r.bch.empty() && t != groups.end())
+        for (const Group& of : t->second) {
+            const std::vector<Thing>& all = things.at({a.course, a.scene});
+            const Thing& g = all[static_cast<size_t>(of.of[0])];
+            r.files.emplace_back();
+            if (&of != &t->second.front() && g.kind == kPot && (&of)[-1].key == of.key) continue;   // (its file is there)
             std::vector<uint8_t> b = PlantFile(kKinds[g.kind], arc, files, key);
             if (g.look && !OtherLook(b)) b.clear();
             if (!b.empty() && kind_reach[g.kind].load(std::memory_order_relaxed) == 0.f) {
                 float up = 0.f, reach = 0.f;
                 if (PlantSize(b, up, reach)) { kind_up[g.kind] = up; kind_reach[g.kind] = reach; }
             }
-            r.files.push_back({key_of, std::move(b)});
+            if (!b.empty() && g.kind != kPot) {
+                std::vector<Turn> at;
+                for (const int i : of.of) at.push_back(PlantTurn(l, all[static_cast<size_t>(i)], a));
+                if (!MergePlants(b, kKinds[g.kind].hide, at)) {
+                    std::fprintf(stderr, "albw: neighbours: %s: %s's model is not made as expected: left out\n", a.archive.c_str(), kKinds[g.kind].file);
+                    b.clear();
+                }
+            }
+            r.files.back() = std::move(b);
         }
     r.ms = Ms() - t0;
     return r;
@@ -1508,6 +1618,7 @@ Prepared ReadTerrain(const Area& a) {
 
 // what an area's land of n bytes takes: the file, what the game makes of it beside it (its commands, materials and culling)
 uint32_t HeapSize(uint32_t n) { return (n + n / 4 + 0x80000u + 0xFFFFu) & ~0xFFFFu; }
+uint32_t ThingsSize(const Prepared& p) { uint32_t n = 0; for (const auto& f : p.files) n += 0x3000u + static_cast<uint32_t>(f.size() + f.size() / 4); return n; }
 
 // ---- the plants of an area (kKinds) ----
 bool ThingsCan() {
@@ -1518,46 +1629,70 @@ bool ThingsCan() {
     }();
     return can;
 }
-// their files made ready in the area's heap (the current one), and the record of them: its place, 0 none
+// what the groups' models are made from, ready in the area's heap (the current one), and the record of them: its place, 0 none
 uint32_t ThingsLoad(const CPU& at, uint32_t heap, uint32_t scratch, const Area& a, const Prepared& p) {
-    const std::vector<Thing>& all = things[{a.course, a.scene}];
-    const uint32_t n = static_cast<uint32_t>(all.size()), rec = Call(at, kNew, kThingHead + 8 * n, heap, 4);
+    const std::vector<Group>& all = groups[{a.course, a.scene}];
+    const uint32_t n = static_cast<uint32_t>(all.size()), rec = n && n == p.files.size() ? Call(at, kNew, kGroupHead + kGroupSize * n, heap, 4) : 0;
     if (!rec) return 0;
-    std::memset(g_mem + rec, 0, kThingHead + 8 * n);
-    wr32(rec + 4, n);
-    uint32_t k = 0;
-    for (const auto& [kind, bytes] : p.files) {
-        const uint32_t size = static_cast<uint32_t>(bytes.size()), at_file = rec + 16 + 8 * k++;
-        wr32(rec, k);
-        if (!size || Call(at, kFreeSize, heap) < size + 0x20000u) continue;
+    std::memset(g_mem + rec, 0, kGroupHead + kGroupSize * n);
+    wr32(rec, n);
+    wr32(rec + 4, static_cast<uint32_t>(things[{a.course, a.scene}].size()));
+    wr32(rec + 12, kThingsNow);
+    wr32(rec + 16, static_cast<uint32_t>(p.lean.angle));
+    std::memcpy(g_mem + rec + 20, &p.lean.front[0], 4); std::memcpy(g_mem + rec + 24, &p.lean.front[2], 4);
+    for (uint32_t k = 0; k < n; k++) {
+        const std::vector<uint8_t>& bytes = p.files[k];
+        const uint32_t size = static_cast<uint32_t>(bytes.size()), to = rec + kGroupHead + kGroupSize * k;
+        if (!size) {   // (a pot after the first: from the same)
+            if (k && all[k].key == all[k - 1].key && all[k].key / 2 == kPot) wr32(to + 4, rd32(to - kGroupSize + 4));
+            continue;
+        }
+        if (Call(at, kFreeSize, heap) < size + 0x20000u) { std::fprintf(stderr, "albw: neighbours: %s: no room for %s (%u bytes)\n", a.archive.c_str(), kKinds[all[k].key / 2].file, size); continue; }
         const uint32_t data = Call(at, kNew, size, heap, 0x80), res = data ? Call(at, kNewBchResource, 0, heap, 4) : 0;
         if (!res) continue;
         std::memcpy(g_mem + data, bytes.data(), size);
-        wr32(at_file, res);
+        wr32(to, res);
         wr32(res + RData, data);
         wr32(res + RSize, size);
         wr32(res + RBufSize, size);
         wr32(res + RFlags, rd32(res + RFlags) & ~1u);
         VCall(at, res, 0x18, data, size, heap);
         Call(at, kBchSetUp, res, heap);
-        wr32(at_file + 4, Call(at, kModelResource, res, PutString(scratch, kKinds[kind / 2].file)));
+        wr32(to + 4, Call(at, kModelResource, res, PutString(scratch, kKinds[all[k].key / 2].file)));
     }
     return rec;
 }
-// the next of them made, as MassBase::createModels makes it; hidden until ThingsShow. False: none left to make
+// PWR_ALBW_NEIGHBOUR_LOG=2: the lean worked out here against the game's own, for one plant
+void CheckLean(const CPU& at, const Thing& g, const Area& a) {
+    const uint32_t renderer = rd32(Rel(0x0070B960u));
+    if (!rt_has_code(kMakeTilt) || renderer < 0x00100000u || !k_region_state(renderer)) return;
+    Lean l;
+    { std::lock_guard<std::mutex> lock(prep_lock); l = lean; }
+    const Turn m = PlantTurn(l, g, a);
+    const float sx = std::sin(g.ax), cx = std::cos(g.ax), sy = std::sin(g.ay), cy = std::cos(g.ay), r[9] = {cy, sx * sy, cx * sy, 0, cx, -sx, -sy, sx * cy, cx * cy};
+    CPU k = at;
+    k.r[0] = renderer; k.r[1] = kScratch + 0x800u; k.r[2] = kScratch + 0x840u;
+    const float facing[3] = {r[2], r[5], r[8]};
+    std::memcpy(g_mem + kScratch + 0x840u, facing, 12);
+    std::memcpy(&k.s[0], &l.rate[g.kind][0], 4); std::memcpy(&k.s[1], &l.rate[g.kind][1], 4);
+    k.r[13] = (at.r[13] - 0x200u) & ~7u; k.r[14] = EXIT_MAGIC; k.r[15] = static_cast<uint32_t>(kMakeTilt) & ~1u; k.thumb = static_cast<uint32_t>(kMakeTilt) & 1;
+    rt_run(&k);
+    float t[9], most = 0.f;
+    std::memcpy(t, g_mem + kScratch + 0x800u, 36);
+    for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) most = std::max(most, std::fabs(t[i * 3] * r[j] + t[i * 3 + 1] * r[3 + j] + t[i * 3 + 2] * r[6 + j] - m[i * 4 + j]));
+    std::fprintf(stderr, "albw: neighbours: %s at %.1f %.1f leans as the game has it to %.6f (rates %.2f %.2f, angle %.2f degrees)\n", kKinds[g.kind].file, g.x, g.z, most, l.rate[g.kind][0], l.rate[g.kind][1], l.angle * 360. / 4294967296.);
+}
+// the next group's model made, as MassBase::createModels makes a plant's; hidden until ThingsShow. False: none left to make
 bool ThingsMake(const CPU& at, int i) {
     const SlotRec s = ReadSlot(i);
-    if (!s.things || s.area < 0 || s.area >= static_cast<int>(areas.size())) return false;
+    if (!s.things || s.area < 0 || s.area >= static_cast<int>(areas.size()) || rd32(s.things + 12) != kThingsNow) return false;
     const Area& a = areas[s.area];
-    const auto all = things.find({a.course, a.scene});
+    const auto all = groups.find({a.course, a.scene});
     const uint32_t made = rd32(s.things + 8);
-    if (all == things.end() || rd32(s.things + 4) != all->second.size() || made >= all->second.size()) return false;
-    const Thing& g = all->second[made];
-    // which of its files: in the order ReadTerrain has them
-    std::vector<int> keys;
-    for (const Thing& q : all->second) { const int key = q.kind * 2 + q.look; if (keys.size() < kMaxFiles && std::find(keys.begin(), keys.end(), key) == keys.end()) keys.push_back(key); }
-    const auto key = std::find(keys.begin(), keys.end(), g.kind * 2 + g.look);
-    const uint32_t mres = key == keys.end() ? 0 : rd32(s.things + 16 + 8 * static_cast<uint32_t>(key - keys.begin()) + 4);
+    if (all == groups.end() || rd32(s.things) != all->second.size() || made >= all->second.size()) return false;
+    const Group& of = all->second[made];
+    const Thing& g = things[{a.course, a.scene}][static_cast<size_t>(of.of[0])];
+    const uint32_t to = s.things + kGroupHead + kGroupSize * made, mres = rd32(to + 4);
     const Kind& kind = kKinds[g.kind];
     const uint32_t actors = rd32(kActorMgr), profile = rd32(kProfiles + 4u * static_cast<uint32_t>(kind.actor));
     uint32_t model = 0;
@@ -1587,9 +1722,12 @@ bool ThingsMake(const CPU& at, int i) {
                 const uint32_t shadow = Call(at, kGetShadow, profile + 0x18, k);
                 if (shadow >= 0x00100000u && k_region_state(shadow) && rd8(shadow + 2) && rd8(shadow + 3)) { wr32(model + MFlags, rd32(model + MFlags) | 0x100000u); break; }
             }
-            const float sx = std::sin(g.ax), cx = std::cos(g.ax), sy = std::sin(g.ay), cy = std::cos(g.ay);
-            const float m[12] = {cy, sx * sy, cx * sy, g.x, 0, cx, -sx, g.y, -sy, sx * cy, cx * cy, g.z};
-            std::memcpy(g_mem + model + MLocal, m, sizeof m);
+            Turn m = {1, 0, 0, a.x, 0, 1, 0, 0, 0, 0, 1, a.z};
+            if (g.kind == kPot) {
+                const float sx = std::sin(g.ax), cx = std::cos(g.ax), sy = std::sin(g.ay), cy = std::cos(g.ay);
+                m = {cy, sx * sy, cx * sy, g.x, 0, cx, -sx, g.y, -sy, sx * cy, cx * cy, g.z};
+            } else { wr32(model + MTilt, 0); wr32(model + MTilt + 4, 0); }   // (its points lean already: each plant about its own foot)
+            std::memcpy(g_mem + model + MLocal, m.data(), sizeof m);
             wr32(model + MFlags, rd32(model + MFlags) | MFlagDirty);
             Call(at, kWorldMatrix, model);
             if (kind.hide >= 0) Call(at, kSetMesh, model, 0, static_cast<uint32_t>(kind.hide));
@@ -1598,13 +1736,15 @@ bool ThingsMake(const CPU& at, int i) {
         }
         Call(at, kSetCurrentHeap, mgr, prev);
     }
-    if (dbg > 2) std::fprintf(stderr, "albw: neighbours: %s: plant %u: %s at %.1f %.1f %.1f, model %08x (its file %08x, flags %08x, leaning %.2f)\n", a.archive.c_str(), made, kind.file, g.x, g.y, g.z, model, mres,
-                              model ? rd32(model + MFlags) : 0, [&] { float f = 0; if (model) std::memcpy(&f, g_mem + model + 0x134, 4); return f; }());
-    wr32(s.things + kThingHead + 8 * made, model);
+    if (dbg > 1) {
+        std::fprintf(stderr, "albw: neighbours: %s: %zu %s in one, model %08x (its file %08x)\n", a.archive.c_str(), of.of.size(), kind.file, model, mres);
+        static std::set<int> checked;
+        if (checked.insert(g.kind).second) for (size_t k = 0; k < of.of.size(); k += std::max<size_t>(of.of.size() / 2, 1)) CheckLean(at, things[{a.course, a.scene}][static_cast<size_t>(of.of[k])], a);
+    }
+    wr32(to + 8, model);
     wr32(s.things + 8, made + 1);
     return true;
 }
-// those in the view shown, the others not (on: any at all)
 // What the world camera sees: whether a box on the map, a little larger, reaches into its view. The areas about Link were all
 // drawn once their square was somewhere near (half of the view's size again on every side): 13 at Lorule Castle's south gate
 // with the areas around, 4 of them in the picture, and each goes through the game's models, its lists and AnimateAsHere
@@ -1639,26 +1779,57 @@ struct Look {
     }
 } look;
 float view_x = 0, view_z = 0, view_hx = 0, view_hz = 0;   // (no camera known: the ground it shows at Link's height, its middle and half its size: FrameHook)
+// the groups with a plant in the view shown, the others not (on: any at all). How many are
 int ThingsShow(const CPU& at, int i, bool on) {
     const SlotRec s = ReadSlot(i);
-    if (!s.things || s.area < 0 || s.area >= static_cast<int>(areas.size())) return 0;
+    if (!s.things || s.area < 0 || s.area >= static_cast<int>(areas.size()) || rd32(s.things + 12) != kThingsNow) return 0;
     const Area& a = areas[s.area];
-    const auto all = things.find({a.course, a.scene});
-    if (all == things.end() || rd32(s.things + 4) != all->second.size()) return 0;
+    const auto all = groups.find({a.course, a.scene});
+    if (all == groups.end() || rd32(s.things) != all->second.size()) return 0;
+    const std::vector<Thing>& each = things[{a.course, a.scene}];
     constexpr float kAround = 3.f;
-    int shown = 0;
-    for (uint32_t k = 0, n = std::min<uint32_t>(rd32(s.things + 8), rd32(s.things + 4)); k < n; k++) {
-        const uint32_t e = s.things + kThingHead + 8 * k, model = rd32(e);
-        const Thing& g = all->second[k];
+    const auto seen = [&](int t) {
+        const Thing& g = each[static_cast<size_t>(t)];
         const float up = g.y + kind_up[g.kind].load(std::memory_order_relaxed), reach = kind_reach[g.kind].load(std::memory_order_relaxed);
-        const bool want = on && model && (look.known ? look.Sees({g.x, up, g.z, g.x, up, g.z}, reach > 0.f ? reach + .5f : 5.f)
-                                                     : std::fabs(g.x - view_x) < view_hx + kAround && std::fabs(g.z - view_z) < view_hz + kAround);
+        return look.known ? look.Sees({g.x, up, g.z, g.x, up, g.z}, reach > 0.f ? reach + .5f : 5.f)
+                          : std::fabs(g.x - view_x) < view_hx + kAround && std::fabs(g.z - view_z) < view_hz + kAround;
+    };
+    int shown = 0;
+    for (uint32_t k = 0, n = std::min<uint32_t>(rd32(s.things + 8), rd32(s.things)); k < n; k++) {
+        const uint32_t e = s.things + kGroupHead + kGroupSize * k + 8, model = rd32(e);
+        const std::vector<int>& of = all->second[k].of;
+        const bool want = on && model && std::any_of(of.begin(), of.end(), seen);
         shown += want;
         if (!model || (rd32(e + 4) != 0) == want) continue;
         Call(at, kSetVisible, model, want);
         wr32(e + 4, want);
     }
     return shown;
+}
+// how the game's models lean now, for the plants made into one (ReadTerrain, another thread)
+unsigned lean_still = 0;   // (frames since it last changed)
+// whether an area's plants lean another way than the game's models do now, and have for a second: it was read while the camera
+// looked from lower down (a scene)
+bool LeansOther(int32_t angle, float x, float z) {
+    if (lean_still < 60) return false;   // (only this thread writes lean)
+    return std::fabs(static_cast<double>(angle) - lean.angle) * 360. / 4294967296. > 1. || (lean.angle && std::fabs(x - lean.front[0]) + std::fabs(z - lean.front[2]) > .02f);
+}
+void LeanNow() {
+    const uint32_t renderer = rd32(Rel(0x0070B960u));
+    if (renderer < 0x00100000u || !k_region_state(renderer)) return;
+    static Lean last;
+    Lean l;
+    std::memcpy(l.axis, g_mem + renderer + 0x2B68u, 12);
+    std::memcpy(l.front, g_mem + renderer + 0x2B74u, 12);
+    l.angle = static_cast<int32_t>(rd32(renderer + 0x2B80u));
+    for (size_t k = 0; k < std::size(kKinds); k++)
+        if (const uint32_t profile = rd32(kProfiles + 4u * static_cast<uint32_t>(kKinds[k].actor)); profile >= 0x00100000u && k_region_state(profile)) std::memcpy(l.rate[k], g_mem + profile + 0x2Cu, 8);
+    if (!std::memcmp(&l, &last, sizeof l)) { lean_still++; return; }
+    lean_still = 0;
+    if (dbg > 1 && l.angle != last.angle) std::fprintf(stderr, "albw: neighbours: frame %u: models lean by %.2f degrees\n", frame_no, l.angle * 360. / 4294967296.);
+    last = l;
+    std::lock_guard<std::mutex> g(prep_lock);
+    lean = l;
 }
 
 bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
@@ -1667,7 +1838,7 @@ bool SlotLoad(const CPU& at, int i, int ai, const Area& a, const Prepared& p) {
     const uint32_t n = static_cast<uint32_t>(bch.size());
     const int dropped = p.dropped;
     const double t1 = Ms();
-    const uint32_t size = HeapSize(n), place = FindPlace(size);
+    const uint32_t size = HeapSize(n + ThingsSize(p)), place = FindPlace(size);
     if (!place) { std::fprintf(stderr, "albw: neighbours: no room for %s's land (%u bytes)\n", a.archive.c_str(), n); return false; }
     uint32_t scratch = kScratch;
     const uint32_t heap = Call(at, kExpHeapCreate, place, size, PutString(scratch, "NeighbourTerrain"), 0);
@@ -1736,7 +1907,6 @@ std::map<int, unsigned> retry_at;   // an area that failed: not tried again befo
 
 // the areas' bytes read and cut ahead on a worker thread, so the game's thread only makes the model (0.5-3 ms; the
 // reading and cutting took 2-8 ms an area there)
-std::mutex prep_lock;
 std::condition_variable prep_cv;
 std::deque<int> prep_queue;            // (prep_lock) areas asked for
 std::set<int> prep_busy;               // (prep_lock) asked for or being read
@@ -1910,6 +2080,33 @@ void OtherAreaHook(CPU* c) {
     }
 }
 
+// An area whose plants are not as they are made now: from a state saved before each kind was one model (2026-12-31), or read while
+// the camera looked from lower down (LeansOther). It is read again and then takes its own place, land and plants, in one frame
+void RemakeOne(const CPU& at, const std::set<int>& shown, bool around) {
+    const auto rdf = [](uint32_t a) { float f; std::memcpy(&f, g_mem + a, 4); return f; };
+    for (int i = 0; i < kSlots; i++) {
+        const SlotRec s = ReadSlot(i);
+        if (s.area < 0 || s.area >= static_cast<int>(areas.size()) || !s.things) continue;
+        const bool old = rd32(s.things + 12) != kThingsNow;
+        if (!old && !LeansOther(static_cast<int32_t>(rd32(s.things + 16)), rdf(s.things + 20), rdf(s.things + 24))) continue;
+        const char* const why = old ? "its plants are an earlier version's" : "its plants lean another way than the game's now";
+        int to = -1;
+        for (int k = 0; k < kSlots && to < 0; k++) if (const SlotRec f = ReadSlot(k); f.area < 0 && frame_no - f.freed_frame > 3) to = k;
+        Prepared p;
+        if (to < 0) { SlotFree(at, i, why); return; }   // (no slot free: gone for some frames)
+        if (!TakePrepared(s.area, p)) return;           // (asked for: a later frame)
+        if (LeansOther(p.lean.angle, p.lean.front[0], p.lean.front[2])) return;
+        const int ai = s.area;
+        SlotFree(at, i, why);
+        if (!SlotLoad(at, to, ai, areas[ai], p)) return;
+        while (ThingsMake(at, to)) {}
+        if (!shown.count(ai)) Show(at, to, false);
+        else ThingsShow(at, to, around && ThingsCan() && !s.own);
+        if (s.own) Own(to, true);
+        return;
+    }
+}
+
 int plants_shown = 0;   // (for the times below)
 void Frame(CPU* c);
 void FrameHook(CPU* c) {
@@ -2029,6 +2226,7 @@ void Frame(CPU* c) {
     const float reach_x = 16.f * out * wide * 1.15f, reach_z = 16.f * out * tall * 1.25f;
     constexpr float kAhead = 8.f;
     static const bool woods = [] { const char* e = std::getenv("PWR_ALBW_NEIGHBOUR_WOODS"); return !e || *e != '0'; }();
+    LeanNow();
     std::vector<std::pair<float, int>> cand;
     std::set<int> shown;
     for (int i = 0; i < static_cast<int>(areas.size()); i++) {
@@ -2116,6 +2314,7 @@ void Frame(CPU* c) {
     }
     for (const auto& w : cand) { Prepared p; bool loaded = false; for (int i = 0; i < kSlots; i++) loaded |= ReadSlot(i).area == w.second;
         if (!loaded) { std::lock_guard<std::mutex> g2(prep_lock); if (!prepared.count(w.second) && !prep_busy.count(w.second)) { prep_busy.insert(w.second); prep_queue.push_back(w.second); prep_cv.notify_one(); } } }
+    RemakeOne(at, shown, around);
     TrimPrepared(cand);
     int left = around && !fresh ? 4 : 0;   // (plants made: a few a frame, of the areas nearest the view first)
     for (const auto& w : cand)
