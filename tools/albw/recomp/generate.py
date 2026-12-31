@@ -227,7 +227,8 @@ def instruction_ticks(an, work_dir):
             word = an.word(addr)
         words += struct.pack('<II', 1 if thumb else 0, word)
     (work_dir / 'ticks.in').write_bytes(bytes(words))
-    subprocess.run([str(exe), str(work_dir / 'ticks.in'), str(work_dir / 'ticks.out')], check=True,
+    # by their names alone: it opens files in the system's code page, which may not have every letter of the folder's path
+    subprocess.run([str(exe.resolve()), 'ticks.in', 'ticks.out'], check=True, cwd=str(work_dir),
                    creationflags=0x08000000 if sys.platform == 'win32' else 0)
     costs = struct.unpack('<%dI' % len(keys), (work_dir / 'ticks.out').read_bytes())
     return dict(zip(keys, costs))

@@ -48,8 +48,11 @@ import argparse
 import concurrent.futures
 import contextlib
 import ctypes
+import errno
+import filecmp
 import hashlib
 import json
+import lzma
 import os
 import pathlib
 import platform
@@ -62,6 +65,7 @@ import tarfile
 import threading
 import time
 import zipfile
+import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]  # the source tree, or the package's recomp/ folder (same layout)
@@ -148,6 +152,75 @@ def recipe_sha256(target='host'):
     for path in files:
         digest.update(path.name.encode() + b'\0' + path.read_bytes().replace(b'\r', b''))
     return digest.hexdigest()
+
+
+# -- files other programs may hold --------------------------------------------------------------
+
+# Windows does not rename or remove what another program has open (a virus scanner reading the files just written, the
+# search's indexer): tried again after these waits (seconds, 6 in all).
+WAITS = (0.1, 0.2, 0.4, 0.8, 1.5, 3) if WINDOWS else ()
+
+
+def patiently(do, *args):
+    for wait in WAITS:
+        try:
+            return do(*args)
+        except PermissionError as error:
+            log('%s: trying again' % error)
+            time.sleep(wait)
+    return do(*args)
+
+
+def remove_folder(folder):
+    """Removes a folder, or as much of it as Windows lets go of."""
+    for wait in WAITS:
+        shutil.rmtree(folder, ignore_errors=True)
+        if not os.path.lexists(folder):
+            return
+        log('%s cannot be removed yet: trying again' % folder)
+        time.sleep(wait)
+    shutil.rmtree(folder, ignore_errors=True)
+
+
+def copy_file(source, target):
+    try:
+        shutil.copyfile(source, target)
+    except PermissionError:   # in use there: fine when it is the same file
+        if not (os.path.isfile(target) and filecmp.cmp(source, target, shallow=False)):
+            raise
+
+
+def copy_folder(source, target):
+    os.makedirs(target, exist_ok=True)
+    for entry in os.scandir(source):
+        to = os.path.join(target, entry.name)
+        if entry.is_dir():
+            copy_folder(entry.path, to)
+        else:
+            patiently(copy_file, entry.path, to)
+
+
+def move_folder(source, target):
+    """Renames a folder; when Windows doesn't let go of it, or some of the old target could not be removed, its files
+    are copied instead and the source stays."""
+    try:
+        patiently(os.rename, source, target)
+    except OSError as error:
+        if not WINDOWS:
+            raise
+        log('%s: copying it instead' % error)
+        copy_folder(source, target)
+
+
+def long_path(path):
+    """The path as Windows takes it whatever its length. A plain one ends at 259 characters, unless long paths are
+    turned on in Windows."""
+    if not WINDOWS:
+        return pathlib.Path(path)
+    path = os.path.abspath(path)
+    if path.startswith('\\\\?\\'):
+        return pathlib.Path(path)
+    return pathlib.Path('\\\\?\\UNC' + path[1:] if path.startswith('\\\\') else '\\\\?\\' + path)
 
 
 # -- memory -------------------------------------------------------------------------------------
@@ -332,7 +405,7 @@ class Compiler:
             raise BuildError('Linking failed:\n%s' % (result.stderr or result.stdout)[-4000:])
         # Zig also writes an import library and debug symbols beside it: not needed.
         for leftover in list(out.parent.glob('*.lib')) + list(out.parent.glob('*.pdb')):
-            leftover.unlink()
+            patiently(leftover.unlink)
 
     def ticks_command(self):
         """For generate.instruction_ticks: compiles the timing helper for this machine."""
@@ -492,7 +565,7 @@ def install(work, user, compiler, objects, stats, args, started):
     compiler.link(objects, temporary, work / 'obj')
     target = out_dir / library
     try:
-        os.replace(temporary, target)
+        patiently(os.replace, temporary, target)
     except PermissionError:
         raise BuildError('The game is still using the recompiled code: stop the game and build again.')
     kind = ANDROID if compiler.android else 'host'
@@ -559,6 +632,7 @@ def build(args):
     if compiler.cache:
         # Zig keeps a copy of every object there: hundreds of MB that a rebuild does not use.
         shutil.rmtree(compiler.cache / 'local', ignore_errors=True)
+        shutil.rmtree(long_path(pathlib.Path(args.kit) / 'zig-unpack'), ignore_errors=True)   # (setup_kit's leftovers)
     if not args.keep_work:
         shutil.rmtree(work / 'generated', ignore_errors=True)
         shutil.rmtree(work / 'obj', ignore_errors=True)
@@ -586,13 +660,14 @@ ZIG_HEADERS_KEEP = ({'any-windows-any'} if WINDOWS else
 def setup_kit(args):
     """Unpacks the downloaded Zig and capstone into the kit folder (the launcher downloads them
     and checks their SHA-256 first)."""
-    kit = pathlib.Path(args.setup_kit)
+    kit = long_path(args.setup_kit)
     kit.mkdir(parents=True, exist_ok=True)
+    (kit / 'kit.json').unlink(missing_ok=True)   # the launcher's note that the kit is whole: written again after this
     emit('step', 1, 2, 'Unpacking Zig')
     zig = kit / 'zig'
     staging = kit / 'zig-unpack'
-    shutil.rmtree(staging, ignore_errors=True)
-    shutil.rmtree(zig, ignore_errors=True)
+    remove_folder(staging)
+    remove_folder(zig)
     archive = args.zig_archive
     if archive.endswith('.zip'):
         with zipfile.ZipFile(archive) as z:
@@ -602,27 +677,55 @@ def setup_kit(args):
             t.extractall(staging, **({'filter': 'tar'} if sys.version_info >= (3, 12) else {}))
     top = [p for p in staging.iterdir() if p.is_dir()]
     if len(top) != 1:
-        raise BuildError('Unexpected Zig archive layout')
-    top[0].rename(zig)
-    shutil.rmtree(staging, ignore_errors=True)
+        raise BuildError('unexpected Zig archive layout')
     for part in ZIG_TRIM:
-        shutil.rmtree(zig / part, ignore_errors=True)
-    headers = zig / 'lib' / 'libc' / 'include'
+        shutil.rmtree(top[0] / part, ignore_errors=True)
+    headers = top[0] / 'lib' / 'libc' / 'include'
     if headers.is_dir():
         for folder in headers.iterdir():
             if folder.is_dir() and folder.name not in ZIG_HEADERS_KEEP:
                 shutil.rmtree(folder, ignore_errors=True)
+    move_folder(top[0], zig)
+    shutil.rmtree(staging, ignore_errors=True)   # (what is held now goes after the build, or the next time)
+    if not kit_zig(kit):
+        raise BuildError('%s was removed right after it was unpacked, probably by an antivirus. Allow it there and try '
+                         'again.' % ('zig.exe' if WINDOWS else 'zig'))
     if not WINDOWS:
         (zig / 'zig').chmod(0o755)
     emit('step', 2, 2, 'Unpacking capstone')
     site = kit / 'site'
-    shutil.rmtree(site, ignore_errors=True)
+    remove_folder(site)
     with zipfile.ZipFile(args.wheel) as z:
         z.extractall(site)
     if not WINDOWS:
         for lib in list(site.rglob('libcapstone.so*')) + list(site.rglob('libcapstone*.dylib')):
             lib.chmod(0o755)
     emit('done', json.dumps({'zig': str(zig), 'site': str(site)}))
+
+
+DAMAGED = (zipfile.BadZipFile, zlib.error, EOFError, tarfile.TarError, lzma.LZMAError)   # what a damaged archive raises
+
+
+def why_not_unpacked(error, kit):
+    """An error of setup_kit in plain words, for the launcher to put after "The build tools could not be unpacked: "."""
+    if isinstance(error, DAMAGED):
+        return 'the downloaded file is damaged. Try again to download it anew.'
+    if error.errno in (errno.ENOSPC, errno.EDQUOT) or getattr(error, 'winerror', None) in (39, 112):
+        return 'the disk is full. Free some space and try again.'
+    kit = long_path(kit)
+    root = str(kit.parent.parent.parent)   # (user/albw/recomp-kit)
+    name = str(error.filename or kit)
+    name = name[len(root):].lstrip(os.sep) if name.startswith(root) else name
+    if isinstance(error, PermissionError):
+        try:
+            probe = kit / 'write-test'
+            probe.write_bytes(b'')
+            probe.unlink()
+        except OSError:
+            return ('the folder %s cannot be written to. Allow it in your antivirus, or move A Link Between Screens to '
+                    'another folder.' % os.path.join(*kit.parts[-3:]))
+        return 'another program is using %s. Close it, or wait a little, and try again.' % name
+    return '%s (%s)' % (error.strerror or type(error).__name__, name)
 
 
 def main():
@@ -643,6 +746,9 @@ def main():
     parser.add_argument('--info', action='store_true', help='print the runtime and recipe hashes')
     args = parser.parse_args()
     no_error_windows()
+    if WINDOWS:   # UTF-8 for the launcher and its log, not the system's code page: a folder's name may not be in it
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
     if args.kit and (pathlib.Path(args.kit) / 'site').is_dir():
         sys.path.insert(1, str(pathlib.Path(args.kit) / 'site'))
     try:
@@ -651,7 +757,11 @@ def main():
         elif args.setup_kit:
             if not (args.zig_archive and args.wheel):
                 parser.error('--setup-kit needs --zig-archive and --wheel')
-            setup_kit(args)
+            try:
+                setup_kit(args)
+            except (OSError,) + DAMAGED as error:
+                log('%s: %s' % (type(error).__name__, error))
+                raise BuildError(why_not_unpacked(error, args.setup_kit))
         else:
             if not (args.dump and args.user):
                 parser.error('--dump and --user are needed')
