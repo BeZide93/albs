@@ -73,17 +73,22 @@ void pica_sw_write(uint32_t id, uint32_t v) {
         break;
     case 0x2CB: prog_ptr = v & 0xfff; break;
     case 0x2CC: case 0x2CD: case 0x2CE: case 0x2CF: case 0x2D0: case 0x2D1: case 0x2D2: case 0x2D3:
-        prog[prog_ptr++ & 4095] = v; pica_vs_version++; break;
+        /* (the versions count changes, not writes: each picture made between two frames uploads the same programs and tables
+           again, and each new version was hashed whole and copied to the GPU again: 16 and 25 KB, 2026-12-30) */
+        if (prog[prog_ptr & 4095] != v) { prog[prog_ptr & 4095] = v; pica_vs_version++; }
+        prog_ptr++; break;
     case 0x2D5: swz_ptr = v & 0x7f; break;
     case 0x2D6: case 0x2D7: case 0x2D8: case 0x2D9: case 0x2DA: case 0x2DB: case 0x2DC: case 0x2DD:
-        swz[swz_ptr++ & 127] = v; pica_vs_version++; break;
+        if (swz[swz_ptr & 127] != v) { swz[swz_ptr & 127] = v; pica_vs_version++; }
+        swz_ptr++; break;
     case 0x1C5: lut_idx = v & 0xff; lut_type = (v >> 8) & 0x1f; break;
     case 0x1C8: case 0x1C9: case 0x1CA: case 0x1CB: case 0x1CC: case 0x1CD: case 0x1CE: case 0x1CF:
-        if (lut_type < 24) light_lut[lut_type][lut_idx & 255] = v;
-        lut_idx++; light_lut_version++; break;
+        if (lut_type < 24 && light_lut[lut_type][lut_idx & 255] != v) { light_lut[lut_type][lut_idx & 255] = v; light_lut_version++; }
+        lut_idx++; break;
     case 0x0E6: fog_idx = v & 0x7f; break;
     case 0x0E8: case 0x0E9: case 0x0EA: case 0x0EB: case 0x0EC: case 0x0ED: case 0x0EE: case 0x0EF:
-        fog_lut[fog_idx++ & 127] = v; light_lut_version++; break;
+        if (fog_lut[fog_idx & 127] != v) { fog_lut[fog_idx & 127] = v; light_lut_version++; }
+        fog_idx++; break;
     case 0x232: fixed_idx = v & 0xf; fixed_n = 0; if (fixed_idx == 0xf) imm_attr = 0; break;
     case 0x233: case 0x234: case 0x235:
         fixed_buf[fixed_n++] = v;
@@ -114,6 +119,21 @@ void pica_sw_uniforms(const void *words, uint32_t n) {
         uint32_t v; memcpy(&v, w, 4); w += 4; n--;
         pica_sw_write(0x2C1, v);
     }
+}
+
+/* n words for one of the ports of the shader program (0x2CC-0x2D3), its swizzles (0x2D6-0x2DD), the light tables
+   (0x1C8-0x1CF) or the fog's (0x0E8-0x0EF), as pica_sw_write takes them one by one; 0 when id is none of these */
+int pica_sw_table(uint32_t id, const void *words, uint32_t n) {
+    uint32_t *to, *at, mask, *version; const uint8_t *w = words;
+    if (id - 0x2CCu < 8) { to = prog; at = &prog_ptr; mask = 4095; version = &pica_vs_version; }
+    else if (id - 0x2D6u < 8) { to = swz; at = &swz_ptr; mask = 127; version = &pica_vs_version; }
+    else if (id - 0x1C8u < 8) { if (lut_type >= 24) { lut_idx += n; return 1; } to = light_lut[lut_type]; at = &lut_idx; mask = 255; version = &light_lut_version; }
+    else if (id - 0x0E8u < 8) { to = fog_lut; at = &fog_idx; mask = 127; version = &light_lut_version; }
+    else return 0;
+    uint32_t changed = 0;
+    for (uint32_t i = 0; i < n; i++, w += 4) { uint32_t v; memcpy(&v, w, 4); uint32_t *const e = &to[(*at)++ & mask]; changed |= *e ^ v; *e = v; }
+    *version += changed != 0;
+    return 1;
 }
 
 /* ---------------- vertex shader interpreter ---------------- */
@@ -218,9 +238,78 @@ static inline int vs_neon(VS *s, uint32_t ins, uint32_t op) {
     vs_put(s, (ins >> 21) & 0x1f, d & 0xf, r);
     return 1;
 }
+#elif defined(__SSE2__)
+/* The same on a PC (2026-12-30: with frame interpolation the HUD's, the replays' and the probes' vertices, 65,000 a second
+   in front of Hyrule Castle, were a fifth of the GX thread's time). SSE2 alone, which every x86-64 processor has. The
+   results are vs_run's to the bit (PWR_VS_CHECK=1). */
+#include <emmintrin.h>
+static const uint32_t vs_dmask[16][4] __attribute__((aligned(16))) = {
+#define M(i) { (i) & 8 ? ~0u : 0, (i) & 4 ? ~0u : 0, (i) & 2 ? ~0u : 0, (i) & 1 ? ~0u : 0 }
+    M(0), M(1), M(2), M(3), M(4), M(5), M(6), M(7), M(8), M(9), M(10), M(11), M(12), M(13), M(14), M(15)
+#undef M
+};
+static inline __m128 vs_src(const VS *s, uint32_t idx, uint32_t sel, uint32_t neg, uint32_t rel) {
+    static const V4 ones = { 1, 1, 1, 1 };
+    const V4 *p;
+    if (idx < 0x10) p = &s->in[idx];
+    else if (idx < 0x20) p = &s->r[idx - 0x10];
+    else {
+        const int ci = (int)idx - 0x20 + (rel == 1 ? s->a0x : rel == 2 ? s->a0y : rel == 3 ? s->aL : 0);
+        p = ci >= 0 && ci < 96 ? &cf[ci] : &ones;
+    }
+    const float *f = &p->x;
+    const __m128 v = sel == 0x1b ? _mm_loadu_ps(f) : _mm_setr_ps(f[sel >> 6 & 3], f[sel >> 4 & 3], f[sel >> 2 & 3], f[sel & 3]);
+    return _mm_xor_ps(v, _mm_castsi128_ps(_mm_set1_epi32((int)(neg << 31))));
+}
+static inline __m128 vs_mul(__m128 a, __m128 b) {   /* pmul */
+    const __m128 z = _mm_setzero_ps();
+    return _mm_andnot_ps(_mm_or_ps(_mm_cmpeq_ps(a, z), _mm_cmpeq_ps(b, z)), _mm_mul_ps(a, b));
+}
+static inline void vs_put(VS *s, uint32_t d, uint32_t mask, __m128 v) {
+    V4 *t = d < 0x10 ? &s->out[d] : &s->r[(d - 0x10) & 15];
+    if (mask == 15) { _mm_storeu_ps(&t->x, v); return; }
+    const __m128 m = _mm_load_ps((const float *)vs_dmask[mask]);
+    _mm_storeu_ps(&t->x, _mm_or_ps(_mm_and_ps(m, v), _mm_andnot_ps(m, _mm_loadu_ps(&t->x))));
+}
+/* 1: the instruction was run here */
+static inline int vs_sse(VS *s, uint32_t ins, uint32_t op) {
+    if (op >= 0x30) {   /* MAD / MADI */
+        const uint32_t d = swz[ins & 0x1f], rel = (ins >> 22) & 3; const int madi = op < 0x38;
+        const __m128 a = vs_src(s, (ins >> 17) & 0x1f, (d >> 5) & 0xff, (d >> 4) & 1, 0);
+        const __m128 b = vs_src(s, madi ? (ins >> 12) & 0x1f : (ins >> 10) & 0x7f, (d >> 14) & 0xff, (d >> 13) & 1, madi ? 0 : rel);
+        const __m128 c = vs_src(s, madi ? (ins >> 5) & 0x7f : (ins >> 5) & 0x1f, (d >> 23) & 0xff, (d >> 22) & 1, madi ? rel : 0);
+        vs_put(s, (ins >> 24) & 0x1f, d & 0xf, _mm_add_ps(vs_mul(a, b), c));
+        return 1;
+    }
+    if (op >= 0x20 || !(0x0d08f70fu >> op & 1)) return 0;   /* (the others, FLR among them: vs_run) */
+    const uint32_t d = swz[ins & 0x7f], rel = (ins >> 19) & 3; const int inv = op >= 0x18;
+    const __m128 a = vs_src(s, inv ? (ins >> 14) & 0x1f : (ins >> 12) & 0x7f, (d >> 5) & 0xff, (d >> 4) & 1, inv ? 0 : rel);
+    if (op == 0x13) { vs_put(s, (ins >> 21) & 0x1f, d & 0xf, a); return 1; }   /* MOV */
+    const __m128 b = vs_src(s, inv ? (ins >> 7) & 0x7f : (ins >> 7) & 0x1f, (d >> 14) & 0xff, (d >> 13) & 1, inv ? rel : 0);
+    __m128 r;
+    switch (op) {
+    case 0x00: r = _mm_add_ps(a, b); break;
+    case 0x01: case 0x02: case 0x03: case 0x18: {   /* DP3, DP4, DPH, DPHI */
+        const __m128 m = vs_mul(a, b);
+        __m128 t = _mm_add_ss(m, _mm_shuffle_ps(m, m, 0x55)); t = _mm_add_ss(t, _mm_movehl_ps(m, m));
+        if (op == 0x02) t = _mm_add_ss(t, _mm_shuffle_ps(m, m, 0xff)); else if (op != 0x01) t = _mm_add_ss(t, _mm_shuffle_ps(b, b, 0xff));
+        r = _mm_shuffle_ps(t, t, 0); break; }
+    case 0x08: r = vs_mul(a, b); break;
+    case 0x09: case 0x1a: r = _mm_and_ps(_mm_cmpge_ps(a, b), _mm_set1_ps(1.0f)); break;
+    case 0x0a: case 0x1b: r = _mm_and_ps(_mm_cmplt_ps(a, b), _mm_set1_ps(1.0f)); break;
+    case 0x0c: r = _mm_max_ps(a, b); break;   /* (a > b ? a : b, as the instruction is defined) */
+    case 0x0d: r = _mm_min_ps(a, b); break;
+    case 0x0e: r = _mm_set1_ps(1.0f / _mm_cvtss_f32(a)); break;
+    case 0x0f: r = _mm_set1_ps(1.0f / sqrtf(_mm_cvtss_f32(a))); break;
+    default: return 0;
+    }
+    vs_put(s, (ins >> 21) & 0x1f, d & 0xf, r);
+    return 1;
+}
 #endif
 
 /* run [pc, end) ; returns 1 when END reached */
+static int vs_plain;   /* PWR_VS_CHECK=1 on a PC: the instructions one component at a time, to compare with */
 static int vs_run(VS *s, uint32_t pc, uint32_t end, int depth) {
     if (depth > 8) return 1;
     while (pc < end && pc < 4096) {
@@ -229,6 +318,8 @@ static int vs_run(VS *s, uint32_t pc, uint32_t end, int depth) {
             /* arithmetic */
 #ifdef __aarch64__
             if (vs_neon(s, ins, op)) { pc++; continue; }
+#elif defined(__SSE2__)
+            if (!vs_plain && vs_sse(s, ins, op)) { pc++; continue; }
 #endif
             if (op >= 0x30) {   /* MAD / MADI */
                 uint32_t d = swz[ins & 0x1f], dest = (ins >> 24) & 0x1f, rel = (ins >> 22) & 3;
@@ -757,6 +848,7 @@ static void vb_check(const uint32_t *index, const uint32_t *slot, uint32_t n, co
 }
 #endif
 
+static inline float col1(float x) { x = fabsf(x); return x < 1.f ? x : 1.f; }   /* fminf(fabsf(x), 1) */
 static Vtx shade_vertex(uint32_t index) {
     VS s; memset(&s, 0, sizeof s);
 #ifdef __aarch64__
@@ -784,7 +876,7 @@ static Vtx shade_vertex(uint32_t index) {
         for (int l = 0; l < 3; l++) fprintf(stderr, "    loader%d off=%08x comps=%08x hi=%08x\n", l, R(0x203 + 3 * l), R(0x204 + 3 * l), R(0x205 + 3 * l));
         fprintf(stderr, "    uniform mode reg 0x2C0=%08x\n", R(0x2C0));
     }
-    v.col = (V4){ fminf(fabsf(sem[8]), 1), fminf(fabsf(sem[9]), 1), fminf(fabsf(sem[10]), 1), fminf(fabsf(sem[11]), 1) };
+    v.col = (V4){ col1(sem[8]), col1(sem[9]), col1(sem[10]), col1(sem[11]) };
     v.uv[0][0] = sem[12]; v.uv[0][1] = sem[13]; v.uv[1][0] = sem[14]; v.uv[1][1] = sem[15];
     v.uv[2][0] = sem[22]; v.uv[2][1] = sem[23]; v.tw = sem[16];
     v.quat = (V4){ sem[4], sem[5], sem[6], sem[7] };
@@ -1461,6 +1553,23 @@ static void job_shade(int id, int n) {
             const uint32_t k = hi - i < VB ? hi - i : VB;
             if (vbd.jit) shade_jit(vlist_index + i, vlist_slot + i, k, vcache); else shade_batch(vlist_index + i, vlist_slot + i, k, vcache);
             if (check) vb_check(vlist_index + i, vlist_slot + i, k, vcache);
+        }
+        return;
+    }
+#endif
+#ifdef __SSE2__
+    static int check = -1; if (check < 0) check = getenv("PWR_VS_CHECK") != NULL;
+    if (check && n == 1) {   /* PWR_VS_CHECK=1 (a test): each vertex both ways, to the bit */
+        static unsigned done, wrong;
+        for (uint32_t i = 0; i < nvlist; i++) {
+            vs_plain = 1; const Vtx want = shade_vertex(vlist_index[i]);
+            vs_plain = 0; const Vtx got = shade_vertex(vlist_index[i]);
+            vcache[vlist_slot[i]] = got;
+            if (memcmp(&want, &got, sizeof want) && wrong++ < 8) {
+                const uint32_t *a = (const uint32_t *)&want, *b = (const uint32_t *)&got; int k = 0; while (a[k] == b[k]) k++;
+                fprintf(stderr, "vscheck: program %03x vertex %u: word %d is %08x, not %08x\n", R(0x2BA) & 0xffff, vlist_index[i], k, b[k], a[k]);
+            }
+            if (++done % 100000 == 0) fprintf(stderr, "vscheck: %u vertices both ways, %u differ\n", done, wrong);
         }
         return;
     }
@@ -2863,12 +2972,18 @@ void pica_state_save(SBuf *b) {
     sb_put(b, fixed_attr, sizeof fixed_attr); sb_u32(b, fixed_idx); sb_put(b, fixed_buf, sizeof fixed_buf); sb_u32(b, fixed_n);
     sb_put(b, light_lut, sizeof light_lut); sb_put(b, fog_lut, sizeof fog_lut); sb_u32(b, lut_idx); sb_u32(b, lut_type); sb_u32(b, fog_idx);
 }
+/* a table read back; 1 when it holds something else than before */
+static int sr_table(SRd *r, void *to, size_t n) {
+    static uint8_t was[sizeof pica_vs_prog > sizeof light_lut ? sizeof pica_vs_prog : sizeof light_lut];
+    memcpy(was, to, n); sr_get(r, to, n);
+    return memcmp(was, to, n) != 0;
+}
 void pica_state_load(SRd *r) {
     sr_get(r, pica_regs, sizeof(uint32_t) * 0x300);
-    sr_get(r, pica_vs_prog, sizeof pica_vs_prog); prog_ptr = sr_u32(r); swz_ptr = sr_u32(r);
+    const int prog_new = sr_table(r, pica_vs_prog, sizeof pica_vs_prog); prog_ptr = sr_u32(r); swz_ptr = sr_u32(r);
     sr_get(r, pica_vs_cf, sizeof pica_vs_cf); uni_idx = sr_u32(r); sr_get(r, uni_buf, sizeof uni_buf); uni_n = sr_u32(r);
     sr_get(r, fixed_attr, sizeof fixed_attr); fixed_idx = sr_u32(r); sr_get(r, fixed_buf, sizeof fixed_buf); fixed_n = sr_u32(r);
-    sr_get(r, light_lut, sizeof light_lut); sr_get(r, fog_lut, sizeof fog_lut); lut_idx = sr_u32(r); lut_type = sr_u32(r); fog_idx = sr_u32(r);
+    const int lut_new = sr_table(r, light_lut, sizeof light_lut) | sr_table(r, fog_lut, sizeof fog_lut); lut_idx = sr_u32(r); lut_type = sr_u32(r); fog_idx = sr_u32(r);
     imm_n = 0;
-    pica_vs_version++; light_lut_version++;   /* uploaded again, and the vertex shaders looked up again */
+    pica_vs_version += (uint32_t)prog_new; light_lut_version += (uint32_t)lut_new;   /* uploaded again, and the vertex shaders looked up again (twice for each picture between two frames: only when they are others) */
 }
