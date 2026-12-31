@@ -32,8 +32,11 @@ int fi_frame_menu(void);   /* the frame run again had the touch screen's menu dr
 int fi_frame_hud(void);    /* the frame run again had the touch screen's course HUD drawn into it (pica.c hud_replay) */
 uint32_t fi_remap_va(uint32_t va);    /* a GX command's output */
 uint32_t fi_remap_src(uint32_t va);   /* a GX command's input (moved when the frame makes it) */
+/* what a picture's moment was worked out from (fi_moment): the time it stands for, and when the frame N of then was done */
+typedef struct { double at, done; } FiAsked;
+FiAsked fi_asked_for(void);
 /* gsp.c gsp_fi_replay: the frame to run again (1, with its lock held until fi_replay_end) */
-int  fi_replay_begin(double t, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start);
+int  fi_replay_begin(double t, FiAsked asked, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start);
 void fi_replay_end(void);
 void fi_forget(void);      /* state.c: another state goes into the game */
 /* main.c: the picture's moment now (0..1 between the last two frames; -1 none); video.c: a picture made lately */

@@ -1198,12 +1198,12 @@ static void gx_exec(const uint32_t *w_in, uint8_t *snap, int irqs[2]) {
 }
 
 /* ---- frame interpolation's runs again (frame_interp.c), on the GX worker between the game's commands ---- */
-static double fi_req_t; static unsigned fi_req_seq, fi_done_seq;
+static double fi_req_t; static FiAsked fi_req_asked; static unsigned fi_req_seq, fi_done_seq;
 static pthread_cond_t fi_done_cv = PTHREAD_COND_INITIALIZER;
 /* the last whole frame's left eye again, its draws at moment t, into FI_OUT_VA; the PICA state put back afterwards */
-static void gsp_fi_replay(double t) {
+static void gsp_fi_replay(double t, FiAsked asked) {
     const uint8_t *arena; const FiCmd *cmds; int ncmd; const SBuf *start;
-    if (!fi_replay_begin(t, &arena, &cmds, &ncmd, &start)) return;
+    if (!fi_replay_begin(t, asked, &arena, &cmds, &ncmd, &start)) return;
     {   /* PWR_FI_SLOW_MS=<ms>[@<s>] (a test): each picture takes the GX thread that much longer (from that run time on) */
         static double ms = -1, from; static uint64_t t0;
         if (ms < 0) { const char *e = getenv("PWR_FI_SLOW_MS"), *a = e ? strchr(e, '@') : NULL; ms = e ? atof(e) : 0; from = a ? atof(a + 1) : 0; t0 = gxs_now(); }
@@ -1257,7 +1257,7 @@ int gsp_fi_request(double t, int wait_ms, int more_ms) {
         pthread_mutex_unlock(&G);
         return -3;
     }
-    fi_req_t = t;
+    fi_req_t = t; fi_req_asked = fi_asked_for();
     const unsigned want = ++fi_req_seq;
     GXT("fi ask %u (worker %s)\n", want, gx_busy ? "busy" : "idle");
     pthread_cond_signal(&gx_wake);
@@ -1313,7 +1313,7 @@ static void *gx_worker(void *arg) {
             static int game_first = -1; if (game_first < 0) game_first = getenv("PWR_GX_GAME_FIRST") != NULL;
             if (game_first && !gx_busy && pop_gx(w, qs)) break;
             if (!gx_busy && fi_req_seq != fi_done_seq) {
-                const unsigned seq = fi_req_seq; const double t = fi_req_t;
+                const unsigned seq = fi_req_seq; const double t = fi_req_t; const FiAsked asked = fi_req_asked;
                 gx_busy = 1; fi_begun_seq = seq;
                 GXT("fi begin %u\n", seq);
                 const uint64_t fi_t0 = gxs_now();
@@ -1322,7 +1322,7 @@ static void *gx_worker(void *arg) {
                 for (int q = 0; shmem && shmem->addr && q < nthreads; q++) if (rd8(sh() + 0x801u + 0x200u * (uint32_t)q)) fib.blocked_from = fi_t0;
                 pthread_mutex_unlock(&G);
                 stage_set(STAGE_GX, "making a picture between two game frames (frame interpolation)");
-                gsp_fi_replay(t);
+                gsp_fi_replay(t, asked);
                 stage_set(STAGE_GX, NULL);
                 g_lock();
                 gx_busy = 0; pthread_cond_broadcast(&gx_idle);
