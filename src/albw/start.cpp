@@ -435,6 +435,9 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
         static constexpr const char* states[] = {"Not built yet.", "Ready.", "Built by another version: build it again.", "Building", "The build failed.", "Built from another release: build it again."};
         const bool building = l.code == Code::Building, ready = l.code == Code::Ready, copies = importing && l.import_what == 1;
         std::string line = states[static_cast<int>(l.code)], more = "The game's code, made into a program for this computer from your copy: once, a few minutes. It stays on this computer.";
+#ifdef __ANDROID__
+        more = "The game's code, made into a program for this device from your copy: once, in a few minutes, and again when a new version needs it. You can use other apps meanwhile.";
+#endif
         std::vector<Button_> buttons;
         if (building) {
             buttons.push_back({ItemCode, "Cancel"});
@@ -443,8 +446,12 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
             buttons.push_back({ItemCode, l.code == Code::Missing ? "Build" : "Build again", game});
             if (!l.code_note.empty()) line = ready ? l.code_note : line + " " + l.code_note;
             if (l.code == Code::Failed && !l.code_note.empty()) more = l.code_note;
+#ifdef __ANDROID__
+            if (!ready && l.can_import_code) buttons.push_back({ItemAndroid, "From a PC", !importing});   // (one a PC built)
+            if (copies || (l.import_what == 1 && !l.import_note.empty())) line = l.import_note;
+#endif
             if (ready && !l.direct.empty()) more += " To play without this screen, start " + l.direct + " in the program's folder.";
-        } else {   // Android and the Switch: a PC builds it
+        } else {   // the Switch, and an Android app without the build tools: a PC builds it
 #ifdef __SWITCH__
             more = "Build it on a PC: in A Link Between Screens for Windows or Linux, choose the same game file and Build for Android under Game files (the Switch runs the same code). Copy the "
                    "recomp-android folder it makes (in its user/albw folder) to switch/alinkbetweenscreens/user/albw on the SD card, then start this again.";
@@ -456,12 +463,14 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
 #endif
         }
         const float part = building ? (l.progress >= 0.f ? l.progress : -1.f) : copies ? l.import_progress : -2.f;
-        if (card(Icon::Chip, "The game's code", line, ready ? Good : building || copies || l.code == Code::Missing ? Plain : Bad, buttons, more, part) == ItemCode)
+        const int chosen = card(Icon::Chip, "The game's code", line, ready ? Good : building || copies || l.code == Code::Missing ? Plain : Bad, buttons, more, part);
+        if (chosen == ItemAndroid) Act(Kind::LauncherImportCode);
+        if (chosen == ItemCode)
             Act(building ? Kind::LauncherCancel : l.can_build ? Kind::LauncherBuild : Kind::LauncherImportCode);
     }
     if (l.android_build) {   // the Android app's, built here for it
-        const std::string more = l.android_note.empty() ? "The game's code for A Link Between Screens on Android and the Switch, from the same game file: a few minutes, then copied to the phone or handheld." : l.android_note;
-        if (card(Icon::Chip, "The game's code for Android (optional)", l.android_note.empty() ? "For a phone, a handheld or a Switch." : l.android_note, Plain, {{ItemAndroid, "Build", game && l.code != Code::Building}}, more) == ItemAndroid)
+        const std::string more = l.android_note.empty() ? "The Android app builds the game's code itself. For a Switch, or a phone that can't build it, this computer does, from the same game file: a few minutes, then copied there." : l.android_note;
+        if (card(Icon::Chip, "The game's code for a Switch or a phone (optional)", l.android_note.empty() ? "Phones build it themselves; a Switch needs it from here." : l.android_note, Plain, {{ItemAndroid, "Build", game && l.code != Code::Building}}, more) == ItemAndroid)
             Act(Kind::LauncherBuildAndroid);
     }
     // saves from a 3DS or an emulator, in place of the ones here

@@ -1014,6 +1014,7 @@ extern "C" void albw_overlay_frame(void) {
         case Kind::LauncherGpuDriver:
         case Kind::LauncherGpuDriverInstall:
         case Kind::LauncherImportCode:
+        case Kind::LauncherAdd:
         case Kind::LauncherGpuDriverRemove:
         case Kind::LauncherDiscord:
         case Kind::LauncherCoffee:

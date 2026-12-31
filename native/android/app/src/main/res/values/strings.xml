@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">alinkbetweenscreens</string>
+    <string name="build_channel">Native code</string>
+    <string name="build_title">Building the native code</string>
 </resources>

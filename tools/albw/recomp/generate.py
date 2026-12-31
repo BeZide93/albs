@@ -201,15 +201,17 @@ def localize(line):
 REPO = HERE.parents[2]
 # The compiler for the timing helper; build_module.py sets the player's (Zig from the kit).
 TICKS_COMMAND = ['g++']
+# The helper itself where it came built (the Android app's): Android runs nothing from the work folder
+TICKS_PROGRAM = None
 
 
 def instruction_ticks(an, work_dir):
     """Cycle cost of every instruction from the emulator's ARM11 timing model (ticks.cpp), so
     the recompiled code advances emulated time exactly like the JIT."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    exe = work_dir / 'ticks.exe'
+    exe = pathlib.Path(TICKS_PROGRAM) if TICKS_PROGRAM else work_dir / 'ticks.exe'
     sources = [HERE / 'ticks.cpp', REPO / 'src/core/arm/dynarmic/arm_tick_counts.cpp']
-    if not exe.exists() or any(src.stat().st_mtime > exe.stat().st_mtime for src in sources):
+    if not TICKS_PROGRAM and (not exe.exists() or any(src.stat().st_mtime > exe.stat().st_mtime for src in sources)):
         subprocess.run(TICKS_COMMAND + ['-std=c++20', '-O1', '-I', str(REPO / 'src'), '-o', str(exe)] +
                        [str(src) for src in sources], check=True,
                        creationflags=0x08000000 if sys.platform == 'win32' else 0)
@@ -248,7 +250,7 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
     owner = {}
     for region in regions:
         owner.setdefault((region.entry, region.thumb), region)
-    rendered = [(region, render_region(an, region)) for region in regions]
+    rendered = [(region, '\n'.join(render_region(an, region))) for region in regions]   # (whole: as single lines they take twice the memory)
     for region, _ in rendered:
         for pc in sorted(region.resume):
             if pc in region.insns:
@@ -285,8 +287,7 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
                  '#include "aot_runtime.h"', '', 'namespace {', 'using namespace AlbwAot;', '']
         entries = []
         for region, text in shard:
-            lines += text
-            lines.append('')
+            lines += [text, '']
             for pc, thumb in [(pc, region.thumb) for pc in sorted(region.resume)] + region.aliases:
                 if owner.get((pc, bool(thumb))) is region:
                     entries.append('    {0x%08Xu, %du, %s},' % (pc, thumb, region.name))

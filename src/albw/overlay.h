@@ -372,7 +372,7 @@ struct LauncherSnapshot {
     /// alinkbetweenscreens's Android app (#27): the game file (Browse...) or the native code (Import the native code...)
     /// chosen with the system's file picker and copied into the user folder
     bool can_import_code = false;
-    int import_what = 0;             ///< 0 the game file, 1 the native code
+    int import_what = 0;             ///< 0 the game file, 1 the native code, 2 and 3 a texture pack (a folder, a .zip), 4 and 5 a game mod
     float import_progress = -1.f;    ///< The copy's progress, 0..1, or -1 when none is under way
     std::string import_note;         ///< Its progress, or how it ended
     bool import_bad = false;         ///< The note is a failure
@@ -486,6 +486,7 @@ struct OverlayAction {
         LauncherGpuDriver,        ///< alinkbetweenscreens (Android): the game's GPU driver, `text` its folder name ("": the system's)
         LauncherGpuDriverInstall, ///< alinkbetweenscreens (Android): install a GPU driver package (the system's file picker)
         LauncherImportCode,       ///< alinkbetweenscreens (Android): the native code from a PC, its folder chosen with the system's file picker
+        LauncherAdd,              ///< alinkbetweenscreens (Android): add a texture pack or game mod, `text` LauncherSnapshot::import_what's number
         LauncherGpuDriverRemove,  ///< alinkbetweenscreens (Android): remove the GPU driver `text`
         LauncherDiscord,          ///< Open the project's Discord invite
         LauncherCoffee,           ///< Open the project's Buy Me a Coffee page

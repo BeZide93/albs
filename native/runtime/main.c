@@ -243,10 +243,10 @@ static double now_s(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t
    monitor's own vblanks, 2 ms ahead of each, instead of the host clock's exact 144 Hz. With the latter the two drifted
    apart by a frame every few seconds, which a mailbox swapchain shows as a frame dropped or repeated (a hitch every ~7 s).
    Windows (DWM) gives the refresh period and the time of the last vblank. PWR_NO_DISPLAY_SYNC=1: the host clock. */
+double video_display_hz(void);
 #ifdef _WIN32
 #include <dwmapi.h>
 int display_clock(double *period, double *vblank);   /* display_clock.c: the window's own display's */
-double video_display_hz(void);
 static const char *display_from = "";
 static int dwm_timing(double *period, double *vblank) {
     DWM_TIMING_INFO ti; memset(&ti, 0, sizeof ti); ti.cbSize = sizeof ti;

@@ -62,7 +62,8 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
 - **Up to 4K internal resolution** (9x, 2160 lines) and beyond, FSR 1 upscaling, FXAA,
   anisotropic filtering, video presets; Vulkan or OpenGL.
 - **HDR** (HDR10 or scRGB), with highlight and paper-white levels and a reset.
-- **Texture packs** in Azahar's format: put each one in its own folder in `user/mods/textures/`.
+- **Texture packs** in Azahar's format: put each one in its own folder in `user/mods/textures/`. On Android,
+  add them on the start screen's **Mods** page, from a `.zip` or a folder.
 - Widescreen, 16:10 and ultrawide views, the whole view drawn (the game culls for it: no
   pop-in at the sides), the HUD kept at its shape in the corners or hidden; a camera zoom (pulled
   back to show more of the world, 0.7 by default and down to 0.5, or closer); past the edge of
@@ -104,9 +105,8 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
    decrypted dump of **The Legend of Zelda: A Link Between Worlds**, the USA, European or Japanese
    release: a `.3ds`, `.cci`, `.cxi` or `.zcci` file. The launcher checks it and builds the
    game's code (a few minutes, once; after an update that brings newer game code, it is built again
-   by itself). On Android, **Choose the game** copies the game file into the
-   app; the game's code is built on a PC (**Game files**, **The game's code for Android**), and
-   **Import the game's code** takes the `recomp-android` folder it makes.
+   by itself). On Android, **Choose the game** copies the game file into the app, and the app
+   builds the game's code itself, on the phone, in a few minutes; other apps can be used meanwhile.
 4. Press **Play**. `albs-direct.exe`, which the launcher writes beside the
    program, starts the game without the launcher; so does **Skip the start screen** (the settings' **Prelaunch** page).
 
@@ -121,7 +121,7 @@ continues in another; save states load only into the release that made them.
 speed there. It needs a Switch that already runs Atmosphère and the homebrew menu, and a game to start the menu from.
 
 1. Unzip `alinkbetweenscreens-<version>-switch.zip` to the top of the SD card: it makes `switch/alinkbetweenscreens/alinkbetweenscreens.nro`.
-2. On a PC, with your game file chosen: **Game files**, then **Build** at **The game's code for Android** (a few minutes). The Switch runs the same code.
+2. On a PC, with your game file chosen: **Game files**, then **Build** at **The game's code for a Switch or a phone** (a few minutes). The Switch runs the same code.
 3. Copy your game file to `switch/alinkbetweenscreens/user` on the SD card, and the PC's `user/albw/recomp-android` folder to
    `switch/alinkbetweenscreens/user/albw`.
 4. Hold **R** while starting any game, until the homebrew menu opens, and choose A Link Between Screens there. Started from the album,
@@ -399,9 +399,14 @@ LINUXDEPLOY=<linuxdeploy AppImage> bash tools/package/appimage.sh build   # -> d
 The Android SDK with NDK 27.3.13750724, and JDK 17 or newer:
 
 ```sh
+ANDROID_NDK=<the NDK> tools/package/android_tools.sh build/android-tools
 cd native/android
-./gradlew assembleRelease -Palbw.sdl2=<SDL 2 source> -Palbw.zstd=<zstd source> -Palbw.png=<libpng source>
+./gradlew assembleRelease -Palbw.tools=../../build/android-tools -Palbw.sdl2=<SDL 2 source> -Palbw.zstd=<zstd source> -Palbw.png=<libpng source>
 ```
+
+The first line makes the build tools that the app brings to build the game's code on the device: Zig, Python and Capstone
+(downloaded, pinned by their SHA-256) with the recompiler. It needs `tools/albw/recomp/decomp.bin`, which the PC version's
+build makes. Without `-Palbw.tools` the app takes only game code that a PC built.
 
 `ALBW_ANDROID_KEYSTORE`, `ALBW_ANDROID_KEYSTORE_PASS` and `ALBW_ANDROID_KEY_ALIAS` sign it with your
 key.

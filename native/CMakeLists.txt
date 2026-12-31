@@ -287,6 +287,13 @@ elseif (ANDROID OR WIN32)
     target_sources(alinkbetweenscreens PRIVATE runtime/vk13_load.c)
     target_compile_definitions(alinkbetweenscreens PRIVATE ALBW_VK13_FROM_DEVICE)
 endif()
+if (ANDROID AND ALBW_ANDROID_TOOLS)
+    # The app's own build tools (tools/package/android_tools.sh, native/android/app): which version of the decompiled code
+    # they build with, for the launcher (native code with another one is built again)
+    file(STRINGS ${ALBW_ANDROID_TOOLS}/decomp.txt ALBW_ANDROID_DECOMP LIMIT_COUNT 1)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${ALBW_ANDROID_TOOLS}/decomp.txt)
+    target_compile_definitions(alinkbetweenscreens PRIVATE ALBW_ANDROID_DECOMP="${ALBW_ANDROID_DECOMP}")
+endif()
 if (ANDROID)
     # libadrenotools (externals/libadrenotools, BSD 2-Clause): a GPU driver the player installed (an Adreno driver package,
     # as Azahar and Eden take them: Mesa's Turnip and the like) loaded in place of the phone's own. Its loader is a library

@@ -205,6 +205,53 @@ const char *albw_android_native_libs(void) {
     return dir;
 }
 
+const char *albw_android_build_program(void) {
+    static char path[4200];
+    static int looked;
+    if (!looked && albw_android_native_libs()[0]) {
+        looked = 1;
+        snprintf(path, sizeof path, "%s/libalbw_build.so", albw_android_native_libs());
+        if (access(path, X_OK)) path[0] = 0;
+    }
+    return path;
+}
+
+const char *albw_android_build_folder(void) {
+    static char dir[4096];
+    if (!dir[0]) {
+        const char *internal = SDL_AndroidGetInternalStoragePath();
+        snprintf(dir, sizeof dir, "%s/build-tools", internal ? internal : ".");
+    }
+    return dir;
+}
+
+void albw_android_work(const char *text, int percent) {
+    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();   /* (SDL attaches the calling thread) */
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    if (!env || !activity) return;
+    jclass cls = (*env)->GetObjectClass(env, activity);
+    jmethodID work = (*env)->GetMethodID(env, cls, "work", "(Ljava/lang/String;I)V");
+    jstring t = text ? (*env)->NewStringUTF(env, text) : NULL;
+    if (work) (*env)->CallVoidMethod(env, activity, work, t, (jint)percent);
+    else fprintf(stderr, "android: AlbwActivity.work is missing\n");
+    jni_failed(env);
+    if (t) (*env)->DeleteLocalRef(env, t);
+    (*env)->DeleteLocalRef(env, cls);
+    (*env)->DeleteLocalRef(env, activity);
+}
+
+void albw_android_memory(int *total, int *unused) {
+    *total = *unused = 0;
+    FILE *f = fopen("/proc/meminfo", "r");
+    char line[256];
+    long kb;
+    while (f && fgets(line, sizeof line, f)) {
+        if (sscanf(line, "MemTotal: %ld", &kb) == 1) *total = (int)(kb >> 10);
+        else if (sscanf(line, "MemAvailable: %ld", &kb) == 1) *unused = (int)(kb >> 10);
+    }
+    if (f) fclose(f);
+}
+
 void albw_android_pick_gpu_driver(void) {
     JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
     jobject activity = (jobject)SDL_AndroidGetActivity();

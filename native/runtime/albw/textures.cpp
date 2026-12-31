@@ -587,9 +587,11 @@ extern "C" int albw_textures_add_pack(const char* dir) {
     packs.push_back(root);
     std::fprintf(stderr, "albw: texture pack %s: %zu textures%s\n", Utf8(root).c_str(), files.size() - before,
                  packs.size() == 1 ? (use_new_hash ? " (new hash)" : " (legacy hash)") : "");
+    std::error_code closed;   // (the walk above passes over folders it may not open: #58)
+    fs::directory_iterator look(root, closed);
     if (files.size() == before)
-        std::fprintf(stderr, "albw: texture pack %s took none: %zu entries looked at, %zu unreadable, %zu other PNGs%s%s%s\n",
-                     Utf8(root).c_str(), entries, unreadable, other_png, other_png ? " (such as " : "",
+        std::fprintf(stderr, "albw: texture pack %s took none%s%s: %zu entries looked at, %zu unreadable, %zu other PNGs%s%s%s\n",
+                     Utf8(root).c_str(), closed ? ", its folder can't be opened, " : "", closed ? closed.message().c_str() : "", entries, unreadable, other_png, other_png ? " (such as " : "",
                      other_example.c_str(), other_png ? "; a pack's are named tex1_<w>x<h>_<hash>_<format>.png)" : "");
     return 0;
 }

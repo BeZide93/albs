@@ -1542,13 +1542,37 @@ void Overlay::PageMods(Edit& s) {
 #else
     constexpr bool folders = true;
 #endif
+    // Android (#58): the system's file picker, and the app copies what is chosen there (its own files, which it can read)
+    const auto add = [&](const char* what, int folder) {
+        if (!s.l.can_import_code) return;
+        ImGui::PushID(folder);
+        const bool mine = s.l.import_what == folder || s.l.import_what == folder + 1, busy = s.l.import_progress >= 0.f;
+        if (mine && busy) Rows::Bar(std::string("Adding the ") + what, s.l.import_progress, s.l.import_note);
+        else {
+            Rows::BeginDisabled(busy || s.l.code == LauncherSnapshot::Code::Building);
+            if (Rows::Action(std::string("Add a ") + what, "From a .zip")) Act(Kind::LauncherAdd, 0, std::to_string(folder + 1));
+            Rows::Note(std::string("Choose the ") + what + "'s .zip file: it's unpacked into the user folder.");
+            ImGui::PushID("folder");
+            if (Rows::Action(std::string("Add a ") + what, "From a folder")) Act(Kind::LauncherAdd, 0, std::to_string(folder));
+            Rows::Note(std::string("Choose the ") + what + "'s own folder: it's copied into the user folder.");
+            ImGui::PopID();
+            Rows::EndDisabled();
+            if (mine && !s.l.import_note.empty()) Rows::Line(s.l.import_note, s.l.import_bad ? M::Bad : M::Good);
+        }
+        ImGui::PopID();
+    };
     Tunics(s);
     Rows::Heading("Game mods");
     Rows::Note("Game mods, as 3DS emulators take them: romfs, exefs, code patches. Each in its own folder. They load when the game starts.");
     if (m.mods.empty()) Rows::Info("None yet", "");
+#ifdef __ANDROID__
+    if (!s.l.can_import_code) Rows::Line("Add mods on the start screen's Mods page.", M::Dim);   // (in the game)
+#else
     if (m.mods.empty() && !folders) Rows::Line("Put each mod in its own folder in " + m.mod_folder, M::Dim);
+#endif
     ModList(m, &ModsSnapshot::mods, Kind::GameMod, Kind::GameModUp, Kind::GameModDown);
     if (folders && Rows::Action("Open the mods folder")) Act(Kind::GameModsFolder);
+    add("game mod", 4);
     if (m.fps60_option) {   // AlonBorodAHub's 60 FPS patch made into a mod here (launcher.cpp)
         if (m.fps60_state == 1) Rows::Bar("60 FPS patch", -1.f, m.fps60_note);
         else if (Rows::Action("60 FPS patch by AlonBorodAHub", m.fps60_installed ? "Install again" : "Install")) Act(Kind::Fps60Install, 1);
@@ -1557,10 +1581,15 @@ void Overlay::PageMods(Edit& s) {
     Rows::Heading("Texture packs");
     Rows::Note("Each in its own folder. They load when the game starts.");
     if (m.packs.empty()) Rows::Info("None yet", "");
+#ifdef __ANDROID__
+    if (!s.l.can_import_code) Rows::Line("Add texture packs on the start screen's Mods page.", M::Dim);
+#else
     if (m.packs.empty() && !folders) Rows::Line("Put each pack in its own folder in " + m.folder, M::Dim);
+#endif
     ImGui::PushID("packs");
     ModList(m, &ModsSnapshot::packs, Kind::TexturePack, Kind::TexturePackUp, Kind::TexturePackDown);
     if (folders && Rows::Action("Open the texture packs folder")) Act(Kind::ModsFolder);
+    add("texture pack", 2);
     ImGui::PopID();
     const auto toggle = [&](const char* label, bool value, Kind kind, bool ModsSnapshot::*field) {
         if (Rows::Switch(label, &value)) ChangeMods(kind, value ? 1 : 0, [field, value](ModsSnapshot& x) { x.*field = value; });

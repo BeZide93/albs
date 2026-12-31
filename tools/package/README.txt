@@ -38,14 +38,14 @@ Android
 -------
 The Android app (alinkbetweenscreens-<version>-android-arm64.apk: Android 10 or newer, a 64-bit
 phone or handheld with Vulkan 1.3; a controller, or the touch controls drawn over the game,
-on by default) cannot build the native code itself: the PC version builds it for the app.
-1. On the PC, with your game file chosen: "Game files", then "Build" at
-   "The game's code for Android" (a few minutes).
-2. Install the APK and start it once, so it makes its folder.
-3. Connect the device to the PC over USB and open its storage. In
-   Android/data/io.github.gminustwo.albw/files/user, put your game file, and copy the
-   PC's user/albw/recomp-android folder into the user/albw folder there.
-4. Start the app: the launcher finds both. Play.
+on by default) builds the native code itself, on the device:
+1. Install the APK and start it.
+2. "Choose the game": your game file, copied into the app.
+3. "Build the game's code" (a few minutes; other apps can be used meanwhile). Then Play.
+Texture packs and game mods: the start screen's Mods page adds them, from a .zip or a folder.
+A device that can't build the code takes it from a PC: there, with the same game file, "Game
+files", then "Build" at "The game's code for a Switch or a phone"; on the device, "Game files",
+then "From a PC", and choose the recomp-android folder it made.
 
 Updates
 -------
