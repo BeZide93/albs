@@ -31,6 +31,7 @@
 #include "vk_rp.h"
 #include "vk_wait.h"
 #include "vk_diag.h"
+#include "frame_interp.h"
 #include <stdio.h>
 #include <time.h>
 #include <stdlib.h>
@@ -756,6 +757,7 @@ static void set_next(void) {
 typedef struct { uint32_t addr, w, h; int fmt, levels; Img im; uint64_t hash; uint32_t hgen, checked_list, used_batch, last_batch;
                  uint64_t rep_key; Img rep; int rep_extra; int find_pending; unsigned dump_gen;
                  int glyph_sheet; unsigned glyph_ver; uint32_t rep_w, rep_h, rep_levels;
+                 uint32_t up_list;   /* the command list its bytes were last read in */
                  int tunic, tunic_was; unsigned tunic_ver; } Tex;   /* tunic: Link's cloth on it (albw/tunic_colors.cpp), in the color of tunic_ver; tunic_was: colored this session */   /* glyph_sheet: one of the game's face-button icon sheets (albw/glyphs.cpp) */   /* rep: a texture pack's replacement (albw/textures.cpp), rep_extra
                                                                           more mip levels than the game's (its scale, as a power of two) */
 static int tex_lod_extra[3];   /* per unit, for sampler_for: the replacement's extra levels */
@@ -1257,6 +1259,18 @@ static int glyph_cells_in_place(Tex *t) {
 /* image view for a texture unit's current registers; NULL when the upload ring is full (caller flushes) */
 static VkImageView tex_get_(int unit, int *full);
 static VkImageView tex_get(int unit, int *full) { uint64_t t0 = prof_ns(); VkImageView v = tex_get_(unit, full); g_prof_tex_ns += prof_ns() - t0; return v; }
+/* frame_interp.c fi_hold: the game is about to overwrite VRAM; what was read before this list's end is of before (0: not with this renderer) */
+static volatile uint32_t keep_list;
+int pica_vk_keep(void) {
+#ifdef __SWITCH__
+    return 0;   /* (no memory at FI_KEEP_VA) */
+#else
+    GL_FWD(0);
+    if (state <= 0) return 0;
+    keep_list = list_no;
+    return 1;
+#endif
+}
 static VkImageView tex_get_(int unit, int *full) {
     tex_lod_extra[unit] = 0; tex_packed[unit] = 0;
     static const int dimr[3] = { 0x082, 0x092, 0x09A }, addrr[3] = { 0x085, 0x095, 0x09D }, fmtr[3] = { 0x08E, 0x096, 0x09E };
@@ -1298,6 +1312,14 @@ static VkImageView tex_get_(int unit, int *full) {
         *full = 1; return NULL;   /* otherwise its pixels must reach guest memory first */
     }
     { VkImageView av = alias_view(addr, w, h, fmt, levels); if (av) return av; }   /* a render target copied here, at the internal resolution */
+    { extern int fi_reads_kept(uint32_t va, uint32_t size);
+      if (fi_reads_kept(addr, size)) for (int i = 0; i < ntex; i++) if (texs[i].addr == addr && texs[i].w == w && texs[i].h == h && texs[i].fmt == fmt && texs[i].levels == levels) {
+        Tex *k = &texs[i];
+        if (k->up_list > keep_list) { addr = addr - 0x1F000000u + FI_KEEP_VA; break; }   /* (another's bytes on the graphics card by now: from the copy) */
+        k->used_batch = k->last_batch = batch_no;
+        if (k->rep.img) { tex_lod_extra[unit] = k->rep_extra; tex_packed[unit] = 1; return k->rep.view; }
+        return k->im.view;
+    } }
     wb_complete_range(addr, addr + size, NULL);   /* a target drawn in an earlier batch, or a GPU copy put off: its bytes are the texture's */
     Tex *t = NULL;
     for (int i = 0; i < ntex; i++) if (texs[i].addr == addr && texs[i].w == w && texs[i].h == h && texs[i].fmt == fmt && texs[i].levels == levels) { t = &texs[i]; break; }
@@ -1331,6 +1353,7 @@ static VkImageView tex_get_(int unit, int *full) {
             to_general(cb_up, t->im.img, VK_IMAGE_ASPECT_COLOR_BIT);
         }
     }
+    if (need) t->up_list = list_no;
     if (need) {   /* new bytes: a texture pack may replace them (looked up by their hash, albw/textures.cpp) */
         t->glyph_sheet = albw_glyph_sheet(g_mem + addr, w, h, fmt); t->glyph_ver = albw_glyph_version_of(t->glyph_sheet);
         t->tunic = albw_tunic_texture(g_mem + addr, w, h, fmt); t->tunic_ver = albw_tunic_version(t->tunic);

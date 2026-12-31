@@ -64,6 +64,8 @@ typedef struct {
     double done;
     double anchor;   /* its place on a steady timeline of the game's frames (fi_note_transfer): pictures' moments count from it */
     int ok;
+    int whole;  /* recorded from its first command to its end: where its things are is known, whether or not it can be run again */
+    int kept;   /* its textures in VRAM are read from the copy made as the game was about to overwrite them (fi_hold) */
     int menu;   /* the touch screen's menu was drawn into its left eye (pica.c): its pictures get it too */
     int hud;    /* the touch screen's course HUD was drawn into it (pica.c hud_replay): its pictures get it too */
     unsigned seq;   /* the game's frames shown when it was recorded (gsp.c g_gsp_top_frames) */
@@ -73,6 +75,8 @@ typedef struct {
 
 static FiFrame frames[3];
 static int rec_i = 0, cur_i = -1, prev_i = -1;   /* being recorded, the last whole (N), the one before (N-1) */
+static int last_i = -1;                          /* the game's last frame: N, or while going_on the one N is moved toward (prev_i) */
+static int going_on;                             /* N is that many frames old, the ones after it not to be run again (an area coming in): 0 N is the last */
 static int phase;                                /* 0 waiting for a frame's first command, 1 recording, 2 its right eye and touch screen */
 static int after_right;                          /* recording since the right eye: the next frame, or the touch screen first (fi_note_transfer) */
 static V4 last_rec[96]; static int last_rec_ok;  /* the frame before's last draw's uniforms (fi_draw_pre: the first draw's own) */
@@ -118,7 +122,7 @@ static double now_s(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t
 
 void fi_set_enabled(int enabled) {
     pthread_mutex_lock(&L);
-    if (on != (enabled != 0)) { on = enabled != 0; phase = 0; cur_i = prev_i = -1; rec_i = 0; }
+    if (on != (enabled != 0)) { on = enabled != 0; phase = 0; cur_i = prev_i = last_i = -1; rec_i = 0; going_on = 0; }
     pthread_mutex_unlock(&L);
     fprintf(stderr, "[settings] frame interpolation %s\n", enabled ? "on" : "off");
 }
@@ -127,17 +131,45 @@ int fi_enabled(void) { return on; }
 /* The frames so far are not run again: the game is about to put other things where their meshes and textures are (the areas'
    memory switched at the edge of a field: what is read where it is, in VRAM and the large meshes, was the next area's by
    then, and one picture between came out as a few stray planes on black, at 90 FPS, 2026-12-29). The last picture
-   stays until a frame is recorded from the start again. Waits for a picture under way. */
+   stays until a frame is recorded from the start again. Waits for a picture under way.
+   So the view stood still for 42 ms at every edge, went on 6 pictures' way at once and stood again for two (120 FPS, 2026-12-31,
+   the user: "the camera is jerky in transition areas"). With Vulkan the frames so far are run again all the same: VRAM as it is
+   now is copied (FI_KEEP_VA; under a millisecond), and what they read there and nothing has changed on the graphics card since is
+   taken as it is there, the rest from the copy (pica_vk.c tex_get_). The frame the area comes in with is not run again, but it
+   tells where its things are: until the next, N's are moved on toward them (fi_note_transfer, going_on), and the next frame is
+   between it and itself as any other. (PWR_FI_OLD_HOLD=1: as before, a test) */
 static volatile int rec_held;   /* a recording under way began before that */
 static volatile double held_at = -1;   /* when that was last */
+static unsigned st_holds, st_going;     /* (fi_stats) */
+static void hold_note(const char *what);
+static uint32_t keep_gen;   /* the writes' generation when the copy was made */
+static int old_hold(void) { static int o = -1; if (o < 0) o = getenv("PWR_FI_OLD_HOLD") != NULL; return o; }
 void fi_hold(void) {
     held_at = now_s();
     static int off_ = -1; if (off_ < 0) off_ = getenv("PWR_FI_NO_HOLD") != NULL;   /* (a test) */
     if (!on || off_) return;
+    extern int pica_vk_keep(void);
     pthread_mutex_lock(&L);
-    rec_held = 1;
-    if (cur_i >= 0) frames[cur_i].ok = 0;
+    int busy = 0; for (int k = 0; k < 3; k++) busy |= frames[k].kept && (k == cur_i || (k == rec_i && phase == 1));   /* (the copy is another's still) */
+    if (!old_hold() && !busy && pica_vk_keep()) {
+        memcpy(g_mem + FI_KEEP_VA, g_mem + 0x1F000000u, 0x600000u);
+        rt_mem_written_own(FI_KEEP_VA, FI_KEEP_VA + 0x600000u);
+        keep_gen = rt_mem_gen();
+        if (cur_i >= 0) frames[cur_i].kept = 1;
+        if (phase == 1) frames[rec_i].kept = 1;   /* (its commands were all given before this) */
+        st_holds++;
+        hold_note("hold");
+    } else {
+        rec_held = 1;
+        if (cur_i >= 0) frames[cur_i].ok = 0;
+    }
     pthread_mutex_unlock(&L);
+}
+/* pica_vk.c, for a texture of size bytes at va: whether the picture being made reads it as it was before the game overwrote it. Only
+   what the game has written since: what the graphics card draws there itself (the shadows on the ground) has its newest pixels
+   on the card, not in the copy, and the trees stood without their shadows for four pictures (2026-12-31) */
+int fi_reads_kept(uint32_t va, uint32_t size) {
+    return g_fi_replaying && cur_i >= 0 && frames[cur_i].kept && va >= 0x1F000000u && va < 0x1F600000u && rt_mem_game_written_since(va, va + size, keep_gen);
 }
 
 /* gsp.c, as the top screen's left eye is sent out: whether the frame is the one an area comes in with (its loads: copies from
@@ -154,10 +186,19 @@ int fi_loading_frame(int loads) {
     return loading_now;
 }
 
+/* PWR_FI_HOLD_LOG=1 (a test): the frames recorded and the pictures made within a quarter of a second of a hold */
+static void hold_note(const char *what) {
+    static int lg = -1; if (lg < 0) lg = getenv("PWR_FI_HOLD_LOG") != NULL;
+    if (!lg || held_at < 0 || now_s() - held_at > .25) return;
+    fprintf(stderr, "fi hold: %+.1f ms: %s %u: N in %d, before %d, recording %d, last %d, going on %d, t %.3f;", (now_s() - held_at) * 1e3, what, g_fi_pictures, cur_i, prev_i, rec_i, last_i, going_on, fi_t);
+    for (int k = 0; k < 3; k++) fprintf(stderr, " %d: %s%s%s %d draws, %d commands, seq %u;", k, frames[k].ok ? "ok" : "not", frames[k].whole ? " whole" : "", frames[k].kept ? " kept" : "", frames[k].ndraw, frames[k].ncmd, frames[k].seq);
+    fprintf(stderr, " phase %d held %d loading %d\n", phase, rec_held, loading_now);
+}
+
 static void vtx_frame(void);
 static void frame_reset(FiFrame *f) {
     rec_held = 0;
-    f->ncmd = 0; f->narena = 0; f->ndraw = 0; f->start.n = 0; f->ok = 0; f->nmade = 0; f->vused = 0; f->njump = 0;
+    f->ncmd = 0; f->narena = 0; f->ndraw = 0; f->start.n = 0; f->ok = f->whole = f->kept = 0; f->nmade = 0; f->vused = 0; f->njump = 0;
     vtx_frame();
 }
 /* VRAM [lo, hi) written by the frame: run again, it goes to the shadow copy; what the frame does not write (the textures
@@ -837,7 +878,9 @@ void fi_note_transfer(uint32_t out_dim, int eye) {
     if (h == 400 && eye == 0 && phase == 1) {
         pthread_mutex_lock(&L);
         FiFrame *f = &frames[rec_i];
+        f->whole = f->ncmd > 0 && f->ndraw > 0;
         f->ok = f->ncmd > 0 && !rec_held && !loading_now;
+        const FiFrame *before = last_i >= 0 && (frames[last_i].ok || (frames[last_i].whole && !old_hold())) ? &frames[last_i] : NULL;
         after_right = 0;
         if (f->ndraw) { memcpy(last_rec, f->draws[f->ndraw - 1].cf, sizeof last_rec); last_rec_ok = 1; }
         { extern int albw_overlay_menu_shown(void); f->menu = albw_overlay_menu_shown(); }
@@ -845,8 +888,8 @@ void fi_note_transfer(uint32_t out_dim, int eye) {
         { extern unsigned g_gsp_top_frames; f->seq = g_gsp_top_frames; }
         f->done = now_s();
         f->anchor = f->done;
-        if (cur_i >= 0 && frames[cur_i].ok) {   /* the time between the game's frames, smoothed (1/60 s in play) */
-            const double gap = f->done - frames[cur_i].done;
+        if (before) {   /* the time between the game's frames, smoothed (1/60 s in play) */
+            const double gap = f->done - before->done;
             if (gap > 1.0 / 400 && gap < 0.1) period = period * 0.9 + gap * 0.1;
             /* A frame is done when the GPU has drawn it, a millisecond or two later or sooner with its work: the moments
                counted from that moved each frame, the pictures' steps uneven (a pan's 10.3 px came as 9.9 to 11.1 in a
@@ -854,14 +897,19 @@ void fi_note_transfer(uint32_t out_dim, int eye) {
                before's place, drawn a tenth of the way toward the frame's own time, half the way when the frame came
                late (else the pictures reached its end before the next and repeated it); a frame a half period off
                starts the timeline again (a pause, a load) */
-            const double pred = frames[cur_i].anchor + period, err = f->done - pred;
+            const double pred = before->anchor + period, err = f->done - pred;
             f->anchor = fabs(err) < period * 0.5 ? pred + err * (err > period * 0.1 ? 0.5 : 0.1) : f->done;
         }
-        match_frames(f, cur_i >= 0 && frames[cur_i].ok ? &frames[cur_i] : NULL);
-        const int old_prev = prev_i;
-        prev_i = cur_i; cur_i = rec_i;
-        rec_i = old_prev >= 0 ? old_prev : (cur_i + 1) % 3;
-        if (rec_i == cur_i || rec_i == prev_i) for (int k = 0; k < 3; k++) if (k != cur_i && k != prev_i) { rec_i = k; break; }
+        match_frames(f, (FiFrame *)before);
+        if (!f->ok && f->whole && before && cur_i >= 0 && frames[cur_i].ok && going_on < 2) {   /* not to be run again (fi_hold): N goes on toward it */
+            match_frames(&frames[cur_i], f);
+            prev_i = rec_i; going_on++; st_going++;
+        } else {
+            prev_i = last_i; cur_i = rec_i; going_on = 0;
+        }
+        last_i = rec_i;
+        for (int k = 0; k < 3; k++) if (k != cur_i && k != prev_i) { rec_i = k; break; }
+        hold_note("frame");
         pthread_mutex_unlock(&L);
         phase = 2;
     } else if (h == 320) {
@@ -1153,6 +1201,7 @@ static void camera_only(const FiFrame *n, int i) {
    Only a model put elsewhere at once (over 2.5 of the world's units in a frame, 250 to 300 pixels, and not the frame before) is as in N,
    with the camera; so is all of it after a cut. (PWR_FI_OLD_RUNS=1: as before) */
 static int blend_bones(const FiFrame *n, const FiFrame *p, int i, int *held) {
+    const float way = going_on ? -1.f : 1.f;   /* (p after n: its own move since is the other way) */
     const FiDraw *d = &n->draws[i], *e = &p->draws[n->match[i]];
     const V4 *a = e->cf, *b = d->cf;
     const float k = (float)(1.0 - fi_t);
@@ -1166,7 +1215,7 @@ static int blend_bones(const FiFrame *n, const FiFrame *p, int i, int *held) {
             jump = 1;
             if (e->has_d) {
                 const V4 *g = &e->dcf[ROW_PLACE + m];
-                const float ex = mx - g[0].w, ey = my - g[1].w, ez = mz - g[2].w;
+                const float ex = mx - g[0].w * way, ey = my - g[1].w * way, ez = mz - g[2].w * way;
                 jump = !(ex * ex + ey * ey + ez * ez < .25f * far);
             }
         }
@@ -1328,6 +1377,16 @@ void fi_draw_pre(int indexed) {
         if (indexed) pica_regs[0x227] = (vsaved[1] & 0xf0000000u) | d->ioff;
         for (int l = 0; l < 12; l++) pica_regs[0x203 + 3 * l] = (vsaved[2 + l] & 0xf0000000u) | d->voff[l];
         vredirected = 1;
+    } else if (n->kept) {   /* the areas' models are in VRAM: from the copy as well (without, the ground was the new area's bytes with the old one's indices) */
+        extern uint32_t pica_regs[];
+        const uint32_t base = (pica_regs[0x200] & 0x1fffffffu) << 3;
+        #define KEPT_OFF(v) (base + ((v) & 0x0fffffffu) - 0x18000000u < 0x600000u ? ((v) & 0xf0000000u) | (((v) + (FI_KEEP_PA - 0x18000000u)) & 0x0fffffffu) : (v))
+        vsaved[0] = pica_regs[0x200]; vsaved[1] = pica_regs[0x227];
+        for (int l = 0; l < 12; l++) vsaved[2 + l] = pica_regs[0x203 + 3 * l];
+        if (indexed) pica_regs[0x227] = KEPT_OFF(vsaved[1]);
+        for (int l = 0; l < 12; l++) pica_regs[0x203 + 3 * l] = KEPT_OFF(vsaved[2 + l]);
+        #undef KEPT_OFF
+        vredirected = 1;
     }
     if (vb_lo >= 0 && i >= vb_lo && i <= vb_hi && i < n->ndraw && !(vb_place() && n->draws[i].vbase)) {
         uint32_t ibh, vbh = vb_hash(&ibh);
@@ -1461,7 +1520,7 @@ void fi_draw_pre(int indexed) {
        the whole picture moved at 30 Hz, the blocks' shadows and the crate seeming to jitter (2026-12-06, the user's
        clip). A jump keeps N's for the whole run of changed vectors around it too: a matrix's rows (and a skeleton's
        bones, side by side) are never part blended, part not; a vector changed alone (a counter) is a run of its own */
-    const float k = (float)(1.0 - fi_t);
+    const float k = (float)(1.0 - fi_t), way = going_on ? -1.f : 1.f;   /* (way: N-1 after N, going_on: its move since is the other way) */
     int blended = 0, jumped = 0;
     if (mesh) {
         if (cam_ok && !cam_smooth) { st_draws++; st_jumps++; rp_draws++; rp_jumped++; fi_why(n, p, i, "a cut, as in N"); return; }
@@ -1484,7 +1543,7 @@ void fi_draw_pre(int indexed) {
             for (int c = 0; c < 4; c++) { d = maxf(d, fabsf(x[c] - y[c])); m = maxf(maxf(m, fabsf(x[c])), fabsf(y[c])); }
             if (d == 0.f) break;
             if (!isfinite(d)) broken = 1;
-            if (dp) for (int c = 0; c < 4; c++) { e = maxf(e, fabsf((y[c] - x[c]) - (&dp[r1].x)[c])); pd = maxf(pd, fabsf((&dp[r1].x)[c])); }
+            if (dp) for (int c = 0; c < 4; c++) { e = maxf(e, fabsf((y[c] - x[c]) - (&dp[r1].x)[c] * way)); pd = maxf(pd, fabsf((&dp[r1].x)[c])); }
             /* (steady: within 40% of its size of the change before, or within half the larger change: a frame the game took
                longer over moves the camera further, 14 then 28) */
             const int steady = dp && (e <= 0.4f * (m + 1.f) || e <= 0.5f * maxf(d, pd));
@@ -1566,7 +1625,7 @@ void fi_draw_pre(int indexed) {
                sheet, a tenth of it each: going from 390 to 389, the pictures between drew the last digit rolling from the
                0 to the 9 through the edges of both (2026-12-13). (PWR_FI_BLEND_STEPS=1: blended) */
             if (!steps && !steps_blend && !position && x[0] == y[0] && x[1] == y[1] && x[2] == y[2] && (x[0] == 1.f || x[1] == 1.f || x[2] == 1.f) && x[0] + x[1] + x[2] == 1.f) {
-                const float moved = y[3] - x[3], before = dp ? dp[r].w : 0.f;
+                const float moved = y[3] - x[3], before = dp ? dp[r].w * way : 0.f;
                 steps = fabsf(y[3]) < 16.f && fabsf(moved) > .03f && fabsf(moved - before) > .01f;
             }
             /* the interface's: a piece's part of its picture (two corners, exact 256ths): the digits, one sheet */
@@ -1668,7 +1727,8 @@ uint32_t fi_remap_src(uint32_t va) {   /* an input: moved only when the frame ma
    pictures after a load were made from them until a new frame was whole (2026-12-31; found in 3DNewLand) */
 void fi_forget(void) {
     pthread_mutex_lock(&L);
-    phase = 0; cur_i = prev_i = -1; rec_i = 0; rec_held = 0;
+    phase = 0; cur_i = prev_i = last_i = -1; rec_i = 0; rec_held = 0; going_on = 0;
+    for (int k = 0; k < 3; k++) frames[k].kept = 0;
     pthread_mutex_unlock(&L);
 }
 /* the moment of a time on the way from N-1 to N, N done at `done`, its place on the steady timeline `anchor` (fi_moment) */
@@ -1689,10 +1749,13 @@ int fi_replay_begin(double t, FiAsked asked, const uint8_t **arena, const FiCmd 
     *arena = n->arena; *cmds = n->cmds; *ncmd = n->ncmd; *start = &n->start;
     replay_f = n; replay_jump = 0;
     static int old_pair = -1; if (old_pair < 0) old_pair = getenv("PWR_FI_OLD_PAIR") != NULL;
-    if (asked.at > 0 && n->done != asked.done) { st_moved++; if (!old_pair) t = moment_at(asked.at, n->done, n->anchor); }
+    const FiFrame *last = &frames[going_on ? prev_i : cur_i];
+    if (asked.at > 0 && last->done != asked.done) { st_moved++; if (!old_pair) t = moment_at(asked.at, last->done, last->anchor); }
     fi_t = t < 0 ? 0 : t > 1 ? 1 : t;
+    if (going_on) fi_t = 1 - (going_on - 1 + fi_t) / going_on;   /* (from N on toward the frame after it) */
     if (prev_i < 0) fi_t = 1;
     replay_draw = 0;
+    hold_note("picture");
     g_fi_replaying = 1;
     st_begin = now_s(); st_t += fi_t;
     return 1;   /* (L held until fi_replay_end: the frames stay put) */
@@ -1732,8 +1795,9 @@ static int behind(void);
 double fi_moment(double shown) {
     pthread_mutex_lock(&L);
     const int ok = cur_i >= 0 && frames[cur_i].ok;
-    const double own = ok ? frames[cur_i].done : -1, anchor = ok ? frames[cur_i].anchor : -1;
-    const unsigned seq = ok ? frames[cur_i].seq : 0;
+    const FiFrame *last = &frames[ok ? (going_on ? prev_i : cur_i) : 0];
+    const double own = ok ? last->done : -1, anchor = ok ? last->anchor : -1;
+    const unsigned seq = ok ? last->seq : 0;
     pthread_mutex_unlock(&L);
     if (own < 0) return -1;
     static int asked = -1; if (asked < 0) asked = getenv("PWR_FI_ASKED_TIMES") != NULL;
@@ -1756,7 +1820,7 @@ double fi_moment(double shown) {
 double fi_moment_new(double t) {
     static unsigned of; static double was = -1;
     if (t < 0) return t;
-    pthread_mutex_lock(&L); const unsigned seq = cur_i >= 0 ? frames[cur_i].seq : 0; pthread_mutex_unlock(&L);
+    pthread_mutex_lock(&L); const unsigned seq = last_i >= 0 ? frames[last_i].seq : 0; pthread_mutex_unlock(&L);
     if (seq == of && was >= 0 && (t <= was || (t < 1 && (t - was) * period < 0.001))) return -1;
     of = seq; was = t;
     return t;
@@ -1771,7 +1835,7 @@ int fi_frame_hud(void) { return cur_i >= 0 && frames[cur_i].hud; }
    next (shown at its swap). */
 static int behind(void) {
     extern unsigned g_gsp_top_frames;
-    return cur_i < 0 || g_gsp_top_frames - frames[cur_i].seq > 1;
+    return cur_i < 0 || g_gsp_top_frames - frames[going_on ? prev_i : cur_i].seq > 1;
 }
 int fi_has_picture(void) { return on && g_fi_pictures > 0 && last_picture_t > 0 && now_s() - last_picture_t < 0.25 && !behind(); }
 
@@ -1786,6 +1850,8 @@ void fi_stats(unsigned requests, unsigned missed, unsigned missed_begun, unsigne
     else fprintf(stderr, "[perf] frame interpolation: no pictures (%u asked)\n", requests);
     if (st_vcopies) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers copied for the runs again, %.0f KB a frame%s\n", st_vcopies,
                             st_frames ? st_vcopy / 1024.0 / st_frames : 0.0, st_vfull ? " (the area filled in some)" : "");
+    if (st_holds | st_going) fprintf(stderr, "[perf] frame interpolation: %u areas came in over the frames before, gone on from over %u frames\n", st_holds, st_going);
+    st_holds = st_going = 0;
     if (st_moved) fprintf(stderr, "[perf] frame interpolation: %u pictures drawn from a newer frame of the game's than they were asked for\n", st_moved);
     if (st_vstill) fprintf(stderr, "[perf] frame interpolation: %u draws' buffers not copied, the game leaves them as they are; %u found no room\n", st_vstill, st_vfull);
     if (st_jruns) fprintf(stderr, "[perf] frame interpolation: %u jumps to other command buffers run again from their copies, %u of them changed by the game by then (0 without PWR_FI_JUMPDIFF=1)\n",
