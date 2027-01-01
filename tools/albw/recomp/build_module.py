@@ -38,6 +38,9 @@ Options:
                    (the generated code is the same; aot_runtime.h's SSE intrinsics come from
                    src/core/arm/albw_aot/a64/ there, on AArch64's FPCR). On a Mac (Apple Silicon)
                    host is AArch64 too: libalbw_aot.dylib, with the same a64/ intrinsics
+  --work DIR       where the generated code and the objects go, in place of <user>/albw/recomp-build*/
+  --ticks FILE     the timing helper (ticks.cpp) already compiled (both: the Android app, which
+                   builds its own code: tools/package/android/start.py)
 
 Output protocol for the launcher (stdout, one per line): "@step <n> <count> <text>",
 "@progress <done> <total>", "@done <json>", "@error <text>". Everything else is log.
@@ -48,8 +51,11 @@ import argparse
 import concurrent.futures
 import contextlib
 import ctypes
+import errno
+import filecmp
 import hashlib
 import json
+import lzma
 import os
 import pathlib
 import platform
@@ -62,6 +68,7 @@ import tarfile
 import threading
 import time
 import zipfile
+import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]  # the source tree, or the package's recomp/ folder (same layout)
@@ -150,6 +157,75 @@ def recipe_sha256(target='host'):
     return digest.hexdigest()
 
 
+# -- files other programs may hold --------------------------------------------------------------
+
+# Windows does not rename or remove what another program has open (a virus scanner reading the files just written, the
+# search's indexer): tried again after these waits (seconds, 6 in all).
+WAITS = (0.1, 0.2, 0.4, 0.8, 1.5, 3) if WINDOWS else ()
+
+
+def patiently(do, *args):
+    for wait in WAITS:
+        try:
+            return do(*args)
+        except PermissionError as error:
+            log('%s: trying again' % error)
+            time.sleep(wait)
+    return do(*args)
+
+
+def remove_folder(folder):
+    """Removes a folder, or as much of it as Windows lets go of."""
+    for wait in WAITS:
+        shutil.rmtree(folder, ignore_errors=True)
+        if not os.path.lexists(folder):
+            return
+        log('%s cannot be removed yet: trying again' % folder)
+        time.sleep(wait)
+    shutil.rmtree(folder, ignore_errors=True)
+
+
+def copy_file(source, target):
+    try:
+        shutil.copyfile(source, target)
+    except PermissionError:   # in use there: fine when it is the same file
+        if not (os.path.isfile(target) and filecmp.cmp(source, target, shallow=False)):
+            raise
+
+
+def copy_folder(source, target):
+    os.makedirs(target, exist_ok=True)
+    for entry in os.scandir(source):
+        to = os.path.join(target, entry.name)
+        if entry.is_dir():
+            copy_folder(entry.path, to)
+        else:
+            patiently(copy_file, entry.path, to)
+
+
+def move_folder(source, target):
+    """Renames a folder; when Windows doesn't let go of it, or some of the old target could not be removed, its files
+    are copied instead and the source stays."""
+    try:
+        patiently(os.rename, source, target)
+    except OSError as error:
+        if not WINDOWS:
+            raise
+        log('%s: copying it instead' % error)
+        copy_folder(source, target)
+
+
+def long_path(path):
+    """The path as Windows takes it whatever its length. A plain one ends at 259 characters, unless long paths are
+    turned on in Windows."""
+    if not WINDOWS:
+        return pathlib.Path(path)
+    path = os.path.abspath(path)
+    if path.startswith('\\\\?\\'):
+        return pathlib.Path(path)
+    return pathlib.Path('\\\\?\\UNC' + path[1:] if path.startswith('\\\\') else '\\\\?\\' + path)
+
+
 # -- memory -------------------------------------------------------------------------------------
 
 COMPILE_MEMORY = 2750 << 20      # what one zig compile reserves on Windows: 2.0 to 2.6 GB, whatever the file's size
@@ -175,19 +251,33 @@ class Room:
     compiles ask for 64 GB, and past what it has Windows starts no more programs (#53: zig.exe, error 0xc000012d)."""
     NEW = 2.0       # a compile this young may not have asked for its memory yet (seconds)
 
-    def __init__(self):
+    def __init__(self, limit_file=None):
+        self.limit_file = limit_file
         self.lock = threading.Lock()
         self.started = {}
         self.most = 0
         self.waited = False
 
+    def has_room(self):
+        if not self.started:
+            return True
+        if self.limit_file:
+            # Updated by the Android launcher. Let running compiles finish when the phone warms up.
+            try:
+                return len(self.started) < int(self.limit_file.read_text())
+            except (OSError, ValueError):
+                return False
+        free = free_memory()
+        if free is None:
+            return True
+        young = sum(1 for t in self.started.values() if time.time() - t < self.NEW)
+        return free - young * COMPILE_MEMORY >= COMPILE_MEMORY + SPARE_MEMORY
+
     def __enter__(self):
         me = threading.get_ident()
         while True:
             with self.lock:
-                free = free_memory()
-                young = sum(1 for t in self.started.values() if time.time() - t < self.NEW)
-                if not self.started or free is None or free - young * COMPILE_MEMORY >= COMPILE_MEMORY + SPARE_MEMORY:
+                if self.has_room():
                     self.started[me] = time.time()
                     self.most = max(self.most, len(self.started))
                     return self
@@ -218,7 +308,8 @@ class Compiler:
         # Each parallel compile gets its own Zig cache: many at once in one cache sometimes
         # failed with exit code 5 (access denied) and no message on Windows.
         self.slots = queue.Queue()
-        self.room = Room()
+        self.device_kit = pathlib.Path(args.kit) if sys.platform == 'android' and args.kit and args.work else None
+        self.room = Room(self.device_kit.parent / 'jobs' if self.device_kit else None)
         if args.cxx:
             self.command = args.cxx.split()
         elif os.environ.get('ALBW_CXX'):
@@ -280,7 +371,8 @@ class Compiler:
 
     def compile(self, source, obj, extra=()):
         """None when it compiled, else what went wrong."""
-        cmd = self.command + self.flags() + list(extra) + ['-c', str(source), '-o', str(obj)]
+        new = obj.with_name(obj.stem + '.new.o')   # in place only when whole: a build that is ended goes on from its objects
+        cmd = self.command + self.flags() + list(extra) + ['-c', str(source), '-o', str(new)]
         env = None
         slot = None
         if self.cache:
@@ -296,9 +388,10 @@ class Compiler:
             if slot is not None:
                 self.slots.put(slot)
         if result.returncode == 0:
+            patiently(os.replace, new, obj)
             return None
-        if obj.exists():
-            obj.unlink()
+        new.unlink(missing_ok=True)
+        obj.unlink(missing_ok=True)
         said = (result.stderr or result.stdout).strip()[-4000:]
         if result.returncode & 0xFFFFFFFF in OUT_OF_MEMORY or 'OutOfMemory' in said or 'out of memory' in said.lower():
             said = 'the computer ran out of memory. Close other programs and build again. ' + said
@@ -332,7 +425,7 @@ class Compiler:
             raise BuildError('Linking failed:\n%s' % (result.stderr or result.stdout)[-4000:])
         # Zig also writes an import library and debug symbols beside it: not needed.
         for leftover in list(out.parent.glob('*.lib')) + list(out.parent.glob('*.pdb')):
-            leftover.unlink()
+            patiently(leftover.unlink)
 
     def ticks_command(self):
         """For generate.instruction_ticks: compiles the timing helper for this machine."""
@@ -346,8 +439,6 @@ class Compiler:
 
 
 def kit_zig(kit):
-    if sys.platform == 'android':
-        return pathlib.Path(os.environ['ALBW_NATIVE_TOOLS']) / 'libalbs_zig.so'
     if not kit:
         return None
     path = pathlib.Path(kit) / 'zig' / ('zig.exe' if WINDOWS else 'zig')
@@ -386,7 +477,7 @@ def write_if_changed(path, data):
         path.write_bytes(data)
 
 
-def generate_code(work, code, exheader, layout, extras, compiler, args_no_decomp=False):
+def generate_code(work, code, exheader, layout, extras, compiler, args_no_decomp=False, ticks=None):
     import analyze
     import generate
     import decomp_code
@@ -400,14 +491,18 @@ def generate_code(work, code, exheader, layout, extras, compiler, args_no_decomp
     an.translate = translator(layout['program_id'])
     log('Analyzing the code...')
     text = code[:layout['text']['size']]
-    decomp = None if args_no_decomp else decomp_code.load(hashlib.sha256(text).hexdigest())
+    # Only the USA dump matches the bundled decomp. Skip unpacking it for other releases.
+    digest = hashlib.sha256(text).digest()
+    decomp = None
+    if not args_no_decomp and layout['program_id'] not in MAPS:
+        decomp = decomp_code.load(digest.hex())
     if decomp:
         an.called = decomp.calls_out()
     an.run()
     log('Building the timing table...')
     generate.TICKS_COMMAND = compiler.ticks_command()
-    ticks = pathlib.Path(os.environ['ALBW_NATIVE_TOOLS']) / 'libalbs_ticks.so' if sys.platform == 'android' else None
-    an.ticks = generate.instruction_ticks(an, work / 'ticks', ticks)
+    generate.TICKS_PROGRAM = ticks
+    an.ticks = generate.instruction_ticks(an, work / 'ticks')
     an.patchable = generate.patchable_instructions(an)
     regions = generate.all_regions(an)
     if decomp:
@@ -416,7 +511,34 @@ def generate_code(work, code, exheader, layout, extras, compiler, args_no_decomp
         log('%d of the functions from the decompiled source, %d recompiled' % (
             decomp.used, sum(1 for r in regions if not r.an)))
     log('Translating...')
-    return generate.generate(an, regions, work / 'generated', 6000, hashlib.sha256(text).digest(), 0x4000)
+    return generate.generate(an, regions, work / 'generated', 6000, digest, 0x4000)
+
+
+def translate_android(work, code, exheader, layout, extras, compiler, args):
+    """Reuse a completed translation when Android stopped the app during compilation."""
+    kit_version = (compiler.device_kit / 'version.txt').read_text()
+    inputs = {'kit': kit_version, 'layout': layout, 'code': hashlib.sha256(code).hexdigest(),
+              'decomp': not args.no_decomp, 'extras': [hashlib.sha256(p.read_bytes()).hexdigest() for p in extras]}
+    checkpoint = work / 'translation.json'
+    generated = work / 'generated'
+
+    def sources():
+        return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in generated.glob('aot_*.cpp')}
+
+    if checkpoint.is_file():
+        try:
+            saved = json.loads(checkpoint.read_text())
+            if saved['inputs'] == inputs and saved['sources'] == sources():
+                log('Resuming from verified Android translation')
+                return saved['stats']
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        checkpoint.unlink(missing_ok=True)
+    stats = generate_code(work, code, exheader, layout, extras, compiler, args.no_decomp, args.ticks)
+    pending = checkpoint.with_suffix('.tmp')
+    pending.write_text(json.dumps({'inputs': inputs, 'sources': sources(), 'stats': stats}))
+    pending.replace(checkpoint)
+    return stats
 
 
 def compile_all(work, compiler, jobs):
@@ -428,6 +550,9 @@ def compile_all(work, compiler, jobs):
     # Objects are reused when their source and the flags are unchanged.
     stamp = json.dumps({'cmd': compiler.command, 'flags': compiler.flags(), 'runtime': runtime_hash,
                         'module': hashlib.sha256((RUNTIME / 'aot_module.cpp').read_bytes()).hexdigest()})
+    if compiler.device_kit:
+        # The kit identity also covers generated headers and the compiler's include files.
+        stamp += (compiler.device_kit / 'version.txt').read_text()
     stamp_file = objects / 'flags.json'
     if not stamp_file.exists() or stamp_file.read_text() != stamp:
         for old in objects.glob('*.o'):
@@ -467,7 +592,9 @@ def compile_all(work, compiler, jobs):
             for future in futures:
                 future.cancel()
             raise
-    if compiler.room.waited:
+    if compiler.room.limit_file:
+        log('Android peak parallel compiles: %d' % compiler.room.most)
+    elif compiler.room.waited:
         log('At most %d files at once: there was memory for no more' % compiler.room.most)
     # Zig sometimes fails under load on Windows with exit code 5 (access denied, likely a
     # virus scanner holding a fresh file) and no message: those get more tries on their own.
@@ -494,8 +621,13 @@ def install(work, user, compiler, objects, stats, args, started):
         temporary.unlink()
     compiler.link(objects, temporary, work / 'obj')
     target = out_dir / library
+    if args.work:   # (maybe on another storage, from where it can't be renamed into place)
+        near = out_dir / (library + '.new')
+        shutil.copyfile(temporary, near)
+        temporary.unlink()
+        temporary = near
     try:
-        os.replace(temporary, target)
+        patiently(os.replace, temporary, target)
     except PermissionError:
         raise BuildError('The game is still using the recompiled code: stop the game and build again.')
     kind = ANDROID if compiler.android else 'host'
@@ -543,7 +675,7 @@ def build(args):
     started = time.time()
     raise_fd_limit()
     user = pathlib.Path(args.user).resolve()
-    work = user / 'albw' / ('recomp-build-android' if args.target == ANDROID else 'recomp-build')
+    work = pathlib.Path(args.work).resolve() if args.work else user / 'albw' / ('recomp-build-android' if args.target == ANDROID else 'recomp-build')
     compiler = Compiler(args)
     log('Compiler: %s' % ' '.join(compiler.command))
     extras = [pathlib.Path(p) for p in args.extra if pathlib.Path(p).is_file()]
@@ -552,16 +684,26 @@ def build(args):
     code, exheader, layout = check_dump(args.dump)
     args.program_id = layout['program_id']   # (module.json: the launcher checks the game file is the same release)
     emit('step', 2, STEPS, 'Reading the game code')
+    phase = time.monotonic()
     emit('step', 3, STEPS, 'Recompiling the game code')
-    stats = generate_code(work, code, exheader, layout, extras, compiler, args.no_decomp)
+    if compiler.device_kit:
+        stats = translate_android(work, code, exheader, layout, extras, compiler, args)
+    else:
+        stats = generate_code(work, code, exheader, layout, extras, compiler, args.no_decomp, args.ticks)
     log(json.dumps({k: v for k, v in stats.items() if k != 'interpreted_by_reason'}))
+    log('Analysis and translation: %.1f s' % (time.monotonic() - phase))
+    phase = time.monotonic()
     emit('step', 4, STEPS, 'Compiling')
     objects = compile_all(work, compiler, args.jobs)
+    log('Compiling: %.1f s' % (time.monotonic() - phase))
+    phase = time.monotonic()
     emit('step', 5, STEPS, 'Installing')
     info = install(work, user, compiler, objects, stats, args, started)
+    log('Linking and installing: %.1f s' % (time.monotonic() - phase))
     if compiler.cache:
         # Zig keeps a copy of every object there: hundreds of MB that a rebuild does not use.
         shutil.rmtree(compiler.cache / 'local', ignore_errors=True)
+        shutil.rmtree(long_path(pathlib.Path(args.kit) / 'zig-unpack'), ignore_errors=True)   # (setup_kit's leftovers)
     if not args.keep_work:
         shutil.rmtree(work / 'generated', ignore_errors=True)
         shutil.rmtree(work / 'obj', ignore_errors=True)
@@ -589,13 +731,14 @@ ZIG_HEADERS_KEEP = ({'any-windows-any'} if WINDOWS else
 def setup_kit(args):
     """Unpacks the downloaded Zig and capstone into the kit folder (the launcher downloads them
     and checks their SHA-256 first)."""
-    kit = pathlib.Path(args.setup_kit)
+    kit = long_path(args.setup_kit)
     kit.mkdir(parents=True, exist_ok=True)
+    (kit / 'kit.json').unlink(missing_ok=True)   # the launcher's note that the kit is whole: written again after this
     emit('step', 1, 2, 'Unpacking Zig')
     zig = kit / 'zig'
     staging = kit / 'zig-unpack'
-    shutil.rmtree(staging, ignore_errors=True)
-    shutil.rmtree(zig, ignore_errors=True)
+    remove_folder(staging)
+    remove_folder(zig)
     archive = args.zig_archive
     if archive.endswith('.zip'):
         with zipfile.ZipFile(archive) as z:
@@ -605,27 +748,55 @@ def setup_kit(args):
             t.extractall(staging, **({'filter': 'tar'} if sys.version_info >= (3, 12) else {}))
     top = [p for p in staging.iterdir() if p.is_dir()]
     if len(top) != 1:
-        raise BuildError('Unexpected Zig archive layout')
-    top[0].rename(zig)
-    shutil.rmtree(staging, ignore_errors=True)
+        raise BuildError('unexpected Zig archive layout')
     for part in ZIG_TRIM:
-        shutil.rmtree(zig / part, ignore_errors=True)
-    headers = zig / 'lib' / 'libc' / 'include'
+        shutil.rmtree(top[0] / part, ignore_errors=True)
+    headers = top[0] / 'lib' / 'libc' / 'include'
     if headers.is_dir():
         for folder in headers.iterdir():
             if folder.is_dir() and folder.name not in ZIG_HEADERS_KEEP:
                 shutil.rmtree(folder, ignore_errors=True)
+    move_folder(top[0], zig)
+    shutil.rmtree(staging, ignore_errors=True)   # (what is held now goes after the build, or the next time)
+    if not kit_zig(kit):
+        raise BuildError('%s was removed right after it was unpacked, probably by an antivirus. Allow it there and try '
+                         'again.' % ('zig.exe' if WINDOWS else 'zig'))
     if not WINDOWS:
         (zig / 'zig').chmod(0o755)
     emit('step', 2, 2, 'Unpacking capstone')
     site = kit / 'site'
-    shutil.rmtree(site, ignore_errors=True)
+    remove_folder(site)
     with zipfile.ZipFile(args.wheel) as z:
         z.extractall(site)
     if not WINDOWS:
         for lib in list(site.rglob('libcapstone.so*')) + list(site.rglob('libcapstone*.dylib')):
             lib.chmod(0o755)
     emit('done', json.dumps({'zig': str(zig), 'site': str(site)}))
+
+
+DAMAGED = (zipfile.BadZipFile, zlib.error, EOFError, tarfile.TarError, lzma.LZMAError)   # what a damaged archive raises
+
+
+def why_not_unpacked(error, kit):
+    """An error of setup_kit in plain words, for the launcher to put after "The build tools could not be unpacked: "."""
+    if isinstance(error, DAMAGED):
+        return 'the downloaded file is damaged. Try again to download it anew.'
+    if error.errno in (errno.ENOSPC, errno.EDQUOT) or getattr(error, 'winerror', None) in (39, 112):
+        return 'the disk is full. Free some space and try again.'
+    kit = long_path(kit)
+    root = str(kit.parent.parent.parent)   # (user/albw/recomp-kit)
+    name = str(error.filename or kit)
+    name = name[len(root):].lstrip(os.sep) if name.startswith(root) else name
+    if isinstance(error, PermissionError):
+        try:
+            probe = kit / 'write-test'
+            probe.write_bytes(b'')
+            probe.unlink()
+        except OSError:
+            return ('the folder %s cannot be written to. Allow it in your antivirus, or move A Link Between Screens to '
+                    'another folder.' % os.path.join(*kit.parts[-3:]))
+        return 'another program is using %s. Close it, or wait a little, and try again.' % name
+    return '%s (%s)' % (error.strerror or type(error).__name__, name)
 
 
 def main():
@@ -640,12 +811,17 @@ def main():
     parser.add_argument('--no-decomp', action='store_true')
     parser.add_argument('--keep-work', action='store_true')
     parser.add_argument('--target', choices=['host', ANDROID], default='host')
+    parser.add_argument('--work')
+    parser.add_argument('--ticks')
     parser.add_argument('--setup-kit')
     parser.add_argument('--zig-archive')
     parser.add_argument('--wheel')
     parser.add_argument('--info', action='store_true', help='print the runtime and recipe hashes')
     args = parser.parse_args()
     no_error_windows()
+    if WINDOWS:   # UTF-8 for the launcher and its log, not the system's code page: a folder's name may not be in it
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+        sys.stderr.reconfigure(encoding='utf-8', errors='replace')
     if args.kit and (pathlib.Path(args.kit) / 'site').is_dir():
         sys.path.insert(1, str(pathlib.Path(args.kit) / 'site'))
     try:
@@ -654,7 +830,11 @@ def main():
         elif args.setup_kit:
             if not (args.zig_archive and args.wheel):
                 parser.error('--setup-kit needs --zig-archive and --wheel')
-            setup_kit(args)
+            try:
+                setup_kit(args)
+            except (OSError,) + DAMAGED as error:
+                log('%s: %s' % (type(error).__name__, error))
+                raise BuildError(why_not_unpacked(error, args.setup_kit))
         else:
             if not (args.dump and args.user):
                 parser.error('--dump and --user are needed')

@@ -2,11 +2,14 @@
 #ifndef PWR_GPU_H
 #define PWR_GPU_H
 #include "kernel.h"
+#include "living_mem.h"
 
 /* physical <-> guest virtual (old-3DS application layout) */
 static inline uint32_t pa_to_va(uint32_t pa) {
     if (pa >= 0x18000000u && pa < 0x18E20000u) return pa - 0x18000000u + VA_VRAM;     /* VRAM (then frame_interp.c's shadow copy, picture and
                                                                                          buffer copies) */
+    if (pa >= 0x19000000u && pa < 0x19600000u) return pa - 0x19000000u + 0x20000000u;   /* frame_interp.c's copy of VRAM (FI_KEEP_PA, FI_KEEP_VA) */
+    if (pa >= LIVING_PA && pa < LIVING_PA + LIVING_SIZE) return pa - LIVING_PA + LIVING_VA;
     if (pa >= 0x20000000u && pa < 0x28000000u) return pa - 0x20000000u + VA_LINEAR;   /* FCRAM, linear heap */
     return 0;
 }
@@ -19,6 +22,10 @@ typedef struct { uint32_t addr, stride, format; int valid; uint32_t right; } Scr
 
 void gsp_hang_report(void);                                     /* GX/interrupt queue state (stderr), with k_hang_report */
 void gsp_vblank(void);                                         /* host 60 Hz tick: framebuffer swaps + VBlank irqs */
+void gsp_pace_install(void);                                   /* the game's wait for the VBlank followed: each VBlank a step */
+void gsp_pace_line(void);                                      /* the stats: the game's steps a second */
+int gsp_fi_wanted(int fps);                                    /* main.c, each tick above 60 FPS: a picture between two game frames, if there is time */
+int  gsp_fi_more(void);                                        /* main.c, the unlimited frame rate: as fast as it can, or as at 144 */
 int  gsp_screens(ScreenSource *top, ScreenSource *bottom);     /* current scan-out sources; 0 before any setup */
 void gsp_handle(KThread *t, uint32_t *cmd, KObject *s);
 

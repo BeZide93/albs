@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,6 +22,28 @@ jobs:
       - name: Install Android toolchain
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.3.13750724' 'cmake;3.31.6'
+      - name: Cache the USA decompilation
+        id: decomp
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/albw/recomp/decomp.bin
+            tools/albw/recomp/decomp.bin.sum
+          key: android-decomp-clang23-${{ hashFiles('decomp/config/**', 'decomp/include/**', 'decomp/src/**', 'tools/albw/decomp.py', 'tools/albw/decomp_keep.txt') }}
+      - name: Build decomp.bin for the Android kit
+        if: steps.decomp.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 https://apt.llvm.org/llvm-snapshot.gpg.key -o "$RUNNER_TEMP/llvm.asc"
+          test "$(gpg --show-keys --with-colons "$RUNNER_TEMP/llvm.asc" | awk -F: '/^fpr:/ {print $10; exit}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+          sudo install -m 644 "$RUNNER_TEMP/llvm.asc" /usr/share/keyrings/albs-llvm.asc
+          echo 'deb [signed-by=/usr/share/keyrings/albs-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/albs-llvm.list
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends clang-23
+          python3 tools/albw/decomp.py --clang clang-23 --jobs 3
+      - name: Package the offline ARM64 compiler
+        run: |
+          python3 -m pip install capstone==5.0.9
+          ANDROID_NDK="$ANDROID_HOME/ndk/27.3.13750724" bash tools/package/android_tools.sh "$RUNNER_TEMP/albs-tools"
       - name: Fetch native dependencies
         working-directory: ${{ runner.temp }}
         run: |
@@ -28,6 +53,7 @@ jobs:
       - name: Build ARM64 debug APK
         working-directory: native/android
         env:
+          ALBW_TOOLS: ${{ runner.temp }}/albs-tools
           ALBW_SDL2: ${{ runner.temp }}/sdl2
           ALBW_ZSTD: ${{ runner.temp }}/zstd
           ALBW_PNG: ${{ runner.temp }}/png

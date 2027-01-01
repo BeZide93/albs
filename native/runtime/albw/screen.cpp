@@ -22,6 +22,7 @@
 #include "albw/cheats.h"
 #include "cpu.h"
 #include "coop_net.h"
+#include "living.h"
 
 extern "C" int albw_overlay_visible(void);   // overlay_host.cpp
 extern "C" void albw_minimap_switch(void);   // overlay_host.cpp: the minimap on or off, the setting saved
@@ -216,6 +217,7 @@ extern "C" void albw_scene_note(const char* path) {
     std::string name = path + sizeof kStages - 1;
     if (name.size() <= sizeof kTail - 1 || name.compare(name.size() - (sizeof kTail - 1), sizeof kTail - 1, kTail)) return;
     name.resize(name.size() - (sizeof kTail - 1));
+    if (albw_living_making()) return;   // (an area around Link's is made: he is not in it. When he walks over: living.cpp)
     std::lock_guard<std::mutex> guard(scene_lock);
     if (name != scene_name) {
         std::fprintf(stderr, "[state] area: %s (%s)\n", name.c_str(), AreaKind(name));
@@ -1706,7 +1708,7 @@ extern "C" void albw_sm3dl_cheats_install(void) {
 // drawn with is another, and widening it (below) left this volume at the 3DS's 5:3: at 21:9 the field's pieces beyond
 // it stayed out, black wedges at the view's sides coming and going as Link walked (2026-12-09, the user's clip). With
 // widescreen (and "Draw only the 3DS's view" off) the planes are built from copies of the two projections made G times
-// wider across (G: the view's aspect over the 3DS's, and 4% more so a piece is in before it shows), so the game culls
+// wider across (G: the view's aspect over the 3DS's) and taller (H, below), and a little more, so the game culls
 // for the whole view; the picture keeps the game's own projection (the renderer's squeeze shows the rest). The copies
 // go below the stack pointer (the function and those it calls use less than 0x200 bytes of stack). Its other volumes
 // (a 4:3 camera's, any not at 5:3) are left alone. PWR_ALBW_WIDE_CULLING=0: off (a test).
@@ -1717,8 +1719,18 @@ uint32_t Ws(float f) { uint32_t w; std::memcpy(&w, &f, 4); return w; }
 float WideGain() {   // G: how many times wider than the 3DS's the view is (1: not wider, or the 3DS's view kept)
     if (!P::enabled.load(std::memory_order_relaxed) || P::original.load(std::memory_order_relaxed) ||
         !P::wide_culling.load(std::memory_order_relaxed)) return 1.f;
-    const float native = 400.f / 240.f, view = P::view_aspect.load(std::memory_order_relaxed);
+    // (a view narrower than the floor, 16:10 with widescreen, has the floor's width: by its own aspect it counted as not wider)
+    const float native = 400.f / 240.f, view = std::max(P::view_aspect.load(std::memory_order_relaxed), P::ViewFloor());
     return view > native + .01f ? view / native : 1.f;
+}
+// H: how many times taller: a view narrower than its floor (16:10 with widescreen, 4:3 mode) shows more above and below, a
+// ninth or a quarter. The game culled for the 3DS's height there, and the blue behind the world showed in strips along the
+// view's edges as Link walked (a Steam Deck; #43, found and first fixed by schakko2)
+float TallGain() {
+    if (!P::enabled.load(std::memory_order_relaxed) || P::original.load(std::memory_order_relaxed) ||
+        !P::wide_culling.load(std::memory_order_relaxed)) return 1.f;
+    const float v = P::ViewScaleV();
+    return v > .1f && v < .99f ? 1.f / v : 1.f;
 }
 // Z: how many times wider the camera is made by the camera zoom (DISPLAY's Camera zoom below 1: the camera pulled
 // back), 1 when not; ZoomIn: how many times closer (above 1)
@@ -1745,7 +1757,7 @@ unsigned world_cam_seen;
 std::mutex world_view_lock;   // (the whole of it, for the names over the other players: coop.cpp, on the overlay's thread)
 float world_view[12], world_view_cot;
 void WidenCulling(CPU* c) {
-    const float g = WideGain(), z = ZoomOut(), across = g * z, up = z;
+    const float g = WideGain(), z = ZoomOut(), across = g * z, up = TallGain() * z;
     if (TurnedProjection(c->r[1]) && c->r[3] >= 0x00100000u && k_region_state(c->r[3]) && k_region_state(c->r[3] + 47)) {
         float m[12];
         for (uint32_t i = 0; i < 12; i++) m[i] = Fs(rd32(c->r[3] + 4 * i));
@@ -1758,20 +1770,21 @@ void WidenCulling(CPU* c) {
             world_view_cot = Fs(rd32(c->r[1] + 4));
         }
     }
-    if (!(across > 1.f) || !TurnedProjection(c->r[1]) || !TurnedProjection(c->r[2])) return;
-    const float k = 1.f / (across * 1.04f), kv = up > 1.f ? 1.f / (up * 1.04f) : 1.f;
+    if (!(across > 1.f || up > 1.f) || !TurnedProjection(c->r[1]) || !TurnedProjection(c->r[2])) return;
+    // (and more on every side: the culling thread's answer is used a frame or two after it was asked, the camera further on by
+    // then. That is a distance, the same at every zoom and shape: a tenth of the 3DS's half height, or 4% where that is more)
+    static const float ahead = [] { const char* e = std::getenv("PWR_CULL_AHEAD"); return e ? static_cast<float>(std::atof(e)) : .1f; }();
+    const float k = 1.f / std::max(across * 1.04f, across + ahead * 240.f / 400.f), kv = 1.f / std::max(up * 1.04f, up + ahead);
     uint32_t copy = (c->r[13] - 0x400u) & ~15u;
     for (int m = 1; m <= 2; m++, copy += 64) {
         for (uint32_t i = 0; i < 64; i += 4) wr32(copy + i, rd32(c->r[m] + i));
         wr32(copy + 0x10, Ws(Fs(rd32(copy + 0x10)) * k));   // -cot / aspect: the half width wider
         wr32(copy + 0x18, Ws(Fs(rd32(copy + 0x18)) * k));   // its shift (an eye's): the middle where it was
-        if (kv < 1.f) {                                     // the zoom: the half height too
-            wr32(copy + 0x04, Ws(Fs(rd32(copy + 0x04)) * kv));
-            wr32(copy + 0x08, Ws(Fs(rd32(copy + 0x08)) * kv));
-        }
+        wr32(copy + 0x04, Ws(Fs(rd32(copy + 0x04)) * kv));  // the half height too
+        wr32(copy + 0x08, Ws(Fs(rd32(copy + 0x08)) * kv));
         c->r[m] = copy;
     }
-    if (!culling_widened.fetch_add(1)) std::fprintf(stderr, "albw: the game culls for the whole view (%.2f times the 3DS's width)\n", across);
+    if (!culling_widened.fetch_add(1)) std::fprintf(stderr, "albw: the game culls for the whole view (%.2f times the 3DS's width, %.2f times its height)\n", across, up);
 }
 // The camera zoom (DISPLAY's Camera zoom, 0.5 to 1.5, in play; 0.7 by default): the game's own world camera made 1/zoom as wide and as
 // tall, so the game draws the world (and its effects, shadows and passes) as for a camera pulled back or brought closer,
@@ -1820,6 +1833,7 @@ extern "C" void albw_sm3dl_fixes_install(void) {
     { extern void albw_quick_menus_install(void); albw_quick_menus_install(); }   // (quick_menus.cpp: Items and Gear up at once)
     { extern void albw_hero_mode_install(void); albw_hero_mode_install(); }   // (hero_mode.cpp: a new file's choice of Hero Mode)
     { extern void albw_seamless_install(void); albw_seamless_install(); }   // (seamless.cpp: from one overworld area into the next)
+    { extern void albw_living_install(void); albw_living_install(); }   // (living.cpp: the areas around live too)
     InstallMapStop();
     // (the function's first instructions as this game has them: push {r4-r7, lr}; mov r4, r0)
     const char* cull = std::getenv("PWR_ALBW_WIDE_CULLING");

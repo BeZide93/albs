@@ -32,6 +32,7 @@
 #include <png.h>
 #endif
 extern "C" void albw_font_sheet_outline(std::uint64_t hash, std::uint8_t* rgba, std::size_t pixels);   // font_glyphs.cpp
+extern "C" void albw_font_sheet_fill(const std::uint8_t* level0, std::uint32_t gw, std::uint32_t gh, const std::uint8_t* pack, std::uint8_t* out, std::uint32_t w, std::uint32_t h);   // (the same)
 
 namespace {
 
@@ -245,6 +246,7 @@ struct Image {
     bool stage_queued = false;   // a worker is to prepare it again from the kept pixels
     bool stage_failed = false;   // the stager could not: the GX thread uploads it itself
     bool busy = false;           // a worker reads its pixels unlocked: not let go meanwhile
+    bool filled = false;         // the font's sheet, with the characters the pack lacks (albw_textures_font)
 };
 struct Found { u64 key; bool pending; };   // a texture content's pack hash (0: none), or its legacy hash under way
 struct HashJob { u64 seen; u32 w, h; int fmt; std::vector<u8> level0; };
@@ -260,6 +262,11 @@ std::deque<HashJob> hash_jobs;             // legacy hashes to work out (before 
 void* (*stage_make)(const u8* rgba, u32 w, u32 h) = nullptr;
 void (*stage_drop)(void* staged) = nullptr;
 std::size_t staged_bytes = 0;              // prepared and not yet taken
+// The game's font, once it is in its memory (2026-12-31): the pack's sheet for it is made whole here, the characters it
+// lacks and its upload. Done as the first text was drawn, ALBW 4K's (4096 x 8192) held the title up for 0.1 to 0.4 s.
+u64 font_key = 0;
+u32 font_w = 0, font_h = 0;
+std::vector<u8> font_level0;
 constexpr std::size_t StageBudget = 256u << 20;
 bool sync_find = false;                    // PWR_TEXPACK_SYNC=1: legacy hashes on the GX thread, no stager (as before)
 std::list<u64> kept;                       // uploaded images still in memory, oldest first
@@ -467,22 +474,30 @@ void Worker() {
         Image& image = images[key];   // (elements of an unordered_map stay where they are)
         if (image.state == State::Ready) {   // the pixels kept: their upload prepared again (albw_texture_take)
             // stage_queued stays set until it is done (albw_texture_take waits for it); cleared, this entry is stale
+            if (image.busy) continue;   // (another worker has it)
             if (!image.stage_queued || image.staged || image.rgba.empty() || !stage_make) { image.stage_queued = false; continue; }
             image.busy = true;
-            const u8* px = image.rgba.data();
-            const u32 w = image.w, h = image.h;
+            u8* px = image.rgba.data();
+            const u32 w = image.w, h = image.h, fw = font_w, fh = font_h;
+            const bool fill = key == font_key && !image.filled;
+            const std::vector<u8> sheet = fill ? font_level0 : std::vector<u8>{};
             guard.unlock();
+            if (fill) albw_font_sheet_fill(sheet.data(), fw, fh, px, px, w, h);
             void* staged = stage_make(px, w, h);
             guard.lock();
             image.busy = false;
             image.stage_queued = false;
+            image.filled |= fill;
             if (staged) { image.staged = staged; staged_bytes += image.rgba.size(); }
             else image.stage_failed = true;
             continue;
         }
         if (image.state != State::Queued) continue;
         const fs::path path = files[key];
-        const bool stage = stage_make && staged_bytes < StageBudget;
+        const bool fill = stage_make && key == font_key;
+        const bool stage = stage_make && (staged_bytes < StageBudget || fill);
+        const std::vector<u8> sheet = fill ? font_level0 : std::vector<u8>{};
+        const u32 fw = font_w, fh = font_h;
         guard.unlock();
         Image decoded;
         const bool ok = DecodePng(path, decoded);
@@ -492,6 +507,7 @@ void Worker() {
             OriginalSize(path, min_w, min_h);
             if (Shrink(decoded, min_w, min_h, detail_halvings)) shrunk++;
         }
+        if (ok && fill) albw_font_sheet_fill(sheet.data(), fw, fh, decoded.rgba.data(), decoded.rgba.data(), decoded.w, decoded.h);
         void* staged = ok && stage ? stage_make(decoded.rgba.data(), decoded.w, decoded.h) : nullptr;
         guard.lock();
         if (ok) {
@@ -499,6 +515,7 @@ void Worker() {
             image.h = decoded.h;
             image.rgba = std::move(decoded.rgba);
             image.state = State::Ready;
+            image.filled = fill;
             if (staged) { image.staged = staged; staged_bytes += image.rgba.size(); }
             loaded++;
         } else {
@@ -570,9 +587,11 @@ extern "C" int albw_textures_add_pack(const char* dir) {
     packs.push_back(root);
     std::fprintf(stderr, "albw: texture pack %s: %zu textures%s\n", Utf8(root).c_str(), files.size() - before,
                  packs.size() == 1 ? (use_new_hash ? " (new hash)" : " (legacy hash)") : "");
+    std::error_code closed;   // (the walk above passes over folders it may not open: #58)
+    fs::directory_iterator look(root, closed);
     if (files.size() == before)
-        std::fprintf(stderr, "albw: texture pack %s took none: %zu entries looked at, %zu unreadable, %zu other PNGs%s%s%s\n",
-                     Utf8(root).c_str(), entries, unreadable, other_png, other_png ? " (such as " : "",
+        std::fprintf(stderr, "albw: texture pack %s took none%s%s: %zu entries looked at, %zu unreadable, %zu other PNGs%s%s%s\n",
+                     Utf8(root).c_str(), closed ? ", its folder can't be opened, " : "", closed ? closed.message().c_str() : "", entries, unreadable, other_png, other_png ? " (such as " : "",
                      other_example.c_str(), other_png ? "; a pack's are named tex1_<w>x<h>_<hash>_<format>.png)" : "");
     return 0;
 }
@@ -715,6 +734,29 @@ extern "C" void albw_textures_set_stager(void* (*make)(const uint8_t*, uint32_t,
     if (sync_find) return;
     stage_make = make;
     stage_drop = drop;
+}
+
+extern "C" void albw_textures_font(uint64_t key, const uint8_t* level0, uint32_t w, uint32_t h) {
+    std::lock_guard<std::mutex> guard(lock);
+    if (!stage_make || files.find(key) == files.end()) return;
+    font_key = key;
+    font_w = w;
+    font_h = h;
+    font_level0.assign(level0, level0 + std::size_t{w} * h / 2);   // (A4)
+    const auto it = images.find(key);
+    if (it == images.end() || it->second.state == State::Idle) { Request(key); return; }   // (whole as its PNG comes in)
+    Image& image = it->second;
+    if (image.state != State::Ready || image.filled || image.busy || image.uploaded || image.rgba.empty()) return;
+    if (image.staged) { stage_drop(image.staged); image.staged = nullptr; staged_bytes -= image.rgba.size(); }
+    image.stage_queued = true;
+    queue.push_front(key);
+    wake.notify_one();
+}
+
+extern "C" int albw_texture_filled(uint64_t key) {
+    std::lock_guard<std::mutex> guard(lock);
+    const auto it = images.find(key);
+    return it != images.end() && it->second.state == State::Ready && it->second.filled;
 }
 
 extern "C" int albw_texture_take(uint64_t key, int want_staged, void** staged, const uint8_t** rgba, uint32_t* w, uint32_t* h) {

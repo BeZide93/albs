@@ -21,6 +21,7 @@ import re
 import struct
 import subprocess
 import sys
+import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -201,15 +202,17 @@ def localize(line):
 REPO = HERE.parents[2]
 # The compiler for the timing helper; build_module.py sets the player's (Zig from the kit).
 TICKS_COMMAND = ['g++']
+# The helper itself where it came built (the Android app's): Android runs nothing from the work folder
+TICKS_PROGRAM = None
 
 
-def instruction_ticks(an, work_dir, executable=None):
+def instruction_ticks(an, work_dir):
     """Cycle cost of every instruction from the emulator's ARM11 timing model (ticks.cpp), so
     the recompiled code advances emulated time exactly like the JIT."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    exe = executable or (work_dir / 'ticks.exe')
+    exe = pathlib.Path(TICKS_PROGRAM) if TICKS_PROGRAM else work_dir / 'ticks.exe'
     sources = [HERE / 'ticks.cpp', REPO / 'src/core/arm/dynarmic/arm_tick_counts.cpp']
-    if executable is None and (not exe.exists() or any(src.stat().st_mtime > exe.stat().st_mtime for src in sources)):
+    if not TICKS_PROGRAM and (not exe.exists() or any(src.stat().st_mtime > exe.stat().st_mtime for src in sources)):
         subprocess.run(TICKS_COMMAND + ['-std=c++20', '-O1', '-I', str(REPO / 'src'), '-o', str(exe)] +
                        [str(src) for src in sources], check=True,
                        creationflags=0x08000000 if sys.platform == 'win32' else 0)
@@ -227,7 +230,8 @@ def instruction_ticks(an, work_dir, executable=None):
             word = an.word(addr)
         words += struct.pack('<II', 1 if thumb else 0, word)
     (work_dir / 'ticks.in').write_bytes(bytes(words))
-    subprocess.run([str(exe), str(work_dir / 'ticks.in'), str(work_dir / 'ticks.out')], check=True,
+    # by their names alone: it opens files in the system's code page, which may not have every letter of the folder's path
+    subprocess.run([str(exe.resolve()), 'ticks.in', 'ticks.out'], check=True, cwd=str(work_dir),
                    creationflags=0x08000000 if sys.platform == 'win32' else 0)
     costs = struct.unpack('<%dI' % len(keys), (work_dir / 'ticks.out').read_bytes())
     return dict(zip(keys, costs))
@@ -247,7 +251,8 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
     owner = {}
     for region in regions:
         owner.setdefault((region.entry, region.thumb), region)
-    rendered = [(region, render_region(an, region)) for region in regions]
+    # (packed until its file is written: some hundred MB of text, on a phone too)
+    rendered = [(region, zlib.compress('\n'.join(render_region(an, region)).encode(), 1)) for region in regions]
     for region, _ in rendered:
         for pc in sorted(region.resume):
             if pc in region.insns:
@@ -284,8 +289,7 @@ def generate(an, regions, out_dir, shard_size=6000, code_hash=None, shard_span=0
                  '#include "aot_runtime.h"', '', 'namespace {', 'using namespace AlbwAot;', '']
         entries = []
         for region, text in shard:
-            lines += text
-            lines.append('')
+            lines += [zlib.decompress(text).decode(), '']
             for pc, thumb in [(pc, region.thumb) for pc in sorted(region.resume)] + region.aliases:
                 if owner.get((pc, bool(thumb))) is region:
                     entries.append('    {0x%08Xu, %du, %s},' % (pc, thumb, region.name))
@@ -363,10 +367,12 @@ def decompiled(regions):
     if code is None:
         return '\n'.join(out + ['const Decomp kDecomp = {};', '} // namespace AlbwAot', ''])
     words, runs = [], []
+    # Pad the image once for the final partial word, not once per constant run.
+    padded = code.code + bytes(4)
     for address, size in code.constants:
         size = size + 3 & ~3
         runs.append('    {0x%08Xu, %du},' % (address, size // 4))
-        words += struct.unpack_from('<%dI' % (size // 4), code.code + bytes(4), address - code.base)
+        words += struct.unpack_from('<%dI' % (size // 4), padded, address - code.base)
     pieces = decomp_code.functions(code, regions)
     out += ['static const u32 words[] = {'] + ['    ' + ', '.join('0x%Xu' % w for w in words[i:i + 16]) + ','
                                                 for i in range(0, len(words), 16)] + ['    0u};']

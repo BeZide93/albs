@@ -20,7 +20,10 @@ namespace ALBW::FrameRate {
 /// The rates offered to the player.
 /// (A Link Between Worlds draws 60 frames a second, one each 60 Hz VBlank of the 3DS: 60 shows them as they are, and
 /// above it the pictures between are made by frame interpolation, native/runtime/frame_interp.c)
-inline constexpr std::array<int, 4> Choices{60, 90, 120, 144};
+/// Unlimited: as many as the display shows with V-Sync, without it as many as this device can make (native/runtime/main.c
+/// rate_now). (1000 is the display's own rate in Super Mario 3D Land's port: not taken here for something else.)
+inline constexpr int Unlimited = 2000;
+inline constexpr std::array<int, 5> Choices{60, 90, 120, 144, Unlimited};
 
 /// Frames per second chosen by the player; 0 leaves the emulator as upstream.
 inline std::atomic<int> target{0};

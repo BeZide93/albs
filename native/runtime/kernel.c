@@ -75,6 +75,8 @@ void k_trace(const char *fmt, ...) {
 KThread *k_current(void) { return cur; }
 int k_abandoned(void) { return cur && cur->abandon; }
 void k_nest(int d) { if (cur) cur->nest += d; }
+/* the registers the thread runs with now: a copy of its own in code a hook runs (for the reports below) */
+const CPU *k_deep(const CPU *c) { if (!cur) return NULL; const CPU *was = cur->deep; cur->deep = c; return was; }
 
 /* PWR_EVTRACE=<seconds>: from that run time on, the next 256 Ki events (svc in/out, token, GX) to evtrace.txt, for
    finding where a frame's time goes; recording one costs ~20 ns, unlike the PWR_TRACE_* lines */
@@ -840,7 +842,16 @@ int g_main_prio = 0x30;
    share one with it, and one of the main thread's own priority kept it waiting to its end: the culling thread (prio 48, a
    part of a millisecond every frame; the game takes what it did last when it isn't done), up to 14 ms where Windows had put
    it aside meanwhile (#43). So such a thread gives way to its equals on the first core, wherever it is. */
-static int sched_prio(const KThread *t) { return (t->beside ? 0x40 + t->prio : t->prio) * 2 + t->core1; }
+/* The game's loading thread (BackgroundLoadThread: the other core, one priority above the main thread's; the only one there
+   with that priority) unpacks the next areas' files, 13-27 ms at a time on a Steam Deck. On the 3DS it did so beside the main
+   thread; here it kept that one waiting to its end (#43, found and first fixed by schakko2). It comes after the main thread and
+   the culling thread, and runs whenever they wait, as each frame they do; who needs its file at once sleeps until it is there
+   (BackgroundLoadThread::waitUntilIdle). PWR_LOADER_FIRST=1: as before (a test). */
+static int loader_first(void) { static int v = -1; if (v < 0) v = getenv("PWR_LOADER_FIRST") != NULL; return v; }
+static int sched_prio(const KThread *t) {
+    if (t->core1 && t->prio == g_main_prio - 1 && !loader_first()) return g_main_prio * 2 + 2;
+    return (t->beside ? 0x40 + t->prio : t->prio) * 2 + t->core1;
+}
 
 static int core1_off(void) { static int v = -1; if (v < 0) v = getenv("PWR_CORE1_EQUAL") != NULL; return v; }   /* (a test: as before) */
 
@@ -849,6 +860,10 @@ static int best_ready(KThread *self) {
     return 1;
 }
 static int freeze_req;
+void k_hang_report(void);
+/* A thread in code a hook runs can't be stopped there. Till it is out of it the others run on too, by their priorities: it may
+   wait for one of them, and one of a higher priority already stopped would keep its turn from it (states refused, 2026-12-31) */
+static int any_nested(void) { for (int i = 0; i < MAX_THREADS; i++) if (threads[i] && !threads[i]->finished && threads[i]->nest > 1) return 1; return 0; }
 static void freeze_note(void);
 static void give_token(KThread *self) { if (running == self) { running = NULL; wake_ready(); freeze_note(); } }
 /* the threads waiting for the token (they sort out among themselves who takes it) */
@@ -873,7 +888,7 @@ static void take_token(KThread *self) {
     if (w0) k_ev(4, running ? (uint32_t)running->index : 0xff, 0);
     const int frame = w0 && self->index == g_k_frame_thread, was = frame ? k_frame_at_set(K_AT_TOKEN) : 0;
     if (frame) frame_waits_since = w0;
-    while (!self->abandon && !(running == NULL && best_ready(self) && (!freeze_req || self->nest > 1))) {
+    while (!self->abandon && !(running == NULL && best_ready(self) && (!freeze_req || any_nested()))) {
         const int holder = running ? running->index : -1; const uint64_t h0 = frame ? now_ns() : 0;
         t_blocked[self->index] = 1; pthread_cond_wait(&tcv[self->index], &K); t_blocked[self->index] = 0;
         k_held();
@@ -900,7 +915,7 @@ void k_stats(void) {
 static void sched_point(KThread *self) {
     k_lock();
     if (running == self) {
-        if (freeze_req && self->nest <= 1) give_token(self);   /* a save state: stop here */
+        if (freeze_req && !any_nested()) give_token(self);   /* a save state: stop here */
         else for (int i = 0; i < MAX_THREADS; i++) { KThread *o = threads[i];
             if (o && o != self && o->ready && sched_prio(o) < sched_prio(self)) { give_token(self); break; } }
     }
@@ -1298,11 +1313,14 @@ void k_hang_report(void) {
         }
         {   /* the game's code addresses on its stack (return addresses, mostly): who waits, and for what */
             extern uint32_t g_text_lo, g_text_hi;
-            const uint32_t sp = t->cpu.r[13]; int shown = 0;
+            const CPU *deep = t->deep ? t->deep : &t->cpu;
+            uint32_t own_lo, own_hi; rt_decomp_range(&own_lo, &own_hi);
+            if (deep != &t->cpu) fprintf(stderr, " in a hook, at %08x (%08x)", deep->r[15], deep->r[14]);
+            const uint32_t sp = deep->r[13]; int shown = 0;
             for (uint32_t a = sp; a < sp + 0x200 && shown < 10 && g_text_hi > g_text_lo; a += 4) {
                 if (k_region_state(a) == 0) break;
                 const uint32_t w = rd32(a);
-                if (w >= g_text_lo && w < g_text_hi && (w & 3) == 0) { fprintf(stderr, "%s%08x", shown ? " " : " stack:", w); shown++; }
+                if (((w >= g_text_lo && w < g_text_hi) || (w >= own_lo && w < own_hi)) && (w & 3) == 0) { fprintf(stderr, "%s%08x", shown ? " " : " stack:", w); shown++; }
             }
         }
         fputc('\n', stderr);
@@ -1662,15 +1680,22 @@ static int parked_n;
 static void freeze_note(void) { if (freeze_req) pthread_cond_broadcast(&KF); }
 
 int k_freeze(int timeout_ms) {
+    { static int ms = -1; if (ms < 0) { const char *e = getenv("PWR_FREEZE_MS"); ms = e ? atoi(e) : 0; } if (ms) timeout_ms = ms; }   /* (a test: time to look with a debugger) */
     k_lock();
     freeze_req = 1;
     uint64_t dl = now_ns() + (uint64_t)timeout_ms * 1000000ull;
     for (;;) {
-        int nested = 0;
-        for (int i = 0; i < MAX_THREADS; i++) if (threads[i] && !threads[i]->finished && threads[i]->nest > 1) nested = 1;
-        if (!running && !nested) break;
+        if (!running && !any_nested()) break;
         if (running) { running->preempt = 1; __atomic_store_n(&running->cpu.budget, 0, __ATOMIC_RELAXED); }
-        if (now_ns() >= dl) { freeze_req = 0; wake_ready(); pthread_mutex_unlock(&K); return -1; }
+        if (now_ns() >= dl) {
+            for (int i = 0; i < MAX_THREADS; i++) if (threads[i] && !threads[i]->finished && (threads[i]->nest > 1 || threads[i] == running)) {
+                char w[112]; thread_where(threads[i], w, sizeof w);
+                fprintf(stderr, "state: thread k%d would not stop: %s, in %08x (%08x), %d deep\n", i, w, threads[i]->cpu.r[15], threads[i]->cpu.r[14], threads[i]->nest);
+            }
+            freeze_req = 0; wake_ready(); pthread_mutex_unlock(&K);
+            k_hang_report();
+            return -1;
+        }
         struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts); ts.tv_nsec += 2000000; if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
         pthread_cond_timedwait(&KF, &K, &ts); k_held();
     }

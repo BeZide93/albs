@@ -10,10 +10,13 @@
 #define FI_VTX_PA  0x18C60000u   /* after the picture: the recorded frames' vertex and index buffers copied, 512 KB each of three
                                     (then pica.c's two for the touch screen's, 128 KB each) */
 #define FI_VTX_AREA 0x00080000u
+#define FI_KEEP_PA 0x19000000u
+#define FI_KEEP_VA 0x20000000u   /* VRAM (6 MB) as it was before the game overwrote it (fi_hold); nothing of the 3DS's is there */
 
 typedef struct { uint32_t w[8]; uint32_t off, size; } FiCmd;
 
 void fi_set_enabled(int enabled);
+void fi_particles_install(void);   /* main.c, before the game runs */
 int  fi_enabled(void);
 extern int g_fi_replaying;
 extern volatile unsigned g_fi_pictures;
@@ -31,11 +34,16 @@ int fi_frame_menu(void);   /* the frame run again had the touch screen's menu dr
 int fi_frame_hud(void);    /* the frame run again had the touch screen's course HUD drawn into it (pica.c hud_replay) */
 uint32_t fi_remap_va(uint32_t va);    /* a GX command's output */
 uint32_t fi_remap_src(uint32_t va);   /* a GX command's input (moved when the frame makes it) */
+/* what a picture's moment was worked out from (fi_moment): the time it stands for, and when the frame N of then was done */
+typedef struct { double at, done; } FiAsked;
+FiAsked fi_asked_for(void);
 /* gsp.c gsp_fi_replay: the frame to run again (1, with its lock held until fi_replay_end) */
-int  fi_replay_begin(double t, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start);
+int  fi_replay_begin(double t, FiAsked asked, const uint8_t **arena, const FiCmd **cmds, int *ncmd, const SBuf **start);
 void fi_replay_end(void);
+void fi_forget(void);      /* state.c: another state goes into the game */
 /* main.c: the picture's moment now (0..1 between the last two frames; -1 none); video.c: a picture made lately */
-double fi_moment(void);
+double fi_moment(double shown);
+double fi_moment_new(double t);
 int  fi_has_picture(void);
 /* gsp.c: run the last frame again at moment t into FI_OUT_VA (on the GX worker); main.c asks and waits (ms) */
 int  gsp_fi_request(double t, int wait_ms, int more_ms);   /* 1 made, -1 begun but late, -2/0 not begun (behind the picture before / the game's commands) */

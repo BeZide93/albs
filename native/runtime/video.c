@@ -143,6 +143,7 @@ static int use_gl;   /* presenting with OpenGL (video_gl.c), not Vulkan */
 unsigned g_vid_acquire_fail, g_vid_present_fail, g_vid_presented; int g_vid_last_err;
 /* the main thread's waits in presenting (main.c's 2 s line): the last frame's fence, the next image, the present */
 double g_vid_wait_fence, g_vid_wait_acquire, g_vid_wait_present;
+unsigned g_vid_left_out;   /* pictures left out, none of the swapchain's images free (acquire_wait_ns; main.c's 2 s line) */
 /* the GPU's time on each presented frame's own work (the screens' scaling, the HUD, the menus, HDR, FXAA): two
    timestamps around its command buffer, read once its fence is done (main.c's 2 s line: the average and the longest) */
 double g_vid_gpu_ms, g_vid_gpu_max; unsigned g_vid_gpu_n;
@@ -306,11 +307,12 @@ static void display_line(void) {
 #endif
             ww, wh, dm.w, dm.h, dm.refresh_rate, d + 1, SDL_GetNumVideoDisplays(), name ? ": " : "", name ? name : "", dpi, layout_names[opt_layout], opt_window_aspect);
 }
+static int test_background(void);
 static void apply_fullscreen(void) {
 #if defined(__ANDROID__) || defined(__SWITCH__)
     return;   /* always the whole screen there (video_init) */
 #endif
-    SDL_SetWindowFullscreen(win, opt_fs == 1 ? SDL_WINDOW_FULLSCREEN_DESKTOP : opt_fs == 2 ? SDL_WINDOW_FULLSCREEN : 0);
+    SDL_SetWindowFullscreen(win, opt_fs == 1 || (opt_fs && test_background()) ? SDL_WINDOW_FULLSCREEN_DESKTOP : opt_fs == 2 ? SDL_WINDOW_FULLSCREEN : 0);
     if (display_told) display_line();   /* (the first comes once the graphics are open: the window is still being made here) */
 }
 /* A window to go fullscreen is made hidden and shown once it is: made at its windowed size, it showed for two frames
@@ -320,11 +322,46 @@ static Uint32 hidden_until_fullscreen(void) {
 #if defined(__ANDROID__) || defined(__SWITCH__)
     return 0;
 #else
-    return opt_fs ? SDL_WINDOW_HIDDEN : 0;
+    return opt_fs || test_background() ? SDL_WINDOW_HIDDEN : 0;
 #endif
 }
-static void show_fullscreen(void) {
+/* PWR_TEST_BACKGROUND=1 (tests on a PC somebody is using): the window is made hidden and stays below every other window from
+   the first moment it shows, whatever asks for it to come up; it never becomes the active one, nor shows on the taskbar.
+   (2026-12-30: sent there only once it was up, it lay in front of what the user was doing for up to seconds) */
+#ifdef _WIN32
+static int test_background(void) {
+    static int on = -1;
+    if (on < 0) { const char *e = getenv("PWR_TEST_BACKGROUND"); on = e && *e == '1'; }
+    return on;
+}
+static WNDPROC back_next;
+static LRESULT CALLBACK back_proc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
+    if (m == WM_WINDOWPOSCHANGING) {
+        WINDOWPOS *p = (WINDOWPOS *)lp;
+        p->hwndInsertAfter = HWND_BOTTOM; p->flags = (p->flags & ~(UINT)SWP_NOZORDER) | SWP_NOACTIVATE;
+    }
+    if (m == WM_MOUSEACTIVATE) return MA_NOACTIVATE;
+    return CallWindowProcW(back_next, h, m, wp, lp);
+}
+static void show_behind(void) {
+    SDL_SysWMinfo wi; SDL_VERSION(&wi.version);
+    if (!SDL_GetWindowWMInfo(win, &wi)) return;   /* (stays hidden) */
+    HWND h = wi.info.win.window;
+    if ((WNDPROC)GetWindowLongPtrW(h, GWLP_WNDPROC) != back_proc) {
+        SetWindowLongPtrW(h, GWL_EXSTYLE, GetWindowLongPtrW(h, GWL_EXSTYLE) | WS_EX_NOACTIVATE);
+        back_next = (WNDPROC)SetWindowLongPtrW(h, GWLP_WNDPROC, (LONG_PTR)back_proc);
+    }
+    SetWindowPos(h, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);   /* (down while hidden, then shown: never up at its old place) */
+    SetWindowPos(h, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+}
+#else
+static int test_background(void) { return 0; }
+static void show_behind(void) {}
+#endif
+/* the window made hidden, or hidden since: up, and in front (but in a test) */
+static void show_window(void) {
 #if !defined(__ANDROID__) && !defined(__SWITCH__)
+    if (test_background()) { show_behind(); return; }
     SDL_ShowWindow(win);
     SDL_RaiseWindow(win);
 #endif
@@ -625,15 +662,18 @@ double video_display_hz(void) {
    Faster than the display: mailbox (frames replaced, the game never waits for it), else FIFO. Without V-Sync: mailbox,
    else immediate (tearing). */
 static VkPresentModeKHR sc_present_mode;   /* the swapchain's (create_swapchain) */
-static VkPresentModeKHR present_mode(void) {
+static VkPresentModeKHR present_mode_at(int fps) {
     const double hz = video_display_hz();
-    if (opt_vsync && (target_fps <= 60 || (hz > 0 && target_fps <= hz + 1))) return VK_PRESENT_MODE_FIFO_KHR;
+    if (opt_vsync && (fps <= 60 || (hz > 0 && fps <= hz + 1))) return VK_PRESENT_MODE_FIFO_KHR;
     VkPresentModeKHR modes[16]; uint32_t n = 16;
     if (vkGetPhysicalDeviceSurfacePresentModesKHR(phys, surf, &n, modes) != VK_SUCCESS && n == 0) return VK_PRESENT_MODE_FIFO_KHR;
     for (uint32_t i = 0; i < n; i++) if (modes[i] == VK_PRESENT_MODE_MAILBOX_KHR) return VK_PRESENT_MODE_MAILBOX_KHR;
     if (!opt_vsync) for (uint32_t i = 0; i < n; i++) if (modes[i] == VK_PRESENT_MODE_IMMEDIATE_KHR) return VK_PRESENT_MODE_IMMEDIATE_KHR;
     return VK_PRESENT_MODE_FIFO_KHR;
 }
+static VkPresentModeKHR present_mode(void) { return present_mode_at(target_fps); }
+/* whether a picture faster than the display has to wait for it: V-Sync, or a driver with FIFO alone (main.c rate_now) */
+int video_waits_for_display(int fps) { return opt_vsync || (swap && present_mode_at(fps) == VK_PRESENT_MODE_FIFO_KHR); }
 /* the frame rate (also while playing: the overlay's Frame rate) */
 static void gl_interval(void);
 void video_set_fps(int fps) {
@@ -879,6 +919,20 @@ static int create_swapchain(void) {
 }
 
 static int present_due = 1;   /* a picture wanted whether or not the game made a new one (present_wanted) */
+/* How long video_frame waits for a swapchain image. On Linux the loop has no display clock (main.c next_tick), it ticks by the
+   PC's; each refresh the compositor leaves out (gamescope, now and then; about one a second while it records) and a display a
+   little under 60 Hz put one more picture into the FIFO queue. At 60 FPS, where the loop's tick is the game's VBlank, a full
+   queue held that VBlank up for most of every tick, and each refresh left out from then on was a frame the game lost (#43,
+   found and first fixed by schakko2 on a Steam Deck). There a picture with no image free is left out and the game keeps its
+   60; the queue is one shorter after it. Above 60 the VBlanks have a thread of their own and the wait holds the loop to the
+   display, as wanted (present_mode_at; not in fast-forward); the launcher takes the display's pace here too. PWR_PRESENT_WAIT=1: waits (a test). */
+static uint64_t acquire_wait_ns(void) {
+#if defined(__linux__) && !defined(__ANDROID__)
+    static int wait = -1; if (wait < 0) wait = getenv("PWR_PRESENT_WAIT") != NULL;
+    if (!wait && (target_fps <= 60 || video_fast_forward()) && sc_present_mode == VK_PRESENT_MODE_FIFO_KHR && !albw_overlay_launcher_mode()) return 2000000;
+#endif
+    return UINT64_MAX;
+}
 static int recreate_surface(void);
 /* the swapchain again (a new size, V-Sync, HDR...); with a new window surface due, that surface first */
 static int recreate_swapchain(void) {
@@ -1085,7 +1139,8 @@ static int vk_open(int win_w, int win_h, int probe) {
         return -1;
     }
     SDL_SetWindowMinimumSize(win, BOT_W, SCR_H);
-    if (opt_fs) { apply_fullscreen(); show_fullscreen(); }
+    if (opt_fs) apply_fullscreen();
+    if (opt_fs || test_background()) show_window();
     unsigned ne = 0; SDL_Vulkan_GetInstanceExtensions(win, &ne, NULL);
     const char *exts[20]; if (ne > 16) ne = 16; SDL_Vulkan_GetInstanceExtensions(win, &ne, exts);
     int has_portability_enum = 0;
@@ -1398,7 +1453,8 @@ static int gl_open(int win_w, int win_h) {
 #endif
     if (!win) { snprintf(gl_error, sizeof gl_error, "%s", SDL_GetError()); fprintf(stderr, "video: OpenGL window: %s\n", gl_error); return -1; }
     SDL_SetWindowMinimumSize(win, BOT_W, SCR_H);
-    if (opt_fs) { apply_fullscreen(); show_fullscreen(); }
+    if (opt_fs) apply_fullscreen();
+    if (opt_fs || test_background()) show_window();
     if (vgl_init(win, gl_error, sizeof gl_error)) { fprintf(stderr, "video: OpenGL: %s\n", gl_error); return -1; }
     use_gl = 1;
     gl_interval();
@@ -1610,7 +1666,7 @@ void video_set_display(const char *name) {
 }
 /* the launcher (albw/launcher.cpp): its window hides while the game runs; the file dialog's owner */
 int video_gl(void) { return use_gl; }
-void video_show(int on) { if (!win) return; if (on) { SDL_ShowWindow(win); SDL_RaiseWindow(win); } else SDL_HideWindow(win); }
+void video_show(int on) { if (!win) return; if (on) show_window(); else SDL_HideWindow(win); }
 SDL_Window *video_window(void) { return win; }
 void video_set_vsync(int on) { opt_vsync = on != 0; gl_interval(); if (swap) recreate_swapchain(); }
 /* the 3D resolution: 1..10, or 0 to follow the window: the 240-line multiple nearest the top screen's height as shown
@@ -2192,6 +2248,12 @@ static int gl_frame(int dw, int dh, const ScreenSource *top, const ScreenSource 
    the paper white, peak, knee and desaturation it used: hdr_dump_<n>.txt, _game.rgba and _ui.rgba in the working folder.
    tools/dev/hdr_sim.py works out the HDR picture from them for any settings (2026-11-15: an HDR10 window's screen
    captures look washed out, so the output itself cannot be judged from one) */
+/* (memory the processor reads quickly, where there is some: read from the other kind, a picture of 1772x677 held the loop up for some
+   37 ms on an integrated GPU, and the pictures between came out as the game's own frames two and three times; 2026-12-30) */
+static uint32_t dump_mem_type(uint32_t bits) {
+    const uint32_t t = mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT | VK_MEMORY_PROPERTY_HOST_CACHED_BIT);
+    return t != UINT32_MAX ? t : mem_type(bits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+}
 static VkBuffer dump_buf; static VkDeviceMemory dump_mem; static uint8_t *dump_ptr; static VkDeviceSize dump_size;
 static float dump_paper, dump_peak = -1, dump_knee, dump_desat;   /* dump_peak >= 0: copies recorded this frame, written after it */
 static int dump_wanted(void) {   /* 1 when a dump time has come (each once) */
@@ -2217,7 +2279,7 @@ static int dump_record(void) {   /* the copies, into this frame's command buffer
         if (vkCreateBuffer(dev, &bi, NULL, &dump_buf) != VK_SUCCESS) return 0;
         VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, dump_buf, &mr);
         VkMemoryAllocateInfo ai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
-            .memoryTypeIndex = mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) };
+            .memoryTypeIndex = dump_mem_type(mr.memoryTypeBits) };
         if (vkAllocateMemory(dev, &ai, NULL, &dump_mem) != VK_SUCCESS) { vkDestroyBuffer(dev, dump_buf, NULL); dump_buf = VK_NULL_HANDLE; return 0; }
         vkBindBufferMemory(dev, dump_buf, dump_mem, 0);
         if (vkMapMemory(dev, dump_mem, 0, 2 * one, 0, (void **)&dump_ptr) != VK_SUCCESS) return 0;
@@ -2240,7 +2302,7 @@ static int dump_record_sdr(void) {
         if (vkCreateBuffer(dev, &bi, NULL, &dump_buf) != VK_SUCCESS) return 0;
         VkMemoryRequirements mr; vkGetBufferMemoryRequirements(dev, dump_buf, &mr);
         VkMemoryAllocateInfo ai = { .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size,
-            .memoryTypeIndex = mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) };
+            .memoryTypeIndex = dump_mem_type(mr.memoryTypeBits) };
         if (vkAllocateMemory(dev, &ai, NULL, &dump_mem) != VK_SUCCESS) { vkDestroyBuffer(dev, dump_buf, NULL); dump_buf = VK_NULL_HANDLE; return 0; }
         vkBindBufferMemory(dev, dump_buf, dump_mem, 0);
         if (vkMapMemory(dev, dump_mem, 0, 2 * one, 0, (void **)&dump_ptr) != VK_SUCCESS) return 0;
@@ -2851,7 +2913,8 @@ int video_frame(void) {
     vk_push_reset(&push_arena);   /* the last frame's sets are done with */
     uint32_t idx;
     stage_set(STAGE_MAIN, "waiting for the next swapchain image");
-    VkResult r = vkAcquireNextImageKHR(dev, swap, UINT64_MAX, sem_acquire, VK_NULL_HANDLE, &idx);
+    const uint64_t acquire_ns = acquire_wait_ns();
+    VkResult r = vkAcquireNextImageKHR(dev, swap, acquire_ns, sem_acquire, VK_NULL_HANDLE, &idx);
 #ifdef __APPLE__
     if (export_metal && (r == VK_SUCCESS || r == VK_SUBOPTIMAL_KHR)) {   /* MoltenVK: the drawable now, outside the queue (export_metal) */
         stage_set(STAGE_MAIN, "waiting for the window's next drawable (CAMetalLayer)");
@@ -2862,6 +2925,7 @@ int video_frame(void) {
 #endif
     stage_set(STAGE_MAIN, stage_was);
     g_vid_wait_acquire += wait_clock() - w1;
+    if (acquire_ns != UINT64_MAX && (r == VK_TIMEOUT || r == VK_NOT_READY)) { g_vid_left_out++; present_due = 1; return 1; }   /* (shown at the next tick; the fence stays signaled, sem_acquire unused) */
     if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) { g_vid_acquire_fail++; g_vid_last_err = r; }
     if (r == VK_ERROR_OUT_OF_DATE_KHR) return recreate_swapchain() ? frame_failed("a swapchain in place of one out of date") : 1;
     if (r == VK_ERROR_SURFACE_LOST_KHR) { surface_reset = 1; return 1; }

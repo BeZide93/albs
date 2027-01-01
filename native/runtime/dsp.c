@@ -19,6 +19,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
+#include <stdatomic.h>
 
 #define HDR(id, normal, translate) (((uint32_t)(id) << 16) | ((normal) << 6) | (translate))
 #define DSP_REGION0 0x1FF50000u
@@ -387,6 +389,21 @@ static volatile int a_block = 512;
 #define FADE 256u
 static volatile float volume = 1.f;   /* the settings overlay's Volume (--volume) */
 void dsp_set_volume(float v) { volume = v < 0 ? 0 : v > 1 ? 1 : v; }
+/* the sound going out (after the Volume), for the menu's meter: each channel's loudest sample since the menu last looked, and
+   the last block's loudness (RMS), both of 32767 */
+static atomic_int a_peak[2], a_rms[2];
+void dsp_levels(float peak[2], float rms[2]) {
+    for (int c = 0; c < 2; c++) { peak[c] = (float)atomic_exchange(&a_peak[c], 0) / 32767.f; rms[c] = (float)atomic_load(&a_rms[c]) / 32767.f; }
+}
+static void out_levels(const int16_t *s, int frames) {
+    int pk[2] = { 0, 0 }; double sq[2] = { 0, 0 };
+    for (int i = 0; i < frames; i++) for (int c = 0; c < 2; c++) { const int v = abs(s[2 * i + c]); if (v > pk[c]) pk[c] = v; sq[c] += (double)v * v; }
+    for (int c = 0; c < 2; c++) {
+        int old = atomic_load(&a_peak[c]);
+        while (pk[c] > old && !atomic_compare_exchange_weak(&a_peak[c], &old, pk[c])) {}
+        atomic_store(&a_rms[c], frames > 0 ? (int)sqrt(sq[c] / frames) : 0);
+    }
+}
 static void audio_cb(void *u, Uint8 *stream, int len) {
     (void)u; int16_t *o = (int16_t *)stream; int n = len / 4; static int playing; const float g = volume;
     {   /* PWR_AUDIO_LATE=<n>:<ms> (a test): every n-th call that much late, as with a device whose signals come unevenly */
@@ -407,6 +424,7 @@ static void audio_cb(void *u, Uint8 *stream, int len) {
         if (playing && rtail != rhead) { o[2 * i] = (int16_t)(ring[rtail % RING][0] * g); o[2 * i + 1] = (int16_t)(ring[rtail % RING][1] * g); rtail++; }
         else { if (playing) a_underruns++; o[2 * i] = o[2 * i + 1] = 0; playing = 0; }
     }
+    out_levels((const int16_t *)stream, len / 4);
 }
 
 void dsp_close_wav(void) {   /* also main.c, which ends without atexit on Linux */

@@ -40,7 +40,7 @@ using Update = LauncherSnapshot::Update;
 
 // what the keys can be on, on every page of it
 enum Item { ItemPlay, ItemFiles, ItemMods, ItemReport, ItemSync, ItemUpdate, ItemDiscord, ItemCoffee, ItemSettings, ItemQuit, ItemBack,
-            ItemGame, ItemCode, ItemImportCode, ItemAndroid, ItemSaves, ItemSavesNo, ItemSavesFolder, ItemAlbwNative, ItemFolder, ItemInstall, ItemNews, ItemWindow, ItemList };
+            ItemGame, ItemCode, ItemAndroid, ItemSaves, ItemSavesNo, ItemSavesFolder, ItemStray, ItemAlbwNative, ItemFolder, ItemInstall, ItemNews, ItemWindow, ItemList };
 int item = ItemPlay;
 float S = 1.f;   // the scale
 Rows::Keys* keys = nullptr;
@@ -424,7 +424,7 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
         const bool copies = importing && l.import_what == 0, failed = l.import_what == 0 && l.import_bad && !l.import_note.empty();
         std::vector<Button_> buttons;
 #ifndef __SWITCH__
-        buttons.push_back({ItemGame, game ? "Change" : "Choose", !importing});
+        buttons.push_back({ItemGame, game ? "Change" : "Choose", !importing && l.code != Code::Building});
 #endif
         const std::string line = copies || failed ? l.import_note : l.game.empty() ? "Not chosen yet." : !l.game_note.empty() ? l.game_note : l.game;
         if (card(Icon::Box, of, line, failed || (!l.game.empty() && !game) ? Bad : game && !copies ? Good : Plain, buttons, failed ? l.import_note : more, copies ? l.import_progress : -2.f) == ItemGame)
@@ -435,17 +435,23 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
         static constexpr const char* states[] = {"Not built yet.", "Ready.", "Built by another version: build it again.", "Building", "The build failed.", "Built from another release: build it again."};
         const bool building = l.code == Code::Building, ready = l.code == Code::Ready, copies = importing && l.import_what == 1;
         std::string line = states[static_cast<int>(l.code)], more = "The game's code, made into a program for this computer from your copy: once, a few minutes. It stays on this computer.";
+#ifdef __ANDROID__
+        more = "The game's code, made into a program for this device from your copy: once, in about 10 minutes (longer on a slower one), and again when a new version needs it. You can use other apps meanwhile.";
+#endif
         std::vector<Button_> buttons;
         if (building) {
             buttons.push_back({ItemCode, "Cancel"});
             if (!l.code_note.empty()) line = l.code_note;
         } else if (l.can_build) {
             buttons.push_back({ItemCode, l.code == Code::Missing ? "Build" : "Build again", game && !importing});
-            if (l.can_import_code) buttons.push_back({ItemImportCode, "Import", !importing});
             if (!l.code_note.empty()) line = ready ? l.code_note : line + " " + l.code_note;
             if (l.code == Code::Failed && !l.code_note.empty()) more = l.code_note;
+#ifdef __ANDROID__
+            if (l.can_import_code) buttons.push_back({ItemAndroid, "From a PC", !importing});   // (one a PC built)
+            if (copies || (l.import_what == 1 && !l.import_note.empty())) line = l.import_note;
+#endif
             if (ready && !l.direct.empty()) more += " To play without this screen, start " + l.direct + " in the program's folder.";
-        } else {   // Android and the Switch: a PC builds it
+        } else {   // the Switch, and an Android app without the build tools: a PC builds it
 #ifdef __SWITCH__
             more = "Build it on a PC: in A Link Between Screens for Windows or Linux, choose the same game file and Build for Android under Game files (the Switch runs the same code). Copy the "
                    "recomp-android folder it makes (in its user/albw folder) to switch/alinkbetweenscreens/user/albw on the SD card, then start this again.";
@@ -453,19 +459,18 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
             more = "Build it on a PC: in A Link Between Screens for Windows or Linux, choose the same game file and Build for Android under Game files. Then put the recomp-android folder it makes (in its "
                    "user/albw folder) on this device and choose it here, or copy it into this app's user/albw folder.";
             if (l.can_import_code) buttons.push_back({ItemCode, ready ? "Import again" : "Import", !importing});
-
+            if (copies || (l.import_what == 1 && !l.import_note.empty())) line = l.import_note;
 #endif
         }
-        if (l.can_import_code && (copies || (l.import_what == 1 && l.import_bad))) line = l.import_note;
         const float part = building ? (l.progress >= 0.f ? l.progress : -1.f) : copies ? l.import_progress : -2.f;
         const int chosen = card(Icon::Chip, "The game's code", line, ready ? Good : building || copies || l.code == Code::Missing ? Plain : Bad, buttons, more, part);
-        if (chosen == ItemImportCode) Act(Kind::LauncherImportCode);
-        else if (chosen == ItemCode)
+        if (chosen == ItemAndroid) Act(Kind::LauncherImportCode);
+        if (chosen == ItemCode)
             Act(building ? Kind::LauncherCancel : l.can_build ? Kind::LauncherBuild : Kind::LauncherImportCode);
     }
     if (l.android_build) {   // the Android app's, built here for it
-        const std::string more = l.android_note.empty() ? "The game's code for A Link Between Screens on Android and the Switch, from the same game file: a few minutes, then copied to the phone or handheld." : l.android_note;
-        if (card(Icon::Chip, "The game's code for Android (optional)", l.android_note.empty() ? "For a phone, a handheld or a Switch." : l.android_note, Plain, {{ItemAndroid, "Build", game && l.code != Code::Building}}, more) == ItemAndroid)
+        const std::string more = l.android_note.empty() ? "The Android app builds the game's code itself. For a Switch, or a phone that can't build it, this computer does, from the same game file: a few minutes, then copied there." : l.android_note;
+        if (card(Icon::Chip, "The game's code for a Switch or a phone (optional)", l.android_note.empty() ? "Phones build it themselves; a Switch needs it from here." : l.android_note, Plain, {{ItemAndroid, "Build", game && l.code != Code::Building}}, more) == ItemAndroid)
             Act(Kind::LauncherBuildAndroid);
     }
     // saves from a 3DS or an emulator, in place of the ones here
@@ -499,6 +504,10 @@ void Overlay::DrawFiles(const LauncherSnapshot& l) {
             if (hit == ItemSavesFolder) Act(Kind::LauncherSavesFolder);
         }
     }
+    if (!l.stray_saves.empty() && l.saves != Saves::Confirm &&
+        card(Icon::Box, "Newer saves in the old folder", "Last saved " + l.stray_saves + ".", Bad, {{ItemStray, "Import", l.saves != Saves::Searching}},
+             "In version 1.0.0, loading an older save state made the game save in user/native-save/savedata, which it doesn't read. Import them to go on from there. You are asked before anything is replaced.") == ItemStray)
+        Act(Kind::LauncherImportStray), item = ItemSaves;
 #if !defined(__ANDROID__) && !defined(__SWITCH__)
     if (l.albw_native_saves && card(Icon::Box, "Saves from albw-native", "They are on this computer.", Plain, {{ItemAlbwNative, "Import", l.saves != Saves::Searching && l.saves != Saves::Confirm}},   // (#46)
                                     "The other PC port's saves, in place of the ones here. You are asked before anything is replaced.") == ItemAlbwNative)
@@ -635,9 +644,14 @@ void Overlay::DrawHome(const LauncherSnapshot& l) {
         if (l.import_bad && !l.import_note.empty()) say = l.import_note, color = S_::Bad;
     } else if (!game) say = l.game_note, color = S_::Bad;
     else if (building) say = l.code_note.empty() ? "Building the game's code from your copy." : l.code_note;
+    else if (l.code == Code::Failed && l.code_note == "Canceled.") say = "The build was canceled.";
     else if (l.code == Code::Failed) say = "The build failed. " + l.code_note, color = S_::Bad;
     else if (l.code != Code::Ready && !l.can_build) say = "The game's code comes from a PC: Game files says how.";
+#ifdef __ANDROID__
+    else if (l.code == Code::Missing) say = "The game's code is built once from your copy, in about 10 minutes. You can use other apps meanwhile.";
+#else
     else if (l.code == Code::Missing) say = "The game's code is built once from your copy, in a few minutes. Then you can play.";
+#endif
     else if (l.code != Code::Ready) say = "The game's code has to be built again for this version, in a few minutes.";
     else if (!seed.empty()) say = "Randomizer: " + seed, color = S_::Gold;
     else say = std::string("Running from your own copy (Nintendo 3DS, ") + ReleaseName() + ").";
@@ -684,6 +698,15 @@ void Overlay::DrawHome(const LauncherSnapshot& l) {
         const std::string text = l.sync == LauncherSnapshot::Sync::Conflict ? "Save sync: choose which save to keep" : "Save sync: " + l.sync_text;
         const float sw = std::min(size.x - 80.f * S, Look::Measure(Face::SemiBold, small, text).x + 36.f * S);
         if (Button(d, ItemSync, text, {cx - sw * .5f, y}, {sw, 32.f * S}, Look_::Secondary, Icon::None, small)) return OpenTab(TabGameplay, false);
+    }
+    if (!l.stray_saves.empty()) {   // newer saves than the game reads (LauncherSnapshot::stray_saves): said here, before Play
+        y += (sync ? 40.f : 30.f + 10.f) * S;
+        const std::string text = "Newer saves were found in the old folder (" + l.stray_saves + ")";
+        const float sw = std::min(size.x - 80.f * S, Look::Measure(Face::SemiBold, small, text).x + 36.f * S);
+        if (Button(d, ItemStray, text, {cx - sw * .5f, y}, {sw, 32.f * S}, Look_::Secondary, Icon::None, small)) {
+            screen = Screen::Files, item = ItemStray;
+            return;
+        }
     }
 
     const float bz = 36.f * S, by = 18.f * S;

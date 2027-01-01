@@ -205,6 +205,54 @@ const char *albw_android_native_libs(void) {
     return dir;
 }
 
+const char *albw_android_build_program(void) {
+    static char path[4200];
+    static int looked;
+    if (!looked && albw_android_native_libs()[0]) {
+        looked = 1;
+        snprintf(path, sizeof path, "%s/libalbw_build.so", albw_android_native_libs());
+        if (access(path, X_OK)) path[0] = 0;
+    }
+    return path;
+}
+
+const char *albw_android_build_folder(void) {
+    static char dir[4096];
+    if (!dir[0]) {
+        const char *internal = SDL_AndroidGetInternalStoragePath();
+        snprintf(dir, sizeof dir, "%s/build-tools", internal ? internal : ".");
+    }
+    return dir;
+}
+
+void albw_android_work(const char *text, int percent) {
+    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();   /* (SDL attaches the calling thread) */
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    if (!env || !activity) return;
+    jclass cls = (*env)->GetObjectClass(env, activity);
+    jmethodID work = (*env)->GetMethodID(env, cls, "work", "(Ljava/lang/String;I)V");
+    jstring t = text ? (*env)->NewStringUTF(env, text) : NULL;
+    if (work) (*env)->CallVoidMethod(env, activity, work, t, (jint)percent);
+    else fprintf(stderr, "android: AlbwActivity.work is missing\n");
+    jni_failed(env);
+    if (t) (*env)->DeleteLocalRef(env, t);
+    (*env)->DeleteLocalRef(env, cls);
+    (*env)->DeleteLocalRef(env, activity);
+}
+
+unsigned albw_android_compile_jobs(void) {
+    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
+    jobject activity = (jobject)SDL_AndroidGetActivity();
+    if (!env || !activity) return 1;
+    jclass cls = (*env)->GetObjectClass(env, activity);
+    jmethodID method = (*env)->GetMethodID(env, cls, "compileJobs", "()I");
+    jint jobs = method ? (*env)->CallIntMethod(env, activity, method) : 1;
+    if (jni_failed(env) || jobs < 1) jobs = 1;
+    (*env)->DeleteLocalRef(env, cls);
+    (*env)->DeleteLocalRef(env, activity);
+    return (unsigned)jobs;
+}
+
 void albw_android_pick_gpu_driver(void) {
     JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
     jobject activity = (jobject)SDL_AndroidGetActivity();
@@ -231,29 +279,6 @@ void albw_android_pick_import(int what, const char *folder) {
     if (to) (*env)->DeleteLocalRef(env, to);
     (*env)->DeleteLocalRef(env, cls);
     (*env)->DeleteLocalRef(env, activity);
-}
-
-int albw_android_prepare_recompiler(char *out, size_t size) {
-    JNIEnv *env = SDL_AndroidGetJNIEnv();
-    jobject activity = SDL_AndroidGetActivity();
-    if (!env || !activity) return 0;
-    jclass cls = (*env)->GetObjectClass(env, activity);
-    jmethodID prepare = (*env)->GetMethodID(env, cls, "prepareRecompiler", "()Ljava/lang/String;");
-    jstring path = prepare ? (*env)->CallObjectMethod(env, activity, prepare) : NULL;
-    if (jni_failed(env)) path = NULL;
-    int ok = 0;
-    if (path) {
-        const char *s = (*env)->GetStringUTFChars(env, path, NULL);
-        if (s) {
-            ok = strlen(s) < size && *s;
-            if (ok) snprintf(out, size, "%s", s);
-            (*env)->ReleaseStringUTFChars(env, path, s);
-        }
-        (*env)->DeleteLocalRef(env, path);
-    }
-    (*env)->DeleteLocalRef(env, cls);
-    (*env)->DeleteLocalRef(env, activity);
-    return ok;
 }
 
 void albw_android_open_url(const char *url) {
