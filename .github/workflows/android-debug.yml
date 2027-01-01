@@ -59,6 +59,24 @@ jobs:
           ALBW_ZSTD: ${{ runner.temp }}/zstd
           ALBW_PNG: ${{ runner.temp }}/png
         run: ./gradlew --no-daemon :app:assembleDebug -Palbw.jobs=3
+      - name: Check the offline tools inside the APK
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, io, pathlib, zipfile
+          lib = 'lib/arm64-v8a/'
+          folder = 'kit/recomp/tools/albw/recomp/'
+          apk, = pathlib.Path('native/android/app/build/outputs/apk/debug').glob('*.apk')
+          with zipfile.ZipFile(apk) as app:
+              for name in ('albw_build', 'albw_ticks', 'albw_zig', 'capstone', 'python3.14'):
+                  with app.open(lib + 'lib' + name + '.so') as binary:
+                      assert binary.read(4) == b'\x7fELF', name
+              with zipfile.ZipFile(io.BytesIO(app.read(lib + 'libalbw_build_files.so'))) as kit:
+                  assert kit.read(folder + 'build_module.py')
+                  decomp = kit.read(folder + 'decomp.bin')
+                  flow = kit.read(folder + 'decomp.flow')
+                  assert decomp.startswith(b'ALBSDCMP')
+                  assert flow[:37] == b'FLOW1' + hashlib.sha256(decomp + flow[37:]).digest()
+          PYTHON
       - uses: actions/upload-artifact@v4
         with:
           name: albs-android-arm64-debug

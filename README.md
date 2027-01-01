@@ -411,6 +411,9 @@ cd native/android
 ```
 
 The script packages Zig, Python and Capstone with the recompiler and `decomp.bin`.
+For the USA release it also analyzes the decompiled functions once and includes the result in `decomp.flow`.
+The app checks that this file matches the bundled decomp before using it. Europe and Japan skip both files.
+After an interruption during compilation, the app verifies the generated sources before resuming the build.
 Without `-Palbw.tools` the app takes only game code that a PC built.
 
 `ALBW_ANDROID_KEYSTORE`, `ALBW_ANDROID_KEYSTORE_PASS` and `ALBW_ANDROID_KEY_ALIAS` sign it with your

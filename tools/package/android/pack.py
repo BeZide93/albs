@@ -36,6 +36,7 @@ def zig_files(zig):
 
 
 def main():
+    import decomp_code
     python, zig, capstone = (pathlib.Path(p) for p in sys.argv[1:4])
     version, out = sys.argv[4], pathlib.Path(sys.argv[5])
     lib, licenses = out / 'lib' / 'arm64-v8a', out / 'licenses'
@@ -59,9 +60,13 @@ def main():
         kit = [('zig/' + name, path) for path, name in zig_files(zig)]
         kit += [('recomp/' + line, REPO / line) for line in
                 (row.strip() for row in (RECOMP / 'bundle_files.txt').read_text().splitlines()) if line and not line.startswith('#')]
+        # Analyze only the source-built US decomp here. Android still verifies and analyzes the player's own dump.
+        flow = out / 'decomp.flow'
+        flow.write_bytes(decomp_code.encode_flow(decomp_code.Code(*decomp_code.header())))
+        kit.append(('recomp/tools/albw/recomp/decomp.flow', flow))
         for name, path in kit:
             data = path.read_bytes()
-            if name.startswith('recomp/') and path.suffix != '.bin':
+            if name.startswith('recomp/') and path.suffix not in ('.bin', '.flow'):
                 data = data.replace(b'\r\n', b'\n')
             digest.update(name.encode() + b'\0' + data)
             put('kit/' + name, data, True)
@@ -73,7 +78,6 @@ def main():
     for name, path in (('Python', standard / 'LICENSE.txt'), ('Zig', zig / 'LICENSE'), ('LLVM', zig / 'lib' / 'libcxx' / 'LICENSE.TXT'),
                        ('Capstone', capstone / 'LICENSE.TXT')):
         shutil.copy(path, licenses / ('LICENSE-%s.txt' % name))
-    import decomp_code
     (out / 'decomp.txt').write_text(decomp_code.identity() + '\n')
     (out / 'version.txt').write_text(version + '\n')
 
