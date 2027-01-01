@@ -22,6 +22,8 @@ jobs:
       - name: Install Android toolchain
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.3.13750724' 'cmake;3.31.6'
+      - name: Install Capstone for decompilation and packaging
+        run: python3 -m pip install capstone==5.0.9
       - name: Cache the USA decompilation
         id: decomp
         uses: actions/cache@v4
@@ -42,7 +44,6 @@ jobs:
           python3 tools/albw/decomp.py --clang clang-23 --jobs 3
       - name: Package the offline ARM64 compiler
         run: |
-          python3 -m pip install capstone==5.0.9
           ANDROID_NDK="$ANDROID_HOME/ndk/27.3.13750724" bash tools/package/android_tools.sh "$RUNNER_TEMP/albs-tools"
       - name: Fetch native dependencies
         working-directory: ${{ runner.temp }}
