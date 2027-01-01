@@ -60,6 +60,9 @@ SAME(pages, pages);
 SAME(mem, mem);
 #undef SAME
 
+extern "C" uint32_t k_region_state(uint32_t addr);
+extern "C" void rt_decomp_range(uint32_t* lo, uint32_t* hi);
+
 namespace {
 
 const AlbwAot::Module* module;
@@ -125,6 +128,17 @@ bool WriteExclusive64(void*, uint32_t a, uint64_t v, uint64_t expected) {
                  why, c->r[15], c->thumb ? "Thumb" : "ARM", c->r[0], c->r[1], c->r[2], c->r[3], c->r[4],
                  c->r[5], c->r[6], c->r[7], c->r[8], c->r[9], c->r[10], c->r[11], c->r[12], c->r[13],
                  c->r[14]);
+    {   // the game's functions on its stack (what looks like a return address), the innermost first
+        uint32_t lo, hi;
+        rt_decomp_range(&lo, &hi);
+        std::fprintf(stderr, "    stack:");
+        for (uint32_t a = c->r[13] & ~3u, n = 0; a < (c->r[13] | 0xFFFu) + 0x1000u && n < 28 && k_region_state(a); a += 4) {
+            uint32_t v;
+            std::memcpy(&v, g_mem + a, 4);
+            if ((v >= lo && v < hi) || v - module->text_base < module->text_size) { std::fprintf(stderr, " %08x", v); n++; }
+        }
+        std::fputc('\n', stderr);
+    }
     if (std::getenv("PWR_PEEK")) {      // (a test) what the registers point to
         for (int i = 0; i < 15; ++i) {
             const uint32_t a = c->r[i] & ~3u;
@@ -162,11 +176,11 @@ std::vector<std::pair<uint32_t, uint32_t>> quiet_spans;   // functions turned of
 uint32_t hook_pc = 0xFFFFFFFFu;
 void (*hook_fn)(CPU*) = nullptr;   // code put in memory on purpose (Samus Returns' suit swap stub): interpreted silently
 // more hooks (rt_add_call_hook): a few entries, checked only when the pc's low bits match one of them
-constexpr int kMaxHooks = 64;
+constexpr int kMaxHooks = 224;
 uint32_t hook_pcs[kMaxHooks];
 void (*hook_fns[kMaxHooks])(CPU*);
 int hook_count;
-uint64_t hook_bits;   // bit (pc >> 2) & 63 of each hooked pc
+uint64_t hook_bits[16];   // bit (pc >> 2) & 1023 of each hooked pc
 
 void NoteMissing(const CPU* c) {
     const uint32_t at = c->r[15] | c->thumb;
@@ -240,7 +254,7 @@ extern "C" int rt_add_call_hook(uint32_t pc, void (*fn)(CPU*)) {
         std::fprintf(stderr, "native: a hook at %08x, where the native code has no entry: it never runs\n", pc);
     }
     hook_pcs[hook_count] = pc; hook_fns[hook_count] = fn; hook_count++;
-    hook_bits |= 1ull << ((pc >> 2) & 63);
+    hook_bits[(pc >> 8) & 15] |= 1ull << ((pc >> 2) & 63);
     return 1;
 }
 
@@ -622,14 +636,15 @@ extern "C" void rt_run(CPU* c) {
     auto& ctx = *reinterpret_cast<AlbwAot::Ctx*>(c);
     GuestMxcsr mxcsr(ctx.fpscr);
     struct Depth {   // save states never stop a thread inside a nested call (kernel.c k_freeze)
+        const CPU* before;
 #ifdef _WIN32
-        Depth() { k_nest(1); ++Shadow::depth; }
-        ~Depth() { if (shadow.on) shadow.Drop(); --Shadow::depth; k_nest(-1); }
+        explicit Depth(const CPU* c) : before(k_deep(c)) { k_nest(1); ++Shadow::depth; }
+        ~Depth() { if (shadow.on) shadow.Drop(); --Shadow::depth; k_nest(-1); k_deep(before); }
 #else
-        Depth() { k_nest(1); }
-        ~Depth() { k_nest(-1); }
+        explicit Depth(const CPU* c) : before(k_deep(c)) { k_nest(1); }
+        ~Depth() { k_nest(-1); k_deep(before); }
 #endif
-    } depth;
+    } depth(c);
     for (;;) {
         if (ctx.r[15] == EXIT_MAGIC || k_abandoned()) {
             return;
@@ -658,7 +673,7 @@ extern "C" void rt_run(CPU* c) {
                     return;
                 }
             }
-            if ((hook_bits >> ((ctx.r[15] >> 2) & 63)) & 1 && !ctx.thumb) {
+            if ((hook_bits[(ctx.r[15] >> 8) & 15] >> ((ctx.r[15] >> 2) & 63)) & 1 && !ctx.thumb) {
                 const uint32_t pc = ctx.r[15];
                 for (int i = 0; i < hook_count; i++) if (hook_pcs[i] == pc) hook_fns[i](c);
                 if (k_abandoned()) return;   // (a hook may run the game's code itself: a save state was loaded meanwhile)

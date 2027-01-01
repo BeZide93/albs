@@ -27,6 +27,7 @@
 #include "../../native/runtime/albw/coop_share.h"
 
 extern "C" int albw_touchpad_here(void);   // the touch controls (native/runtime/albw/touch_controls.cpp, #45): on a phone or a tablet
+extern "C" void dsp_levels(float peak[2], float rms[2]);   // the sound going out since the last look (native/runtime/dsp.c)
 
 namespace ALBW {
 namespace {
@@ -737,12 +738,32 @@ void Overlay::SaveSync(const LauncherSnapshot& l) {
     }
 }
 
+/// Under the Volume row, while the game runs: what its sound is doing now, as Polterscreen's menu shows it. The left and
+/// right channels as heard (after the volume), each a bar to its loudness (RMS: up at once, down at 1.5 of the scale a
+/// second) with a mark at its loudest of the last 1.5 s, from -48 dB at the left to 0 at the right, gold
+/// from -6 dB.
+static void VolumeMeter() {
+    static float level[2], hold[2], held[2];
+    float peak[2], rms[2];
+    dsp_levels(peak, rms);
+    const float dt = std::clamp(ImGui::GetIO().DeltaTime, 0.f, .1f);
+    const auto scale = [](float v) { return v > 1e-5f ? std::clamp(1.f + 20.f * std::log10(v) / 48.f, 0.f, 1.f) : 0.f; };
+    for (int c = 0; c < 2; c++) {
+        const float r = scale(rms[c]), p = scale(peak[c]);
+        level[c] = r >= level[c] ? r : std::max(r, level[c] - dt * 1.5f);
+        if (p >= hold[c]) { hold[c] = p; held[c] = 1.5f; }
+        else if ((held[c] -= dt) <= 0.f) hold[c] = std::max(p, hold[c] - dt * .8f);
+    }
+    Rows::Levels(level, hold, 1.f - 6.f / 48.f);
+}
+
 void Overlay::PageGameplay(Edit& s) {
     PlayerSettings& p = s.p;
     SaveSync(s.l);
     Rows::Heading("Sound");
     s.emulator |= Rows::Number("Volume", &s.e.volume, 0, 100, 5, "%d%%");
     Rows::Note("The game's music and sounds.");
+    if (!s.l.active) VolumeMeter();
     Rows::Heading("Play");
     s.player |= Rows::Switch("Pause while the map is up", &p.map_pauses);
     Rows::Note("The game stops while the map is over the view, as it does for Items and Gear. Online co-op goes on.");
@@ -752,6 +773,14 @@ void Overlay::PageGameplay(Edit& s) {
     s.player |= Rows::Switch("Seamless overworld", &p.seamless);
     Rows::Note("Link walks from one part of Hyrule or Lorule into the next without the stop while the screen scrolls over, and the camera follows him across. Doors, "
                "caves and the places the game fades to stay as they are, and so does the scroll while Link carries something. Not in 3DS mode or online co-op.");
+    s.player |= Rows::Switch("Draw the areas around Link", &p.around);
+    Rows::Note("All the parts of Hyrule or Lorule around the one Link is in stay ready, with their trees, bushes, grass, rocks and pots, and show as soon as the view reaches them. Off, only the "
+               "land comes, read when it comes into view. On takes some more memory. Not in 3DS mode.");
+    Rows::BeginDisabled(!p.seamless);
+    s.player |= Rows::Switch("Life in the areas around Link", &p.living);
+    Rows::Note("The enemies, people and things in the areas around are there before Link is, go on as you watch, and stay when he walks over; the castle's look too. Only the music and the light "
+               "change on the way. Off, they come as Link walks in, as on the 3DS. Goes with Seamless overworld, and takes about 100 MB more memory. Not in 3DS mode or online co-op.");
+    Rows::EndDisabled();
     s.player |= Rows::Switch("Hero Mode from the start", &p.hero_mode);
     Rows::Note("A new file asks for Normal or Hero Mode right away. The game itself offers Hero Mode, in which enemies do four times the damage, only after it has been "
                "beaten once. Files you already have stay as they are.");
@@ -778,22 +807,40 @@ void Overlay::PageStates(Edit& s, const ControlsSnapshot& c) {
         Act(Kind::QuickSave);
         SetVisible(false);
     }
-    Rows::Note("Keeps the game exactly as it is at this moment, in place of the one before. Your saves in the game are apart from it.");
+    Rows::Note("Keeps the game exactly as it is at this moment, your three save files too, in place of the state before. It doesn't replace saving in the game.");
     Rows::BeginDisabled(s.e.state_when.empty());
     if (Rows::Action("Load state", s.e.state_when.empty() ? "None yet" : s.e.state_when)) {
         Act(Kind::QuickLoad);
         SetVisible(false);
     }
-    Rows::Note("Goes back to the moment you last saved a state.");
+    Rows::Note("Goes back to the moment you last saved a state. Your save files go back to that moment too.");
+    Rows::EndDisabled();
+    Rows::BeginDisabled(s.e.undo_when.empty());
+    if (Rows::Action("Undo the last load", s.e.undo_when.empty() ? "None yet" : s.e.undo_when)) {
+        Act(Kind::UndoLoad);
+        SetVisible(false);
+    }
+    Rows::Note("Goes back to the moment before a state was last loaded, with the save files you had then.");
     Rows::EndDisabled();
     Rows::Heading("Buttons");
     for (int i = 0; i < 2; i++) {
         const int row = ControlsSnapshot::ComboRow + i;
         const bool waits = c.capturing == row;
+        bool on = c.combo_on[static_cast<std::size_t>(i)];
+        if (Rows::Switch(i ? "Load state with buttons" : "Save state with buttons", &on)) {
+            {
+                std::scoped_lock lock{mutex};   // (shown at once; the host keeps it and refreshes)
+                controls.combo_on[static_cast<std::size_t>(i)] = on;
+            }
+            Act(Kind::ComboOn, i << 1 | (on ? 1 : 0));
+        }
+        Rows::Note(i ? "Off, no buttons load a state in play, so it can't happen by accident. Load state above still does." : "Off, no buttons save a state in play. Save state above still does.");
+        Rows::BeginDisabled(!on);
         if (Rows::Binding(i ? "Load state in play" : "Save state in play", waits ? ComboPrompt(c.combo_until) : c.combos[i].empty() ? "None" : c.combos[i], waits))
             Act(waits ? Kind::CancelBind : Kind::Bind, waits ? 0 : row);
         Rows::Note(waits ? "Hold two controller buttons or more until the count ends. Esc cancels."
                          : "Held together in play, they do it at once. Choose this row, then hold the new buttons for five seconds.");
+        Rows::EndDisabled();
     }
     Rows::EndDisabled();
 }
@@ -1025,12 +1072,12 @@ void Overlay::PageVideo(Edit& s) {
     {
         const auto& choices = FrameRate::Choices;
         int at = static_cast<int>(std::find(choices.begin(), choices.end(), p.frame_rate) - choices.begin());
-        static constexpr std::array<const char*, 4> names{"60 FPS", "90 FPS", "120 FPS", "144 FPS"};
+        static constexpr std::array<const char*, 5> names{"60 FPS", "90 FPS", "120 FPS", "144 FPS", "Unlimited"};
         if (one_of("Frame rate", &at, names, s.player)) p.frame_rate = choices[static_cast<std::size_t>(at)];
-        Rows::Note("60 is the game's own. Above it, pictures are made between the game's frames: experimental (some effects and moving pieces may flicker or jump).");
+        Rows::Note("60 is the game's own. Above it, pictures are made between the game's frames: experimental (some effects and moving pieces may flicker or jump). Unlimited: as many as your display shows, or with V-Sync off as many as this device can make. The game itself always runs at its own speed.");
     }
     s.emulator |= Rows::Switch("V-Sync", &e.vsync);
-    Rows::Note("Each picture is shown whole, without tearing.");
+    Rows::Note("Each picture is shown whole, without tearing, and none faster than your display shows them.");
 
     Rows::Heading("View");
     Rows::BeginDisabled(original);
@@ -1495,13 +1542,37 @@ void Overlay::PageMods(Edit& s) {
 #else
     constexpr bool folders = true;
 #endif
+    // Android (#58): the system's file picker, and the app copies what is chosen there (its own files, which it can read)
+    const auto add = [&](const char* what, int folder) {
+        if (!s.l.can_import_code) return;
+        ImGui::PushID(folder);
+        const bool mine = s.l.import_what == folder || s.l.import_what == folder + 1, busy = s.l.import_progress >= 0.f;
+        if (mine && busy) Rows::Bar(std::string("Adding the ") + what, s.l.import_progress, s.l.import_note);
+        else {
+            Rows::BeginDisabled(busy || s.l.code == LauncherSnapshot::Code::Building);
+            if (Rows::Action(std::string("Add a ") + what, "From a .zip")) Act(Kind::LauncherAdd, 0, std::to_string(folder + 1));
+            Rows::Note(std::string("Choose the ") + what + "'s .zip file: it's unpacked into the user folder.");
+            ImGui::PushID("folder");
+            if (Rows::Action(std::string("Add a ") + what, "From a folder")) Act(Kind::LauncherAdd, 0, std::to_string(folder));
+            Rows::Note(std::string("Choose the ") + what + "'s own folder: it's copied into the user folder.");
+            ImGui::PopID();
+            Rows::EndDisabled();
+            if (mine && !s.l.import_note.empty()) Rows::Line(s.l.import_note, s.l.import_bad ? M::Bad : M::Good);
+        }
+        ImGui::PopID();
+    };
     Tunics(s);
     Rows::Heading("Game mods");
     Rows::Note("Game mods, as 3DS emulators take them: romfs, exefs, code patches. Each in its own folder. They load when the game starts.");
     if (m.mods.empty()) Rows::Info("None yet", "");
+#ifdef __ANDROID__
+    if (!s.l.can_import_code) Rows::Line("Add mods on the start screen's Mods page.", M::Dim);   // (in the game)
+#else
     if (m.mods.empty() && !folders) Rows::Line("Put each mod in its own folder in " + m.mod_folder, M::Dim);
+#endif
     ModList(m, &ModsSnapshot::mods, Kind::GameMod, Kind::GameModUp, Kind::GameModDown);
     if (folders && Rows::Action("Open the mods folder")) Act(Kind::GameModsFolder);
+    add("game mod", 4);
     if (m.fps60_option) {   // AlonBorodAHub's 60 FPS patch made into a mod here (launcher.cpp)
         if (m.fps60_state == 1) Rows::Bar("60 FPS patch", -1.f, m.fps60_note);
         else if (Rows::Action("60 FPS patch by AlonBorodAHub", m.fps60_installed ? "Install again" : "Install")) Act(Kind::Fps60Install, 1);
@@ -1510,10 +1581,15 @@ void Overlay::PageMods(Edit& s) {
     Rows::Heading("Texture packs");
     Rows::Note("Each in its own folder. They load when the game starts.");
     if (m.packs.empty()) Rows::Info("None yet", "");
+#ifdef __ANDROID__
+    if (!s.l.can_import_code) Rows::Line("Add texture packs on the start screen's Mods page.", M::Dim);
+#else
     if (m.packs.empty() && !folders) Rows::Line("Put each pack in its own folder in " + m.folder, M::Dim);
+#endif
     ImGui::PushID("packs");
     ModList(m, &ModsSnapshot::packs, Kind::TexturePack, Kind::TexturePackUp, Kind::TexturePackDown);
     if (folders && Rows::Action("Open the texture packs folder")) Act(Kind::ModsFolder);
+    add("texture pack", 2);
     ImGui::PopID();
     const auto toggle = [&](const char* label, bool value, Kind kind, bool ModsSnapshot::*field) {
         if (Rows::Switch(label, &value)) ChangeMods(kind, value ? 1 : 0, [field, value](ModsSnapshot& x) { x.*field = value; });

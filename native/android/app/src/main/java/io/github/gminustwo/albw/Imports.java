@@ -28,33 +28,24 @@ final class Imports {
 
     private Imports() {}
 
-    /** The game file: copied into `folder` under its own name ({path, ""}), or {"", why not} */
+    /** The game file: copied into `folder` under its content hash ({path, ""}), or {"", why not} */
     static String[] game(ContentResolver resolver, Uri uri, File folder, Progress progress) {
-        String name = null;
         long size = -1;
-        try (Cursor c = resolver.query(uri, new String[] {OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}, null, null, null)) {
-            if (c != null && c.moveToFirst()) {
-                if (!c.isNull(0)) name = c.getString(0);
-                if (!c.isNull(1)) size = c.getLong(1);
-            }
+        try (Cursor c = resolver.query(uri, new String[] {OpenableColumns.SIZE}, null, null, null)) {
+            if (c != null && c.moveToFirst() && !c.isNull(0)) size = c.getLong(0);
         } catch (RuntimeException e) {
-            System.err.println("albw: the chosen file's name: " + e);
-        }
-        if (name == null || name.isEmpty()) name = "game.3ds";
-        name = name.replace('/', '_').replace('\\', '_');
-        final String lower = name.toLowerCase(java.util.Locale.ROOT);
-        if (!lower.endsWith(".3ds") && !lower.endsWith(".cci") && !lower.endsWith(".cxi") && !lower.endsWith(".zcci")
-            && !lower.endsWith(".zcxi")) {
-            return new String[] {"", "That isn't a 3DS game file: choose a decrypted .3ds, .cci, .cxi or .zcci."};
+            System.err.println("albw: the chosen file's size: " + e);
         }
         if (!folder.isDirectory() && !folder.mkdirs()) return new String[] {"", "Could not make the folder " + folder + "."};
         if (size > 0 && folder.getUsableSpace() < size + (64L << 20)) {
             return new String[] {"", "Not enough free space for the game file: it needs " + (size >> 20) + " MB, and "
                                      + (folder.getUsableSpace() >> 20) + " MB are free."};
         }
-        final File to = new File(folder, name);
-        final String why = copy(resolver, uri, to, size, progress);
-        return why.isEmpty() ? new String[] {to.getPath(), ""} : new String[] {"", why};
+        try {
+            return new String[] {AndroidRecompiler.importGame(resolver, uri, folder, size, progress).getPath(), ""};
+        } catch (IOException | RuntimeException e) {
+            return new String[] {"", "The game file could not be imported: " + e.getMessage()};
+        }
     }
 
     /**

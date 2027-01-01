@@ -1,9 +1,14 @@
 package io.github.gminustwo.albw;
 
+import android.Manifest;
+import android.app.ActivityManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.view.WindowManager;
 
 import java.io.File;
@@ -18,8 +23,7 @@ import org.libsdl.app.SDLActivity;
 public class AlbwActivity extends SDLActivity {
     static final String EXTRA_ARGS = "io.github.gminustwo.albw.ARGS";
     static final int PICK_GPU_DRIVER = 1;
-    static final int PICK_GAME_FILE = 2;
-    static final int PICK_NATIVE_CODE = 3;
+    static final int PICK_IMPORT = 10;   // and what: pickImport's
     private BottomDisplay bottom;   // the 3DS's bottom screen on a second display (BottomDisplay)
     private File importFolder;      // where the file chosen with pickImport goes
 
@@ -85,14 +89,15 @@ public class AlbwActivity extends SDLActivity {
 
     /**
      * From the launcher (launcher.cpp, #27): the system's file picker for the game file (what 0: Browse...) or for the
-     * native code's recomp-android folder from a PC (what 1), copied into `folder` ({@link Imports}); the launcher hears
-     * how far it got ({@link #importProgress}) and where it went ({@link #imported}).
+     * native code's recomp-android folder from a PC (what 1), copied into `folder` ({@link Imports}); a texture pack's
+     * folder (2) or .zip (3), a game mod's folder (4) or .zip (5), copied to a folder in it ({@link Packs}, #58). The
+     * launcher hears how far it got ({@link #importProgress}) and where it went ({@link #imported}).
      */
     public void pickImport(int what, String folder) {
         runOnUiThread(() -> {
             importFolder = new File(folder);
             final Intent intent;
-            if (what == 0) {
+            if (what == 0 || what == 3 || what == 5) {
                 intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
@@ -100,7 +105,7 @@ public class AlbwActivity extends SDLActivity {
                 intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
             }
             try {
-                startActivityForResult(intent, what == 0 ? PICK_GAME_FILE : PICK_NATIVE_CODE);
+                startActivityForResult(intent, PICK_IMPORT + what);
             } catch (ActivityNotFoundException e) {
                 imported(what, "", "This device has no file picker to choose it with.");
             }
@@ -109,8 +114,8 @@ public class AlbwActivity extends SDLActivity {
 
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
-        if (request == PICK_GAME_FILE || request == PICK_NATIVE_CODE) {
-            final int what = request == PICK_GAME_FILE ? 0 : 1;
+        if (request >= PICK_IMPORT && request <= PICK_IMPORT + 5) {
+            final int what = request - PICK_IMPORT;
             final Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
             final File folder = importFolder;
             if (uri == null || folder == null) {
@@ -120,7 +125,9 @@ public class AlbwActivity extends SDLActivity {
             new Thread(() -> {
                 final Imports.Progress progress = (done, total) -> importProgress(what, done, total);
                 final String[] got = what == 0 ? Imports.game(getContentResolver(), uri, folder, progress)
-                                               : Imports.nativeCode(getContentResolver(), uri, folder, progress);
+                    : what == 1 ? Imports.nativeCode(getContentResolver(), uri, folder, progress)
+                    : what == 2 || what == 4 ? Packs.folder(getContentResolver(), uri, folder, what == 2, progress)
+                                             : Packs.zip(getContentResolver(), uri, folder, what == 3, progress);
                 imported(what, got[0], got[1]);
             }, "albw-import").start();
             return;
@@ -157,6 +164,48 @@ public class AlbwActivity extends SDLActivity {
         intent.putExtra(RelaunchActivity.EXTRA_PID, android.os.Process.myPid());
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
+    }
+
+    /** Sampled by the launcher before and during the ARM64 build. */
+    public int compileJobs() {
+        ActivityManager manager = getSystemService(ActivityManager.class);
+        PowerManager power = getSystemService(PowerManager.class);
+        if (manager == null || power == null || manager.isLowRamDevice()) return 1;
+        ActivityManager.MemoryInfo memory = new ActivityManager.MemoryInfo();
+        manager.getMemoryInfo(memory);
+        if (memory.lowMemory || power.getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE) return 1;
+
+        // Reserve at least 1 GiB for Android and budget 512 MiB per compiler.
+        long available = memory.availMem - Math.max(1L << 30, memory.threshold);
+        long byMemory = available / (512L << 20);
+        int byCpu = Runtime.getRuntime().availableProcessors() / 2;
+        return (int)Math.max(1, Math.min(4, Math.min(byCpu, byMemory)));
+    }
+
+    private static final int ASK_NOTIFY = 4;
+    private static boolean askedToNotify;
+
+    /** From the launcher's build of the native code (its thread): how far it is, or text null: it is over ({@link WorkService}). */
+    public void work(String text, int percent) {
+        // Android 13 shows no notification without the player's word: asked once, as the build begins (it goes on either way)
+        if (text != null && !askedToNotify && Build.VERSION.SDK_INT >= 33) {
+            askedToNotify = true;
+            runOnUiThread(() -> {
+                if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                    requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, ASK_NOTIFY);
+            });
+        }
+        try {
+            WorkService.show(getApplicationContext(), text, percent);
+        } catch (RuntimeException e) {
+            System.err.println("albw: no service for the build: " + e);   // (begun while the app is not in front: it goes on without)
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request == ASK_NOTIFY) WorkService.again(getApplicationContext());
     }
 
     /** From the launcher: a page in the system's browser (the Discord invite, GitHub's sign-in page, an issue). */

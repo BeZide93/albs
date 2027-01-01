@@ -27,9 +27,10 @@
 // Contents/Resources/recomp/; the build tools are downloaded as on Linux, Python always (the system's python3 may be
 // only the stub that asks to install Apple's developer tools).
 // The Android app (native/android): the user folder is the app's on the shared storage (Android/data/<app>/files/user),
-// which a PC reaches over USB. Nothing is built there: the PC's launcher builds the Android native code (Build for
-// Android: build_module.py --target android-arm64, into user/albw/recomp-android/), which the player copies into the
-// same folder of the app's, with the game file (found in the user folder). Play starts the app again as the game
+// which a PC reaches over USB. The native code (libalbw_aot.so, user/albw/recomp-android/) is built there from the game file
+// like a PC's, with build tools that come in the app (tools/package/android_tools.sh): Android runs no downloaded
+// programs. One that a PC built is taken too (Build for Android there: build_module.py --target android-arm64), the only
+// way in an app made without the tools, and on the Switch. Play starts the app again as the game
 // (android.c); there are no file dialogs, folders to open, updates or direct start there. On an Adreno GPU it has a GPU
 // driver for the game (the GPU driver section below).
 #include <algorithm>
@@ -502,6 +503,9 @@ bool Spawn(const std::vector<std::string>& argv, const fs::path& cwd, bool captu
         if (capture) close(fds[0]);
         if (!cwd.empty() && chdir(cwd.c_str())) _exit(127);
         if (tool) unsetenv("LD_LIBRARY_PATH");   // the AppImage's libraries are not the tools'
+#ifdef __ANDROID__
+        if (tool) setpgid(0, 0);   // (a group of its own: Kill)
+#endif
         std::vector<char*> args;
         for (const auto& a : argv) args.push_back(const_cast<char*>(a.c_str()));
         args.push_back(nullptr);
@@ -579,6 +583,9 @@ void Kill(Child& c) {
 #elif defined(__SWITCH__)
     (void)c;
 #else
+#ifdef __ANDROID__
+    if (c.pid > 0 && kill(-c.pid, SIGKILL) == 0) return;   // the build and the compilers it started
+#endif
     if (c.pid > 0) kill(c.pid, SIGTERM);
 #endif
 }
@@ -664,6 +671,7 @@ struct State {
     std::string code_note;
     float progress = -1.f;
     bool building = false, cancel = false;
+    std::atomic<bool> closing{false};   // the program ends (its build is ended for that, not by the player)
     std::thread worker;
     Child tool;           // the build's current process
     bool playing = false;
@@ -737,7 +745,12 @@ constexpr const char* CodeFolder = "recomp-android";
 #else
 constexpr const char* CodeFolder = "recomp";
 #endif
+#ifdef __ANDROID__
+constexpr std::uint64_t BuildSpace = 1024ull << 20;   // free storage the build needs at most, with some to spare
+fs::path KitFolder() { return FromUtf8(albw_android_build_folder()); }   // (the app's private one: the build tools' work)
+#else
 fs::path KitFolder() { return S.user / "albw" / "recomp-kit"; }
+#endif
 fs::path LibraryPath() { return S.user / "albw" / CodeFolder / Library; }
 
 void Log(const std::string& text) {
@@ -771,6 +784,16 @@ void PrepareLine(const std::string& note, float progress) {
 
 void Status(const std::string& note, float progress = -1.f) {
     if (preparing) PrepareLine(note, progress);
+#ifdef __ANDROID__
+    {   // (the build's thread; the notification, for when the player is in another app)
+        static std::string told;
+        static int told_percent = -2;
+        const int percent = progress < 0.f ? -1 : static_cast<int>(progress * 100.f);
+        if (note != told && (percent < 0 || percent != told_percent)) albw_android_work(note.c_str(), percent);
+        told = note;
+        told_percent = percent;
+    }
+#endif
     std::scoped_lock lock{S.lock};
     S.code_note = note;
     S.progress = progress;
@@ -778,7 +801,7 @@ void Status(const std::string& note, float progress = -1.f) {
 }
 
 // The game file's problems (none: "")
-std::string CheckGame(const std::string& path) {
+std::string InspectGame(const std::string& path, int& detected_release) {
     if (path.empty()) return {};
     std::error_code e;
     const fs::path p = FromUtf8(path);
@@ -799,8 +822,15 @@ std::string CheckGame(const std::string& path) {
         return "This is another 3DS game, or another release of it: A Link Between Screens takes The Legend of Zelda: A Link Between Worlds "
                "(USA, Europe or Japan).";
     if (!plain) return "This game file is encrypted: decrypt it first (the readme says how).";
-    g_release = release;   // (the native code must be built from this release: CheckCode)
+    detected_release = release;
     return {};
+}
+
+std::string CheckGame(const std::string& path) {
+    int detected = g_release;
+    std::string error = InspectGame(path, detected);
+    if (error.empty()) g_release = static_cast<decltype(g_release)>(detected);
+    return error;
 }
 
 // A compressed game file (.zcci, .zcxi: Azahar's Z3DS) for the recompiler, which reads the image itself and has no
@@ -827,6 +857,17 @@ std::string WriteImageStart(DumpFile* d, const fs::path& out) {
         f.write(buf.data(), static_cast<std::streamsize>(n));
     }
     return f ? std::string{} : "Could not write " + Utf8(out) + ".";
+}
+
+// Whether this program can build the native code itself (else it comes from a PC)
+bool CanBuildHere() {
+#if defined(__ANDROID__)
+    return *albw_android_build_program() != 0;
+#elif defined(__SWITCH__)
+    return false;
+#else
+    return true;
+#endif
 }
 
 #ifdef __ANDROID__
@@ -896,9 +937,15 @@ void CheckCode() {
         code = runtime == ALBW_AOT_RUNTIME_SHA256 ? Code::Ready : Code::Outdated;
         // The USA release's functions come from the decompiled source (recomp/tools/albw/recomp/decomp.bin, beside
         // build_module.py): code built without them, or with another version's, is built again. A phone has no recompiler
-        // beside it: its code is the PC's
+        // beside it: the app knows which version its build tools have, and without them its code is the PC's
         if (code == Code::Ready && g_release == ALBW_USA) {
             static const std::string shipped = [] {
+#ifdef __ANDROID__
+#ifdef ALBW_ANDROID_DECOMP
+                if (CanBuildHere()) return std::string{ALBW_ANDROID_DECOMP};
+#endif
+                return std::string{};
+#endif
                 const fs::path script = Scripts();
                 std::error_code e;
                 const fs::path file = script.parent_path() / "decomp.bin";
@@ -1130,7 +1177,7 @@ void AskPlace() {
     const bool sd = OnSd();
     {
         std::scoped_lock lock{S.lock};
-        if (S.playing || S.place == Snapshot::Place::Moving || (!sd && S.place_sd.empty())) return;
+        if (S.playing || S.building || S.import_progress >= 0.f || S.place == Snapshot::Place::Moving || (!sd && S.place_sd.empty())) return;
     }
     const UserMove::Size size = UserMove::Measure(S.root);
     std::scoped_lock lock{S.lock};
@@ -1155,7 +1202,7 @@ void MovePlace() {
     fs::path to;
     {
         std::scoped_lock lock{S.lock};
-        if (S.playing || S.place != Snapshot::Place::Confirm) return;
+        if (S.playing || S.building || S.import_progress >= 0.f || S.place != Snapshot::Place::Confirm) return;
         to = OnSd() ? FromUtf8(albw_android_phone_root()) : FromUtf8(S.place_sd);
         S.place = Snapshot::Place::Moving;
         S.place_progress = 0.f;
@@ -1214,23 +1261,32 @@ void SetGame(const std::string& path) {
 // ---- files chosen with the system's file picker (#27: a Retroid Pocket 5 had no way to choose the game file) ----
 // Android gives the app the chosen file's contents, not a path, and the game reads its file by path in a process of its
 // own, so AlbwActivity copies it in: the game file into user/game/ (Browse...), the native code's two files from the
-// recomp-android folder a PC made into user/albw/recomp-android/ (Import the native code...). Copied on its thread; its
+// recomp-android folder a PC made into user/albw/recomp-android/ (Import the native code...), and a texture pack or a game
+// mod, a folder or a .zip, into its folder (#58: one that a file manager copies there can stay closed to the app). Copied on its thread; its
 // progress (importProgress) and its end (imported) come here, applied on the launcher's thread (ApplyImported).
+const char* ImportName(int what) {
+    return what == 0 ? "game file" : what == 1 ? "native code" : what <= 3 ? "texture pack" : "game mod";
+}
+
 void StartImport(int what) {
     std::error_code e;
-    const fs::path to = what == 0 ? S.user / "game" : S.user / "albw" / CodeFolder;
+    const fs::path to = what == 0 ? S.user / "game" : what == 1 ? S.user / "albw" / CodeFolder
+                        : FromUtf8(what <= 3 ? NativeMods::TexturePackFolder() : NativeMods::GameModFolder());
     fs::create_directories(to, e);
     {
         std::scoped_lock lock{S.lock};
-        if (S.import_progress >= 0.f) return;   // (one at a time)
+        if (S.import_progress >= 0.f || S.building || S.playing || S.place == Snapshot::Place::Moving) return;
+        S.import_progress = 0.f;
         S.import_what = what;
         S.import_note.clear();
         S.import_bad = false;
         S.dirty = true;
     }
-    Say("launcher: choosing the %s with the system's file picker\n", what == 0 ? "game file" : "native code");
+    Say("launcher: choosing the %s with the system's file picker\n", ImportName(what));
     albw_android_pick_import(what, Utf8(to).c_str());
 }
+
+void StartBuild(bool android);
 
 void ApplyImported() {
     int what;
@@ -1244,17 +1300,23 @@ void ApplyImported() {
         note = S.imported_note;
         S.import_progress = -1.f;
         S.import_what = what;
-        S.import_note = path.empty() ? note : "Copied into the user folder.";
+        S.import_note = path.empty() ? note : what >= 2 ? "Added " + Utf8(FromUtf8(path).filename()) + "." : "Copied into the user folder.";
         S.import_bad = path.empty() && !note.empty();
         S.dirty = true;
     }
     if (path.empty()) {
-        if (!note.empty()) Say("launcher: the %s was not copied in: %s\n", what == 0 ? "game file" : "native code", note.c_str());
+        if (!note.empty()) Say("launcher: the %s was not copied in: %s\n", ImportName(what), note.c_str());
         return;
     }
-    Say("launcher: the %s copied in: %s\n", what == 0 ? "game file" : "native code", path.c_str());   // (Android: no account name in it)
-    if (what == 0) SetGame(path);
-    else CheckCode();
+    Say("launcher: the %s copied in: %s\n", ImportName(what), path.c_str());   // (Android: no account name in it)
+    if (what == 0) {
+        SetGame(path);
+        {
+            std::scoped_lock lock{S.lock};
+            if (S.code == Code::Ready) return;
+        }
+        StartBuild(false);
+    } else if (what == 1) CheckCode();   // (the Mods page looks at its folders again by itself)
 }
 #endif
 
@@ -1267,7 +1329,11 @@ bool RunTool(const std::vector<std::string>& argv, const std::function<void(cons
     Child c;
     const bool captured = !watch.empty() ? false : true;
     if (!Spawn(argv, KitFolder(), captured, captured ? fs::path{} : S.user / "albw" / "recomp-build.log", true, c)) {
+#ifdef _WIN32
+        Log("could not start (Windows error " + std::to_string(GetLastError()) + ")\n");
+#else
         Log("could not start\n");
+#endif
         return false;
     }
     {
@@ -1340,16 +1406,36 @@ std::string Fail(const std::string& why) {
     return why;
 }
 
+#ifdef _WIN32
+// The longest path the program's folder may have for the build. Unless long paths are turned on in Windows, a program
+// that does not ask for more opens nothing past 259 characters, and the build tools and the game's code go into folders of
+// their own under user/albw: with 190 the whole build works; from 200 on, Python no longer loads capstone.dll
+// (user/albw/recomp-kit/site/capstone/lib).
+constexpr std::size_t DeepestFolder = 190;
+#endif
+
 // downloads the kit if needed, then runs build_module.py; "" when it succeeded, else what failed. `android`: the
 // Android app's native code (--target android-arm64, into user/albw/recomp-android/), the PC's own left as it is.
 std::string Build(const std::string& game, bool android) {
+    std::error_code e;
+#ifdef __ANDROID__
+    fs::create_directories(KitFolder(), e);
+    Log("\n=== A Link Between Screens " ALBW_NATIVE_VERSION ": the native code from " + game + ", on this phone\n");
+    if (const fs::space_info space = fs::space(KitFolder(), e); !e && space.available < BuildSpace)
+        return Fail("The build needs " + std::to_string(BuildSpace >> 20) + " MB of free storage for a few minutes; " +
+                    std::to_string(space.available >> 20) + " MB are free.");
+#else
     const fs::path scripts = Scripts();
     if (scripts.empty()) return Fail("The recompiler is missing from this installation (the recomp folder).");
-    std::error_code e;
     fs::create_directories(KitFolder(), e);
     Log("\n=== A Link Between Screens " ALBW_NATIVE_VERSION ": the native code from " + game + "\n");
     std::string python;
     if (!KitReady(python)) {
+#ifdef _WIN32
+        if (const std::size_t length = fs::absolute(S.root, e).native().size(); length > DeepestFolder)
+            return Fail("The program's folder is too deep: its path has " + std::to_string(length) + " characters, and the build "
+                        "works with " + std::to_string(DeepestFolder) + " at most. Move it to a shorter one, e.g. C:\\Games\\albs.");
+#endif
         const fs::path downloads = KitFolder() / "downloads";
         fs::create_directories(downloads, e);
         python = SystemPython();
@@ -1412,12 +1498,17 @@ std::string Build(const std::string& game, bool android) {
             }
         }
         Status("Unpacking the build tools");
+        std::string error;
         if (!RunTool({python, "-I", "-B", Utf8(scripts), "--setup-kit", Utf8(KitFolder()), "--zig-archive",
-                      Utf8(downloads / ZigArchive), "--wheel", Utf8(downloads / "capstone.whl")}))
-            return Fail("The build tools could not be unpacked.");
+                      Utf8(downloads / ZigArchive), "--wheel", Utf8(downloads / "capstone.whl")},
+                     [&](const std::string& line) { if (line.rfind("@error ", 0) == 0) error = line.substr(7); })) {
+            if (Canceled()) return "Canceled.";
+            return Fail("The build tools could not be unpacked: " + (error.empty() ? "see user/albw/recomp-build.log." : error));
+        }
         WriteText(KitFolder() / "kit.json", "{\n \"kit\": " + std::to_string(KitVersion) + ",\n \"python\": \"" + JsonEscape(python) + "\"\n}\n");
         fs::remove_all(downloads, e);
     }
+#endif
     if (Canceled()) return "Canceled.";
     Status("Starting the recompiler");
     std::string dump = game;   // a compressed game file: the start of its image, decompressed (WriteImageStart)
@@ -1437,10 +1528,35 @@ std::string Build(const std::string& game, bool android) {
         fs::path p;
         ~Remove() { std::error_code ignored; fs::remove(p, ignored); }
     } remove_after{image_start};
+#ifdef __ANDROID__
+    // The launcher samples memory and thermals again as the child reports progress.
+    const unsigned jobs = std::clamp(std::thread::hardware_concurrency() / 2, 1u, 4u);
+    const auto limit_file = KitFolder() / "jobs";
+    unsigned last_limit = 0;
+    auto next_sample = std::chrono::steady_clock::time_point{};
+    const auto sample = [&] {
+        const auto now = std::chrono::steady_clock::now();
+        if (now < next_sample) return;
+        next_sample = now + std::chrono::seconds(10);
+        const unsigned limit = std::min(jobs, albw_android_compile_jobs());
+        if (limit != last_limit) {
+            if (!WriteText(limit_file, std::to_string(limit))) {
+                Log("Could not write the Android job limit.\n");
+                return;
+            }
+            Log("Android compiler limit: " + std::to_string(limit) + " of " + std::to_string(jobs) + "\n");
+            last_limit = limit;
+        }
+    };
+    sample();
+    std::vector<std::string> args{albw_android_build_program(), "--tools", Utf8(KitFolder())};
+    android = true;
+#else
     unsigned jobs = std::max(1u, std::thread::hardware_concurrency());
     if (const char* j = std::getenv("ALBW_BUILD_JOBS"); j && std::atoi(j) > 0) jobs = static_cast<unsigned>(std::atoi(j));
-    std::vector<std::string> args{python, "-I", "-B", Utf8(scripts), "--dump", dump, "--user", Utf8(S.user), "--kit",
-                                  Utf8(KitFolder()), "--jobs", std::to_string(jobs), "--port-version", ALBW_NATIVE_VERSION};
+    std::vector<std::string> args{python, "-I", "-B", Utf8(scripts), "--kit", Utf8(KitFolder())};
+#endif
+    args.insert(args.end(), {"--dump", dump, "--user", Utf8(S.user), "--jobs", std::to_string(jobs), "--port-version", ALBW_NATIVE_VERSION});
     if (android) {
         args.push_back("--target");
         args.push_back("android-arm64");
@@ -1457,6 +1573,9 @@ std::string Build(const std::string& game, bool android) {
     }
     std::string error;
     const bool ok = RunTool(args, [&](const std::string& line) {
+#ifdef __ANDROID__
+        sample();
+#endif
         int a, b;
         char text[512];
         if (std::sscanf(line.c_str(), "@step %d %d %511[^\n]", &a, &b, text) == 3) {
@@ -1464,24 +1583,35 @@ std::string Build(const std::string& game, bool android) {
         } else if (std::sscanf(line.c_str(), "@progress %d %d", &a, &b) == 2 && b > 0) {
             Status("Step 4 of 5: Compiling, " + std::to_string(a) + " of " + std::to_string(b) + " files",
                    static_cast<float>(a) / static_cast<float>(b));
+        } else if (std::sscanf(line.c_str(), "@unpack %d %d", &a, &b) == 2 && b > 0) {   // (the Android app's: start.py)
+            Status("Unpacking the build tools", static_cast<float>(a) / static_cast<float>(b));
         } else if (line.rfind("@error ", 0) == 0) {
             error = line.substr(7);
         }
     });
     if (Canceled()) return "Canceled.";
     if (!ok) return Fail(error.empty() ? "The recompiler stopped with an error: see user/albw/recomp-build.log." : error);
+#ifdef __ANDROID__
+    fs::remove_all(KitFolder(), e);   // (some 100 MB that nothing needs any more: they are in the app)
+#endif
     Log("\n=== done\n");
     return {};
 }
 
-void StartBuild(bool android) {
-#if defined(__ANDROID__) || defined(__SWITCH__)
-    return;   // built on a PC (Build for Android there)
+#ifdef __ANDROID__
+// There while a build is under way: one that Android ended is taken up again at the next start, where it was
+fs::path BuildMark() { return FromUtf8(std::string(albw_android_build_folder()) + ".under-way"); }
 #endif
+
+void StartBuild(bool android) {
+    if (!CanBuildHere()) return;   // built on a PC (Build for Android there)
     std::string game;
     {
         std::scoped_lock lock{S.lock};
         if (S.building || S.game.empty() || !S.game_note.empty() || S.update == Snapshot::Update::Working) return;
+#ifdef __ANDROID__
+        if (S.place == Snapshot::Place::Moving || S.import_progress >= 0.f) return;
+#endif
         S.building = true;
         S.cancel = false;
         S.android_build = android;
@@ -1493,9 +1623,23 @@ void StartBuild(bool android) {
         game = S.game;
     }
     if (S.worker.joinable()) S.worker.join();
+#ifdef __ANDROID__
+    WriteText(BuildMark(), "\n");
+    albw_android_work("Starting", -1);   // (now, while the app is in front: Android starts no service later)
+#endif
     S.worker = std::thread([game, android] {
         const auto started = std::chrono::steady_clock::now();
         const std::string error = Build(game, android);
+#ifdef __ANDROID__
+        albw_android_work(nullptr, 0);
+        if (!S.closing) {   // (the app is being closed: the next start goes on with it)
+            std::error_code e;
+            fs::remove(BuildMark(), e);
+            if (Canceled()) fs::remove_all(KitFolder(), e);
+        }
+        if (error.empty()) Say("launcher: the game's code is built\n");
+#endif
+        if (!error.empty()) Say("launcher: the build did not finish: %s\n", error.c_str());
         const auto seconds = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - started).count();
         const std::string took = std::to_string(seconds / 60) + " min " + std::to_string(seconds % 60) + " s";
         {
@@ -1890,6 +2034,18 @@ void CopyToCoop() {
     std::scoped_lock lock{S.lock};
     S.coop_note = note;
     S.dirty = true;
+}
+
+// 1.0.0 went on saving in the folder a loaded state was made with (fs.c own_folder): a state from before the saves had a folder of
+// their own put the player's progress in user/native-save/savedata, which no start reads. Newer saves there than here are offered
+// on the start screen: that folder, or empty.
+fs::path StraySaves() {
+    if (const char* dir = std::getenv("PWR_SAVE_DIR"); dir && *dir) return {};
+    const fs::path old = fs::path("user") / "native-save" / "savedata";
+    const FoundSave there = SaveAt(old), here = SaveAt(fs::path("user") / "native-save" / "albs" / "savedata");
+    if (!there.files || !here.files || there.modified <= here.modified + std::chrono::seconds(2)) return {};
+    std::error_code e;
+    return fs::absolute(old, e);
 }
 
 // A copy of the saves in `from` in place of the ones here. The current ones go to <user>/albw/save-backups/<date-time>/
@@ -3945,7 +4101,7 @@ void Publish() {
         s.updates_by_recomplauncher = UnderRecompLauncher();
         s.direct = S.direct;
 #ifdef __ANDROID__
-        s.can_build = false;   // built on a PC (its Build for Android)
+        s.can_build = CanBuildHere();   // (else on a PC: its Build for Android)
         s.gpu_driver_option = S.gpu_driver_option;
         s.gpu_drivers = S.gpu_drivers;
         s.gpu_driver = S.gpu_driver;
@@ -3975,6 +4131,7 @@ void Publish() {
         s.saves_from = Utf8(fs::path(S.saves_from).make_preferred());
         s.saves_detail = S.saves_detail;
         s.saves_note = S.saves_note;
+        if (!S.playing) if (const fs::path stray = StraySaves(); !stray.empty()) s.stray_saves = LocalTime(TimeOf(SaveAt(stray).modified), "%Y-%m-%d %H:%M");
         s.coop_note = S.coop_note;
         s.saves_folder = Utf8(SaveFolder().make_preferred());
         s.report_logs = S.report_logs;
@@ -4133,7 +4290,7 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
             ready = !S.game.empty() && S.game_note.empty() && S.code == Code::Ready && !S.building && !S.playing &&
                     S.update != Snapshot::Update::Working;
 #ifdef __ANDROID__
-            ready = ready && S.place != Snapshot::Place::Moving;
+            ready = ready && S.import_progress < 0.f && S.place != Snapshot::Place::Moving;
 #endif
         }
         if (ready) {
@@ -4168,11 +4325,22 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
         if (!chosen.empty()) SetGame(chosen);
         break;
     }
-    case Kind::LauncherGame: SetGame(text ? text : ""); break;
+    case Kind::LauncherGame:
+#ifdef __ANDROID__
+        {
+            std::scoped_lock lock{S.lock};
+            if (S.building || S.import_progress >= 0.f || S.place == Snapshot::Place::Moving) break;
+        }
+#endif
+        SetGame(text ? text : "");
+        break;
     case Kind::LauncherFolder: OpenFolder(S.user); break;
     case Kind::LauncherImportSaves: ChooseSaves(text && *text ? FromUtf8(text) : fs::path{}); break;   // (the folder chosen in the launcher, or asked for)
     case Kind::LauncherImportAlbwNative:
         if (const fs::path from = AlbwNativeSaves(); !from.empty()) ChooseSaves(from);
+        break;
+    case Kind::LauncherImportStray:
+        if (const fs::path from = StraySaves(); !from.empty()) ChooseSaves(from);
         break;
     case Kind::LauncherImportConfirm: ConfirmSaves(); break;
     case Kind::LauncherImportCancel: CancelSaves(); break;
@@ -4190,6 +4358,9 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
     }
     case Kind::LauncherGpuDriverInstall: albw_android_pick_gpu_driver(); break;
     case Kind::LauncherImportCode: StartImport(1); break;
+    case Kind::LauncherAdd:
+        if (const int what = text ? std::atoi(text) : 0; what >= 2 && what <= 5) StartImport(what);
+        break;
     case Kind::LauncherGpuDriverRemove: RemoveGpuDriver(text ? text : ""); break;
     case Kind::LauncherPlaceMove: AskPlace(); break;
     case Kind::LauncherPlaceConfirm: MovePlace(); break;
@@ -4268,6 +4439,16 @@ extern "C" void albw_launcher_action(int kind, const char* text) {
 }
 
 #ifdef __ANDROID__
+extern "C" JNIEXPORT jstring JNICALL Java_io_github_gminustwo_albw_AndroidRecompiler_validateGame(
+        JNIEnv* env, jclass, jstring path) {
+    const char* chars = env->GetStringUTFChars(path, nullptr);
+    if (!chars) return nullptr;
+    int release = 0;
+    const auto error = InspectGame(chars, release);
+    env->ReleaseStringUTFChars(path, chars);
+    return env->NewStringUTF(error.c_str());
+}
+
 // AlbwActivity, on a thread of its own after the file picker: the GPU driver package unpacked into files/gpu_drivers/<id>
 // (id empty: not installed, `note` says why, or nothing when the picker was closed). The launcher's thread applies it.
 extern "C" JNIEXPORT void JNICALL Java_io_github_gminustwo_albw_AlbwActivity_gpuDriverInstalled(JNIEnv* env, jclass,
@@ -4445,17 +4626,24 @@ int Launcher() {
     Say("launcher: GPU driver for the game: %s\n", !S.gpu_driver_option ? "the system's (not an Adreno GPU)"
                  : S.gpu_driver.empty() ? "the system's" : S.gpu_driver.c_str());
 #endif
-#if !defined(__ANDROID__) && !defined(__SWITCH__)
+#ifndef __SWITCH__
     // The game's code was built for an earlier version (the program was just updated): built again at once from the game file
-    // already chosen, without being asked. The start screen shows how far it is, with its Cancel; RecompLauncher has a step for it
-    if (!UnderRecompLauncher()) {
+    // already chosen, without being asked. The start screen shows how far it is, with its Cancel; RecompLauncher has a step for it.
+    // On Android a build that was ended with the app, too
+    if (!UnderRecompLauncher() && CanBuildHere()) {
         bool again;
         {
             std::scoped_lock lock{S.lock};
-            again = S.code == Code::Outdated && !S.game.empty() && S.game_note.empty();
+            again = S.code == Code::Outdated;
+#ifdef __ANDROID__
+            std::error_code e;
+            if (S.code != Code::Ready && fs::exists(BuildMark(), e)) again = true;
+            if (S.code == Code::Ready) fs::remove_all(KitFolder(), e);   // (what a build that failed left)
+#endif
+            again = again && !S.game.empty() && S.game_note.empty();
         }
         if (again) {
-            Say("launcher: the game's code is an earlier version's: building it again\n");
+            Say("launcher: the game's code is an earlier version's, or its build was interrupted: building it\n");
             StartBuild(false);
         }
     }
@@ -4532,6 +4720,7 @@ int Launcher() {
         if (!video_frame()) break;   // the window was closed (or its picture lost for good: video_end_reason, in the log)
         std::this_thread::sleep_for(std::chrono::milliseconds(4));   // the presentation paces it; without V-Sync too
     }
+    S.closing = true;
     CancelBuild();
     if (S.worker.joinable()) S.worker.join();
     if (S.saves_worker.joinable()) S.saves_worker.join();   // a search for saves (20000 folders at most)

@@ -57,17 +57,18 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
   touch screen does is out of reach.
   A new file's **Rename** opens a name box over the game (the 3DS's keyboard, typed on yours).
   **3DS mode** shows the game as the 3DS does instead: both screens, the mouse as the stylus.
-- **60 FPS as the game runs it, and 90, 120 or 144 FPS (experimental)** by frame interpolation
+- **60 FPS as the game runs it, and 90, 120, 144 FPS or unlimited (experimental)** by frame interpolation
   (pictures between the game's frames).
 - **Up to 4K internal resolution** (9x, 2160 lines) and beyond, FSR 1 upscaling, FXAA,
   anisotropic filtering, video presets; Vulkan or OpenGL.
 - **HDR** (HDR10 or scRGB), with highlight and paper-white levels and a reset.
-- **Texture packs** in Azahar's format: put each one in its own folder in `user/mods/textures/`.
+- **Texture packs** in Azahar's format: put each one in its own folder in `user/mods/textures/`. On Android,
+  add them on the start screen's **Mods** page, from a `.zip` or a folder.
 - Widescreen, 16:10 and ultrawide views, the whole view drawn (the game culls for it: no
   pop-in at the sides), the HUD kept at its shape in the corners or hidden; a camera zoom (pulled
   back to show more of the world, 0.7 by default and down to 0.5, or closer); past the edge of
-  the overworld area you're in, the land of the areas around it is drawn (their terrain: no
-  people or enemies), where the 3DS would never show it; a 5:3 mode
+  the overworld area you're in, the areas around it are drawn with their trees, bushes and rocks (and,
+  with the seamless overworld, their people and enemies), where the 3DS would never show them; a 5:3 mode
   (the shape of the 3DS's top screen) and a 4:3 mode;
   stereoscopic 3D (side by side), V-Sync, an FPS counter. The new game's opening nightmare is shown
   at 16:9 at most: its backdrop doesn't reach further.
@@ -104,9 +105,9 @@ ultrawide, at up to 144 FPS and 4K, with HDR, texture packs and save states.
    decrypted dump of **The Legend of Zelda: A Link Between Worlds**, the USA, European or Japanese
    release: a `.3ds`, `.cci`, `.cxi` or `.zcci` file. The launcher checks it and builds the
    game's code (a few minutes, once; after an update that brings newer game code, it is built again
-   by itself). On Android, **Choose the game** copies the game file into the
-   app; the game's code is built on a PC (**Game files**, **The game's code for Android**), and
-   **Import the game's code** takes the `recomp-android` folder it makes.
+   by itself). On Android, **Choose the game** copies the game file into the app, and the app
+   builds the game's code itself, on the phone: about 10 minutes on a fast one, and other apps can be used
+   meanwhile.
 4. Press **Play**. `albs-direct.exe`, which the launcher writes beside the
    program, starts the game without the launcher; so does **Skip the start screen** (the settings' **Prelaunch** page).
 
@@ -121,7 +122,7 @@ continues in another; save states load only into the release that made them.
 speed there. It needs a Switch that already runs Atmosphère and the homebrew menu, and a game to start the menu from.
 
 1. Unzip `alinkbetweenscreens-<version>-switch.zip` to the top of the SD card: it makes `switch/alinkbetweenscreens/alinkbetweenscreens.nro`.
-2. On a PC, with your game file chosen: **Game files**, then **Build** at **The game's code for Android** (a few minutes). The Switch runs the same code.
+2. On a PC, with your game file chosen: **Game files**, then **Build** at **The game's code for a Switch or a phone** (a few minutes). The Switch runs the same code.
 3. Copy your game file to `switch/alinkbetweenscreens/user` on the SD card, and the PC's `user/albw/recomp-android` folder to
    `switch/alinkbetweenscreens/user/albw`.
 4. Hold **R** while starting any game, until the homebrew menu opens, and choose A Link Between Screens there. Started from the album,
@@ -243,12 +244,17 @@ to the next, and the board at the right says what the chosen row does:
 
 - **Prelaunch** (on the start screen): the language, 3DS mode, skipping the start screen, the user folder; on Android, the
   GPU driver and where the user folder is.
-- **Gameplay**: volume, whether the game **pauses while the map is up** (on by default, not in online co-op), straight
+- **Gameplay**: volume, with a meter of the sound going out, whether the game **pauses while the map is up** (on by default, not in online co-op), straight
   movement, a **seamless overworld** (off by default: Link walks from one part of Hyrule or Lorule
   into the next without the stop while the screen scrolls over; not in 3DS mode or online co-op),
+  **draw the areas around Link** (on by default: all the parts of the map around the one Link is in stay ready, with
+  their trees, bushes, grass, rocks and pots, and show past its edges),
+  **life in the areas around Link** (off by default; goes with the seamless overworld: the enemies, people
+  and things there are there before Link is, go on as you watch, and stay when he walks over; off, they come as he walks in),
   **Hero Mode from the start** (off by default: a new file asks for Normal or Hero
   without the game having been beaten), 3DS mode (from the next start), Discord Rich Presence, save sync.
-- **Save states** (in the game): save, load, and the buttons that do it in play.
+- **Save states** (in the game): save, load, undo the last load, and the buttons that save and load in play
+  (each can be turned off). A state holds your save files too: loading it puts them back as they were then.
 - **Co-op**: [online co-op](#online-co-op-experimental).
 - **Video**: video presets, fullscreen, the display the game opens on (with two or more
   connected), widescreen, ultrawide, fill 16:10, 5:3 mode (the 3DS's shape), 4:3 mode, camera zoom, HDR, stereoscopic 3D
@@ -391,12 +397,24 @@ LINUXDEPLOY=<linuxdeploy AppImage> bash tools/package/appimage.sh build   # -> d
 
 ### Android
 
-The Android SDK with NDK 27.3.13750724, and JDK 17 or newer:
+For this fork, download **albs-android-arm64-debug** from the **Android debug APK** workflow and unzip it.
+The app adjusts compilation to the available cores, memory and thermal status (one to four jobs).
+See `user/albw/recomp-build.log` for the worker limits and time spent in each build phase.
+
+For a local build use the Android SDK with NDK 27.3.13750724, JDK 17+, Python 3.12+ with Capstone 5.0.9 and Clang 23:
 
 ```sh
+python3 tools/albw/decomp.py --clang clang-23
+ANDROID_NDK=<the NDK> bash tools/package/android_tools.sh build/android-tools
 cd native/android
-./gradlew assembleRelease -Palbw.sdl2=<SDL 2 source> -Palbw.zstd=<zstd source> -Palbw.png=<libpng source>
+./gradlew assembleRelease -Palbw.tools=../../../build/android-tools -Palbw.sdl2=<SDL 2 source> -Palbw.zstd=<zstd source> -Palbw.png=<libpng source>
 ```
+
+The script packages Zig, Python and Capstone with the recompiler and `decomp.bin`.
+For the USA release it also analyzes the decompiled functions once and includes the result in `decomp.flow`.
+The app checks that this file matches the bundled decomp before using it. Europe and Japan skip both files.
+After an interruption during compilation, the app verifies the generated sources before resuming the build.
+Without `-Palbw.tools` the app takes only game code that a PC built.
 
 `ALBW_ANDROID_KEYSTORE`, `ALBW_ANDROID_KEYSTORE_PASS` and `ALBW_ANDROID_KEY_ALIAS` sign it with your
 key.

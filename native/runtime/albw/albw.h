@@ -13,7 +13,7 @@ extern "C" {
    publishes them: the single-screen presentation's options, the extras, the frame rate. Missing keys keep the main
    build's defaults. Returns 0 when the file was read. */
 int albw_settings_load(const char *path);
-/* Game frame rate the settings ask for (30, 60, 90, 120 or 144). */
+/* Game frame rate the settings ask for (60, 90, 120, 144, or 2000: unlimited). */
 int albw_settings_frame_rate(void);
 /* The game's language (a 3DS system language: 1 English, 2 French, 5 Spanish, 3 German, 4 Italian, 8 Dutch) and the
    console region it needs (1 USA, 2 Europe: the game shows German, Italian and Dutch only there) */
@@ -26,6 +26,7 @@ int albw_original_3ds_start(void);
 const char *albw_settings_window_aspect(void); /* "4:3" or "5:3" in that mode as played (not in 3DS mode): the window's shape; else NULL */
 void albw_state_quick_save(void);             /* state.c: the settings' Quick save and Quick load (main thread) */
 void albw_state_quick_load(void);
+void albw_state_undo_load(void);              /* back to the moment before the last load, its saves too */
 const char *albw_state_message(void);          /* state.c: "Saved", "Loaded"... once, for the screen */
 int albw_fxaa(void);                           /* FXAA on the game's picture (#51) */
 int albw_smooth_packs(void);                   /* texture packs' textures filtered smoothly (#51) */
@@ -175,6 +176,8 @@ int albw_settings_choose(void);
 int albw_settings_back(void);
 int albw_glyph_sheet(const uint8_t *level0, uint32_t w, uint32_t h, int fmt);   /* pica_vk.c: one of the face-button icon sheets (1, 2) or 0 */
 void albw_glyph_patch(int sheet, uint8_t *rgba, uint32_t w, uint32_t h);
+void albw_glyph_patch_font(const uint8_t *from, uint8_t *out, uint32_t w, uint32_t h);   /* the font sheet's, its cells read from the same pixels elsewhere */
+int albw_glyph_reads(int sheet);   /* whether that reads the pixels too: not in the upload's memory then */
 /* ...and before it, for a texture pack's: the characters its font lacks, from the game's sheet (level0, gw x gh), into out */
 void albw_glyph_fill(int sheet, const uint8_t *level0, uint32_t gw, uint32_t gh, const uint8_t *pack, uint8_t *out, uint32_t w, uint32_t h);
 unsigned albw_glyph_version(void);
@@ -263,6 +266,10 @@ void albw_textures_set_stager(void *(*make)(const uint8_t *rgba, uint32_t w, uin
    the pixels only (the caller uploads them; always when !want_staged), 0 while loading or being prepared, -1 when it
    cannot be read */
 int  albw_texture_take(uint64_t key, int want_staged, void **staged, const uint8_t **rgba, uint32_t *w, uint32_t *h);
+/* The game's font is in its memory (font_glyphs.cpp): the pack's sheet for it (key: its bytes' hash) gets the characters
+   it lacks and its upload on a worker, before a text is drawn; whether it has them */
+void albw_textures_font(uint64_t key, const uint8_t *level0, uint32_t w, uint32_t h);
+int  albw_texture_filled(uint64_t key);
 void albw_texture_done(uint64_t key);          /* uploaded: the pixels may go */
 /* A copy of the replacement's RGBA rows (pica_vk's order: bottom-up), malloc'd for the caller: 1, 0 while loading, -1
    when it cannot be read (gui_assets.cpp: the game's atlases) */

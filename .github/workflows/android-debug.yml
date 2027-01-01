@@ -1,0 +1,84 @@
+name: Android debug APK
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android toolchain
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.3.13750724' 'cmake;3.31.6'
+      - name: Install Capstone for decompilation and packaging
+        run: python3 -m pip install capstone==5.0.9
+      - name: Cache the USA decompilation
+        id: decomp
+        uses: actions/cache@v4
+        with:
+          path: |
+            tools/albw/recomp/decomp.bin
+            tools/albw/recomp/decomp.bin.sum
+          key: android-decomp-clang23-${{ hashFiles('decomp/config/**', 'decomp/include/**', 'decomp/src/**', 'tools/albw/decomp.py', 'tools/albw/decomp_keep.txt') }}
+      - name: Build decomp.bin for the Android kit
+        if: steps.decomp.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 https://apt.llvm.org/llvm-snapshot.gpg.key -o "$RUNNER_TEMP/llvm.asc"
+          test "$(gpg --show-keys --with-colons "$RUNNER_TEMP/llvm.asc" | awk -F: '/^fpr:/ {print $10; exit}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+          sudo install -m 644 "$RUNNER_TEMP/llvm.asc" /usr/share/keyrings/albs-llvm.asc
+          echo 'deb [signed-by=/usr/share/keyrings/albs-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/albs-llvm.list
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends clang-23
+          python3 tools/albw/decomp.py --clang clang-23 --jobs 3
+      - name: Package the offline ARM64 compiler
+        run: |
+          ANDROID_NDK="$ANDROID_HOME/ndk/27.3.13750724" bash tools/package/android_tools.sh "$RUNNER_TEMP/albs-tools"
+      - name: Fetch native dependencies
+        working-directory: ${{ runner.temp }}
+        run: |
+          git clone --quiet --depth 1 --branch release-2.32.10 https://github.com/libsdl-org/SDL.git sdl2
+          git clone --quiet --depth 1 --branch v1.5.7 https://github.com/facebook/zstd.git zstd
+          git clone --quiet --depth 1 --branch v1.6.54 https://github.com/pnggroup/libpng.git png
+      - name: Build ARM64 debug APK
+        working-directory: native/android
+        env:
+          ALBW_TOOLS: ${{ runner.temp }}/albs-tools
+          ALBW_SDL2: ${{ runner.temp }}/sdl2
+          ALBW_ZSTD: ${{ runner.temp }}/zstd
+          ALBW_PNG: ${{ runner.temp }}/png
+        run: ./gradlew --no-daemon :app:assembleDebug -Palbw.jobs=3
+      - name: Check the offline tools inside the APK
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, io, pathlib, zipfile
+          lib = 'lib/arm64-v8a/'
+          folder = 'kit/recomp/tools/albw/recomp/'
+          apk, = pathlib.Path('native/android/app/build/outputs/apk/debug').glob('*.apk')
+          with zipfile.ZipFile(apk) as app:
+              for name in ('albw_build', 'albw_ticks', 'albw_zig', 'capstone', 'python3.14'):
+                  with app.open(lib + 'lib' + name + '.so') as binary:
+                      assert binary.read(4) == b'\x7fELF', name
+              with zipfile.ZipFile(io.BytesIO(app.read(lib + 'libalbw_build_files.so'))) as kit:
+                  assert kit.read(folder + 'build_module.py')
+                  decomp = kit.read(folder + 'decomp.bin')
+                  flow = kit.read(folder + 'decomp.flow')
+                  assert decomp.startswith(b'ALBSDCMP')
+                  assert flow[:37] == b'FLOW1' + hashlib.sha256(decomp + flow[37:]).digest()
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        with:
+          name: albs-android-arm64-debug
+          path: native/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

@@ -4,7 +4,7 @@
 # Compilers: GCC or Clang (MinGW-w64 on Windows). Needs SDL2, Vulkan headers and loader, glslc.
 cmake_minimum_required(VERSION 3.16)
 project(albw_native C CXX)
-set(ALBW_NATIVE_VERSION "1.0.0")   # the launcher shows it; the native code's module.json records it
+set(ALBW_NATIVE_VERSION "1.0.1")   # the launcher shows it; the native code's module.json records it
 # Where the launcher looks for newer releases (GitHub owner/repository; its releases must be public): their packages,
 # as tools/package names them, update the installation in place (launcher.cpp). A plain variable, not a cache entry: a build
 # folder configured under the project's first name kept that one, and the Windows releases through 0.0.3 asked GitHub for
@@ -116,7 +116,9 @@ if (ALBW_SDL2_SOURCE AND ANDROID AND NOT TARGET SDL2::SDL2)
     set(SDL_TEST OFF CACHE BOOL "" FORCE)
     set(SDL2_DISABLE_SDL2MAIN ON CACHE BOOL "" FORCE)
     add_subdirectory(${ALBW_SDL2_SOURCE} ${CMAKE_CURRENT_BINARY_DIR}/sdl2 EXCLUDE_FROM_ALL)
-    add_library(SDL2::SDL2 ALIAS SDL2)
+    if (NOT TARGET SDL2::SDL2)
+        add_library(SDL2::SDL2 ALIAS SDL2)
+    endif()
 elseif (ALBW_SDL2_SOURCE AND NOT TARGET SDL2::SDL2)
     set(SDL_SHARED OFF CACHE BOOL "" FORCE)
     set(SDL_STATIC ON CACHE BOOL "" FORCE)
@@ -219,7 +221,7 @@ set(ALBW_NATIVE_SOURCES
   runtime/dsp.c runtime/pica_sw.c runtime/input.c runtime/pica_vk.c runtime/pica_vsgen.c runtime/runtime.c
   runtime/stubs.c runtime/interp.c runtime/interp_full.c runtime/dispatch.cpp runtime/state.c runtime/state_saves.cpp runtime/vk_push.c runtime/vk_rp.c runtime/vk_diag.c
   runtime/log.c runtime/release.c runtime/soc.c runtime/steam_pads.c runtime/steam_controller.c
-  runtime/albw/settings.cpp runtime/albw/patches.cpp runtime/albw/gx_trace.cpp runtime/albw/sound_fixes.cpp runtime/albw/screen.cpp runtime/albw/quick_menus.cpp runtime/albw/hero_mode.cpp runtime/albw/seamless.cpp runtime/albw/font_glyphs.cpp runtime/albw/cheats.cpp runtime/albw/camera_fov.cpp runtime/albw/draw_lists.cpp runtime/albw/glyphs.cpp runtime/albw/rumble_glue.cpp runtime/albw/touch_controls.cpp runtime/albw/neighbours.cpp runtime/albw/tunic_colors.cpp
+  runtime/albw/settings.cpp runtime/albw/patches.cpp runtime/albw/gx_trace.cpp runtime/albw/sound_fixes.cpp runtime/albw/screen.cpp runtime/albw/quick_menus.cpp runtime/albw/hero_mode.cpp runtime/albw/seamless.cpp runtime/albw/living.cpp runtime/albw/font_glyphs.cpp runtime/albw/cheats.cpp runtime/albw/camera_fov.cpp runtime/albw/draw_lists.cpp runtime/albw/glyphs.cpp runtime/albw/rumble_glue.cpp runtime/albw/touch_controls.cpp runtime/albw/neighbours.cpp runtime/albw/tunic_colors.cpp
   runtime/albw/coop.cpp runtime/albw/coop_share.cpp runtime/albw/coop_foes.cpp runtime/albw/coop_objects.cpp runtime/albw/archipelago.cpp runtime/coop_net.cpp runtime/netrelay.cpp
   third_party/albw-native/rumble.c third_party/albw-native/rumble_hooks.c third_party/albw-native/bch.c third_party/albw-native/texture_size.c
   runtime/albw/textures.cpp ${CMAKE_CURRENT_SOURCE_DIR}/../src/common/cityhash.cpp
@@ -286,6 +288,13 @@ elseif (ANDROID OR WIN32)
     # and Windows' may be older than 1.3, where the program must still start (and render on the CPU)
     target_sources(alinkbetweenscreens PRIVATE runtime/vk13_load.c)
     target_compile_definitions(alinkbetweenscreens PRIVATE ALBW_VK13_FROM_DEVICE)
+endif()
+if (ANDROID AND ALBW_ANDROID_TOOLS)
+    # The app's own build tools (tools/package/android_tools.sh, native/android/app): which version of the decompiled code
+    # they build with, for the launcher (native code with another one is built again)
+    file(STRINGS ${ALBW_ANDROID_TOOLS}/decomp.txt ALBW_ANDROID_DECOMP LIMIT_COUNT 1)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${ALBW_ANDROID_TOOLS}/decomp.txt)
+    target_compile_definitions(alinkbetweenscreens PRIVATE ALBW_ANDROID_DECOMP="${ALBW_ANDROID_DECOMP}")
 endif()
 if (ANDROID)
     # libadrenotools (externals/libadrenotools, BSD 2-Clause): a GPU driver the player installed (an Adreno driver package,

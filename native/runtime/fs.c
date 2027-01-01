@@ -437,7 +437,46 @@ const Service *fs_service_find(const char *name) {
     return !strcmp(name, file_service.name) ? &file_service : !strcmp(name, dir_service.name) ? &dir_service : NULL;
 }
 void fs_state_save(SBuf *b) { sb_put(b, archives, sizeof archives); }
-void fs_state_load(SRd *r) { sr_get(r, archives, sizeof archives); }
+/* A state holds its archives' folders and its files' paths as they were where it was made. From before the saves had a
+   folder of their own (native-save/albs), from a co-op or a randomizer game, or from a user folder that has moved since,
+   those are not this game's: whatever the game saved after such a load went to the state's folder, and the next start read
+   the saves in this one, without it (2026-12-30, a player's lost progress). So the part before the archive's kind is this
+   game's own, whatever the state says. */
+static int own_folder(char *p, size_t cap, const char *only) {
+    static const char *const kinds[] = { "/savedata", "/extdata", "/sdmc" };
+    const char *at = NULL;
+    for (int k = 0; k < 3; k++) {
+        if (only && strcmp(kinds[k] + 1, only)) continue;
+        const size_t n = strlen(kinds[k]);
+        for (const char *q = p; (q = strstr(q, kinds[k])); q += n)   /* the last one: the folders above can have such a name */
+            if ((q[n] == '/' || !q[n]) && (!at || q > at)) at = q;
+    }
+    if (!at) return 0;
+    char own[1600]; snprintf(own, sizeof own, "%s%s", save_root(), at);
+    if (!strcmp(own, p)) return 0;
+    snprintf(p, cap, "%s", own);
+    return 1;
+}
+static void own_sysdata(char *p, size_t cap) {   /* a system title's file: where this copy of the program has it */
+    extern int sysdata_path(const char *name, char *out, size_t n);
+    const char *name = p; char at[1024];
+    for (const char *q = p; *q; q++) if (*q == '/' || *q == '\\') name = q + 1;
+    if (*name && sysdata_path(name, at, sizeof at)) snprintf(p, cap, "%s", at);
+}
+void fs_state_load(SRd *r) {
+    sr_get(r, archives, sizeof archives);
+    for (int i = 1; i < MAX_ARCH; i++) {
+        Archive *a = &archives[i];
+        a->root[sizeof a->root - 1] = 0;
+        if (!a->id || !a->root[0]) continue;
+        if (a->id == 0x2345678Au) { own_sysdata(a->root, sizeof a->root); continue; }
+        char was[sizeof a->root]; memcpy(was, a->root, sizeof was);
+        if (own_folder(a->root, sizeof a->root, a->id == 4 ? "savedata" : a->id == 9 ? "sdmc" : "extdata")) {
+            mkdirs(a->root);
+            if (a->id == 4) fprintf(stderr, "state: it was made with the saves in %s: the game goes on saving in %s\n", was, a->root);
+        }
+    }
+}
 int fs_session_save(KObject *o, SBuf *b) {
     if (o->svc == &file_service) {
         FsFile *ff = o->svc_state; uint32_t kind = 1, open = ff->romfs ? ff->ropen != 0 : ff->f != NULL;
@@ -457,12 +496,20 @@ void fs_session_load(KObject *o, const char *name, SRd *r) {
     if (kind == 1) {
         FsFile *ff = calloc(1, sizeof *ff); sr_get(r, ff->path, sizeof ff->path); ff->path[sizeof ff->path - 1] = 0;
         ff->romfs = (int)romfs; ff->write = (int)write;
+        if (!romfs) {
+            const size_t n = strlen(ff->path);
+            if (n > 6 && !strcmp(ff->path + n - 6, ".romfs")) own_sysdata(ff->path, sizeof ff->path);
+            else own_folder(ff->path, sizeof ff->path, NULL);
+            const char *dir = fs_save_dir(); const size_t dl = strlen(dir);
+            ff->save = !strncmp(ff->path, dir, dl) && ff->path[dl] == '/';   /* (save sync marks its writes) */
+        }
         if (romfs) ff->ropen = (int)open;   /* it reads through g_dump */
         else if (open) ff->f = fopen(ff->path, write ? "r+b" : "rb");
         if (open && (romfs ? !g_dump : !ff->f)) fprintf(stderr, "state: %s could not be opened again\n", romfs ? "the RomFS" : ff->path);
         o->svc = &file_service; o->svc_state = ff;
     } else if (kind == 2) {
         FsDir *fd = calloc(1, sizeof *fd); sr_get(r, fd->path, sizeof fd->path); fd->path[sizeof fd->path - 1] = 0;
+        own_folder(fd->path, sizeof fd->path, NULL);
         if (open) fd->d = opendir(fd->path);
         o->svc = &dir_service; o->svc_state = fd;
     }

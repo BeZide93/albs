@@ -44,10 +44,48 @@ def identity(path=FILE):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]        # (launcher.cpp compares it with the file it ships)
 
 
+def encode_flow(code, path=FILE):
+    """Android packaging can classify decomp.bin once, independently of the player's dump.
+    Store only the fields used by put_in, build_region and the emitter. All instructions
+    are ARM words. Plain sequential instructions without literals need no record."""
+    body = bytearray()
+    for (a, thumb), rec in code.insns.items():
+        assert not thumb and rec['size'] == 4
+        if rec['kind'] == 'seq' and not (rec['ends'] or rec['targets'] or rec['calls'] or rec['literals']):
+            continue
+        row = [a, rec['kind'], rec['ends'], rec['targets'], rec['calls'], rec['literals'], code.table_targets.get((a, False))]
+        body.extend(json.dumps(row, separators=(',', ':')).encode() + b'\n')
+    digest = hashlib.sha256(path.read_bytes())
+    digest.update(body)
+    return b'FLOW1' + digest.digest() + body
+
+
+def read_flow(path=FILE):
+    """A missing, damaged or stale sidecar falls back to normal Capstone decoding."""
+    try:
+        data = path.with_suffix('.flow').read_bytes()
+        digest = hashlib.sha256(path.read_bytes())
+        digest.update(memoryview(data)[37:])
+        if data[:5] != b'FLOW1' or digest.digest() != data[5:37]:
+            return None
+        records, tables = {}, {}
+        def pairs(items):
+            return list(map(tuple, items)) if items else analyze.NONE
+        for line in data[37:].splitlines():
+            a, kind, ends, targets, calls, literals, table = json.loads(line)
+            records[a] = analyze.Record(size=4, kind=kind, ends=ends, targets=pairs(targets),
+                                        calls=pairs(calls), literals=pairs(literals))
+            if table:
+                tables[(a, False)] = pairs(table)
+        return records, tables
+    except (OSError, ValueError, TypeError):
+        return None
+
+
 class Code(analyze.Analyzer):
     """The decompiled code as the analyzer sees the game's: every instruction known, none guessed."""
 
-    def __init__(self, head, blob):
+    def __init__(self, head, blob, flow=None):
         self.head = head
         base, size = head['base'], head['end'] - head['base']
         image, at = bytearray(size), 0
@@ -57,6 +95,10 @@ class Code(analyze.Analyzer):
         super().__init__(bytes(image), {'text': {'address': base, 'size': size}, 'rodata': {'address': 0, 'pages': 0},
                                         'data': {'address': 0, 'size': 0}})
         self.starts, self.constants = {}, []        # code pieces: address -> size; runs of constants (address, size)
+        if flow is not None:
+            records, self.table_targets = flow
+            sequential = analyze.Record(size=4, kind='seq', ends=False, targets=analyze.NONE,
+                                        calls=analyze.NONE, literals=analyze.NONE)
         for address, n, marks in head['pieces']:
             code = []
             for (start, kind), (end, _) in zip(marks, marks[1:] + [[n, '']]):
@@ -70,10 +112,12 @@ class Code(analyze.Analyzer):
             self.entries[(address, False)] = 'decomp'
             for lo, hi in code:
                 for a in range(lo, hi, 4):
-                    rec = self.decode(a, False)
+                    rec = records.get(a, sequential) if flow is not None else self.decode(a, False)
                     if rec is None:
                         raise ValueError('decomp.bin: no instruction at 0x%08X' % a)
                     self.insns[(a, False)] = rec
+            if flow is not None:
+                continue  # Switches were resolved when the kit was built.
             # switches: `ldr pc, [table, index]`, the table among the constants behind the code
             targets = None
             for lo, hi in code:
@@ -111,7 +155,7 @@ class Code(analyze.Analyzer):
 def load(code_sha256):
     """The Code of the decomp.bin; None when there is none for this game code."""
     found = header()
-    return Code(*found) if found and found[0]['code_sha256'] == code_sha256 else None
+    return Code(*found, flow=read_flow()) if found and found[0]['code_sha256'] == code_sha256 else None
 
 
 def put_in(an, regions, code):
